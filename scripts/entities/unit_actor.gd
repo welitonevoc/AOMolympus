@@ -763,6 +763,9 @@ func _step_navigation(delta: float) -> void:
 					tangent = -tangent
 				velocity = tangent * base_speed * speed_mult * 0.9
 				move_and_slide()
+				# Deslocamento sutil ao longo da normal de colisao para impedir que a capsula fique cravada no obstaculo
+				if n.length_squared() > 0.01:
+					global_position += n * (0.04 * delta * base_speed)
 				# Se apos deslizar continuar colidindo frontalmente, alterna lado de contorno
 				if get_slide_collision_count() > 0 and _avoid_side == 0.0:
 					_avoid_side = 1.0 if (randf() > 0.5) else -1.0

@@ -825,8 +825,12 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 			_force_opaque_materials(inst)
 			if species_id not in ["fish", "whale"]:
 				_align_model_to_ground(inst)
+				# Modelos originais AoM (.brg) tem a frente em +Z.
+				# No Godot a frente canonica e -Z (para look_at). Rotacionamos em 180 deg Y:
+				inst.rotate_y(PI)
 			else:
 				inst.position.y = -0.15
+				inst.rotate_y(PI)
 			return inst
 
 	# Fallback com silhueta dimensional caso a espécie ainda não tenha modelo
@@ -853,7 +857,8 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 	cap.height = 1.1 * sc
 	body.mesh = cap
 	body.material_override = mat
-	body.rotation_degrees = Vector3(0.0, 0.0, 90.0)
+	# Orientado ao longo do eixo Z (frente do animal em -Z para coincidir com Godot)
+	body.rotation_degrees = Vector3(90.0, 0.0, 0.0)
 	body.position = Vector3(0.0, 0.62 * sc, 0.0)
 	root.add_child(body)
 	var head := MeshInstance3D.new()
@@ -862,10 +867,10 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 	hs.height = 0.4 * sc
 	head.mesh = hs
 	head.material_override = mat
-	head.position = Vector3(0.62 * sc, 0.8 * sc, 0.0)
+	head.position = Vector3(0.0, 0.8 * sc, -0.62 * sc)
 	root.add_child(head)
-	for lx in [-0.3, 0.3]:
-		for lz in [-0.15, 0.15]:
+	for lx in [-0.15, 0.15]:
+		for lz in [-0.3, 0.3]:
 			var leg := MeshInstance3D.new()
 			var cyl := CylinderMesh.new()
 			cyl.top_radius = 0.06 * sc

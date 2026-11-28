@@ -919,5 +919,3 @@ func _parse_pos_safe(raw_pos: Variant) -> Vector3:
 	if raw_pos is Array and raw_pos.size() >= 3:
 		return Vector3(float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2]))
 	return Vector3.ZERO
-
-

@@ -282,17 +282,24 @@ func _command_units_attack(units: Array, target: Node3D) -> void:
 
 func _clamp_to_walkable_terrain(pos: Vector3, reference_from: Vector3) -> Vector3:
 	var p := pos
-	# Se a posicao de destino estiver submersa em agua inacessivel, recua em direcao a referencia
+	# Se a posicao de destino estiver submersa em agua inacessivel, recua em direcao a referencia ou margem mais proxima
 	if MapEcology.is_water(p.x, p.z):
 		var dir := reference_from - pos
 		dir.y = 0.0
 		var dist := dir.length()
 		if dist > 0.01:
-			dir = dir.normalized()
-			for step_i in range(1, 15):
-				var test_pos := pos + dir * (float(step_i) * 1.5)
+			var step_dir := dir.normalized()
+			for step_i in range(1, 24):
+				var test_pos := pos + step_dir * (float(step_i) * 1.5)
 				if not MapEcology.is_water(test_pos.x, test_pos.z):
 					return test_pos
+		# Busca radial pela margem de terra navegavel mais proxima (raios de 2m a 35m em 12 angulos)
+		for r_step in range(2, 36, 2):
+			for a_step in range(12):
+				var ang: float = float(a_step) * (TAU / 12.0)
+				var radial_pos := pos + Vector3(cos(ang), 0.0, sin(ang)) * float(r_step)
+				if not MapEcology.is_water(radial_pos.x, radial_pos.z):
+					return radial_pos
 	return p
 
 

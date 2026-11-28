@@ -4,6 +4,8 @@ extends StaticBody3D
 
 signal depleted(node: Node)
 
+const MapEcology = preload("res://scripts/world/olympus_map_ecology.gd")
+
 @export var resource_kind: String = "wood"
 @export var max_amount: float = 450.0
 
@@ -35,7 +37,7 @@ func _ready() -> void:
 
 	var shape := CollisionShape3D.new()
 	var cyl := CylinderShape3D.new()
-	var is_animal: bool = resource_kind == "food" and variant != "berry" and not (variant in ["fish", "whale"])
+	var is_animal: bool = is_fauna_animal()
 	if resource_kind == "gold":
 		# Minas de ouro tem pegada de 2.2m com altura de 2.0m para permitir passagem fluida de aldeões
 		cyl.radius = 1.6
@@ -71,15 +73,30 @@ var _graze_timer: float = 0.0
 var _graze_direction: Vector3 = Vector3.ZERO
 
 
+func is_fauna_animal() -> bool:
+	if resource_kind != "food":
+		return false
+	if variant in ["", "berry", "berries", "fish", "whale"]:
+		return false
+	var sp_info: Dictionary = MapEcology.SPECIES.get(variant, {})
+	var k: String = String(sp_info.get("kind", ""))
+	return k in ["herd", "hunt"]
+
+
 func _process(delta: float) -> void:
-	var is_animal: bool = resource_kind == "food" and variant != "berry" and not (variant in ["fish", "whale"])
-	if not is_animal or _is_carcass:
+	if not is_fauna_animal() or _is_carcass:
 		return
 
 	if _flee_timer > 0.0:
 		_flee_timer -= delta
-		global_position += _flee_direction * (4.2 * delta)
-		global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+		var next_pos := global_position + _flee_direction * (4.2 * delta)
+		if not MapEcology.is_water(next_pos.x, next_pos.z):
+			global_position = next_pos
+			global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+		else:
+			_flee_direction = -_flee_direction
+			if _visual_root != null:
+				_visual_root.look_at(global_position + _flee_direction, Vector3.UP)
 		if _visual_root != null:
 			_visual_root.position.y = absf(sin(Time.get_ticks_msec() * 0.014)) * 0.15
 	else:
@@ -95,8 +112,12 @@ func _process(delta: float) -> void:
 			else:
 				_graze_direction = Vector3.ZERO
 		if _graze_direction.length_squared() > 0.01:
-			global_position += _graze_direction * (0.85 * delta)
-			global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+			var next_pos := global_position + _graze_direction * (0.85 * delta)
+			if not MapEcology.is_water(next_pos.x, next_pos.z):
+				global_position = next_pos
+				global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+			else:
+				_graze_direction = Vector3.ZERO
 			if _visual_root != null:
 				_visual_root.position.y = absf(sin(Time.get_ticks_msec() * 0.005)) * 0.05
 
@@ -105,7 +126,7 @@ func harvest(requested: float) -> float:
 	if remaining <= 0.0:
 		return 0.0
 
-	var is_animal: bool = resource_kind == "food" and variant != "berry" and not (variant in ["fish", "whale"])
+	var is_animal: bool = is_fauna_animal()
 
 	if resource_kind == "wood" and not _tree_felled:
 		_tree_felled = true
@@ -161,8 +182,7 @@ func flash_target() -> void:
 
 
 func trigger_panic_flee(threat_pos: Vector3) -> void:
-	var is_animal: bool = resource_kind == "food" and variant != "berry" and not (variant in ["fish", "whale"])
-	if not is_animal or _is_carcass:
+	if not is_fauna_animal() or _is_carcass:
 		return
 	var away := global_position - threat_pos
 	away.y = 0.0

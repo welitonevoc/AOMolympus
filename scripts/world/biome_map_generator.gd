@@ -273,6 +273,22 @@ static func _build_sculpted_terrain_mesh(
 				var wr: float = arena_size * water_ratio
 				if p2.length() < wr:
 					raw_h = -1.6
+			elif topo in ["river_divide", "highlands"]:
+				# Calha do rio (largura 10m: absf(wx) < 5.0) com vau navegavel (absf(wz) < 13.0)
+				if absf(wx) < 5.0:
+					if absf(wz) > 13.0:
+						raw_h = -1.5
+					else:
+						# Vau central raso navegavel em Y=0.0
+						raw_h = 0.0
+			elif topo in ["dual_coast", "archipelago", "islands", "team_migration_sea"]:
+				# Costas norte e sul (absf(wz) > arena_size * 0.33)
+				if absf(wz) > arena_size * 0.33:
+					raw_h = -1.6
+			elif topo == "marshland":
+				# Piscinas de pantano espalhadas
+				if p2.length() > 14.0 and absf(h_noise.get_noise_2d(wx * 2.5, wz * 2.5)) > 0.42:
+					raw_h = -1.2
 			elif topo == "altar_hill":
 				var hr: float = 20.0
 				if p2.length() < hr:
@@ -973,8 +989,8 @@ static func _generate_resource_plan(
 		var berry_ang_p: float = base_angle_p + PI * 0.85 + float(b_i) * 0.25
 		var b_pos_p := player_base + Vector3(cos(berry_ang_p), 0.0, sin(berry_ang_p)) * rng.randf_range(11.0, 14.0)
 		var b_pos_e := enemy_base - (b_pos_p - player_base)
-		plan.append({"kind": "food", "pos": b_pos_p, "amount": 550.0 * mult * food_mult, "type": "berries"})
-		plan.append({"kind": "food", "pos": b_pos_e, "amount": 550.0 * mult * food_mult, "type": "berries"})
+		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_p, "amount": 550.0 * mult * food_mult})
+		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_e, "amount": 550.0 * mult * food_mult})
 
 	# ── ANEL 2: Recursos Médios de Expansão (36m - 55m nos flancos e assentamentos) ─────────
 	# Minas de ouro médias simétricas de expansão próximas aos caminhos dos assentamentos
@@ -1049,7 +1065,7 @@ static func _generate_resource_plan(
 			continue
 		for _b in range(2):
 			var off := Vector3(rng.randf_range(-2.2, 2.2), 0.0, rng.randf_range(-2.2, 2.2))
-			plan.append({"kind": "food", "pos": f_pos + off, "amount": 520.0 * mult * food_mult})
+			plan.append({"kind": "food", "variant": "berry", "pos": f_pos + off, "amount": 520.0 * mult * food_mult})
 
 	# Fauna, rebanhos e peixes por mapa (OlympusMapEcology) + filtro: nada de arvore/ouro/comida em agua.
 	plan.append_array(MapEcology.build_fauna_plan(topography, player_base, enemy_base, arena_size, rng, food_mult * mult))
