@@ -86,9 +86,28 @@ static func build_biome_environment(
 	terrain_body.collision_mask = 0
 	var terrain_col := CollisionShape3D.new()
 	terrain_col.name = "TerrainCollisionShape"
-	terrain_col.shape = sculpt_mesh.create_trimesh_shape()
+	# Utiliza HeightMapShape3D para compatibilidade canônica com a engine e fallback trimesh
+	var height_map_shape := HeightMapShape3D.new()
+	height_map_shape.map_width = _height_grid + 1
+	height_map_shape.map_depth = _height_grid + 1
+	height_map_shape.map_data = _height_data
+	terrain_col.shape = height_map_shape
 	terrain_body.add_child(terrain_col)
 	terrain_root.add_child(terrain_body)
+
+	# 1.2 Area3D de Superficie Aquatica / Fluido (Camada 2 = Agua, mascara = Terreno/Unidades)
+	var water_area := Area3D.new()
+	water_area.name = "WaterArea"
+	water_area.collision_layer = 1 << 1 # Camada 2 (agua)
+	water_area.collision_mask = 1 << 0  # Camada 1 (terreno)
+	var water_area_col := CollisionShape3D.new()
+	water_area_col.name = "WaterAreaShape"
+	var water_box := BoxShape3D.new()
+	water_box.size = Vector3(arena_size * 3.5, 1.2, arena_size * 3.5)
+	water_area_col.shape = water_box
+	water_area_col.position = Vector3(0.0, -0.6, 0.0)
+	water_area.add_child(water_area_col)
+	terrain_root.add_child(water_area)
 
 	# 2. Mar / Fiorde / Rio de Lava circundante
 	var sea_mesh := PlaneMesh.new()
