@@ -325,7 +325,7 @@ const PRESETS: Dictionary = {
 		"icon": "🌴",
 		"tagline": "Selva Densa, Pântanos e Rios Tropicais",
 		"description": "Densa floresta tropical cortada por rios de água doce e lagos esmeralda. Recursos florestais abundantes e passagens estreitas propícias a emboscadas.",
-		"topography_type": "plateau",
+		"topography_type": "rainforest_jungle",
 		"water_type": "perimeter",
 		"gold_multiplier": 1.10,
 		"food_multiplier": 1.25,

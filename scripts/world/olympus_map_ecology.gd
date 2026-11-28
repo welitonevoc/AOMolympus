@@ -166,6 +166,14 @@ const PROFILES: Dictionary = {
 		"far": [{"s": "aurochs", "n": [1, 2], "g": 2}],
 		"fish": 0,
 	},
+	"rainforest_jungle": {
+		"tree_clusters": 26, "tree_style": "jungle",
+		"herd": "pig", "berry": true,
+		"near": [{"s": "deer", "n": [2, 4], "g": 3}],
+		"mid": [{"s": "boar", "n": [2, 4], "g": 2}, {"s": "gazelle", "n": [3, 6], "g": 3}],
+		"far": [{"s": "aurochs", "n": [1, 3], "g": 2}],
+		"fish": 12,
+	},
 	"unknown_random": {
 		"tree_clusters": 18, "tree_style": "oak",
 		"herd": "goat", "berry": true,
@@ -183,6 +191,7 @@ const WATER_LEVEL: float = -0.3
 const PREDATORS: Dictionary = {
 	"savannah": ["lion", "hyena"],
 	"palm": ["crocodile", "lion"],
+	"jungle": ["crocodile", "lion"],
 	"pine": ["wolf", "bear"],
 	"pine_snow": ["wolf", "bear"],
 	"dead": ["wolf"],

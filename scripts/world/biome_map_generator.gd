@@ -168,9 +168,9 @@ static func build_biome_environment(
 			# Planicies, florestas densas, savana, tundra, megalopole, nomade, morte subita e desconhecido
 			_build_biome_centerpiece(terrain_root, biome_id, biome, rng, arena_size)
 
-	# 4. Pracas das duas cidadelas + 4 Assentamentos Neutros + Ruinas Antigas + Estrada
+	# 4. Pracas das duas cidadelas + Assentamentos Neutros Dinâmicos + Ruinas Antigas + Estrada
 	_build_epic_ground_details(terrain_root, arena_size, biome, player_base, enemy_base, rng)
-	_build_neutral_settlements(terrain_root, arena_size, biome["rock_color"])
+	var settlements: Array[Vector3] = _build_neutral_settlements(terrain_root, arena_size, biome["rock_color"], player_base, enemy_base)
 	_build_ancient_ruins(terrain_root, arena_size, biome_id, rng)
 	for plaza_cfg in [
 		{"pos": player_base, "col": biome["plaza_player"]},
@@ -226,6 +226,7 @@ static func build_biome_environment(
 		"biome": biome,
 		"preset": preset,
 		"resources": resource_plan,
+		"settlements": settlements,
 	}
 
 
@@ -652,20 +653,41 @@ static func _build_river_divide(root: Node3D, arena_size: float, water_color: Co
 		root.add_child(body)
 
 
-static func _build_neutral_settlements(root: Node3D, arena_size: float, rock_color: Color) -> void:
-	var ext: float = arena_size * 0.26
+static func _build_neutral_settlements(
+	root: Node3D,
+	arena_size: float,
+	rock_color: Color,
+	player_base: Vector3,
+	enemy_base: Vector3
+) -> Array[Vector3]:
+	var result_positions: Array[Vector3] = []
+	var ext: float = arena_size * 0.28
 	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
 	var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene if ResourceLoader.exists(glb_path) else null
-	for idx in range(4):
-		var sx: float = ext if (idx % 2 == 0) else -ext
-		var sz: float = ext * 0.7 if idx < 2 else -ext * 0.7
+
+	# Dinâmica oficial de expansão do AoM:
+	# 2 Assentamentos naturais de expansão (próximos de cada jogador) + 2 disputados nos flancos neutros
+	var planned_positions: Array[Vector3] = [
+		player_base + Vector3(ext * 0.45, 0.0, -ext * 0.15),
+		enemy_base + Vector3(-ext * 0.45, 0.0, ext * 0.15),
+		Vector3(-ext * 0.70, 0.0, -ext * 0.35),
+		Vector3(ext * 0.70, 0.0, ext * 0.35),
+	]
+
+	for idx in range(planned_positions.size()):
+		var spos: Vector3 = planned_positions[idx]
+		# Ajusta para a altura do terreno se disponível
+		spos.y = get_height(spos.x, spos.z)
+		result_positions.append(spos)
+
 		if ps != null:
 			var inst := ps.instantiate() as Node3D
 			if inst != null:
 				inst.name = "NeutralSettlement_%d" % idx
-				inst.position = Vector3(sx, 0.0, sz)
+				inst.position = spos
 				root.add_child(inst)
 				continue
+
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = rock_color.lightened(0.18)
 		mat.roughness = 0.85
@@ -676,8 +698,10 @@ static func _build_neutral_settlements(root: Node3D, arena_size: float, rock_col
 		mi.name = "NeutralSettlement_%d" % idx
 		mi.mesh = ring
 		mi.material_override = mat
-		mi.position = Vector3(sx, 0.03, sz)
+		mi.position = spos + Vector3(0.0, 0.03, 0.0)
 		root.add_child(mi)
+
+	return result_positions
 
 
 static func _build_epic_ground_details(
@@ -906,36 +930,63 @@ static func _generate_resource_plan(
 	var food_mult: float = float(preset.get("food_multiplier", 1.0))
 	var wood_mult: float = float(preset.get("wood_multiplier", 1.0))
 
-	# ── ANEL 1: Recursos Imediatos de Abertura (14m - 22m da base) ──────────
-	# Jogador: 3 bosques (6 arvores cada = 18 iniciais), 2 minas de ouro e 3 fontes de alimento
-	for b_off in [Vector3(-12.0, 0.0, 11.0), Vector3(8.0, 0.0, -14.0), Vector3(-16.0, 0.0, -2.0)]:
-		for t_i in range(6):
-			var j := Vector3(rng.randf_range(-3.5, 3.5), 0.0, rng.randf_range(-3.5, 3.5))
-			plan.append({"kind": "wood", "pos": player_base + b_off + j, "amount": 550.0 * mult * wood_mult})
-	plan.append({"kind": "food", "pos": player_base + Vector3(-12.5, 0.0, -4.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": player_base + Vector3(-14.0, 0.0, 2.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": player_base + Vector3(-8.5, 0.0, -10.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "gold", "pos": player_base + Vector3(14.5, 0.0, 10.5), "amount": 1200.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": player_base + Vector3(-15.5, 0.0, -11.0), "amount": 1200.0 * mult * gold_mult})
+	# ── ANEL 1: Recursos Imediatos de Abertura (14m - 24m da base) ──────────
+	# No AoM clássico: mina de ouro inicial segura (na retaguarda/flanco da base),
+	# 3 bosques de madeira ao redor e alimento imediato (bagas/rebanho).
+	# Ângulo base virado para fora do centro do mapa para proteger o ouro inicial:
+	var dir_to_center_p: Vector3 = -player_base.normalized()
+	var base_angle_p: float = atan2(dir_to_center_p.z, dir_to_center_p.x)
 
-	# Inimigo (Espelhado)
-	for b_off in [Vector3(12.0, 0.0, -11.0), Vector3(-8.0, 0.0, 14.0), Vector3(16.0, 0.0, 2.0)]:
-		for t_i in range(6):
-			var j := Vector3(rng.randf_range(-3.5, 3.5), 0.0, rng.randf_range(-3.5, 3.5))
-			plan.append({"kind": "wood", "pos": enemy_base + b_off + j, "amount": 550.0 * mult * wood_mult})
-	plan.append({"kind": "food", "pos": enemy_base + Vector3(12.5, 0.0, 4.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": enemy_base + Vector3(14.0, 0.0, -2.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": enemy_base + Vector3(8.5, 0.0, 10.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "gold", "pos": enemy_base + Vector3(-14.5, 0.0, -10.5), "amount": 1200.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": enemy_base + Vector3(15.5, 0.0, 11.0), "amount": 1200.0 * mult * gold_mult})
+	# Mina de ouro inicial 1: 15m da base, na retaguarda (afastada do rush frontal)
+	var gold1_ang_p: float = base_angle_p + PI + rng.randf_range(-0.35, 0.35)
+	var gold1_dist_p: float = rng.randf_range(14.0, 18.0)
+	var gold1_p := player_base + Vector3(cos(gold1_ang_p), 0.0, sin(gold1_ang_p)) * gold1_dist_p
 
-	# ── ANEL 2: Recursos Médios de Expansão (38m - 58m nos flancos) ─────────
-	var med_gold_p: Vector3 = player_base + Vector3(36.0, 0.0, -12.0)
-	var med_gold_e: Vector3 = enemy_base + Vector3(-36.0, 0.0, 12.0)
-	plan.append({"kind": "gold", "pos": med_gold_p, "amount": 1800.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": med_gold_e, "amount": 1800.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": player_base + Vector3(18.0, 0.0, -34.0), "amount": 1800.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": enemy_base + Vector3(-18.0, 0.0, 34.0), "amount": 1800.0 * mult * gold_mult})
+	# Mina de ouro inicial 2: flanco lateral seguro (a 90 graus da linha de confronto)
+	var gold2_ang_p: float = base_angle_p + (PI * 0.5) * (1.0 if rng.randf() > 0.5 else -1.0) + rng.randf_range(-0.25, 0.25)
+	var gold2_dist_p: float = rng.randf_range(16.0, 22.0)
+	var gold2_p := player_base + Vector3(cos(gold2_ang_p), 0.0, sin(gold2_ang_p)) * gold2_dist_p
+
+	plan.append({"kind": "gold", "pos": gold1_p, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_p, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+
+	# Espelho exato para o oponente (garantia de fair-play competitivo do AoM)
+	var gold1_e := enemy_base - (gold1_p - player_base)
+	var gold2_e := enemy_base - (gold2_p - player_base)
+	plan.append({"kind": "gold", "pos": gold1_e, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_e, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+
+	# Bosques iniciais com 3 clusters de 6 arvores ao redor das bases (flanco e retaguarda)
+	for cluster_idx in range(3):
+		var w_ang_p: float = base_angle_p + PI * 0.65 * float(cluster_idx - 1) + rng.randf_range(-0.2, 0.2)
+		var w_dist_p: float = rng.randf_range(12.0, 18.0)
+		var w_center_p := player_base + Vector3(cos(w_ang_p), 0.0, sin(w_ang_p)) * w_dist_p
+		var w_center_e := enemy_base - (w_center_p - player_base)
+
+		for t_i in range(6):
+			var j := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
+			plan.append({"kind": "wood", "pos": w_center_p + j, "amount": 550.0 * mult * wood_mult})
+			plan.append({"kind": "wood", "pos": w_center_e - j, "amount": 550.0 * mult * wood_mult})
+
+	# Arbustos de bagas iniciais (retaguarda segura)
+	for b_i in range(3):
+		var berry_ang_p: float = base_angle_p + PI * 0.85 + float(b_i) * 0.25
+		var b_pos_p := player_base + Vector3(cos(berry_ang_p), 0.0, sin(berry_ang_p)) * rng.randf_range(11.0, 14.0)
+		var b_pos_e := enemy_base - (b_pos_p - player_base)
+		plan.append({"kind": "food", "pos": b_pos_p, "amount": 550.0 * mult * food_mult, "type": "berries"})
+		plan.append({"kind": "food", "pos": b_pos_e, "amount": 550.0 * mult * food_mult, "type": "berries"})
+
+	# ── ANEL 2: Recursos Médios de Expansão (36m - 55m nos flancos e assentamentos) ─────────
+	# Minas de ouro médias simétricas de expansão próximas aos caminhos dos assentamentos
+	var flank1_p: Vector3 = player_base + Vector3(arena_size * 0.16, 0.0, -arena_size * 0.08)
+	var flank2_p: Vector3 = player_base + Vector3(arena_size * 0.08, 0.0, -arena_size * 0.16)
+	var flank1_e: Vector3 = enemy_base - (flank1_p - player_base)
+	var flank2_e: Vector3 = enemy_base - (flank2_p - player_base)
+
+	plan.append({"kind": "gold", "pos": flank1_p, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank2_p, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank1_e, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank2_e, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
 
 	# ── ANEL 3: Recursos Neutros Disputados no Centro e Zonas Abertas ────────
 	var topography: String = String(preset.get("topography_type", "plains"))

@@ -176,14 +176,15 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		_spawn_resource(String(item["kind"]), item["pos"], float(item["amount"]), String(item.get("variant", "")))
 
 	# 3.1 Spawna relíquias sagradas dispersas pelo mapa (OlympusRelicCatalog)
-	var relics: Array[Dictionary] = OlympusRelicCatalog.get_random_relics_for_map(3)
-	for r_data in relics:
-		var r_pos := Vector3(
-			randf_range(-arena_size * 0.30, arena_size * 0.30),
-			0.0,
-			randf_range(-arena_size * 0.30, arena_size * 0.30)
-		)
-		if r_pos.distance_to(player_base_pos) > 18.0 and r_pos.distance_to(enemy_base_pos) > 18.0:
+	# No AoM clássico: relíquias ficam em pontos neutros disputados equidistantes das bases
+	var relics: Array[Dictionary] = OlympusRelicCatalog.get_random_relics_for_map(int(gen_result.get("preset", {}).get("relic_count", 4)))
+	var relic_angles: Array[float] = [PI * 0.25, -PI * 0.75, PI * 0.75, -PI * 0.25, 0.0, PI]
+	for idx in range(relics.size()):
+		var r_data: Dictionary = relics[idx]
+		var ang: float = relic_angles[idx % relic_angles.size()] + randf_range(-0.2, 0.2)
+		var dist: float = randf_range(arena_size * 0.18, arena_size * 0.32)
+		var r_pos := Vector3(cos(ang) * dist, 0.0, sin(ang) * dist)
+		if r_pos.distance_to(player_base_pos) > 22.0 and r_pos.distance_to(enemy_base_pos) > 22.0:
 			_spawn_relic_altar(r_data, r_pos)
 
 	# 4. === BASE DO JOGADOR (Sudoeste) ===
