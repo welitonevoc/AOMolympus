@@ -454,9 +454,10 @@ static func _apply_external_manifest_texture(node: Node, bundle_dir: String, man
 
 
 static func _attach_aom_accessories(root: Node3D, bundle_dir: String, manifest: Dictionary, slug: String = "", action: String = "idle") -> void:
-	var accs: Dictionary = manifest.get("accessories", {})
-	if accs.is_empty():
+	var raw_accs = manifest.get("accessories", {})
+	if not (raw_accs is Dictionary) or raw_accs.is_empty():
 		return
+	var accs: Dictionary = raw_accs
 	var is_villager: bool = ("villager" in slug.to_lower()) or ("citizen" in slug.to_lower()) or ("dwarf" in slug.to_lower())
 	var act_low: String = action.to_lower()
 	for sock_raw in accs.keys():
