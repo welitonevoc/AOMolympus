@@ -218,7 +218,7 @@ const PRESETS: Dictionary = {
 		"name": "Pântano de Lerna",
 		"pantheon_division": "atlantean",
 		"patron_deity": "Gaia",
-		"default_biome": "erebus_volcanic",
+		"default_biome": "marsh",
 		"icon": "🐍",
 		"tagline": "Brejo Enlameado com Poças e Névoa",
 		"description": "Pântano mítico repleto de poças rasas que canalizam a marcha militar e abrigam reservas abundantes de alimento e madeira.",
@@ -253,15 +253,16 @@ const PRESETS: Dictionary = {
 		"pantheon_division": "atlantean",
 		"patron_deity": "Oranos",
 		"default_biome": "mediterranean",
-		"icon": "🏙️",
+		"icon": "🏟️",
 		"tagline": "Grandes Planícies para Impérios Massivos",
-		"description": "Mapa amplo e aberto projetado para economias gigantescas (1.35x recursos), múltiplos Centros da Vila e batalhas épicas.",
+		"description": "Mapa amplo e aberto projetado para economias equilibradas (1.10x recursos), múltiplos Centros da Vila e batalhas épicas.",
 		"topography_type": "mega_plains",
 		"water_type": "perimeter",
-		"gold_multiplier": 1.35,
-		"food_multiplier": 1.30,
-		"wood_multiplier": 1.30,
-		"relic_count": 6,
+		"gold_multiplier": 1.10,
+		"food_multiplier": 1.10,
+		"wood_multiplier": 1.10,
+		"relic_count": 4,
+		"extra_town_centers": 2,
 	},
 
 	# ── NEUTROS / REGRAS ESPECIAIS (neutral) ────────────────────────────────────
@@ -316,22 +317,7 @@ const PRESETS: Dictionary = {
 		"wood_multiplier": 1.15,
 		"relic_count": 5,
 	},
-	"selva_tropical_rainforest": {
-		"id": "selva_tropical_rainforest",
-		"name": "Selva Tropical (Rainforest)",
-		"pantheon_division": "aztec",
-		"patron_deity": "Quetzalcoatl",
-		"default_biome": "rainforest",
-		"icon": "🌴",
-		"tagline": "Selva Densa, Pântanos e Rios Tropicais",
-		"description": "Densa floresta tropical cortada por rios de água doce e lagos esmeralda. Recursos florestais abundantes e passagens estreitas propícias a emboscadas.",
-		"topography_type": "rainforest_jungle",
-		"water_type": "perimeter",
-		"gold_multiplier": 1.10,
-		"food_multiplier": 1.25,
-		"wood_multiplier": 1.50,
-		"relic_count": 4,
-	},
+
 }
 
 const PRESET_ORDER: Array[String] = [
@@ -358,8 +344,7 @@ const PRESET_ORDER: Array[String] = [
 	"trono_dos_deuses",
 	"errantes_da_era",
 	"destino_dos_oraculos",
-	"selva_tropical_rainforest",
-]
+	]
 
 
 static func get_preset(preset_id: String) -> Dictionary:

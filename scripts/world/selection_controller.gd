@@ -1,4 +1,3 @@
-class_name SelectionController
 extends Node
 ## Controlador tatil de selecao, combate, formacoes e mira de Poderes Divinos (Fase 4).
 ## Suporta toque simples, caixa de selecao (somente unidades aliadas), ordens de ataque,
@@ -476,7 +475,7 @@ func _update_build_ghost(screen_pos: Vector2) -> void:
 	var ground_pos: Variant = _project_to_ground(screen_pos)
 	if not (ground_pos is Vector3):
 		return
-	var snapped := Vector3(snappedf(ground_pos.x, 1.0), 1.0, snappedf(ground_pos.z, 1.0))
+	var snapped := Vector3(snappedf(ground_pos.x, 1.0), BiomeMapGenerator.get_height(snappedf(ground_pos.x, 1.0), snappedf(ground_pos.z, 1.0)), snappedf(ground_pos.z, 1.0))
 	_build_ghost.global_position = snapped
 	var valid: bool = _can_place_at(Vector3(snapped.x, 0.0, snapped.z), GameState.pending_build_kind)
 	_build_ghost.material_override = _ghost_valid_mat if valid else _ghost_invalid_mat
@@ -489,7 +488,7 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		return
 	var pos := Vector3(snappedf(ground_pos.x, 1.0), 0.0, snappedf(ground_pos.z, 1.0))
 	if not _can_place_at(pos, kind):
-		GameState.notify("Local obstruido ou fora do terreno jogavel.", true)
+		GameState.notify("Local obstruido, fora do terreno jogavel ou em encosta ingreme.", true)
 		return
 	if BUILDING_LIMITS.has(kind):
 		var max_lim: int = int(BUILDING_LIMITS[kind])
@@ -524,8 +523,21 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 	var half_limit: float = GameState.get_active_arena_size() * 0.46
 	if absf(pos.x) > half_limit or absf(pos.z) > half_limit:
 		return false
+	# Rejeita construcao em agua e em encostas muito ingremes (falésias).
+	# No Acropolis original, `avoidImpassableLand` impede construir em cliff.
+	var h_center: float = BiomeMapGenerator.get_height(pos.x, pos.z)
+	if h_center < BiomeMapGenerator.get_water_level() + 0.1:
+		return false
 	var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
 	var fp_new: float = float(spec.get("footprint", 2.2))
+	# Amostra a inclinacao nas bordas da pegada da construcao
+	for s in [
+		Vector2(fp_new, 0.0), Vector2(-fp_new, 0.0),
+		Vector2(0.0, fp_new), Vector2(0.0, -fp_new),
+	]:
+		var h_edge: float = BiomeMapGenerator.get_height(pos.x + s.x, pos.z + s.y)
+		if absf(h_edge - h_center) > 1.8:
+			return false
 	var preset: Dictionary = OlympusRandomMapPresets.get_preset(GameState.active_random_map_preset)
 	var no_build_ratio: float = float(preset.get("no_build_center_ratio", 0.0))
 	if no_build_ratio > 0.0:

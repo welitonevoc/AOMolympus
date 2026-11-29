@@ -151,7 +151,6 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 
 	# 1. Obtem tamanho dinamico da arena conforme o tamanho do mapa configurado
 	arena_size = GameState.get_active_arena_size()
-	_setup_navigation_mesh()
 	var ratio: float = float(PantheonCatalog.get_map_size(GameState.active_map_size).get("player_base_ratio", 0.32))
 	player_base_pos = Vector3(-arena_size * ratio, 0.0, arena_size * (ratio * 0.90))
 	enemy_base_pos = Vector3(arena_size * ratio, 0.0, -arena_size * (ratio * 0.90))
@@ -167,29 +166,75 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	)
 	_apply_day_night_lighting(GameState.is_night)
 
+	# 2.1 Navmesh que acompanha o relevo real (OBRIGATORIO depois do terreno).
+	# O navmesh plano anterior deixava unidades presas em Y=0 em mapas com
+	# platôs/vales (ex: Cidadela do Olimpo).
+	_setup_navigation_mesh_from_terrain()
+
 	# 3. Instancia recursos procedurais do plano do bioma
 	var res_plan: Array = gen_result.get("resources", [])
 	for item in res_plan:
-		if String(item["kind"]) == "predator":
+		var kind: String = String(item["kind"])
+		if kind == "predator":
 			_spawn_predator(String(item.get("variant", "wolf")), item["pos"])
 			continue
-		_spawn_resource(String(item["kind"]), item["pos"], float(item["amount"]), String(item.get("variant", "")))
+		if kind == "statue":
+			# Estátua do deus maior (Acropolis original: 20-28m da TC)
+			_spawn_major_god_statue(item["pos"])
+			continue
+		if kind == "settlement":
+			# Assentamento neutro-expandido (Acropolis original: med settlement 30-60m)
+			_spawn_neutral_settlement(item["pos"])
+			continue
+		_spawn_resource(kind, item["pos"], float(item["amount"]), String(item.get("variant", "")))
 
 	# 3.1 Spawna relíquias sagradas dispersas pelo mapa (OlympusRelicCatalog)
-	# No AoM clássico: relíquias ficam em pontos neutros disputados equidistantes das bases
+	# No AoM clássico: relíquias ficam em pontos neutros disputados equidistantes das bases.
+	# Acropolis original: distancia 60-150m da TC e 70m entre relíquias.
 	var relics: Array[Dictionary] = OlympusRelicCatalog.get_random_relics_for_map(int(gen_result.get("preset", {}).get("relic_count", 4)))
+	var is_acropolis: bool = String(gen_result.get("preset", {}).get("topography_type", "")) == "plateau"
 	var relic_angles: Array[float] = [PI * 0.25, -PI * 0.75, PI * 0.75, -PI * 0.25, 0.0, PI]
+	var relic_used: Array[Vector3] = []
 	for idx in range(relics.size()):
 		var r_data: Dictionary = relics[idx]
-		var ang: float = relic_angles[idx % relic_angles.size()] + randf_range(-0.2, 0.2)
-		var dist: float = randf_range(arena_size * 0.18, arena_size * 0.32)
-		var r_pos := Vector3(cos(ang) * dist, 0.0, sin(ang) * dist)
-		if r_pos.distance_to(player_base_pos) > 22.0 and r_pos.distance_to(enemy_base_pos) > 22.0:
+		var r_pos := Vector3.ZERO
+		var placed: bool = false
+		for _try in range(60):
+			var ang: float = relic_angles[idx % relic_angles.size()] + randf_range(-0.35, 0.35)
+			var dist: float = 0.0
+			if is_acropolis:
+				# 60-150m da TC do jogador
+				dist = randf_range(60.0, minf(150.0, arena_size * 0.46))
+			else:
+				dist = randf_range(arena_size * 0.18, arena_size * 0.32)
+			var cand := Vector3(cos(ang) * dist, 0.0, sin(ang) * dist)
+			if cand.distance_to(player_base_pos) <= 22.0 or cand.distance_to(enemy_base_pos) <= 22.0:
+				continue
+			# Constraint "relic vs relic" = 70m (Acropolis)
+			var min_sep: float = 70.0 if is_acropolis else 24.0
+			var ok: bool = true
+			for u in relic_used:
+				if cand.distance_to(u) < min_sep:
+					ok = false
+					break
+			if not ok:
+				continue
+			r_pos = cand
+			placed = true
+			break
+		if placed:
+			relic_used.append(r_pos)
 			_spawn_relic_altar(r_data, r_pos)
 
 	# 4. === BASE DO JOGADOR (Sudoeste) ===
 	var tc: BuildingActor = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
 	spawn_building("barracks", player_base_pos + Vector3(8.5, 0.0, 3.5), true, "player", pantheon_id, 1)
+
+	# 4.1 Torres de rampa (Acropolis original: 6 starting towers por jogador na rampa
+	# do cliff — rmCreateCliffRampConstraint + rmPlaceObjectDefInArea).
+	# No Acropolis, torres defendem a rampa de acesso ao platô.
+	if is_acropolis:
+		_spawn_acropolis_ramp_towers(player_base_pos, "player", pantheon_id)
 
 	var starting_villagers: Array = []
 	for offset in [Vector3(-4.0, 0.0, 4.5), Vector3(0.0, 0.0, 5.5), Vector3(4.0, 0.0, 4.5), Vector3(-2.0, 0.0, 7.0)]:
@@ -209,6 +254,8 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
 	spawn_building("barracks", enemy_base_pos + Vector3(-8.0, 0.0, 4.0), true, "enemy", enemy_pantheon_id, 1)
 	spawn_building("tower", enemy_base_pos + Vector3(-7.5, 0.0, -5.0), true, "enemy", enemy_pantheon_id, 1)
+	if is_acropolis:
+		_spawn_acropolis_ramp_towers(enemy_base_pos, "enemy", enemy_pantheon_id)
 
 	spawn_unit("infantry", enemy_base_pos + Vector3(-5.5, 0.0, 7.0), "enemy", enemy_pantheon_id)
 	spawn_unit("infantry", enemy_base_pos + Vector3(-3.0, 0.0, 8.0), "enemy", enemy_pantheon_id)
@@ -228,9 +275,14 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		if "map_limit" in _camera_rig:
 			var cam_limit: float = float(PantheonCatalog.get_map_size(GameState.active_map_size).get("camera_limit", arena_size * 0.46))
 			_camera_rig.map_limit = cam_limit
+		var target_pos: Vector3 = tc.global_position if is_instance_valid(tc) else player_base_pos
 		if _camera_rig.has_method("focus_on"):
-			var target_pos: Vector3 = tc.global_position if is_instance_valid(tc) else player_base_pos
 			_camera_rig.focus_on(target_pos, true)
+		# Eleva o alvo da camera ate a altura real do terreno (ex: topo do platô
+		# da Cidadela do Olimpo) para que a base nao fique oculta pelo relevo.
+		if _camera_rig.has_method("set_focus_height"):
+			var focus_y: float = BiomeMapGenerator.get_height(target_pos.x, target_pos.z)
+			_camera_rig.set_focus_height(focus_y)
 	if is_instance_valid(tc):
 		GameState.set_selection([tc])
 
@@ -625,6 +677,107 @@ func _spawn_resource(kind: String, pos: Vector3, amount: float, variant: String 
 	return res
 
 
+## Torres de rampa do Acropolis (Cidadela do Olimpo).
+## Original: 6 "Starting tower" por jogador posicionadas NA RAMPA do cliff
+## (rmCreateCliffRampConstraint + rmSetAreaCliffEdge). Defendem o acesso ao platô.
+func _spawn_acropolis_ramp_towers(base_pos: Vector3, faction: String, pantheon_id: String) -> void:
+	# A rampa fica no eixo base -> centro da arena
+	var to_center := Vector3(-base_pos.x, 0.0, -base_pos.z).normalized()
+	if to_center.length_squared() < 0.001:
+		return
+	var perp := Vector3(-to_center.z, 0.0, to_center.x)
+	var ramp_r: float = arena_size * 0.22
+	# 6 torres distribuidas ao longo da rampa, alternando lados
+	for i in range(6):
+		var t: float = 0.18 + 0.13 * float(i)
+		var along: float = ramp_r * t
+		var side: float = 1.0 if (i % 2 == 0) else -1.0
+		var pos: Vector3 = base_pos + to_center * along + perp * (5.0 * side)
+		spawn_building("tower", pos, true, faction, pantheon_id, 1)
+
+
+## Estátua do deus maior (Acropolis original: "statue of major god", 20-28m da TC).
+## Usa o modelo oficial grego (Nemean Lion statue) como representação da divindade.
+func _spawn_major_god_statue(pos: Vector3) -> void:
+	var candidates: Array[String] = [
+		"res://models/civilizations/greek/statue_nemean_lion/statue_nemean_lion_base.glb",
+		"res://models/civilizations/egyptian/cidade/statue_pharaoh/statue_pharaoh_base.glb",
+	]
+	var statue: Node3D = null
+	for path in candidates:
+		if not ResourceLoader.exists(path):
+			continue
+		var packed: PackedScene = ResourceLoader.load(path) as PackedScene
+		if packed == null:
+			continue
+		statue = packed.instantiate() as Node3D
+		if statue != null:
+			break
+	if statue == null:
+		# Fallback: obelisco simples
+		statue = Node3D.new()
+		var ob := CylinderMesh.new()
+		ob.top_radius = 0.55
+		ob.bottom_radius = 0.9
+		ob.height = 4.2
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#d8d0bc")
+		mat.roughness = 0.55
+		var mi := MeshInstance3D.new()
+		mi.mesh = ob
+		mi.material_override = mat
+		mi.position = Vector3(0.0, 2.1, 0.0)
+		statue.add_child(mi)
+	statue.name = "MajorGodStatue"
+	statue.position = Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	_entities_root.add_child(statue)
+
+	# Pequeno halo luminoso para leitura tática
+	var halo := OmniLight3D.new()
+	halo.light_color = Color("#fde68a")
+	halo.light_energy = 1.1
+	halo.omni_range = 7.0
+	halo.position = Vector3(0.0, 4.0, 0.0)
+	statue.add_child(halo)
+
+
+## Assentamento neutro-expandido (Acropolis original: "Settlement" / "med settlement").
+## Permite Colonizacao de assentamentos neutros, como no AoM.
+func _spawn_neutral_settlement(pos: Vector3) -> void:
+	var settlement: Node3D = null
+	var candidates: Array[String] = [
+		"res://models/civilizations/greek/cidade/settlement_level_1/settlement_level_1_base.glb",
+		"res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb",
+	]
+	for path in candidates:
+		if not ResourceLoader.exists(path):
+			continue
+		var packed: PackedScene = ResourceLoader.load(path) as PackedScene
+		if packed == null:
+			continue
+		settlement = packed.instantiate() as Node3D
+		if settlement != null:
+			break
+	if settlement == null:
+		settlement = Node3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 4.2
+		cyl.bottom_radius = 4.8
+		cyl.height = 1.6
+		var mat := StandardMaterial3D.new()
+		mat.albedo_color = Color("#b8ae98")
+		mat.roughness = 0.85
+		var mi := MeshInstance3D.new()
+		mi.mesh = cyl
+		mi.material_override = mat
+		mi.position = Vector3(0.0, 0.8, 0.0)
+		settlement.add_child(mi)
+	settlement.name = "NeutralSettlement"
+	settlement.position = Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	settlement.add_to_group("neutral_settlements")
+	_entities_root.add_child(settlement)
+
+
 func _spawn_relic_altar(relic_data: Dictionary, pos: Vector3) -> Node3D:
 	var altar := Node3D.new()
 	altar.name = "RelicAltar_%s" % relic_data.get("id", "relic")
@@ -678,27 +831,52 @@ func _setup_lighting_and_sky() -> void:
 	_sun_light.rotation_degrees = Vector3(-52.0, 32.0, 0.0)
 	add_child(_sun_light)
 
-	_sky_mat = ProceduralSkyMaterial.new()
-	var sky := Sky.new()
-	sky.sky_material = _sky_mat
+	# Detecta renderer mobile - ProceduralSkyMaterial não funciona bem no mobile renderer
+	var is_mobile: bool = ProjectSettings.get_setting("rendering/rendering_method") == "mobile"
 
-	var env := Environment.new()
-	env.background_mode = Environment.BG_SKY
-	env.sky = sky
-	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	env.tonemap_mode = Environment.TONE_MAPPER_ACES
-	env.fog_enabled = true
-	env.fog_density = 0.0042
+	if is_mobile:
+		# Mobile: usa cor de fundo sólida + fog (sem ProceduralSkyMaterial)
+		_sky_mat = null
+		var env := Environment.new()
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color("#87ceeb")  # Azul céu padrão
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.tonemap_mode = Environment.TONE_MAPPER_ACES
+		env.fog_enabled = true
+		env.fog_density = 0.0042
 
-	_world_env = WorldEnvironment.new()
-	_world_env.name = "WorldEnvironment"
-	_world_env.environment = env
-	add_child(_world_env)
+		_world_env = WorldEnvironment.new()
+		_world_env.name = "WorldEnvironment"
+		_world_env.environment = env
+		add_child(_world_env)
 
-	# Vincula ao OlympusAtmosphereDirector para suporte aos 11 climas épicos
-	var atmos := get_node_or_null("/root/OlympusAtmosphereDirector") as OlympusAtmosphereDirector
-	if atmos != null:
-		atmos.bind_world_nodes(_sun_light, _world_env, _sky_mat)
+		# Vincula ao OlympusAtmosphereDirector (sem sky_mat)
+		var atmos := get_node_or_null("/root/OlympusAtmosphereDirector") as OlympusAtmosphereDirector
+		if atmos != null:
+			atmos.bind_world_nodes(_sun_light, _world_env, null)
+	else:
+		# Desktop/Full: usa ProceduralSkyMaterial completo
+		_sky_mat = ProceduralSkyMaterial.new()
+		var sky := Sky.new()
+		sky.sky_material = _sky_mat
+
+		var env := Environment.new()
+		env.background_mode = Environment.BG_SKY
+		env.sky = sky
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.tonemap_mode = Environment.TONE_MAPPER_ACES
+		env.fog_enabled = true
+		env.fog_density = 0.0042
+
+		_world_env = WorldEnvironment.new()
+		_world_env.name = "WorldEnvironment"
+		_world_env.environment = env
+		add_child(_world_env)
+
+		# Vincula ao OlympusAtmosphereDirector para suporte aos 11 climas épicos
+		var atmos := get_node_or_null("/root/OlympusAtmosphereDirector") as OlympusAtmosphereDirector
+		if atmos != null:
+			atmos.bind_world_nodes(_sun_light, _world_env, _sky_mat)
 
 
 func _apply_day_night_lighting(is_night: bool) -> void:
@@ -709,18 +887,47 @@ func _apply_day_night_lighting(is_night: bool) -> void:
 	if atmos != null:
 		var target_preset := OlympusAtmosphereDirector.AtmospherePreset.NIGHT_TACTICAL if is_night else OlympusAtmosphereDirector.AtmospherePreset.OLYMPUS_GLORY
 		atmos.apply_preset(target_preset, 1.2)
+		# Também atualiza o environment da câmera no mobile
+		var is_mobile: bool = ProjectSettings.get_setting("rendering/rendering_method") == "mobile"
+		if is_mobile and _camera_rig != null and _camera_rig.has_method("get_camera"):
+			var cam: Camera3D = _camera_rig.get_camera()
+			if cam != null and cam.environment != null:
+				var biome: Dictionary = PantheonCatalog.get_biome(GameState.active_biome)
+				if is_night:
+					cam.environment.background_color = Color("#0c1830")
+					cam.environment.ambient_light_color = Color("#5878a8")
+					cam.environment.ambient_light_energy = 0.72
+					cam.environment.fog_light_color = biome["night_sky_horizon"]
+					cam.environment.fog_density = 0.0052
+				else:
+					cam.environment.background_color = biome["day_sky_horizon"]
+					cam.environment.ambient_light_color = Color("#8fb4d8")
+					cam.environment.ambient_light_energy = 0.58
+					cam.environment.fog_light_color = biome["day_fog"]
+					cam.environment.fog_density = 0.0038
 		return
 
 	var env: Environment = _world_env.environment
 	var biome: Dictionary = PantheonCatalog.get_biome(GameState.active_biome)
+	var is_mobile: bool = ProjectSettings.get_setting("rendering/rendering_method") == "mobile"
+
 	if is_night:
 		_sun_light.light_color = Color("#9cc4ff")
 		_sun_light.light_energy = 0.92
 		_sun_light.rotation_degrees = Vector3(-44.0, -28.0, 0.0)
-		_sky_mat.sky_top_color = biome["night_sky_top"]
-		_sky_mat.sky_horizon_color = biome["night_sky_horizon"]
-		_sky_mat.ground_bottom_color = Color("#101b2c")
-		_sky_mat.ground_horizon_color = biome["night_sky_horizon"]
+		if not is_mobile and _sky_mat != null:
+			_sky_mat.sky_top_color = biome["night_sky_top"]
+			_sky_mat.sky_horizon_color = biome["night_sky_horizon"]
+			_sky_mat.ground_bottom_color = Color("#101b2c")
+			_sky_mat.ground_horizon_color = biome["night_sky_horizon"]
+		else:
+			# Mobile: muda cor de fundo do environment
+			env.background_color = Color("#0c1830")
+			# Atualiza também o environment da câmera
+			if _camera_rig != null and _camera_rig.has_method("get_camera"):
+				var cam: Camera3D = _camera_rig.get_camera()
+				if cam != null and cam.environment != null:
+					cam.environment.background_color = Color("#0c1830")
 		env.ambient_light_color = Color("#5878a8")
 		env.ambient_light_energy = 0.72
 		env.fog_light_color = biome["night_sky_horizon"]
@@ -729,13 +936,23 @@ func _apply_day_night_lighting(is_night: bool) -> void:
 		_sun_light.light_color = biome["day_sun"]
 		_sun_light.light_energy = 1.45
 		_sun_light.rotation_degrees = Vector3(-52.0, 32.0, 0.0)
-		_sky_mat.sky_top_color = biome["day_sky_top"]
-		_sky_mat.sky_horizon_color = biome["day_sky_horizon"]
-		_sky_mat.ground_bottom_color = biome["ground_color"]
-		_sky_mat.ground_horizon_color = biome["day_sky_horizon"]
+		if not is_mobile and _sky_mat != null:
+			_sky_mat.sky_top_color = biome["day_sky_top"]
+			_sky_mat.sky_horizon_color = biome["day_sky_horizon"]
+			_sky_mat.ground_bottom_color = biome["ground_color"]
+			_sky_mat.ground_horizon_color = biome["day_sky_horizon"]
+		else:
+			# Mobile: muda cor de fundo do environment
+			env.background_color = biome["day_sky_horizon"]
+			# Atualiza também o environment da câmera
+			if _camera_rig != null and _camera_rig.has_method("get_camera"):
+				var cam: Camera3D = _camera_rig.get_camera()
+				if cam != null and cam.environment != null:
+					cam.environment.background_color = biome["day_sky_horizon"]
 		env.ambient_light_color = Color("#8fb4d8")
 		env.ambient_light_energy = 0.58
 		env.fog_light_color = biome["day_fog"]
+		env.fog_density = 0.0038
 		env.fog_density = 0.0038
 
 
@@ -754,6 +971,60 @@ func _setup_navigation_mesh() -> void:
 		Vector3(-half, 0.0, half),
 	])
 	nav_mesh.add_polygon(PackedInt32Array([0, 1, 2, 3]))
+	_nav_region.navigation_mesh = nav_mesh
+
+
+## Gera navmesh que ACOMPANHA o relevo real do terreno (heightmap).
+## Sem isso, unidades em mapas com platôs/vales (ex: Cidadela do Olimpo) ficam
+## presas no nivel Y=0 do navmesh plano, enquanto o visual do terreno esta elevado.
+## Cada celula do grid vira um poligono apenas se a inclinacao for caminhavel
+## (slope <= max_slope), reproduzindo as "cliff edges" do AoM (rmSetAreaCliffType).
+## max_slope default 0.72 (~36°) aceita as rampas do Acropolis e rejeita
+## apenas penhascos intransponiveis.
+func _setup_navigation_mesh_from_terrain(max_slope: float = 0.72) -> void:
+	if _nav_region == null:
+		_nav_region = NavigationRegion3D.new()
+		_nav_region.name = "NavigationRegion3D"
+		add_child(_nav_region)
+
+	var nav_mesh := NavigationMesh.new()
+	var grid: int = 32
+	var half: float = arena_size * 0.48
+	var step: float = (half * 2.0) / float(grid)
+	var verts := PackedVector3Array()
+	var cell_index: Array[PackedInt32Array] = []
+
+	for gz in range(grid + 1):
+		for gx in range(grid + 1):
+			var wx: float = -half + float(gx) * step
+			var wz: float = -half + float(gz) * step
+			verts.append(Vector3(wx, BiomeMapGenerator.get_height(wx, wz), wz))
+
+	for gz in range(grid):
+		for gx in range(grid):
+			var i00: int = gz * (grid + 1) + gx
+			var i10: int = i00 + 1
+			var i01: int = (gz + 1) * (grid + 1) + gx
+			var i11: int = i01 + 1
+			# Rejeita celulas com inclinacao excessiva (falésias / penhascos)
+			var h00: float = verts[i00].y
+			var h10: float = verts[i10].y
+			var h01: float = verts[i01].y
+			var h11: float = verts[i11].y
+			var max_delta: float = maxf(
+				maxf(absf(h10 - h00), absf(h01 - h00)),
+				maxf(absf(h11 - h10), absf(h11 - h01))
+			)
+			if max_delta / step > max_slope:
+				continue
+			# Rejeita celulas submersas (agua) — unidades terrestres nao nadam
+			if maxf(maxf(h00, h10), maxf(h01, h11)) < BiomeMapGenerator.get_water_level() + 0.05:
+				continue
+			cell_index.append(PackedInt32Array([i00, i10, i11, i01]))
+
+	nav_mesh.vertices = verts
+	for poly in cell_index:
+		nav_mesh.add_polygon(poly)
 	_nav_region.navigation_mesh = nav_mesh
 
 

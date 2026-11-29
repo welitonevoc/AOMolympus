@@ -17,6 +17,7 @@ var _target_yaw: float = 0.0
 
 var _current_distance: float = 24.0
 var _current_yaw: float = 0.0
+var _focus_height_offset: float = 0.0
 
 var _touches: Dictionary = {}
 var _prev_pinch_dist: float = 0.0
@@ -32,6 +33,17 @@ func _ready() -> void:
 	camera.near = 0.3
 	camera.far = 260.0
 	camera.current = true
+	# No mobile renderer, o Environment precisa ser setado diretamente na câmera
+	var is_mobile: bool = ProjectSettings.get_setting("rendering/rendering_method") == "mobile"
+	if is_mobile:
+		var env := Environment.new()
+		env.background_mode = Environment.BG_COLOR
+		env.background_color = Color("#87ceeb")
+		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+		env.tonemap_mode = Environment.TONE_MAPPER_ACES
+		env.fog_enabled = true
+		env.fog_density = 0.0042
+		camera.environment = env
 	add_child(camera)
 	_apply_camera_transform()
 
@@ -101,7 +113,7 @@ func _unhandled_input(event: InputEvent) -> void:
 func focus_on(world_pos: Vector3, snap_immediate: bool = false) -> void:
 	_target_focus = Vector3(
 		clampf(world_pos.x, -map_limit, map_limit),
-		0.0,
+		_focus_height_offset,
 		clampf(world_pos.z, -map_limit, map_limit)
 	)
 	if snap_immediate:
@@ -111,6 +123,20 @@ func focus_on(world_pos: Vector3, snap_immediate: bool = false) -> void:
 
 func get_active_touch_count() -> int:
 	return _touches.size()
+
+
+func get_camera() -> Camera3D:
+	return camera
+
+
+## Ajusta a altura do alvo da camera para acompanhar o relevo do terreno.
+## Sem isso, em mapas com platô (Cidadela do Olimpo) a camera fica abaixo do
+## topo e a base fica escondida pelo relevo.
+func set_focus_height(world_y: float) -> void:
+	_focus_height_offset = clampf(world_y, -4.0, 8.0)
+	_target_focus.y = _focus_height_offset
+	global_position.y = _focus_height_offset
+	_apply_camera_transform()
 
 
 func _reset_two_finger_baseline() -> void:

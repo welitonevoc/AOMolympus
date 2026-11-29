@@ -813,24 +813,68 @@ const TREE_STYLE_BUNDLES: Dictionary = {
 	"pine": ["res://models/civilizations/norse/pine/pine_base.glb"],
 	"pine_snow": ["res://models/civilizations/norse/pine_snow/pine_snow_base.glb", "res://models/civilizations/norse/pine/pine_base.glb"],
 	"dead": ["res://models/civilizations/norse/pine_dead/pine_dead_base.glb", "res://models/civilizations/greek/oak_autumn/oak_autumn_base.glb"],
+	# Novas — derivadas da flora oficial do AoM (world m marsh tree / world t tundra tree)
+	"marsh": ["res://models/civilizations/greek/cypress/cypress_base.glb", "res://models/civilizations/greek/oak_tree/oak_tree_base.glb"],
+	"jungle": ["res://models/civilizations/greek/gaia_forest_tree/gaia_forest_tree_base.glb", "res://models/civilizations/greek/bramble/bramble_base.glb"],
+	"tundra": ["res://models/civilizations/norse/pine_snow/pine_snow_base.glb", "res://models/civilizations/norse/pine/pine_base.glb"],
+}
+
+
+## Alias de fauna: especies sem .glb proprio usam o modelo AoM mais proximo.
+const FAUNA_MODEL_ALIASES: Dictionary = {
+	"baboon": "monkey",
+	"seal": "walrus",
+	"water_buffalo": "cow",
+	"musk_ox": "aurochs",
+	"polar_bear": "bear",
+	"crowned_crane": "hawk",
+	"vulture": "hawk",
+	"hawk": "hawk",
+	"elk": "caribou",
+	"whale": "whale",
+	"orca": "whale",
+	"shark": "fish",
 }
 
 
 ## Fauna oficial AoM extraída de /sdcard/aom/models/models.bar
 static func create_fauna_placeholder(species_id: String) -> Node3D:
 	var glb_path := "res://models/fauna/%s/%s_base.glb" % [species_id, species_id]
-	if ResourceLoader.exists(glb_path):
+	if not ResourceLoader.exists(glb_path):
+		# Tenta alias (modelos officialmente extraidos do AoM)
+		var alias_id: String = String(FAUNA_MODEL_ALIASES.get(species_id, ""))
+		if not alias_id.is_empty():
+			glb_path = "res://models/fauna/%s/%s_base.glb" % [alias_id, alias_id]
+			if not ResourceLoader.exists(glb_path):
+				glb_path = ""
+		# Tenta modelos de civilizacao (ex: sea turtle grego)
+		if glb_path.is_empty():
+			for civ_path in [
+				"res://models/civilizations/greek/sea_turtle/sea_turtle_base.glb",
+			]:
+				if ResourceLoader.exists(civ_path):
+					glb_path = civ_path
+					break
+	if not glb_path.is_empty() and ResourceLoader.exists(glb_path):
 		var inst: Node3D = _try_instantiate_glb(glb_path)
 		if inst != null:
 			_force_opaque_materials(inst)
-			if species_id not in ["fish", "whale"]:
+			if species_id not in ["fish", "whale", "orca", "shark", "seal", "sea_turtle"]:
 				_align_model_to_ground(inst)
-				# Modelos originais AoM (.brg) tem a frente em +Z.
-				# No Godot a frente canonica e -Z (para look_at). Rotacionamos em 180 deg Y:
-				inst.rotate_y(PI)
+				# GLB models from AoM extractor are already oriented with -Z forward (Godot convention)
+				# via GLTFDocument runtime load or editor import. No extra rotation needed.
 			else:
 				inst.position.y = -0.15
-				inst.rotate_y(PI)
+			# Reproduz a animacao original do GLB AoM (morph/vertex animation)
+			var anim_p: AnimationPlayer = inst.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if anim_p != null:
+				var anims: PackedStringArray = anim_p.get_animation_list()
+				if anims.size() > 0:
+					var anim_name: String = anims[0]
+					var anim_res: Animation = anim_p.get_animation(anim_name)
+					if anim_res != null:
+						anim_res.loop_mode = Animation.LOOP_LINEAR
+					anim_p.play(anim_name)
 			return inst
 
 	# Fallback com silhueta dimensional caso a espécie ainda não tenha modelo
@@ -880,7 +924,7 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 			leg.material_override = mat
 			leg.position = Vector3(float(lx) * sc, 0.25 * sc, float(lz) * sc)
 			root.add_child(leg)
-	if species_id in ["fish", "whale"]:
+	if species_id in ["fish", "whale", "orca", "shark", "seal", "sea_turtle"]:
 		root.position.y = 0.0
 	return root
 

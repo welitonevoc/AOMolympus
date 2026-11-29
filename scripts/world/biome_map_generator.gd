@@ -1,4 +1,3 @@
-class_name BiomeMapGenerator
 extends RefCounted
 ## Gerador Cartografico Procedural para Biomas e Mapas Aleatorios do Olympus:
 ## - Mediterraneo (planicies + mar Egeu + oliveiras)
@@ -259,8 +258,8 @@ static func _build_sculpted_terrain_mesh(
 			var wz: float = -half + float(gz) * step
 			var p2 := Vector2(wx, wz)
 
-			# Relevo organico base de colinas e vales
-			var raw_h: float = h_noise.get_noise_2d(wx, wz) * 4.2 + 0.6
+			# Relevo organico base de colinas e vales (inclinacao suave jogavel padrao AoM)
+			var raw_h: float = h_noise.get_noise_2d(wx, wz) * 2.4 + 0.3
 
 			# Elevacao natural nas bordas externas (moldura montanhosa)
 			var edge_dist: float = maxf(absf(wx), absf(wz)) / half
