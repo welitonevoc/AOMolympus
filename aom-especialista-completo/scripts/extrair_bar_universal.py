@@ -3,86 +3,280 @@
 ================================================================================
 EXTRATOR UNIVERSAL DE ARQUIVOS .bar — Age of Mythology (Retold/Voobly)
 ================================================================================
-Suporta todos os 18 arquivos .bar encontrados em /sdcard/aom/:
+Extrator REAL que separa arquivos individuais dentro de cada .bar.
 
-1. l33t + zlib        → data.bar, data2.bar, godpowers.bar, godpowers2.bar
-2. //====             → models.bar, models2.bar, anim.bar, anim2.bar
-3. CM (binário)       → scenarios.bar, scenarios2.bar
-4. RTS3               → textures.bar, textures2.bar
-5. RIFF WAVE          → sounds.bar, sounds2.bar
-6. // game.cfg        → gamesettings.bar, gamesettings2.bar
+FORMATOS SUPORTADOS:
 
-Estratégia:
-  1. Lê o cabeçalho de 24 bytes para identificar o tipo
-  2. Procura por assinaturas conhecidas no arquivo
-  3. Para l33t+zlib: descomprime o payload zlib
-  4. Para outros: extrai o payload cru a partir do offset detectado
-  5. Detecta se o conteúdo contém .xs ou .xml (assinaturas de texto)
+1. l33t + zlib  → data.bar, data2.bar, godpowers.bar, godpowers2.bar,
+                  ppdata.bar, scenarios2.bar
+   Estrutura por entrada:
+     [l33t: 4 bytes][tamanho_descomprimido: 4 bytes LE][78 9c][dados zlib]
+   Cada bloco zlib descomprimido = um arquivo ES XML individual (UTF-16LE).
+
+2. //==          → models.bar, models2.bar, anim.bar, anim2.bin
+   Estrutura: índice binário complexo (requer engenharia reversa adicional).
+   Extração: payload bruto a partir do offset do cabeçalho.
+
+3. RTS3          → textures.bar, textures2.bar
+   Estrutura: formato de textura binário.
+   Extração: payload bruto.
+
+4. RIFF WAVE     → sounds.bar, sounds2.bar
+   Estrutura: áudio WAV empacotado.
+   Extração: payload bruto.
+
+5. CM            → scenarios.bar
+   Estrutura: cenário .scn binário.
+   Extração: payload bruto.
+
+6. // g          → gamesettings.bar, gamesettings2.bar
+   Estrutura: texto de configuração (game.cfg).
+   Extração: texto a partir do offset 32.
 
 Uso:
     python extrair_bar_universal.py arquivo.bar pasta_saida/
+    python extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida/
+
+Após a extração, cada entrada do tipo l33t+zlib é salva como um arquivo
+individual nomeado pelo conteúdo detectado (ex: armybanners.xml, buttonsets.xml).
 ================================================================================
 """
 
 import argparse
 import json
+import os
+import re
 import struct
 import sys
 import zlib
 from pathlib import Path
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Tuple
 
 
 # ---------------------------------------------------------------------------
-# Assinaturas binárias para detecção de tipo de conteúdo
+# Assinaturas para detecção de tipo pelo magic (bytes 28-31)
 # ---------------------------------------------------------------------------
-ASSINATURAS_TIPO = [
-    (b'\x78\x9c', 'zlib_comprimido', 'Dados comprimidos com zlib'),
-    (b'RIFF', 'riff_wave', 'Áudio WAV (RIFF)'),
-    (b'//====', 'granny_model', 'Modelo Granny (.gr2/.grn)'),
-    (b'RTS3', 'rts3_textura', 'Textura RTS3'),
-    (b'CM\x00', 'cenario_scn', 'Cenário .scn binário'),
-    (b'// g', 'config_texto', 'Configuração de texto (.cfg)'),
-]
+MAGIC_INFO: Dict[str, Dict[str, Any]] = {
+    "l33t": {
+        "desc": "Protox/techtree ES XML comprimido (zlib) — múltiplos arquivos individuais",
+        "tipo": "protox_techtree_zlib",
+        "extractor": "extract_l33t_zlib",
+    },
+    "//==": {
+        "desc": "Modelos 3D Granny (.gr2/.grn) ou animações (.lng) — binário complexo",
+        "tipo": "modelos_animacoes_granny",
+        "extractor": "extract_raw_payload",
+    },
+    "CM\x00": {
+        "desc": "Cenário compilado (.scn binário)",
+        "tipo": "cenario_scn",
+        "extractor": "extract_raw_payload",
+    },
+    "RTS3": {
+        "desc": "Textura (formato RTS3)",
+        "tipo": "textura_rts3",
+        "extractor": "extract_raw_payload",
+    },
+    "RIFF": {
+        "desc": "Áudio WAV empacotado",
+        "tipo": "audio_wav_riff",
+        "extractor": "extract_raw_payload",
+    },
+    "// ga": {
+        "desc": "Configuração de texto (game.cfg)",
+        "tipo": "config_texto_cfg",
+        "extractor": "extract_text_config",
+    },
+}
 
-# Assinaturas de texto XS / XML para detecção dentro de binários
-ASSINATURAS_XS_XML = [
-    b'<trigger',
-    b'</trigger>',
-    b'void main',
-    b'trUnitCreate',
-    b'rmDefineClass',
-    b'<?xml',
-    b'<Condition',
-    b'<Effect>',
-    b'trQuestVar',
-    b'kbUnitQuery',
-    b'xAddDatabaseRecord',
-    b'rmPlaceObjectDef',
-    b'trSoundPlay',
-    b'trCameraCut',
-    b'trPlayMovie',
-    b'trLetterBox',
-]
+
+# ---------------------------------------------------------------------------
+# EXTRATOR TIPO 1: l33t + zlib (múltiplos arquivos individuais)
+# ---------------------------------------------------------------------------
+
+def extract_l33t_zlib(data: bytes, pasta_saida: Path, nome_base: str) -> List[Dict[str, Any]]:
+    """
+    Extrai todos os arquivos individuais de um .bar do tipo l33t+zlib.
+
+    Estrutura:
+      Header: 28 bytes (bytes 28-31 = 'l33t')
+      Entradas repetidas:
+        [l33t: 4 bytes][tamanho_descomprimido: 4 bytes LE][78 9c][dados zlib]
+
+    Cada bloco descomprimido = um arquivo ES XML (UTF-16LE).
+    """
+    resultados: List[Dict[str, Any]] = []
+    pos = 28  # Começar após o cabeçalho global
+    entry_num = 0
+
+    while pos < len(data) - 8:
+        # Procurar próximo marcador l33t
+        l33t_pos = data.find(b'l33t', pos)
+        if l33t_pos < 0:
+            break
+
+        # Ler tamanho descomprimido (4 bytes após o l33t)
+        try:
+            size_dec = struct.unpack_from('<I', data, l33t_pos + 4)[0]
+        except struct.error:
+            break
+
+        # Procurar o início dos dados zlib (78 9c) após o l33t + tamanho
+        zlib_start = data.find(b'\x78\x9c', l33t_pos + 8)
+        if zlib_start < 0:
+            # Não encontrou zlib, pular este l33t
+            pos = l33t_pos + 4
+            entry_num += 1
+            continue
+
+        # Descomprimir os dados zlib
+        try:
+            d = zlib.decompressobj()
+            decompressed = d.decompress(data[zlib_start:])
+            consumed = len(data[zlib_start:]) - len(d.unused_data)
+        except zlib.error:
+            pos = l33t_pos + 4
+            entry_num += 1
+            continue
+
+        # Tentar identificar o nome do arquivo a partir do conteúdo descomprimido
+        # Os dados são ES XML em UTF-16LE. Procurar a primeira string significativa.
+        detected_name = _detect_filename_from_content(decompressed, entry_num)
+
+        # Salvar o arquivo descomprimido
+        out_name = f"{detected_name}.xml"
+        out_path = pasta_saida / out_name
+        out_path.write_bytes(decompressed)
+
+        resultados.append({
+            "numero": entry_num,
+            "nome_arquivo": out_name,
+            "l33t_pos": l33t_pos,
+            "zlib_start": zlib_start,
+            "tamanho_comprimido": consumed,
+            "tamanho_descomprimido": len(decompressed),
+            "tamanho_declarado": size_dec,
+            "caminho_saida": str(out_path),
+            "conteudo_tipo": "es_xml_utf16le",
+        })
+
+        # Próxima entrada começa após o final dos dados zlib
+        pos = zlib_start + consumed
+        entry_num += 1
+
+    return resultados
 
 
-def ler_cabecalho_24_bytes(data: bytes) -> Dict[str, Any]:
-    """Interpreta os primeiros 24 bytes do cabeçalho."""
-    if len(data) < 24:
+def _detect_filename_from_content(data: bytes, fallback_num: int) -> str:
+    """
+    Tenta detectar um nome significativo para o arquivo a partir do conteúdo
+    ES XML descomprimido (UTF-16LE).
+    """
+    import re
+
+    # Procurar strings UTF-16LE (caractere ASCII seguido de 0x00)
+    matches = re.finditer(rb'([ -~]\x00){3,}', data[:500])
+    best_name = None
+    best_len = 0
+
+    for m in matches:
+        try:
+            s = m.group().decode('utf-16le', errors='replace').replace('\x00', '').strip()
+            # Filtrar strings que parecem nomes de seções XML/protox
+            if len(s) > best_len and len(s) >= 3:
+                # Ignorar strings genéricas
+                if s.lower() not in ('true', 'false', 'null', 'none', 'yes', 'no'):
+                    best_name = s
+                    best_len = len(s)
+        except Exception:
+            continue
+
+    if best_name:
+        # Sanitizar para uso como nome de arquivo
+        safe = re.sub(r'[^\w\-_]', '_', best_name)
+        return safe[:50] if safe else f"entry_{fallback_num}"
+
+    return f"entry_{fallback_num}"
+
+
+# ---------------------------------------------------------------------------
+# EXTRATOR TIPO 2-6: payload bruto ou texto
+# ---------------------------------------------------------------------------
+
+def extract_raw_payload(data: bytes, pasta_saida: Path, nome_base: str, tipo: str) -> List[Dict[str, Any]]:
+    """Extrai o payload bruto a partir do offset do cabeçalho."""
+    pasta_saida.mkdir(parents=True, exist_ok=True)
+
+    # Tentar usar o offset do cabeçalho (campo 12-15)
+    offset = 28  # fallback: depois do magic
+    if len(data) >= 16:
+        offset_from_header = struct.unpack_from('<I', data, 12)[0]
+        if 0 < offset_from_header < len(data):
+            offset = offset_from_header
+
+    payload = data[offset:]
+    ext = tipo.replace("_", ".")
+    out_name = f"{nome_base}.{ext}"
+    out_path = pasta_saida / out_name
+    out_path.write_bytes(payload)
+
+    return [{
+        "numero": 0,
+        "nome_arquivo": out_name,
+        "offset": offset,
+        "tamanho_arquivo": len(data),
+        "tamanho_payload": len(payload),
+        "caminho_saida": str(out_path),
+        "conteudo_tipo": tipo,
+    }]
+
+
+def extract_text_config(data: bytes, pasta_saida: Path, nome_base: str) -> List[Dict[str, Any]]:
+    """Extrai texto de configuração (game.cfg) a partir do offset 32."""
+    pasta_saida.mkdir(parents=True, exist_ok=True)
+
+    # O texto começa depois do magic "// g" na posição 32
+    offset = 32
+    if len(data) > offset:
+        texto = data[offset:]
+        # Tentar decodificar como UTF-8
+        try:
+            texto_str = texto.decode('utf-8', errors='replace')
+        except Exception:
+            texto_str = texto.decode('latin-1', errors='replace')
+
+        out_name = f"{nome_base}.cfg"
+        out_path = pasta_saida / out_name
+        out_path.write_text(texto_str, encoding='utf-8')
+
+        return [{
+            "numero": 0,
+            "nome_arquivo": out_name,
+            "offset": offset,
+            "tamanho_arquivo": len(data),
+            "tamanho_payload": len(texto),
+            "caminho_saida": str(out_path),
+            "conteudo_tipo": "texto_cfg",
+            "preview": texto_str[:200],
+        }]
+
+    return []
+
+
+# ---------------------------------------------------------------------------
+# LEITURA DE CABEÇALHO
+# ---------------------------------------------------------------------------
+
+def ler_cabecalho(data: bytes) -> Optional[Dict[str, Any]]:
+    """Interpreta os primeiros 32 bytes do cabeçalho de um .bar."""
+    if len(data) < 32:
         return {"erro": "arquivo_muito_pequeno", "tamanho": len(data)}
 
-    # Bytes 0-7: zeros/padding
-    # Bytes 8-11: campo1 (uint32 LE)
     campo1 = struct.unpack_from('<I', data, 8)[0]
-    # Bytes 12-15: campo2 (uint32 LE) - frequentemente offset do payload
-    campo2 = struct.unpack_from('<I', data, 12)[0]
-    # Bytes 16-19: campo3 (uint32 LE)
+    campo2_offset = struct.unpack_from('<I', data, 12)[0]
     campo3 = struct.unpack_from('<I', data, 16)[0]
-    # Bytes 20-23: campo4 (uint32 LE)
     campo4 = struct.unpack_from('<I', data, 20)[0]
-    # Bytes 24-27: versão (uint32 LE, geralmente 8)
     versao = struct.unpack_from('<I', data, 24)[0]
-    # Bytes 28-31: magic (4 bytes ASCII)
     magic_bytes = data[28:32]
 
     try:
@@ -90,7 +284,7 @@ def ler_cabecalho_24_bytes(data: bytes) -> Dict[str, Any]:
     except UnicodeDecodeError:
         magic_str = magic_bytes.hex()
 
-    # Normaliza magic conhecido
+    # Normalizar magic conhecido
     if magic_str.startswith('l33t'):
         magic_norm = 'l33t'
     elif magic_str.startswith('//=='):
@@ -106,262 +300,82 @@ def ler_cabecalho_24_bytes(data: bytes) -> Dict[str, Any]:
     else:
         magic_norm = magic_str
 
+    info = MAGIC_INFO.get(magic_norm, {
+        "desc": f"Formato desconhecido (magic={magic_str})",
+        "tipo": "desconhecido",
+        "extractor": "extract_raw_payload",
+    })
+
     return {
         "campo1": campo1,
-        "campo2_offset": campo2,
+        "campo2_offset": campo2_offset,
         "campo3": campo3,
         "campo4": campo4,
         "versao": versao,
         "magic": magic_str,
         "magic_norm": magic_norm,
         "tamanho_arquivo": len(data),
+        "descricao": info["desc"],
+        "tipo": info["tipo"],
+        "extractor": info["extractor"],
     }
 
 
-def encontrar_assinatura(data: bytes, assinatura: bytes, inicio: int = 0) -> int:
-    """Encontra a primeira ocorrência de uma assinatura a partir de um offset."""
-    idx = data.find(assinatura, inicio)
-    return idx
+# ---------------------------------------------------------------------------
+# EXTRATOR PRINCIPAL
+# ---------------------------------------------------------------------------
 
-
-def extrair_desde_offset(data: bytes, offset: int) -> bytes:
-    """Extrai dados a partir de um offset até o final do arquivo."""
-    if offset < 0 or offset >= len(data):
-        return b""
-    return data[offset:]
-
-
-def detectar_tipo_por_assinatura(data: bytes) -> List[Dict[str, Any]]:
-    """Procura por assinaturas conhecidas em todo o arquivo."""
-    encontrados = []
-    for ass, tipo, desc in ASSINATURAS_TIPO:
-        idx = data.find(ass)
-        if idx >= 0:
-            encontrados.append({
-                "assinatura": ass.decode('ascii', errors='replace'),
-                "tipo": tipo,
-                "descricao": desc,
-                "posicao": idx,
-            })
-    return encontrados
-
-
-def detectar_xs_xml_em_bytes(data: bytes) -> List[str]:
-    """Detecta assinaturas de XS/XML dentro de bytes."""
-    encontradas: List[str] = []
-    for ass in ASSINATURAS_XS_XML:
-        if ass in data:
-            encontradas.append(ass.decode('ascii', errors='replace'))
-    return encontradas
-
-
-def extrair_strings_legiveis(data: bytes, min_len: int = 6, limite: int = 50) -> List[str]:
-    """Extrai strings legíveis (ASCII) de um blob binário."""
-    strings: List[str] = []
-    atual = bytearray()
-    for b in data:
-        if 32 <= b <= 126:
-            atual.append(b)
-        else:
-            if len(atual) >= min_len:
-                try:
-                    strings.append(atual.decode('ascii'))
-                except UnicodeDecodeError:
-                    pass
-            atual = bytearray()
-            if len(strings) >= limite:
-                break
-    if len(atual) >= min_len and len(strings) < limite:
-        try:
-            strings.append(atual.decode('ascii'))
-        except UnicodeDecodeError:
-            pass
-    return strings
-
-
-def tentar_descomprimir_zlib(data: bytes) -> Optional[bytes]:
-    """Tenta descomprimir dados zlib a partir de qualquer posição."""
-    # Procura por header zlib 78 9c
-    idx = data.find(b'\x78\x9c')
-    if idx < 0:
-        return None
-    try:
-        return zlib.decompress(data[idx:])
-    except zlib.error:
-        # Tenta com wbits negativo (raw deflate)
-        try:
-            return zlib.decompress(data[idx:], -15)
-        except zlib.error:
-            return None
-
-
-def inspecionar_bar(caminho: Path, pasta_saida: Path) -> Dict[str, Any]:
-    """Inspeciona e extrai um único arquivo .bar."""
+def extrair_bar(caminho: Path, pasta_saida: Path) -> Dict[str, Any]:
+    """Inspeciona e extrai um único arquivo .bar de verdade."""
     try:
         data = caminho.read_bytes()
     except Exception as e:
         return {"arquivo": str(caminho), "erro": f"nao_pode_ler: {e}"}
 
-    cab = ler_cabecalho_24_bytes(data)
+    cab = ler_cabecalho(data)
 
     resultado: Dict[str, Any] = {
         "arquivo": str(caminho),
         "nome": caminho.name,
         "tamanho_total": cab.get("tamanho_arquivo", 0),
+        "magic": cab.get("magic", ""),
+        "magic_norm": cab.get("magic_norm", ""),
+        "descricao": cab.get("descricao", ""),
+        "tipo": cab.get("tipo", "desconhecido"),
         "cabecalho": cab,
+        "arquivos_extraidos": [],
+        "total_arquivos_extraidos": 0,
     }
 
     if "erro" in cab:
         resultado["erro"] = cab["erro"]
         return resultado
 
-    # Detecta tipo por assinatura binária
-    assinaturas_encontradas = detectar_tipo_por_assinatura(data)
-    resultado["assinaturas_binarias"] = assinaturas_encontradas
+    pasta_saida.mkdir(parents=True, exist_ok=True)
+    nome_base = caminho.stem
 
-    # Determina o tipo principal
-    tipo_principal = "desconhecido"
-    payload_extraido: Optional[bytes] = None
-    offset_payload_usado = None
-    metodo_extracao = "nenhum"
+    extractor_nome = cab.get("extractor", "extract_raw_payload")
 
-    if cab["magic_norm"] == "l33t":
-        # Protox/techtree comprimido com zlib
-        tipo_principal = "protox_techtree_zlib"
-        descomprimido = tentar_descomprimir_zlib(data)
-        if descomprimido is not None:
-            payload_extraido = descomprimido
-            metodo_extracao = "zlib_descomprimido"
-            offset_payload_usado = data.find(b'\x78\x9c')
-        else:
-            # Fallback: extrai a partir do offset do cabeçalho
-            offset = cab["campo2_offset"]
-            if 0 < offset < len(data):
-                payload_extraido = data[offset:]
-                offset_payload_usado = offset
-                metodo_extracao = "offset_cabecalho"
-            else:
-                payload_extraido = data[32:]  # depois do magic l33t
-                offset_payload_usado = 32
-                metodo_extracao = "depois_magic"
-
-    elif cab["magic_norm"] == "//==":
-        tipo_principal = "modelos_animacoes_granny"
-        # Tenta extrair a partir do offset do cabeçalho ou depois do magic
-        offset = cab["campo2_offset"]
-        if 0 < offset < len(data):
-            payload_extraido = data[offset:]
-            offset_payload_usado = offset
-            metodo_extracao = "offset_cabecalho"
-        else:
-            payload_extraido = data[32:]
-            offset_payload_usado = 32
-            metodo_extracao = "depois_magic"
-
-    elif cab["magic_norm"] == "CM":
-        tipo_principal = "cenario_scn_binario"
-        offset = cab["campo2_offset"]
-        if 0 < offset < len(data):
-            payload_extraido = data[offset:]
-            offset_payload_usado = offset
-            metodo_extracao = "offset_cabecalho"
-        else:
-            payload_extraido = data[32:]
-            offset_payload_usado = 32
-            metodo_extracao = "depois_magic"
-
-    elif cab["magic_norm"] == "RTS3":
-        tipo_principal = "textura_rts3"
-        offset = cab["campo2_offset"]
-        if 0 < offset < len(data):
-            payload_extraido = data[offset:]
-            offset_payload_usado = offset
-            metodo_extracao = "offset_cabecalho"
-        else:
-            payload_extraido = data[32:]
-            offset_payload_usado = 32
-            metodo_extracao = "depois_magic"
-
-    elif cab["magic_norm"] == "RIFF":
-        tipo_principal = "audio_wav_riff"
-        offset = cab["campo2_offset"]
-        if 0 < offset < len(data):
-            payload_extraido = data[offset:]
-            offset_payload_usado = offset
-            metodo_extracao = "offset_cabecalho"
-        else:
-            # RIFF começa onde a assinatura é encontrada
-            idx = data.find(b'RIFF')
-            if idx >= 0:
-                payload_extraido = data[idx:]
-                offset_payload_usado = idx
-                metodo_extracao = "assinatura_riff"
-            else:
-                payload_extraido = data[32:]
-                offset_payload_usado = 32
-                metodo_extracao = "depois_magic"
-
-    elif cab["magic_norm"] == "// ga":
-        tipo_principal = "config_texto_cfg"
-        # Texto começa depois do magic
-        payload_extraido = data[32:]
-        offset_payload_usado = 32
-        metodo_extracao = "depois_magic"
-
+    if extractor_nome == "extract_l33t_zlib":
+        arquivos = extract_l33t_zlib(data, pasta_saida, nome_base)
+    elif extractor_nome == "extract_text_config":
+        arquivos = extract_text_config(data, pasta_saida, nome_base)
     else:
-        # Fallback genérico
-        tipo_principal = "desconhecido"
-        offset = cab["campo2_offset"]
-        if 0 < offset < len(data):
-            payload_extraido = data[offset:]
-            offset_payload_usado = offset
-            metodo_extracao = "offset_cabecalho"
-        else:
-            payload_extraido = data[32:]
-            offset_payload_usado = 32
-            metodo_extracao = "apos_cabecalho"
+        arquivos = extract_raw_payload(data, pasta_saida, nome_base, cab.get("tipo", "desconhecido"))
 
-    resultado["tipo_principal"] = tipo_principal
-    resultado["metodo_extracao"] = metodo_extracao
-    resultado["offset_payload_usado"] = offset_payload_usado
-
-    # Salva o payload extraído
-    if payload_extraido is not None and len(payload_extraido) > 0:
-        pasta_saida.mkdir(parents=True, exist_ok=True)
-        nome_base = caminho.stem
-        extensao = tipo_principal.replace("_", ".")
-        arquivo_saida = pasta_saida / f"{nome_base}.{extensao}"
-        arquivo_saida.write_bytes(payload_extraido)
-        resultado["arquivo_extraido"] = str(arquivo_saida)
-        resultado["tamanho_payload_extraido"] = len(payload_extraido)
-
-        # Para dados descomprimidos, tenta detectar XS/XML e strings
-        dados_para_analise = payload_extraido
-        if metodo_extracao == "zlib_descomprimido":
-            resultado["tamanho_descomprimido"] = len(dados_para_analise)
-
-        # Detecta XS/XML
-        assinaturas_xs = detectar_xs_xml_em_bytes(dados_para_analise)
-        if assinaturas_xs:
-            resultado["xs_xml_detectado"] = True
-            resultado["assinaturas_xs_encontradas"] = assinaturas_xs
-        else:
-            resultado["xs_xml_detectado"] = False
-
-        # Extrai strings legíveis
-        resultado["strings_legiveis"] = extrair_strings_legiveis(
-            dados_para_analise, min_len=6, limite=50
-        )
-    else:
-        resultado["xs_xml_detectado"] = False
-        resultado["strings_legiveis"] = []
+    resultado["arquivos_extraidos"] = arquivos
+    resultado["total_arquivos_extraidos"] = len(arquivos)
 
     return resultado
 
 
+# ---------------------------------------------------------------------------
+# LINHA DE COMANDO
+# ---------------------------------------------------------------------------
+
 def main():
     ap = argparse.ArgumentParser(
-        description="Extrator universal de .bar do Age of Mythology (Retold/Voobly)"
+        description="Extrator REAL de .bar do Age of Mythology — separa arquivos individuais"
     )
     ap.add_argument("arquivos", nargs="+", help="Arquivo(s) .bar para extrair")
     ap.add_argument("--output", "-o", default="./bar_extraido",
@@ -381,34 +395,42 @@ def main():
             print(f"Arquivo não encontrado: {arquivo}", file=sys.stderr)
             continue
         print(f"Processando: {caminho.name}")
-        res = inspecionar_bar(caminho, pasta_saida)
+        res = extrair_bar(caminho, pasta_saida)
         resultados.append(res)
 
     # Relatório consolidado
-    xs_encontrado = [r for r in resultados if r.get("xs_xml_detectado")]
+    total_arquivos = sum(r["total_arquivos_extraidos"] for r in resultados)
     relatorio = {
         "total_processados": len(resultados),
-        "xs_xml_encontrado_em": [r["nome"] for r in xs_encontrado],
+        "total_arquivos_extraidos": total_arquivos,
         "por_tipo": {},
         "detalhes": resultados,
     }
 
     for r in resultados:
-        tipo = r.get("tipo_principal", "desconhecido")
+        tipo = r.get("tipo", "desconhecido")
         if tipo not in relatorio["por_tipo"]:
             relatorio["por_tipo"][tipo] = 0
-        relatorio["por_tipo"][tipo] += 1
+        relatorio["por_tipo"][tipo] += r["total_arquivos_extraidos"]
 
     print(f"\n{'='*60}")
-    print("RELATÓRIO DE EXTRAÇÃO .bar")
+    print("RELATÓRIO DE EXTRAÇÃO .bar (EXTRATOS INDIVIDUAIS)")
     print(f"{'='*60}")
-    print(f"Arquivos processados: {relatorio['total_processados']}")
+    print(f"Arquivos .bar processados: {relatorio['total_processados']}")
+    print(f"Total de arquivos internos extraídos: {relatorio['total_arquivos_extraidos']}")
     print(f"\nPor tipo:")
     for tipo, count in relatorio["por_tipo"].items():
-        print(f"  {tipo}: {count}")
-    print(f"\nArquivos com .xs/.xml detectado: {len(relatorio['xs_xml_encontrado_em'])}")
-    for nome in relatorio["xs_xml_encontrado_em"]:
-        print(f"  - {nome}")
+        print(f"  {tipo}: {count} arquivos")
+
+    print(f"\nDetalhes:")
+    for r in resultados:
+        print(f"\n  {r['nome']} ({r['magic_norm']})")
+        print(f"    Tipo: {r['tipo']} — {r['descricao']}")
+        print(f"    Arquivos extraídos: {r['total_arquivos_extraidos']}")
+        for a in r["arquivos_extraidos"][:5]:
+            print(f"      - {a['nome_arquivo']} ({a.get('tamanho_descomprimido', a.get('tamanho_payload', 0))} bytes)")
+        if r["total_arquivos_extraidos"] > 5:
+            print(f"      ... e mais {r['total_arquivos_extraidos'] - 5} arquivos")
 
     if args.json:
         with open(args.json, "w", encoding="utf-8") as f:
@@ -417,48 +439,28 @@ def main():
 
     if args.markdown:
         linhas = [
-            "# Relatório de Extração .bar — Age of Mythology",
+            "# Relatório de Extração .bar — Arquivos Individuais",
             f"",
-            f"Arquivos processados: {relatorio['total_processados']}",
+            f"Arquivos .bar processados: {relatorio['total_processados']}",
+            f"Total de arquivos internos extraídos: {relatorio['total_arquivos_extraidos']}",
             f"",
             f"## Por Tipo",
             f"",
         ]
         for tipo, count in relatorio["por_tipo"].items():
-            linhas.append(f"- {tipo}: {count}")
+            linhas.append(f"- {tipo}: {count} arquivos")
         linhas.append(f"")
-        linhas.append(f"## Arquivos com .xs/.xml detectado")
-        linhas.append(f"")
-        if relatorio["xs_xml_encontrado_em"]:
-            for nome in relatorio["xs_xml_encontrado_em"]:
-                linhas.append(f"- {nome}")
-        else:
-            linhas.append("- Nenhum")
-        linhas.append(f"")
-        linhas.append(f"## Detalhes por Arquivo")
+        linhas.append(f"## Detalhes por Arquivo .bar")
         linhas.append(f"")
         for r in resultados:
             linhas.append(f"### {r['nome']}")
-            linhas.append(f"- Magic: `{r['cabecalho'].get('magic', 'N/A')}` ({r['cabecalho'].get('magic_norm', 'N/A')})")
-            linhas.append(f"- Tipo: {r.get('tipo_principal', 'desconhecido')}")
-            linhas.append(f"- Método: {r.get('metodo_extracao', 'N/A')}")
-            linhas.append(f"- Offset payload: {r.get('offset_payload_usado', 'N/A')}")
-            linhas.append(f"- Tamanho total: {r.get('tamanho_total', 0)} bytes")
-            if "tamanho_payload_extraido" in r:
-                linhas.append(f"- Tamanho payload extraído: {r['tamanho_payload_extraido']} bytes")
-            if "tamanho_descomprimido" in r:
-                linhas.append(f"- Tamanho descomprimido: {r['tamanho_descomprimido']} bytes")
-            linhas.append(f"- .xs/.xml detectado: {'SIM' if r.get('xs_xml_detectado') else 'não'}")
-            if r.get("assinaturas_xs_encontradas"):
-                linhas.append(f"  - Assinaturas: {', '.join(r['assinaturas_xs_encontradas'])}")
-            if r.get("assinaturas_binarias"):
-                linhas.append(f"- Assinaturas binárias encontradas:")
-                for ass in r["assinaturas_binarias"]:
-                    linhas.append(f"  - `{ass['assinatura']}` ({ass['tipo']}) na posição {ass['posicao']}")
-            if r.get("strings_legiveis"):
-                linhas.append(f"- Strings legíveis (primeiras 10):")
-                for s in r["strings_legiveis"][:10]:
-                    linhas.append(f"  - `{s}`")
+            linhas.append(f"- Magic: `{r['magic']}` ({r['magic_norm']})")
+            linhas.append(f"- Tipo: {r.get('tipo', 'desconhecido')}")
+            linhas.append(f"- Descrição: {r.get('descricao', '')}")
+            linhas.append(f"- Arquivos extraídos: {r['total_arquivos_extraidos']}")
+            for a in r["arquivos_extraidos"]:
+                tamanho = a.get('tamanho_descomprimido', a.get('tamanho_payload', 0))
+                linhas.append(f"  - {a['nome_arquivo']} ({tamanho} bytes)")
             linhas.append(f"")
 
         with open(args.markdown, "w", encoding="utf-8") as f:

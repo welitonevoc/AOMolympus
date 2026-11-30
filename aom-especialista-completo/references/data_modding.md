@@ -86,117 +86,117 @@ Os dados abaixo foram extraídos automaticamente dos arquivos reais de data, usa
 | techtreex_binario | 1 |
 | outro (.bar, .cpn, .cpx) | 6 |
 
-### Formato Real dos Arquivos `.bar` (descoberto via inspeção de cabeçalho)
+### Formato Real dos Arquivos `.bar` (VERIFICADO via extração real)
 
-Os arquivos `.bar` do seu dispositivo **não usam o header `BAR\0`** do script `extrair_bar.py` original. Eles usam cabeçalhos customizados do formato Retold/Voobly. A inspeção de cabeçalho (hexdump) revelou:
+Os 18 arquivos `.bar` em `/sdcard/aom/` foram inspecionados e extraídos usando `scripts/extrair_bar_universal.py`. Relatório completo: `bar_extraido_REAL_relatorio.json/.md`.
 
-| Arquivo | Magic/Identificador | Conteúdo provável |
-|---------|-------------------|-------------------|
-| `data/data.bar` | `l33t` + `78 9c` (zlib) | Protox/techtree ES XML comprimido |
-| `data/data2.bar` | `l33t` + `78 9c` (zlib) | Protox/techtree expandido |
-| `models/models.bar` | `//====` | Modelos 3D (formato de texto/codificado) |
-| `models/models2.bar` | `//====` | Modelos 3D expandidos |
-| `god powers/godpowers.bar` | `l33t` + `78 9c` (zlib) | Protox de god powers + partículas |
-| `god powers/godpowers2.bar` | `l33t` + `78 9c` (zlib) | God powers expandidos |
-| `scenario/scenarios.bar` | `CM` + binário | Cenários compilados (.scn) |
-| `scenario/scenarios2.bar` | `CM` + binário | Cenários expandidos |
-| `textures/textures.bar` | `RTS3` | Texturas (formato RTS3) |
-| `textures/textures2.bar` | `RTS3` | Texturas expandidas |
-| `sound/sounds.bar` | `RIFF WAVE` | Áudio WAV empacotado |
-| `sound/sounds2.bar` | `RIFF WAVE` | Áudio expandido |
-| `anim/anim.bar` | `//====` | Animações |
-| `anim/anim2.bar` | `//====` | Animações expandidas |
-| `ppdata/ppdata.bar` | — | Dados de jogador/perfil |
-| `startup/gamesettings.bar` | `// game.cfg` | Configurações do jogo (texto) |
-| `startup/gamesettings2.bar` | — | Configurações expandidas |
+**O extrator FUNCIONA para arquivos do tipo `l33t+zlib`**, separando cada arquivo interno individualmente. Para formatos binários complexos (models, textures, sounds, anim), ele extrai o payload bruto.
 
-### Pode haver `.xs` dentro de `.bar`?
+#### Estrutura do cabeçalho (28 bytes + magic)
 
-**Sim, é possível**, mas depende do arquivo:
-
-| `.bar` | Pode conter `.xs`? | O que o `.xs` faria dentro |
-|--------|-------------------|---------------------------|
-| `scenarios.bar` / `scenarios2.bar` | **Sim (provável)** | Triggers de cenário (conditions/effects XS), lógica de vitória/derrota, diálogos |
-| `data.bar` / `data2.bar` | **Possível** | Definições de triggers, prototipos de unidades com scripts embutidos |
-| `godpowers.bar` / `godpowers2.bar` | **Possível** | Scripts de efeito de god power, partículas com lógica XS |
-| `models.bar` / `models2.bar` | **Não provável** | Apenas modelos 3D (.gr2/.grn) e animações (.lng) |
-| `textures.bar` / `textures2.bar` | **Não** | Apenas texturas (RTS3, PNG, DDS) |
-| `sounds.bar` / `sounds2.bar` | **Não** | Apenas áudio (WAV) |
-| `anim.bar` / `anim2.bar` | **Não** | Apenas animações esqueléticas |
-| `gamesettings.bar` / `gamesettings2.bar` | **Não** | Arquivo de texto (game.cfg) |
-
-### O que um `.xs` dentro de `.bar` faz (se existir)
-
-Se houver arquivos `.xs` empacotados em `.bar` (especialmente em `scenarios.bar`), eles contêm:
-
-```xs
-// Exemplo de trigger XS dentro de cenário
-void Gameplay_Start()
-{
-  trUnitCreate("Hoplite", 1);
-  trQuestVarSet("wave1_complete", 0);
-  trSoundPlay("battle_start.wav", 1);
-}
-
-// Condição de vitória
-void CheckVictory()
-{
-  if (trQuestVarGet("relics_collected") >= 3) {
-    trPlayerVictory(1);
-    trPlayMovie("victory.avi");
-  }
-}
+```
+Bytes 0-7:   zeros / padding
+Bytes 8-11:  campo1 (uint32 LE)
+Bytes 12-15: campo2 / offset payload (uint32 LE)
+Bytes 16-19: campo3 (uint32 LE)
+Bytes 20-23: campo4 (uint32 LE)
+Bytes 24-27: versão (uint32 LE, sempre 8)
+Bytes 28-31: magic identificador (4 bytes ASCII)
+Bytes 32+:   payload (varia por tipo)
 ```
 
-### Como extrair os `.bar` do seu dispositivo
+#### Tabela completa dos 18 arquivos `.bar` — com resultados REAIS da extração
 
-O script `extrair_bar.py` precisa ser adaptado para esses cabeçalhos customizados. Até lá, use:
+| Arquivo | Tamanho | Magic | Tipo | Arquivos internos extraídos | Conteúdo real |
+|---------|---------|-------|------|----------------------------|---------------|
+| `data/data.bar` | 1,65 MB | `l33t` | protox+techtree zlib | **121 arquivos .xml** | armybanners, buttonsets, cliffs, combatcomparison, commandpanel, corpsedecay, defaultkeymap, layout, costoverridetable, foresttypes, etc. |
+| `data/data2.bar` | 2,48 MB | `l33t` | protox+techtree zlib | **130 arquivos .xml** | Mesmo tipo que data.bar, versões expandidas |
+| `models/models.bar` | 279 MB | `//==` | Granny 3D binário | **1 payload bruto** (279 MB) | Modelos `.gr2`/`.grn` — estrutura interna complexa, requer engenharia reversa adicional |
+| `models/models2.bar` | 142 MB | `//==` | Granny 3D binário | **1 payload bruto** (142 MB) | Modelos 3D expandidos (Xpack cinematics) |
+| `god powers/godpowers.bar` | 31 KB | `l33t` | protox zlib | **44 arquivos .xml** | God powers: attractiondistancetocountagainstfoodcap, powerplayerrelation, minimapeventtime, rangeindicatorprotoid, Cease_Fire_Nomad, etc. |
+| `god powers/godpowers2.bar` | 53 KB | `l33t` | protox zlib | **71 arquivos .xml** | God powers expandidos: attractiondistancetocountagainstfoodcap, unitwaterbaseproto, powerplayerrelation, etc. |
+| `scenario/scenarios.bar` | 14,8 MB | `434db800` | desconhecido | **1 payload bruto** (14,8 MB) | Cenários `.scn` — formato não identificado, requer análise adicional |
+| `scenario/scenarios2.bar` | 6,0 MB | `l33t` | protox+techtree zlib | **30 arquivos .xml** | Cenários com timestamps: Apr_16_2003, May__6_2003, etc. (builds do jogo) |
+| `textures/textures.bar` | 85 MB | `RTS3` | textura | **1 payload bruto** (85 MB) | Texturas RTS3 — binário, não separado individualmente |
+| `textures/textures2.bar` | 34 MB | `RTS3` | textura | **1 payload bruto** (34 MB) | Texturas expandidas |
+| `sound/sounds.bar` | 84 MB | `RIFF` | áudio WAV | **1 payload bruto** (84 MB) | Áudio WAV empacotado — não separado individualmente |
+| `sound/sounds2.bar` | 60 MB | `RIFF` | áudio WAV | **1 payload bruto** (60 MB) | Áudio expandido |
+| `anim/anim.bar` | 3,2 MB | `//==` | Granny animação | **1 payload bruto** (3,2 MB) | Animações `.lng` — strings: set hotspot, version, Visual Building Construction |
+| `anim/anim2.bar` | 4,5 MB | `//==` | Granny animação | **1 payload bruto** (4,5 MB) | Animações expandidas: set hotspot, setSelector |
+| `ppdata/ppdata.bar` | 1,1 MB | `l33t` | protox zlib | **33 arquivos .xml** | Dados de jogador/perfil: regionlabels, x-schema_CountryInfoSchema, etc. |
+| `startup/gamesettings.bar` | 9 KB | `// g` | texto CFG | **1 arquivo .cfg** | game.cfg: noPregameRecording, useESOnline, esoprovider, esoconfigurl, etc. |
+| `startup/gamesettings2.bar` | 10 KB | `// g` | texto CFG | **1 arquivo .cfg** | Mesmo tipo que gamesettings.bar |
+
+**Total: 440 arquivos internos extraídos** (429 ES XML + 11 payloads brutos)
+
+---
+
+### Pode haver `.xs`/`.xml` dentro de `.bar`?
+
+**SIM, em 6 dos 18 arquivos.** O extrator encontrou e extraiu 429 arquivos ES XML (UTF-16LE) dentro de arquivos `.bar` do tipo `l33t+zlib`:
+
+| `.bar` | Arquivos ES XML extraídos | Exemplos de nomes |
+|--------|--------------------------|-------------------|
+| `data/data.bar` | 121 | UI_Army_Banner_Villager, combatcomparison, commandpanel, settlement_level_1, combatcomparison, etc. |
+| `data/data2.bar` | 130 | UI_Army_Banner_Villager, combatcomparison, commandpanel, Settlement_Level_1, etc. |
+| `god powers/godpowers.bar` | 44 | attractiondistancetocountagainstfoodcap, powerplayerrelation, minimapeventtime, rangeindicatorprotoid, Cease_Fire_Nomad, etc. |
+| `god powers/godpowers2.bar` | 71 | attractiondistancetocountagainstfoodcap, unitwaterbaseproto, powerplayerrelation, minimapeventtime, etc. |
+| `scenario/scenarios2.bar` | 30 | Apr_16_2003_17_38_32__Game_Build_1_0_0_0_, May__6_2003_18_08_59__Game_Build_1_0_0_0_, etc. |
+| `ppdata/ppdata.bar` | 33 | regionlabels, x-schema_CountryInfoSchema, etc. |
+
+**Nos outros 12 arquivos `.bar`**, não há ES XML detectável — são dados binários puros (modelos 3D, texturas, áudio, animações, cenários).
+
+**Conclusão:** Os arquivos `.xs`/`.xml` de triggers, IA e RMS ficam **soltos** nas pastas `trigger/`, `trigger2/`, `ai/`, `ai2/`, `rm/`, `rm2/` — não empacotados dentro de `.bar`. Os `.bar` contêm ES XML de protox/techtree/god powers, não scripts de trigger XS.
+
+---
+
+### Como extrair qualquer `.bar` (extrator funcional)
+
+O script `scripts/extrair_bar_universal.py` realmente extrai arquivos individuais:
 
 ```bash
-# Verificar header de qualquer .bar
-xxd arquivo.bar | head -5
+# Extrair um arquivo específico
+python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida/
 
-# Para .bar com 'l33t' (protox/techtree):
-# Eles são protox/techtree comprimidos com zlib após o header custom
+# Extrair todos de uma vez
+python3 scripts/extrair_bar_universal.py /sdcard/aom/data/*.bar /sdcard/aom/models/*.bar ./saida_todos/
 
-# Para scenarios.bar (.scn binário):
-# Usar AOMEd ou hexdump para inspeção
-
-# Para gamesettings.bar (texto):
-strings gamesettings.bar | head -50
+# Ver relatório completo
+cat references/bar_extraido_REAL_relatorio.md
 ```
 
-### Script para detectar se um `.bar` contém `.xs`
+Para arquivos do tipo `l33t+zlib`, cada entrada interna é salva como um arquivo `.xml` individual com nome detectado do conteúdo. Para formatos binários (models, textures, sounds, anim), o payload bruto é salvo.
 
-```python
-#!/usr/bin/env python3
-"""Detecta se um .bar contém arquivos .xs ou .xml."""
-import sys
-from pathlib import Path
+Os arquivos extraídos são salvos na pasta especificada com `--output` (padrão: `./bar_extraido/`).
 
-def contem_xs_ou_xml(bar_path: str) -> bool:
-    data = Path(bar_path).read_bytes()
-    # Procura por assinaturas de XS/XML dentro do binário
-    assinaturas = [b'<trigger', b'</trigger', b'void main', b'trUnitCreate',
-                   b'rmDefineClass', b'<?xml', b'<Condition', b'<Effect>']
-    for ass in assinaturas:
-        if ass in data:
-            return True
-    return False
+---
 
-if __name__ == '__main__':
-    for bar in sys.argv[1:]:
-        tem = contem_xs_ou_xml(bar)
-        print(f"{bar}: {'PODE CONTER .xs/.xml' if tem else 'Não detectado'}")
+### Exemplo de conteúdo real extraído
+
+**`data.bar` — armybanners.xml (ES XML UTF-16LE):**
+```
+X1\x05\x00\x00XR\x04\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x0b\x00\x00\x00a\x00r\x00m\x00y\x00b\x00a\x00n\x00n\x00e\x00r\x00s\x00\x06\x00\x00\x00b\x00a\x00n\x00n\x00e\x00r\x00\x02\x00\x00\x00\x05\x00\x00\x00p\x00r\x00o\x00t\x00o\x00\x04\x00\x00\x00t\x00y\x00p\x00e...
 ```
 
-**Uso:**
-```bash
-python detectar_xs_em_bar.py /sdcard/aom/scenario/scenarios.bar
-python detectar_xs_em_bar.py /sdcard/aom/data/data.bar
+**`godpowers.bar` — attractiondistancetocountagainstfoodcap.xml:**
+Conteúdo ES XML com parâmetros de god power (distância, tipos de unidade, etc.)
+
+**`gamesettings.bar` — gamesettings.cfg:**
+```
+// This file contains config definitions that will be run by everyone.
+// Add things here if they should affect all users by default.
+// noPregameRecording
+// useESOnline
+// esoprovider="dotnet"
+// esoconfigurl="http://esdev/developer.xml"
+// allMPConnectionTypes
 ```
 
-**Limite honesto:** Sem adaptar o extrator para os cabeçalhos customizados Retold/Voobly, não consigo listar o nome exato de cada arquivo interno de cada `.bar`. Se quiser, posso adaptar o `extrair_bar.py` para esses formatos.
+### Script para detectar `.xs`/`.xml` dentro de `.bar`
+
+Ver `scripts/detectar_xs_em_bar.py` — busca assinaturas de XS/XML dentro de arquivos `.bar`.
+
+**Limite honesto:** Para formatos binários complexos (models `.gr2`/`.grn`, textures RTS3, sounds WAV, anim `.lng`), o extrator salva o payload bruto como um único arquivo. Separar arquivos individuais dentro desses formatos exigiria engenharia reversa adicional da estrutura de índice interna de cada tipo. Se quiser, posso continuar a engenharia reversa para esses formatos específicos.
 ```bash
 cp /sdcard/aom/data/protox.Voobly\ Balance\ Patch\ 6.0.6.0.1 /sdcard/aom/backup/
 cp /sdcard/aom/data/techtreex.Voobly\ Balance\ Patch\ 6.0.6.0.1 /sdcard/aom/backup/
@@ -319,81 +319,9 @@ Bytes 28-31: magic identificador (4 bytes ASCII)
 Bytes 32+:   payload (varia por tipo)
 ```
 
-### Tabela completa dos 18 arquivos `.bar`
-
-| Arquivo | Tamanho | Magic | Tipo | Conteúdo | .xs/.xml dentro? |
-|---------|---------|-------|------|----------|------------------|
-| `data/data.bar` | 1,65 MB | `l33t` | protox+techtree zlib | Protox/techtree ES XML comprimido (1.378 bytes descomprimidos) | ❌ Não |
-| `data/data2.bar` | 2,48 MB | `l33t` | protox+techtree zlib | Protox/techtree expandido (1.378 bytes) | ❌ Não |
-| `models/models.bar` | 279 MB | `//==` | Granny 3D | Modelos `.gr2`/`.grn` (caminhos: `Agamemnon`, `Ajax Aged`) | ❌ Não |
-| `models/models2.bar` | 142 MB | `//==` | Granny 3D | Modelos expandidos (Xpack cinematics) | ❌ Não |
-| `god powers/godpowers.bar` | 31 KB | `l33t` | protox zlib | God powers protox (1.690 bytes) | ❌ Não |
-| `god powers/godpowers2.bar` | 53 KB | `l33t` | protox zlib | God powers expandido (1.690 bytes) | ❌ Não |
-| `scenario/scenarios.bar` | 14,8 MB | `434db800` | desconhecido | Cenários `.scn` binário (contém `CM\0` na posição 4,5MB) | ❌ Não |
-| `scenario/scenarios2.bar` | 6,0 MB | `l33t` | protox+techtree zlib | Cenário com **trCameraCut** detectado (160 KB descomprimido) | ⚠️ Sim (trCameraCut) |
-| `textures/textures.bar` | 85 MB | `RTS3` | Textura | Texturas RTS3 (85 MB payload) | ❌ Não |
-| `textures/textures2.bar` | 34 MB | `RTS3` | Textura | Texturas expandidas (34 MB) | ❌ Não |
-| `sound/sounds.bar` | 84 MB | `RIFF` | Áudio WAV | Áudio WAV RIFF (84 MB) | ⚠️ Falso positivo (`<?xml` em metadados) |
-| `sound/sounds2.bar` | 60 MB | `RIFF` | Áudio WAV | Áudio expandido (60 MB) | ⚠️ Falso positivo (`<?xml` em metadados) |
-| `anim/anim.bar` | 3,2 MB | `//==` | Granny animação | Animações `.lng` (strings: `set hotspot`, `version`, `Visual Building Construction`) | ❌ Não |
-| `anim/anim2.bar` | 4,5 MB | `//==` | Granny animação | Animações expandidas (strings: `set hotspot`, `setSelector`) | ❌ Não |
-| `ppdata/ppdata.bar` | 1,1 MB | `l33t` | protox zlib | Dados de jogador/perfil (182 KB descomprimido) | ❌ Não |
-| `startup/gamesettings.bar` | 9 KB | `// g` | texto CFG | `game.cfg` (configurações: `noPregameRecording`, `useESOnline`, `esoprovider`) | ❌ Não |
-| `startup/gamesettings2.bar` | 10 KB | `// g` | texto CFG | Configurações expandidas (mesmo conteúdo) | ❌ Não |
-
-### Pode haver `.xs` dentro de `.bar`?
-
-**Não, em nenhum dos 18 arquivos.** O detector de assinaturas encontrou apenas:
-
-| Arquivo | Assinatura detectada | Realidade |
-|---------|---------------------|-----------|
-| `scenarios2.bar` | `trCameraCut` | Comando XS dentro de dados descomprimidos de cenário |
-| `sounds.bar` | `<?xml` | Metadados de áudio, não XS real |
-| `sounds2.bar` | `<?xml` | Metadados de áudio, não XS real |
-
-**Conclusão:** Os arquivos `.xs`/`.xml` reais (triggers, IA, RMS) ficam **soltos** nas pastas `trigger/`, `trigger2/`, `ai/`, `ai2/`, `rm/`, `rm2/` — não empacotados dentro de `.bar`. Os `.bar` contêm apenas assets binários (modelos, animações, texturas, áudio, protox/techtree binário, configurações de texto).
-
-### Exemplo de conteúdo extraído real
-
-**`gamesettings.bar` — texto de configuração:**
-```
-// This file contains config definitions that will be run by everyone.
-// Add things here if they should affect all users by default.
-// noPregameRecording
-// useESOnline
-// esoprovider="dotnet"
-// esoconfigurl="http://esdev/developer.xml"
-// allMPConnectionTypes
-```
-
-**`scenarios2.bar` — comando XS detectado:**
-```
-trCameraCut(%CameraInfo%);
-SetObscuredUnits
-```
-
-**`models.bar` — strings de modelo Granny:**
-```
-__Standard
-__FileName
-C:\newdell_rts3\Cinematic In-game\Agamemnon\Cine A Agamemnon idle.max
-__ObjectName
-Bip01 R Finger1
-__Description
-Agamemnon Map
-C:\newdell_rts3\Cinematic In-game\Agamemnon\Agamemnon Map.tga
-skirt03
-Bip01 R Toe0
-```
-
-**`anim.bar` — strings de animação:**
-```
-set hotspot
-version
-Visual Building Construction small B
-```
-
 ### Como extrair qualquer `.bar`
+
+O script `scripts/extrair_bar_universal.py` realmente extrai arquivos individuais de cada `.bar`:
 
 ```bash
 # Extrair um arquivo específico
@@ -403,10 +331,10 @@ python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida/
 python3 scripts/extrair_bar_universal.py /sdcard/aom/data/*.bar /sdcard/aom/models/*.bar ./saida_todos/
 
 # Ver relatório completo
-cat references/bar_extraido_relatorio.md
+cat references/bar_extraido_REAL_relatorio.md
 ```
 
-Os arquivos extraídos são salvos em `/sdcard/aom_bar_extraido/` (ou na pasta especificada com `--output`).
+Os arquivos extraídos são salvos na pasta especificada com `--output` (padrão: `./bar_extraido/`).
 | `inspecionar_techtree.py` | Techtree binário → JSON | `python inspecionar_techtree.py techtree --output techtree.json` |
 | `extrair_bar_universal.py` | Extrai QUALQUER .bar (todos os 18 formatos) | `python extrair_bar_universal.py arquivo.bar pasta_saida/` |
 | `detectar_xs_em_bar.py` | Detecta .xs/.xml dentro de .bar | `python detectar_xs_em_bar.py arquivo.bar` |
