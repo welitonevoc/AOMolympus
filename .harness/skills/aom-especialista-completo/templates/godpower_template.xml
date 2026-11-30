@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template de God Power Customizado — Age of Mythology
+     Para criar um novo God Power:
+     1. Adicione entry no protox (unittype=GodPower)
+     2. Adicione tech no techtreex (opcional, pré-requisito)
+     3. Adicione assets no godpowers.bar (partículas/animações)
+     4. Registre no typetest.xml se quiser usar em triggers
+     5. Adicione lógica em AOMDefaultAIGodPowers.xs (gpHandler) para IA
+-->
+<GodPowerConfig>
+  <GodPower name="Meu God Power Customizado">
+    
+    <!-- Identificação -->
+    <DisplayNameID>22700</DisplayNameID>   <!-- String ID no languagedll -->
+    <EditorNameID>22700</EditorNameID>
+    <Icon>MeuGP Icon 64</Icon>
+    
+    <!-- Classificação -->
+    <UnitType>GodPower</UnitType>
+    <AllowedAge>2</AllowedAge>             <!-- 1=Archaic, 2=Classical, 3=Heroic, 4=Mythic, 5=Titan -->
+    <AllowedCulture>0</AllowedCulture>     <!-- 0=Greek, 1=Egyptian, 2=Norse, 3=Atlantean, 4=Chinese -->
+    <God>-1</God>                          <!-- -1 = todos os major gods da cultura -->
+    
+    <!-- Custo e recarga -->
+    <RechargeTime>120.0</RechargeTime>     <!-- segundos -->
+    <Cost>
+      <ResourceType>Favor</ResourceType>
+      <Value1>25</Value1>                  <!-- custo em Favor -->
+    </Cost>
+    
+    <!-- Tech pré-requisito (opcional) -->
+    <TechPrereq>-1</TechPrereq>            <!-- -1 = nenhum, disponível na idade -->
+    
+    <!-- Targeting -->
+    <Targeting>Area</Targeting>            <!-- Unit, Area, Global, Line, Vector, Self -->
+    <Range>15.0</Range>                    <!-- alcance em metros (se Unit/Area/Line) -->
+    <Radius>8.0</Radius>                   <!-- raio da área (se Area) -->
+    
+    <!-- Flags -->
+    <Flags>
+      <Flag>GodPower</Flag>
+      <Flag>LogicalTypeGodPower</Flag>
+    </Flags>
+    
+    <!-- Efeito (descrição para documentação) -->
+    <EffectDescription>
+      Descreva aqui o efeito do God Power. Ex: "Chama um raio que causa dano massivo em área."
+    </EffectDescription>
+    
+    <!-- Lógica de IA (opcional) -->
+    <AIUsage>
+      <ShouldUse>shouldUseMyCustomGP</ShouldUse>   <!-- função XS em AOMDefaultAIGodPowers.xs -->
+      <TargetPriority>0.7</TargetPriority>
+    </AIUsage>
+    
+  </GodPower>
+</GodPowerConfig>
