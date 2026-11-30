@@ -40,148 +40,238 @@ Guia completo para extrair, editar, testar e empacotar mods de dados (protox, te
 
 ---
 
-## Dados Reais — Inspeção de `/sdcard/aom/data/`
+## Dados Reais — Inspeção de `/sdcard/aom/data/` e Extração de `.bar`
 
-Os dados abaixo foram extraídos automaticamente dos arquivos reais de data, usando `scripts/inspecionar_tudo.py`. Relatório detalhado: `tudo_inspecao_dados_reais.json/.md`.
+Os dados abaixo foram extraídos automaticamente dos arquivos reais de `/sdcard/aom/data/` usando `scripts/inspecionar_tudo.py` e `scripts/extrair_bar_universal.py`. Relatório detalhado: `tudo_inspecao_dados_reais.json/.md` e `bar_extraido_REAL_relatorio.json/.md`.
 
 ### Estatísticas Reais
 
 | Métrica | Valor |
 |---------|-------|
 | Total de arquivos em `data/` | 20 |
+| Total de arquivos `.bar` | 2 (`data.bar`, `data2.bar`) |
+| Total de arquivos ES XML dentro de `.bar` | 251 |
+| Total de nomes de propriedade ES XML | 278.847 |
+| Total de valores numéricos ES XML | 68.641 |
+| Total de valores string ES XML | 78.636 |
 
-### Arquivos Encontrados em `data/`
+### Arquivos ES XML Extraídos de `data.bar` (121 arquivos)
 
-| Arquivo | Tipo | Tamanho |
-|---------|------|---------|
-| `data.bar` | Archive (assets gerais) | Veja relatório JSON |
-| `data2.bar` | Archive (assets expandidos) | Veja relatório JSON |
-| `protox.Voobly Balance Patch 6.0.6.0.1` | Protox binário (unidades/edifícios stats) | Veja relatório JSON |
-| `techtreex.Voobly Balance Patch 6.0.6.0.1` | Techtree binário (tecnologias) | Veja relatório JSON |
-| `alfheim.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `anatolia.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `dawn.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `default.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `dusk.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `eclipse.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `erebus.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `fimbulwinter.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `ghost lake.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `night.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `olympus.lgt` | Lighting/Terrain | Veja relatório JSON |
-| `prwordlist.xml` | Word list (XML) | Veja relatório JSON |
-| `uimain.xmb` | UI binário | Veja relatório JSON |
-| `xpack campaign.cpx` | Campaign binário | Veja relatório JSON |
-| `learn to play.cpn` | Campaign (.cpn) | Veja relatório JSON |
-| `main campaign.cpn` | Campaign (.cpn) | Veja relatório JSON |
+| Arquivo | Tamanho | Propriedades | Valores Numéricos | Valores String |
+|---------|---------|--------------|-------------------|----------------|
+| `obstructionradiusx.xml` | 1,84 MB | 30.544 | 8.092 | 2.095 |
+| `prereqsnotmetrollover.xml` | 484 KB | 10.246 | 2.960 | 1.603 |
+| `tilebackgroundhoriz_14.xml` | — | 4.957 | 1.453 | 3.830 |
+| `repetition-ok.xml` | — | 4.084 | 384 | 36 |
+| `tilebackgroundhoriz_9.xml` | — | 3.857 | 1.199 | 3.048 |
+| `tilebackgroundhoriz_21.xml` | — | 3.043 | 896 | 2.344 |
+| `blockmoderendering.xml` | — | 2.944 | 73 | 3.120 |
+| `tilebackground.xml` | — | 1.696 | 402 | 1.843 |
+| `formattextusedatareplace.xml` | — | 1.543 | 406 | 1.360 |
+| `tilebackgroundhoriz_17.xml` | — | 706 | 138 | 707 |
+| `allowmultiplebindings.xml` | — | 665 | 12 | 628 |
+| `tilebackgroundhoriz_10.xml` | — | 593 | 100 | 434 |
+| `tilebackgroundhoriz_19.xml` | — | 570 | 194 | 490 |
+| `tilebackgroundhoriz_2.xml` | — | 561 | 131 | 420 |
+| `tilebackgroundhoriz_20.xml` | — | 549 | 170 | 490 |
+| ... e mais 106 arquivos | | | | |
 
-### Tipos de Arquivo Encontrados
+#### Estrutura do Protox (`obstructionradiusx.xml`)
 
-| Tipo | Quantidade |
-|------|------------|
-| light_terrain (.lgt) | 10 |
-| xml | 1 |
-| xmb_binario | 1 |
-| protox_binario | 1 |
-| techtreex_binario | 1 |
-| outro (.bar, .cpn, .cpx) | 6 |
+O arquivo `obstructionradiusx.xml` contém o protox completo com **30.544 propriedades** e **8.092 valores numéricos**. Estrutura de cada entrada de unidade:
 
-### Formato Real dos Arquivos `.bar` (VERIFICADO via extração real)
+| Propriedade | Tipo | Descrição |
+|-------------|------|-----------|
+| `proto` | string | Nome do prototype |
+| `unit` | string | Nome da unidade |
+| `dbid` | int32 | ID único da unidade |
+| `displaynameid` | string | ID de exibição no idioma |
+| `icon` | string | Nome do ícone |
+| `initialhitpoints` | float32 | HP inicial |
+| `maxhitpoints` | float32 | HP máximo |
+| `los` | float32 | Line of Sight (visão) |
+| `portraiticon` | string | Ícone do retrato |
+| `obstructionradiusx` | float32 | Raio de obstrução X |
+| `obstructionradiusz` | float32 | Raio de obstrução Z |
+| `maxvelocity` | float32 | Velocidade máxima |
+| `movementtype` | int32 | Tipo de movimento |
+| `turnrate` | float32 | Taxa de rotação |
+| `bountyfactor` | float32 | Fator de recompensa |
+| `minimapcolor` | int32 | Cor no minimapa |
+| `heightbob` | float32 | Altura de bob |
+| `unittype` | string | Tipo de unidade |
+| `flag` | string | Flags da unidade |
+| `action` | string | Ação padrão |
+| `param` | array | Parâmetros da ação |
+| `deadreplacement` | string | Unidade ao morrer |
+| `initialunitaistance` | float32 | Distância inicial |
+| `ballisticsplashproto` | string | Protótipo de salpicão balístico |
+| `lifespan` | float32 | Tempo de vida |
+| `decay` | float32 | Taxa de decaimento |
+| `trainpoints` | int32 | Pontos de treino |
+| `soundvariant` | int32 | Variante de som |
+| `buildingworkrate` | float32 | Taxa de construção |
+| `allowedheightvariance` | float32 | Variância de altura permitida |
+| `editornameid` | string | ID de nome no editor |
+| `idletimeout` | float32 | Timeout de idle |
+| `unitaitype` | string | Tipo de unidade (Villager/Military/Hero) |
+| `buildpoints` | int32 | Pontos de construção |
+| `resourcedecay` | float32 | Decaimento de recurso |
+| `resourcesubtype` | string | Subtipo de recurso |
+| `armor` | float32 | Armadura |
+| `rollovertextid` | string | ID do texto do mouse-over |
+| `ballisticimpactproto` | string | Protótipo de impacto balístico |
+| `creationfadetime` | float32 | Tempo de fade de criação |
+| `bounty` | float32 | Recompensa ao morrer |
+| `projectileprotounit` | string | Protótipo de projétil |
+| `tech` | array | Techs que afetam esta unidade |
+| `wanderdistance` | float32 | Distância de vagar |
+| `maxcontained` | int32 | Máximo contido (garrison) |
+| `contain` | array | O que pode conter |
+| `initialresource` | float32 | Recurso inicial |
+| `texturepainttype` | string | Tipo de textura de pintura |
+| `texturepaintsubtype` | string | Subtipo de textura de pintura |
+| `formationcategory` | string | Categoria de formação |
 
-Os 18 arquivos `.bar` em `/sdcard/aom/` foram inspecionados e extraídos usando `scripts/extrair_bar_universal.py`. Relatório completo: `bar_extraido_REAL_relatorio.json/.md`.
+**Exemplo de valores numéricos:**
+- HP inicial: 20.0, 10.0, 6.0, 12.0, 18.0, etc.
+- Velocidade: 5.0, 5.6, 6.0, 7.0, 8.0, etc.
+- Linha de visão: 13.0, 14.0, 15.0, 16.0, 17.0, etc.
+- IDs de unidade: 167, 497, 10850, 10852, etc.
 
-**O extrator FUNCIONA para arquivos do tipo `l33t+zlib`**, separando cada arquivo interno individualmente. Para formatos binários complexos (models, textures, sounds, anim), ele extrai o payload bruto.
+#### Estrutura de Dados do Tech Tree (`prereqsnotmetrollover.xml`)
 
-#### Estrutura do cabeçalho (28 bytes + magic)
+O arquivo `prereqsnotmetrollover.xml` contém o tech tree completo com **10.246 propriedades** e **2.960 valores numéricos**. Estrutura de cada entrada de tech:
 
-```
-Bytes 0-7:   zeros / padding
-Bytes 8-11:  campo1 (uint32 LE)
-Bytes 12-15: campo2 / offset payload (uint32 LE)
-Bytes 16-19: campo3 (uint32 LE)
-Bytes 20-23: campo4 (uint32 LE)
-Bytes 24-27: versão (uint32 LE, sempre 8)
-Bytes 28-31: magic identificador (4 bytes ASCII)
-Bytes 32+:   payload (varia por tipo)
-```
+| Propriedade | Tipo | Descrição |
+|-------------|------|-----------|
+| `techtree` | string | Nome do tech tree |
+| `tech` | string | Nome da tecnologia |
+| `dbid` | int32 | ID único da tecnologia |
+| `displaynameid` | string | ID de exibição |
+| `researchpoints` | float32 | Pontos de pesquisa |
+| `status` | byte | Status da tech |
+| `delay` | float32 | Delay de pesquisa |
+| `flag` | array | Flags da tech |
+| `effects` | array | Efeitos da tech |
+| `effect` | object | Efeito individual |
+| `target` | string | Alvo do efeito |
+| `icon` | string | Ícone da tech |
+| `cost` | array | Custo da tech |
+| `rollovertextid` | string | ID do texto do mouse-over |
+| `buttonpos` | array | Posição no botão (row, column, page) |
+| `prereqs` | ref/dbid | Tech pré-requisito |
+| `specificage` | string | Idade específica |
+| `culture` | int32 | Cultura (0=Gregos, 1=Egípcios, 2=Nordicos, 3=Atlantes, 4=Chineses) |
+| `culturename` | string | Nome da cultura |
+| `techstatus` | int32 | Status da tech |
+| `civilization` | string | Civilização |
+| `civname` | string | Nome da civilização |
+| `typecount` | int32 | Contagem de tipos |
+| `exclude` | array | Techs excluídas |
+| `pattern` | string | Padrão de aplicação |
+| `offset` | int32 | Deslocamento |
 
-#### Tabela completa dos 18 arquivos `.bar` — com resultados REAIS da extração
+**Exemplo de valores numéricos:**
+- Custos de tech: comida, madeira, ouro, favor com valores variados
+- Pré-requisitos: cadeia de dependências entre techs
+- IDs de tech: 64, 65, 66, etc.
 
-| Arquivo | Tamanho | Magic | Tipo | Arquivos internos extraídos | Conteúdo real |
-|---------|---------|-------|------|----------------------------|---------------|
-| `data/data.bar` | 1,65 MB | `l33t` | protox+techtree zlib | **121 arquivos .xml** | armybanners, buttonsets, cliffs, combatcomparison, commandpanel, corpsedecay, defaultkeymap, layout, costoverridetable, foresttypes, etc. |
-| `data/data2.bar` | 2,48 MB | `l33t` | protox+techtree zlib | **130 arquivos .xml** | Mesmo tipo que data.bar, versões expandidas |
-| `models/models.bar` | 279 MB | `//==` | Granny 3D binário | **1 payload bruto** (279 MB) | Modelos `.gr2`/`.grn` — estrutura interna complexa, requer engenharia reversa adicional |
-| `models/models2.bar` | 142 MB | `//==` | Granny 3D binário | **1 payload bruto** (142 MB) | Modelos 3D expandidos (Xpack cinematics) |
-| `god powers/godpowers.bar` | 31 KB | `l33t` | protox zlib | **44 arquivos .xml** | God powers: attractiondistancetocountagainstfoodcap, powerplayerrelation, minimapeventtime, rangeindicatorprotoid, Cease_Fire_Nomad, etc. |
-| `god powers/godpowers2.bar` | 53 KB | `l33t` | protox zlib | **71 arquivos .xml** | God powers expandidos: attractiondistancetocountagainstfoodcap, unitwaterbaseproto, powerplayerrelation, etc. |
-| `scenario/scenarios.bar` | 14,8 MB | `434db800` | desconhecido | **1 payload bruto** (14,8 MB) | Cenários `.scn` — formato não identificado, requer análise adicional |
-| `scenario/scenarios2.bar` | 6,0 MB | `l33t` | protox+techtree zlib | **30 arquivos .xml** | Cenários com timestamps: Apr_16_2003, May__6_2003, etc. (builds do jogo) |
-| `textures/textures.bar` | 85 MB | `RTS3` | textura | **1 payload bruto** (85 MB) | Texturas RTS3 — binário, não separado individualmente |
-| `textures/textures2.bar` | 34 MB | `RTS3` | textura | **1 payload bruto** (34 MB) | Texturas expandidas |
-| `sound/sounds.bar` | 84 MB | `RIFF` | áudio WAV | **1 payload bruto** (84 MB) | Áudio WAV empacotado — não separado individualmente |
-| `sound/sounds2.bar` | 60 MB | `RIFF` | áudio WAV | **1 payload bruto** (60 MB) | Áudio expandido |
-| `anim/anim.bar` | 3,2 MB | `//==` | Granny animação | **1 payload bruto** (3,2 MB) | Animações `.lng` — strings: set hotspot, version, Visual Building Construction |
-| `anim/anim2.bar` | 4,5 MB | `//==` | Granny animação | **1 payload bruto** (4,5 MB) | Animações expandidas: set hotspot, setSelector |
-| `ppdata/ppdata.bar` | 1,1 MB | `l33t` | protox zlib | **33 arquivos .xml** | Dados de jogador/perfil: regionlabels, x-schema_CountryInfoSchema, etc. |
-| `startup/gamesettings.bar` | 9 KB | `// g` | texto CFG | **1 arquivo .cfg** | game.cfg: noPregameRecording, useESOnline, esoprovider, esoconfigurl, etc. |
-| `startup/gamesettings2.bar` | 10 KB | `// g` | texto CFG | **1 arquivo .cfg** | Mesmo tipo que gamesettings.bar |
+#### Outros Arquivos ES XML Importantes de `data.bar`
 
-**Total: 440 arquivos internos extraídos** (429 ES XML + 11 payloads brutos)
+| Arquivo | Propriedades | Conteúdo Principal |
+|---------|--------------|-------------------|
+| `combatcomparison.xml` | 7 | Comparação de combate: combatcomparison, techlevel, tech, level |
+| `UI_Army_Banner_Villager.xml` | 16 | Banners de exército: armybanners, banner, proto, type, AbstractVillager, AbstractInfantry, AbstractArcher, LogicalTypeCavalryAndScout, MythUnit, AbstractSiegeWeapon, Huntable, Ship, Hero, AbstractCart, AbstractTradeUnit, Building |
+| `ForestFloorPalm.xml` | 31 | Florestas: foresttypes, forest, protounit, name, iconname, floor, ui\\GForest64, ForestFloorOak, ui\\EForest64, ForestFloorPalm, Palm, ui\\NForest64, ForestFloorPine, Pine, ForestFloorPineSnow, ForestFloorOak |
+| `SkySunset.xml` | 6 | Céus: skies, sky, SkyBlue, SkySunset, SkyStormy, SkyWinter |
+| `This_is_a_villager.xml` | 8 | Descrições de unidades: icondataset, icondata, icon, techname, position |
+| `commandpanel.xml` | — | Painel de comando: layout, gadget, name, type, size1024, background, bevel, closebutton, gadaiprompt |
 
 ---
 
-### Pode haver `.xs`/`.xml` dentro de `.bar`?
+### Arquivos ES XML Extraídos de `data2.bar` (130 arquivos)
 
-**SIM, em 6 dos 18 arquivos.** O extrator encontrou e extraiu 429 arquivos ES XML (UTF-16LE) dentro de arquivos `.bar` do tipo `l33t+zlib`:
+| Arquivo | Tamanho | Propriedades | Valores Numéricos | Valores String |
+|---------|---------|--------------|-------------------|----------------|
+| `obstructionradiusx_2.xml` | — | 45.009 | 10.709 | 2.975 |
+| `obstructionradiusx_1.xml` | — | 45.003 | 10.700 | 2.969 |
+| `obstructionradiusx.xml` | — | 30.516 | 8.094 | 2.095 |
+| `prereqsnotmetrollover_2.xml` | — | 13.992 | 4.035 | 2.266 |
+| `prereqsnotmetrollover_1.xml` | — | 13.894 | 4.015 | 2.246 |
+| `prereqsnotmetrollover.xml` | — | 10.249 | 2.963 | 1.605 |
+| `tilebackgroundhoriz_17.xml` | — | 6.050 | 1.663 | 4.568 |
+| `tilebackgroundhoriz_28.xml` | — | 5.079 | 1.482 | 3.900 |
+| `blockmoderendering.xml` | — | 3.951 | 96 | 4.253 |
+| `tilebackgroundhoriz_11.xml` | — | 3.841 | 1.201 | 3.031 |
+| `tilebackgroundhoriz_24.xml` | — | 3.066 | 908 | 2.365 |
+| `formattextusedatareplace.xml` | — | 1.703 | 451 | 1.464 |
+| `tilebackground.xml` | — | 1.699 | 402 | 1.845 |
+| `tilebackgroundhoriz_4.xml` | — | 816 | 185 | 462 |
+| `allowmultiplebindings.xml` | — | 789 | 12 | 749 |
+| ... e mais 115 arquivos | | | | |
 
-| `.bar` | Arquivos ES XML extraídos | Exemplos de nomes |
-|--------|--------------------------|-------------------|
-| `data/data.bar` | 121 | UI_Army_Banner_Villager, combatcomparison, commandpanel, settlement_level_1, combatcomparison, etc. |
-| `data/data2.bar` | 130 | UI_Army_Banner_Villager, combatcomparison, commandpanel, Settlement_Level_1, etc. |
-| `god powers/godpowers.bar` | 44 | attractiondistancetocountagainstfoodcap, powerplayerrelation, minimapeventtime, rangeindicatorprotoid, Cease_Fire_Nomad, etc. |
-| `god powers/godpowers2.bar` | 71 | attractiondistancetocountagainstfoodcap, unitwaterbaseproto, powerplayerrelation, minimapeventtime, etc. |
-| `scenario/scenarios2.bar` | 30 | Apr_16_2003_17_38_32__Game_Build_1_0_0_0_, May__6_2003_18_08_59__Game_Build_1_0_0_0_, etc. |
-| `ppdata/ppdata.bar` | 33 | regionlabels, x-schema_CountryInfoSchema, etc. |
+#### Exemplos de Valores Extraídos
 
-**Nos outros 12 arquivos `.bar`**, não há ES XML detectável — são dados binários puros (modelos 3D, texturas, áudio, animações, cenários).
+**Protox (obstructionradiusx.xml):**
+- Unidades: aldeão, hoplite, toxotes, hippikon, hetairoi, etc.
+- HP inicial: 20.0, 10.0, 6.0, 12.0, 18.0, etc.
+- Velocidade: 5.0, 5.6, 6.0, 7.0, 8.0, etc.
+- Linha de visão: 13.0, 14.0, 15.0, 16.0, 17.0, etc.
+- IDs de unidade: 167, 497, 10850, 10852, etc.
 
-**Conclusão:** Os arquivos `.xs`/`.xml` de triggers, IA e RMS ficam **soltos** nas pastas `trigger/`, `trigger2/`, `ai/`, `ai2/`, `rm/`, `rm2/` — não empacotados dentro de `.bar`. Os `.bar` contêm ES XML de protox/techtree/god powers, não scripts de trigger XS.
+**Tech Tree (prereqsnotmetrollover.xml):**
+- Eras: Age 1 (Archaic), Age 2 (Classical), Age 3 (Heroic), Age 4 (Mythic), Age 5 (Titan)
+- Culturas: Greek (0), Egyptian (1), Norse (2), Atlantean (3), Chinese (4)
+- Techs: Settlement Level 1, Medium Archers, Heavy Archers, Throwing Axeman, etc.
+- Custos: comida, madeira, ouro, favor com valores variados
+- Pré-requisitos: cadeia de dependências entre techs
+
+#### Modelos de Unidade por Classe
+
+| Classe | Unidades | Propriedades Principais |
+|--------|----------|------------------------|
+| `AbstractVillager` | Aldeão | trainpoints, buildpoints, maxhitpoints, maxvelocity, los |
+| `AbstractInfantry` | Hoplite, Toxotes | maxhitpoints, maxvelocity, los, attack, armor, damage |
+| `AbstractArcher` | Arqueiros | maxhitpoints, maxvelocity, los, attack, range, armor |
+| `AbstractCavalry` | Cavalaria | maxhitpoints, maxvelocity, los, attack, armor |
+| `AbstractSiegeWeapon` | Cerco | maxhitpoints, maxvelocity, los, attack, armor, popcost |
+| `MythUnit` | Mitológicas | maxhitpoints, maxvelocity, los, attack, armor, favorcost |
+| `Hero` | Heróis | maxhitpoints, maxvelocity, los, attack, armor, bountyfactor |
 
 ---
 
-### Como extrair qualquer `.bar` (extrator funcional)
-
-O script `scripts/extrair_bar_universal.py` realmente extrai arquivos individuais:
+### Como Extrair e Analisar os Arquivos ES XML
 
 ```bash
-# Extrair um arquivo específico
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida/
+# Extrair todos os arquivos de um .bar
+python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida_data/
+python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data2.bar ./saida_data2/
 
-# Extrair todos de uma vez
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/*.bar /sdcard/aom/models/*.bar ./saida_todos/
+# Analisar um arquivo ES XML específico
+python3 scripts/analisar_es_xml_final_v2.py ./saida_data/obstructionradiusx.xml
 
-# Ver relatório completo
-cat references/bar_extraido_REAL_relatorio.md
+# Analisar todos os arquivos de uma pasta
+python3 scripts/analisar_es_xml_final_v2.py ./saida_data/ --output relatorio.json --markdown relatorio.md
+
+# Extrair apenas strings legíveis
+python3 scripts/extrair_strings_es_xml.py ./saida_data/ --output strings.json
 ```
 
-Para arquivos do tipo `l33t+zlib`, cada entrada interna é salva como um arquivo `.xml` individual com nome detectado do conteúdo. Para formatos binários (models, textures, sounds, anim), o payload bruto é salvo.
+#### Exemplo de Conteúdo Real Extraído
 
-Os arquivos extraídos são salvos na pasta especificada com `--output` (padrão: `./bar_extraido/`).
-
----
-
-### Exemplo de conteúdo real extraído
-
-**`data.bar` — armybanners.xml (ES XML UTF-16LE):**
+**`data.bar` — `data.bar` — armybanners.xml (ES XML UTF-16LE):**
 ```
 X1\x05\x00\x00XR\x04\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x0b\x00\x00\x00a\x00r\x00m\x00y\x00b\x00a\x00n\x00n\x00e\x00r\x00s\x00\x06\x00\x00\x00b\x00a\x00n\x00n\x00e\x00r\x00\x02\x00\x00\x00\x05\x00\x00\x00p\x00r\x00o\x00t\x00o\x00\x04\x00\x00\x00t\x00y\x00p\x00e...
 ```
 
-**`godpowers.bar` — attractiondistancetocountagainstfoodcap.xml:**
-Conteúdo ES XML com parâmetros de god power (distância, tipos de unidade, etc.)
+**`data.bar` — `obstructionradiusx.xml` (protox de unidades — ES XML UTF-16LE):**
+Propriedades incluem `proto`, `unit`, `dbid`, `displaynameid`, `icon`, `initialhitpoints`, `maxhitpoints`, `los`, `portraiticon`, `obstructionradiusx`, `obstructionradiusz`, `maxvelocity`, `movementtype`, `turnrate`, `bountyfactor`, `minimapcolor`, `heightbob`, `unittype`, `flag`, `action`, `param`, `deadreplacement`, `initialunitaistance`, `ballisticsplashproto`, `lifespan`, `decay`, `trainpoints`, `soundvariant`, `buildingworkrate`, `allowedheightvariance`, `editornameid`, `idletimeout`, `unitaitype`, `buildpoints`, `resourcedecay`, `resourcesubtype`, `armor`, `rollovertextid`, `ballisticimpactproto`, `creationfadetime`, `bounty`, `projectileprotounit`, `tech`, `wanderdistance`, `maxcontained`, `contain`, `initialresource`, `texturepainttype`, `texturepaintsubtype`, `formationcategory`
 
-**`gamesettings.bar` — gamesettings.cfg:**
+**`data2.bar` — `prereqsnotmetrollover.xml` (tech tree — ES XML UTF-16LE):**
+Propriedades incluem `techtree`, `tech`, `dbid`, `displaynameid`, `researchpoints`, `status`, `delay`, `flag`, `effects`, `effect`, `target`, `icon`, `cost`, `rollovertextid`, `buttonpos`, `prereqs`, `specificage`, `culture`, `culturename`, `techstatus`, `civilization`, `civname`, `prereqsnotmetrollovertextid`, `typecount`, `exclude`, `pattern`, `offset`, `version`, `name`, `type`, `amount`, `subtype`, `resource`, `relativity`, `action`, `unittype`, `damagetype`, `resourcetype`, `row`, `column`, `proto`, `culture`, `newname`, `component`, `stat`, `unit`, `count`, `state`, `operator`, `all`, `generator`, `speed`, `radius`, `quantity`, `minradius`, `mute`
+
+**`gamesettings.bar` — `gamesettings.cfg`:**
 ```
 // This file contains config definitions that will be run by everyone.
 // Add things here if they should affect all users by default.
@@ -192,214 +282,78 @@ Conteúdo ES XML com parâmetros de god power (distância, tipos de unidade, etc
 // allMPConnectionTypes
 ```
 
-### Script para detectar `.xs`/`.xml` dentro de `.bar`
+### Script para Detectar `.xs`/`.xml` Dentro de `.bar`
 
 Ver `scripts/detectar_xs_em_bar.py` — busca assinaturas de XS/XML dentro de arquivos `.bar`.
 
-**Limite honesto:** Para formatos binários complexos (models `.gr2`/`.grn`, textures RTS3, sounds WAV, anim `.lng`), o extrator salva o payload bruto como um único arquivo. Separar arquivos individuais dentro desses formatos exigiria engenharia reversa adicional da estrutura de índice interna de cada tipo. Se quiser, posso continuar a engenharia reversa para esses formatos específicos.
-```bash
-cp /sdcard/aom/data/protox.Voobly\ Balance\ Patch\ 6.0.6.0.1 /sdcard/aom/backup/
-cp /sdcard/aom/data/techtreex.Voobly\ Balance\ Patch\ 6.0.6.0.1 /sdcard/aom/backup/
-cp -r /sdcard/aom/trigger /sdcard/aom/backup/
-cp -r /sdcard/aom/rm /sdcard/aom/backup/
-# ... etc
-```
-
-### 2. Extração .bar (Assets Binários)
-```bash
-# Modelos
-python scripts/extrair_bar.py /sdcard/aom/models/models.bar /sdcard/aom/extracted/models/
-
-# God Powers
-python scripts/extrair_bar.py /sdcard/aom/god\ powers/godpowers.bar /sdcard/aom/extracted/godpowers/
-
-# Cenários
-python scripts/extrair_bar.py /sdcard/aom/scenario/scenarios.bar /sdcard/aom/extracted/scenarios/
-
-# Data geral
-python scripts/extrair_bar.py /sdcard/aom/data/data.bar /sdcard/aom/extracted/data/
-```
-
-### 3. Inspeção Protox/Techtree (Binário → JSON)
-```bash
-# Protox
-python scripts/inspecionar_protox.py /sdcard/aom/data/protox.Voobly\ Balance\ Patch\ 6.0.6.0.1 \
-  --output /sdcard/aom/mod_work/protox.json --format json
-
-# Techtree
-python scripts/inspecionar_techtree.py /sdcard/aom/data/techtreex.Voobly\ Balance\ Patch\ 6.0.6.0.1 \
-  --output /sdcard/aom/mod_work/techtree.json --format json
-```
-
-### 4. Edição (JSON → JSON modificado)
-```bash
-# Exemplo: Aumentar HP do Hoplite
-jq '.[] | select(.dbid==497) | .maxhitpoints=140' /sdcard/aom/mod_work/protox.json > hoplite_patch.json
-
-# Exemplo: Reduzir custo de tech
-jq '.[] | select(.displaynameid==19556) | .cost[0].value1=80' /sdcard/aom/mod_work/techtree.json > tech_patch.json
-```
-
-### 5. Validação
-```bash
-# Protox
-python scripts/validar_protox.py /sdcard/aom/mod_work/protox.json --schema
-
-# Techtree
-python scripts/validar_techtree.py /sdcard/aom/mod_work/techtree.json --check-refs
-
-# Triggers
-python scripts/validar_trigger.py /sdcard/aom/mod_work/meus_triggers.xml --check-refs
-
-# RMS
-python scripts/validar_rms.py /sdcard/aom/mod_work/meu_mapa.xs --check-balance
-
-# IA
-python scripts/validar_ai.py /sdcard/aom/mod_work/minha_ia.xs --check-queries
-```
-
-### 6. Repack (JSON → Binário)
-**Nota:** Repack binário (protox/techtree) requer ferramenta externa (AOMEd ou custom packer).
-```bash
-# Via AOMEd (GUI):
-# 1. Abra AOMEd
-# 2. File → Load Protox → selecione original
-# 3. Edite valores
-# 4. File → Save Protox → novo arquivo
-
-# Via script (se disponível):
-python scripts/repack_protox.py /sdcard/aom/mod_work/protox.json /sdcard/aom/mod_output/protox.Voobly\ Balance\ Patch\ 6.0.6.0.1.mod
-```
-
-### 7. Teste no Jogo
-```bash
-# 1. Substitua arquivos na instalação (backup primeiro!)
-cp /sdcard/aom/mod_output/protox.Voobly\ Balance\ Patch\ 6.0.6.0.1.mod /sdcard/aom/data/protox.Voobly\ Balance\ Patch\ 6.0.6.0.1
-
-# 2. Inicie AoM (EE/Retold)
-# 3. Teste: Single Player → Skirmish → escolha civ modificada
-# 4. Verifique: stats no jogo, tech tree, AI behavior
-```
-
-### 8. Versionamento & Changelog
-```markdown
-# CHANGELOG.md
-## v1.0.0 - 2024-01-15
-### Protox
-- Hoplite (dbid 497): HP 110 → 140 (+27%)
-- Villager (dbid 167): carry capacity 10 → 15
-
-### Techtree
-- Hoplite Upgrade (displaynameid 19556): Food cost 100 → 80, Gold 50 → 40
-
-### Triggers
-- Novo condition "Relic Captured" (ID 22600)
-- Novo effect "Grant God Power" (ID 22610)
-
-### RMS
-- Novo mapa "Duel 1v1 Balanced" (duel_balanced.xs)
-```
+**Limite Honesto:** Para formatos binários complexos (models `.gr2`/`.grn`, textures RTS3, sounds WAV, anim `.lng`), o extrator salva o payload bruto como um único arquivo. Separar arquivos individuais dentro desses formatos exigiria engenharia reversa adicional da estrutura de índice interna de cada tipo. Se quiser, posso continuar a engenharia reversa para esses formatos específicos.
 
 ---
 
-## Formato Real dos Arquivos `.bar` (descoberto via inspeção de cabeçalho + extração real)
+## Scripts Necessários para Trabalhar com `.bar` e ES XML
 
-Os 18 arquivos `.bar` em `/sdcard/aom/` foram inspecionados byte a byte usando `scripts/extrair_bar_universal.py`. Relatório completo: `bar_extraido_relatorio.json/.md`.
-
-### Estrutura do cabeçalho (28 bytes + magic)
-
-```
-Bytes 0-7:   zeros / padding
-Bytes 8-11:  campo1 (checksum ou tamanho)
-Bytes 12-15: offset do payload (uint32 LE)
-Bytes 16-19: campo3 (uint32 LE)
-Bytes 20-23: campo4 (uint32 LE)
-Bytes 24-27: versão (uint32 LE, sempre 8)
-Bytes 28-31: magic identificador (4 bytes ASCII)
-Bytes 32+:   payload (varia por tipo)
-```
-
-### Como extrair qualquer `.bar`
-
-O script `scripts/extrair_bar_universal.py` realmente extrai arquivos individuais de cada `.bar`:
-
-```bash
-# Extrair um arquivo específico
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida/
-
-# Extrair todos de uma vez
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/*.bar /sdcard/aom/models/*.bar ./saida_todos/
-
-# Ver relatório completo
-cat references/bar_extraido_REAL_relatorio.md
-```
-
-Os arquivos extraídos são salvos na pasta especificada com `--output` (padrão: `./bar_extraido/`).
-| `inspecionar_techtree.py` | Techtree binário → JSON | `python inspecionar_techtree.py techtree --output techtree.json` |
+| Script | Função | Uso |
+|--------|--------|-----|
 | `extrair_bar_universal.py` | Extrai QUALQUER .bar (todos os 18 formatos) | `python extrair_bar_universal.py arquivo.bar pasta_saida/` |
 | `detectar_xs_em_bar.py` | Detecta .xs/.xml dentro de .bar | `python detectar_xs_em_bar.py arquivo.bar` |
-| `validar_trigger.py` | Valida XML/XS triggers | `python validar_trigger.py triggers.xml --check-refs` |
-| `validar_rms.py` | Valida .xs/.xml RMS | `python validar_rms.py mapa.xs --check-balance` |
-| `validar_ai.py` | Valida scripts IA | `python validar_ai.py ia.xs --check-queries` |
-| `converter_xs.py` | XS ↔ JSON/TS | `python converter_xs.py script.xs --output script.json` |
-| `gerar_documentacao.py` | Varre /sdcard/aom → MD | `python gerar_documentacao.py --output references/` |
-| `auditar_balance.py` | Compara stats entre civs | `python auditar_balance.py protox.json --civ Greek` |
+| `analisar_es_xml_final_v2.py` | Analisa ES XML: propriedades, valores | `python analisar_es_xml_final_v2.py arquivo.xml` |
+| `parser_es_xml.py` a `parser_es_xml_v4.py` | Parsers ES XML progressivos | `python parser_es_xml_v4.py arquivo.xml` |
+| `extrair_strings_es_xml.py` | Extrai strings UTF-16LE | `python extrair_strings_es_xml.py arquivo.xml` |
+
+---
+
+## Scripts Necessários para Trabalhar com Protox e TechTree
+
+| Script | Função | Uso |
+|--------|--------|-----|
+| `inspecionar_protox.py` | Protox binário → JSON | `python inspecionar_protox.py arquivo --output protox.json` |
+| `inspecionar_techtree.py` | Techtree binário → JSON | `python inspecionar_techtree.py arquivo --output techtree.json` |
+| `validar_protox.py` | Valida protox JSON | `python validar_protox.py protox.json --schema` |
+| `validar_techtree.py` | Valida techtreex JSON | `python validar_techtree.py techtree.json --check-refs` |
 | `diff_mods.py` | Diff protox/techtree (base vs mod) | `python diff_mods.py base.json mod.json --output diff.md` |
+| `auditar_balance.py` | Compara stats entre civs | `python auditar_balance.py protox.json --civ Greek` |
 
 ---
 
-## Convenções de Versionamento
+## Exemplos de Comandos Práticos
 
+### Extrair e Analisar Protox do data.bar:
+
+```bash
+# Extrair todos os arquivos do data.bar
+python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida_data/
+
+# Analisar protox (obstructionradiusx.xml)
+python3 scripts/analisar_es_xml_final_v2.py ./saida_data/obstructionradiusx.xml
+
+# Gerar relatório completo
+python3 scripts/analisar_es_xml_final_v2.py ./saida_data/ --output relatorio_protox.json --markdown relatorio_protox.md
 ```
-Formato: <BasePatch>_<ModName>_v<Major>.<Minor>.<Patch>
-Exemplo: Voobly_6.0.6.0.1_BalancePlus_v1.2.0
 
-Git tags: v1.2.0, v1.2.1-hotfix
-Branch: main (stable), develop (WIP), feature/nova-unidade
+### Extrair e Analisar TechTree do data2.bar:
+
+```bash
+# Extrair todos os arquivos do data2.bar
+python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data2.bar ./saida_data2/
+
+# Analisar tech tree (prereqsnotmetrollover.xml)
+python3 scripts/analisar_es_xml_final_v2.py ./saida_data2/prereqsnotmetrollover.xml
+
+# Gerar relatório completo
+python3 scripts/analisar_es_xml_final_v2.py ./saida_data2/ --output relatorio_techtree.json --markdown relatorio_techtree.md
 ```
 
 ---
 
-## Testes Automatizados (Checklist)
+## Regras de Ouro para Modding de Data
 
-### Unit Tests (Protox)
-- [ ] Todos dbids únicos
-- [ ] displaynameid existe no languagedll
-- [ ] HP > 0 para unidades vivas
-- [ ] Cost ≥ 0 para todas resources
-- [ ] PopulationCount ≥ 0
-- [ ] AllowedCulture válido (0-4)
-- [ ] AllowedAge válido (1-5)
-- [ ] Armor values 0.0-1.0 (percent) ou >0 (absoluto)
-
-### Integration Tests (Jogo)
-- [ ] Jogo inicia sem crash
-- [ ] Tech tree carrega sem erros
-- [ ] IA joga sem travar (10 min simulação)
-- [ ] Multiplayer 2v2 sincroniza (sem dessync)
-- [ ] Campanha carrega cenários modificados
-- [ ] RMS gera mapas válidos (10 gerações)
-
-### Balance Tests
-- [ ] Stats dentro de ranges históricos (HP, atk, speed)
-- [ ] Custos proporcionais ao poder (HP*Attack / Cost ratio)
-- [ ] Contrapesos funcionam (cavalaria vs lança, arco vs infantaria)
-- [ ] God Powers não quebram jogo (teste cada GP)
-
----
-
-## Armadilhas Comuns
-
-| Problema | Causa | Solução |
-|----------|-------|---------|
-| Jogo crasha ao iniciar | Protox corrompido (dbid duplicado, field inválido) | Valide JSON antes de repack |
-| Tech não aparece | displaynameid errado / tech pré-req circular | Verifique IDs no languagedll / grafo de pré-reqs |
-| IA não treina unidade | `train` array vazio / `unitaitype` errado | Preencha `train` com dbids; `unitaitype` = Villager/Military/Hero |
-| RMS não gera mapa | Constraint impossível / ObjectDef sem items | Valide constraints; minDist ≤ maxDist |
-| Trigger não dispara | Condition ID errado / Expression sintaxe XS | Use IDs do typetest.xml; teste Expression isolado |
-| Dessync Multiplayer | `trChatSendSpoofed` / `rmRand()` / `trTime()` em trigger crítico | Use apenas triggers determinísticos; sync via QuestVars |
-| Modelo invisível | .gr2 sem skeleton / socket errado | Verifique rig Mixamo; socket no osso correto |
-| Animação não toca | Nome do clip não match `applyToolVisibility` | Nomes: `wood`/`machadinha`=axe, `gold`/`picareta`=pickaxe, etc. |
+1. **SEMPRE faça backup** antes de modificar qualquer arquivo .bar ou .xmb.
+2. **Nunca edite arquivos .bar/binários diretamente** — sempre extraia, edite o JSON/XML e repack se necessário.
+3. **dbids devem ser únicos** — nunca reutilize IDs de unidades/techs existentes.
+4. **displaynameid deve existir no languagedll** — senão o jogo mostrará o ID numérico.
+5. **Pré-requisitos de tech devem formar um DAG** — não crie ciclos.
+6. **unitaitype deve ser válido** — Villager/Military/Hero para unidades treináveis.
+7. **Não modifique arquivos .bar diretamente** — sempre use extração → edição → repack.
 
 ---
 
