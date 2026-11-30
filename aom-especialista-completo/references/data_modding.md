@@ -183,7 +183,7 @@ O arquivo `prereqsnotmetrollover.xml` contém o tech tree completo com **10.246 
 |---------|--------------|-------------------|
 | `combatcomparison.xml` | 7 | Comparação de combate: combatcomparison, techlevel, tech, level |
 | `UI_Army_Banner_Villager.xml` | 16 | Banners de exército: armybanners, banner, proto, type, AbstractVillager, AbstractInfantry, AbstractArcher, LogicalTypeCavalryAndScout, MythUnit, AbstractSiegeWeapon, Huntable, Ship, Hero, AbstractCart, AbstractTradeUnit, Building |
-| `ForestFloorPalm.xml` | 31 | Florestas: foresttypes, forest, protounit, name, iconname, floor, ui\\GForest64, ForestFloorOak, ui\\EForest64, ForestFloorPalm, Palm, ui\\NForest64, ForestFloorPine, Pine, ForestFloorPineSnow, ForestFloorOak |
+| `ForestFloorPalm.xml` | 31 | Florestas: foresttypes, forest, protounit, name, iconname, floor, ui\GForest64, ForestFloorOak, ui\EForest64, ForestFloorPalm, Palm, ui\\NForest64, ForestFloorPine, Pine, ForestFloorPineSnow, ForestFloorOak |
 | `SkySunset.xml` | 6 | Céus: skies, sky, SkyBlue, SkySunset, SkyStormy, SkyWinter |
 | `This_is_a_villager.xml` | 8 | Descrições de unidades: icondataset, icondata, icon, techname, position |
 | `commandpanel.xml` | — | Painel de comando: layout, gadget, name, type, size1024, background, bevel, closebutton, gadaiprompt |
@@ -241,7 +241,7 @@ O arquivo `prereqsnotmetrollover.xml` contém o tech tree completo com **10.246 
 
 ---
 
-### Arquivos Extraídos de `gamesettings.bar` e `gamesettings2.bar` (2 arquivos .cfg)
+### Arquivos Extraídos de `gamesettings.bar` e `gamesettings2.bar` (2 arquivos `.cfg`)
 
 Os dois arquivos `.bar` contêm arquivos de configuração de texto do jogo (`game.cfg`). Não são ES XML, mas arquivos de texto puro.
 
@@ -392,3 +392,30 @@ countryinfo
 ```
 
 ---
+
+### Arquivos de Texturas Extraídas de `.bar` (2 arquivos)
+
+Os seguintes arquivos `.bar` contêm texturas no formato RTS3 (Real-Time Strategy 3), usado pelo Age of Mythology para texturas de modelos, animações e outros elementos visuais.
+
+| Arquivo | Tamanho | Tipo | Conteúdo |
+|---------|---------|------|----------|
+| `textures/textures.bar` | 85 MB | `RTS3` | 1 textura extraída (84 MB) |
+| `textures/textures2.bar` | 34 MB | `RTS3` | 2 texturas extraídas (34 MB) |
+
+**Total:** 2 arquivos `.bar`, 4 texturas extraídas (85 MB + 34 MB)
+
+**Formato RTS3 (Real-Time Strategy 3):**
+Formato de textura nativo do Age of Mythology. Cada textura contém:
+- Cabeçalho: `RTS3` (4 bytes)
+- Cabeçalho: tamanho do bloco, largura, altura, formato
+- Dados da textura crua
+
+**Exemplo de conteúdo extraído de `textures.bar`:**
+- `textura_0000.rts3` — 84 MB — Textura grande (texto/imagem grande)
+- `textura_0001.rts3` — 1.29 MB — Textura pequena (ícone, ícone de unidade, edifício, etc.)
+
+**Exemplo de conteúdo extraído de `textures2.bar`:**
+- `textura_0000.rts3` — 17.1 MB — Textura pequena (ícone, ícone de construção, etc.)
+- `textura_0001.rts3` — 12.9 MB — Textura média (textura de edifício grande, mapa de textura, etc.)
+
+**Nota:** Para extrair texturas individuais dentro de cada `.bar`, o extrato `extrair_texturas_bar.py` consegue identificar e extrair cada textura como um arquivo `.rts3` separado.
