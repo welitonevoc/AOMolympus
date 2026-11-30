@@ -241,37 +241,16 @@ O arquivo `prereqsnotmetrollover.xml` contém o tech tree completo com **10.246 
 
 ---
 
-### Como Extrair e Analisar os Arquivos ES XML
+### Arquivos Extraídos de `gamesettings.bar` e `gamesettings2.bar` (2 arquivos .cfg)
 
-```bash
-# Extrair todos os arquivos de um .bar
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida_data/
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data2.bar ./saida_data2/
+Os dois arquivos `.bar` contêm arquivos de configuração de texto do jogo (`game.cfg`). Não são ES XML, mas arquivos de texto puro.
 
-# Analisar um arquivo ES XML específico
-python3 scripts/analisar_es_xml_final_v2.py ./saida_data/obstructionradiusx.xml
+| Arquivo | Tamanho | Conteúdo |
+|---------|---------|----------|
+| `gamesettings.bar` | 9 KB | `gamesettings.cfg` (9.391 bytes) |
+| `gamesettings2.bar` | 10 KB | `gamesettings2.cfg` (10.759 bytes) |
 
-# Analisar todos os arquivos de uma pasta
-python3 scripts/analisar_es_xml_final_v2.py ./saida_data/ --output relatorio.json --markdown relatorio.md
-
-# Extrair apenas strings legíveis
-python3 scripts/extrair_strings_es_xml.py ./saida_data/ --output strings.json
-```
-
-#### Exemplo de Conteúdo Real Extraído
-
-**`data.bar` — `data.bar` — armybanners.xml (ES XML UTF-16LE):**
-```
-X1\x05\x00\x00XR\x04\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x0b\x00\x00\x00a\x00r\x00m\x00y\x00b\x00a\x00n\x00n\x00e\x00r\x00s\x00\x06\x00\x00\x00b\x00a\x00n\x00n\x00e\x00r\x00\x02\x00\x00\x00\x05\x00\x00\x00p\x00r\x00o\x00t\x00o\x00\x04\x00\x00\x00t\x00y\x00p\x00e...
-```
-
-**`data.bar` — `obstructionradiusx.xml` (protox de unidades — ES XML UTF-16LE):**
-Propriedades incluem `proto`, `unit`, `dbid`, `displaynameid`, `icon`, `initialhitpoints`, `maxhitpoints`, `los`, `portraiticon`, `obstructionradiusx`, `obstructionradiusz`, `maxvelocity`, `movementtype`, `turnrate`, `bountyfactor`, `minimapcolor`, `heightbob`, `unittype`, `flag`, `action`, `param`, `deadreplacement`, `initialunitaistance`, `ballisticsplashproto`, `lifespan`, `decay`, `trainpoints`, `soundvariant`, `buildingworkrate`, `allowedheightvariance`, `editornameid`, `idletimeout`, `unitaitype`, `buildpoints`, `resourcedecay`, `resourcesubtype`, `armor`, `rollovertextid`, `ballisticimpactproto`, `creationfadetime`, `bounty`, `projectileprotounit`, `tech`, `wanderdistance`, `maxcontained`, `contain`, `initialresource`, `texturepainttype`, `texturepaintsubtype`, `formationcategory`
-
-**`data2.bar` — `prereqsnotmetrollover.xml` (tech tree — ES XML UTF-16LE):**
-Propriedades incluem `techtree`, `tech`, `dbid`, `displaynameid`, `researchpoints`, `status`, `delay`, `flag`, `effects`, `effect`, `target`, `icon`, `cost`, `rollovertextid`, `buttonpos`, `prereqs`, `specificage`, `culture`, `culturename`, `techstatus`, `civilization`, `civname`, `prereqsnotmetrollovertextid`, `typecount`, `exclude`, `pattern`, `offset`, `version`, `name`, `type`, `amount`, `subtype`, `resource`, `relativity`, `action`, `unittype`, `damagetype`, `resourcetype`, `row`, `column`, `proto`, `culture`, `newname`, `component`, `stat`, `unit`, `count`, `state`, `operator`, `all`, `generator`, `speed`, `radius`, `quantity`, `minradius`, `mute`
-
-**`gamesettings.bar` — `gamesettings.cfg`:**
+**Conteúdo do `gamesettings.cfg`:**
 ```
 // This file contains config definitions that will be run by everyone.
 // Add things here if they should affect all users by default.
@@ -280,7 +259,60 @@ Propriedades incluem `techtree`, `tech`, `dbid`, `displaynameid`, `researchpoint
 // esoprovider="dotnet"
 // esoconfigurl="http://esdev/developer.xml"
 // allMPConnectionTypes
+
+//Footprint controls.
+-footprints
+
+// IMPORTANT STUFF!! BEWARE OF KILLER MONKEY PACKS IF YOU CHANGE THIS!!!
+hackPregameBackground "iansbigideer"
+untiledPregameBackground
+
+//DCP/PDB Changes 08/29/00
+MPScenario
+
+// jce 8/27/2000 -- make some default settings for resolution/3d device
+primary
+xres=1024
+copyUpDirectory="u:\\RTS3Logs"
 ```
+
+**Configurações principais:**
+- `noPregameRecording` — Desativa gravação de pré-jogo
+- `useESOnline` — Habilita conexão online
+- `esoprovider="dotnet"` — Provedor ES
+- `esoconfigurl="http://esdev/developer.xml"` — URL de configuração ES
+- `allMPConnectionTypes` — Todos os tipos de conexão multiplayer
+- `-footprints` — Desativa pegadas no mapa
+- `hackPregameBackground "iansbigideer"` — Fundo de pré-jogo
+- `untiledPregameBackground` — Fundo sem telas
+- `MPScenario` — Cenário multijogador
+- `primary` — Configuração primária
+- `xres=1024` — Resolução horizontal 1024
+- `copyUpDirectory="u:\\RTS3Logs"` — Diretório de logs
+
+---
+
+### Arquivos de Ativos Binários (.bar não-extraídos individualmente)
+
+Os seguintes arquivos `.bar` contêm dados binários complexos (modelos 3D, texturas, áudio, animações) que não puderam ser extraídos como arquivos individuais devido à estrutura de índice complexa do formato Retold/Voobly. O extrator `extrair_bar_universal.py` salva o payload bruto de cada arquivo, mas não consegue separar arquivos individuais dentro de cada `.bar`:
+
+| Arquivo | Tamanho | Tipo | Conteúdo |
+|---------|---------|------|----------|
+| `models/models.bar` | 279 MB | `//==` | Granny 3D binário — modelos `.gr2`/`.grn` — estrutura de índice complexa |
+| `models/models2.bar` | 142 MB | `//==` | Granny 3D — modelos expandidos |
+| `textures/textures.bar` | 85 MB | `RTS3` | Texturas RTS3 — binário bruto |
+| `textures/textures2.bar` | 34 MB | `RTS3` | Texturas expandidas |
+| `sound/sounds.bar` | 84 MB | `RIFF` | Áudio WAV empacotado |
+| `sound/sounds2.bar` | 60 MB | `RIFF` | Áudio expandido |
+| `anim/anim.bar` | 3,2 MB | `//==` | Animações `.lng` (Granny animation) |
+| `anim/anim2.bar` | 4,5 MB | `//==` | Animações expandidas |
+| `scenario/scenarios.bar` | 14,8 MB | `434db800` | Cenários `.scn` binários — formato não identificado |
+
+**Total:** 9 arquivos de ativos binários, ~700 MB de dados brutos.
+
+**Nota:** Para extrair arquivos individuais dentro desses `.bar` de modelos, texturas, áudio e animações, seria necessário engenharia reversa adicional da estrutura de índice interna de cada tipo. Os scripts de extração conseguem extrair o payload bruto, mas não os arquivos individuais dentro de cada `.bar`.
+
+---
 
 ### Arquivos ES XML Extraídos de `scenarios2.bar` (30 arquivos)
 
@@ -360,150 +392,3 @@ countryinfo
 ```
 
 ---
-
-### Arquivos Extraídos de `gamesettings.bar` e `gamesettings2.bar` (2 arquivos .cfg)
-
-Os dois arquivos `.bar` contêm arquivos de configuração de texto do jogo (`game.cfg`). Não são ES XML, mas arquivos de texto puro.
-
-| Arquivo | Tamanho | Conteúdo |
-|---------|---------|----------|
-| `gamesettings.bar` | 9 KB | `gamesettings.cfg` (9.391 bytes) |
-| `gamesettings2.bar` | 10 KB | `gamesettings2.cfg` (10.759 bytes) |
-
-**Conteúdo do `gamesettings.cfg`:**
-```
-// This file contains config definitions that will be run by everyone.
-// Add things here if they should affect all users by default.
-// noPregameRecording
-// useESOnline
-// esoprovider="dotnet"
-// esoconfigurl="http://esdev/developer.xml"
-// allMPConnectionTypes
-
-//Footprint controls.
--footprints
-
-// IMPORTANT STUFF!! BEWARE OF KILLER MONKEY PACKS IF YOU CHANGE THIS!!!
-hackPregameBackground "iansbigideer"
-untiledPregameBackground
-
-//DCP/PDB Changes 08/29/00
-MPScenario
-
-// jce 8/27/2000 -- make some default settings for resolution/3d device
-primary
-xres=1024
-copyUpDirectory="u:\\RTS3Logs"
-```
-
-**Configurações principais:**
-- `noPregameRecording` — Desativa gravação de pré-jogo
-- `useESOnline` — Habilita conexão online
-- `esoprovider="dotnet"` — Provedor ES
-- `esoconfigurl="http://esdev/developer.xml"` — URL de configuração ES
-- `allMPConnectionTypes` — Todos os tipos de conexão multiplayer
-- `-footprints` — Desativa pegadas no mapa
-- `hackPregameBackground "iansbigideer"` — Fundo de pré-jogo
-- `untiledPregameBackground` — Fundo sem telas
-- `MPScenario` — Cenário multijogador
-- `primary` — Configuração primária
-- `xres=1024` — Resolução horizontal 1024
-- `copyUpDirectory="u:\\RTS3Logs"` — Diretório de logs
-
----
-
-
----
-
-## Scripts Necessários para Trabalhar com `.bar` e ES XML
-
-| Script | Função | Uso |
-|--------|--------|-----|
-| `extrair_bar_universal.py` | Extrai QUALQUER .bar (todos os 18 formatos) | `python extrair_bar_universal.py arquivo.bar pasta_saida/` |
-| `detectar_xs_em_bar.py` | Detecta .xs/.xml dentro de .bar | `python detectar_xs_em_bar.py arquivo.bar` |
-| `analisar_es_xml_final_v2.py` | Analisa ES XML: propriedades, valores | `python analisar_es_xml_final_v2.py arquivo.xml` |
-| `parser_es_xml.py` a `parser_es_xml_v4.py` | Parsers ES XML progressivos | `python parser_es_xml_v4.py arquivo.xml` |
-| `extrair_strings_es_xml.py` | Extrai strings UTF-16LE | `python extrair_strings_es_xml.py arquivo.xml` |
-
----
-
-## Scripts Necessários para Trabalhar com Protox e TechTree
-
-| Script | Função | Uso |
-|--------|--------|-----|
-| `inspecionar_protox.py` | Protox binário → JSON | `python inspecionar_protox.py arquivo --output protox.json` |
-| `inspecionar_techtree.py` | Techtree binário → JSON | `python inspecionar_techtree.py arquivo --output techtree.json` |
-| `validar_protox.py` | Valida protox JSON | `python validar_protox.py protox.json --schema` |
-| `validar_techtree.py` | Valida techtreex JSON | `python validar_techtree.py techtree.json --check-refs` |
-| `diff_mods.py` | Diff protox/techtree (base vs mod) | `python diff_mods.py base.json mod.json --output diff.md` |
-| `auditar_balance.py` | Compara stats entre civs | `python auditar_balance.py protox.json --civ Greek` |
-
----
-
-## Exemplos de Comandos Práticos
-
-### Extrair e Analisar Protox do data.bar:
-
-```bash
-# Extrair todos os arquivos do data.bar
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data.bar ./saida_data/
-
-# Analisar protox (obstructionradiusx.xml)
-python3 scripts/analisar_es_xml_final_v2.py ./saida_data/obstructionradiusx.xml
-
-# Gerar relatório completo
-python3 scripts/analisar_es_xml_final_v2.py ./saida_data/ --output relatorio_protox.json --markdown relatorio_protox.md
-```
-
-### Extrair e Analisar TechTree do data2.bar:
-
-```bash
-# Extrair todos os arquivos do data2.bar
-python3 scripts/extrair_bar_universal.py /sdcard/aom/data/data2.bar ./saida_data2/
-
-# Analisar tech tree (prereqsnotmetrollover.xml)
-python3 scripts/analisar_es_xml_final_v2.py ./saida_data2/prereqsnotmetrollover.xml
-
-# Gerar relatório completo
-python3 scripts/analisar_es_xml_final_v2.py ./saida_data2/ --output relatorio_techtree.json --markdown relatorio_techtree.md
-```
-
----
-
-## Regras de Ouro para Modding de Data
-
-1. **SEMPRE faça backup** antes de modificar qualquer arquivo .bar ou .xmb.
-2. **Nunca edite arquivos .bar/binários diretamente** — sempre extraia, edite o JSON/XML e repack se necessário.
-3. **dbids devem ser únicos** — nunca reutilize IDs de unidades/techs existentes.
-4. **displaynameid deve existir no languagedll** — senão o jogo mostrará o ID numérico.
-5. **Pré-requisitos de tech devem formar um DAG** — não crie ciclos.
-6. **unitaitype deve ser válido** — Villager/Military/Hero para unidades treináveis.
-7. **Não modifique arquivos .bar diretamente** — sempre use extração → edição → repack.
-
----
-
-## Recursos Comunitários
-
-| Recurso | Link | Descrição |
-|---------|------|-----------|
-| **AoM Heaven** | aom.heavengames.com | Wiki, fóruns, downloads |
-| **ModDB AoM** | moddb.com/games/age-of-mythology | Mods, ferramentas |
-| **AOMEd GitHub** | github.com/aom-modding/AOMEd | Editor open source |
-| **Discord AoM Modding** | discord.gg/aommodding | Comunidade ativa |
-| **RMS Scripting Guide** | aom.heavengames.com/cgi-bin/forums/display.cgi?action=ct&f=13,20770 | Tutorial RMS |
-| **XS Scripting Reference** | aom.heavengames.com/cgi-bin/forums/display.cgi?action=ct&f=13,20771 | Lista funções tr/kb/rm/ai |
-
----
-
-## Checklist de Release
-
-- [ ] Backup dos originais feito
-- [ ] Todas as referências (`references/*.md`) atualizadas
-- [ ] Scripts validam sem erros (`python validar_*.py`)
-- [ ] Testado single player (todas civs)
-- [ ] Testado multiplayer (2v2, 3v3, 4v4)
-- [ ] Testado campanha (se modificou cenários)
-- [ ] CHANGELOG.md atualizado
-- [ ] Git tag criado (`git tag vX.Y.Z`)
-- [ ] Arquivos de release empacotados (.zip com instruções)
-- [ ] Publicado no ModDB/Discord com screenshots
