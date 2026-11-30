@@ -1,4 +1,3 @@
-class_name BiomeMapGenerator
 extends RefCounted
 ## Gerador Cartografico Procedural para Biomas e Mapas Aleatorios do Olympus:
 ## - Mediterraneo (planicies + mar Egeu + oliveiras)
@@ -37,6 +36,18 @@ static func get_height(x: float, z: float) -> float:
 	return h00 + (h11 - h01) * tx + (h01 - h00) * tz
 
 
+## Retorna o modificador de velocidade de terreno do AoM (1.0 = plano/shallows, 0.65 = agua rasa/pantano, 0.85 = subida acentuada)
+static func get_terrain_speed_modifier(x: float, z: float) -> float:
+	var h: float = get_height(x, z)
+	if h < -0.1:
+		# Em bacias ou depressoes alagadas rasas / pantano
+		return 0.68
+	elif h > 2.8:
+		# Subidas ingremes de colina
+		return 0.85
+	return 1.0
+
+
 static func build_biome_environment(
 	terrain_root: Node3D,
 	biome_id: String,
@@ -62,9 +73,40 @@ static func build_biome_environment(
 
 	var ground_inst := MeshInstance3D.new()
 	ground_inst.name = "TerrainMesh"
-	ground_inst.mesh = _build_sculpted_terrain_mesh(arena_size, player_base, enemy_base, preset, map_seed)
+	var sculpt_mesh: ArrayMesh = _build_sculpted_terrain_mesh(arena_size, player_base, enemy_base, preset, map_seed)
+	ground_inst.mesh = sculpt_mesh
 	ground_inst.material_override = ground_mat
 	terrain_root.add_child(ground_inst)
+
+	# 1.1 Colisor Fisico do Terreno Relevo (StaticBody3D na camada 1/terreno)
+	var terrain_body := StaticBody3D.new()
+	terrain_body.name = "TerrainStaticBody"
+	terrain_body.collision_layer = 1
+	terrain_body.collision_mask = 0
+	var terrain_col := CollisionShape3D.new()
+	terrain_col.name = "TerrainCollisionShape"
+	# Utiliza HeightMapShape3D para compatibilidade canônica com a engine e fallback trimesh
+	var height_map_shape := HeightMapShape3D.new()
+	height_map_shape.map_width = _height_grid + 1
+	height_map_shape.map_depth = _height_grid + 1
+	height_map_shape.map_data = _height_data
+	terrain_col.shape = height_map_shape
+	terrain_body.add_child(terrain_col)
+	terrain_root.add_child(terrain_body)
+
+	# 1.2 Area3D de Superficie Aquatica / Fluido (Camada 2 = Agua, mascara = Terreno/Unidades)
+	var water_area := Area3D.new()
+	water_area.name = "WaterArea"
+	water_area.collision_layer = 1 << 1 # Camada 2 (agua)
+	water_area.collision_mask = 1 << 0  # Camada 1 (terreno)
+	var water_area_col := CollisionShape3D.new()
+	water_area_col.name = "WaterAreaShape"
+	var water_box := BoxShape3D.new()
+	water_box.size = Vector3(arena_size * 3.5, 1.2, arena_size * 3.5)
+	water_area_col.shape = water_box
+	water_area_col.position = Vector3(0.0, -0.6, 0.0)
+	water_area.add_child(water_area_col)
+	terrain_root.add_child(water_area)
 
 	# 2. Mar / Fiorde / Rio de Lava circundante
 	var sea_mesh := PlaneMesh.new()
@@ -76,6 +118,27 @@ static func build_biome_environment(
 	sea.material_override = sea_mat
 	sea.position = Vector3(0.0, -0.45, 0.0)
 	terrain_root.add_child(sea)
+
+	# 2.1 Colisao perimetral das bordas de agua (impede unidades de andarem para fora da arena no mar)
+	var sea_body := StaticBody3D.new()
+	sea_body.name = "PerimeterWaterCollision"
+	sea_body.collision_layer = 4 # Camada 4 = Obstaculos/Agua bloqueante
+	sea_body.collision_mask = 0
+	for side_idx in range(4):
+		var p_col := CollisionShape3D.new()
+		var p_box := BoxShape3D.new()
+		var border_w: float = arena_size * 1.2
+		var border_th: float = arena_size * 0.6
+		var b_offset: float = arena_size * 0.5 + border_th * 0.5
+		p_box.size = Vector3(border_w if side_idx % 2 == 0 else border_th, 6.0, border_th if side_idx % 2 == 0 else border_w)
+		p_col.shape = p_box
+		match side_idx:
+			0: p_col.position = Vector3(0.0, 1.5, b_offset)
+			1: p_col.position = Vector3(0.0, 1.5, -b_offset)
+			2: p_col.position = Vector3(b_offset, 1.5, 0.0)
+			3: p_col.position = Vector3(-b_offset, 1.5, 0.0)
+		sea_body.add_child(p_col)
+	terrain_root.add_child(sea_body)
 
 	# 3. Esculpe a Topografia Procedural do Preset Oficial AoM
 	match topo_type:
@@ -104,9 +167,9 @@ static func build_biome_environment(
 			# Planicies, florestas densas, savana, tundra, megalopole, nomade, morte subita e desconhecido
 			_build_biome_centerpiece(terrain_root, biome_id, biome, rng, arena_size)
 
-	# 4. Pracas das duas cidadelas + 4 Assentamentos Neutros + Ruinas Antigas + Estrada
+	# 4. Pracas das duas cidadelas + Assentamentos Neutros Dinâmicos + Ruinas Antigas + Estrada
 	_build_epic_ground_details(terrain_root, arena_size, biome, player_base, enemy_base, rng)
-	_build_neutral_settlements(terrain_root, arena_size, biome["rock_color"])
+	var settlements: Array[Vector3] = _build_neutral_settlements(terrain_root, arena_size, biome["rock_color"], player_base, enemy_base)
 	_build_ancient_ruins(terrain_root, arena_size, biome_id, rng)
 	for plaza_cfg in [
 		{"pos": player_base, "col": biome["plaza_player"]},
@@ -162,6 +225,7 @@ static func build_biome_environment(
 		"biome": biome,
 		"preset": preset,
 		"resources": resource_plan,
+		"settlements": settlements,
 	}
 
 
@@ -194,8 +258,8 @@ static func _build_sculpted_terrain_mesh(
 			var wz: float = -half + float(gz) * step
 			var p2 := Vector2(wx, wz)
 
-			# Relevo organico base de colinas e vales
-			var raw_h: float = h_noise.get_noise_2d(wx, wz) * 4.2 + 0.6
+			# Relevo organico base de colinas e vales (inclinacao suave jogavel padrao AoM)
+			var raw_h: float = h_noise.get_noise_2d(wx, wz) * 2.4 + 0.3
 
 			# Elevacao natural nas bordas externas (moldura montanhosa)
 			var edge_dist: float = maxf(absf(wx), absf(wz)) / half
@@ -208,6 +272,22 @@ static func _build_sculpted_terrain_mesh(
 				var wr: float = arena_size * water_ratio
 				if p2.length() < wr:
 					raw_h = -1.6
+			elif topo in ["river_divide", "highlands"]:
+				# Calha do rio (largura 10m: absf(wx) < 5.0) com vau navegavel (absf(wz) < 13.0)
+				if absf(wx) < 5.0:
+					if absf(wz) > 13.0:
+						raw_h = -1.5
+					else:
+						# Vau central raso navegavel em Y=0.0
+						raw_h = 0.0
+			elif topo in ["dual_coast", "archipelago", "islands", "team_migration_sea"]:
+				# Costas norte e sul (absf(wz) > arena_size * 0.33)
+				if absf(wz) > arena_size * 0.33:
+					raw_h = -1.6
+			elif topo == "marshland":
+				# Piscinas de pantano espalhadas
+				if p2.length() > 14.0 and absf(h_noise.get_noise_2d(wx * 2.5, wz * 2.5)) > 0.42:
+					raw_h = -1.2
 			elif topo == "altar_hill":
 				var hr: float = 20.0
 				if p2.length() < hr:
@@ -588,20 +668,41 @@ static func _build_river_divide(root: Node3D, arena_size: float, water_color: Co
 		root.add_child(body)
 
 
-static func _build_neutral_settlements(root: Node3D, arena_size: float, rock_color: Color) -> void:
-	var ext: float = arena_size * 0.26
+static func _build_neutral_settlements(
+	root: Node3D,
+	arena_size: float,
+	rock_color: Color,
+	player_base: Vector3,
+	enemy_base: Vector3
+) -> Array[Vector3]:
+	var result_positions: Array[Vector3] = []
+	var ext: float = arena_size * 0.28
 	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
 	var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene if ResourceLoader.exists(glb_path) else null
-	for idx in range(4):
-		var sx: float = ext if (idx % 2 == 0) else -ext
-		var sz: float = ext * 0.7 if idx < 2 else -ext * 0.7
+
+	# Dinâmica oficial de expansão do AoM:
+	# 2 Assentamentos naturais de expansão (próximos de cada jogador) + 2 disputados nos flancos neutros
+	var planned_positions: Array[Vector3] = [
+		player_base + Vector3(ext * 0.45, 0.0, -ext * 0.15),
+		enemy_base + Vector3(-ext * 0.45, 0.0, ext * 0.15),
+		Vector3(-ext * 0.70, 0.0, -ext * 0.35),
+		Vector3(ext * 0.70, 0.0, ext * 0.35),
+	]
+
+	for idx in range(planned_positions.size()):
+		var spos: Vector3 = planned_positions[idx]
+		# Ajusta para a altura do terreno se disponível
+		spos.y = get_height(spos.x, spos.z)
+		result_positions.append(spos)
+
 		if ps != null:
 			var inst := ps.instantiate() as Node3D
 			if inst != null:
 				inst.name = "NeutralSettlement_%d" % idx
-				inst.position = Vector3(sx, 0.0, sz)
+				inst.position = spos
 				root.add_child(inst)
 				continue
+
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = rock_color.lightened(0.18)
 		mat.roughness = 0.85
@@ -612,8 +713,10 @@ static func _build_neutral_settlements(root: Node3D, arena_size: float, rock_col
 		mi.name = "NeutralSettlement_%d" % idx
 		mi.mesh = ring
 		mi.material_override = mat
-		mi.position = Vector3(sx, 0.03, sz)
+		mi.position = spos + Vector3(0.0, 0.03, 0.0)
 		root.add_child(mi)
+
+	return result_positions
 
 
 static func _build_epic_ground_details(
@@ -657,6 +760,18 @@ static func _build_dual_coast_seas(root: Node3D, arena_size: float, water_color:
 		inst.position = Vector3(0.0, 0.02, side * (arena_size * 0.42))
 		root.add_child(inst)
 
+		var body := StaticBody3D.new()
+		body.name = "CoastSeaCollision_%d" % int(side)
+		body.collision_layer = 4
+		body.collision_mask = 0
+		body.position = inst.position
+		var col := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(arena_size * 0.85, 3.5, arena_size * 0.18)
+		col.shape = box
+		body.add_child(col)
+		root.add_child(body)
+
 
 static func _build_magma_rift(root: Node3D, arena_size: float, rock_color: Color) -> void:
 	var lava_mat := StandardMaterial3D.new()
@@ -686,6 +801,25 @@ static func _build_magma_rift(root: Node3D, arena_size: float, rock_color: Color
 	b_inst.material_override = b_mat
 	b_inst.position = Vector3(0.0, 0.04, 0.0)
 	root.add_child(b_inst)
+
+	# Colisor de magma que deixa apenas a ponte de pedra transitavel
+	var rift_half_len: float = arena_size * 0.45 * 0.5
+	var seg_len: float = maxf(6.0, rift_half_len - 6.0)
+	var rot_rad: float = deg_to_rad(35.0)
+	var dir_rift := Vector3(cos(rot_rad), 0.0, -sin(rot_rad))
+	for side in [-1.0, 1.0]:
+		var m_body := StaticBody3D.new()
+		m_body.name = "MagmaCollision_%d" % int(side)
+		m_body.collision_layer = 4
+		m_body.collision_mask = 0
+		m_body.position = dir_rift * side * (6.0 + seg_len * 0.5) + Vector3(0.0, 1.5, 0.0)
+		m_body.rotation_degrees = Vector3(0.0, 35.0, 0.0)
+		var m_col := CollisionShape3D.new()
+		var m_box := BoxShape3D.new()
+		m_box.size = Vector3(seg_len, 3.5, 5.5)
+		m_col.shape = m_box
+		m_body.add_child(m_col)
+		root.add_child(m_body)
 
 
 static func _build_marsh_pools(root: Node3D, arena_size: float, water_color: Color, rng: RandomNumberGenerator) -> void:
@@ -811,36 +945,63 @@ static func _generate_resource_plan(
 	var food_mult: float = float(preset.get("food_multiplier", 1.0))
 	var wood_mult: float = float(preset.get("wood_multiplier", 1.0))
 
-	# ── ANEL 1: Recursos Imediatos de Abertura (14m - 22m da base) ──────────
-	# Jogador: 3 bosques (6 arvores cada = 18 iniciais), 2 minas de ouro e 3 fontes de alimento
-	for b_off in [Vector3(-12.0, 0.0, 11.0), Vector3(8.0, 0.0, -14.0), Vector3(-16.0, 0.0, -2.0)]:
-		for t_i in range(6):
-			var j := Vector3(rng.randf_range(-3.5, 3.5), 0.0, rng.randf_range(-3.5, 3.5))
-			plan.append({"kind": "wood", "pos": player_base + b_off + j, "amount": 550.0 * mult * wood_mult})
-	plan.append({"kind": "food", "pos": player_base + Vector3(-12.5, 0.0, -4.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": player_base + Vector3(-14.0, 0.0, 2.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": player_base + Vector3(-8.5, 0.0, -10.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "gold", "pos": player_base + Vector3(14.5, 0.0, 10.5), "amount": 1200.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": player_base + Vector3(-15.5, 0.0, -11.0), "amount": 1200.0 * mult * gold_mult})
+	# ── ANEL 1: Recursos Imediatos de Abertura (14m - 24m da base) ──────────
+	# No AoM clássico: mina de ouro inicial segura (na retaguarda/flanco da base),
+	# 3 bosques de madeira ao redor e alimento imediato (bagas/rebanho).
+	# Ângulo base virado para fora do centro do mapa para proteger o ouro inicial:
+	var dir_to_center_p: Vector3 = -player_base.normalized()
+	var base_angle_p: float = atan2(dir_to_center_p.z, dir_to_center_p.x)
 
-	# Inimigo (Espelhado)
-	for b_off in [Vector3(12.0, 0.0, -11.0), Vector3(-8.0, 0.0, 14.0), Vector3(16.0, 0.0, 2.0)]:
-		for t_i in range(6):
-			var j := Vector3(rng.randf_range(-3.5, 3.5), 0.0, rng.randf_range(-3.5, 3.5))
-			plan.append({"kind": "wood", "pos": enemy_base + b_off + j, "amount": 550.0 * mult * wood_mult})
-	plan.append({"kind": "food", "pos": enemy_base + Vector3(12.5, 0.0, 4.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": enemy_base + Vector3(14.0, 0.0, -2.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "food", "pos": enemy_base + Vector3(8.5, 0.0, 10.5), "amount": 550.0 * mult * food_mult})
-	plan.append({"kind": "gold", "pos": enemy_base + Vector3(-14.5, 0.0, -10.5), "amount": 1200.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": enemy_base + Vector3(15.5, 0.0, 11.0), "amount": 1200.0 * mult * gold_mult})
+	# Mina de ouro inicial 1: 15m da base, na retaguarda (afastada do rush frontal)
+	var gold1_ang_p: float = base_angle_p + PI + rng.randf_range(-0.35, 0.35)
+	var gold1_dist_p: float = rng.randf_range(14.0, 18.0)
+	var gold1_p := player_base + Vector3(cos(gold1_ang_p), 0.0, sin(gold1_ang_p)) * gold1_dist_p
 
-	# ── ANEL 2: Recursos Médios de Expansão (38m - 58m nos flancos) ─────────
-	var med_gold_p: Vector3 = player_base + Vector3(36.0, 0.0, -12.0)
-	var med_gold_e: Vector3 = enemy_base + Vector3(-36.0, 0.0, 12.0)
-	plan.append({"kind": "gold", "pos": med_gold_p, "amount": 1800.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": med_gold_e, "amount": 1800.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": player_base + Vector3(18.0, 0.0, -34.0), "amount": 1800.0 * mult * gold_mult})
-	plan.append({"kind": "gold", "pos": enemy_base + Vector3(-18.0, 0.0, 34.0), "amount": 1800.0 * mult * gold_mult})
+	# Mina de ouro inicial 2: flanco lateral seguro (a 90 graus da linha de confronto)
+	var gold2_ang_p: float = base_angle_p + (PI * 0.5) * (1.0 if rng.randf() > 0.5 else -1.0) + rng.randf_range(-0.25, 0.25)
+	var gold2_dist_p: float = rng.randf_range(16.0, 22.0)
+	var gold2_p := player_base + Vector3(cos(gold2_ang_p), 0.0, sin(gold2_ang_p)) * gold2_dist_p
+
+	plan.append({"kind": "gold", "pos": gold1_p, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_p, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+
+	# Espelho exato para o oponente (garantia de fair-play competitivo do AoM)
+	var gold1_e := enemy_base - (gold1_p - player_base)
+	var gold2_e := enemy_base - (gold2_p - player_base)
+	plan.append({"kind": "gold", "pos": gold1_e, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_e, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+
+	# Bosques iniciais com 3 clusters de 6 arvores ao redor das bases (flanco e retaguarda)
+	for cluster_idx in range(3):
+		var w_ang_p: float = base_angle_p + PI * 0.65 * float(cluster_idx - 1) + rng.randf_range(-0.2, 0.2)
+		var w_dist_p: float = rng.randf_range(12.0, 18.0)
+		var w_center_p := player_base + Vector3(cos(w_ang_p), 0.0, sin(w_ang_p)) * w_dist_p
+		var w_center_e := enemy_base - (w_center_p - player_base)
+
+		for t_i in range(6):
+			var j := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
+			plan.append({"kind": "wood", "pos": w_center_p + j, "amount": 550.0 * mult * wood_mult})
+			plan.append({"kind": "wood", "pos": w_center_e - j, "amount": 550.0 * mult * wood_mult})
+
+	# Arbustos de bagas iniciais (retaguarda segura)
+	for b_i in range(3):
+		var berry_ang_p: float = base_angle_p + PI * 0.85 + float(b_i) * 0.25
+		var b_pos_p := player_base + Vector3(cos(berry_ang_p), 0.0, sin(berry_ang_p)) * rng.randf_range(11.0, 14.0)
+		var b_pos_e := enemy_base - (b_pos_p - player_base)
+		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_p, "amount": 550.0 * mult * food_mult})
+		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_e, "amount": 550.0 * mult * food_mult})
+
+	# ── ANEL 2: Recursos Médios de Expansão (36m - 55m nos flancos e assentamentos) ─────────
+	# Minas de ouro médias simétricas de expansão próximas aos caminhos dos assentamentos
+	var flank1_p: Vector3 = player_base + Vector3(arena_size * 0.16, 0.0, -arena_size * 0.08)
+	var flank2_p: Vector3 = player_base + Vector3(arena_size * 0.08, 0.0, -arena_size * 0.16)
+	var flank1_e: Vector3 = enemy_base - (flank1_p - player_base)
+	var flank2_e: Vector3 = enemy_base - (flank2_p - player_base)
+
+	plan.append({"kind": "gold", "pos": flank1_p, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank2_p, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank1_e, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank2_e, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
 
 	# ── ANEL 3: Recursos Neutros Disputados no Centro e Zonas Abertas ────────
 	var topography: String = String(preset.get("topography_type", "plains"))
@@ -903,7 +1064,7 @@ static func _generate_resource_plan(
 			continue
 		for _b in range(2):
 			var off := Vector3(rng.randf_range(-2.2, 2.2), 0.0, rng.randf_range(-2.2, 2.2))
-			plan.append({"kind": "food", "pos": f_pos + off, "amount": 520.0 * mult * food_mult})
+			plan.append({"kind": "food", "variant": "berry", "pos": f_pos + off, "amount": 520.0 * mult * food_mult})
 
 	# Fauna, rebanhos e peixes por mapa (OlympusMapEcology) + filtro: nada de arvore/ouro/comida em agua.
 	plan.append_array(MapEcology.build_fauna_plan(topography, player_base, enemy_base, arena_size, rng, food_mult * mult))

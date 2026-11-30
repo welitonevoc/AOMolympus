@@ -159,13 +159,30 @@ def check_aom_bundles() -> Tuple[int, List[str]]:
     return checked, errors
 
 
+def check_heightmap_and_terrain() -> Tuple[int, List[str]]:
+    errors: List[str] = []
+    checked = 0
+    bg_path = os.path.join(ROOT, "scripts", "world", "biome_map_generator.gd")
+    if not os.path.exists(bg_path):
+        return 0, ["scripts/world/biome_map_generator.gd nao encontrado"]
+    checked += 1
+    with open(bg_path, "r", encoding="utf-8", errors="ignore") as fp:
+        content = fp.read()
+    if "HeightMapShape3D.new()" not in content:
+        errors.append("biome_map_generator.gd: HeightMapShape3D nao instanciado no terreno")
+    if "WaterArea" not in content:
+        errors.append("biome_map_generator.gd: Area3D 'WaterArea' de camada de agua nao encontrada")
+    return checked, errors
+
+
 def main() -> int:
     autoloads, errs_pg = check_project_godot()
     n_gd, errs_gd = check_gdscripts(autoloads)
     n_scn, errs_scn = check_scenes()
     n_bundles, errs_bun = check_aom_bundles()
+    n_hm, errs_hm = check_heightmap_and_terrain()
 
-    all_errors = errs_pg + errs_gd + errs_scn + errs_bun
+    all_errors = errs_pg + errs_gd + errs_scn + errs_bun + errs_hm
     if all_errors:
         print(f"❌ Olympus Verify FALHOU ({len(all_errors)} erros):")
         for e in all_errors[:30]:

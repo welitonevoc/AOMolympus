@@ -22,6 +22,7 @@ func set_arena_size(new_size: float) -> void:
 	arena_size = new_size
 	if _fog_mesh != null and _fog_mesh.mesh is PlaneMesh:
 		_fog_mesh.mesh.size = Vector2(arena_size, arena_size)
+		_fog_mesh.position.y = _fog_surface_height()
 
 
 func _ready() -> void:
@@ -46,12 +47,28 @@ func _ready() -> void:
 	_fog_mesh.name = "FogOverlayPlane"
 	_fog_mesh.mesh = plane
 	_fog_mesh.material_override = _fog_mat
-	_fog_mesh.position = Vector3(0.0, 0.14, 0.0)
+	# A névoa precisa ficar ACIMA do relevo mais alto do mapa (ex: topo do
+	# platô da Cidadela do Olimpo a ~5.5m), caso contrário ficaria escondida
+	# dentro do terreno nas áreas elevadas.
+	_fog_mesh.position = Vector3(0.0, _fog_surface_height(), 0.0)
 	_fog_mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(_fog_mesh)
 
 	GameState.fog_toggled.connect(_on_fog_toggled)
 	GameState.match_started_signal.connect(_on_match_started)
+
+
+## Altura da superficie de névoa: acima do ponto mais alto do relevo + margem.
+func _fog_surface_height() -> float:
+	var max_h: float = 0.0
+	var samples: int = 12
+	var half: float = arena_size * 0.5
+	for gz in range(samples + 1):
+		for gx in range(samples + 1):
+			var wx: float = -half + (half * 2.0) * float(gx) / float(samples)
+			var wz: float = -half + (half * 2.0) * float(gz) / float(samples)
+			max_h = maxf(max_h, BiomeMapGenerator.get_height(wx, wz))
+	return max_h + 0.6
 
 
 func reset_fog() -> void:
@@ -92,7 +109,15 @@ func is_world_pos_explored(world_pos: Vector3) -> bool:
 
 
 func _on_match_started(_p: String, _e: String) -> void:
+	# Reajusta a altura da névoa ao relevo real (o terreno e gerado depois do sinal)
+	call_deferred("_refresh_fog_height")
 	reset_fog()
+
+
+func _refresh_fog_height() -> void:
+	if _fog_mesh == null:
+		return
+	_fog_mesh.position.y = _fog_surface_height()
 
 
 func _on_fog_toggled(enabled: bool) -> void:

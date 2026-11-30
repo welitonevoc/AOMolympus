@@ -149,6 +149,9 @@ func _ready() -> void:
 			add_to_group("titans")
 	collision_layer = 1
 	collision_mask = 1 | 2 | 4
+	floor_max_angle = deg_to_rad(65.0)
+	floor_snap_length = 0.6
+	floor_stop_on_slope = false
 	safe_margin = 0.08
 	floor_stop_on_slope = false
 	_anchor_pos = global_position
@@ -591,7 +594,11 @@ func _process_gathering(delta: float) -> void:
 			return
 		_nav_agent.target_position = target_resource.global_position
 
-	if global_position.distance_to(target_resource.global_position) > 2.15:
+	var res_pos_xz := Vector2(target_resource.global_position.x, target_resource.global_position.z)
+	var my_pos_xz := Vector2(global_position.x, global_position.z)
+	if my_pos_xz.distance_to(res_pos_xz) > 2.4:
+		if target_resource.is_fauna_animal():
+			_nav_agent.target_position = Vector3(target_resource.global_position.x, 0.0, target_resource.global_position.z)
 		_step_navigation(delta)
 		return
 
@@ -738,6 +745,7 @@ func _step_navigation(delta: float) -> void:
 		return
 	dir = dir.normalized()
 	var speed_mult: float = float(PantheonCatalog.get_formation(formation_id).get("speed_mult", 1.0))
+	speed_mult *= BiomeMapGenerator.get_terrain_speed_modifier(global_position.x, global_position.z)
 	if _avoid_timer > 0.0:
 		_avoid_timer = maxf(0.0, _avoid_timer - delta)
 		if _avoid_timer <= 0.0:
@@ -751,17 +759,25 @@ func _step_navigation(delta: float) -> void:
 		var col := get_slide_collision(0)
 		if col != null:
 			var n: Vector3 = col.get_normal()
-			n.y = 0.0
-			if n.length_squared() > 0.01:
-				var tangent: Vector3 = Vector3(-n.z, 0.0, n.x).normalized()
-				if _avoid_side != 0.0:
-					var side_vec: Vector3 = Vector3(-dir.z, 0.0, dir.x) * _avoid_side
-					if tangent.dot(side_vec) < 0.0:
+			if n.y < 0.45:
+				n.y = 0.0
+				if n.length_squared() > 0.01:
+					var tangent: Vector3 = Vector3(-n.z, 0.0, n.x).normalized()
+					if _avoid_side != 0.0:
+						var side_vec: Vector3 = Vector3(-dir.z, 0.0, dir.x) * _avoid_side
+						if tangent.dot(side_vec) < 0.0:
+							tangent = -tangent
+					elif tangent.dot(dir) < 0.0:
 						tangent = -tangent
-				elif tangent.dot(dir) < 0.0:
-					tangent = -tangent
-				velocity = tangent * base_speed * speed_mult * 0.9
-				move_and_slide()
+					velocity = tangent * base_speed * speed_mult * 0.9
+					move_and_slide()
+					# Deslocamento sutil ao longo da normal de colisao para impedir que a capsula fique cravada no obstaculo
+					if n.length_squared() > 0.01:
+						global_position += n * (0.04 * delta * base_speed)
+					# Se apos deslizar continuar colidindo frontalmente, alterna lado de contorno
+					if get_slide_collision_count() > 0 and _avoid_side == 0.0:
+						_avoid_side = 1.0 if (randf() > 0.5) else -1.0
+						_avoid_timer = 0.8
 	_snap_to_terrain(delta)
 	_face_towards(global_position + move_dir, delta)
 	if _visual_holder != null:
