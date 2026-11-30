@@ -282,11 +282,136 @@ Propriedades incluem `techtree`, `tech`, `dbid`, `displaynameid`, `researchpoint
 // allMPConnectionTypes
 ```
 
-### Script para Detectar `.xs`/`.xml` Dentro de `.bar`
+### Arquivos ES XML Extraídos de `scenarios2.bar` (30 arquivos)
 
-Ver `scripts/detectar_xs_em_bar.py` — busca assinaturas de XS/XML dentro de arquivos `.bar`.
+Os 30 arquivos ES XML de `scenarios2.bar` contêm dados de cenários do jogo com builds antigas do Age of Mythology (The Titans). Cada arquivo representa um snapshot de build do jogo com dados de cenários, objetos, triggers e configurações de mapa.
 
-**Limite Honesto:** Para formatos binários complexos (models `.gr2`/`.grn`, textures RTS3, sounds WAV, anim `.lng`), o extrator salva o payload bruto como um único arquivo. Separar arquivos individuais dentro desses formatos exigiria engenharia reversa adicional da estrutura de índice interna de cada tipo. Se quiser, posso continuar a engenharia reversa para esses formatos específicos.
+| Arquivo | Tamanho | Propriedades | Valores Numéricos | Valores String |
+|---------|---------|--------------|-------------------|----------------|
+| `Apr_16_2003_17_38_32__Game_Build_1_0_0_0_.xml` | 160 KB | 1.918 | 227 | 1.560 |
+| `Apr_16_2003_17_38_32__Game_Build_1_0_0_0__1.xml` | 218 KB | 2.191 | 516 | 1.442 |
+| `Apr_16_2003_17_38_32__Game_Build_1_0_0_0__2.xml` | 157 KB | 1.925 | 141 | 1.450 |
+| `Apr_16_2003_17_38_32__Game_Build_1_0_0_0__3.xml` | 169 KB | 1.846 | 283 | 1.392 |
+| `Apr_16_2003_17_38_32__Game_Build_1_0_0_0__4.xml` | 109 KB | 1.235 | 121 | 1.458 |
+| ... e mais 25 arquivos | | | | |
+
+**Total:** 30 arquivos, 28.909 nomes de propriedade, 55.031 valores numéricos, 132.761 valores string.
+
+**Propriedades encontradas:**
+- `G[U+5301][U+344D]` — Gerador de objetos do jogo
+- `a[U+FFFF][U+FFFF][U+0100]` — Atributos de objetos
+- `t[U+000B]`, `t[U+000D]`, `t[U+000C]`, `e[U+000C]` — Tipos de elementos
+- `false` — Flags booleanos
+- `1`, `2` — Contadores e flags
+- Vetores: `vector(x,y,z)` — Posições e direções no mapa
+- Nomes de objetos do jogo
+
+**Exemplo de conteúdo:**
+```
+aomxp.exe 04.2003.04.1600.0417R (none)
+Apr 16 2003 17:38:32 (Game Build 1.0.0.0)
+vector(-4.038571,75.572708,-5.061412), vector(0.500000,-0.707107,0.500000), vector(0.500000,0.707107,0.500000), vector(0.707107,0.000000,-0.707107)
+```
+
+---
+
+### Arquivos ES XML Extraídos de `ppdata.bar` (33 arquivos)
+
+Os 33 arquivos ES XML de `ppdata.bar` contêm dados de jogador e perfil (player profile data), incluindo localizações regionais, países, fusos horários e configurações de localidade.
+
+| Arquivo | Tamanho | Propriedades | Valores Numéricos | Valores String |
+|---------|---------|--------------|-------------------|----------------|
+| `regionlabels.xml` | 182 KB | 958 | 2.163 | 426 |
+| `regionlabels_1.xml` | 185 KB | 2.062 | 2.165 | 617 |
+| `regionlabels_2.xml` | 187 KB | 2.057 | 2.164 | 619 |
+| `regionlabels_11.xml` | 191 KB | 1.914 | 2.242 | 639 |
+| `regionlabels_12.xml` | 193 KB | 2.084 | 2.242 | 673 |
+| `regionlabels_13.xml` | 185 KB | 2.065 | 2.164 | 612 |
+| `regionlabels_14.xml` | 181 KB | 1.774 | 2.242 | 603 |
+| `regionlabels_15.xml` | 181 KB | 1.889 | 2.242 | 619 |
+| `regionlabels_16.xml` | 185 KB | 2.084 | 2.164 | 594 |
+| `regionlabels_17.xml` | 184 KB | 2.091 | 2.163 | 587 |
+| `x-schema_CountryInfoSchema_xsd.xml` | 32 KB | 245 | 0 | 0 |
+| ... e mais 22 arquivos | | | | |
+
+**Total:** 33 arquivos, 58.927 nomes de propriedade, 67.782 valores numéricos, 18.733 valores string.
+
+**Propriedades encontradas:**
+- `localeinfo`, `lcids`, `lcid`, `regionlabels`, `regionlabel`, `postallabels`, `postallabel`, `timezonedefs`, `timezoneinfo`, `description`, `abbrev`, `countries`, `country`, `name`, `regions`, `region`, `timezones`, `timezone`, `iso`, `lcid`
+
+**Valores numéricos (LCIDs):**
+- 1025, 3082, 1031, 1033, 1040, 1046, 2070, 1045, 1054, 1055, 1029, 1030, 1049, 1051, 1060, etc. (IDs de locale para diferentes países e regiões)
+
+**Valores string:**
+- Nomes de países e regiões em múltiplos idiomas: `Andorra, Andorra`, `Dubai, Emirados Árabes Unidos`, `Kabul, Afeganistão`, `Antígua, Antígua e Barbuda`, `Anguilla, Anguilla`, `China (Simplificado)`, `Chinês (Simplificado)`, `Português (Brasil)`, `Português (Portugal)`, etc.
+- Nomes de fusos horários: `Universal Time`, etc.
+
+**Exemplo de conteúdo do schema:**
+```
+countryinfo
+  country
+    dbid (ref/dbid)
+    regionlabel
+    postallabel
+    phonecode
+    iso
+    x-schema:CountryInfoSchema.xsd
+    AF, AL, DZ, AS, AD, AO, AI, AQ, AG, AR, AM, AW, ...
+```
+
+---
+
+### Arquivos Extraídos de `gamesettings.bar` e `gamesettings2.bar` (2 arquivos .cfg)
+
+Os dois arquivos `.bar` contêm arquivos de configuração de texto do jogo (`game.cfg`). Não são ES XML, mas arquivos de texto puro.
+
+| Arquivo | Tamanho | Conteúdo |
+|---------|---------|----------|
+| `gamesettings.bar` | 9 KB | `gamesettings.cfg` (9.391 bytes) |
+| `gamesettings2.bar` | 10 KB | `gamesettings2.cfg` (10.759 bytes) |
+
+**Conteúdo do `gamesettings.cfg`:**
+```
+// This file contains config definitions that will be run by everyone.
+// Add things here if they should affect all users by default.
+// noPregameRecording
+// useESOnline
+// esoprovider="dotnet"
+// esoconfigurl="http://esdev/developer.xml"
+// allMPConnectionTypes
+
+//Footprint controls.
+-footprints
+
+// IMPORTANT STUFF!! BEWARE OF KILLER MONKEY PACKS IF YOU CHANGE THIS!!!
+hackPregameBackground "iansbigideer"
+untiledPregameBackground
+
+//DCP/PDB Changes 08/29/00
+MPScenario
+
+// jce 8/27/2000 -- make some default settings for resolution/3d device
+primary
+xres=1024
+copyUpDirectory="u:\\RTS3Logs"
+```
+
+**Configurações principais:**
+- `noPregameRecording` — Desativa gravação de pré-jogo
+- `useESOnline` — Habilita conexão online
+- `esoprovider="dotnet"` — Provedor ES
+- `esoconfigurl="http://esdev/developer.xml"` — URL de configuração ES
+- `allMPConnectionTypes` — Todos os tipos de conexão multiplayer
+- `-footprints` — Desativa pegadas no mapa
+- `hackPregameBackground "iansbigideer"` — Fundo de pré-jogo
+- `untiledPregameBackground` — Fundo sem telas
+- `MPScenario` — Cenário multijogador
+- `primary` — Configuração primária
+- `xres=1024` — Resolução horizontal 1024
+- `copyUpDirectory="u:\\RTS3Logs"` — Diretório de logs
+
+---
+
 
 ---
 
