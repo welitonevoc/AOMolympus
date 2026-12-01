@@ -122,9 +122,9 @@ func start_new_match(
 	var p: Dictionary = PantheonCatalog.get_pantheon(active_pantheon)
 	var bonus: Dictionary = p.get("starting_bonus", {})
 
-	var base_food := float(game_config.config.starting_food)
-	var base_wood := float(game_config.config.starting_wood)
-	var base_gold := float(game_config.config.starting_gold)
+	var base_food := float(GameConfig.config.starting_food)
+	var base_wood := float(GameConfig.config.starting_wood)
+	var base_gold := float(GameConfig.config.starting_gold)
 	var base_favor := 20.0
 
 	if start_res_mode == "abundant":
@@ -217,3 +217,19 @@ func has_population_room(needed: int = 1) -> bool:
 func notify(message: String, is_warning: bool) -> void:
 	notification_emitted.emit(message, is_warning)
 	print("[GameState] %s" % message)
+
+func get_active_arena_size() -> float:
+	var spec: Dictionary = PantheonCatalog.get_map_size(active_map_size)
+	return float(spec.get("meters", 220.0))
+
+func set_selection(entities: Array) -> void:
+	for prev in selected_entities:
+		if is_instance_valid(prev) and prev.has_method("set_selected"):
+			prev.set_selected(false)
+	selected_entities.clear()
+	for ent in entities:
+		if is_instance_valid(ent):
+			selected_entities.append(ent)
+			if ent.has_method("set_selected"):
+				ent.set_selected(true)
+	selection_changed.emit(selected_entities)

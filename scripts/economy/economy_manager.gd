@@ -73,11 +73,11 @@ func _process_economy_tick() -> void:
 		elif resource_type == "favor":
 			favor_income += final_rate
 
-	var regen: float = game_config.config.regeneration_rate
+	var regen: float = GameConfig.config.regeneration_rate
 	if game_state.active_pantheon == "norse":
 		favor_income += regen * economy_interval
 	elif game_state.active_pantheon == "atlantean":
-		favor_income += game_config.config.regeneration_rate_gaia * economy_interval
+		favor_income += GameConfig.config.regeneration_rate_gaia * economy_interval
 
 	income_per_second = {
 		"food": food_income / economy_interval,
@@ -109,10 +109,10 @@ func create_trade_route(route_id: String, source_market: String, target_market: 
 	if trade_routes.has(route_id):
 		push_warning("[EconomyManager] Rota já existe: " + route_id)
 		return false
-	if distance < game_config.config.min_trade_distance:
-		push_warning("[EconomyManager] Distância menor que o mínimo (%f)" % game_config.config.min_trade_distance)
+	if distance < GameConfig.config.min_trade_distance:
+		push_warning("[EconomyManager] Distância menor que o mínimo (%f)" % GameConfig.config.min_trade_distance)
 		return false
-	var trade_factor: float = game_config.config.market_trade_factor
+	var trade_factor: float = GameConfig.config.market_trade_factor
 	var base_amount: float = 2.0 * (distance / 100.0) * trade_factor
 	trade_routes[route_id] = {
 		"source": source_market,
@@ -165,7 +165,7 @@ func send_tribute(amount: float, resource: String, from_faction: String, to_fact
 	if current < amount:
 		push_warning("[EconomyManager] Recursos insuficientes para tributo: %s %f < %f" % [resource, current, amount])
 		return false
-	var penalty: float = game_config.config.tribute_penalty
+	var penalty: float = GameConfig.config.tribute_penalty
 	var net_amount: float = amount * (1.0 - penalty)
 	var tribute_id: String = "tribute_%d" % Time.get_ticks_msec()
 	pending_tributes.append({
@@ -219,18 +219,18 @@ func get_income_per_second() -> Dictionary:
 	return income_per_second.duplicate()
 
 func get_trade_factor() -> float:
-	return game_config.config.market_trade_factor
+	return GameConfig.config.market_trade_factor
 
 func get_tribute_penalty() -> float:
-	return game_config.config.tribute_penalty
+	return GameConfig.config.tribute_penalty
 
 func get_build_efficiency(civilization: String) -> float:
 	return game_config.get_build_efficiency(civilization)
 
 func get_market_cost(resource: String, base_cost: float, is_buying: bool) -> float:
-	var delta: float = game_config.config.market_cost_delta_buy if is_buying else game_config.config.market_cost_delta_sell
-	var min_cost: float = game_config.config.market_cost_min
-	var max_cost: float = game_config.config.market_cost_max
+	var delta: float = GameConfig.config.market_cost_delta_buy if is_buying else GameConfig.config.market_cost_delta_sell
+	var min_cost: float = GameConfig.config.market_cost_min
+	var max_cost: float = GameConfig.config.market_cost_max
 	var new_cost: float = base_cost + delta
 	return clampf(new_cost, min_cost, max_cost)
 

@@ -140,21 +140,37 @@ func _process(delta: float) -> void:
 		diorama_camera.look_at(Vector3(0.0, 1.5, 0.0), Vector3.UP)
 
 func _create_main_vbox() -> void:
+	var panel := PanelContainer.new()
+	panel.name = "MainMenuPanel"
+	panel.anchors_preset = Control.PRESET_CENTER
+	panel.anchor_left = 0.5
+	panel.anchor_top = 0.5
+	panel.anchor_right = 0.5
+	panel.anchor_bottom = 0.5
+	panel.offset_left = -200
+	panel.offset_top = -230
+	panel.offset_right = 200
+	panel.offset_bottom = 230
+	var panel_tex := "res://assets/textures/ui/ui_generic_dialog_box.png"
+	if ResourceLoader.exists(panel_tex):
+		var sb := StyleBoxTexture.new()
+		sb.texture = load(panel_tex) as Texture2D
+		sb.texture_margin_left = 16
+		sb.texture_margin_top = 16
+		sb.texture_margin_right = 16
+		sb.texture_margin_bottom = 16
+		sb.content_margin_left = 24
+		sb.content_margin_top = 20
+		sb.content_margin_right = 24
+		sb.content_margin_bottom = 20
+		panel.add_theme_stylebox_override("panel", sb)
+	add_child(panel)
+
 	main_vbox = VBoxContainer.new()
 	main_vbox.name = "MainVBox"
-	# Centralizado na tela com tamanho fixo
-	main_vbox.anchors_preset = Control.PRESET_CENTER
-	main_vbox.anchor_left = 0.5
-	main_vbox.anchor_top = 0.5
-	main_vbox.anchor_right = 0.5
-	main_vbox.anchor_bottom = 0.5
-	main_vbox.offset_left = -160
-	main_vbox.offset_top = -150
-	main_vbox.offset_right = 160
-	main_vbox.offset_bottom = 150
 	main_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	main_vbox.add_theme_constant_override("separation", 15)
-	add_child(main_vbox)
+	main_vbox.add_theme_constant_override("separation", 12)
+	panel.add_child(main_vbox)
 
 func _clear_vbox() -> void:
 	for child in main_vbox.get_children():
@@ -234,15 +250,34 @@ func _show_submenu(state: MenuState, title: String, items: Array[Dictionary]) ->
 	_animate_menu_enter()
 
 func _add_title_label(text: String) -> void:
-	var label = Label.new()
+	var header_box := PanelContainer.new()
+	header_box.custom_minimum_size = Vector2(340, 48)
+	var tb_path := "res://assets/textures/misc/titlebar.png"
+	if ResourceLoader.exists(tb_path):
+		var tb_sb := StyleBoxTexture.new()
+		tb_sb.texture = load(tb_path) as Texture2D
+		tb_sb.texture_margin_left = 8
+		tb_sb.texture_margin_top = 8
+		tb_sb.texture_margin_right = 8
+		tb_sb.texture_margin_bottom = 8
+		header_box.add_theme_stylebox_override("panel", tb_sb)
+	var label := Label.new()
 	label.name = "TitleLabel"
 	label.text = text
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 28)
+	label.add_theme_font_size_override("font_size", 24)
 	label.add_theme_color_override("font_color", Color(0.96, 0.88, 0.55, 1.0))
-	label.custom_minimum_size = Vector2(320, 50)
-	main_vbox.add_child(label)
+	header_box.add_child(label)
+	main_vbox.add_child(header_box)
+
+	var sep_path := "res://assets/textures/ui/uimenuseparator.png"
+	if ResourceLoader.exists(sep_path):
+		var sep := TextureRect.new()
+		sep.texture = load(sep_path) as Texture2D
+		sep.custom_minimum_size = Vector2(320, 10)
+		sep.stretch_mode = TextureRect.STRETCH_SCALE
+		main_vbox.add_child(sep)
 
 func _add_main_button(text: String, callback: Callable) -> void:
 	var btn = Button.new()
@@ -252,20 +287,39 @@ func _add_main_button(text: String, callback: Callable) -> void:
 	btn.add_theme_font_size_override("font_size", 18)
 	btn.add_theme_color_override("font_color", Color(0.95, 0.9, 0.75, 1.0))
 	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.95, 0.7, 1.0))
-	var normal_sb := StyleBoxFlat.new()
-	normal_sb.bg_color = Color(0.14, 0.11, 0.08, 0.92)
-	normal_sb.border_color = Color(0.76, 0.60, 0.24, 0.9)
-	normal_sb.set_border_width_all(2)
-	normal_sb.set_corner_radius_all(6)
-	var hover_sb := normal_sb.duplicate() as StyleBoxFlat
-	hover_sb.bg_color = Color(0.24, 0.18, 0.11, 0.98)
-	hover_sb.border_color = Color(0.98, 0.82, 0.35, 1.0)
-	var pressed_sb := normal_sb.duplicate() as StyleBoxFlat
-	pressed_sb.bg_color = Color(0.10, 0.08, 0.05, 1.0)
-	btn.add_theme_stylebox_override("normal", normal_sb)
-	btn.add_theme_stylebox_override("hover", hover_sb)
-	btn.add_theme_stylebox_override("pressed", pressed_sb)
-	btn.add_theme_stylebox_override("focus", hover_sb)
+	var btn_tex_path := "res://assets/textures/misc/greek button background.png"
+	if not ResourceLoader.exists(btn_tex_path):
+		btn_tex_path = "res://assets/textures/ui/ui_generic_button.png"
+	if ResourceLoader.exists(btn_tex_path):
+		var n_tex := StyleBoxTexture.new()
+		n_tex.texture = load(btn_tex_path) as Texture2D
+		n_tex.texture_margin_left = 16
+		n_tex.texture_margin_top = 12
+		n_tex.texture_margin_right = 16
+		n_tex.texture_margin_bottom = 12
+		var h_tex := n_tex.duplicate() as StyleBoxTexture
+		h_tex.modulate_color = Color(1.3, 1.18, 0.85, 1.0)
+		var p_tex := n_tex.duplicate() as StyleBoxTexture
+		p_tex.modulate_color = Color(0.75, 0.7, 0.6, 1.0)
+		btn.add_theme_stylebox_override("normal", n_tex)
+		btn.add_theme_stylebox_override("hover", h_tex)
+		btn.add_theme_stylebox_override("pressed", p_tex)
+		btn.add_theme_stylebox_override("focus", h_tex)
+	else:
+		var normal_sb := StyleBoxFlat.new()
+		normal_sb.bg_color = Color(0.14, 0.11, 0.08, 0.92)
+		normal_sb.border_color = Color(0.76, 0.60, 0.24, 0.9)
+		normal_sb.set_border_width_all(2)
+		normal_sb.set_corner_radius_all(6)
+		var hover_sb := normal_sb.duplicate() as StyleBoxFlat
+		hover_sb.bg_color = Color(0.24, 0.18, 0.11, 0.98)
+		hover_sb.border_color = Color(0.98, 0.82, 0.35, 1.0)
+		var pressed_sb := normal_sb.duplicate() as StyleBoxFlat
+		pressed_sb.bg_color = Color(0.10, 0.08, 0.05, 1.0)
+		btn.add_theme_stylebox_override("normal", normal_sb)
+		btn.add_theme_stylebox_override("hover", hover_sb)
+		btn.add_theme_stylebox_override("pressed", pressed_sb)
+		btn.add_theme_stylebox_override("focus", hover_sb)
 	btn.pressed.connect(callback)
 	_connect_button_animations(btn)
 	main_vbox.add_child(btn)
@@ -351,10 +405,7 @@ func _start_campaign_mission(chapter_id: String, pantheon: String) -> void:
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_standard_game() -> void:
-	print("[TitleScreen] Partida Padrão (Skirmish)")
-	GameState.active_campaign_id = ""
-	game_started.emit({"mode": "skirmish", "difficulty": "normal", "map": "random"})
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
+	get_tree().change_scene_to_file("res://scenes/pre_game_menu.tscn")
 
 func _on_custom_game() -> void:
 	print("[TitleScreen] Partida Personalizada")
