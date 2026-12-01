@@ -12,6 +12,7 @@ extends Control
 const MAIN_SCENE_PATH: String = "res://scenes/main.tscn"
 const OlympusCinematicPlayer = preload("res://scripts/ui/olympus_cinematic_player.gd")
 const OlympusLocalizationManager = preload("res://scripts/core/olympus_localization_manager.gd")
+const OlympusTypography = preload("res://scripts/ui/olympus_typography.gd")
 
 # ── Painéis Principais ───────────────────────────────────────────────────────
 var _main_menu_panel: VBoxContainer
@@ -22,7 +23,7 @@ var _multiplayer_modal: PanelContainer
 var _compendium_modal: PanelContainer
 var _settings_modal: PanelContainer
 var _quit_modal: PanelContainer
-var _galeria_olympus: GaleriaOlympus
+var _galeria_olympus: CanvasLayer
 
 # ── Seleções de Skirmish ────────────────────────────────────────────────────
 var _selected_pantheon: String = "greek"
