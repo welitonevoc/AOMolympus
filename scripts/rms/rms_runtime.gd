@@ -1,0 +1,446 @@
+class_name RmsRuntime
+extends RefCounted
+## Runtime completo da API `rm*` do Age of Mythology para executar scripts `.xs` reais.
+
+const TILE_METERS := 2.0
+
+var rng := RandomNumberGenerator.new()
+var map_size_x: float = 220.0
+var map_size_z: float = 220.0
+var grid_w: int = 110
+var grid_h: int = 110
+var sea_level: float = 0.0
+var sea_type: String = "mediterranean sea"
+var base_terrain: String = "GrassDirt25"
+var lighting_set: String = ""
+
+var heights: PackedFloat32Array = PackedFloat32Array()
+var terrain_grid: PackedStringArray = PackedStringArray()
+var water_grid: PackedByteArray = PackedByteArray()
+
+var num_players: int = 2
+var player_locs: Array[Vector2] = [] # frações 0..1
+var player_teams: Array[int] = [0, 1, 2]
+var player_cultures: Array[int] = [0, 0, 2]
+
+var _classes: Dictionary = {} # name -> id
+var _class_areas: Dictionary = {} # class_id -> Array[Vector2] (posições em metros)
+var _constraints: Array[Dictionary] = []
+var _areas: Array[Dictionary] = []
+var _area_names: Dictionary = {} # name -> id
+var _object_defs: Array[Dictionary] = []
+var _placed_objects: Array[Dictionary] = [] # { "type": String, "pos": Vector3, "owner": int, "class_ids": Array }
+var _fair_locs: Array[Dictionary] = []
+var _placed_fair_locs: Array[Vector2] = []
+
+func setup(p_seed: int, p_num_players: int = 2) -> void:
+	rng.seed = p_seed
+	num_players = maxi(2, p_num_players)
+	player_locs.clear()
+	for i in range(num_players + 1):
+		player_locs.append(Vector2(0.5, 0.5))
+
+# ── Utilitários & Matemática ─────────────────────────────────────────────────
+
+func rmSetStatusText(_txt: String, _pct: float) -> void: pass
+func rmEchoInfo(txt: String) -> void: print("[RMS] ", txt)
+func rmRandFloat(lo: float, hi: float) -> float: return rng.randf_range(lo, hi)
+func rmRandInt(lo: int, hi: int) -> int: return rng.randi_range(lo, hi)
+func rmDegreesToRadians(deg: float) -> float: return deg_to_rad(deg)
+func rmXTilesToFraction(tiles: int) -> float: return float(tiles) / float(maxi(1, grid_w))
+func rmZTilesToFraction(tiles: int) -> float: return float(tiles) / float(maxi(1, grid_h))
+func rmXFractionToMeters(frac: float) -> float: return frac * map_size_x
+func rmAreaTilesToFraction(tiles: int) -> float: return float(tiles) / float(maxi(1, grid_w * grid_h))
+func rmAreaFractionToTiles(frac: float) -> int: return int(frac * float(grid_w * grid_h))
+
+# ── Mapa & Terreno ───────────────────────────────────────────────────────────
+
+func rmSetMapSize(sx: float, sz: float) -> void:
+	map_size_x = maxf(80.0, sx)
+	map_size_z = maxf(80.0, sz)
+	grid_w = maxi(32, int(map_size_x / TILE_METERS))
+	grid_h = maxi(32, int(map_size_z / TILE_METERS))
+	var total := (grid_w + 1) * (grid_h + 1)
+	heights.resize(total)
+	heights.fill(0.0)
+	terrain_grid.resize(total)
+	water_grid.resize(total)
+	water_grid.fill(0)
+
+func rmSetSeaLevel(lvl: float) -> void:
+	sea_level = lvl
+
+func rmSetSeaType(stype: String) -> void:
+	sea_type = stype
+
+func rmSetLightingSet(lset: String) -> void:
+	lighting_set = lset
+
+func rmTerrainInitialize(ttype: String, _height: float = 0.0) -> void:
+	base_terrain = ttype
+	terrain_grid.fill(ttype)
+
+func rmSetGaiaCiv(_civ: int) -> void: pass
+func rmAddPlayerResource(_pid: int, _res: String, _amt: float) -> void: pass
+
+# ── Jogadores ────────────────────────────────────────────────────────────────
+
+func rmPlacePlayersCircular(min_frac: float, max_frac: float, angle_var: float = 0.0) -> void:
+	var r := (min_frac + max_frac) * 0.5
+	var start_ang := rng.randf_range(0.0, TAU)
+	for i in range(1, num_players + 1):
+		var ang := start_ang + (float(i - 1) / float(num_players)) * TAU + rng.randf_range(-angle_var, angle_var)
+		var px := clampf(0.5 + cos(ang) * r, 0.12, 0.88)
+		var pz := clampf(0.5 + sin(ang) * r, 0.12, 0.88)
+		player_locs[i] = Vector2(px, pz)
+		_record_class_pos(rmClassID("player"), _frac_to_world(px, pz))
+
+func rmPlacePlayersSquare(dist: float, _min_frac: float = 0.0, _max_frac: float = 0.0) -> void:
+	rmPlacePlayersCircular(clampf(dist / maxf(1.0, map_size_x), 0.25, 0.4), 0.4, 0.15)
+
+func rmPlacePlayersLine(x1: float, z1: float, x2: float, z2: float, _dist: float = 0.0, _var: float = 0.0) -> void:
+	for i in range(1, num_players + 1):
+		var t := float(i - 1) / float(maxi(1, num_players - 1))
+		var px := lerpf(x1, x2, t)
+		var pz := lerpf(z1, z2, t)
+		player_locs[i] = Vector2(px, pz)
+		_record_class_pos(rmClassID("player"), _frac_to_world(px, pz))
+
+func rmPlayerLocXFraction(pid: int) -> float:
+	return player_locs[clampi(pid, 0, player_locs.size() - 1)].x
+
+func rmPlayerLocZFraction(pid: int) -> float:
+	return player_locs[clampi(pid, 0, player_locs.size() - 1)].y
+
+func rmSetTeamSpacingModifier(_mod: float) -> void: pass
+func rmSetPlacementTeam(_t: int) -> void: pass
+func rmSetPlacementSection(_a: float, _b: float) -> void: pass
+func rmGetPlayerCulture(pid: int) -> int: return player_cultures[clampi(pid, 0, player_cultures.size() - 1)]
+func rmGetPlayerTeam(pid: int) -> int: return player_teams[clampi(pid, 0, player_teams.size() - 1)]
+func rmGetPlayerCiv(_pid: int) -> int: return 0
+func rmGetNumberPlayersOnTeam(_tid: int) -> int: return 1
+
+# ── Classes & Restrições ─────────────────────────────────────────────────────
+
+func rmDefineClass(cname: String) -> int:
+	if not _classes.has(cname):
+		var cid := _classes.size()
+		_classes[cname] = cid
+		_class_areas[cid] = []
+	return _classes[cname]
+
+func rmClassID(cname: String) -> int:
+	return rmDefineClass(cname)
+
+func _record_class_pos(cid: int, world_pos: Vector2) -> void:
+	if not _class_areas.has(cid):
+		_class_areas[cid] = []
+	_class_areas[cid].append(world_pos)
+
+func rmCreateBoxConstraint(_name: String, x1: float, z1: float, x2: float, z2: float) -> int:
+	_constraints.append({"kind": "box", "x1": x1, "z1": z1, "x2": x2, "z2": z2})
+	return _constraints.size() - 1
+
+func rmCreateClassDistanceConstraint(_name: String, cid: int, dist: float) -> int:
+	_constraints.append({"kind": "class_dist", "cid": cid, "dist": dist})
+	return _constraints.size() - 1
+
+func rmCreateTypeDistanceConstraint(_name: String, obj_type: String, dist: float) -> int:
+	_constraints.append({"kind": "type_dist", "type": obj_type.to_lower(), "dist": dist})
+	return _constraints.size() - 1
+
+func rmCreateTerrainDistanceConstraint(_name: String, ttype: String, passable: bool, dist: float) -> int:
+	_constraints.append({"kind": "terrain_dist", "type": ttype.to_lower(), "passable": passable, "dist": dist})
+	return _constraints.size() - 1
+
+func rmCreateTerrainMaxDistanceConstraint(_name: String, ttype: String, passable: bool, dist: float) -> int:
+	_constraints.append({"kind": "terrain_max", "type": ttype.to_lower(), "passable": passable, "dist": dist})
+	return _constraints.size() - 1
+
+func rmCreateEdgeDistanceConstraint(_name: String, dist: float) -> int:
+	_constraints.append({"kind": "edge_dist", "dist": dist})
+	return _constraints.size() - 1
+
+func rmCreateAreaDistanceConstraint(_name: String, aid: int, dist: float) -> int:
+	_constraints.append({"kind": "area_dist", "aid": aid, "dist": dist})
+	return _constraints.size() - 1
+
+func rmCreateCliffRampConstraint(_name: String, _aid: int) -> int: return 0
+func rmCreateCliffEdgeMaxDistanceConstraint(_name: String, _aid: int, _dist: float) -> int: return 0
+
+# ── Áreas ────────────────────────────────────────────────────────────────────
+
+func rmCreateArea(aname: String, _parent: int = -1) -> int:
+	var aid := _areas.size()
+	_area_names[aname] = aid
+	_areas.append({
+		"id": aid, "name": aname,
+		"size_min": 0.01, "size_max": 0.02,
+		"loc": Vector2(0.5, 0.5), "has_loc": false,
+		"terrain": "", "forest": "", "water": "",
+		"base_height": 0.0, "has_height": false,
+		"cliff_height": 0.0, "classes": [], "constraints": [], "built": false
+	})
+	return aid
+
+func rmAreaID(aname: String) -> int:
+	return _area_names.get(aname, -1)
+
+func rmSetAreaSize(aid: int, smin: float, smax: float = -1.0) -> void:
+	if aid >= 0 and aid < _areas.size():
+		_areas[aid]["size_min"] = smin
+		_areas[aid]["size_max"] = smin if smax < 0.0 else smax
+
+func rmSetAreaLocation(aid: int, fx: float, fz: float) -> void:
+	if aid >= 0 and aid < _areas.size():
+		_areas[aid]["loc"] = Vector2(fx, fz)
+		_areas[aid]["has_loc"] = true
+
+func rmSetAreaLocPlayer(aid: int, pid: int) -> void:
+	rmSetAreaLocation(aid, rmPlayerLocXFraction(pid), rmPlayerLocZFraction(pid))
+
+func rmSetAreaLocTeam(aid: int, tid: int) -> void:
+	rmSetAreaLocPlayer(aid, clampi(tid + 1, 1, num_players))
+
+func rmSetAreaTerrainType(aid: int, ttype: String) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["terrain"] = ttype
+
+func rmSetAreaForestType(aid: int, ftype: String) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["forest"] = ftype
+
+func rmSetAreaWaterType(aid: int, wtype: String) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["water"] = wtype
+
+func rmSetAreaBaseHeight(aid: int, h: float) -> void:
+	if aid >= 0 and aid < _areas.size():
+		_areas[aid]["base_height"] = h
+		_areas[aid]["has_height"] = true
+
+func rmSetAreaCliffHeight(aid: int, h: float, _a: float = 0.0, _b: float = 0.0) -> void:
+	if aid >= 0 and aid < _areas.size():
+		_areas[aid]["cliff_height"] = h
+
+func rmAddAreaToClass(aid: int, cid: int) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["classes"].append(cid)
+
+func rmAddAreaConstraint(aid: int, cid: int) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["constraints"].append(cid)
+
+func rmSetAreaCoherence(_aid: int, _v: float) -> void: pass
+func rmSetAreaMinBlobs(_aid: int, _v: int) -> void: pass
+func rmSetAreaMaxBlobs(_aid: int, _v: int) -> void: pass
+func rmSetAreaMinBlobDistance(_aid: int, _v: float) -> void: pass
+func rmSetAreaMaxBlobDistance(_aid: int, _v: float) -> void: pass
+func rmSetAreaSmoothDistance(_aid: int, _v: int) -> void: pass
+func rmSetAreaHeightBlend(_aid: int, _v: int) -> void: pass
+func rmSetAreaWarnFailure(_aid: int, _v: bool) -> void: pass
+func rmAddAreaTerrainLayer(_aid: int, _t: String, _a: float, _b: float) -> void: pass
+func rmSetAreaTerrainLayerVariance(_aid: int, _v: bool) -> void: pass
+func rmSetAreaCliffType(_aid: int, _t: String) -> void: pass
+func rmSetAreaCliffPainting(_aid: int, _a: bool, _b: bool, _c: bool, _d: float = 0.0, _e: bool = false) -> void: pass
+func rmSetAreaCliffEdge(_aid: int, _a: int, _b: float, _c: float, _d: float, _e: int) -> void: pass
+func rmAddAreaInfluenceSegment(_aid: int, _x1: float, _z1: float, _x2: float, _z2: float) -> void: pass
+func rmSetPlayerArea(_pid: int, _aid: int) -> void: pass
+func rmSetTeamArea(_tid: int, _aid: int) -> void: pass
+
+func rmBuildArea(aid: int) -> bool:
+	if aid < 0 or aid >= _areas.size() or _areas[aid]["built"]:
+		return false
+	var area: Dictionary = _areas[aid]
+	area["built"] = true
+
+	var center_frac: Vector2 = area["loc"] if area["has_loc"] else Vector2(rng.randf_range(0.15, 0.85), rng.randf_range(0.15, 0.85))
+	var center_w := _frac_to_world(center_frac.x, center_frac.y)
+	var area_frac := rng.randf_range(float(area["size_min"]), float(area["size_max"]))
+	var radius_m := sqrt(maxf(0.0001, area_frac) * map_size_x * map_size_z / PI)
+
+	for cid in area["classes"]:
+		_record_class_pos(cid, center_w)
+
+	var gx_c := int((center_w.x + map_size_x * 0.5) / TILE_METERS)
+	var gz_c := int((center_w.y + map_size_z * 0.5) / TILE_METERS)
+	var r_tiles := maxi(1, int(radius_m / TILE_METERS))
+
+	for dz in range(-r_tiles, r_tiles + 1):
+		for dx in range(-r_tiles, r_tiles + 1):
+			var gx := gx_c + dx
+			var gz := gz_c + dz
+			if gx < 0 or gx > grid_w or gz < 0 or gz > grid_h:
+				continue
+			if dx * dx + dz * dz <= r_tiles * r_tiles:
+				var idx := gz * (grid_w + 1) + gx
+				if area["has_height"]:
+					heights[idx] = float(area["base_height"])
+				elif float(area["cliff_height"]) != 0.0:
+					heights[idx] = float(area["cliff_height"])
+				if String(area["terrain"]) != "":
+					terrain_grid[idx] = String(area["terrain"])
+				if String(area["water"]) != "":
+					water_grid[idx] = 1
+					heights[idx] = sea_level - 1.5
+
+	if String(area["forest"]) != "":
+		var tree_count := maxi(4, int(radius_m * 0.85))
+		for _t in range(tree_count):
+			var ang := rng.randf_range(0.0, TAU)
+			var dist := rng.randf_range(0.0, radius_m * 0.85)
+			var tx := center_w.x + cos(ang) * dist
+			var tz := center_w.y + sin(ang) * dist
+			_placed_objects.append({
+				"type": "Tree", "pos": Vector3(tx, 0.0, tz), "owner": 0, "class_ids": area["classes"]
+			})
+	return true
+
+func rmBuildAllAreas() -> void:
+	for i in range(_areas.size()):
+		if not _areas[i]["built"]:
+			rmBuildArea(i)
+
+# ── Objetos ──────────────────────────────────────────────────────────────────
+
+func rmCreateObjectDef(oname: String) -> int:
+	_object_defs.append({
+		"name": oname, "items": [], "classes": [], "constraints": [],
+		"min_dist": 0.0, "max_dist": 10.0
+	})
+	return _object_defs.size() - 1
+
+func rmAddObjectDefItem(oid: int, item_type: String, count: int, cluster_dist: float) -> void:
+	if oid >= 0 and oid < _object_defs.size():
+		_object_defs[oid]["items"].append({"type": item_type, "count": count, "cluster": cluster_dist})
+
+func rmAddObjectDefToClass(oid: int, cid: int) -> void:
+	if oid >= 0 and oid < _object_defs.size(): _object_defs[oid]["classes"].append(cid)
+
+func rmSetObjectDefMinDistance(oid: int, d: float) -> void:
+	if oid >= 0 and oid < _object_defs.size(): _object_defs[oid]["min_dist"] = d
+
+func rmSetObjectDefMaxDistance(oid: int, d: float) -> void:
+	if oid >= 0 and oid < _object_defs.size(): _object_defs[oid]["max_dist"] = d
+
+func rmAddObjectDefConstraint(oid: int, cid: int) -> void:
+	if oid >= 0 and oid < _object_defs.size(): _object_defs[oid]["constraints"].append(cid)
+
+func rmPlaceObjectDefPerPlayer(oid: int, use_player_owner: bool, count: int = 1) -> void:
+	for pid in range(1, num_players + 1):
+		var owner := pid if use_player_owner else 0
+		var loc := player_locs[pid]
+		rmPlaceObjectDefAtLoc(oid, owner, loc.x, loc.y, count)
+
+func rmPlaceObjectDefAtLoc(oid: int, owner: int, fx: float, fz: float, count: int = 1) -> void:
+	if oid < 0 or oid >= _object_defs.size():
+		return
+	var odef: Dictionary = _object_defs[oid]
+	var origin := _frac_to_world(fx, fz)
+	for _c in range(count):
+		var pos := origin
+		for _try in range(25):
+			var ang := rng.randf_range(0.0, TAU)
+			var dist := rng.randf_range(float(odef["min_dist"]), float(odef["max_dist"]))
+			var cand := origin + Vector2(cos(ang) * dist, sin(ang) * dist)
+			if _check_constraints(cand, odef["constraints"]):
+				pos = cand
+				break
+		for item in odef["items"]:
+			for _k in range(int(item["count"])):
+				var j_ang := rng.randf_range(0.0, TAU)
+				var j_dist := rng.randf_range(0.0, float(item["cluster"]))
+				var p := pos + Vector2(cos(j_ang) * j_dist, sin(j_ang) * j_dist)
+				_placed_objects.append({
+					"type": String(item["type"]),
+					"pos": Vector3(p.x, 0.0, p.y),
+					"owner": owner,
+					"class_ids": odef["classes"]
+				})
+				for cid in odef["classes"]:
+					_record_class_pos(cid, p)
+
+func rmPlaceObjectDefInArea(oid: int, owner: int, aid: int, count: int = 1) -> void:
+	if aid >= 0 and aid < _areas.size():
+		var loc: Vector2 = _areas[aid]["loc"]
+		rmPlaceObjectDefAtLoc(oid, owner, loc.x, loc.y, count)
+	else:
+		rmPlaceObjectDefAtLoc(oid, owner, 0.5, 0.5, count)
+
+func rmPlaceObjectDefAtAreaLoc(oid: int, owner: int, aid: int, count: int = 1) -> void:
+	rmPlaceObjectDefInArea(oid, owner, aid, count)
+
+func rmPlaceObjectDefInRandomAreaOfClass(oid: int, owner: int, _cid: int, count: int = 1) -> void:
+	rmPlaceObjectDefAtLoc(oid, owner, rng.randf_range(0.2, 0.8), rng.randf_range(0.2, 0.8), count)
+
+func rmGetNumberUnitsPlaced(_oid: int) -> int: return 1
+
+func _check_constraints(pos: Vector2, cids: Array) -> bool:
+	var fx := (pos.x + map_size_x * 0.5) / map_size_x
+	var fz := (pos.y + map_size_z * 0.5) / map_size_z
+	for cid in cids:
+		if cid < 0 or cid >= _constraints.size():
+			continue
+		var c: Dictionary = _constraints[cid]
+		match String(c["kind"]):
+			"box":
+				if fx < float(c["x1"]) or fx > float(c["x2"]) or fz < float(c["z1"]) or fz > float(c["z2"]):
+					return false
+			"class_dist":
+				for p2 in _class_areas.get(int(c["cid"]), []):
+					if pos.distance_to(p2) < float(c["dist"]):
+						return false
+			"edge_dist":
+				var m := float(c["dist"])
+				if absf(pos.x) > map_size_x * 0.5 - m or absf(pos.y) > map_size_z * 0.5 - m:
+					return false
+	return true
+
+# ── FairLocs, Conexões & Triggers (stubs compatíveis) ────────────────────────
+
+func rmAddFairLoc(name: String, forward: bool, inside: bool, min_d: float, max_d: float, _d2: float = 0.0, _d3: float = 0.0) -> int:
+	_fair_locs.append({"name": name, "forward": forward, "inside": inside, "min": min_d, "max": max_d})
+	return _fair_locs.size() - 1
+func rmAddFairLocConstraint(_fid: int, _cid: int) -> void: pass
+func rmPlaceFairLocs() -> void:
+	_placed_fair_locs.clear()
+	for pid in range(1, num_players + 1):
+		for fl in _fair_locs:
+			var ang := rng.randf_range(0.0, TAU)
+			var dist := rng.randf_range(float(fl["min"]), float(fl["max"]))
+			var p := _frac_to_world(player_locs[pid].x, player_locs[pid].y) + Vector2(cos(ang) * dist, sin(ang) * dist)
+			_placed_fair_locs.append(Vector2((p.x + map_size_x * 0.5) / map_size_x, (p.y + map_size_z * 0.5) / map_size_z))
+func rmGetNumberFairLocs() -> int: return _placed_fair_locs.size()
+func rmFairLocXFraction(idx: int) -> float: return _placed_fair_locs[clampi(idx, 0, _placed_fair_locs.size() - 1)].x if not _placed_fair_locs.is_empty() else 0.5
+func rmFairLocZFraction(idx: int) -> float: return _placed_fair_locs[clampi(idx, 0, _placed_fair_locs.size() - 1)].y if not _placed_fair_locs.is_empty() else 0.5
+func rmResetFairLocs() -> void: _fair_locs.clear(); _placed_fair_locs.clear()
+
+func rmCreateConnection(_n: String) -> int: return 0
+func rmSetConnectionType(_id: int, _t: int, _a: bool = true, _b: float = 0.0) -> void: pass
+func rmSetConnectionWidth(_id: int, _w: float, _v: float = 0.0) -> void: pass
+func rmSetConnectionBaseHeight(_id: int, _h: float) -> void: pass
+func rmSetConnectionHeightBlend(_id: int, _b: int) -> void: pass
+func rmSetConnectionSmoothDistance(_id: int, _d: int) -> void: pass
+func rmSetConnectionWarnFailure(_id: int, _w: bool) -> void: pass
+func rmSetConnectionTerrainCost(_id: int, _t: String, _c: float) -> void: pass
+func rmSetConnectionPositionVariance(_id: int, _v: float) -> void: pass
+func rmAddConnectionArea(_id: int, _aid: int) -> void: pass
+func rmAddConnectionToClass(_id: int, _cid: int) -> void: pass
+func rmAddConnectionStartConstraint(_id: int, _cid: int) -> void: pass
+func rmAddConnectionEndConstraint(_id: int, _cid: int) -> void: pass
+func rmAddConnectionTerrainReplacement(_id: int, _a: String, _b: String) -> void: pass
+func rmBuildConnection(_id: int) -> void: pass
+
+func rmCreateTrigger(_n: String) -> int: return 0
+func rmTriggerID(_n: String) -> int: return 0
+func rmSwitchToTrigger(_id: int) -> void: pass
+func rmSetTriggerPriority(_p: int) -> void: pass
+func rmSetTriggerActive(_a: bool) -> void: pass
+func rmSetTriggerLoop(_l: bool) -> void: pass
+func rmAddTriggerCondition(_c: String) -> void: pass
+func rmSetTriggerConditionParam(_p: String, _v: String) -> void: pass
+func rmSetTriggerConditionParamInt(_p: String, _v: int) -> void: pass
+func rmAddTriggerEffect(_e: String) -> void: pass
+func rmSetTriggerEffectParam(_p: String, _v: String) -> void: pass
+func rmSetTriggerEffectParamInt(_p: String, _v: int) -> void: pass
+func rmSetTriggerEffectParamFloat(_p: String, _v: float) -> void: pass
+func PlayerNameString(pid: int) -> String: return "Player %d" % pid
+func PlayerIDNameString(pid: int) -> String: return "Player %d" % pid
+
+func _frac_to_world(fx: float, fz: float) -> Vector2:
+	return Vector2((fx - 0.5) * map_size_x, (fz - 0.5) * map_size_z)

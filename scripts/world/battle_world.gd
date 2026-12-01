@@ -156,15 +156,34 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	player_base_pos = Vector3(-arena_size * ratio, 0.0, arena_size * (ratio * 0.90))
 	enemy_base_pos = Vector3(arena_size * ratio, 0.0, -arena_size * (ratio * 0.90))
 
-	# 2. Gera o mapa procedural com os aneis concêntricos de recursos
-	var gen_result: Dictionary = BiomeMapGenerator.build_biome_environment(
-		_terrain_holder,
-		GameState.active_biome,
-		arena_size,
-		player_base_pos,
-		enemy_base_pos,
-		GameState.map_seed
-	)
+	# 2. Gera o mapa via motor RMS original (.xs) se existir, senão usa BiomeMapGenerator
+	var xs_path := "res://data/rm/%s.xs" % GameState.active_random_map_preset
+	if not FileAccess.file_exists(xs_path):
+		xs_path = "res://data/rm/mediterranean.xs"
+	var gen_result: Dictionary = {}
+	if FileAccess.file_exists(xs_path):
+		gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
+			xs_path,
+			_terrain_holder,
+			GameState.active_biome,
+			GameState.active_map_size,
+			GameState.map_seed,
+			2
+		)
+		if not gen_result.is_empty():
+			arena_size = float(gen_result.get("arena_size", arena_size))
+			player_base_pos = gen_result.get("player_base", player_base_pos)
+			enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
+			_setup_navigation_mesh()
+	if gen_result.is_empty():
+		gen_result = BiomeMapGenerator.build_biome_environment(
+			_terrain_holder,
+			GameState.active_biome,
+			arena_size,
+			player_base_pos,
+			enemy_base_pos,
+			GameState.map_seed
+		)
 	_apply_day_night_lighting(GameState.is_night)
 
 	# 3. Instancia recursos procedurais do plano do bioma

@@ -1,11 +1,11 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1796128645
+::res://::1796141786
 .mcp.json::JSON::-1::1796127585::0::1::::<><><>0<>0<><>::
 _zz_diag_probe.gd::GDScript::1742026968341532981::1796127586::0::1::::ZzDiagProbe<>Node<><>0<>0<><>::
 AGENTS.md::TextFile::-1::1796127585::0::1::::<><><>0<>0<><>::
 ANALISE_GERAL_UPGRADE.md::TextFile::-1::1796127585::0::1::::<><><>0<>0<><>::
 catalogo_db.json::JSON::-1::1796127586::0::1::::<><><>0<>0<><>::
-debug_model_diag.txt::TextFile::-1::1796137524::0::1::::<><><>0<>0<><>::
+debug_model_diag.txt::TextFile::-1::1796143001::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1796127586::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1838794579965128469::1796127586::1796127586::1::::<><><>0<>0<>2e548944aabc4eecdc9c7c74466db0af<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 INTEGRACAO_AOM_ESPECIALISTA.md::TextFile::-1::1796127585::0::1::::<><><>0<>0<><>::
@@ -390,7 +390,7 @@ colosso_diffuse_hd.png::CompressedTexture2D::9199118288004993766::1796127613::17
 colosso_emissive_hd.png::CompressedTexture2D::4235102256859922634::1796127613::1796128035::1::::<><><>0<>0<>8e93dc0875c190ea891251c9290d1b8a<>res://.godot/imported/colosso_emissive_hd.png-0da8ea7c708f611accdf2f02bb512d8b.ctex::
 colosso_normal_hd.png::CompressedTexture2D::4197368467611848450::1796127613::1796128035::1::::<><><>0<>0<>e297c45b635e84e02ab8ec9e63d2c6e3<>res://.godot/imported/colosso_normal_hd.png-61705ae006318d22bce41ea5c6e7e1cc.ctex::
 colosso_roughness_hd.png::CompressedTexture2D::6519368342113111469::1796127613::1796128034::1::::<><><>0<>0<>51b84f17633cf9259b52ea06496fb8e6<>res://.godot/imported/colosso_roughness_hd.png-5b860f9f43285cdc43db469dd7800cd2.ctex::
-::res://assets/textures/buildings/::1796139911
+::res://assets/textures/buildings/::1796139945
 building attachments.png::CompressedTexture2D::7427022187840707149::1796138639::1796139943::1::::<><><>0<>0<>b0e0f03b9e30aec21a479324de5c578f<>res://.godot/imported/building attachments.png-3a8f7dba882d10576058cd3f2273f001.ctex::
 building construction 3x3 shadow.png::CompressedTexture2D::8405552840039767837::1796139119::1796139943::1::::<><><>0<>0<>6b27886f5aabaaafa135b9600e54e50c<>res://.godot/imported/building construction 3x3 shadow.png-2fea03bd9befa7b764ed7a53cae1ac61.ctex::
 building construction 5x2.png::CompressedTexture2D::5925530969577846307::1796138639::1796139943::1::::<><><>0<>0<>68bba79a893c8276436429d6a895c980<>res://.godot/imported/building construction 5x2.png-11ec1c6cd300832e7c64321028677f77.ctex::
@@ -883,7 +883,7 @@ buildingestatue01.png::CompressedTexture2D::2339144353643122560::1796138643::179
 buildingshadow_decal.png::CompressedTexture2D::7560399001815223448::1796138643::1796139939::1::::<><><>0<>0<>d36fcc6d9acf76dbdfbf952ddce8880e<>res://.godot/imported/buildingshadow_decal.png-e71e23cb686ad44e8acec4edd1ea7e49.ctex::
 buildingshadow_decaltc.png::CompressedTexture2D::5446711099650581947::1796138643::1796139939::1::::<><><>0<>0<>0435a0aba3ac9986e4399ca39446806c<>res://.godot/imported/buildingshadow_decaltc.png-3260f7cefd53d2cbf5bd05c615f72076.ctex::
 building_e_monumentbase_map.png::CompressedTexture2D::1445606257408823321::1796138643::1796139939::1::::<><><>0<>0<>e14464dad1d8c2fb8fa5c4854005378e<>res://.godot/imported/building_e_monumentbase_map.png-78ca6d1c60b034f722b0e4127c9b5863.ctex::
-::res://assets/textures/fauna/::1796139910
+::res://assets/textures/fauna/::1796139942
 animal aurochs map.png::CompressedTexture2D::4303064865498181056::1796138638::1796139939::1::::<><><>0<>0<>587abc2f34f5c940e66e1f435940e111<>res://.godot/imported/animal aurochs map.png-08e3309b50228ec19dda0202506e1fb2.ctex::
 animal baboon corpse bodya.png::CompressedTexture2D::3353947250300790860::1796138638::1796139939::1::::<><><>0<>0<>85427a7d4529cb5f1f186ef91b985e03<>res://.godot/imported/animal baboon corpse bodya.png-6806980ee1a372eee5cff998a24f3fa6.ctex::
 animal baboon corpse skeletona.png::CompressedTexture2D::2559207182636168289::1796138638::1796139939::1::::<><><>0<>0<>70d380e5ba492756f1b911b20295722c<>res://.godot/imported/animal baboon corpse skeletona.png-8dfa182ed3e04587d6ce650c37354d6c.ctex::
@@ -985,7 +985,7 @@ animal wolf corpse bodya.png::CompressedTexture2D::4060199526039345525::17961386
 animal wolf corpse skeletona.png::CompressedTexture2D::7643634080456108104::1796138638::1796139942::1::::<><><>0<>0<>212d584c701069ea87c9296e1714a194<>res://.godot/imported/animal wolf corpse skeletona.png-3d340c3c4f268254aa0f066b1d33f84e.ctex::
 animal wolf map.png::CompressedTexture2D::1453683019340227139::1796138638::1796139942::1::::<><><>0<>0<>edadf8345480681b76a4c6088855c472<>res://.godot/imported/animal wolf map.png-77b3d182a28a9c61c09078a25a93c334.ctex::
 animal zebra map.png::CompressedTexture2D::3376633962212351746::1796138638::1796139942::1::::<><><>0<>0<>1fd22eaf2b224aeb28210169491166d0<>res://.godot/imported/animal zebra map.png-38c97fbbbb984c77478c0278cc2a7257.ctex::
-::res://assets/textures/misc/::1796139911
+::res://assets/textures/misc/::1796139951
 agamemnon map.png::CompressedTexture2D::3101947843319090106::1796137925::1796139942::1::::<><><>0<>0<>ffe4f1bab66c9416e839c9ee8c283f2c<>res://.godot/imported/agamemnon map.png-6ee09bbf2dd8d6e6cec8c48d8f0e68d6.ctex::
 ankh.png::CompressedTexture2D::4173531375005053091::1796138638::1796139942::1::::<><><>0<>0<>da324b9e1d1f593649764883305fd173<>res://.godot/imported/ankh.png-51a7c2f1c6cef3aab57ee06aa3c8acf7.ctex::
 archer e slinger bronze.png::CompressedTexture2D::487904996155032380::1796138638::1796139942::1::::<><><>0<>0<>b20e4c4f7c59e2cd735ada4e8b9c10f6<>res://.godot/imported/archer e slinger bronze.png-6c25b77397ba043c76461a04d6d3cdae.ctex::
@@ -2503,7 +2503,7 @@ sfx_n_nidhogg_corpse_bodya.png::CompressedTexture2D::2581527200372625862::179612
 sfx_n_nidhogg_fire_breath.png::CompressedTexture2D::8599158591401696309::1796127613::1796128035::1::::<><><>0<>0<>c27b095885699079e64987a1fbe0d654<>res://.godot/imported/sfx_n_nidhogg_fire_breath.png-e4246a29ceed2201564d529253fbb501.ctex::
 sfx_n_nidhogg_fire_breath_ground.png::CompressedTexture2D::956148745622683183::1796127613::1796128035::1::::<><><>0<>0<>93ab4867dd4955125a2f14e885c39688<>res://.godot/imported/sfx_n_nidhogg_fire_breath_ground.png-6d17b856097704efeac9d4df1092fdeb.ctex::
 special_n_fire_giant.png::CompressedTexture2D::5554598201828191588::1796127613::1796128034::1::::<><><>0<>0<>80f2fd617e6e843980826fd7f3a37791<>res://.godot/imported/special_n_fire_giant.png-9cea99c69870696fbc1a01cacccd59fa.ctex::
-::res://assets/textures/sfx/::1796139911
+::res://assets/textures/sfx/::1796139937
 sfx a acid flame a.png::CompressedTexture2D::4661942693639237852::1796139120::1796139928::1::::<><><>0<>0<>cd6420882499daf3578480acab65ab49<>res://.godot/imported/sfx a acid flame a.png-034fb380bbad2fd8b6ddf9c18613543d.ctex::
 sfx a acid flame b.png::CompressedTexture2D::3297594014690887403::1796139120::1796139928::1::::<><><>0<>0<>259f8957cca145ee2ad79de6c2b5e2c1<>res://.godot/imported/sfx a acid flame b.png-e48432e622c29ee9782bd23f8c113bde.ctex::
 sfx a acid flame c.png::CompressedTexture2D::86969750430108870::1796139120::1796139928::1::::<><><>0<>0<>2aa4a008c22724f3aeaa596c215d3466<>res://.godot/imported/sfx a acid flame c.png-36508f6ea83ef673a3568877df25f52c.ctex::
@@ -2773,7 +2773,7 @@ sfx x vortex portal2.png::CompressedTexture2D::5399305346524818677::1796139120::
 sfx x vortex portal3.png::CompressedTexture2D::4500105748964754629::1796139120::1796139937::1::::<><><>0<>0<>c96ee275b81a3905d0b10434f420ba02<>res://.godot/imported/sfx x vortex portal3.png-c81cc62e23ff0f46ec38a08e53d5d8fa.ctex::
 sfx x vortex portal4.png::CompressedTexture2D::947187461985946851::1796139120::1796139937::1::::<><><>0<>0<>12ccaefa8f45562c480083192617e477<>res://.godot/imported/sfx x vortex portal4.png-be1271d709e8fde372389e717c9a33d9.ctex::
 sfx x vortex portal.png::CompressedTexture2D::5153730206346491820::1796139120::1796139937::1::::<><><>0<>0<>685be25f37c016b7be8eec897e12a3df<>res://.godot/imported/sfx x vortex portal.png-73e63a324ec8c70b1af81dbef879dbde.ctex::
-::res://assets/textures/terrain/::1796139911
+::res://assets/textures/terrain/::1796139939
 atlantis.png::CompressedTexture2D::8377170718702179124::1796139121::1796139937::1::::<><><>0<>0<>65d232b5132e522c6cbcd88f3cf7cd25<>res://.godot/imported/atlantis.png-bfcf464c417a92432df53e5d8b4129df.ctex::
 desert.png::CompressedTexture2D::3362040578765230680::1796138654::1796139937::1::::<><><>0<>0<>5db1d5430ebe9a1e37a5c09440f1156c<>res://.godot/imported/desert.png-28dbcdf7557f2bd0719f779e983e4d6d.ctex::
 mediterranean.png::CompressedTexture2D::3632047919286905369::1796138657::1796139937::1::::<><><>0<>0<>529ecf59f97282341822d2bc0c71c219<>res://.godot/imported/mediterranean.png-7155c6d83a28ca363d4b00465931a2da.ctex::
@@ -3100,7 +3100,7 @@ world x statue kronos sprite.png::CompressedTexture2D::5103827530549524216::1796
 world x statue oranos sprite.png::CompressedTexture2D::4066246122913138684::1796139121::1796139934::1::::<><><>0<>0<>585dce5d4270690b77353bd4abfcc40c<>res://.godot/imported/world x statue oranos sprite.png-89b387e11f4f010814ce660c4dd101c8.ctex::
 world x volcano lava.png::CompressedTexture2D::3446396879739735240::1796139121::1796139934::1::::<><><>0<>0<>410a8dae25ef6ba7345b00d042466031<>res://.godot/imported/world x volcano lava.png-b145e0709bae254b28d3fbcdb494961d.ctex::
 world x volcano.png::CompressedTexture2D::6151701931194452635::1796139121::1796139934::1::::<><><>0<>0<>f5aa68127b05d0f4e1b4c9fe836558e1<>res://.godot/imported/world x volcano.png-3b4dff2011f864dfa237206cc5205fa6.ctex::
-::res://assets/textures/ui/::1796139911
+::res://assets/textures/ui/::1796139936
 icon object stat attack pierce.png::CompressedTexture2D::6842905449438286919::1796138648::1796139934::1::::<><><>0<>0<>989a5aef784ba6d5c787c878975f9db2<>res://.godot/imported/icon object stat attack pierce.png-7bd6b41ba4ba1c52e367137d840321df.ctex::
 icon resource population.png::CompressedTexture2D::6243086684935813223::1796138648::1796139934::1::::<><><>0<>0<>229b57bf57ba77fce55faaba328e223f<>res://.godot/imported/icon resource population.png-db03f8e1c15c73305d9f3eb78334f594.ctex::
 ui garrison pips.png::CompressedTexture2D::550868297961987186::1796138654::1796139934::1::::<><><>0<>0<>44fff9736e0ff7f8a9856ac6437932a1<>res://.godot/imported/ui garrison pips.png-2989e9dd57a80201fa66017f3ffe9e7a.ctex::
@@ -3382,7 +3382,7 @@ ui_x_menu_.png::CompressedTexture2D::1938299369410013836::1796139121::1796139935
 ui_x_title_.png::CompressedTexture2D::143321637824505383::1796139121::1796139935::1::::<><><>0<>0<>b27030651df61b07570c1ef9d6248aa9<>res://.godot/imported/ui_x_title_.png-a6c8b8841d14784e283d6b17b87b38b9.ctex::
 ui_x_title_titan.png::CompressedTexture2D::3802422879541079506::1796139121::1796139935::1::::<><><>0<>0<>90ae6e60b62814c621af132afc2401df<>res://.godot/imported/ui_x_title_titan.png-78bf78edb01ef44dd534ab142e461e3f.ctex::
 ui_x_top_bar_.png::CompressedTexture2D::7578921693568127545::1796139121::1796139935::1::::<><><>0<>0<>09f9b2cda4df99a85e7ea4e28f5f62c8<>res://.godot/imported/ui_x_top_bar_.png-288f7114f5911e89b91d78ec315734aa.ctex::
-::res://assets/textures/units/::1796139911
+::res://assets/textures/units/::1796139935
 hero g achilles cape.png::CompressedTexture2D::4886606986538782155::1796138647::1796139935::1::::<><><>0<>0<>d354cb48b2e2842de6bcb0a3d7014687<>res://.godot/imported/hero g achilles cape.png-3627a21ac3d0aba47c048c1c5d76b056.ctex::
 hero g achilles corpse bodya.png::CompressedTexture2D::8506019085533245909::1796138647::1796139935::1::::<><><>0<>0<>2992f1ac2499957b460d33d162c772ec<>res://.godot/imported/hero g achilles corpse bodya.png-ec593f1c52e46fcc65fa5d69fce2ce3f.ctex::
 hero g achilles corpse skeletona.png::CompressedTexture2D::5252584748218865995::1796138647::1796139934::1::::<><><>0<>0<>ca50bfd3f944811486a3ef7c56d67324<>res://.godot/imported/hero g achilles corpse skeletona.png-89ccc36fc60d0df87b8281e4d4a98aa7.ctex::
@@ -4456,7 +4456,7 @@ olympus_tactical_map_mediterranean.png::CompressedTexture2D::7329441835004445523
 olympus_tactical_map_megarandom.png::CompressedTexture2D::3583007222958339527::1796127621::1796128025::1::::<><><>0<>0<>0540c52203ef4fee319ebdeadc2edaee<>res://.godot/imported/olympus_tactical_map_megarandom.png-750596d29c228b7672f9680ea372f49b.ctex::
 olympus_tactical_minimap_bg.png::CompressedTexture2D::1474914786692668716::1796127621::1796128025::1::::<><><>0<>0<>4678ed9c1aa72179f4d3ac74df3a13ae<>res://.godot/imported/olympus_tactical_minimap_bg.png-2f7bfecf72fa44161497acd51a843a40.ctex::
 savannah_jungle.jpg::CompressedTexture2D::5533724569534457459::1796127621::1796128025::1::::<><><>0<>0<>9395795c7f0b81bf8f54de62ada208b5<>res://.godot/imported/savannah_jungle.jpg-8f3df69734f64034c4451ba2149105c5.ctex::
-::res://assets/ui/portraits/::1796128028
+::res://assets/ui/portraits/::1796143454
 cronos_major.jpg::CompressedTexture2D::7101989309503546682::1796127621::1796128026::1::::<><><>0<>0<>69b9c10c80904f87c52707f3a56b5697<>res://.godot/imported/cronos_major.jpg-8a7170d0c252b4997452eca9e7e26d57.ctex::
 demeter_major.jpg::CompressedTexture2D::6367173403320424866::1796127622::1796128026::1::::<><><>0<>0<>c43669622ed4d14bbe7fed4c2bdc784f<>res://.godot/imported/demeter_major.jpg-f3297a15a9812b3640cfdfe026234490.ctex::
 freyr_major.jpg::CompressedTexture2D::2521560955340271975::1796127622::1796128028::1::::<><><>0<>0<>0918c2341eafa50327096cc9fc5912ec<>res://.godot/imported/freyr_major.jpg-7a0bdee3a9e4598f7604f8c440955609.ctex::
@@ -4464,6 +4464,7 @@ fuxi_major.jpg::CompressedTexture2D::8732121280755907517::1796127622::1796128028
 gaia_major.jpg::CompressedTexture2D::10115369558195716::1796127622::1796128028::1::::<><><>0<>0<>6d1af7401572a440fd3a537f517db72d<>res://.godot/imported/gaia_major.jpg-6013f26c493783a937ecf942ac32e67e.ctex::
 hades_major.jpg::CompressedTexture2D::1691962912884421012::1796127622::1796128028::1::::<><><>0<>0<>aab0d98d63ccfed91188241463330f27<>res://.godot/imported/hades_major.jpg-4cff3f6097f81e740c496a5875f37513.ctex::
 isis_major.jpg::CompressedTexture2D::5438767350650970942::1796127622::1796128027::1::::<><><>0<>0<>a82a3ac328eec0732547d7ba0b0a4e53<>res://.godot/imported/isis_major.jpg-2dceafd6883e4b7fd017f521761c83b3.ctex::
+kronos_major.jpg::CompressedTexture2D::980668486215733578::1796127621::1796143554::1::::<><><>0<>0<>05ecdaa936683a061dc6a5390daf751e<>res://.godot/imported/kronos_major.jpg-b87d2d7b8c0027f1392cff7516f98c4f.ctex::
 loki_major.jpg::CompressedTexture2D::6389383809292807373::1796127622::1796128027::1::::<><><>0<>0<>6598733a00ea747e2f85f425dbc867c9<>res://.godot/imported/loki_major.jpg-ef89c6d16b2a0b35c7ea4c55f2a2528d.ctex::
 minor_anubis.jpg::CompressedTexture2D::1804632746436860006::1796127622::1796128028::1::::<><><>0<>0<>612d9fdfd813f02427567d1bc2a4e251<>res://.godot/imported/minor_anubis.jpg-10ac1af9075ad505cc36b7ecf3e77437.ctex::
 minor_apollo.jpg::CompressedTexture2D::3062551531498628215::1796127622::1796128028::1::::<><><>0<>0<>dd4328cb5fc3e1725183172b09588d0a<>res://.godot/imported/minor_apollo.jpg-3a99e155e1d6b87a950f8d66272a733b.ctex::
@@ -5010,13 +5011,13 @@ villager.glb::PackedScene::4902779362057158598::1796127706::1796128044::1::::<><
 battle_screen.tscn::PackedScene::-1::1796042419::0::1::::<><><>0<>0<><>::
 battle_world.tscn::PackedScene::-1::1796132313::0::1::::<><><>0<>0<><>::
 empty.tscn::PackedScene::-1::1796127837::0::1::::<><><>0<>0<><>::
-galeria_olympus.tscn::PackedScene::-1::1796127837::0::1::::<><><>0<>0<><>::
+galeria_olympus.tscn::PackedScene::-1::1796042419::0::1::::<><><>0<>0<><>::
 game_ui_panel.tscn::PackedScene::-1::1796127837::0::1::::<><><>0<>0<><>::
 main.tscn::PackedScene::-1::1796042419::0::1::::<><><>0<>0<><>::res://scripts/world/battle_world.gd
 mp_lobby.tscn::PackedScene::-1::1796127837::0::1::::<><><>0<>0<><>::res://scripts/ui/mp_lobby.gd
 pre_game_menu.tscn::PackedScene::-1::1796131740::0::1::::<><><>0<>0<><>::
 test_minimal.tscn::PackedScene::-1::1796127837::0::1::::<><><>0<>0<><>::
-title_screen.tscn::PackedScene::-1::1796127837::0::1::::<><><>0<>0<><>::res://scripts/ui/title_screen.gd
+title_screen.tscn::PackedScene::3139738399415653238::1796042419::0::1::::<><><>0<>0<><>::res://scripts/ui/title_screen.gd<>res://themes/rts_fantasy_theme.tres
 ::res://scripts/::1796131949
 ::res://scripts/ai/::1796131941
 ai_economy_manager.gd::GDScript::7815874835747659901::1796042419::0::1::::AIEconomyManager<>RefCounted<><>0<>0<><>::
@@ -5038,7 +5039,7 @@ model_library.gd::GDScript::3519200031082740608::1796042420::0::1::::<>Node<><>0
 olympus_codex.gd::GDScript::3691452443029069039::1796042420::0::1::::<>Node<><>0<>0<><>::
 olympus_locale_catalog.gd::GDScript::4870080336792710265::1796042420::0::1::::OlympusLocaleCatalog<>RefCounted<><>0<>0<><>::
 olympus_profile_manager.gd::GDScript::7574335285081277679::1796042420::0::1::::<>Node<><>0<>0<><>::
-olympus_unit_catalog.gd::GDScript::1874798571260757682::1796127837::0::1::::<>Node<><>0<>0<><>::
+olympus_unit_catalog.gd::GDScript::1874798571260757682::1796042420::0::1::::<>Node<><>0<>0<><>::
 pantheon_catalog.gd::GDScript::8059001754167374122::1796135768::0::1::::<>Node<><>0<>0<><>::
 save_load_system.gd::GDScript::4091719133263634465::1796042420::0::1::::<>Node<><>0<>0<><>::
 ::res://scripts/campaign/::1796131949
@@ -5057,7 +5058,7 @@ game_config_resource.gd::GDScript::8320718175286951805::1796127838::0::1::::Game
 ::res://scripts/core/::1796131949
 olympus_command_bindings.gd::GDScript::3180136689823607415::1796042420::0::1::::OlympusCommandBindings<>Node<><>0<>0<><>::
 olympus_gfx_manager.gd::GDScript::8095720134966376670::1796042420::0::1::::<>Node<><>0<>0<><>::
-olympus_localization_manager.gd::GDScript::7858923555886684965::1796042420::0::1::::<>Node<><>0<>0<><>::
+olympus_localization_manager.gd::GDScript::7858923555886684965::1796142004::0::1::::OlympusLocalizationManager<>Node<><>0<>0<><>::
 olympus_startup_config.gd::GDScript::6306897213344699779::1796042420::0::1::::OlympusStartupConfig<>Node<><>0<>0<><>::
 ::res://scripts/divine/::1796131941
 divine_power_catalog.gd::GDScript::8296889190229547418::1796042420::0::1::::DivinePowerCatalog<>RefCounted<><>0<>0<><>::
@@ -5083,29 +5084,36 @@ olympus_victory_rules.gd::GDScript::4221017714302777932::1796042420::0::1::::Oly
 TechTreeLoader.gd::GDScript::5561334378360512551::1796127838::0::1::::TechTreeLoader<>RefCounted<><>0<>0<><>::
 TechTreeResource.gd::GDScript::5244152432017293484::1796127838::0::1::::TechTreeResource<>Resource<><>0<>0<><>::
 tech_tree.gd::GDScript::4181693447245098458::1796127838::0::1::::<>Node<><>0<>0<><>::
-::res://scripts/ui/::1796135838
+::res://scripts/ui/::1796141929
 battle_hud.gd::GDScript::7242261724315812096::1796135838::0::1::::<>Control<><>0<>0<><>::
 civilization_select.gd::GDScript::54387305146616649::1796128929::0::1::::<>RefCounted<><>0<>0<><>::
 command_panel.gd::GDScript::5322397318181159952::1796128880::0::1::::<>RefCounted<><>0<>0<><>::
 cursor_manager.gd::GDScript::9018091106975309983::1796042421::0::1::::<>Node<><>0<>0<><>::
+galeria_3d_stage.gd::GDScript::1551871815625850182::1796142330::0::1::::Galeria3DStage<>SubViewportContainer<><>0<>0<><>::
+galeria_detail_panel.gd::GDScript::3283861897953781052::1796142451::0::1::::GaleriaDetailPanel<>Control<><>0<>0<><>::
+galeria_filter_bar.gd::GDScript::9007523516711788557::1796042421::0::1::::GaleriaFilterBar<>Control<><>0<>0<><>::
+galeria_model_loader.gd::GDScript::4737015720281905397::1796042421::0::1::::GaleriaModelLoader<>Node<><>0<>0<><>::
+galeria_olympus.gd::GDScript::573797063818798871::1796042421::0::1::::GaleriaOlympus<>CanvasLayer<><>0<>0<><>::
 game_ui_panel.gd::GDScript::1980549558972010023::1796042421::0::1::::<>Control<><>0<>0<><>::
 main_menu.gd::GDScript::3397999597252707678::1796128857::0::1::::<>RefCounted<><>0<>0<><>::
 mobile_hud.gd::GDScript::577239507413852424::1796042421::0::1::::MobileHUD<>CanvasLayer<><>0<>0<><>::
 mp_lobby.gd::GDScript::5322084157005709199::1796135051::0::1::::<>Control<><>0<>0<><>::
+olympus_cinematic_player.gd::GDScript::3543417376268224320::1796142003::0::1::::OlympusCinematicPlayer<>CanvasLayer<><>0<>0<><>::
+olympus_diorama_view.gd::GDScript::2299037949006018776::1796042421::0::1::::OlympusDioramaView<>Node3D<><>0<>0<><>::
 olympus_typography.gd::GDScript::370057088845057501::1796042421::0::1::::OlympusTypography<>Node<><>0<>0<><>::
 options_menu.gd::GDScript::8647793429611025694::1796128947::0::1::::<>RefCounted<><>0<>0<><>::
 post_game_menu.gd::GDScript::8669223385121632300::1796128909::0::1::::<>RefCounted<><>0<>0<><>::
 pre_game_menu.gd::GDScript::8540181436439979452::1796135050::0::1::::<>Control<><>0<>0<><>::
 tactical_minimap.gd::GDScript::4031204611578590563::1796042421::0::1::::TacticalMinimap<>Control<><>0<>0<><>::
 tech_tree_menu.gd::GDScript::2765900972534058699::1796128978::0::1::::<>RefCounted<><>0<>0<><>::
-title_screen.gd::GDScript::5473354449089649475::1796131753::0::1::::TitleScreen<>Control<><>0<>0<><>::
+title_screen.gd::GDScript::5473354449089649475::1796143310::0::1::::TitleScreen<>Control<><>0<>0<><>::
 ::res://scripts/vfx/::1796131949
 olympus_mythic_vfx.gd::GDScript::7720180764277572281::1796042421::0::1::::OlympusMythicVFX<>RefCounted<><>0<>0<><>::
 ::res://scripts/world/::1796131941
 battle_world.gd::GDScript::3461330298854364106::1796042421::0::1::::BattleWorld<>Node3D<><>0<>0<><>::
 biome_map_generator.gd::GDScript::6854900436422711805::1796139825::0::1::::BiomeMapGenerator<>RefCounted<><>0<>0<><>::
 fog_of_war.gd::GDScript::4624132048054361242::1796042421::0::1::::FogOfWarSystem<>Node3D<><>0<>0<><>::
-olympus_atmosphere_director.gd::GDScript::8762873370931872548::1796042421::0::1::::<>Node<><>0<>0<><>::
+olympus_atmosphere_director.gd::GDScript::8762873370931872548::1796142867::0::1::::<>Node<><>0<>0<><>::
 olympus_map_ecology.gd::GDScript::1394420775694388261::1796042421::0::1::::<>RefCounted<><>0<>0<><>::
 olympus_procedural_map_gen.gd::GDScript::7534041910574523244::1796042421::0::1::::OlympusProceduralMapGen<>RefCounted<><>0<>0<><>::
 olympus_random_map_presets.gd::GDScript::1445401036756646800::1796135354::0::1::::OlympusRandomMapPresets<>RefCounted<><>0<>0<><>::

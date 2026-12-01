@@ -226,7 +226,9 @@ func apply_preset(preset: AtmospherePreset, transition_time: float = 1.2) -> voi
 	current_preset = preset
 	var data: Dictionary = PRESETS[preset]
 
-	if _sun_light == null or _world_env == null or _world_env.environment == null:
+	if not is_instance_valid(_sun_light) or not is_instance_valid(_world_env) or _world_env.environment == null:
+		_sun_light = null
+		_world_env = null
 		atmosphere_changed.emit(preset, data["name"])
 		return
 

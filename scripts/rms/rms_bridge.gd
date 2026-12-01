@@ -1,0 +1,150 @@
+class_name RmsBridge
+extends RefCounted
+## Ponte entre RmsRuntime (.xs original do AoM) e o mundo 3D do Godot (BattleWorld).
+
+const XsInterpreter = preload("res://scripts/rms/xs_interpreter.gd")
+const RmsRuntime = preload("res://scripts/rms/rms_runtime.gd")
+
+static func build_from_xs(
+	xs_path: String,
+	terrain_root: Node3D,
+	biome_id: String,
+	map_size_mode: String,
+	map_seed: int,
+	num_players: int = 2
+) -> Dictionary:
+	var rt := RmsRuntime.new()
+	rt.setup(map_seed, num_players)
+
+	var c_map_size := 1 if map_size_mode == "large" else 0
+	var constants := {
+		"cMapSize": c_map_size,
+		"cNumberNonGaiaPlayers": num_players,
+		"cNumberPlayers": num_players + 1,
+		"cNumberTeams": 2,
+		"cConnectAreas": 0,
+		"cConnectPlayers": 1,
+		"cConnectAllies": 2,
+		"cCultureGreek": 0,
+		"cCultureEgyptian": 1,
+		"cCultureNorse": 2,
+		"cCultureAtlantean": 3,
+		"cCivZeus": 0,
+		"cCivHades": 1,
+		"cCivThor": 2,
+	}
+
+	var interp := XsInterpreter.new()
+	var ok := interp.execute_file(xs_path, rt, constants)
+	if not ok:
+		return {}
+
+	for child in terrain_root.get_children():
+		child.queue_free()
+
+	var arena_size := rt.map_size_x
+	var half := arena_size * 0.5
+	var step := arena_size / float(rt.grid_w)
+
+	# Atualiza cache global de altura no BiomeMapGenerator para unidades/prédios
+	BiomeMapGenerator._height_grid = rt.grid_w
+	BiomeMapGenerator._height_half = half
+	BiomeMapGenerator._height_step = step
+	BiomeMapGenerator._height_data = rt.heights
+
+	# Gera malha 3D do terreno
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for gz in range(rt.grid_h):
+		for gx in range(rt.grid_w):
+			var i00 := gz * (rt.grid_w + 1) + gx
+			var i10 := i00 + 1
+			var i01 := (gz + 1) * (rt.grid_w + 1) + gx
+			var i11 := i01 + 1
+			var v00 := Vector3(-half + float(gx) * step, rt.heights[i00], -half + float(gz) * step)
+			var v10 := Vector3(-half + float(gx + 1) * step, rt.heights[i10], -half + float(gz) * step)
+			var v01 := Vector3(-half + float(gx) * step, rt.heights[i01], -half + float(gz + 1) * step)
+			var v11 := Vector3(-half + float(gx + 1) * step, rt.heights[i11], -half + float(gz + 1) * step)
+			var uv00 := Vector2(float(gx) / float(rt.grid_w), float(gz) / float(rt.grid_h))
+			var uv10 := Vector2(float(gx + 1) / float(rt.grid_w), float(gz) / float(rt.grid_h))
+			var uv01 := Vector2(float(gx) / float(rt.grid_w), float(gz + 1) / float(rt.grid_h))
+			var uv11 := Vector2(float(gx + 1) / float(rt.grid_w), float(gz + 1) / float(rt.grid_h))
+			st.set_uv(uv00); st.add_vertex(v00)
+			st.set_uv(uv10); st.add_vertex(v10)
+			st.set_uv(uv11); st.add_vertex(v11)
+			st.set_uv(uv00); st.add_vertex(v00)
+			st.set_uv(uv11); st.add_vertex(v11)
+			st.set_uv(uv01); st.add_vertex(v01)
+	st.generate_normals()
+	st.generate_tangents()
+
+	var biome: Dictionary = PantheonCatalog.get_biome(biome_id)
+	var ground_inst := MeshInstance3D.new()
+	ground_inst.name = "TerrainMesh"
+	ground_inst.mesh = st.commit()
+	ground_inst.material_override = BiomeMapGenerator._make_terrain_material(biome, biome_id, map_seed)
+	terrain_root.add_child(ground_inst)
+
+	# Colisor físico do terreno
+	var terrain_body := StaticBody3D.new()
+	terrain_body.name = "TerrainStaticBody"
+	terrain_body.collision_layer = 1
+	terrain_body.collision_mask = 0
+	var terrain_col := CollisionShape3D.new()
+	var hshape := HeightMapShape3D.new()
+	hshape.map_width = rt.grid_w + 1
+	hshape.map_depth = rt.grid_h + 1
+	hshape.map_data = rt.heights
+	terrain_col.shape = hshape
+	terrain_body.add_child(terrain_col)
+	terrain_root.add_child(terrain_body)
+
+	# Plano de água no nível do mar do RMS
+	var water_mesh := MeshInstance3D.new()
+	water_mesh.name = "RmsWater"
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(arena_size * 1.4, arena_size * 1.4)
+	water_mesh.mesh = plane
+	water_mesh.position = Vector3(0.0, rt.sea_level - 0.15, 0.0)
+	water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed)
+	terrain_root.add_child(water_mesh)
+
+	# Converte objetos posicionados pelo .xs para o formato do BattleWorld
+	var resources: Array = []
+	for obj in rt._placed_objects:
+		var otype := String(obj["type"]).to_lower()
+		var pos: Vector3 = obj["pos"]
+		if otype.contains("gold"):
+			resources.append({"kind": "gold", "pos": pos, "amount": 800.0, "variant": ""})
+		elif otype.contains("tree"):
+			resources.append({"kind": "wood", "pos": pos, "amount": 350.0, "variant": ""})
+		elif otype.contains("berry"):
+			resources.append({"kind": "food", "pos": pos, "amount": 250.0, "variant": "berry"})
+		elif otype.contains("pig") or otype.contains("cow") or otype.contains("goat"):
+			resources.append({"kind": "food", "pos": pos, "amount": 300.0, "variant": "cow" if otype.contains("cow") else "pig"})
+		elif otype.contains("chicken"):
+			resources.append({"kind": "food", "pos": pos, "amount": 100.0, "variant": "chicken"})
+		elif otype.contains("deer") or otype.contains("elk") or otype.contains("gazelle") or otype.contains("boar") or otype.contains("aurochs"):
+			var v := "deer"
+			if otype.contains("boar"): v = "boar"
+			elif otype.contains("gazelle"): v = "gazelle"
+			elif otype.contains("aurochs"): v = "aurochs"
+			resources.append({"kind": "food", "pos": pos, "amount": 250.0, "variant": v})
+		elif otype.contains("wolf") or otype.contains("lion") or otype.contains("bear") or otype.contains("hyena") or otype.contains("crocodile"):
+			var sp := "wolf"
+			if otype.contains("lion"): sp = "lion"
+			elif otype.contains("bear"): sp = "bear"
+			elif otype.contains("hyena"): sp = "hyena"
+			elif otype.contains("crocodile"): sp = "crocodile"
+			resources.append({"kind": "predator", "pos": pos, "amount": 0.0, "variant": sp})
+
+	var p1_w := rt._frac_to_world(rt.rmPlayerLocXFraction(1), rt.rmPlayerLocZFraction(1))
+	var p2_w := rt._frac_to_world(rt.rmPlayerLocXFraction(2), rt.rmPlayerLocZFraction(2))
+
+	return {
+		"arena_size": arena_size,
+		"player_base": Vector3(p1_w.x, 0.0, p1_w.y),
+		"enemy_base": Vector3(p2_w.x, 0.0, p2_w.y),
+		"resources": resources,
+		"preset": {"relic_count": 4},
+	}
