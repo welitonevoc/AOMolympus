@@ -1,8 +1,8 @@
-[gd_scene format=3 load_steps=3 format=3 uid="uid://title_screen_root"]
+[gd_scene format=3 load_steps=2 format=2]
 
-[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" uid="uid://title_screen_script"]
+[ext_resource type="Script" path="res://scripts/ui/title_screen.gd" id=1]
 
-[node name="TitleScreen" type="Control" script=ExtResource("uid://title_screen_script")]
+[node name="TitleScreen" type="Control" script=ExtResource("1")]
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 1.0
