@@ -1,2 +1,6 @@
-[gd_scene format=3 uid="uid://empty_main"]
-[node name="Empty_main" type="Node"]
+[gd_scene load_steps=2 format=3 uid="uid://empty_main"]
+
+[ext_resource type="Script" path="res://scripts/world/battle_world.gd" id="1"]
+
+[node name="BattleWorld" type="Node3D"]
+script = ExtResource("1")

@@ -40,18 +40,104 @@ func _notification(what: int) -> void:
 		NOTIFICATION_EXIT_TREE:
 			print("[TitleScreen] NOTIFICATION_EXIT_TREE")
 
+var diorama_camera: Camera3D
+var diorama_angle: float = 0.0
+
 func _create_background() -> void:
-	background = TextureRect.new()
-	background.name = "Background"
-	background.anchors_preset = Control.PRESET_FULL_RECT
-	background.offset_left = 0
-	background.offset_top = 0
-	background.offset_right = 0
-	background.offset_bottom = 0
-	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	background.modulate = Color(0.1, 0.1, 0.12, 1.0)  # Cor escura estilo AoM
-	add_child(background)
-	background.move_to_back()
+	var svc := SubViewportContainer.new()
+	svc.name = "BgViewportContainer"
+	svc.anchors_preset = Control.PRESET_FULL_RECT
+	svc.stretch = true
+	svc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(svc)
+	move_child(svc, 0)
+
+	var sv := SubViewport.new()
+	sv.name = "BgViewport"
+	sv.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	sv.own_world_3d = true
+	svc.add_child(sv)
+
+	# Céu e iluminação estilo Olimpo
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.12, 0.16, 0.28)
+	sky_mat.sky_horizon_color = Color(0.55, 0.42, 0.28)
+	sky_mat.ground_bottom_color = Color(0.08, 0.07, 0.06)
+	sky_mat.ground_horizon_color = Color(0.35, 0.28, 0.20)
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.6
+
+	var world_env := WorldEnvironment.new()
+	world_env.environment = env
+	sv.add_child(world_env)
+
+	var sun := DirectionalLight3D.new()
+	sun.rotation_degrees = Vector3(-35.0, 40.0, 0.0)
+	sun.light_color = Color(1.0, 0.90, 0.72)
+	sun.light_energy = 1.4
+	sun.shadow_enabled = true
+	sv.add_child(sun)
+
+	# Chão de mármore
+	var ground := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 18.0
+	cyl.bottom_radius = 18.0
+	cyl.height = 0.5
+	ground.mesh = cyl
+	ground.position = Vector3(0.0, -0.25, 0.0)
+	var gmat := StandardMaterial3D.new()
+	gmat.albedo_color = Color(0.22, 0.20, 0.17)
+	gmat.roughness = 0.85
+	ground.material_override = gmat
+	sv.add_child(ground)
+
+	# Carregar modelo 3D oficial (templo grego ou unidade)
+	_spawn_diorama_model(sv)
+
+	diorama_camera = Camera3D.new()
+	sv.add_child(diorama_camera)
+	diorama_camera.position = Vector3(0.0, 4.5, 11.0)
+	diorama_camera.look_at(Vector3(0.0, 1.5, 0.0), Vector3.UP)
+
+	# Overlay escuro sutil para legibilidade dos botões
+	var overlay := ColorRect.new()
+	overlay.name = "BgOverlay"
+	overlay.anchors_preset = Control.PRESET_FULL_RECT
+	overlay.color = Color(0.04, 0.04, 0.06, 0.35)
+	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(overlay)
+	move_child(overlay, 1)
+
+func _spawn_diorama_model(parent: Node) -> void:
+	var candidates := [
+		"res://models/civilizations/gregos/cidade/templo/templo_base.glb",
+		"res://models/civilizations/gregos/zeus/zeus_base.glb",
+		"res://models/civilizations/gregos/hoplita/hoplita_base.glb",
+	]
+	for path in candidates:
+		if FileAccess.file_exists(path):
+			var bytes := FileAccess.get_file_as_bytes(path)
+			if bytes.size() > 0:
+				var gltf := GLTFDocument.new()
+				var state := GLTFState.new()
+				if gltf.append_from_buffer(bytes, "", state) == OK:
+					var scene_node := gltf.generate_scene(state)
+					if scene_node != null:
+						parent.add_child(scene_node)
+						return
+
+func _process(delta: float) -> void:
+	if diorama_camera != null:
+		diorama_angle += delta * 0.12
+		var radius := 11.0
+		diorama_camera.position = Vector3(sin(diorama_angle) * radius, 4.5, cos(diorama_angle) * radius)
+		diorama_camera.look_at(Vector3(0.0, 1.5, 0.0), Vector3.UP)
 
 func _create_main_vbox() -> void:
 	main_vbox = VBoxContainer.new()
@@ -90,6 +176,7 @@ func _show_main_menu() -> void:
 	_add_main_button("Sair", _on_exit_pressed)
 	
 	_add_version_label()
+	_animate_menu_enter()
 
 func _on_campaign_pressed() -> void:
 	_show_submenu(MenuState.CAMPAIGN_SUBMENU, "Campanha", [
@@ -144,6 +231,7 @@ func _show_submenu(state: MenuState, title: String, items: Array[Dictionary]) ->
 		_add_main_button(item["text"], item["callback"])
 	
 	_add_version_label()
+	_animate_menu_enter()
 
 func _add_title_label(text: String) -> void:
 	var label = Label.new()
@@ -160,9 +248,26 @@ func _add_main_button(text: String, callback: Callable) -> void:
 	var btn = Button.new()
 	btn.text = text
 	btn.custom_minimum_size = Vector2(320, 50)
+	btn.pivot_offset = btn.custom_minimum_size / 2.0
 	btn.add_theme_font_size_override("font_size", 18)
-	btn.add_theme_color_override("font_color", Color(0.9, 0.9, 0.85, 1.0))
+	btn.add_theme_color_override("font_color", Color(0.95, 0.9, 0.75, 1.0))
+	btn.add_theme_color_override("font_hover_color", Color(1.0, 0.95, 0.7, 1.0))
+	var normal_sb := StyleBoxFlat.new()
+	normal_sb.bg_color = Color(0.14, 0.11, 0.08, 0.92)
+	normal_sb.border_color = Color(0.76, 0.60, 0.24, 0.9)
+	normal_sb.set_border_width_all(2)
+	normal_sb.set_corner_radius_all(6)
+	var hover_sb := normal_sb.duplicate() as StyleBoxFlat
+	hover_sb.bg_color = Color(0.24, 0.18, 0.11, 0.98)
+	hover_sb.border_color = Color(0.98, 0.82, 0.35, 1.0)
+	var pressed_sb := normal_sb.duplicate() as StyleBoxFlat
+	pressed_sb.bg_color = Color(0.10, 0.08, 0.05, 1.0)
+	btn.add_theme_stylebox_override("normal", normal_sb)
+	btn.add_theme_stylebox_override("hover", hover_sb)
+	btn.add_theme_stylebox_override("pressed", pressed_sb)
+	btn.add_theme_stylebox_override("focus", hover_sb)
 	btn.pressed.connect(callback)
+	_connect_button_animations(btn)
 	main_vbox.add_child(btn)
 
 func _add_version_label() -> void:
@@ -175,22 +280,81 @@ func _add_version_label() -> void:
 	version.custom_minimum_size = Vector2(320, 20)
 	main_vbox.add_child(version)
 
+# --- Animações ---
+
+func _animate_menu_enter() -> void:
+	var delay := 0.0
+	for child in main_vbox.get_children():
+		if not (child is Control) or child.is_queued_for_deletion():
+			continue
+		var ctrl := child as Control
+		ctrl.modulate.a = 0.0
+		var tween := create_tween()
+		tween.set_ease(Tween.EASE_OUT)
+		tween.set_trans(Tween.TRANS_CUBIC)
+		tween.tween_property(ctrl, "modulate:a", 1.0, 0.25).set_delay(delay)
+		delay += 0.04
+
+func _connect_button_animations(btn: Button) -> void:
+	var normal_color := Color(0.9, 0.9, 0.85, 1.0)
+	var hover_color := Color(1.0, 0.92, 0.65, 1.0)
+	btn.mouse_entered.connect(func() -> void:
+		var t := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		t.set_parallel(true)
+		t.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.12)
+		t.tween_property(btn, "modulate", hover_color, 0.12)
+	)
+	btn.mouse_exited.connect(func() -> void:
+		var t := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		t.set_parallel(true)
+		t.tween_property(btn, "scale", Vector2.ONE, 0.12)
+		t.tween_property(btn, "modulate", normal_color, 0.12)
+	)
+	btn.button_down.connect(func() -> void:
+		var t := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		t.tween_property(btn, "scale", Vector2(0.96, 0.96), 0.06)
+	)
+	btn.button_up.connect(func() -> void:
+		var t := create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_QUAD)
+		t.tween_property(btn, "scale", Vector2(1.04, 1.04), 0.08)
+	)
+
 # --- Callbacks dos submenus ---
 
 func _on_new_campaign() -> void:
 	print("[TitleScreen] Nova Campanha")
-	game_started.emit({"mode": "campaign", "type": "new"})
+	GameState.active_campaign_id = "fall_of_the_trident_01"
+	GameState.active_pantheon = "greek"
+	game_started.emit({"mode": "campaign", "type": "new", "chapter": "fall_of_the_trident_01"})
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_continue_campaign() -> void:
 	print("[TitleScreen] Continuar Campanha")
+	if GameState.active_campaign_id == "":
+		GameState.active_campaign_id = "fall_of_the_trident_01"
 	game_loaded.emit("campaign_latest")
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_select_mission() -> void:
-	print("[TitleScreen] Selecionar Missão")
+	_show_submenu(MenuState.CAMPAIGN_SUBMENU, "Fall of the Trident", [
+		{"text": "1. Atlantis", "callback": func() -> void: _start_campaign_mission("atlantis_01", "greek")},
+		{"text": "2. Greece", "callback": func() -> void: _start_campaign_mission("greece_01", "greek")},
+		{"text": "3. Egypt", "callback": func() -> void: _start_campaign_mission("egypt_01", "egyptian")},
+		{"text": "4. Norselands", "callback": func() -> void: _start_campaign_mission("norse_01", "norse")},
+		{"text": "Voltar", "callback": _on_campaign_pressed}
+	])
+
+func _start_campaign_mission(chapter_id: String, pantheon: String) -> void:
+	GameState.active_campaign_id = chapter_id
+	GameState.active_pantheon = pantheon
+	game_started.emit({"mode": "campaign", "type": "mission", "chapter": chapter_id})
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_standard_game() -> void:
 	print("[TitleScreen] Partida Padrão (Skirmish)")
+	GameState.active_campaign_id = ""
 	game_started.emit({"mode": "skirmish", "difficulty": "normal", "map": "random"})
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_custom_game() -> void:
 	print("[TitleScreen] Partida Personalizada")
