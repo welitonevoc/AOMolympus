@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
 ================================================================================
-EXTRATOR DE TEXTURAS .bar — Age of Mythology
+EXTRATOR DE TEXTURAS .bar — Age of Mythology (RTS3)
 ================================================================================
 Extrator especializado para arquivos .bar de texturas (formato RTS3).
 
 Baseado em engenharia reversa dos arquivos reais e pesquisa na web sobre o
-formato DDT (DirectDraw Texture) usado pelo Age of Mythology.
+formato DDT/RTS3 do Age of Mythology.
 
 Uso:
     python extrair_texturas_bar.py arquivo.bar pasta_saida/
@@ -42,10 +42,6 @@ def ler_cabecalho_rts3(data: bytes, offset: int = 0) -> Optional[Dict[str, Any]]
             "largura": largura,
             "altura": altura,
             "formato": formato,
-            "magic": "RTS3",
-            "magic_norm": "RTS3",
-            "descricao": "Textura RTS3",
-            "tipo": "textura_rts3",
         }
     except Exception:
         return None
@@ -62,19 +58,39 @@ def extrair_bar_universal(caminho: Path, pasta_saida: Path) -> Dict[str, Any]:
     if len(data) < 28:
         return {"arquivo": str(caminho), "erro": "arquivo muito pequeno"}
 
-    cab = ler_cabecalho_rts3(data, 28)  # Começar após o cabeçalho do .bar (28 bytes)
+    cab_magic = data[28:32]
+    try:
+        magic_str = cab_magic.decode('ascii')
+    except UnicodeDecodeError:
+        magic_str = cab_magic.hex()
 
-    if cab is None:
-        return {"arquivo": str(caminho), "nome": caminho.name, "erro": "não foi possível ler o cabeçalho", "total_arquivos_extraidos": 0, "magic": "", "magic_norm": "desconhecido", "tipo": "desconhecido", "descricao": "", "arquivos_extraidos": []}
+    # Normalizar magic
+    if magic_str.startswith('l33t'):
+        magic_norm = 'l33t'
+    elif magic_str.startswith('//=='):
+        magic_norm = '//=='
+    elif magic_str.startswith('CM\x00'):
+        magic_norm = 'CM'
+    elif magic_str.startswith('RTS3'):
+        magic_norm = 'RTS3'
+    elif magic_str.startswith('RIFF'):
+        magic_norm = 'RIFF'
+    elif magic_str.startswith('// g'):
+        magic_norm = '// ga'
+    else:
+        magic_norm = magic_str
+
+    # Ler cabeçalho RTS3 se for textura
+    cab = ler_cabecalho_rts3(data, 28) if magic_norm == "RTS3" else {}
 
     resultado: Dict[str, Any] = {
         "arquivo": str(caminho),
         "nome": caminho.name,
         "tamanho_total": len(data),
-        "magic": "RTS3",
-        "magic_norm": "RTS3",
-        "descricao": cab.get("descricao", "Textura RTS3"),
-        "tipo": cab.get("tipo", "textura_rts3"),
+        "magic": magic_str,
+        "magic_norm": magic_norm,
+        "tipo": cab.get("tipo", "desconhecido"),
+        "descricao": cab.get("descricao", "textura_rts3"),
         "arquivos_extraidos": [],
         "total_arquivos_extraidos": 0,
     }
@@ -82,15 +98,15 @@ def extrair_bar_universal(caminho: Path, pasta_saida: Path) -> Dict[str, Any]:
     pasta_saida.mkdir(parents=True, exist_ok=True)
     nome_base = caminho.stem
 
-    if cab["magic_norm"] == "l33t":
+    if magic_norm == "l33t":
         arquivos = _extrair_l33t_zlib(data, pasta_saida, nome_base)
-    elif cab["magic_norm"] == "RTS3":
+    elif magic_norm == "RTS3":
         arquivos = _extrair_texturas_rts3(data, pasta_saida, nome_base)
-    elif cab["magic_norm"] == "//==":
+    elif magic_norm == "//==":
         arquivos = _extrair_raw_payload(data, pasta_saida, nome_base, "modelos_animacoes_granny")
-    elif cab["magic_norm"] == "RIFF":
+    elif magic_norm == "RIFF":
         arquivos = _extrair_payload_raw(data, pasta_saida, nome_base, "audio_wav_riff")
-    elif cab["magic_norm"] == "// ga":
+    elif magic_norm == "// ga":
         arquivos = _extrair_text_config(data, pasta_saida, nome_base)
     else:
         arquivos = _extrair_raw_payload(data, pasta_saida, nome_base, cab.get("tipo", "desconhecido"))
@@ -133,6 +149,7 @@ def _extrair_l33t_zlib(data: bytes, pasta_saida: Path, nome_base: str) -> List[D
             continue
 
         detected_name = _detect_filename_from_content(decompressed, entry_num, existing_names)
+
         out_name = f"{detected_name}.xml"
         out_path = pasta_saida / out_name
         out_path.write_bytes(decompressed)
@@ -159,10 +176,11 @@ def _extrair_texturas_rts3(data: bytes, pasta_saida: Path, nome_base: str) -> Li
     """Extrai texturas de um arquivo .bar do tipo RTS3."""
     pasta_saida.mkdir(parents=True, exist_ok=True)
     resultados: List[Dict[str, Any]] = []
-    pos = 28
+    pos = 28  # Começar após o cabeçalho do .bar (28 bytes)
     entry_num = 0
 
     while pos < len(data) - 8:
+        # Procurar assinatura RTS3
         rts3_pos = data.find(b'RTS3', pos)
         if rts3_pos < 0:
             break
@@ -177,9 +195,8 @@ def _extrair_texturas_rts3(data: bytes, pasta_saida: Path, nome_base: str) -> Li
             pos = rts3_pos + 4
             continue
 
+        # Extrair a textura
         textura_data = data[rts3_pos:rts3_pos + tamanho_bloco]
-        if len(textura_data) < tamanho_bloco:
-            textura_data = data[rts3_pos:]
 
         nome_arquivo = f"textura_{entry_num:04d}.rts3"
         caminho_saida = pasta_saida / nome_arquivo
@@ -286,7 +303,7 @@ def _detect_filename_from_content(data: bytes, fallback_num: int, existing_names
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Extrator de .bar do Age of Mythology"
+        description="Extrator de .bar do Age of Mythology (aom-especialista-completo)"
     )
     ap.add_argument("arquivos", nargs="+", help="Arquivo(s) .bar para extrair")
     ap.add_argument("--output", "-o", default="./bar_extraido",
@@ -310,7 +327,7 @@ def main():
         resultados.append(res)
 
     total_arquivos = sum(r["total_arquivos_extraidos"] for r in resultados)
-    relatorio = {
+    relatorio: Dict[str, Any] = {
         "total_processados": len(resultados),
         "total_arquivos_extraidos": total_arquivos,
         "por_tipo": {},

@@ -1,0 +1,39 @@
+extends Node
+
+var loader: TechTreeLoader
+
+func _ready() -> void:
+	loader = TechTreeLoader.new()
+	var path := "res://data/olympus_tech_tree.json"
+	if FileAccess.file_exists(path):
+		if loader.load_from_json(path):
+			print("[TechTree] Árvore de tecnologias carregada com sucesso!")
+		else:
+			push_warning("[TechTree] Falha ao carregar árvore de tecnologias")
+	else:
+		push_warning("[TechTree] Arquivo não encontrado: " + path)
+		loader._is_loaded = true
+
+func research_tech(dbid: int, player_culture: int, player_god: int, current_age: int, game_state_ref: Object = null) -> bool:
+	return loader.research_tech(dbid, player_culture, player_god, current_age, game_state_ref)
+
+func get_tech(dbid: int) -> TechTreeResource:
+	return loader.get_tech(dbid)
+
+func get_tech_by_name(name: String) -> TechTreeResource:
+	return loader.get_tech_by_name(name)
+
+func is_tech_researched(dbid: int) -> bool:
+	return loader.is_tech_researched(dbid)
+
+func get_available_techs(current_age: int, player_culture: int, player_god: int) -> Array[TechTreeResource]:
+	return loader.get_available_techs(current_age, player_culture, player_god)
+
+func get_techs_by_culture_and_age(culture_id: int, age: int) -> Array[TechTreeResource]:
+	return loader.get_techs_by_culture_and_age(culture_id, age)
+
+func to_save_data() -> Dictionary:
+	return loader.to_save_data()
+
+func from_save_data(data: Dictionary) -> void:
+	loader.from_save_data(data)

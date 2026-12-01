@@ -1,11 +1,11 @@
 ﻿---
 name: aom-especialista-completo
-description: Especialista em Age of Mythology (EE / Retold / The Titans + mods). Skill de CONSULTA para sistemas de dados do jogo original: prototypes (protox/.xmb), tech trees, triggers (XS/XML), RMS, IA, god powers, convenções. Use como referência sob TASK do CEO — nunca para gerar código Godot/GDScript do projeto Olympus.
+description: Especialista em Age of Mythology (EE / Retold / The Titans + mods). Skill de CONSULTA para sistemas de dados do jogo original: prototypes (protox/.xmb), tech trees, triggers (XS/XML), RMS, IA, god powers, animações (_anim.txt), texturas (.ddt/.bti), sons (.wav/.xmb/.xml), cenários (.scn/.scx/.cam), configurações (.cfg), localização (.xmb) e convenções. Use como referência sob TASK do CEO — pode gerar esboços de GDScript/Godot baseados nos valores reais, com implementação final revisada pelas skills godot-gdscript ou game-ai.
 ---
 
 # Age of Mythology — Especialista Completo (All Systems)
 
-**Escopo:** Sistemas de dados e script do jogo original AoM (EE / Retold / The Titans). Skill de **consulta conceitual** — não gera código Godot/GDScript. Use para entender triggers, RMS, IA, god powers, tech trees e convenções do jogo original.
+**Escopo:** Sistemas de dados e script do jogo original AoM (EE / Retold / The Titans), baseados em inspeção direta de `/sdcard/Extraido/` (pastas: anim, anim2, data, data2, textures, textures2, sounds, sounds2, scenarios, scenarios2, godpowers, godpowers2, gamesettings, gamesettings2, ppdata). Skill de **consulta conceitual** — pode gerar esboços de GDScript/Godot baseados nos valores reais, com implementação final revisada pelas skills `godot-gdscript` ou `game-ai`.
 
 ## Quando ativar
 
@@ -16,32 +16,36 @@ Use como **consulta de referência** (sob TASK do CEO) quando o pedido envolver 
 - **Triggers (XS/XML):** conditions, effects, variáveis, arrays, loops, timers
 - **RMS (mapas aleatórios):** classes, constraints, object defs, terreno, player starts
 - **IA (XS):** módulos econ/militar/godpowers, loaders, queries
-- **God Powers:** targeting, cooldown, favor, efeitos
-- **Cenários/Campanhas:** objetivos, victory conditions, cinemáticas
-- **Modelos/Animações:** .bar/.lng/.gr2, data modding
+- **God Powers:** targeting, cooldown, favor, efeitos (44 base + 71 expandido)
+- **Cenários/Campanhas:** objetivos, victory conditions, cinemáticas (.scn/.scx/.cam)
+- **Modelos/Animações:** _anim.txt (876 base + 1068 expandido), .bar/.lng/.gr2
+- **Texturas:** .ddt/.bti (2.873 base + 666 expandido)
+- **Sons:** .wav/.xmb/.xml (1.772 base + 654 expandido)
+- **Configurações:** .cfg (game.cfg, production.cfg, gamex.cfg)
+- **Localização:** .xmb (33 arquivos, 30 idiomas)
 - **Automação/Tooling:** scripts Python para validar, converter, gerar docs, patchar, auditar balance, diff de mods
 
-**NÃO** use para escrever GDScript, cenas `.tscn` ou autoloads do projeto Olympus. Para isso, use as skills `godot-gdscript`, `godot-ui-control` ou `game-ai`.
+**Use como referência de dados do AoM original.** Pode gerar esboços de GDScript/Godot baseados nos valores reais documentados, mas a implementação final em cenas `.tscn`, autoloads e automações deve ser revisada com as skills `godot-gdscript` ou `game-ai`.
 
 ## Fontes de verdade (read-only, no dispositivo)
 
 ```text
-/sdcard/aom/
-├── data/
-│   ├── protox.*                          # prototypes binário (EE/Retold/Voobly)
-│   ├── techtreex.*                       # tech tree binário (EE/Retold/Voobly)
-│   ├── *.xmb                             # The Titans binários (projeto Olympus)
-│   ├── data.bar / data2.bar              # assets gerais
-│   └── *.lgt, *.cpn, *.cpx, *.xml        # dados diversos
-├── trigger/ / trigger2/                  # conditions/effects XML + XS
-├── rm/ / rm2/                            # Random Map Scripts (.xs + .xml)
-├── ai/ / ai2/                            # IA scripts XS (default + campaign + personalities)
-├── god powers/                           # godpowers.bar / godpowers2.bar
-├── models/ / models2/                    # modelos .bar + animações .lng
-├── scenario/                             # campanhas .bar
-├── history/ / history2/                  # histórico/cinemáticas
-├── anim/ / avi/ / sound/ / textures/ / fonts/  # assets de mídia
-└── *.exe, *.dll, *.cfg                   # binários do jogo
+/sdcard/Extraido/
+├── anim/           # 876 arquivos _anim.txt (animações base)
+├── anim2/          # 1.068 arquivos _anim.txt (animações + The Titans)
+├── data/           # 126 arquivos .xmb/.txt/.tga (dados base)
+├── data2/          # 135 arquivos .xmb/.txt/.tga (dados + The Titans)
+├── textures/       # 2.873 arquivos .ddt/.bti (texturas base)
+├── textures2/      # 666 arquivos .ddt/.bti (texturas + The Titans)
+├── sounds/         # 1.772 arquivos .wav/.xmb/.xml (sons base)
+├── sounds2/        # 654 arquivos .wav/.xmb/.xml (sons + The Titans)
+├── scenarios/      # 3 arquivos .cam/.scn (cenários base)
+├── scenarios2/     # 10 arquivos .scx (cenários + The Titans)
+├── godpowers/      # 44 arquivos .xmb (god powers base)
+├── godpowers2/     # 71 arquivos .xmb (god powers + The Titans)
+├── gamesettings/   # 2 arquivos .cfg (game.cfg, production.cfg)
+├── gamesettings2/  # 2 arquivos .cfg (gamex.cfg, production.cfg)
+└── ppdata/         # 33 arquivos .xmb (30 idiomas + countryinfo, lcidmap, postalcodeprefixes)
 ```
 
 ## Fluxo obrigatório
@@ -62,9 +66,18 @@ Use como **consulta de referência** (sob TASK do CEO) quando o pedido envolver 
 | `trigger_sistema.md` | Triggers | conditions, effects, XS API (tr*, kb*, rm*, ai*), vars, arrays, loops |
 | `rms_sistema.md` | RMS | Classes, constraints, object defs, terrain, water, cliffs, player placement |
 | `ai_sistema.md` | IA | Módulos, loaders, escrows, plans, queries, personalities, difficulty |
-| `god_powers.md` | God Powers | Tipos, targeting, cooldown, favor, efeitos, tech prereqs, customização |
+| `godpowers_sistema.md` | God Powers | 44 base + 71 expandido, targeting, cooldown, favor, efeitos, tech prereqs |
 | `cenarios.md` | Cenários | Objetivos, cinemáticas, branching, victory, multiplayer triggers |
+| `anim_sistema_completo.md` | Animações | _anim.txt: 876 base + 1068 expandido, define/anim/SetSelector/TechLogic/tags |
 | `modelos_animacoes.md` | Modelos | .bar/.gr2/.grn, .lng, skeletons, sockets, LODs, particles, attachments |
+| `textures_sistema.md` | Texturas | .ddt/.bti: 2.873 base + 666 expandido, sufixos map/shadow/bronze/copper/iron |
+| `sounds_sistema.md` | Sons | .wav/.xmb/.xml: 1.772 base + 654 expandido, bancos *_snds, categorias de áudio |
+| `scenarios_sistema.md` | Cenários | .scn/.scx/.cam: 3 base + 10 expandido, mapas Atlantis/Egypt/Greece/Midgard/Olympus/etc |
+| `gamesettings_sistema.md` | Configurações | .cfg: game.cfg/gamex.cfg/production.cfg, balance, rede, vídeo, som, debug |
+| `ppdata_sistema.md` | Localização | .xmb: 33 arquivos, 30 idiomas, countryinfo, lcidmap, postalcodeprefixes |
+| `data_sistema.md` | Dados do jogo | proto.xmb, techtree.xmb, majorgods.xmb, minorgods.xmb, resources.xmb, moods.txt, unitaitypes.txt |
+| `proto_sistema.md` | Prototypes | UnitType/BuildingType, stats, custos, tecs, civ bonuses, hero/god modifiers |
+| `tech_tree.md` | Tech Tree | TechType por civ/idade, efeitos, prereqs, custos, árvore de dependência |
 | `data_modding.md` | Modding | Extração .bar, edição binária, ferramentas, workflow, testing, versionamento |
 | `convencoes.md` | Convenções | Tiles (4m), escalas, naming, IDs, enums, versionamento de mods |
 

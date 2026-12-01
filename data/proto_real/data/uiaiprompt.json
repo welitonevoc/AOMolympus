@@ -1,0 +1,29 @@
+{
+  "source": "/sdcard/Extraido/data/uiaiprompt.xmb",
+  "magic": "l33t",
+  "version": 652,
+  "decompressed_size": 652,
+  "schema": [],
+  "strings_found": [
+    "layout",
+    "gadget",
+    "name",
+    "type",
+    "size1024",
+    "titlebar",
+    "background",
+    "bevel",
+    "closebutton",
+    "gadaiprompt",
+    "gadget",
+    "99 148 527 278",
+    "ui\\ui_med_gray",
+    "yesbutton",
+    "button",
+    "277 245 387 271",
+    "nobutton",
+    "button",
+    "408 245 518 271"
+  ],
+  "text_preview": "ㅘʆ\u0000剘\u0004\u0000\u0007\u0000\u0002\u0000\u0006\u0000layout\u0006\u0000gadget\b\u0000\u0004\u0000name\u0004\u0000type\b\u0000size1024\u0001\u0000z\b\u0000titlebar\n\u0000background\u0005\u0000bevel\u000b\u0000closebutton乘ǈ\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000乘Ʋ\u0000\u0000\u0000\u0001\u0000\b\u0000\u0000\u0000\u000b\u0000gadaiprompt\u0001\u0000\u0006\u0000gadget\u0002\u0000\u000e\u000099 148 527 278\u0003\u0000\u0002\u000010\u0004\u0000\u0000\u0000\u0005\u0000\u000e\u0000ui\\ui_med_gray\u0006\u0000\u0000\u0000\u0007\u0000\u0000\u0000\u0002\u0000乘~\u0000\u0003\u0000Yes\u0001\u0000\u0005\u0000\u0000\u0000\t\u0000yesbutton\u0001\u0000\u0006\u0000button\u0006\u0000\u0000\u0000\u0002\u0000\u000f\u0000277 245 387 271\u0003\u0000\u0002\u000011\u0000\u0000乘z\u0000\u0002\u0000No\u0001\u0000\u0005\u0000\u0000\u0000\b\u0000nobutton\u0001\u0000\u0006\u0000button\u0006\u0000\u0000\u0000\u0002\u0000\u000f\u0000408 245 518 271\u0003\u0000\u0002\u000011\u0000\u0000"
+}

@@ -1,0 +1,276 @@
+{
+  "metadata": {
+    "title": "Olympus RTS Tech Tree Database",
+    "version": "2.0.0",
+    "source": "Age of Mythology techtree.xmb (decoded)",
+    "cultures": {
+      "0": "Greek",
+      "1": "Egyptian",
+      "2": "Norse",
+      "3": "Atlantean",
+      "4": "Chinese"
+    },
+    "ages": {
+      "1": "Archaic",
+      "2": "Classical",
+      "3": "Heroic",
+      "4": "Mythic",
+      "5": "Titan"
+    },
+    "resource_types": {
+      "0": "Food",
+      "1": "Wood",
+      "2": "Gold",
+      "3": "Favor"
+    },
+    "effect_types": [
+      "ModifyProtounit", "EnableUnit", "DisableUnit", "ResearchTech",
+      "UnlockGodPower", "ModifyGodPower", "GrantResource", "SetTechStatus"
+    ]
+  },
+  "techs": {
+    "1": {
+      "id": "1",
+      "displaynameid": 1001,
+      "editornameid": 1001,
+      "icon": "tech_upgrade_infantry_armor_1",
+      "buttonpos": { "row": 0, "column": 0, "page": 0 },
+      "age": 2,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 1, "value1": 100, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 50, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 100.0,
+      "researchworkrate": 1.0,
+      "prereqs": [],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 7, "value2": 0.20, "value3": 2, "param": "armor_hack" },
+        { "type": "ModifyProtounit", "target": 0, "value1": 7, "value2": 0.20, "value3": 2, "param": "armor_pierce" }
+      ],
+      "rollovertextid": 2001
+    },
+    "2": {
+      "id": "2",
+      "displaynameid": 1002,
+      "editornameid": 1002,
+      "icon": "tech_upgrade_infantry_attack_1",
+      "buttonpos": { "row": 1, "column": 0, "page": 0 },
+      "age": 2,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 1, "value1": 150, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 75, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 150.0,
+      "researchworkrate": 1.0,
+      "prereqs": [1],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 4, "value2": 0.15, "value3": 2, "param": "attack_hack" }
+      ],
+      "rollovertextid": 2002
+    },
+    "3": {
+      "id": "3",
+      "displaynameid": 1003,
+      "editornameid": 1003,
+      "icon": "tech_upgrade_cavalry_armor_1",
+      "buttonpos": { "row": 0, "column": 1, "page": 0 },
+      "age": 2,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 1, "value1": 120, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 60, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 120.0,
+      "researchworkrate": 1.0,
+      "prereqs": [],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 5, "value2": 0.20, "value3": 2, "param": "armor_hack" }
+      ],
+      "rollovertextid": 2003
+    },
+    "4": {
+      "id": "4",
+      "displaynameid": 1004,
+      "editornameid": 1004,
+      "icon": "tech_upgrade_archery_attack_1",
+      "buttonpos": { "row": 1, "column": 1, "page": 0 },
+      "age": 2,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 1, "value1": 100, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 50, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 100.0,
+      "researchworkrate": 1.0,
+      "prereqs": [],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 3, "value2": 0.15, "value3": 2, "param": "attack_pierce" }
+      ],
+      "rollovertextid": 2004
+    },
+    "5": {
+      "id": "5",
+      "displaynameid": 1005,
+      "editornameid": 1005,
+      "icon": "tech_age_advance_classical",
+      "buttonpos": { "row": 0, "column": 2, "page": 0 },
+      "age": 2,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 0, "value1": 500, "value2": 0, "type": 0 },
+        { "resourcetype": 1, "value1": 500, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 500, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 200.0,
+      "researchworkrate": 1.0,
+      "prereqs": [],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ResearchTech", "target": 0, "value1": 0, "value2": 0, "value3": 0, "param": "unlock_age_2" }
+      ],
+      "rollovertextid": 2005
+    },
+    "6": {
+      "id": "6",
+      "displaynameid": 1006,
+      "editornameid": 1006,
+      "icon": "tech_upgrade_infantry_armor_2",
+      "buttonpos": { "row": 0, "column": 0, "page": 1 },
+      "age": 3,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 1, "value1": 200, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 100, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 200.0,
+      "researchworkrate": 1.0,
+      "prereqs": [1],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 7, "value2": 0.25, "value3": 2, "param": "armor_hack" },
+        { "type": "ModifyProtounit", "target": 0, "value1": 7, "value2": 0.25, "value3": 2, "param": "armor_pierce" }
+      ],
+      "rollovertextid": 2006
+    },
+    "7": {
+      "id": "7",
+      "displaynameid": 1007,
+      "editornameid": 1007,
+      "icon": "tech_upgrade_infantry_attack_2",
+      "buttonpos": { "row": 1, "column": 0, "page": 1 },
+      "age": 3,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 1, "value1": 300, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 150, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 250.0,
+      "researchworkrate": 1.0,
+      "prereqs": [2, 6],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 4, "value2": 0.20, "value3": 2, "param": "attack_hack" }
+      ],
+      "rollovertextid": 2007
+    },
+    "8": {
+      "id": "8",
+      "displaynameid": 1008,
+      "editornameid": 1008,
+      "icon": "tech_age_advance_heroic",
+      "buttonpos": { "row": 0, "column": 2, "page": 1 },
+      "age": 3,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 0, "value1": 1000, "value2": 0, "type": 0 },
+        { "resourcetype": 1, "value1": 1000, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 1000, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 300.0,
+      "researchworkrate": 1.0,
+      "prereqs": [5],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ResearchTech", "target": 0, "value1": 0, "value2": 0, "value3": 0, "param": "unlock_age_3" }
+      ],
+      "rollovertextid": 2008
+    },
+    "9": {
+      "id": "9",
+      "displaynameid": 1009,
+      "editornameid": 1009,
+      "icon": "tech_favor_greek_prayer",
+      "buttonpos": { "row": 0, "column": 0, "page": 2 },
+      "age": 1,
+      "culture": 0,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 2, "value1": 50, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 50.0,
+      "researchworkrate": 1.0,
+      "prereqs": [],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "ModifyProtounit", "target": 0, "value1": 1, "value2": 0.10, "value3": 2, "param": "favor_generation" }
+      ],
+      "rollovertextid": 2009
+    },
+    "10": {
+      "id": "10",
+      "displaynameid": 1010,
+      "editornameid": 1010,
+      "icon": "tech_norse_berserk",
+      "buttonpos": { "row": 0, "column": 1, "page": 2 },
+      "age": 3,
+      "culture": 2,
+      "god": -1,
+      "cost": [
+        { "resourcetype": 0, "value1": 200, "value2": 0, "type": 0 },
+        { "resourcetype": 2, "value1": 100, "value2": 0, "type": 0 }
+      ],
+      "researchpoints": 150.0,
+      "researchworkrate": 1.0,
+      "prereqs": [],
+      "prereq_logic": "AND",
+      "status": 0,
+      "flag": [],
+      "effects": [
+        { "type": "EnableUnit", "target": 0, "value1": 0, "value2": 0, "value3": 0, "param": "berserk" }
+      ],
+      "rollovertextid": 2010
+    }
+  }
+}

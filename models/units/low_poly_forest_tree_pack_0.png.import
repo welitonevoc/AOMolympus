@@ -3,10 +3,9 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://byqpt8e8mbwiv"
-path.s3tc="res://.godot/imported/low_poly_forest_tree_pack_0.png-3cb541b56dfbaf0a2202b8025bbeffb1.s3tc.ctex"
 path.etc2="res://.godot/imported/low_poly_forest_tree_pack_0.png-3cb541b56dfbaf0a2202b8025bbeffb1.etc2.ctex"
 metadata={
-"imported_formats": ["s3tc_bptc", "etc2_astc"],
+"imported_formats": ["etc2_astc"],
 "vram_texture": true
 }
 generator_parameters={
@@ -16,7 +15,7 @@ generator_parameters={
 [deps]
 
 source_file="res://models/units/low_poly_forest_tree_pack_0.png"
-dest_files=["res://.godot/imported/low_poly_forest_tree_pack_0.png-3cb541b56dfbaf0a2202b8025bbeffb1.s3tc.ctex", "res://.godot/imported/low_poly_forest_tree_pack_0.png-3cb541b56dfbaf0a2202b8025bbeffb1.etc2.ctex"]
+dest_files=["res://.godot/imported/low_poly_forest_tree_pack_0.png-3cb541b56dfbaf0a2202b8025bbeffb1.etc2.ctex"]
 
 [params]
 

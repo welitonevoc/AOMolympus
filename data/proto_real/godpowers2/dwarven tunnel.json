@@ -1,0 +1,26 @@
+{
+  "source": "/sdcard/Extraido/godpowers2/dwarven tunnel.xmb",
+  "magic": "l33t",
+  "version": 514,
+  "decompressed_size": 514,
+  "schema": [],
+  "strings_found": [
+    "power",
+    "activetime",
+    "startsound",
+    "unitspersecond",
+    "inportal",
+    "outportal",
+    "name",
+    "type",
+    "techname",
+    "Dwarven Tunnel",
+    "shifting sands",
+    "Dwarven Tunnel",
+    "30.0",
+    "tornadobirth.wav",
+    "Tunnel",
+    "Tunnel"
+  ],
+  "text_preview": "ㅘǼ\u0000剘\u0004\u0000\u0007\u0000\u0006\u0000\u0005\u0000power\n\u0000activetime\n\u0000startsound\u000e\u0000unitspersecond\b\u0000inportal\t\u0000outportal\u0003\u0000\u0004\u0000name\u0004\u0000type\b\u0000techname乘İ\u0000\u0000\u0000\u0000\u0000\u0003\u0000\u0000\u0000\u000e\u0000Dwarven Tunnel\u0001\u0000\u000e\u0000shifting sands\u0002\u0000\u000e\u0000Dwarven Tunnel\u0005\u0000乘\u0018\u0000\u0004\u000030.0\u0001\u0000\u0000\u0000\u0000\u0000乘0\u0000\u0010\u0000tornadobirth.wav\u0002\u0000\u0000\u0000\u0000\u0000乘\u0016\u0000\u0003\u00000.3\u0003\u0000\u0000\u0000\u0000\u0000乘\u001c\u0000\u0006\u0000Tunnel\u0004\u0000\u0000\u0000\u0000\u0000乘\u001c\u0000\u0006\u0000Tunnel\u0005\u0000\u0000\u0000\u0000\u0000"
+}

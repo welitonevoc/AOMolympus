@@ -1,0 +1,15 @@
+{
+  "source": "/sdcard/Extraido/data2/skies.xmb",
+  "magic": "l33t",
+  "version": 226,
+  "decompressed_size": 226,
+  "schema": [],
+  "strings_found": [
+    "skies",
+    "SkyBlue",
+    "SkySunset",
+    "SkyStormy",
+    "SkyWinter"
+  ],
+  "text_preview": "ㅘÜ\u0000剘\u0004\u0000\u0007\u0000\u0002\u0000\u0005\u0000skies\u0003\u0000sky\u0000\u0000乘¬\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0004\u0000乘\u001e\u0000\u0007\u0000SkyBlue\u0001\u0000\u0000\u0000\u0000\u0000乘\"\u0000\t\u0000SkySunset\u0001\u0000\u0000\u0000\u0000\u0000乘\"\u0000\t\u0000SkyStormy\u0001\u0000\u0000\u0000\u0000\u0000乘\"\u0000\t\u0000SkyWinter\u0001\u0000\u0000\u0000\u0000\u0000"
+}

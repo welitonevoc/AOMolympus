@@ -1,0 +1,19 @@
+{
+  "source": "/sdcard/Extraido/data/predefinedchats.xmb",
+  "magic": "l33t",
+  "version": 476,
+  "decompressed_size": 476,
+  "schema": [],
+  "strings_found": [
+    "predefined",
+    "chat",
+    "$$18451$$Yes",
+    "$$18452$$No",
+    "$$20182$$Food Please",
+    "$$20183$$Wood Please",
+    "$$20184$$Gold Please",
+    "$$20185$$Attack Now!",
+    "$$20186$$Retreat!"
+  ],
+  "text_preview": "ㅘǖ\u0000剘\u0004\u0000\u0007\u0000\u0002\u0000\n\u0000predefined\u0004\u0000chat\u0000\u0000乘ƚ\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0007\u0000乘(\u0000\f\u0000$$18451$$Yes\u0001\u0000\u0000\u0000\u0000\u0000乘&\u0000\u000b\u0000$$18452$$No\u0001\u0000\u0000\u0000\u0000\u0000乘8\u0000\u0014\u0000$$20182$$Food Please\u0001\u0000\u0000\u0000\u0000\u0000乘8\u0000\u0014\u0000$$20183$$Wood Please\u0001\u0000\u0000\u0000\u0000\u0000乘8\u0000\u0014\u0000$$20184$$Gold Please\u0001\u0000\u0000\u0000\u0000\u0000乘8\u0000\u0014\u0000$$20185$$Attack Now!\u0001\u0000\u0000\u0000\u0000\u0000乘2\u0000\u0011\u0000$$20186$$Retreat!\u0001\u0000\u0000\u0000\u0000\u0000"
+}

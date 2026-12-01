@@ -108,6 +108,7 @@ def extract_l33t_zlib(data: bytes, pasta_saida: Path, nome_base: str) -> List[Di
     resultados: List[Dict[str, Any]] = []
     pos = 28  # Começar após o cabeçalho global
     entry_num = 0
+    existing_names: set = set()
 
     while pos < len(data) - 8:
         # Procurar próximo marcador l33t
@@ -141,7 +142,7 @@ def extract_l33t_zlib(data: bytes, pasta_saida: Path, nome_base: str) -> List[Di
 
         # Tentar identificar o nome do arquivo a partir do conteúdo descomprimido
         # Os dados são ES XML em UTF-16LE. Procurar a primeira string significativa.
-        detected_name = _detect_filename_from_content(decompressed, entry_num)
+        detected_name = _detect_filename_from_content(decompressed, entry_num, existing_names)
 
         # Salvar o arquivo descomprimido
         out_name = f"{detected_name}.xml"
@@ -167,10 +168,13 @@ def extract_l33t_zlib(data: bytes, pasta_saida: Path, nome_base: str) -> List[Di
     return resultados
 
 
-def _detect_filename_from_content(data: bytes, fallback_num: int) -> str:
+def _detect_filename_from_content(data: bytes, fallback_num: int, existing_names: set = None) -> str:
     """
     Tenta detectar um nome significativo para o arquivo a partir do conteúdo
     ES XML descomprimido (UTF-16LE).
+    
+    Se existing_names for fornecido, garante que o nome retornado seja único
+    adicionando sufixos numéricos (_1, _2, etc.) quando necessário.
     """
     import re
 
@@ -194,9 +198,24 @@ def _detect_filename_from_content(data: bytes, fallback_num: int) -> str:
     if best_name:
         # Sanitizar para uso como nome de arquivo
         safe = re.sub(r'[^\w\-_]', '_', best_name)
-        return safe[:50] if safe else f"entry_{fallback_num}"
+        base_name = safe[:50] if safe else f"entry_{fallback_num}"
+    else:
+        base_name = f"entry_{fallback_num}"
 
-    return f"entry_{fallback_num}"
+    # Se existem nomes já usados, adicionar sufixo numérico para evitar colisão
+    if existing_names is not None:
+        if base_name not in existing_names:
+            existing_names.add(base_name)
+            return base_name
+        # Encontrar próximo sufixo disponível
+        counter = 1
+        while f"{base_name}_{counter}" in existing_names:
+            counter += 1
+        unique_name = f"{base_name}_{counter}"
+        existing_names.add(unique_name)
+        return unique_name
+
+    return base_name
 
 
 # ---------------------------------------------------------------------------
