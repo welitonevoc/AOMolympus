@@ -1,0 +1,43 @@
+//==============================================================================
+// wall E large center_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      ConstructionLogic 0 33 66
+      set hotspot
+      {
+         version
+         {
+            Visual Wall E Large Center
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building G Wall Large Construction
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building G Wall Large Construction
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building G Wall Large Construction
+         }
+      }
+   }
+}
+
+

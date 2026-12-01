@@ -1,0 +1,70 @@
+//==============================================================================
+// rock_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock F
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock G
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock H
+			}
+		}
+	}
+}
+

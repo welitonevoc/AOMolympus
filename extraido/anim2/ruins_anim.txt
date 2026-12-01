@@ -1,0 +1,40 @@
+//==============================================================================
+// Ruins_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+                 Visual Building G Ruins A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+                 Visual Building G Ruins B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+                 Visual Building G Ruins C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+                 Visual Building G Ruins D
+			}
+		}
+	}	
+}

@@ -1,0 +1,39 @@
+//==============================================================================
+// Ballista shot_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Fire
+{
+   TechLogic none/Burning Pitch
+   set hotspot
+   {
+      version
+      {
+         Visualnone jimmy
+      }
+   }   
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Burning Pitch Arrow
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+		set hotspot
+		{
+			version
+			{
+				Visual Projectile A Ballista Arrow
+				connect FIRE Fire hotspot
+			}
+		}
+	}
+}

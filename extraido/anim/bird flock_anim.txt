@@ -1,0 +1,33 @@
+//==============================================================================
+// Flying bird flock_anim.txt
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bird Flock
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bird Flock_walkA
+         }
+      }
+   }
+}
+
+

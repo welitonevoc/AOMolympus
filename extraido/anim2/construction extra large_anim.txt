@@ -1,0 +1,37 @@
+//==============================================================================
+// construction extra large_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      SetSelector
+      {
+         VariationLogic
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Extra Large A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Extra Large B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Extra Large C
+            }
+         }
+      }
+   }
+}

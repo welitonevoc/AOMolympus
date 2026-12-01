@@ -1,0 +1,71 @@
+//==============================================================================
+// Hero Birth_anim.txt
+//==============================================================================
+
+//==============================================================================
+define soul
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul
+      }
+   }
+}
+
+//==============================================================================
+define soulaurora
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul Aurora
+      }
+   }
+}
+
+//==============================================================================
+define heavenlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul Heaven Light
+      }
+   }
+}
+
+//==============================================================================
+define soulbirth
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul Birth
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy Jimmy the Wonderful Male Prostitute
+			connect ATTACHPOINT soul hotspot
+			connect ATTACHPOINT soulaurora hotspot
+			connect ATTACHPOINT heavenlight hotspot
+			connect ATTACHPOINT soulbirth hotspot
+         }
+      }
+   }
+}
+

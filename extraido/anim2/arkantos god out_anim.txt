@@ -1,0 +1,66 @@
+//==============================================================================
+define heavenlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos Heaven Light
+      }
+   }
+}
+
+//==============================================================================
+define godglow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos god glow Out
+      }
+   }
+}
+
+//==============================================================================
+define godlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos god light Out
+      }
+   }
+}
+
+//==============================================================================
+define Streak
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos Death Streak
+      }
+   }
+}
+
+//==============================================================================
+anim Birth
+{
+	SetSelector
+	{
+		set hotspot 
+		{
+			version
+			{
+				Visualnone Jimmy
+				Connect hotspot Streak hotspot				
+				Connect hotspot heavenLight hotspot
+				Connect hotspot godglow hotspot
+				Connect hotspot godlight hotspot
+			}
+		}
+	}
+}

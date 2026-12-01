@@ -1,0 +1,101 @@
+//==============================================================================
+// Implode Pull Effect_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define soulpullsmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode soul small
+      }
+   }
+}
+
+//==============================================================================
+define soulpullmedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode soul medium
+      }
+   }
+}
+
+//==============================================================================
+define soulpulllarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode soul large
+      }
+   }
+}
+
+//==============================================================================
+define buildingdebris
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode building debris
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy has a pony tail
+				Connect ATTACHPOINT soulpullsmall hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+            			Visualnone jimmy has a pony tail
+				Connect ATTACHPOINT soulpullmedium hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+            			Visualnone jimmy has a pony tail
+				Connect ATTACHPOINT soulpulllarge hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim bored
+{
+	SetSelector 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy McJimJim
+				Connect ATTACHPOINT buildingdebris hotspot
+			}
+		}
+	}
+}

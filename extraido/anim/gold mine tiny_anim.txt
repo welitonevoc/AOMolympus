@@ -1,0 +1,59 @@
+//==============================================================================
+// gold mine_anim.txt
+//==============================================================================
+
+//==============================================================================
+define sparkles
+{
+	set hotspot
+   {
+      version
+      {
+         Visualparticle World A Gold Sparkles
+      }
+   }
+}
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      ResourceLogic 100 75 50 25
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 050
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 050
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 025
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 025
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+   }
+}
+
+
+

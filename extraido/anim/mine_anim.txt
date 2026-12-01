@@ -1,0 +1,65 @@
+//==============================================================================
+// locust swarm_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Grass
+{
+	set hotspot
+	{
+		version
+		{
+		Visual World A Grass A
+		}
+		version
+		{
+		Visual World A Grass B
+		}
+		version
+		{
+		Visual World A Grass C
+		}
+		version
+		{
+		Visual World A Grass D
+		}
+		version
+		{
+		Visual World A Grass E
+		}
+		version
+		{
+		Visual World A Grass F
+		}
+		version
+		{
+		Visual World A Grass G
+		}
+		version
+		{
+		Visual World A Grass H
+		}
+	}  
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+		version
+			{
+            Visual SFX N Tunnel
+			connect RIGHTHAND Grass HOTSPOT
+			connect RIGHTFOOT Grass HOTSPOT
+			connect RIGHTEAR Grass HOTSPOT
+			connect RIGHTLEG Grass HOTSPOT
+			connect RIGHTSHOULDER Grass HOTSPOT
+			connect RIGHTTHIGH Grass HOTSPOT
+			}
+		}
+	}
+}

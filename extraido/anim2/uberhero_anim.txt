@@ -1,0 +1,242 @@
+//==============================================================================
+// Hero Egyptian_anim.txt
+//==============================================================================
+
+//==============================================================================
+define SunLight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A God Power Summon Sunlight
+      }
+   }
+}
+
+
+//==============================================================================
+define GroundGlow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A God Power Summon GroundGlow
+      }
+   }
+}
+
+//==============================================================================
+define Sword
+{
+   TechLogic Copper Weapons/Bronze Weapons/Iron Weapons
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Bastard
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Short
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Long
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_IdleA
+            connect RightHand Sword hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_walkA
+            connect RightHand Sword hotspot
+				Tag FootstepLeft 0.0 true
+				Tag FootstepRight 0.5 true
+
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Build
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_summonA
+            connect RightHand Sword hotspot
+
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Flail
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_FlailA
+            connect RightHand Sword hotspot
+
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_walkA
+            connect RightHand Sword hotspot
+
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim CastAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_attacksummonA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+				Tag FootstepLeft 0.0 true
+				Tag FootstepRight 0.5 true
+
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+
+				Tag FootstepLeft 0.0 true
+				Tag FootstepRight 0.5 true
+
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry G Hero_deathA
+            connect RightHand Sword hotspot
+
+         }
+      }
+   }
+}
+
+
+
+//==============================================================================
+anim Birth
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual Infantry G Hero_IdleA
+            connect ATTACHPOINT SunLight hotspot
+            connect ATTACHPOINT GroundGlow hotspot
+         }
+      }
+   }
+}
+
+

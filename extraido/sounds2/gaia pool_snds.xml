@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<protounitsounddef>
+	<protounit name ="Gaia Pool">
+		<soundtype name ="Exists">
+			<soundset name ="GaiaPool"></soundset>
+		</soundtype>
+	</protounit>
+</protounitsounddef>

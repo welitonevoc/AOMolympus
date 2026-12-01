@@ -1,0 +1,21 @@
+{
+  "source": "/sdcard/Extraido/data2/dialogtest.xmb",
+  "magic": "l33t",
+  "version": 450,
+  "decompressed_size": 450,
+  "schema": [],
+  "strings_found": [
+    "layout",
+    "gadget",
+    "button",
+    "command",
+    "type",
+    "centervert",
+    "centerhoriz",
+    "dialog",
+    "Alpha",
+    "echo(\"Button Alpha, Check\")",
+    "echo(\"Dis Be Button Two, Mon\")"
+  ],
+  "text_preview": "ㅘƼ\u0000剘\u0004\u0000\u0007\u0000\u0004\u0000\u0006\u0000layout\u0006\u0000gadget\u0006\u0000button\u0007\u0000command\u0003\u0000\u0004\u0000type\n\u0000centervert\u000b\u0000centerhoriz乘Ĥ\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000乘Ď\u0000\u0000\u0000\u0001\u0000\u0003\u0000\u0000\u0000\u0006\u0000dialog\u0001\u0000\u0000\u0000\u0002\u0000\u0000\u0000\u0004\u0000乘\u001a\u0000\u0005\u0000Alpha\u0002\u0000\u0000\u0000\u0000\u0000乘F\u0000\u001b\u0000echo(\"Button Alpha, Check\")\u0003\u0000\u0000\u0000\u0000\u0000乘\u0016\u0000\u0003\u0000Two\u0002\u0000\u0000\u0000\u0000\u0000乘L\u0000\u001e\u0000echo(\"Dis Be Button Two, Mon\")\u0003\u0000\u0000\u0000\u0000\u0000"
+}

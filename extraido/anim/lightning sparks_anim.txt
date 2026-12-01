@@ -1,0 +1,83 @@
+//==============================================================================
+// lightning sparks_anim.txt   This is the effect on a unit when they get hit
+//==============================================================================
+
+//==============================================================================
+define Light
+{
+   set hotspot
+   {
+      version
+      {
+        Visualparticle SFX G Lightning Cloud Flash
+      }
+   }
+}
+
+//==============================================================================
+define Flash
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx g lightning strike flash
+      }
+	}
+}
+
+//==============================================================================
+define Fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx g lightning strike fire
+      }
+	}
+}
+
+//==============================================================================
+define Firebowl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx g lightning strike fire bowl
+      }
+	}
+}
+
+//==============================================================================
+define Smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx g lightning strike smoke
+      }
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+				Connect ATTACHPOINT Flash hotspot
+				Connect ATTACHPOINT Light hotspot
+				Connect HOTSPOT Fire hotspot
+				Connect HOTSPOT Firebowl hotspot
+				Connect HOTSPOT Smoke hotspot
+			}
+		}
+	}
+}

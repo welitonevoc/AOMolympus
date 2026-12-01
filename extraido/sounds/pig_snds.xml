@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Pig">
+		<SoundType name ="Select">
+			<SoundSet name ="PigSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="PigDeath"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<SoundSet name ="PigAcknowledge"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

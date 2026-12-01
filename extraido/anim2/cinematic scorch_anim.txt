@@ -1,0 +1,34 @@
+//==============================================================================
+// Cinematic Scorch_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Fire Scorch Small
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Fire Scorch Medium
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Fire Scorch Large
+			}
+		}
+	}	
+}

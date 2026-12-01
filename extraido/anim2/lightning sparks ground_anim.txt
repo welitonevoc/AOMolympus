@@ -1,0 +1,47 @@
+//==============================================================================
+// lightning sparks_anim.txt  This is the effect on the ground when it gets hit.
+//==============================================================================
+
+
+//==============================================================================
+define Light
+{
+   set hotspot
+   {
+      version
+      {
+        Visualparticle SFX G Lightning Cloud Flash
+      }
+   }
+}
+
+//==============================================================================
+define Flash
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G Lightning Strike Flash
+      }
+	}
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+				Connect ATTACHPOINT Flash hotspot
+				Connect ATTACHPOINT Light hotspot
+			}
+		}
+	}
+}
+

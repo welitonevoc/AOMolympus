@@ -1,0 +1,441 @@
+//==============================================================================
+// chariot_anim.txt
+//==============================================================================
+
+import shield_defines_anim.txt
+import spear_defines_anim.txt
+
+//==============================================================================
+define Head
+{
+   SetSelector
+   {
+
+//===============Defines Head Mesh for Egyptian Cavalry=========================
+
+      TechLogic none/Medium Cavalry/Heavy Cavalry/Champion Cavalry
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal Head Standard
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal Head Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal Head Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal Head Iron
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Bored
+{
+//============================Cavalry E Normal Bored============================
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_boredA
+            Connect TopOfHead Head hotspot
+				connect LeftForearm CavEgyptianShield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_boredA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Copper
+
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_boredA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Bronze
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_boredA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Iron
+				connect LeftForearm CavEgyptianShield hotspot
+	         Connect TopOfHead Head hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_deathA
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_deathA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Copper
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_deathA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Bronze
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_deathA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Iron
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal_idleA
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal_idleA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Copper
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal_idleA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Bronze
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry E Normal_idleA
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Iron
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_attackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_attackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Copper
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_attackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Bronze
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_attackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Iron
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+//============================Cavalry E Chariot Archer Walk=============================
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+      		Visual Cavalry E Normal_walkA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+            tag FootstepLeft 0.10 true   
+            tag FootstepRight 0.50 true   
+            tag FootstepLeft 0.90 true   
+            tag FootstepRight 0.80 true   
+            tag SpecificSoundSet 0.77 false HorseHoof1 checkVisible 
+            tag SpecificSoundSet 0.55 false HorseHoof2 checkVisible 
+            tag SpecificSoundSet 0.44 false HorseHoof3 checkVisible 
+            tag SpecificSoundSet 0.67 false HorseHoof4 checkVisible 
+//-- end auto generated section
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+      		Visual Cavalry E Normal_walkA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+            tag FootstepLeft 0.10 true   
+            tag FootstepRight 0.50 true   
+            tag FootstepLeft 0.90 true   
+            tag FootstepRight 0.80 true   
+            tag SpecificSoundSet 0.77 false HorseHoof1 checkVisible 
+            tag SpecificSoundSet 0.55 false HorseHoof2 checkVisible 
+            tag SpecificSoundSet 0.44 false HorseHoof3 checkVisible 
+            tag SpecificSoundSet 0.67 false HorseHoof4 checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Copper
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+      		Visual Cavalry E Normal_walkA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+            tag FootstepLeft 0.10 true   
+            tag FootstepRight 0.50 true   
+            tag FootstepLeft 0.90 true   
+            tag FootstepRight 0.80 true   
+            tag SpecificSoundSet 0.77 false HorseHoof1 checkVisible 
+            tag SpecificSoundSet 0.55 false HorseHoof2 checkVisible 
+            tag SpecificSoundSet 0.44 false HorseHoof3 checkVisible 
+            tag SpecificSoundSet 0.67 false HorseHoof4 checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Bronze
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+      		Visual Cavalry E Normal_walkA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+            tag FootstepLeft 0.10 true   
+            tag FootstepRight 0.50 true   
+            tag FootstepLeft 0.90 true   
+            tag FootstepRight 0.80 true   
+            tag SpecificSoundSet 0.77 false HorseHoof1 checkVisible 
+            tag SpecificSoundSet 0.55 false HorseHoof2 checkVisible 
+            tag SpecificSoundSet 0.44 false HorseHoof3 checkVisible 
+            tag SpecificSoundSet 0.67 false HorseHoof4 checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Iron
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+/*
+anim WalkAttack
+{
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_WalkattackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_WalkattackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Copper
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_WalkattackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Bronze
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Cavalry E Normal_WalkattackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.40 true   
+               tag GenericSound 0.40 true   
+               tag SpecificSoundSet 0.29 false SwordSwing checkVisible 
+//-- end auto generated section
+            ReplaceTexture Cavalry E Normal Standard/Cavalry E Normal Iron
+				connect LeftForearm CavEgyptianShield hotspot
+            Connect TopOfHead Head hotspot
+				Length 2
+         }
+      }
+   }
+}
+*/

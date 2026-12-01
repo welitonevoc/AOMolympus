@@ -1,0 +1,13 @@
+{
+  "source": "/sdcard/Extraido/data/recentfiles.xmb",
+  "magic": "l33t",
+  "version": 160,
+  "decompressed_size": 160,
+  "schema": [],
+  "strings_found": [
+    "recentfiles",
+    "file",
+    "spc\\cinematics\\cine23_2.scn"
+  ],
+  "text_preview": "ㅘ\u0000剘\u0004\u0000\u0007\u0000\u0002\u0000\u000b\u0000recentfiles\u0004\u0000file\u0000\u0000乘\\\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0001\u0000乘F\u0000\u001b\u0000spc\\cinematics\\cine23_2.scn\u0001\u0000\u0000\u0000\u0000\u0000"
+}

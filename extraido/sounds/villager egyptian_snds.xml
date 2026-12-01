@@ -1,0 +1,121 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Villager Egyptian">
+		<SoundType name ="Select">
+			<VariationLogic>
+				<Choice name="0">
+					<SoundSet name ="VillagerEgyptianSelect"></SoundSet>
+				</Choice>
+				<Choice name="1">
+					<SoundSet name ="VillagerEgyptianFemaleSelect"></SoundSet>
+				</Choice>
+			</VariationLogic>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<VariationLogic>
+				<Choice name="0">
+					<SoundSet name ="MaleGrunt"></SoundSet>
+				</Choice>
+				<Choice name="1">
+					<SoundSet name ="FemaleGrunt"></SoundSet>
+				</Choice>
+			</VariationLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<VariationLogic>
+				<Choice name="0">
+					<SoundSet name ="MaleDeath"></SoundSet>
+				</Choice>
+				<Choice name="1">
+					<SoundSet name ="FemaleDeath"></SoundSet>
+				</Choice>
+			</VariationLogic>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="VillagerBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<VariationLogic>
+				<Choice name="0">
+					<TargetLogic>
+						<Choice name ="default">
+							<SoundSet name ="VillagerEgyptianAcknowledge"></SoundSet>
+						</Choice>
+						<Choice name ="enemy">
+							<SoundSet name ="VillagerEgyptianAttack"></SoundSet>
+						</Choice>
+						<Choice name ="Berry Bush">
+							<SoundSet name ="VillagerEgyptianForage"></SoundSet>
+						</Choice>
+						<Choice name ="Farm">
+							<SoundSet name ="VillagerEgyptianFarm"></SoundSet>
+						</Choice>
+						<Choice name ="Tree">
+							<SoundSet name ="VillagerEgyptianLumberjack"></SoundSet>
+						</Choice>
+							<Choice name ="Gold">
+						<SoundSet name ="VillagerEgyptianMine"></SoundSet>
+						</Choice>
+						<Choice name ="Fish">
+							<SoundSet name ="VillagerEgyptianFish"></SoundSet>
+						</Choice>
+						<Choice name ="Huntable">
+							<SoundSet name ="VillagerEgyptianHunt"></SoundSet>
+						</Choice>
+						<Choice name ="Building">
+							<SoundSet name ="VillagerEgyptianRepair"></SoundSet>
+						</Choice>
+					</TargetLogic>
+				</Choice>
+				<Choice name="1">
+					<TargetLogic>
+						<Choice name ="default">
+							<SoundSet name ="VillagerEgyptianFemaleAcknowledge"></SoundSet>
+						</Choice>
+						<Choice name ="enemy">
+							<SoundSet name ="VillagerEgyptianFemaleAttack"></SoundSet>
+						</Choice>
+						<Choice name ="Berry Bush">
+							<SoundSet name ="VillagerEgyptianFemaleForage"></SoundSet>
+						</Choice>
+						<Choice name ="Farm">
+							<SoundSet name ="VillagerEgyptianFemaleFarm"></SoundSet>
+						</Choice>
+							<Choice name ="Tree">
+						<SoundSet name ="VillagerEgyptianFemaleLumberjack"></SoundSet>
+						</Choice>
+						<Choice name ="Gold">
+							<SoundSet name ="VillagerEgyptianFemaleMine"></SoundSet>
+						</Choice>
+						<Choice name ="Fish">
+							<SoundSet name ="VillagerEgyptianFemaleFish"></SoundSet>
+						</Choice>
+						<Choice name ="Huntable">
+							<SoundSet name ="VillagerEgyptianFemaleHunt"></SoundSet>
+						</Choice>
+						<Choice name ="Building">
+							<SoundSet name ="VillagerEgyptianFemaleRepair"></SoundSet>
+						</Choice>
+					</TargetLogic>
+				</Choice>
+  			</VariationLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

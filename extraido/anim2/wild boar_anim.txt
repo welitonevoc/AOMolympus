@@ -1,0 +1,134 @@
+//==============================================================================
+// boar_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_boredA
+         }
+	     version
+         {
+            Visual Animal boar_boredB
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_death
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_idleA
+         }
+         version
+         {
+            Visual Animal boar_idleB
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_walk
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_run
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+         version
+         {
+            Visual Animal boar_attackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+/*
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal boar_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+         version
+         {
+            Visual Animal boar_attackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+      }
+   }
+}
+*/

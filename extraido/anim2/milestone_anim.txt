@@ -1,0 +1,70 @@
+//==============================================================================
+// fence wood_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World E MileStone Large
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E MileStone Small
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+
+			set hotspot
+			{
+				version
+				{
+					Visual World G MileStone Large
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G MileStone Small
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World N MileStone Large
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N MileStone Small
+				}
+			}
+		}
+	}
+}
+
+    

@@ -1,0 +1,144 @@
+//==============================================================================
+define NorseCavalryShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Cavalry/Heavy Cavalry/Champion Cavalry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+		}
+	}
+}

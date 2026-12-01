@@ -1,0 +1,110 @@
+//==============================================================================
+// bear_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bearlaser_boredA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bearlaser_deathA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bearlaser_idleA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bearlaser_walkA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim RangedAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bearlaser_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+         version
+         {
+            Visual Animal Bearlaser_attackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim WalkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Bearlaser_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+         version
+         {
+            Visual Animal Bearlaser_attackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.01 true
+         }
+      }
+   }
+}
+

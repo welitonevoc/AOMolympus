@@ -1,0 +1,59 @@
+//==============================================================================
+// TamariskTree_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Glow
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle SFX A Tamarisk Tree
+		}
+	}
+}
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      DamageLogic 0 33 66 100
+		set hotspot
+      {
+         version
+         {
+            Visual World A Tamarisk Tree A
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual World A Tamarisk Tree B
+				connect ATTACHPOINT glow hotspot
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual World A Tamarisk Tree C
+				connect ATTACHPOINT glow hotspot
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual World A Tamarisk Tree D
+				connect ATTACHPOINT glow hotspot
+         }
+      }							 
+   }
+}
+
+
+

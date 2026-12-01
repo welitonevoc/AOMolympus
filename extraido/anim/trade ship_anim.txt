@@ -1,0 +1,66 @@
+//==============================================================================
+// trade ship_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Normal Sea Trade Ship Greek
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Normal Sea Trade Ship Greek_idle
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Normal Sea Trade Ship Greek_idle
+         }
+      }
+	
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Normal Sea Trade Ship Greekdeathbase_death
+         }
+      }
+   }
+}

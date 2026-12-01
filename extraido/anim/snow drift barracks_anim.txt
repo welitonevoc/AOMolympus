@@ -1,0 +1,48 @@
+//==============================================================================
+// Snow Drift Barracks_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Birth
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Barracks_birth
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Barracks_idle
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version 
+			{
+				Visual SFX A Frost Building Barracks_death
+			}
+		}
+	}	
+}

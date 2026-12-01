@@ -1,0 +1,430 @@
+//==============================================================================
+// miningcamp_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+
+//==============================================================================
+define empower
+{
+   SetSelector
+   {
+      EmpowerLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualnone Jimmy
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualparticle SFX E Pharaoh Empower Small
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+		TechLogic none/age 2/age 3/age 4
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 1
+					connect ATTACHPOINT empower hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 2
+					connect ATTACHPOINT empower hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 3
+					connect ATTACHPOINT empower hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 4
+					connect ATTACHPOINT empower hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+		TechLogic none/age 2/age 3/age 4
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 1_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 2_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 3_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			ConstructionLogic 0 33 66
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Mining Camp Age 4_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small A
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building Construction small B
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building G ConstructionMine
+					connect ATTACHPOINT empower hotspot
+					connect CHIN E_Small_Brick hotspot
+					connect FACE E_Medium_Brick hotspot
+					connect ATTACHPOINT E_Long_Brick hotspot
+				}
+			}
+		}
+	}
+}
+
+

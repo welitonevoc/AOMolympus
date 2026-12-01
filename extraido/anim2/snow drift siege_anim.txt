@@ -1,0 +1,48 @@
+//==============================================================================
+// Snow Drift Stable_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Birth
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Stable_birth
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Stable_idle
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version 
+			{
+				Visual SFX A Frost Building Stable_death
+			}
+		}
+	}	
+}

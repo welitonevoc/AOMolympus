@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Frost Giant">
+		<SoundType name ="Select">
+			<SoundSet name ="FrostGiantSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceWood"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushWood"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="ColossusDeath"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="MythUnitBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<SoundSet name ="FrostGiantAcknowledge"></SoundSet>
+		</SoundType>
+		<SoundType name ="Exists">
+			<SoundSet name ="FrostGiantExist"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

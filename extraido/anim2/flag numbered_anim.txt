@@ -1,0 +1,117 @@
+//==============================================================================
+// Flag Numbered_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim none
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 1
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World Numbered Flag 2
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World Numbered Flag 3
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 4
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 5
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 6
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 7
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 8
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 9
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World Numbered Flag 10
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 11
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 12
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 13
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 14
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+	         Visual World Numbered Flag 15
+			}
+		}
+ 	}
+}

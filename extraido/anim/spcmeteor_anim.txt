@@ -1,0 +1,59 @@
+//==============================================================================
+// Meteor_anim.txt
+//==============================================================================
+
+//==============================================================================
+define FireTrail
+{
+		set hotspot
+		{
+			version
+			{
+			Visualparticle SFX A Meteor Trail Fire
+			}
+		}
+}
+
+//==============================================================================
+define SmokeTrail
+{
+		set hotspot
+		{
+			version
+			{
+			Visualparticle SFX A Meteor Trail Smoke
+			}
+		}
+}
+
+//==============================================================================
+define blast
+{
+	set hotspot
+	{
+		version
+		{
+		Visual SFX A Meteor Blast
+		}
+	}
+}
+
+//==============================================================================
+anim idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+			Visual SFX A Meteor A
+			connect ATTACHPOINT blast hotspot
+			connect ATTACHPOINT FireTrail hotspot
+			connect ATTACHPOINT SmokeTrail hotspot
+
+			}
+		}
+	}
+}

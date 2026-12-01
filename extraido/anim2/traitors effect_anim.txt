@@ -1,0 +1,58 @@
+//==============================================================================
+// Hero Birth_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Sparkle
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A unit traitors
+      }
+   }
+}
+
+//==============================================================================
+define Souldrop
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A unit traitors soul
+      }
+   }
+}
+
+//==============================================================================
+define SoulStreak
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A unit traitors stream
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+				connect hitpointbar Sparkle hotspot
+				connect hitpointbar Souldrop hotspot
+				connect hitpointbar SoulStreak hotspot
+         }
+      }
+   }
+}
+

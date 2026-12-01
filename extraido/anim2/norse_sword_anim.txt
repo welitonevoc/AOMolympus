@@ -1,0 +1,36 @@
+//==============================================================================
+define NorseSword
+{
+   SetSelector
+   {
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Standard
+         }
+      }         
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Iron
+         }
+      }
+   }
+}

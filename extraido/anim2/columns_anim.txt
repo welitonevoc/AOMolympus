@@ -1,0 +1,43 @@
+//==============================================================================
+// columns_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim idle
+{
+	SetSelector none
+	{
+		CultureLogic Egyptian/Greek/Norse/Atlantean
+		set hotspot
+		{
+			version
+			{
+				Visual World E Column
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Column
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Column
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World X Column
+			}
+		}
+	}
+}
+
+

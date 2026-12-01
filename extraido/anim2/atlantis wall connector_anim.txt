@@ -1,0 +1,22 @@
+//==============================================================================
+// wall E small center_anim.txt
+//==============================================================================
+
+//This is the only BUILDABLE wall.  Need lots of anim logic for walls still.
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Building Atlantis wall Connector
+         }
+      }
+   }
+}
+
+

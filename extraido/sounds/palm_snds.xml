@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Palm">
+		<SoundType name ="Hit">
+			<DamageTypeLogic></DamageTypeLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

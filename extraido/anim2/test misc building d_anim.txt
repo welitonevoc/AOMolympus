@@ -1,0 +1,34 @@
+//==============================================================================
+// test misc building d_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Misc D
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building G Misc D
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building N Misc D
+         }
+      }
+   }
+}

@@ -1,0 +1,147 @@
+//==============================================================================
+// Fire Large_anim.txt
+//==============================================================================
+
+//==============================================================================
+define firelarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Large
+      }
+   }
+}
+
+//==============================================================================
+define firelargebowl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Large Bowl
+      }
+   }
+}
+
+//==============================================================================
+define firemedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Medium
+      }
+   }
+}
+
+//==============================================================================
+define firemediumbowl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Medium Bowl
+      }
+   }
+}
+
+//==============================================================================
+define firesmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Small
+      }
+   }
+}
+
+//==============================================================================
+define firesmallbowl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Small Bowl
+      }
+   }
+}
+
+//==============================================================================
+define firetiny
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Tiny Small
+      }
+   }
+}
+
+//==============================================================================
+define firetinybowl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny Bowl
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+		version
+			{
+			Visualnone jimmy
+			Connect ATTACHPOINT firelarge hotspot
+			Connect ATTACHPOINT firelargebowl hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visualnone jimmy
+			Connect ATTACHPOINT firemedium hotspot
+			Connect ATTACHPOINT firemediumbowl hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visualnone jimmy
+			Connect ATTACHPOINT firesmall hotspot
+			Connect ATTACHPOINT firesmallbowl hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visualnone jimmy
+			Connect ATTACHPOINT firetiny hotspot
+			Connect ATTACHPOINT firetinybowl hotspot
+			}
+		}
+	}
+}
+
+
+    

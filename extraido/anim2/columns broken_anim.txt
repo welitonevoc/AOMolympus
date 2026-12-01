@@ -1,0 +1,165 @@
+//==============================================================================
+// columns broken_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse/Atlantean
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenD
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenD
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenD
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenD
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenE
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenF
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World X Column BrokenG
+				}
+			}
+		}
+	}
+}
+
+
+

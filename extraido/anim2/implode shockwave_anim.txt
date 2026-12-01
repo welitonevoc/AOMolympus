@@ -1,0 +1,34 @@
+//==============================================================================
+// implode shockwave_anim.txt
+//==============================================================================
+
+//==============================================================================
+define shockwave
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode shockwave
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualnone mullethead
+				Connect ATTACHPOINT shockwave hotspot
+				
+			}
+		}
+	}
+}
+
+

@@ -1,0 +1,159 @@
+//==============================================================================
+// UI Army Banner Hero_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Egypt_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Egypt_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Egypt_Oxcart
+				}
+			}
+		}
+   }
+}
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Egypt_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Greek_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Norse_Oxcart
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Build
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Egypt_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Greek_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Norse_Oxcart
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Egypt_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Greek_Oxcart
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Norse_Oxcart
+				}
+			}
+		}
+   }
+}

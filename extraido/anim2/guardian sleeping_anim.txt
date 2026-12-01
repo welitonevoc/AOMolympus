@@ -1,0 +1,89 @@
+//==============================================================================
+// ballista_anim.txt
+//==============================================================================
+
+//=============================================================================
+anim Idle
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_SleepA
+         }
+         
+      }
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_boredA
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_DeathA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_WalkA
+         }
+      }
+   }
+}
+//==============================================================================
+
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			   Visual Scenario E Guardian_AttackA
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+
+
+
+
+
+
+

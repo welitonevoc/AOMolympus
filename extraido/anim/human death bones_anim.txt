@@ -1,0 +1,21 @@
+
+//==============================================================================
+// minion bones_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+   	      visual Attachments A Skeleton HeadBody
+   	      //visual Attachments A Skeleton bonesmodel
+         }
+      }
+   }
+}

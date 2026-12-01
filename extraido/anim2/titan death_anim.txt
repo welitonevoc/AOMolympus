@@ -1,0 +1,103 @@
+//==============================================================================
+// Titan Death_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse/Atlantean
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Birth
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse/Atlantean
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               VisualNone Jimmy
+            }
+         }
+      }
+   }
+}
+

@@ -1,0 +1,823 @@
+//==============================================================================
+// tower_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+import building_damage_defines_anim.txt
+
+
+//==============================================================================
+define VINEA
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building VineA
+      }
+   }  
+}
+
+//==============================================================================
+define VINEB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building VineB
+      }
+   }  
+}
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX B Building Dust 
+      }
+   }  
+}
+
+
+//==============================================================================
+anim Idle
+{
+//---------------------------------Egyptian---------------------------------------//
+       //-------------------------None Tower--------------------------------// 
+   SetSelector 
+   {
+      TechLogic Watch Tower/Watch tower/Guard Tower/Ballista Tower
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+		         connect RIGHTTHIGH FLAGN HOTSPOT
+		         connect LEFTTHIGH FLAGN HOTSPOT
+		         connect RIGHTEAR VINEB HOTSPOT
+		         connect RIGHTFOOT VINEA HOTSPOT
+		         connect RIGHTHAND VINEA HOTSPOT
+	            connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Watch Tower--------------------------------// 
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+   	         connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Guard Tower--------------------------------// 
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+   	         connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Citadel--------------------------------// 
+		SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+         		connect SMOKE0 Smoke0_85 HOTSPOT
+      	   	connect FIRE0 fire0_90 HOTSPOT
+		   		connect SMOKE1 Smoke0_85 HOTSPOT
+      	   	connect FIRE1 fire0_90 HOTSPOT
+		   		connect SMOKE2 Smoke5_85 HOTSPOT
+      	   	connect FIRE2 fire10_90 HOTSPOT
+			   	connect SMOKE3 Smoke5_85 HOTSPOT
+         		connect FIRE3 fire10_90 HOTSPOT
+		   		connect SMOKE4 Smoke25_85 HOTSPOT
+      	   	connect FIRE4 fire30_90 HOTSPOT
+		   		connect SMOKE5 Smoke25_85 HOTSPOT
+      	      connect FIRE5 fire30_90 HOTSPOT
+		   		connect SMOKE6 Smoke45_85 HOTSPOT
+      	   	connect FIRE6 fire50_90 HOTSPOT
+		   		connect SMOKE7 Smoke45_85 HOTSPOT
+      	   	connect FIRE7 fire50_90 HOTSPOT
+		   		connect SMOKE8 Smoke65_85 HOTSPOT
+      	   	connect FIRE8 fire70_90 HOTSPOT
+		   		connect SMOKE9 Smoke65_85 HOTSPOT
+      	   	connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G TowerConstruction
+	         	connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+      }
+   }
+}
+
+
+
+//==============================================================================
+anim RangedAttack
+{
+//---------------------------------Egyptian---------------------------------------//
+       //-------------------------None Tower--------------------------------// 
+   SetSelector 
+   {
+      TechLogic Watch Tower/Watch tower/Guard Tower/Ballista Tower
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+		         connect RIGHTTHIGH FLAGN HOTSPOT
+		         connect LEFTTHIGH FLAGN HOTSPOT
+		         connect RIGHTEAR VINEB HOTSPOT
+		         connect RIGHTFOOT VINEA HOTSPOT
+		         connect RIGHTHAND VINEA HOTSPOT
+	            connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Watch Tower--------------------------------// 
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+   	         connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Guard Tower--------------------------------// 
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Tower
+   	         connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Citadel--------------------------------// 
+		SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Tower
+         		connect SMOKE0 Smoke0_85 HOTSPOT
+      	   	connect FIRE0 fire0_90 HOTSPOT
+		   		connect SMOKE1 Smoke0_85 HOTSPOT
+      	   	connect FIRE1 fire0_90 HOTSPOT
+		   		connect SMOKE2 Smoke5_85 HOTSPOT
+      	   	connect FIRE2 fire10_90 HOTSPOT
+			   	connect SMOKE3 Smoke5_85 HOTSPOT
+         		connect FIRE3 fire10_90 HOTSPOT
+		   		connect SMOKE4 Smoke25_85 HOTSPOT
+      	   	connect FIRE4 fire30_90 HOTSPOT
+		   		connect SMOKE5 Smoke25_85 HOTSPOT
+      	      connect FIRE5 fire30_90 HOTSPOT
+		   		connect SMOKE6 Smoke45_85 HOTSPOT
+      	   	connect FIRE6 fire50_90 HOTSPOT
+		   		connect SMOKE7 Smoke45_85 HOTSPOT
+      	   	connect FIRE7 fire50_90 HOTSPOT
+		   		connect SMOKE8 Smoke65_85 HOTSPOT
+      	   	connect FIRE8 fire70_90 HOTSPOT
+		   		connect SMOKE9 Smoke65_85 HOTSPOT
+      	   	connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G TowerConstruction
+	         	connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+//---------------------------------Egyptian---------------------------------------//
+       //-------------------------None Tower--------------------------------// 
+   SetSelector 
+   {
+      TechLogic Watch Tower/Watch tower/Guard Tower/Ballista Tower
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+		         connect RIGHTTHIGH FLAGN HOTSPOT
+		         connect LEFTTHIGH FLAGN HOTSPOT
+		         connect RIGHTEAR VINEB HOTSPOT
+		         connect RIGHTFOOT VINEA HOTSPOT
+		         connect RIGHTHAND VINEA HOTSPOT
+	            connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Watch Tower--------------------------------// 
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+   	         connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Guard Tower--------------------------------// 
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+   	         connect SMOKE0 Smoke0_85 HOTSPOT
+      		   connect FIRE0 fire0_90 HOTSPOT
+		         connect SMOKE1 Smoke0_85 HOTSPOT
+      		   connect FIRE1 fire0_90 HOTSPOT
+		         connect SMOKE2 Smoke5_85 HOTSPOT
+      		   connect FIRE2 fire10_90 HOTSPOT
+		         connect SMOKE3 Smoke5_85 HOTSPOT
+      		   connect FIRE3 fire10_90 HOTSPOT
+		         connect SMOKE4 Smoke25_85 HOTSPOT
+      		   connect FIRE4 fire30_90 HOTSPOT
+	      	   connect SMOKE5 Smoke25_85 HOTSPOT
+      		   connect FIRE5 fire30_90 HOTSPOT
+		         connect SMOKE6 Smoke45_85 HOTSPOT
+      		   connect FIRE6 fire50_90 HOTSPOT
+		         connect SMOKE7 Smoke45_85 HOTSPOT
+      		   connect FIRE7 fire50_90 HOTSPOT
+	      	   connect SMOKE8 Smoke65_85 HOTSPOT
+      		   connect FIRE8 fire70_90 HOTSPOT
+		     	   connect SMOKE9 Smoke65_85 HOTSPOT
+      		   connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		      	connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN E_Small_Brick hotspot
+		   		connect ATTACHPOINT E_Long_Brick hotspot
+            }
+         }
+      }
+    //-------------------------Citadel--------------------------------// 
+		SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building E Outpost
+         		connect SMOKE0 Smoke0_85 HOTSPOT
+      	   	connect FIRE0 fire0_90 HOTSPOT
+		   		connect SMOKE1 Smoke0_85 HOTSPOT
+      	   	connect FIRE1 fire0_90 HOTSPOT
+		   		connect SMOKE2 Smoke5_85 HOTSPOT
+      	   	connect FIRE2 fire10_90 HOTSPOT
+			   	connect SMOKE3 Smoke5_85 HOTSPOT
+         		connect FIRE3 fire10_90 HOTSPOT
+		   		connect SMOKE4 Smoke25_85 HOTSPOT
+      	   	connect FIRE4 fire30_90 HOTSPOT
+		   		connect SMOKE5 Smoke25_85 HOTSPOT
+      	      connect FIRE5 fire30_90 HOTSPOT
+		   		connect SMOKE6 Smoke45_85 HOTSPOT
+      	   	connect FIRE6 fire50_90 HOTSPOT
+		   		connect SMOKE7 Smoke45_85 HOTSPOT
+      	   	connect FIRE7 fire50_90 HOTSPOT
+		   		connect SMOKE8 Smoke65_85 HOTSPOT
+      	   	connect FIRE8 fire70_90 HOTSPOT
+		   		connect SMOKE9 Smoke65_85 HOTSPOT
+      	   	connect FIRE9 fire70_90 HOTSPOT
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall A
+         		connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction XSmall B
+		         connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G TowerConstruction
+	         	connect CHIN G_Small_Brick hotspot
+		   		connect ATTACHPOINT G_Long_Brick hotspot
+            }
+         }
+      }
+   }
+}

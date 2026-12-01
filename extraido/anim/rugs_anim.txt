@@ -1,0 +1,34 @@
+//==============================================================================
+// rugs_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+      {
+         version
+         {
+            Visual World E Rugs Small
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Rugs Medium
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Rugs Large
+         }
+      }
+   }
+}

@@ -1,0 +1,160 @@
+//==============================================================================
+// UI Army Banner Archer_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Egypt_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Greek_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Norse_archer
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Egypt_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Greek_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Norse_archer
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Build
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Egypt_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Greek_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Norse_archer
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Egypt_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Greek_archer
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Norse_archer
+				}
+			}
+		}
+   }
+}

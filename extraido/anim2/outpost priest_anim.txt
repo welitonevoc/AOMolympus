@@ -1,0 +1,52 @@
+//==============================================================================
+// outpost priest_anim.txt
+//==============================================================================
+
+// import outpost_anim.txt 
+
+//==============================================================================
+
+import Construction_defines_anim.txt
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      ConstructionLogic 0 33 66
+      set hotspot
+      {
+         version
+         {
+            Visual Building Outpost
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building Construction XSmall A
+		            connect CHIN E_Small_Brick hotspot
+		   		   connect ATTACHPOINT E_Long_Brick hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building Construction XSmall B
+		            connect CHIN E_Small_Brick hotspot
+		   		   connect ATTACHPOINT E_Long_Brick hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+                  Visual Building G TowerConstruction
+		            connect CHIN E_Small_Brick hotspot
+		   		   connect ATTACHPOINT E_Long_Brick hotspot
+         }
+      }
+   }
+}

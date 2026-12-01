@@ -1,0 +1,34 @@
+//==============================================================================
+// Savannah stump_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World E Savannah StumpA
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World E Savannah StumpB
+				}
+			}
+		}
+    }
+}
+

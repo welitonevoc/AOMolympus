@@ -1,0 +1,139 @@
+//==============================================================================
+// Siege_anim.txt
+//==============================================================================
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visual fire_pit smoke
+      }
+   }
+}
+
+//==============================================================================
+define Ballista
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Siege E Ballista
+	  }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      setSelector
+      {
+		 ConstructionLogic 0 33 66
+         set hotspot
+         {
+			version
+			{
+            Visual Building G Siege
+			   Connect SmokePoint smoke hotspot
+			   Connect AttachPoint Ballista hotspot
+			}
+		 }
+	     set hotspot
+         {
+            version
+            {
+               Visual Building Construction large A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction large B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction large B
+            }
+         }
+      }
+      setSelector
+      {
+		 ConstructionLogic 0 33 66
+         set hotspot
+         {
+			version
+			{
+            Visual Building G Siege
+			   Connect SmokePoint smoke hotspot
+			   Connect AttachPoint Ballista hotspot
+			}
+		 }
+	     set hotspot
+         {
+            version
+            {
+               Visual Building Construction large A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction large B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction large B
+            }
+         }
+      }
+      setSelector
+      {
+		 ConstructionLogic 0 33 66
+         set hotspot
+         {
+			version
+			{
+            Visual Building G Siege
+			   Connect SmokePoint smoke hotspot
+			   Connect AttachPoint Ballista hotspot
+			}
+		 }
+	     set hotspot
+         {
+            version
+            {
+               Visual Building Construction large A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction large B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction large B
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,87 @@
+//==============================================================================
+// ferryman_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario U Ferryman
+         }
+      }
+   }
+}
+
+//==============================================================================
+//anim Attack
+//{
+//   SetSelector none 
+//   {
+//     set hotspot
+//      {
+//         version
+//         {
+//            Visual Special E Hydra
+//            Tag Attack 0.6 true
+//            Tag GenericSound 0.6 true
+//         }
+//         version
+//         {
+//            Visual Special E Hydra
+//            Tag Attack 0.6 true
+//            Tag GenericSound 0.6 true
+//         }
+//         version
+//         {
+//            Visual Special E Hydra
+//            Tag Attack 0.6 true
+//            Tag GenericSound 0.6 true
+//         }
+//      }
+//   }
+//}
+
+//==============================================================================
+//anim Attack
+//{
+//   SetSelector none 
+//   {
+//      set hotspot
+//      {
+//         version
+//         {
+//            Visual Special E Anubite_deathA
+//         }
+//         version
+//         {
+//            Visual Special E Anubite_deathB
+//
+//         }
+//         version
+//         {
+//            Visual Special E Anubite_deathC
+//         }
+//      }
+//   }
+//}
+
+//==============================================================================
+anim Run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Ferryman
+         }
+      }
+   }
+}
+

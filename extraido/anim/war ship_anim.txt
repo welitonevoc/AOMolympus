@@ -1,0 +1,207 @@
+//==============================================================================
+// War Ship.txt
+//==============================================================================
+
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit50_Idle
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme50_idle
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship50_idle
+         }
+
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit50_Walk
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme50_walk
+            Tag FootstepLeft 0.2 true
+            Tag FootstepRight 0.2 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship50_walk
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim RangedAttack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit50_attack
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+	   set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme50_attack
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship50_attack
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim WalkAttack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit50_Walk
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+	   set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme50_walk
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship50_walk
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim RangedWalkAttack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit50_attack
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+	   set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme50_attack
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship50_attack
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit50_death
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme50_death
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship50_death
+         }
+      }
+   }
+}

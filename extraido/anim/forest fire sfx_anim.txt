@@ -1,0 +1,44 @@
+//==============================================================================
+// Meteor Splash_anim.txt
+//==============================================================================
+
+//==============================================================================
+define birthlight
+{
+	set hotspot
+	{
+		version
+		{
+		   Visualparticle SFX A Forest Fire Birth Light
+		}
+	}
+}
+
+//==============================================================================
+define birthfire
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle SFX A Forest Fire Birth Fire
+		}
+	}
+}
+
+//==============================================================================
+anim idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+			Visualnone jimmy
+//			connect ATTACHPOINT birthfire hotspot
+			connect ATTACHPOINT birthlight hotspot			
+			}
+		}
+	}
+}

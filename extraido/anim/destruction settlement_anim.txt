@@ -1,0 +1,395 @@
+//==============================================================================
+// Destruction Settlements
+//==============================================================================
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/age 2/age 3/age 4
+         SetSelector
+         {  
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Settlement Age1_Death
+						connect Smoke0 Dust hotspot
+						connect Smoke1 Dust hotspot
+						connect Smoke2 Dust hotspot
+						connect Smoke3 Dust hotspot
+						connect Smoke4 Dust hotspot
+						connect Smoke5 Dust hotspot
+						connect Smoke6 Dust hotspot
+						connect Smoke7 Dust hotspot
+               }
+            }
+         }
+         SetSelector
+         {  
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Settlement Age2_Death
+						connect Smoke0 Dust hotspot
+						connect Smoke1 Dust hotspot
+						connect Smoke2 Dust hotspot
+						connect Smoke3 Dust hotspot
+						connect Smoke4 Dust hotspot
+						connect Smoke5 Dust hotspot
+						connect Smoke6 Dust hotspot
+						connect Smoke7 Dust hotspot
+               }
+            }
+         }
+         SetSelector
+         {  
+            TechLogic none/Fortify Town Center
+            SetSelector
+            {
+               set hotspot
+                {
+                   version
+                   {
+                     Visual Building E Settlement Age3_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+                   }
+               }
+            }
+            SetSelector
+            {
+               set hotspot
+                {
+                   version
+                   {
+                     Visual Building E Settlement Age3 Fortified_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+                   }
+               }
+            }
+         }
+         SetSelector
+         {  
+            TechLogic none/Fortify Town Center
+            SetSelector
+            {
+               set hotspot
+                {
+                   version
+                   {
+                     Visual Building E Settlement Age4_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+                   }
+               }
+            }
+            SetSelector
+            {
+               set hotspot
+                {
+                   version
+                   {
+                     Visual Building E Settlement Age4 Fortified_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+                   }
+               }
+            }
+         }
+      }
+//=======================Greek=======================================
+      SetSelector
+      {
+         TechLogic none/age 2/age 3/age 4
+			SetSelector
+         {
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G Settlement0_Death
+						connect Smoke0 Dust hotspot
+						connect Smoke1 Dust hotspot
+						connect Smoke2 Dust hotspot
+						connect Smoke3 Dust hotspot
+						connect Smoke4 Dust hotspot
+						connect Smoke5 Dust hotspot
+						connect Smoke6 Dust hotspot
+						connect Smoke7 Dust hotspot
+               }
+            }
+         }
+         SetSelector
+         {
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G Settlement01_Death
+						connect Smoke0 Dust hotspot
+						connect Smoke1 Dust hotspot
+						connect Smoke2 Dust hotspot
+						connect Smoke3 Dust hotspot
+						connect Smoke4 Dust hotspot
+						connect Smoke5 Dust hotspot
+						connect Smoke6 Dust hotspot
+						connect Smoke7 Dust hotspot
+               }
+            }
+         }
+         SetSelector
+         {
+				TechLogic none/Fortify Town Center
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building G Settlement02_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building G Settlement02Fortified_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+
+						}
+					}
+				}
+         }
+         SetSelector
+         {
+				TechLogic none/Fortify Town Center
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building G Settlement03_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building G SettlementFortified_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+
+						}
+					}
+				}
+         }
+      }
+//=======================Norse=======================================
+      SetSelector
+      {
+         TechLogic none/age 2/age 3/age 4
+         SetSelector
+         {
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Settlement01_Death
+						connect Smoke0 Dust hotspot
+						connect Smoke1 Dust hotspot
+						connect Smoke2 Dust hotspot
+						connect Smoke3 Dust hotspot
+						connect Smoke4 Dust hotspot
+						connect Smoke5 Dust hotspot
+						connect Smoke6 Dust hotspot
+						connect Smoke7 Dust hotspot
+
+               }
+            }
+         }
+         SetSelector
+         {
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Settlement02_Death
+						connect Smoke0 Dust hotspot
+						connect Smoke1 Dust hotspot
+						connect Smoke2 Dust hotspot
+						connect Smoke3 Dust hotspot
+						connect Smoke4 Dust hotspot
+						connect Smoke5 Dust hotspot
+						connect Smoke6 Dust hotspot
+						connect Smoke7 Dust hotspot
+
+               }
+            }
+         }
+         SetSelector
+         {
+				TechLogic none/Fortify Town Center
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building N Settlement03_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building N Settlement03 Fortified_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+
+						}
+					}
+				}
+         }
+         SetSelector
+         {
+				TechLogic none/Fortify Town Center
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building N Settlement04_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building N Settlement04 Fortified_Death
+							connect Smoke0 Dust hotspot
+							connect Smoke1 Dust hotspot
+							connect Smoke2 Dust hotspot
+							connect Smoke3 Dust hotspot
+							connect Smoke4 Dust hotspot
+							connect Smoke5 Dust hotspot
+							connect Smoke6 Dust hotspot
+							connect Smoke7 Dust hotspot
+						}
+					}
+				}
+         }
+      }
+   }
+}

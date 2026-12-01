@@ -1,0 +1,37 @@
+//==============================================================================
+// construction medium_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      SetSelector
+      {
+         VariationLogic
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium C
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,57 @@
+//==============================================================================
+// Rain small_anim.txt
+//==============================================================================
+
+//==============================================================================
+define clouds
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Rain Clouds Small
+      }
+   }
+}
+
+//==============================================================================
+define rain
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Rain Small
+      }
+   }
+}
+
+//==============================================================================
+define sunlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Rain Sunlight Small
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+		version
+			{
+			Visual SFX A Rain Main
+			Connect ATTACHPOINT clouds hotspot
+			Connect ATTACHPOINT rain hotspot
+			Connect ATTACHPOINT sunlight hotspot
+			}
+		}
+	}
+}

@@ -1,0 +1,68 @@
+//==============================================================================
+// pig_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal pig_boredA
+         }
+         
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal pig_deathA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal pig_idleA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal pig_walkA
+            tag FootstepLeft 0.30 true   
+            tag FootstepRight 0.80 true   
+         }
+      }
+   }
+}
+

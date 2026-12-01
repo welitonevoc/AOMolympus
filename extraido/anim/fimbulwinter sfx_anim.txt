@@ -1,0 +1,43 @@
+//==============================================================================
+//Clone God Power
+//==============================================================================
+
+
+define glowleft
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle SFX A Clone Glow Left
+      }
+   }
+}
+
+define glowright
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle SFX A Clone Glow Right
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+	  	set hotspot
+      {
+         version
+         {
+				visualnone Jimmy
+				connect ATTACHPOINT glowleft HOTSPOT
+				connect ATTACHPOINT glowright HOTSPOT
+         }
+      }
+   }
+}

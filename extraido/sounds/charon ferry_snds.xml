@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Charon Ferry">
+		<SoundType name ="Select">
+			<SoundSet name ="MilitaryGreekSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushWood"></SoundSet>
+				</Choice>
+				<Choice name ="Fire">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+				<Choice name ="Hack">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceWood"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<SoundSet name ="ShipAcknowledge"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

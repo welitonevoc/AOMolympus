@@ -1,0 +1,32 @@
+//===========================================================================
+//Shipwrecks
+//==============================================================================
+
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+		version
+			{
+			Visual Naval G Trireme Shipwreck
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Naval E Kebenit Shipwreck
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Naval N Longboat Shipwreck
+			}
+		}
+	}
+}

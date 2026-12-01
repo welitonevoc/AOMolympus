@@ -1,0 +1,75 @@
+//==============================================================================
+//Scorpian Man Tail
+//==============================================================================
+
+
+
+//==============================================================================
+anim Attack
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Special E Scorpion_AttackSpecialTailA
+         timeoffset .00
+      }
+      version
+      {
+         Visual Special E Scorpion_AttackSpecialTailB
+      }
+      version
+      {
+         Visual Special E Scorpion_AttackTail
+         timeoffset 1
+      }
+   }
+}
+
+//==============================================================================
+anim bored
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Special E Scorpion_BoredTailA
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Special E Scorpion_DeathTailA
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Special E Scorpion_IdleTail
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Special E Scorpion_WalkTail
+      }
+   }
+}

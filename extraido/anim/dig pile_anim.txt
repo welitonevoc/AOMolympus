@@ -1,0 +1,36 @@
+//==============================================================================
+// bush_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+			Visual World A Dig Pile A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Dig Pile B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Dig Pile C
+			}
+		}
+	}
+}
+
+

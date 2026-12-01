@@ -1,0 +1,108 @@
+//==============================================================================
+// lava bubble_anim.xt
+//==============================================================================
+
+//==============================================================================
+define lavabubbleslarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx u lava bubbles large
+      }
+   }
+}
+
+//==============================================================================
+define LavaSpewlarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a lava Spew large
+      }
+   }
+}
+
+//==============================================================================
+define BiglavaVapor
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Volcano Fire
+      }
+   }  
+}
+
+//==============================================================================
+define SmallLavaVapor
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Volcano Fire Small
+      }
+   }  
+}
+
+//==============================================================================
+define LargeSmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Lava Smoke Medium
+      }
+   }  
+}
+
+//==============================================================================
+define smallSmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Lava Smoke Small
+      }
+   }  
+}
+
+//==============================================================================
+define lavabubbleslarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx X lava bubbles large
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual World X Volcano
+				Connect ATTACHPOINT LargeSmoke hotspot
+				Connect hotspot lavabubblesLarge hotspot
+				Connect ATTACHPOINT BigLavaVapor hotspot				
+				//Connect HotSpot SmallLavaVapor hotspot
+				//Connect HotSpot LavaSpewlarge hotspot
+			}
+		}
+	}
+}

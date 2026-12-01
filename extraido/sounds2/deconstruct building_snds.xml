@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Deconstruct Building">
+		<SoundType name ="Exists">
+			<SoundSet name ="DeconstructionLoop"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

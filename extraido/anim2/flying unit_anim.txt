@@ -1,0 +1,122 @@
+//==============================================================================
+// Flying Unit_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard
+            Length 1.0
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard Boom1_Death
+         }
+         version
+         {
+            Visual Shard Boom2_Death
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Shard
+         }
+      }
+   }
+}

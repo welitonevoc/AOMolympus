@@ -1,0 +1,234 @@
+//==============================================================================
+define GaiaStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Gaia Base
+		}
+	}
+}
+
+//==============================================================================
+define OranosStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Oranos Base 
+		}
+	}
+}
+
+//==============================================================================
+define KronosStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Kronos Base
+		}
+	}
+}
+
+//==============================================================================
+define Gaia
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Gaia
+		}
+	}
+}
+
+//==============================================================================
+define Oranos
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Oranos 
+		}
+	}
+}
+
+//==============================================================================
+define Kronos
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Kronos
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		SetSelector
+		{
+			ConstructionLogic 00 25 50 75 100
+
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple Age2
+					connect Neck OranosStand hotspot
+					connect Neck Oranos hotspot
+				}
+			}	
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG1
+					connect Neck OranosStand hotspot
+					connect Neck Oranos hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG75
+					connect Neck OranosStand hotspot
+					connect Neck Oranos hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG50
+					connect Neck OranosStand hotspot
+					connect Neck Oranos hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG25
+					connect Neck OranosStand hotspot
+					connect Neck Oranos hotspot
+				}
+			}				
+		}
+		SetSelector
+		{
+			ConstructionLogic 00 25 50 75 100
+
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple Age2
+					connect Neck KronosStand hotspot
+					connect Neck Kronos hotspot
+				}
+			}	
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG1
+					connect Neck KronosStand hotspot
+					connect Neck Kronos hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG75
+					connect Neck KronosStand hotspot
+					connect Neck Kronos hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG50
+					connect Neck KronosStand hotspot
+					connect Neck Kronos hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG25
+					connect Neck KronosStand hotspot
+					connect Neck Kronos hotspot
+				}
+			}				
+		}
+		SetSelector
+		{
+			ConstructionLogic 00 25 50 75 100
+
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple Age2
+					connect Neck GaiaStand hotspot
+					connect Neck Gaia hotspot
+				}
+			}	
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG1
+					connect Neck GaiaStand hotspot
+					connect Neck Gaia hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG75
+					connect Neck GaiaStand hotspot
+					connect Neck Gaia hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG50
+					connect Neck GaiaStand hotspot
+					connect Neck Gaia hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building X Temple OG25
+					connect Neck GaiaStand hotspot
+					connect Neck Gaia hotspot
+				}
+			}				
+		}
+	}
+}
+
+
+
+

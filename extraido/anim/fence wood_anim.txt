@@ -1,0 +1,44 @@
+//==============================================================================
+// fence wood_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Wood Large
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Wood Medium
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Wood Small
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Wood Tiny
+			}
+		}
+	}
+}
+
+
+    

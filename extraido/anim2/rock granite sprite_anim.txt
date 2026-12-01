@@ -1,0 +1,49 @@
+//==============================================================================
+// Rock Sprites_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				VisualNone World A Rock Sprite DkGrey Snow A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				VisualNone World A Rock Sprite DkGrey Snow B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				VisualNone World A Rock Sprite DkGrey Snow C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				VisualNone World A Rock Sprite DkGrey Snow D
+			}
+		}
+				set hotspot
+		{
+			version
+			{
+				VisualNone World A Rock Sprite DkGrey Snow E
+			}
+		}		
+	}
+}
+

@@ -1,0 +1,48 @@
+//==============================================================================
+// Snow Drift Settlements_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Birth
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Settlements_birth
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Settlements_idle
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version 
+			{
+				Visual SFX A Frost Building Settlements_death
+			}
+		}
+	}	
+}

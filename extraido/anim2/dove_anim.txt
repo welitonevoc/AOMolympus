@@ -1,0 +1,33 @@
+//==============================================================================
+// Dove flock_anim.txt
+//==============================================================================
+
+//==============================================================================
+define doves
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Animal Dove Flock
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Animal Dove Arrow Small
+				Connect ATTACHPOINT doves hotspot
+			}
+		}
+	}	
+}

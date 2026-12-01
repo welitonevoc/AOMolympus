@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Pestilence SFX1">
+		<SoundType name ="Exists">
+			<SoundSet name ="MummyFlies"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

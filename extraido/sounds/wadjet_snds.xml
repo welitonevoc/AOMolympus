@@ -1,0 +1,40 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Wadjet">
+		<SoundType name ="Select">
+			<SoundSet name ="WadjetSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<SoundSet name ="WadjetGrunt"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Fire">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="WadjetDeath"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="MythUnitBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<SoundSet name ="WadjetAcknowledge"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

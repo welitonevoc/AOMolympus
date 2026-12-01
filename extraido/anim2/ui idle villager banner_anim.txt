@@ -1,0 +1,300 @@
+//==============================================================================
+// UI Army Banner Plain_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse/Atlantean
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_Villager02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_Villager02
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Villager02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Villager02
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_Villager02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_Villager02
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_X_Villager01
+						//replaceTexture UI_Banners greek/UI_Banners Atlantean
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_X_Villager02
+						//replaceTexture UI_Banners greek/UI_Banners Atlantean
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_X_Villager02
+						//replaceTexture UI_Banners greek/UI_Banners Atlantean
+					}
+				}
+			}
+		}		
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse/Atlantean
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Egypt_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Egypt_Villager02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Egypt_Villager02
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Greek_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Greek_Villager02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Greek_Villager02
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Norse_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Norse_Villager02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_Norse_Villager02
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_X_Villager01
+						//replaceTexture UI_Banners Selected Greek/UI_Banners Selected Atlantean
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_X_Villager02
+						//replaceTexture UI_Banners Selected Greek/UI_Banners Selected Atlantean
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Attack_X_Villager02
+						//replaceTexture UI_Banners Selected Greek/UI_Banners Selected Atlantean
+					}
+				}
+			}
+		}		
+   }
+}

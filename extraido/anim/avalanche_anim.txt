@@ -1,0 +1,64 @@
+//==============================================================================
+// World A Avalanche_anim.txt
+//==============================================================================
+
+//==============================================================================
+define snow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Avalanche Snow
+      }
+   }
+}
+
+//==============================================================================
+define snowdebris
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Avalanche Debris
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual SFX A Avalanche_idleA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual SFX A Avalanche_AttackA
+			Connect RIGHTHAND snow hotspot
+			Connect LEFTHAND snow hotspot
+			Connect RIGHTFOOT snow hotspot
+			Connect LEFTFOOT snow hotspot
+			Connect ATTACHPOINT snowdebris hotspot
+         }
+      }
+   }
+}
+
+

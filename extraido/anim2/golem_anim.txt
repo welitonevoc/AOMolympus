@@ -1,0 +1,123 @@
+//==============================================================================
+// ballista_anim.txt
+//==============================================================================
+
+
+//=============================================================================
+anim Idle
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special G Golem_idle
+         }
+         
+      }
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special G Golem_bored
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special G Golem_Death
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special G Golem_Walk
+         }
+      }
+   }
+}
+//==============================================================================
+
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			   Visual Special G Golem_Attack
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+
+//=============================================================================
+anim Birth
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special G Golem_BirthA
+         }
+         
+      }
+   }
+}
+
+//==============================================================================
+/*
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			   Visual Special G Golem_Attack
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+*/
+
+
+
+
+

@@ -1,0 +1,88 @@
+//==============================================================================
+// gold mine_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define birthdust
+{
+	set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Create Gold Dust
+      }
+   }
+}
+
+//==============================================================================
+define sparkles
+{
+	set hotspot
+   {
+      version
+      {
+         Visualparticle World A Gold Sparkles
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      ResourceLogic 100 75 50 25
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 100
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 075
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 050
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold 025
+//			Connect ATTACHPOINT sparkles hotspot
+         }
+      }
+   }
+}
+
+
+
+
+//==============================================================================
+anim Birth
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual World A Gold_birthA
+			Connect ATTACHPOINT birthdust hotspot
+         }
+      }
+   }
+}

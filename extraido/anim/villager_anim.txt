@@ -1,0 +1,824 @@
+//==============================================================================
+// villager_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Seeds
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Sow Seeds
+      }
+   }  
+}
+
+//==============================================================================
+define axe
+{
+   TechLogic Hand Axe/Bow Saw/Carpenters
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Axe Hatchet
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Axe Wood
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Axe DoubleBit
+      }
+   }
+}
+
+
+//==============================================================================
+define weapon
+{
+   TargetLogic none/wood
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Knife
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         connect hotspot axe hotspot
+      }
+   }
+}
+
+
+//==============================================================================
+define bow
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Bow
+      }
+   }
+}
+
+//==============================================================================
+define hammer
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Tool Hammer
+      }
+   }
+}
+
+//==============================================================================
+define hoe
+{
+   set hotspot
+   {
+      version
+      {
+         Visual tool hoe
+      }
+   }
+}
+
+//==============================================================================
+define knife
+{
+   set hotspot
+   {
+      version
+      {
+         Visual tool knife
+      }
+   }
+}
+
+//==============================================================================
+define pickaxe
+{
+   TechLogic PickAxe/Shaft Mine/Quarry
+   set hotspot
+   {
+      version
+      {
+         Visual Tool Pickaxe Stone
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Tool Pickaxe MetalBit
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Tool Pickaxe Miners
+      }
+   }
+}
+
+//==============================================================================
+define carryStuff
+{
+   CarryTypeLogic grain/meat/fish/wood/gold
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Resource Grain
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Resource Meat
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Resource Fish
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Resource Wood
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments A Resource Gold
+      }
+   }
+}
+
+//==============================================================================
+define BloodSpurt
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Blood Spurt
+      }
+   }
+}
+
+//==============================================================================
+anim GatherChop
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_chopA
+            Tag Attack 0.8 true
+	    Tag SpecificSoundSet 0.92 true GatherChop checkVisible
+            connect RightHand Axe hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_chopA
+            Tag Attack 0.8 true
+		Tag SpecificSoundSet 0.92 true GatherChop checkVisible
+            connect RightHand Axe hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_ChopA
+            Tag Attack 0.8 true
+		Tag SpecificSoundSet 0.92 true GatherChop checkVisible
+            connect RightHand Axe hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim GatherMine
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_mineA
+            Tag Attack 0.65 true
+			Tag GenericSound 0.58 true
+            connect RightHand pickaxe hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_mineA
+            Tag Attack 0.65 true
+			Tag GenericSound 0.85 true
+            connect RightHand pickaxe hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_MineA
+            Tag Attack 0.65 true
+			Tag GenericSound 0.54 true
+            connect RightHand pickaxe hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_chopdown
+            Tag Attack 0.4 true
+			   Tag GenericSound 0.40 true
+            connect RightHand weapon hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_chopdown
+            Tag Attack 0.4 true
+	      	Tag GenericSound 0.40 true
+            connect RightHand weapon hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_chopdown
+            Tag Attack 0.4 true
+			Tag GenericSound 0.40 true
+            connect RightHand weapon hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim WalkAttack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_handAttack
+            Tag Attack 0.4 true
+			   Tag GenericSound 0.40 true
+            connect RightHand weapon hotspot
+
+				Tag FootstepLeft 0.5 true
+				Tag FootstepRight 0.9 true
+         }
+      }
+            set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_handAttack
+            Tag Attack 0.4 true
+	      	Tag GenericSound 0.40 true
+            connect RightHand weapon hotspot
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_AttackA
+            Tag Attack 0.4 true
+			Tag GenericSound 0.40 true
+            connect RightHand weapon hotspot
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim RangedAttack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_RangedAttack
+            Tag Attack 0.6 true
+			   Tag GenericSound 0.61 true
+            connect LeftHand bow hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_RangedAttack
+            Tag Attack 0.6 true
+			Tag GenericSound 0.57 true
+            connect LeftHand bow hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_RangedAttack
+            Tag Attack 0.6 true
+			Tag GenericSound 0.35 true
+            connect LeftHand bow hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_DeathA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_deathA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_DeathA
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_idleA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_idleA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_IdleA
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_boredA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_boredA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_BoredA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Run
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_walkA
+
+				Tag FootstepLeft 0.5 true
+				Tag FootstepRight 0.9 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_Walk
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_Walk
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim walk
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_walkA
+
+				Tag FootstepLeft 0.5 true
+				Tag FootstepRight 0.9 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_Walk
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_Walk
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Build
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TargetLogic none/farm
+         Set hotspot
+         {
+            version
+            {
+               Visual Villager E Villager_BuildA			      
+               Tag GenericSound 0.92 true
+			      connect RightHand hammer hotspot
+            }
+         }
+         Set hotspot
+         {
+            version
+            {
+               Visual Villager E Villager_sow
+            }
+         }
+      }
+      SetSelector
+      {
+         TargetLogic none/farm
+         set hotspot
+         {
+            version
+            {
+			      Tag GenericSound 0.83 true
+               Visual Villager G Villager_buildA
+               connect RightHand hammer hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Villager G Villager_sow
+            }
+         }
+      }
+      SetSelector
+      {
+         TargetLogic none/farm
+         set hotspot
+         {
+            version
+            {
+          	   Tag GenericSound 0.62 true
+               Visual Villager N Villager_Build
+               connect RightHand hammer hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               visual Villager N Villager_sow
+            }
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim GatherFarm
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+		      Tag GenericSound 0.64 true
+            Visual Villager E Villager_Farm
+            connect RightHand hoe hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+		      Tag GenericSound 0.67 true
+            Visual Villager G Villager_farmA
+            connect RightHand hoe hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+		      Tag GenericSound 0.92 true
+            Visual Villager N Villager_Farm
+            connect RightHand hoe hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim GatherHunt
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+		      Tag GenericSound 0.65 true
+            Visual Villager E Villager_Slice
+            connect RightHand knife hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_Slice
+            Tag Attack 0.6 true
+		      Tag GenericSound 0.58 true
+            connect RightHand knife hotspot
+         }
+      }
+      set Hotspot
+      {
+         version
+         {
+		      Tag GenericSound 0.04 true
+            Visual Villager N Villager_Slice
+            connect RightHand knife hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim carry
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_Carry
+            Connect ATTACHPOINT carryStuff hotspot
+
+				Tag FootstepLeft 0.5 true
+				Tag FootstepRight 0.9 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_carryA
+            Connect ATTACHPOINT carryStuff hotspot
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_CarryA
+            Connect ATTACHPOINT carryStuff hotspot
+
+				Tag FootstepLeft 0.4 true
+				Tag FootstepRight 0.7 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim pray
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_prayA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_prayA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_carryA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim flail
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Villager E Villager_flailA
+		      //Connect RightHand BloodSpurt hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager G Villager_flailA
+		      //Connect RightHand BloodSpurt hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Villager N Villager_flailA
+		      //Connect RightHand BloodSpurt hotspot
+         }
+      }
+   }
+}
+
+
+

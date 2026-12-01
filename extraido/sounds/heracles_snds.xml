@@ -1,0 +1,41 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Heracles">
+		<SoundType name="Select">
+			<SoundSet name="HeroGreekSelect"/>
+		</SoundType>
+		<SoundType name="Attack">
+			<SoundSet name="placeholder"/>
+		</SoundType>
+		<SoundType name="Grunt">
+			<SoundSet name="MaleGrunt"/>
+		</SoundType>
+		<SoundType name="Hit">
+			<DamageTypeLogic>
+				<Choice name="Hack">
+					<SoundSet name="HackFlesh"/>
+				</Choice>
+				<Choice name="Slash">
+					<SoundSet name="HackFlesh"/>
+				</Choice>
+				<Choice name="Pierce">
+					<SoundSet name="PierceFlesh"/>
+				</Choice>
+				<Choice name="Crush">
+					<SoundSet name="CrushFlesh"/>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name="Death">
+			<SoundSet name="placeholder"/>
+		</SoundType>
+		<SoundType name="Creation">
+			<SoundSet name="HeroBirth"/>
+		</SoundType>
+		<SoundType name="Move">
+			<SoundSet name="placeholder"/>
+		</SoundType>
+		<SoundType name="Acknowledge">
+			<SoundSet name="HeroGreekAcknowledge"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

@@ -1,0 +1,33 @@
+//==============================================================================
+// shockwave stun effect_anim.txt
+//==============================================================================
+
+//==============================================================================
+define stun
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Shockwave Unit Effect
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+            connect hotspot stun hotspot
+         }
+      }
+   }
+}
+

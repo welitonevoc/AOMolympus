@@ -1,0 +1,45 @@
+//==============================================================================
+// Hero Birth_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Deconstruct
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Unit Deconstruct Flash
+      }
+   }
+}
+
+//==============================================================================
+define soulaurora
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Unit Deconstruct Aura
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect hotspot Deconstruct hotspot
+				//connect hotspot soulAurora hotspot
+         }
+      }
+   }
+}
+

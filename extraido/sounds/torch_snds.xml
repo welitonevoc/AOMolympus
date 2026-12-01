@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Torch">
+		<SoundType name ="Exists">
+			<SoundSet name ="placeholder"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

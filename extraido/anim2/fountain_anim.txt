@@ -1,0 +1,130 @@
+//==============================================================================
+// fountain_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define watersmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Fountain Water Small
+      }
+   }
+}
+
+
+//==============================================================================
+
+define waterlarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Fountain Water Large
+      }
+   }
+}
+
+//==============================================================================
+
+define WaterAtlantisLarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Fountain Water Atlantis Large
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		CultureLogic Egyptian/Greek/Norse
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World E Fountain Small
+					connect ATTACHPOINT watersmall hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Fountain Large
+					connect ATTACHPOINT waterlarge hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World G Fountain Small
+					connect ATTACHPOINT WaterSmall hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Fountain Large
+					connect ATTACHPOINT waterlarge hotspot
+				}
+			}	
+			set hotspot
+			{
+				version
+				{
+					Visual World A Fountain Small
+					connect FACE WaterSmall hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World A Fountain Large
+					connect FOREHEAD WaterAtlantisLarge hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World N Fountain Small
+					connect ATTACHPOINT watersmall hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Fountain Large
+					connect ATTACHPOINT waterlarge hotspot
+				}
+			}
+		}
+	}
+}
+
+

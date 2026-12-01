@@ -1,0 +1,159 @@
+//==============================================================================
+// UI Army Banner Hero_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Egypt_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Greek_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Norse_Pharoh
+				}
+			}
+		}
+   }
+}
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Egypt_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Greek_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Norse_Pharoh
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Build
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Egypt_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Greek_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Norse_Pharoh
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Egypt_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Greek_Pharoh
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Norse_Pharoh
+				}
+			}
+		}
+   }
+}

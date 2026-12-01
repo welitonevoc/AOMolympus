@@ -1,0 +1,126 @@
+//==============================================================================
+// utility ship_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim none
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Utility50
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Utility50
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Utility50
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Utility50_idle
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Utility50_idle
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Utility50_Idle
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Utility50_walk
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Utility50_walk
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Utility50_walk
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Utility50_death
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Utility50_death
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Utility50_death
+         }
+      }
+   }
+}
+

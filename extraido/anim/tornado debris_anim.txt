@@ -1,0 +1,661 @@
+//==============================================================================
+// Tornado Debris Greek_anim.xt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		CultureLogic Egyptian/Greek/Norse
+		SetSelector
+		{
+			TechLogic none/age 2/age 3/age 4
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris A Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris B Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris C Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris D Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris E Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris F Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris G Age1
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris A Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris B Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris C Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris D Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris E Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris F Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris G Age2
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris A Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris B Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris C Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris D Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris E Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris F Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris G Age3
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris A Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris B Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris C Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris D Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris E Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris F Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World E Debris G Age4
+					}
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/age 2/age 3/age 4
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris A Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris B Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris C Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris D Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris E Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris F Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris G Age1
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris A Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris B Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris C Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris D Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris E Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris F Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris G Age2
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris A Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris B Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris C Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris D Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris E Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris F Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris G Age3
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris A Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris B Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris C Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris D Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris E Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris F Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World G Debris G Age4
+					}
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/age 2/age 3/age 4
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris A Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris B Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris C Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris D Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris E Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris F Age1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris G Age1
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris A Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris B Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris C Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris D Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris E Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris F Age2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris G Age2
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris A Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris B Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris C Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris D Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris E Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris F Age3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris G Age3
+					}
+				}
+			}
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris A Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris B Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris C Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris D Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris E Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris F Age4
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual World N Debris G Age4
+					}
+				}
+			}
+		}
+	}
+}
+

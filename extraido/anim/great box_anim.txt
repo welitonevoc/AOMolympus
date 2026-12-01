@@ -1,0 +1,52 @@
+//==============================================================================
+// bush_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Great_Box
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Cinematic
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			name SE_Great_Box
+			version
+			{
+			Visual Scenario E Great_Box
+			}
+		}
+		set hotspot
+		{
+			name SE_Great_Box_Opening
+			version
+			{
+			Visual Scenario E Great_Box_Opening
+			}
+		}
+		set hotspot
+		{
+			name SE_Great_Box_Open
+			version
+			{
+			Visual Scenario E Great_Box_Open
+			}
+		}
+	}
+}

@@ -1,0 +1,175 @@
+//==============================================================================
+// palm small_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      VariationLogic
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small C
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small D
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small E
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small F
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small G
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small H
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small I
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E palm small Fallen A
+            }
+         }
+      }
+   }
+}

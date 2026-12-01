@@ -1,0 +1,35 @@
+//==============================================================================
+// 
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+	VariationLogic
+	set hotspot
+	{
+		version
+		{
+		VisualLightning SFX G Lightning Bolt Small
+		}
+	}
+	set hotspot
+	{
+		version
+		{
+		VisualLightning SFX G Lightning Bolt Medium
+		}
+	}
+  	set hotspot
+	{
+		version
+		{
+		VisualLightning SFX G Lightning Bolt Large
+		}
+	}
+  }
+}
+

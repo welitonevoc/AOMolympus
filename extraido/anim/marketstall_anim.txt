@@ -1,0 +1,40 @@
+//==============================================================================
+// MarketStall_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   CultureLogic Egyptian/Greek/Norse
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Building E MarketStall
+         }
+      }
+   }
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Building G MarketStall
+         }
+      }
+   }
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Building N MarketStall
+         }
+      }
+   }
+}

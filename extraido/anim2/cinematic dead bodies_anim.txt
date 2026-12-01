@@ -1,0 +1,174 @@
+//==============================================================================
+// Cinematic dead bodies_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual archer e slinger_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual infantry e axeman_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual infantry g hypaspist_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special g minotaur_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special g minotaur_deadonrock
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special n giant_deadA
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special n giant_deadB
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special n troll_deadA
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special n troll_deadB
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual animal pig_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Special G Chimera_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual villager g male_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual villager g male_deadB
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual villager g female_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual villager e male_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual villager e female_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual archer g toxotes_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual special e anubite_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual seige e catapult_dead
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual cine g kamos_deadonrock
+			}
+		}
+	}	
+}

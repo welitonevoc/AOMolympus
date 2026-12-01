@@ -1,0 +1,207 @@
+//==============================================================================
+// Pots_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector
+	{
+		CinematicLogic
+		SetSelector
+		{
+			CultureLogic Egyptian/Greek/Norse
+			SetSelector
+			{
+//*********************************Egyptian*****************************
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotCC
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotJJ
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotKK
+					}
+				}
+			}
+//*********************************Greek*****************************
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotNN
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotII
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotMM
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotGG
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotLL
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotEE
+					}
+				}
+			}
+//*********************************Norse*****************************
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotDD
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotHH
+					}
+				}
+			}
+		}
+//*******************************************************cinematic**************************************
+		SetSelector
+		{
+			CultureLogic Egyptian/Greek/Norse
+			SetSelector
+			{
+//*********************************Egyptian*****************************
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotCC
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotJJ
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotKK
+					}
+				}
+			}
+//*********************************Greek*****************************
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotNN
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotII
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotMM
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotGG
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotLL
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotEE
+					}
+				}
+			}
+//*********************************Norse*****************************
+			SetSelector
+			{
+				VariationLogic
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotDD
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+					Visual World A PotHH
+					}
+				}
+			}
+		}
+	}
+}
+

@@ -1,0 +1,1061 @@
+//==============================================================================
+// Building Wall Medium_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+//==============================================================================
+define Rubble1
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDStage1 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble2
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDStage2 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble3
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDStage3 short
+      }
+   }  
+}
+//==============================================================================
+define Rubble4
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDTStage1 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble5
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDTStage2 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble6
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDTStage3 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble7
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDTEStage1 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble8
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDTEStage2 short
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble9
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building WDTEStage3 short
+      }
+   }  
+}
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+//---------------------------------Egyptian------------------------------------------//
+//---------------------------------first wall----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/stone wall/fortified wall/citadel wall
+         setSelector
+         {     
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Wall medium
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortWallA
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+         }
+//---------------------------------second wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            setSelector
+            {
+					damageLogic 0 25 50 75 
+					set hotspot
+					{
+						version
+						{
+							Visual Building E Wallmedium Age2
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallStoneMedium Stage1
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallStoneMedium Stage2
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallStoneMedium Stage3
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+//---------------------------------third wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            SetSelector
+            {
+					damageLogic 0 25 50 75 
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallMedium Age3
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallFort Medium Stage1
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallFort Medium Stage2
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallFort Medium Stage3
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+//---------------------------------Fourth wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            SetSelector
+            {
+					damageLogic 0 25 50 75 
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallMedium Age4
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallCit Medium stage1
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallCit Medium stage2
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallCit Medium stage3
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+      }
+//---------------------------------Greek------------------------------------------//
+//---------------------------------first wall----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/stone wall/fortified wall
+         setSelector
+         {     
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Wall medium
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortWallA
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+         }
+//---------------------------------second wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            setSelector
+            {
+					damageLogic 0 25 50 75 
+					set hotspot
+					{
+						version
+						{
+							Visual Building G Wall medium
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building G WallStoneMedium Stage1
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building G WallStoneMedium Stage2
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building G WallStoneMedium Stage3
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+	//---------------------------------third wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            setSelector
+            {
+					damageLogic 0 25 50 75 
+					set hotspot
+					{
+						version
+						{
+							Visual Building G fortifiedWall Medium
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building G fwall Medium Stage1
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building G fwall Medium Stage2
+						}
+					}
+					set hotspot
+					{
+						version
+						{
+							Visual Building G fwall Medium Stage3
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+		}
+//---------------------------------Norse------------------------------------------//
+//---------------------------------first wall----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/stone wall
+         setSelector
+         {     
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Wall Medium
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortWallA
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+         }
+//---------------------------------second wall----------------------------------------//
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				SetSelector
+				{
+					damageLogic 0 25 50 75 
+					SetSelector
+					{
+						set hotspot
+						{
+							version
+							{
+								Visual Building N Wall Medium
+							}
+						}
+					}
+					SetSelector
+					{
+						set hotspot
+						{
+							version
+							{
+								Visual Building N Wall Medium Stage1
+							}
+						}
+					}
+					SetSelector
+					{
+						set hotspot
+						{
+							version
+							{
+								Visual Building N Wall Medium Stage2
+							}
+						}
+					}
+					SetSelector
+					{
+						set hotspot
+						{
+							version
+							{
+								Visual Building N Wall Medium Stage3
+							}
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+//---------------------------------Egyptian------------------------------------------//
+//---------------------------------first wall----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/stone wall/fortified wall/citadel wall
+         setSelector
+         {     
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Wall medium
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortWallA
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+         }
+//---------------------------------second wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            setSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallStoneMedium Stage3_death
+							connect hotspot dust hotspot
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+//---------------------------------third wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallFort Medium Stage3_death
+							connect hotspot dust hotspot
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+//---------------------------------Fourth wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building E WallCit Medium stage3_death
+							connect hotspot dust hotspot
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+      }
+//---------------------------------Greek------------------------------------------//
+//---------------------------------first wall----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/stone wall/fortified wall
+         setSelector
+         {     
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Wall medium
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortWallA
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+         }
+//---------------------------------second wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            setSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building G WallStoneMedium Stage3_death
+							connect hotspot dust hotspot
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+	//---------------------------------third wall----------------------------------------//
+         setSelector
+         {     
+            ConstructionLogic 0 33 66 99
+            setSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building G fwall Medium Stage3_death
+							connect hotspot dust hotspot
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+            }
+            SetSelector
+            {
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+            }
+         }
+		}
+//---------------------------------Norse------------------------------------------//
+//---------------------------------first wall----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/stone wall
+         setSelector
+         {     
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Wall Medium
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortWallA
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction shortGreekWallB
+               }
+            }
+         }
+//---------------------------------second wall----------------------------------------//
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				SetSelector
+				{
+					SetSelector
+					{
+						set hotspot
+						{
+							version
+							{
+								Visual Building N Wall Medium Stage3_death
+								connect hotspot dust hotspot
+							}
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortWallA
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallB
+						}
+					}
+				}
+				SetSelector
+				{
+					set hotspot
+					{
+						version
+						{
+							Visual Building Construction shortGreekWallC
+						}
+					}
+				}
+			}
+		}
+   }
+}
+

@@ -1,0 +1,45 @@
+//==============================================================================
+// timeshift out_anim.txt
+//==============================================================================
+
+//==============================================================================
+define parts
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction medium
+      }
+   }
+}
+
+//==============================================================================
+define Spell
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Timeshift Spell out
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect hotspot parts hotspot
+				connect hotspot Spell hotspot
+         }
+      }
+   }
+}
+

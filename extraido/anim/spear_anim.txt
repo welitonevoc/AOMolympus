@@ -1,0 +1,78 @@
+//==============================================================================
+// Spear_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define flame
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Flaming Spear
+      }
+   }
+}
+
+//==============================================================================
+Anim idle
+{
+   SetSelector
+   {
+      TechLogic none/Flaming Weapons Active
+      SetSelector
+      {
+         TechLogic Copper Weapons/Bronze Weapons/Iron Weapons
+         set hotspot
+         {
+            version
+            {
+               Visual Attachments A Spear Copper Thrown
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Attachments A Spear Bronze Thrown
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Attachments A Spear Iron Thrown
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic Copper Weapons/Bronze Weapons/Iron Weapons
+         set hotspot
+         {
+            version
+            {
+               Visual Attachments A Spear Copper Thrown
+               connect Attachpoint Flame hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Attachments A Spear Bronze Thrown
+               connect Attachpoint Flame hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Attachments A Spear Iron Thrown
+               connect Attachpoint Flame hotspot
+            }
+         }
+      }
+   }
+}

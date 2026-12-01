@@ -1,0 +1,26 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Temple Kronos">
+		<SoundType name="Select">
+			<SoundSet name="Temple"/>
+		</SoundType>
+		<SoundType name="Hit">
+			<DamageTypeLogic>
+				<Choice name="Hack">
+					<SoundSet name="HackWood"/>
+				</Choice>
+				<Choice name="Pierce">
+					<SoundSet name="PierceWood"/>
+				</Choice>
+				<Choice name="Crush">
+					<SoundSet name="CrushWood"/>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name="Death">
+			<SoundSet name="BuildingDeath"/>
+		</SoundType>
+		<SoundType name="Creation">
+			<SoundSet name="Temple"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

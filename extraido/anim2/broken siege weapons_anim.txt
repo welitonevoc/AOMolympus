@@ -1,0 +1,43 @@
+//==============================================================================
+// bush_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World E Catapult Broken
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Petrobolos Broken
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Ballista Broken
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Ram Broken
+			}
+		}
+	}
+}
+
+

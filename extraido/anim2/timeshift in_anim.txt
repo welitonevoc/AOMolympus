@@ -1,0 +1,58 @@
+//==============================================================================
+// timeshift in_anim.txt
+//==============================================================================
+
+//==============================================================================
+define parts
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Timeshift medium in
+      }
+   }
+}
+
+//==============================================================================
+define Spell
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Timeshift Spell in
+      }
+   }
+}
+
+//==============================================================================
+define swirl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Timeshift Swirl
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect hotspot Parts hotspot
+				connect hotspot Spell hotspot
+				connect hotspot Swirl hotspot
+         }
+      }
+   }
+}
+

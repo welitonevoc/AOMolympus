@@ -1,0 +1,37 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Hydra">
+		<SoundType name ="Select">
+			<SoundSet name ="HydraSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<SoundSet name ="HydraGrunt"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="HydraDeath"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="MythUnitBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<SoundSet name ="HydraAcknowledge"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

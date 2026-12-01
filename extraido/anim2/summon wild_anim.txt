@@ -1,0 +1,47 @@
+//==============================================================================
+// summon wild_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define SunLight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A God Power Summon Sunlight
+      }
+   }
+}
+
+
+//==============================================================================
+define GroundGlow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A God Power Summon GroundGlow
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual SFX A Hero Birth
+            connect ATTACHPOINT SunLight hotspot
+            connect ATTACHPOINT GroundGlow hotspot
+         }
+      }
+   }
+}

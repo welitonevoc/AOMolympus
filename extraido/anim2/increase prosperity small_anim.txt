@@ -1,0 +1,34 @@
+//==============================================================================
+// Increase Prosperity Small_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define glow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A IP Glow
+      }
+   }
+}
+
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual SFX A IP
+			Connect ATTACHPOINT glow hotspot
+         }
+      }
+   }
+}

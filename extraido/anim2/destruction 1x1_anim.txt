@@ -1,0 +1,58 @@
+//==============================================================================
+// construction medium_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A building rubble smoke
+      }
+   }  
+}
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Building N Rubble1x1
+					connect lefthand smoke hotspot
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Building N Rubble1x1
+					connect lefthand smoke hotspot
+            }
+         }
+      }
+		SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Building N Rubble1x1
+					connect lefthand smoke hotspot
+
+            }
+         }
+      }
+   }
+}

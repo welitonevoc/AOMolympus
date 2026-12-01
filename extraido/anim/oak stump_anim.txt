@@ -1,0 +1,34 @@
+//==============================================================================
+// oak stump_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World G Oak Stump
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World G Oak StumpB
+				}
+			}
+		}
+   }
+}
+

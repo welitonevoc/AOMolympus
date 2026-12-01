@@ -1,0 +1,34 @@
+//==============================================================================
+// Trident_anim.xt
+//==============================================================================
+
+//==============================================================================
+define heroglow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Glow Small
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual Scenario G Poseidon Pirate Trident
+				Connect hotspot heroglow hotspot
+			}
+		}
+	}	
+}
+
+

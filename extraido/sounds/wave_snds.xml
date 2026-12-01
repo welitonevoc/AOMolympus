@@ -1,0 +1,7 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Wave">
+		<SoundType name="Exists">
+			<SoundSet name="Wave"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

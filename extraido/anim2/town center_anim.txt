@@ -1,0 +1,935 @@
+//==============================================================================
+// town center_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+import building_damage_defines_anim.txt
+
+//==============================================================================
+define VINEA
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building VineA
+      }
+   }  
+}
+
+//==============================================================================
+define VINEB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building VineB
+      }
+   }  
+}
+
+//==============================================================================
+define fire
+{
+   BurningLogic
+   set hotspot
+   {
+      version
+      {
+         Visual None
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual fire_pit fire
+      }
+   }
+}
+
+//==============================================================================
+define statue
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World G Shrine Hades
+         connect AttachPoint fire HOTSPOT
+      }
+   }
+}
+
+
+
+//==============================================================================
+define CypressA
+{
+   set hotspot
+   {
+      version
+      {
+         visual terrain g cypressA
+      }
+   }
+}
+
+//==============================================================================
+define CypressB
+{
+   set hotspot
+   {
+      version
+      {
+         visual terrain g cypressB
+      }
+   }
+}
+
+//==============================================================================
+define Obelisk
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Obelisk
+      }
+   }  
+}
+
+//==============================================================================
+define BushA
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Terrain E Bush A
+      }
+   }  
+}
+
+//==============================================================================
+define BushB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Terrain E Bush B
+      }
+   }  
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+//---------------------------------Egyptian---------------------------------------//
+       //---------------------------Age 1--------------------------------// 
+      SetSelector 
+      {
+         TechLogic none/age 2/age 3
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E TownCenter Age2
+		            connect Leftfoot oBELISK hotspot
+		            //nnect Attachpoint BushA hotspot
+		            //nnect Face BushB hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+         }
+    //---------------------------Age 2--------------------------------// 
+         SetSelector 
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E TownCenter Age2
+		            connect Leftfoot oBELISK hotspot
+		           // connect Attachpoint BushA hotspot
+		           // connect Face BushB hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+         }
+    //---------------------------Age 3--------------------------------// 
+         SetSelector 
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E TownCenter
+		            connect Leftfoot oBELISK hotspot
+		           // connect Attachpoint BushA hotspot
+		           // connect Face BushB hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint E_Long_Brick hotspot
+		            connect face E_Long_Brick hotspot
+		            connect chin E_Medium_Brick hotspot
+		            connect leftfoot E_Medium_Brick hotspot
+		            connect lefthand E_Small_Brick hotspot
+		            connect leftleg E_Small_Brick hotspot
+               }
+            }
+         }
+      }
+//---------------------------------Greek-----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         SetSelector
+    //---------------------------Age 1--------------------------------// 
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenter
+		            connect RIGHTHAND CypressA hotspot
+		            connect RIGHTLEG CypressA hotspot
+		            connect RIGHTSHOULDER CypressA hotspot
+		            connect RIGHTTHIGH CypressA hotspot
+		            connect SMOKE0 Smoke0_85 HOTSPOT
+      		      connect FIRE0 fire0_90 HOTSPOT
+	     		      connect FIRE1 fire0_90 HOTSPOT
+		  		      connect SMOKE2 Smoke5_85 HOTSPOT
+      		      connect FIRE2 fire10_90 HOTSPOT
+		            connect SMOKE3 Smoke5_85 HOTSPOT
+      		      connect FIRE3 fire10_90 HOTSPOT
+		            connect SMOKE4 Smoke25_85 HOTSPOT
+      		      connect FIRE4 fire30_90 HOTSPOT
+		            connect SMOKE5 Smoke25_85 HOTSPOT
+      		      connect FIRE5 fire30_90 HOTSPOT
+		            connect SMOKE6 Smoke45_85 HOTSPOT
+      		      connect FIRE6 fire50_90 HOTSPOT
+		            connect SMOKE7 Smoke45_85 HOTSPOT
+      		      connect FIRE7 fire50_90 HOTSPOT
+		            connect SMOKE8 Smoke65_85 HOTSPOT
+      		      connect FIRE8 fire70_90 HOTSPOT
+		            connect SMOKE9 Smoke65_85 HOTSPOT
+      		   }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenterConstruction
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+         }
+    //---------------------------Age 2--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenter
+		            connect RIGHTHAND CypressA hotspot
+		            connect RIGHTLEG CypressA hotspot
+		            connect RIGHTSHOULDER CypressA hotspot
+		            connect RIGHTTHIGH CypressA hotspot
+		            connect SMOKE0 Smoke0_85 HOTSPOT
+      		      connect FIRE0 fire0_90 HOTSPOT
+	     		      connect FIRE1 fire0_90 HOTSPOT
+		  		      connect SMOKE2 Smoke5_85 HOTSPOT
+      		      connect FIRE2 fire10_90 HOTSPOT
+		            connect SMOKE3 Smoke5_85 HOTSPOT
+      		      connect FIRE3 fire10_90 HOTSPOT
+		            connect SMOKE4 Smoke25_85 HOTSPOT
+      		      connect FIRE4 fire30_90 HOTSPOT
+		            connect SMOKE5 Smoke25_85 HOTSPOT
+      		      connect FIRE5 fire30_90 HOTSPOT
+		            connect SMOKE6 Smoke45_85 HOTSPOT
+      		      connect FIRE6 fire50_90 HOTSPOT
+		            connect SMOKE7 Smoke45_85 HOTSPOT
+      		      connect FIRE7 fire50_90 HOTSPOT
+		            connect SMOKE8 Smoke65_85 HOTSPOT
+      		      connect FIRE8 fire70_90 HOTSPOT
+		            connect SMOKE9 Smoke65_85 HOTSPOT
+      		   }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenterConstruction
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+         }
+    //---------------------------Age 3--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenter Age3
+		            connect RIGHTHAND CypressA hotspot
+		            connect RIGHTLEG CypressA hotspot
+		            connect RIGHTSHOULDER CypressA hotspot
+		            connect RIGHTTHIGH CypressA hotspot
+		            connect SMOKE0 Smoke0_85 HOTSPOT
+      		      connect FIRE0 fire0_90 HOTSPOT
+	     		      connect FIRE1 fire0_90 HOTSPOT
+		  		      connect SMOKE2 Smoke5_85 HOTSPOT
+      		      connect FIRE2 fire10_90 HOTSPOT
+		            connect SMOKE3 Smoke5_85 HOTSPOT
+      		      connect FIRE3 fire10_90 HOTSPOT
+		            connect SMOKE4 Smoke25_85 HOTSPOT
+      		      connect FIRE4 fire30_90 HOTSPOT
+		            connect SMOKE5 Smoke25_85 HOTSPOT
+      		      connect FIRE5 fire30_90 HOTSPOT
+		            connect SMOKE6 Smoke45_85 HOTSPOT
+      		      connect FIRE6 fire50_90 HOTSPOT
+		            connect SMOKE7 Smoke45_85 HOTSPOT
+      		      connect FIRE7 fire50_90 HOTSPOT
+		            connect SMOKE8 Smoke65_85 HOTSPOT
+      		      connect FIRE8 fire70_90 HOTSPOT
+		            connect SMOKE9 Smoke65_85 HOTSPOT
+      		   }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenterConstruction
+		            connect attachpoint G_Long_Brick hotspot
+		            connect face G_Long_Brick hotspot
+		            connect chin G_Medium_Brick hotspot
+		            connect leftfoot G_Medium_Brick hotspot
+		            connect lefthand G_Small_Brick hotspot
+		            connect leftleg G_Small_Brick hotspot
+               }
+            }
+         }
+      }
+//---------------------------------Norse  -----------------------------------------//
+       //---------------------------Age 1--------------------------------// 
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N TownCenterAge1
+		      connect RIGHTEAR VINEB HOTSPOT
+		      connect RIGHTFOOT VINEA HOTSPOT
+		      connect RIGHTHAND VINEA HOTSPOT
+		      connect RIGHTLEG VINEA HOTSPOT
+      		      connect SMOKE0 Smoke0_85 HOTSPOT
+      		      connect FIRE0 fire0_90 HOTSPOT
+				      connect SMOKE1 Smoke0_85 HOTSPOT
+      		      connect FIRE1 fire0_90 HOTSPOT
+				      connect SMOKE2 Smoke5_85 HOTSPOT
+      		      connect FIRE2 fire10_90 HOTSPOT
+				      connect SMOKE3 Smoke5_85 HOTSPOT
+      		      connect FIRE3 fire10_90 HOTSPOT
+				      connect SMOKE4 Smoke25_85 HOTSPOT
+      		      connect FIRE4 fire30_90 HOTSPOT
+				      connect SMOKE5 Smoke25_85 HOTSPOT
+      		      connect FIRE5 fire30_90 HOTSPOT
+				      connect SMOKE6 Smoke45_85 HOTSPOT
+      		      connect FIRE6 fire50_90 HOTSPOT
+				      connect SMOKE7 Smoke45_85 HOTSPOT
+      		      connect FIRE7 fire50_90 HOTSPOT
+				      connect SMOKE8 Smoke65_85 HOTSPOT
+      		      connect FIRE8 fire70_90 HOTSPOT
+				      connect SMOKE9 Smoke65_85 HOTSPOT
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+         }
+    //---------------------------Age 2--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N TownCenter
+		      connect RIGHTEAR VINEB HOTSPOT
+		      connect RIGHTFOOT VINEA HOTSPOT
+		      connect RIGHTHAND VINEA HOTSPOT
+		      connect RIGHTLEG VINEA HOTSPOT
+      		      connect SMOKE0 Smoke0_85 HOTSPOT
+      		      connect FIRE0 fire0_90 HOTSPOT
+				      connect SMOKE1 Smoke0_85 HOTSPOT
+      		      connect FIRE1 fire0_90 HOTSPOT
+				      connect SMOKE2 Smoke5_85 HOTSPOT
+      		      connect FIRE2 fire10_90 HOTSPOT
+				      connect SMOKE3 Smoke5_85 HOTSPOT
+      		      connect FIRE3 fire10_90 HOTSPOT
+				      connect SMOKE4 Smoke25_85 HOTSPOT
+      		      connect FIRE4 fire30_90 HOTSPOT
+				      connect SMOKE5 Smoke25_85 HOTSPOT
+      		      connect FIRE5 fire30_90 HOTSPOT
+				      connect SMOKE6 Smoke45_85 HOTSPOT
+      		      connect FIRE6 fire50_90 HOTSPOT
+				      connect SMOKE7 Smoke45_85 HOTSPOT
+      		      connect FIRE7 fire50_90 HOTSPOT
+				      connect SMOKE8 Smoke65_85 HOTSPOT
+      		      connect FIRE8 fire70_90 HOTSPOT
+				      connect SMOKE9 Smoke65_85 HOTSPOT
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+         }
+       //---------------------------Age 3--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N TownCenter
+		      connect RIGHTEAR VINEB HOTSPOT
+		      connect RIGHTFOOT VINEA HOTSPOT
+		      connect RIGHTHAND VINEA HOTSPOT
+		      connect RIGHTLEG VINEA HOTSPOT
+      		      connect SMOKE0 Smoke0_85 HOTSPOT
+      		      connect FIRE0 fire0_90 HOTSPOT
+				      connect SMOKE1 Smoke0_85 HOTSPOT
+      		      connect FIRE1 fire0_90 HOTSPOT
+				      connect SMOKE2 Smoke5_85 HOTSPOT
+      		      connect FIRE2 fire10_90 HOTSPOT
+				      connect SMOKE3 Smoke5_85 HOTSPOT
+      		      connect FIRE3 fire10_90 HOTSPOT
+				      connect SMOKE4 Smoke25_85 HOTSPOT
+      		      connect FIRE4 fire30_90 HOTSPOT
+				      connect SMOKE5 Smoke25_85 HOTSPOT
+      		      connect FIRE5 fire30_90 HOTSPOT
+				      connect SMOKE6 Smoke45_85 HOTSPOT
+      		      connect FIRE6 fire50_90 HOTSPOT
+				      connect SMOKE7 Smoke45_85 HOTSPOT
+      		      connect FIRE7 fire50_90 HOTSPOT
+				      connect SMOKE8 Smoke65_85 HOTSPOT
+      		      connect FIRE8 fire70_90 HOTSPOT
+				      connect SMOKE9 Smoke65_85 HOTSPOT
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge A
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction XLarge B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim RangedAttack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+//---------------------------------Egyptian---------------------------------------//
+       //---------------------------Age 1--------------------------------// 
+      SetSelector 
+      {
+         CultureLogic Egyptian/Greek/Norse
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E TownCenter Age2
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect Leftfoot oBELISK hotspot
+		            connect Attachpoint BushA hotspot
+		            connect Face BushB hotspot
+               }
+            }
+         }
+    //---------------------------Age 2--------------------------------// 
+         SetSelector 
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E TownCenter Age2
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect Leftfoot oBELISK hotspot
+		            connect Attachpoint BushA hotspot
+		            connect Face BushB hotspot
+               }
+            }
+         }
+    //---------------------------Age 3--------------------------------// 
+         SetSelector 
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E TownCenter
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect Leftfoot oBELISK hotspot
+		            connect Attachpoint BushA hotspot
+		            connect Face BushB hotspot
+               }
+            }
+         }
+      }
+//---------------------------------Greek-----------------------------------------//
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         SetSelector
+    //---------------------------Age 1--------------------------------// 
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenter
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect RIGHTHAND CypressA hotspot
+		            connect RIGHTLEG CypressA hotspot
+		            connect RIGHTSHOULDER CypressA hotspot
+		            connect RIGHTTHIGH CypressA hotspot
+      		   }
+            }
+         }
+    //---------------------------Age 2--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenter
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect RIGHTHAND CypressA hotspot
+		            connect RIGHTLEG CypressA hotspot
+		            connect RIGHTSHOULDER CypressA hotspot
+		            connect RIGHTTHIGH CypressA hotspot
+      		   }
+            }
+         }
+    //---------------------------Age 3--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G TownCenter Age3
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true		          
+                  connect RIGHTHAND CypressA hotspot
+		            connect RIGHTLEG CypressA hotspot
+		            connect RIGHTSHOULDER CypressA hotspot
+		            connect RIGHTTHIGH CypressA hotspot
+      		   }
+            }
+         }
+      }
+//---------------------------------Norse  -----------------------------------------//
+       //---------------------------Age 1--------------------------------// 
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N TownCenterAge1
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect RIGHTEAR VINEB HOTSPOT
+		            connect RIGHTFOOT VINEA HOTSPOT
+		            connect RIGHTHAND VINEA HOTSPOT
+		            connect RIGHTLEG VINEA HOTSPOT
+               }
+            }
+         }
+    //---------------------------Age 2--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N TownCenter
+		            connect RIGHTEAR VINEB HOTSPOT
+		            connect RIGHTFOOT VINEA HOTSPOT
+		            connect RIGHTHAND VINEA HOTSPOT
+		            connect RIGHTLEG VINEA HOTSPOT
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+               }
+            }
+         }
+       //---------------------------Age 3--------------------------------// 
+         SetSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N TownCenter
+                  Tag Attack 0.4 true
+                  Tag GenericSound 0.4 true
+		            connect RIGHTEAR VINEB HOTSPOT
+		            connect RIGHTFOOT VINEA HOTSPOT
+		            connect RIGHTHAND VINEA HOTSPOT
+		            connect RIGHTLEG VINEA HOTSPOT
+               }
+            }
+         }
+      }
+   }
+}

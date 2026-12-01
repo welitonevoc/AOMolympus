@@ -1,0 +1,42 @@
+//==============================================================================
+// garrison flag_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World E Garrison Flag
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World G Garrison Flag
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World N Garrison Flag
+				}
+			}
+		}
+	}
+}

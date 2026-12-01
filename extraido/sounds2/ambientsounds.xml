@@ -1,0 +1,43 @@
+<Ambient timeMin='9' timeMax='17'>
+	<Sound type='Oak Tree' num='6'>AmbientBirds</Sound>
+	<Sound type='Oak Autumn' num='6'>AmbientBirds</Sound>
+	<Sound type='Palm' num='6'>AmbientWind</Sound>
+	<Sound type='Pine' num='6'>AmbientSnowyWind</Sound>
+	<Sound type='Pine Snow' num='6'>AmbientSnowyWind</Sound>
+	<Sound type='tundra tree' num='6'>AmbientSnowyWind</Sound>
+	<Sound type='boar' num='1'>BoarAmbient</Sound>
+	<Sound type='pig' num ='1'>PigAmbient</Sound>
+	<Sound type='Pig Special' num ='1'>PigAmbient</Sound>
+	<Sound type='dock' num ='1'>DockAmbient</Sound>
+	<Sound type='Ghost Ship' num ='1'>ShipAmbient</Sound>
+	<Sound type='kebenit' num ='1'>ShipAmbient</Sound>
+	<Sound type='Pirate Ship' num ='1'>ShipAmbient</Sound>
+	<Sound type='ramming ship egyptian' num ='1'>ShipAmbient</Sound>
+	<Sound type='ramming ship greek' num ='1'>ShipAmbient</Sound>
+	<Sound type='ramming ship norse' num ='1'>ShipAmbient</Sound>
+	<Sound type='siege ship egyptian' num ='1'>ShipAmbient</Sound>
+	<Sound type='siege ship greek' num ='1'>ShipAmbient</Sound>
+	<Sound type='siege ship norse' num ='1'>ShipAmbient</Sound>
+	<Sound type='transport ship egyptian' num ='1'>ShipAmbient</Sound>
+	<Sound type='transport ship greek' num ='1'>ShipAmbient</Sound>
+	<Sound type='transport ship norse' num ='1'>ShipAmbient</Sound>
+	<Sound type='trireme' num ='1'>ShipAmbient</Sound>
+	<Sound type='longboat' num ='1'>ShipAmbient</Sound>
+	<Sound type='bireme' num ='1'>ShipAmbient</Sound>
+	<Sound type='fire ship atlantean' num ='1'>ShipAmbient</Sound>
+	<Sound type='fishing ship atlantean' num ='1'>ShipAmbient</Sound>
+	<Sound type='siege bireme' num ='1'>ShipAmbient</Sound>
+	<Sound type='transport ship atlantean' num ='1'>ShipAmbient</Sound>
+	<Sound type='chicken' num='1'>ChickenAmbient</Sound>
+	<Sound type='monkey' num='1'>MonkeyAmbient</Sound>
+	<Sound type='whale' num='1'>WhaleAmbient</Sound>
+	<Sound type='elephant' num='1'>ElephantAmbient</Sound>
+	<Sound type='hyena' num='1'>HyenaAmbient</Sound>
+	<Sound type='crane' num='1'>CraneAmbient</Sound>
+	<Sound type='wolf' num='1'>WolfAmbient</Sound>
+	<Sound type='Fibulwinter Wolf' num='1'>WolfAmbient</Sound>
+	<Sound type='Lava Bubbling' num='5'>UnderworldPassageExist</Sound>
+	<Sound type='Hades Door Small' num='1'>UnderworldPassageExist</Sound>
+	<Sound type='Charon Ferry' num ='1'>ShipAmbient</Sound>
+	<Sound type='gaia forest tree' num='6'>GaiaForestAmbient</Sound>
+</Ambient>

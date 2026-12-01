@@ -1,0 +1,69 @@
+//==============================================================================
+// Market Stall_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   setSelector
+   {
+		VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 1
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 3
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 4
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 5
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 6
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 7
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Market Stall 8
+         }
+      }
+   }
+}

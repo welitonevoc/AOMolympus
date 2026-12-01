@@ -1,0 +1,96 @@
+//==============================================================================
+// lava bubble_anim.xt
+//==============================================================================
+
+//==============================================================================
+define lavabubbleslarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx u lava bubbles large
+      }
+   }
+}
+
+//==============================================================================
+define lavabubblesmedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx u lava bubbles medium
+      }
+   }
+}
+
+//==============================================================================
+define lavabubblessmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx u lava bubbles small
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual sfx u lava ground large
+				Connect ATTACHPOINT lavabubbleslarge hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual sfx u lava ground medium
+				Connect ATTACHPOINT lavabubblesmedium hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual sfx u lava ground small
+				Connect ATTACHPOINT lavabubblessmall hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+				Connect ATTACHPOINT lavabubbleslarge hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+				Connect ATTACHPOINT lavabubblesmedium hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone jimmy
+				Connect ATTACHPOINT lavabubblessmall hotspot
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+//==============================================================================
+// dust small.txt
+//==============================================================================
+
+
+//==============================================================================
+define dustsmall
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX A Generic Dust Small
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+          	Visualnone jimmy loves you baby
+			connect HOTSPOT dustsmall hotspot
+         }
+      }
+   }
+}

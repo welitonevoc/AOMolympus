@@ -1,0 +1,172 @@
+//==============================================================================
+// UI Town Bell Banner Plain_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_TownBell01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_TownBell02
+					}
+				}
+			}
+			
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_TownBell01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_TownBell02
+					}
+				}
+			}
+			
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_TownBell01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_TownBell02
+					}
+				}
+			}
+			
+		}				 
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_TownBell01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_TownBell02
+					}
+				}
+			}
+			
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_TownBell01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_TownBell02
+					}
+				}
+			}
+			
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_TownBell01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_TownBell02
+					}
+				}
+			}
+			
+		}
+   }
+}

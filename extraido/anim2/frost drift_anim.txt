@@ -1,0 +1,30 @@
+//==============================================================================
+// frost drift_anim.txt
+//==============================================================================
+
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX N Frost Snow Drift Large
+			}
+			version
+			{
+				Visual SFX N Frost Snow Drift Medium
+			}
+			version
+			{
+				Visual SFX N Frost Snow Drift Small
+			}
+		}
+	}
+}
+
+

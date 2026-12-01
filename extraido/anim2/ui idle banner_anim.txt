@@ -1,0 +1,299 @@
+//==============================================================================
+// UI Army Banner Plain_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse/Atlantean
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Egypt_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Egypt_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Egypt_Villager01
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Villager01
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Norse_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Norse_Villager01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Norse_Villager01
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Villager01
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Villager01
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Villager01
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+		}					 
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Egypt_Military01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Egypt_Military02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Egypt_Military03
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Military01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Military02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Military03
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Norse_Military01
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Norse_Military02
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Norse_Military03
+					}
+				}
+			}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Military01
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Military02
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Active_Greek_Military03
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+		}
+   }
+}

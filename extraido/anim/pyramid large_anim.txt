@@ -1,0 +1,47 @@
+//==============================================================================
+// Pyramid Large
+//==============================================================================
+
+//==============================================================================
+define Flame
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Small
+      }
+   }  
+}
+
+//==============================================================================
+define smoketiny
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Osiris Pyramid
+						connect LEFTFOOT Flame hotspot
+						connect LEFTEAR SmokeTiny hotspot
+						connect RIGHTFOOT Flame hotspot
+						connect RIGHTEAR SmokeTiny hotspot
+         }
+      }
+   }
+}

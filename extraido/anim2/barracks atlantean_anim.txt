@@ -1,0 +1,367 @@
+//==============================================================================
+// X barracks_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+define BarracksFlag
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building X Barracks Flags
+      }
+   }  
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+      TechLogic age 2/age 3/age 4
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building X Barracks Age1
+		         connect hotspot BarracksFlag hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G ConstructionBarracks
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+      }
+      //---------------------------Age 3--------------------------------//
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building X Barracks Age2
+		         connect hotspot BarracksFlag hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G ConstructionBarracks
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+      }
+      //---------------------------Age 4--------------------------------//
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building X Barracks Age3
+		         connect hotspot BarracksFlag hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G ConstructionBarracks
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      TechLogic age 2/age 3/age 4
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building X Barracks Age1_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+					connect Smoke2 Dust hotspot
+					connect Smoke3 Dust hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G ConstructionBarracks
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+      }
+      //---------------------------Age 3--------------------------------//
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building X Barracks Age2_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+					connect Smoke2 Dust hotspot
+					connect Smoke3 Dust hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G ConstructionBarracks
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+      }
+      //---------------------------Age 4--------------------------------//
+      SetSelector
+      {
+         ConstructionLogic 0 33 66
+         set hotspot
+         {
+            version
+            {
+               Visual Building X Barracks Age3_Death
+               connect Smoke0 Dust hotspot
+					connect Smoke1 Dust hotspot
+					connect Smoke2 Dust hotspot
+					connect Smoke3 Dust hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium A
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Medium B
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building G ConstructionBarracks
+		         connect attachpoint G_Long_Brick hotspot
+		         connect face G_Long_Brick hotspot
+		         connect chin G_Medium_Brick hotspot
+		         connect leftfoot G_Medium_Brick hotspot
+		         connect lefthand G_Small_Brick hotspot
+		         connect leftleg G_Small_Brick hotspot
+            }
+         }
+      }
+   }
+}

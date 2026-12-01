@@ -1,0 +1,37 @@
+//==============================================================================
+define GreekSword
+{
+   SetSelector
+   {
+       
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Standard
+         }
+      }         
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Iron
+         }
+      }
+   }     
+}

@@ -1,0 +1,143 @@
+//==============================================================================
+//Wild elk_anim.txt
+//==============================================================================
+
+//==============================================================================
+define antlers
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Animal Elk Antlers
+      }
+   }
+}
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_BoredA
+			connect attachpoint antlers hotspot
+         }
+         version
+         {
+            Visual Animal Elk_BoredB
+			connect attachpoint antlers hotspot
+         }
+         version
+         {
+            Visual Animal Elk_BoredC
+			connect attachpoint antlers hotspot
+         }  
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_deathA
+			connect attachpoint antlers hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_idleA
+			connect attachpoint antlers hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_walkA
+			connect attachpoint antlers hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Run
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_RunA
+			connect attachpoint antlers hotspot
+		 }
+		 version
+         {
+            Visual Animal Elk_RunB
+			connect attachpoint antlers hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Flail
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_FlailA
+			connect attachpoint antlers hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Elk_AttackA
+			connect attachpoint antlers hotspot
+         }
+      }
+   }
+}

@@ -1,0 +1,13 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Tornado">
+		<SoundType name="Death">
+			<SoundSet name="TornadoDeath"/>
+		</SoundType>
+		<SoundType name="Creation">
+			<SoundSet name="TornadoBirth"/>
+		</SoundType>
+		<SoundType name="Exists">
+			<SoundSet name="TornadoExist"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

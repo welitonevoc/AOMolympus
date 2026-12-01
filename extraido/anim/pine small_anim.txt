@@ -1,0 +1,200 @@
+//==============================================================================
+// pine small_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N Pine small Falling A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen B
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small C
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen C
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small D
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen D
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small E
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen E
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small F
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen F
+            }
+         }
+	  }
+	  SetSelector
+     {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine small G
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen G
+            }
+         }
+     }
+	  
+   }
+}
+
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling A
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling B
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling C
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling D
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling E
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling F
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine small Falling G
+         }
+      }
+   }
+}

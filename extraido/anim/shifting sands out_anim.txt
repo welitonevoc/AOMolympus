@@ -1,0 +1,45 @@
+//==============================================================================
+// Shifting Sands OUT_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define effectA
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX E Shifting Sands Out A
+      }
+   }
+}
+
+//==============================================================================
+define effectB
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX E Shifting Sands Out B
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual SFX E Shifting Sands Main
+			Connect ATTACHPOINT effectA hotspot
+			Connect ATTACHPOINT effectB hotspot
+         }
+      }
+   }
+}

@@ -1,0 +1,112 @@
+//==============================================================================
+// columns broken_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Column BrokenD
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Column BrokenD
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenA
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenB
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenC
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Column BrokenD
+				}
+			}
+		}
+	}
+}
+
+
+

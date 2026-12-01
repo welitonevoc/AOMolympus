@@ -1,0 +1,57 @@
+//==============================================================================
+// vortex_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define spiralflair
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex spiral start
+      }
+   }
+}
+
+//==============================================================================
+define lightbands
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex light bands start
+      }
+   }
+}
+
+//==============================================================================
+define flair
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex sunlight start
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualnone test object
+				Connect ATTACHPOINT lightbands hotspot
+				Connect ATTACHPOINT flair hotspot
+			}
+		}
+	}
+}

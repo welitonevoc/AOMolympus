@@ -1,0 +1,33 @@
+//==============================================================================
+// UI Range Indicator 
+//==============================================================================
+
+//==============================================================================
+define rangeeffect
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle UI Range Indicator
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+			Connect ATTACHPOINT rangeeffect hotspot
+         }
+      }
+   }
+}
+
+

@@ -1,0 +1,145 @@
+//==============================================================================
+// Sand Storm_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define FunnelDirt
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Funnel Dirt
+      }
+   }
+}
+
+//==============================================================================
+define WispyDirt
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Wispy Dirt
+      }
+   }
+}
+
+//==============================================================================
+define FunnelSnow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Funnel Snow
+      }
+   }
+}
+
+//==============================================================================
+define WispySnow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Wispy Snow
+      }
+   }
+}
+
+//==============================================================================
+define FunnelWater
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Funnel Water
+      }
+   }
+}
+
+//==============================================================================
+define WispyWater
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Wispy Water
+      }
+   }
+}
+
+//==============================================================================
+define Bottom
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Tornado Bottom
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+				Visual SFX A Tornado Main
+				Connect ATTACHPOINT FunnelDirt hotspot
+				Connect ATTACHPOINT WispyDirt hotspot
+	//			Connect ATTACHPOINT Bottom hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+				Visual SFX A Tornado Main
+				Connect ATTACHPOINT FunnelSnow hotspot
+				Connect ATTACHPOINT WispySnow hotspot
+	//			Connect ATTACHPOINT Bottom hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+				Visual SFX A Tornado Main
+				tag Attack 0.40 true   
+				Connect ATTACHPOINT FunnelWater hotspot
+				Connect ATTACHPOINT WispyWater hotspot
+	//			Connect ATTACHPOINT Bottom hotspot
+         }
+      }
+   }
+}
+

@@ -1,0 +1,34 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Transport Ship Greek">
+		<SoundType name ="Select">
+			<SoundSet name ="MilitaryGreekSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackWood"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceWood"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushWood"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="ShipBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<SoundSet name ="ShipAcknowledge"></SoundSet>
+		</SoundType>
+		<SoundType name ="Ambient">
+			<SoundSet name ="ShipAmbient"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

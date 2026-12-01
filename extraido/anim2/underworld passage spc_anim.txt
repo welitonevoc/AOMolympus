@@ -1,0 +1,65 @@
+//==============================================================================
+// Underworld Passage SPC_anim.txt
+//==============================================================================
+//==============================================================================
+define Cloud1
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G UnderWorld Passage
+      }
+   }  
+}
+
+//==============================================================================
+define Cloud2
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G UnderWorld PassageA
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World G Underworld Passage Entrance
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Underworld Passage Exit
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World E Underworld Passage Entrance
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+                  Visual World A Zues UWPassage Exit
+						connect righthand cloud1 hotspot
+						connect rightear cloud2 hotspot
+			}
+		}
+	}	
+}

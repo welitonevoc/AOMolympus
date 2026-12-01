@@ -1,0 +1,37 @@
+//==============================================================================
+// Bow Defines_anim.txt
+//==============================================================================
+
+//==============================================================================
+define bow
+{
+   TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+   set hotspot
+   {
+      version
+      {
+         Visual Attachment X Bow Standard
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachment X Bow Copper
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachment X Bow Bronze
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachment X Bow Iron
+      }
+   }
+}

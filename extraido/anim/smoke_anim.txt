@@ -1,0 +1,96 @@
+//==============================================================================
+// Smoke Large_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Smokelarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Large
+      }
+   }
+}
+
+
+//==============================================================================
+define Smokemedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Medium
+      }
+   }
+}
+
+//==============================================================================
+define Smokesmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Small
+      }
+   }
+}
+
+//==============================================================================
+define Smoketiny
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+		version
+			{
+			Visualnone jimmy
+			Connect ATTACHPOINT Smokelarge hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visualnone jimmy
+			Connect ATTACHPOINT Smokemedium hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visualnone jimmy
+			Connect ATTACHPOINT Smokesmall hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visualnone jimmy
+			Connect ATTACHPOINT Smoketiny hotspot
+			}
+		}
+	}
+}
+
+
+    

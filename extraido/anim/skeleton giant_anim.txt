@@ -1,0 +1,56 @@
+//===========================================================================
+//Skeleton Animals
+//==============================================================================
+//=========================================================================
+// Cinimatic Giant Skeletons
+//=======================================================================
+
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+		version
+			{
+			Visual Special A Giant Skeleton A
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Special A Giant Skeleton B
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Special A Giant Skeleton C
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Special A Giant Skeleton D
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Special A Giant Skeleton E
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Special A Giant Skeleton F
+			}
+		}
+	}
+}

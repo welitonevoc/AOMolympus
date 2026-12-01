@@ -1,0 +1,81 @@
+//==============================================================================
+// Phoenix_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define deathfire
+{
+   set hotspot
+   {
+      version
+      {
+        Visualparticle Special E Phoenix Egg Death Fire
+      }
+   }
+}
+
+
+//==============================================================================
+define Smokedeath
+{
+   set hotspot
+   {
+      version
+      {
+        Visualparticle special E Phoenix Egg Death smoke
+      }
+   }
+}
+
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Special E Phoenix Egg Fire
+      }
+   }
+}
+
+
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual Special E Phoenix Egg
+				connect ATTACHPOINT fire hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual Special E Phoenix Egg_death
+				connect ATTACHPOINT fire hotspot
+				connect ATTACHPOINT Smokedeath hotspot
+				connect ATTACHPOINT deathfire hotspot
+			}
+		}
+	}
+}
+
+

@@ -1,0 +1,138 @@
+//==============================================================================
+// chicken_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal chicken_boredA
+				}
+				version
+				{
+					Visual Animal chicken_boredB
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal Rooster_boredA
+				}
+				version
+				{
+					Visual Animal Rooster_boredB
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal chicken_deathA
+tag SpecificSoundSet 0.18 false meteorbighit checkVisible 
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal Rooster_deathA
+tag SpecificSoundSet 0.18 false meteorbighit checkVisible 
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal chicken_idleA
+				}
+				version
+				{
+					Visual Animal chicken_idleB
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal Rooster_idleA
+				}
+				version
+				{
+					Visual Animal Rooster_idleB
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal chicken_walkA
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal Rooster_walkA
+				}
+			}
+		}
+	}
+}

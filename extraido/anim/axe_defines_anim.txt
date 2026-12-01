@@ -1,0 +1,116 @@
+//==============================================================================
+// axe_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define NorseAxe
+{
+   SetSelector
+   {
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe Throwing Standard
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe Throwing Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe Throwing Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe Throwing Iron
+         }
+      }
+   }
+}
+
+//==============================================================================
+define Egyptian2HandAxe
+{
+   SetSelector
+   {
+    
+     TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments E Axe 2handed Standard
+        }
+     }
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments E Axe 2handed Copper
+        }
+     }
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments E Axe 2handed Bronze
+        }
+     }
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments E Axe 2handed Iron
+        }
+     }    
+   }
+}
+
+//==============================================================================
+define Norse2HandAxe
+{
+   SetSelector
+   {
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe 2handed Standard
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe 2handed Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe 2handed Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Axe 2handed Iron
+         }
+      }
+   }
+}

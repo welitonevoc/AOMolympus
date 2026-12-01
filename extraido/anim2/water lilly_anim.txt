@@ -1,0 +1,50 @@
+//==============================================================================
+// water lilly_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define WaterLillyRipple
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a WaterLillyRipple
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Water Lilly A
+			Connect LEFTFOOT WaterLillyRipple hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Water Lilly B
+			Connect LEFTFOOT WaterLillyRipple hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Water Lilly C
+			Connect LEFTFOOT WaterLillyRipple hotspot
+         }
+      }
+   }
+}
+

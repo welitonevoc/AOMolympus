@@ -1,0 +1,1023 @@
+//==============================================================================
+// Scout_anim.txt
+//==============================================================================
+
+
+
+//==============================================================================
+define Head
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Normal Head Standard
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Normal Head Standard
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Normal Head Standard
+            }
+         }
+      }
+   }
+}
+//==============================================================================
+
+define Sword
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Bastard
+      }
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_boredA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot       
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_boredA
+               connect RightHand Sword hotspot      
+               connect TopOfHead Head hotspot      
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_boredA
+               connect RightHand Sword hotspot    
+               connect TopOfHead Head hotspot        
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_boredA
+               connect RightHand Sword hotspot      
+               connect TopOfHead Head hotspot      
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_boredA
+               connect RightHand Sword hotspot 
+               connect TopOfHead Head hotspot        
+            }
+            version
+            {
+               Visual Cavalry G Scout_boredB
+               connect RightHand Sword hotspot         
+               connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_boredA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot         
+            }
+            version
+            {
+               Visual Cavalry G Scout_boredB
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_boredA
+               connect RightHand Sword hotspot 
+               connect TopOfHead Head hotspot       
+            }
+            version
+            {
+               Visual Cavalry G Scout_boredB
+               connect RightHand Sword hotspot   
+               connect TopOfHead Head hotspot      
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_boredA
+               connect RightHand Sword hotspot     
+               connect TopOfHead Head hotspot    
+            }
+            version
+            {
+               Visual Cavalry G Scout_boredB
+               connect RightHand Sword hotspot       
+               connect TopOfHead Head hotspot  
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_BoredA
+               connect RightHand Sword hotspot   
+               connect TopOfHead Head hotspot        
+            }
+            version
+            {
+               Visual Cavalry N Scout_BoredB
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_BoredA
+               connect RightHand Sword hotspot 
+               connect TopOfHead Head hotspot          
+            }
+            version
+            {
+               Visual Cavalry N Scout_BoredB
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_BoredA
+               connect RightHand Sword hotspot   
+               connect TopOfHead Head hotspot        
+            }
+            version
+            {
+               Visual Cavalry N Scout_BoredB
+               connect RightHand Sword hotspot           
+               connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_BoredA
+               connect RightHand Sword hotspot     
+               connect TopOfHead Head hotspot      
+            }
+            version
+            {
+               Visual Cavalry N Scout_BoredB
+               connect RightHand Sword hotspot   
+               connect TopOfHead Head hotspot        
+            }
+         }                              
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot 
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot 
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot 
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot 
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail       
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_run
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_walkA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }   
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_walkA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }   
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_walkA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }   
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_walkA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }   
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {      
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail       
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_deathA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_deathA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_deathA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_deathA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_deathA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_deathA
+               connect RightHand Sword hotspot         
+               connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_deathA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot       
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_deathA
+               connect RightHand Sword hotspot 
+               connect TopOfHead Head hotspot        
+            }
+         }
+      }  
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_DeathA
+               connect RightHand Sword hotspot 
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_DeathA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot        
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_DeathA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot        
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_DeathA
+               connect RightHand Sword hotspot 
+               connect TopOfHead Head hotspot         
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_idleA
+               connect RightHand Sword hotspot         
+               connect TopOfHead Head hotspot   
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_idleA
+               connect RightHand Sword hotspot      
+               connect TopOfHead Head hotspot      
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_idleA
+               connect RightHand Sword hotspot           
+               connect TopOfHead Head hotspot 
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_idleA
+               connect RightHand Sword hotspot     
+               connect TopOfHead Head hotspot       
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_idleA
+               connect RightHand Sword hotspot    
+               connect TopOfHead Head hotspot       
+            }
+            version
+            {
+               Visual Cavalry G Scout_idleB
+               connect RightHand Sword hotspot    
+               connect TopOfHead Head hotspot       
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_idleA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot         
+            }
+            version
+            {
+               Visual Cavalry G Scout_idleB
+               connect RightHand Sword hotspot        
+               connect TopOfHead Head hotspot   
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_idleA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot         
+            }
+            version
+            {
+               Visual Cavalry G Scout_idleB
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_idleA
+               connect RightHand Sword hotspot  
+               connect TopOfHead Head hotspot        
+            }
+            version
+            {
+               Visual Cavalry G Scout_idleB
+               connect RightHand Sword hotspot    
+               connect TopOfHead Head hotspot       
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_IdleA
+               connect RightHand Sword hotspot         
+               connect TopOfHead Head hotspot   
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_IdleA
+               connect RightHand Sword hotspot    
+               connect TopOfHead Head hotspot        
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_IdleA
+               connect RightHand Sword hotspot   
+               connect TopOfHead Head hotspot         
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_IdleA
+               connect RightHand Sword hotspot   
+               connect TopOfHead Head hotspot         
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+        set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+        set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+        set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_attackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_AttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_AttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_AttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_AttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim WalkAttack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry E Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry G Scout_walkattackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_WalkAttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_WalkAttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_WalkAttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Cavalry N Scout_WalkAttackA
+               connect RightHand Sword hotspot
+               connect TopOfHead Head hotspot
+               Tag Attack 0.4 true
+               Tag GenericSound 0.4 true
+               Length 2
+			      Tag FootstepLeft 0.0 true
+			      Tag FootstepRight 0.5 true
+            }
+         }
+      }
+   }
+}
+

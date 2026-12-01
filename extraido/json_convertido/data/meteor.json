@@ -1,0 +1,23 @@
+{
+  "source": "/sdcard/Extraido/data/meteor.xmb",
+  "magic": "l33t",
+  "version": 522,
+  "decompressed_size": 522,
+  "schema": [],
+  "strings_found": [
+    "meteor",
+    "delaytime",
+    "minthrowdistance",
+    "maxthrowdistance",
+    "minthrowheightfactor",
+    "maxthrowheightfactor",
+    "minthrowvelocity",
+    "maxthrowvelocity",
+    "10.0",
+    "0.75",
+    "1.25",
+    "15.0",
+    "25.0"
+  ],
+  "text_preview": "ㅘȄ\u0000剘\u0004\u0000\u0007\u0000\b\u0000\u0006\u0000meteor\t\u0000delaytime\u0010\u0000minthrowdistance\u0010\u0000maxthrowdistance\u0014\u0000minthrowheightfactor\u0014\u0000maxthrowheightfactor\u0010\u0000minthrowvelocity\u0010\u0000maxthrowvelocity\u0000\u0000乘Þ\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0007\u0000乘\u0016\u0000\u0003\u00000.1\u0001\u0000\u0000\u0000\u0000\u0000乘\u0016\u0000\u0003\u00003.0\u0002\u0000\u0000\u0000\u0000\u0000乘\u0018\u0000\u0004\u000010.0\u0003\u0000\u0000\u0000\u0000\u0000乘\u0018\u0000\u0004\u00000.75\u0004\u0000\u0000\u0000\u0000\u0000乘\u0018\u0000\u0004\u00001.25\u0005\u0000\u0000\u0000\u0000\u0000乘\u0018\u0000\u0004\u000015.0\u0006\u0000\u0000\u0000\u0000\u0000乘\u0018\u0000\u0004\u000025.0\u0007\u0000\u0000\u0000\u0000\u0000"
+}

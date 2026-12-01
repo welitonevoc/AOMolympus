@@ -1,0 +1,71 @@
+//==============================================================================
+// Meteor_anim.txt
+//==============================================================================
+
+//==============================================================================
+define dust
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle SFX A Meteorite Dust
+		}
+	}
+}
+
+//==============================================================================
+define blast
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle SFX A Meteorite shockwave
+		}
+	}
+}
+
+//==============================================================================
+define splat
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle SFX A Meteorite Splat
+		}
+	}
+}
+
+//==============================================================================
+define splash
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle SFX A Meteorite Splash
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+            Visual SFX dummy visual
+				connect hotspot blast hotspot
+				connect hotspot dust hotspot
+				connect hotspot blast hotspot
+				connect hotspot Splat hotspot
+				connect hotspot Splash hotspot
+			}
+		}
+	}
+}

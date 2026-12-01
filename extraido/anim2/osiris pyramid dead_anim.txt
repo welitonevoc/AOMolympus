@@ -1,0 +1,50 @@
+//==============================================================================
+// Pots_anim.txt
+//==============================================================================
+//==============================================================================
+define Rubble
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building E Rubble8x8
+      }
+   }  
+}
+
+//==============================================================================
+define Smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a building smoke small
+      }
+   }  
+}
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+	  	set hotspot
+      {
+         version
+         {
+					visual building e osiris pyramid dead
+					Connect leftear rubble hotspot
+					Connect leftleg rubble hotspot
+					Connect leftfoot rubble hotspot
+					Connect neck rubble hotspot
+					Connect smoke0 smoke hotspot
+					Connect smoke1 smoke hotspot
+					Connect smoke2 smoke hotspot
+					Connect smoke3 smoke hotspot
+					Connect smoke4 smoke hotspot
+					Connect smoke5 smoke hotspot
+         }
+      }
+   }
+}

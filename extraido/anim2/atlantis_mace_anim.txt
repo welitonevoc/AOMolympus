@@ -1,0 +1,36 @@
+//==============================================================================
+define Mace
+{
+   SetSelector
+   {
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Mace Standard
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Mace Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Mace Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Mace Iron
+         }
+      }
+   }
+}

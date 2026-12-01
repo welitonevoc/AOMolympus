@@ -1,0 +1,87 @@
+//==============================================================================
+// ballista_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Sword
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments E Guardian Sword
+      }
+   }
+}
+
+//==============================================================================
+define Strength1
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Guardian Heal
+      }
+   }
+}
+
+//==============================================================================
+define Strength2
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Guardian Heal2
+      }
+   }
+}
+
+//==============================================================================
+define Strength3
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Guardian Heal3
+      }
+   }
+}
+
+//=============================================================================
+anim none
+{
+   SetSelector 
+   {
+		DamageLogic 0 33 66
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_idleA medium
+            connect RightHand Sword hotspot
+            connect hotspot Strength1 hotspot
+         } 
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_idleA medium
+            connect RightHand Sword hotspot
+            connect hotspot Strength2 hotspot
+         } 
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Guardian_idleA medium
+            connect RightHand Sword hotspot
+            connect hotspot Strength3 hotspot
+         } 
+      }                                 
+   }
+}

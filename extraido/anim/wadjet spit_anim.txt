@@ -1,0 +1,17 @@
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none
+   { 
+      set hotspot
+      {
+         version
+         {
+//            Visualparticle Special E Wadject Spit
+         }
+      }
+   }
+}
+

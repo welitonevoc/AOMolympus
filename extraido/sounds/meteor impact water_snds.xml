@@ -1,0 +1,7 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Meteor Impact Water">
+		<SoundType name="Creation">
+			<SoundSet name="MeteorSplash"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

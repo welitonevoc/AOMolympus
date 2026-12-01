@@ -1,0 +1,48 @@
+//==============================================================================
+// Ice Sheet_anim.txt
+//==============================================================================
+
+//==============================================================================
+define frostring
+{
+		set hotspot
+		{
+			version
+			{
+			Visualparticle SFX N Frost Shockwave Ring
+			}
+		}
+}
+
+//==============================================================================
+define frostclouds
+{
+		set hotspot
+		{
+			version
+			{
+			Visualparticle SFX N Frost Clouds
+			}
+		}
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect ATTACHPOINT frostring hotspot
+				connect ATTACHPOINT frostclouds hotspot
+         }
+      }
+   }
+}
+
+
+
+

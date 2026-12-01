@@ -1,0 +1,36 @@
+//==============================================================================
+// Stop Combat_anim.txt
+//==============================================================================
+
+//==============================================================================
+define doves
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Stop Combat Dove Flock
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Stop Combat Main
+				Connect FACE doves hotspot
+				Connect CHIN doves hotspot
+				Connect NECK doves hotspot
+				Connect PELVIS doves hotspot
+			}
+		}
+	}	
+}

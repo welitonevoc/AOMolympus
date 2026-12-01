@@ -1,0 +1,41 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Battle Boar">
+		<SoundType name="Select">
+			<SoundSet name="BattleBoarSelect"/>
+		</SoundType>
+		<SoundType name="Attack">
+			<SoundSet name="placeholder"/>
+		</SoundType>
+		<SoundType name="Grunt">
+			<SoundSet name="BattleBoarGrunt"/>
+		</SoundType>
+		<SoundType name="Hit">
+			<DamageTypeLogic>
+				<Choice name="Hack">
+					<SoundSet name="HackMetal"/>
+				</Choice>
+				<Choice name="Slash">
+					<SoundSet name="HackMetal"/>
+				</Choice>
+				<Choice name="Pierce">
+					<SoundSet name="PierceMetal"/>
+				</Choice>
+				<Choice name="Crush">
+					<SoundSet name="CrushMetal"/>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name="Death">
+			<SoundSet name="placeholder"/>
+		</SoundType>
+		<SoundType name="Creation">
+			<SoundSet name="MythUnitBirth"/>
+		</SoundType>
+		<SoundType name="Move">
+			<SoundSet name="placeholder"/>
+		</SoundType>
+		<SoundType name="Acknowledge">
+			<SoundSet name="BattleBoarAcknowledge"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

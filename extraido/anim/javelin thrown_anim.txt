@@ -1,0 +1,39 @@
+//==============================================================================
+define Javelin
+{
+   SetSelector
+   {      
+     TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments A Javelin
+        }
+     }
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments A Javelin
+			  replaceTexture Attachments A Spear Standard/Attachments A Spear Copper
+        }
+     }
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments A Javelin
+			  replaceTexture Attachments A Spear Standard/Attachments A Spear Bronze
+        }
+     }
+     set hotspot
+     {
+        version
+        {
+           Visual Attachments A Javelin
+			  replaceTexture Attachments A Spear Standard/Attachments A Spear Iron
+        }
+     }
+	}
+}

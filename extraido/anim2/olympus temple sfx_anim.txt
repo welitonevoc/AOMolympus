@@ -1,0 +1,45 @@
+//==============================================================================
+// test object_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Swirl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X SPC Temple Effect
+      }
+   }
+}
+
+//==============================================================================
+define Sparkle
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X SPC Temple Effect Star
+      }
+   }
+}
+
+
+//==============================================================================
+anim Birth
+{
+	SetSelector
+	{
+		set hotspot 
+		{
+			version
+			{
+				Visualnone Jimmy
+				Connect hotspot Sparkle hotspot
+				Connect hotspot Swirl hotspot
+			}
+		}
+	}
+}

@@ -1,0 +1,70 @@
+//==============================================================================
+// water reeds_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds F
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds G
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual World A Reeds H
+			}
+		}
+	}
+}
+

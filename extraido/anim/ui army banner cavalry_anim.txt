@@ -1,0 +1,163 @@
+//==============================================================================
+// UI Army Banner Plain_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Egypt_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Greek_Cavalry
+					//Visual UI Army Banner Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Idle_Norse_Cavalry
+					//Visual UI Army Banner Cavalry
+				}
+			}
+		}
+	}
+}
+
+
+//==============================================================================
+anim Attack
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Egypt_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Greek_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Active_Norse_Cavalry
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Build
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Egypt_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Greek_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Select_Norse_Cavalry
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Egypt_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Greek_Cavalry
+				}
+			}
+		}
+      SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual UI_Banner_Attack_Norse_Cavalry
+				}
+			}
+		}
+	}
+}

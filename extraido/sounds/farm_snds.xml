@@ -1,0 +1,15 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Farm">
+		<SoundType name ="Select">
+			<SoundSet name ="Farm"></SoundSet>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="FarmDie"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="Farm"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

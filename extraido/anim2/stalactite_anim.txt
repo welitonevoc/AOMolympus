@@ -1,0 +1,55 @@
+//==============================================================================
+// Stalagmite_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Stalagtite
+         }
+		}
+      set hotspot
+      {
+         version
+         {
+            Visual Stalagtite
+         }
+		}
+      set hotspot
+      {
+         version
+         {
+            Visual Stalagtite
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Stalagtite
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Stalagtite
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Stalagtite
+         }
+      }
+   }      
+}         

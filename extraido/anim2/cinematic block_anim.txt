@@ -1,0 +1,42 @@
+//==============================================================================
+// cinematic block_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      EditorModeLogic
+      setSelector
+      {
+			set hotspot
+			{
+				version
+				{
+					VisualNone yousuck
+				}
+			}
+      }
+		setSelector
+      {
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual editor utility yardstick
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual AI Marker
+				}
+			}
+      }
+   }
+}
+

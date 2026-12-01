@@ -1,0 +1,100 @@
+//==============================================================================
+// Flying Unit_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual FlyTest
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual FlyTest
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Flytest
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Flytest
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual FlyTest
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual FlyTest
+         }
+      }
+   }
+}

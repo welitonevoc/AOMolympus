@@ -1,0 +1,163 @@
+//==============================================================================
+// dwarven forge_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define tred
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario A Dwarven Forge Tred
+      }
+   }  
+}
+
+
+//==============================================================================
+define tarps
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario A Dwarven Forge Tarps
+      }
+   }  
+}
+
+//==============================================================================
+define barrel
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario A Dwarven Forge Barrel
+      }
+   }  
+}
+
+//==============================================================================
+define rocks
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario A Dwarven Forge Rocks
+      }
+   }
+}
+
+//==============================================================================
+define cart
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario A Dwarven Forge Cart
+      }
+   }
+}
+
+//==============================================================================
+define bellows
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario A Dwarven Forge Bellows
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario A Dwarven Forge Smoke
+      }
+   }  
+}
+
+//==============================================================================
+define steam
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario A Dwarven Forge Steam
+      }
+   }  
+}
+
+//==============================================================================
+define lava
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario A Dwarven Forge Lava
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Scenario A Dwarven Forge Building A
+				Connect ATTACHPOINT tred hotspot
+				Connect ATTACHPOINT tarps hotspot
+				Connect	LEFTHAND barrel hotspot
+				Connect LEFTLEG barrel hotspot
+				Connect LEFTSHOULDER rocks hotspot
+				Connect LEFTFOOT cart hotspot
+				Connect LEFTTHIGH smoke hotspot
+				Connect LEFTFOREARM smoke hotspot
+				Connect RIGHTEAR lava hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Scenario A Dwarven Forge Building B
+				Connect ATTACHPOINT bellows hotspot
+				Connect RIGHTFOOT barrel hotspot
+				Connect RIGHTFOREARM steam hotspot
+				Connect RIGHTHAND steam hotspot
+				
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Scenario A Dwarven Forge Building C
+				Connect RIGHTTHIGH cart hotspot
+				Connect RIGHTSHOULDER barrel hotspot
+				Connect RIGHTLEG barrel hotspot
+				Connect RIGHTHAND barrel hotspot
+				Connect RIGHTFOREARM smoke hotspot
+				Connect RIGHTFOOT smoke hotspot
+			}
+		}
+	}	
+}

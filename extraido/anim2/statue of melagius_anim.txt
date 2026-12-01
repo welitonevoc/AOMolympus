@@ -1,0 +1,48 @@
+//===========================================================================
+// manticore Statue
+//==============================================================================
+
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version	
+			{
+				Visual World G Statue Melagius
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version	
+			{
+				Visual World G Statue Melagius_Death
+				connect Smoke0 Dust hotspot
+			}
+		}
+	}
+}

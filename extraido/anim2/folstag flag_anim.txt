@@ -1,0 +1,64 @@
+//==============================================================================
+// flag pole_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+		VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual scenario n standingflag_idlea
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual scenario n standingflag_dead
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim bored
+{
+   SetSelector
+   {
+		VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual scenario n standingflag_boreda
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual scenario n standingflag_dead
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual scenario n standingflag_dead
+         }
+      }
+   }
+}

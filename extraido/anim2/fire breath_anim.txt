@@ -1,0 +1,46 @@
+//==============================================================================
+//Fire Breath
+//==============================================================================
+
+define firebreath
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Special G Chimera Fire Breath
+         tag Attack 0.60 true   
+    	   tag GenericSound 0.60 true   
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Fire Ball Smoke
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+		version
+			{
+			Visualnone Blank Object
+//			Connect ATTACHPOINT firebreath hotspot
+//			Connect ATTACHPOINT smoke hotspot
+			}
+		}
+	}
+}

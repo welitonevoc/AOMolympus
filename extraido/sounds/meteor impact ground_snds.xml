@@ -1,0 +1,7 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Meteor Impact Ground">
+		<SoundType name="Creation">
+			<SoundSet name="MeteorDustCloud"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

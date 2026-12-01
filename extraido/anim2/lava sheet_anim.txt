@@ -1,0 +1,33 @@
+//===========================================================================
+//Lava Sheet_anim.txt
+//==============================================================================
+//==============================================================================
+define Flames
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx x lava pit flames
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+			{
+				version
+				{
+						Visual World X Lava Pit
+						//connect rightear Flames hotspot
+						//connect rightfoot Flames hotspot
+						//connect righthand Flames hotspot
+						//connect rightleg Flames hotspot
+				}
+			}
+	}
+}

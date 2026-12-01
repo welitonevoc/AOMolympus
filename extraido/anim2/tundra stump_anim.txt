@@ -1,0 +1,34 @@
+//==============================================================================
+// tundra stump_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World T Tundra Stump
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World T Tundra StumpB
+				}
+			}
+		}
+   }
+}
+

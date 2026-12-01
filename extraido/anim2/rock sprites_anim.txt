@@ -1,0 +1,126 @@
+//==============================================================================
+// Rock Sprites_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Grey A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Grey B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Grey C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Grey D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Grey E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Grey F
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Brown A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Brown B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Brown C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Brown D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite Brown E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite DkGreySnow A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite DkGreySnow B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite DkGreySnow C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite DkGreySnow D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Rock Sprite DkGreySnow E
+			}
+		}
+	}
+}
+

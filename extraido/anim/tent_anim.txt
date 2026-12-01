@@ -1,0 +1,81 @@
+//==============================================================================
+// tent_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		set hotspot
+		{
+		version
+			{
+			Visual World E Tent
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual World G Tent
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual World N Tent
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		set hotspot
+		{
+		version
+			{
+			Visual World E Tent
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual World G Tent_Death
+				connect smoke0 dust hotspot
+				connect smoke1 dust hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual World N Tent
+			}
+		}
+	}
+}
+
+
+
+    

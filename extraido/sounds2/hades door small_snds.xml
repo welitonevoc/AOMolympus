@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<protounitsounddef>
+	<protounit name ="Hades Door Small">
+		<soundtype name ="Exists">
+			<soundset name ="HadesGateExist"></soundset>
+		</soundtype>
+	</protounit>
+</protounitsounddef>

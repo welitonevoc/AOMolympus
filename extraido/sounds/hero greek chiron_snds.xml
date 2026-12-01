@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Hero Greek Chiron">
+		<SoundType name ="Select">
+			<SoundSet name ="ChironSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<SoundSet name ="ChironGrunt"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Fire">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="ChironDie"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="HeroBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<TargetLogic>
+				<Choice name ="default">
+					<SoundSet name ="ChironAcknowledge"></SoundSet>
+				</Choice>
+				<Choice name ="enemy">
+					<SoundSet name ="ChironAttack"></SoundSet>
+				</Choice>
+			</TargetLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

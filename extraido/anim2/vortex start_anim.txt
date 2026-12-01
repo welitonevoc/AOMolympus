@@ -1,0 +1,33 @@
+//==============================================================================
+// vortex_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define sunlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex sunlight start
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualnone test object
+//				Connect ATTACHPOINT sunlight hotspot
+			}
+		}
+	}
+}

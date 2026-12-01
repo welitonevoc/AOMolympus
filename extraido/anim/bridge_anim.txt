@@ -1,0 +1,72 @@
+//==============================================================================
+// bridge_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+		DamageLogic 00 50 60 70 80 90
+		set hotspot
+		{
+			version
+			{
+				Visual World A Bridge Wood
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Bridge Wood Build 90
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Bridge Wood Build 75
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Bridge Wood Build 50
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Bridge Wood Build 25
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Bridge Wood Build 10
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual World A Bridge Wood_death
+         }
+      }
+   }
+}
+
+

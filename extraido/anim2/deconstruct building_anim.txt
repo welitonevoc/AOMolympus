@@ -1,0 +1,114 @@
+//==============================================================================
+// Hero Birth_anim.txt
+//==============================================================================
+
+//==============================================================================
+define DeconstructSmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction Small
+      }
+   }
+}
+
+//==============================================================================
+define DeconstructSpellSmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction Spell Small
+      }
+   }
+}
+
+//==============================================================================
+define DeconstructMedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction medium
+      }
+   }
+}
+
+//==============================================================================
+define DeconstructSpellMedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction Spell medium
+      }
+   }
+}
+
+//==============================================================================
+define DeconstructLarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction Large
+      }
+   }
+}
+
+//==============================================================================
+define DeconstructSpellLarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a deconstruction Spell Large
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+		VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+				connect hotspot DeconstructSmall hotspot
+				connect hotspot DeconstructSpellSmall hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+				connect hotspot DeconstructMedium hotspot
+				connect hotspot DeconstructSpellMedium hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+				connect hotspot DeconstructLarge hotspot
+				connect hotspot DeconstructLarge hotspot
+				connect hotspot DeconstructSpellLarge hotspot
+				connect hotspot DeconstructSpellLarge hotspot
+         }
+      }
+   }
+}
+

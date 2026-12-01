@@ -1,0 +1,36 @@
+//==============================================================================
+// Firewood_anim.xt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Firewood Large
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Firewood Medium
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Firewood Small
+			}
+		}
+	}	
+}
+
+

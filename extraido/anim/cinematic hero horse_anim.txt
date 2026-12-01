@@ -1,0 +1,125 @@
+//==============================================================================
+// zebra_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CinematicLogic
+   	SetSelector 
+   	{
+            set hotspot
+            {
+                version
+         	{
+                  Visual LP N Horse_idleA
+         	//}
+            //}
+   	//}
+
+   	//SetSelector 
+   	//{
+     	    //set hotspot
+            //{
+                //version
+                //{
+                  //Visual HP N Horse_idleA
+         	}
+            }
+   	}
+    }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal zebra_deathA
+         }
+      }
+      
+   }
+}
+
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal zebra_AttackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal zebra_AttackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+
+			Tag FootstepLeft 0.0 true
+			Tag FootstepRight 0.5 true
+         }
+      }
+   }
+}
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal zebra_WalkA
+
+			Tag FootstepLeft 0.0 true
+			Tag FootstepRight 0.5 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal zebra_RunA
+
+			Tag FootstepLeft 0.0 true
+			Tag FootstepRight 0.5 true
+         }
+      }
+   }
+}

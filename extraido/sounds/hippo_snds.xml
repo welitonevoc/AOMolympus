@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Hippo">
+		<SoundType name ="Select">
+			<SoundSet name ="SetSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<SoundSet name ="HippoGrunt"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="HippoDie"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<TargetLogic>
+				<Choice name ="default">
+					<SoundSet name ="SetAcknowledge"></SoundSet>
+				</Choice>
+				<Choice name ="enemy">
+					<SoundSet name ="SetAttack"></SoundSet>
+				</Choice>
+			</TargetLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

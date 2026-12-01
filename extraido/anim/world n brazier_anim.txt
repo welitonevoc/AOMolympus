@@ -1,0 +1,50 @@
+//==============================================================================
+// world n brazier_anim.txt
+//==============================================================================
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny
+      }
+   }
+}
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual World N Brazier
+            Connect SMOKE1 Fire hotspot
+			Connect SMOKE0 Smoke hotspot
+         }
+      }
+   }
+}
+
+
+
+
+
+    

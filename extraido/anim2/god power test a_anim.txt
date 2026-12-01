@@ -1,0 +1,49 @@
+//==============================================================================
+// fire pit_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visual SummonDust
+      }
+   }
+}
+
+//==============================================================================
+define Glow
+{
+   set hotspot
+   {
+      version
+      {
+         Visual SummonGlow
+      }
+   }
+}
+
+
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual God Power Test A
+            connect ATTACHPOINT dust hotspot
+            connect TOPOFHEAD glow hotspot
+         }
+      }
+   }
+}
+

@@ -1,0 +1,7 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Locust Swarm">
+		<SoundType name="Exists">
+			<SoundSet name="LocustExist"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

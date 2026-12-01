@@ -1,0 +1,974 @@
+//==============================================================================
+// wonder_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+
+//==============================================================================
+define Ravens
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX N Odin Wonder
+      }
+   }  
+}
+
+//==============================================================================
+define treeleaves
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Building N Wonder Leaves
+      }
+   }  
+}
+
+//==============================================================================
+define CypressB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Terrain G CypressB
+      }
+   }  
+}
+
+//==============================================================================
+define CypressA
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Terrain G CypressA
+      }
+   }  
+}
+
+//==============================================================================
+define VINEA
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building VineA
+      }
+   }  
+}
+
+//==============================================================================
+define VINEB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building VineB
+      }
+   }  
+}
+
+//==============================================================================
+define FlowerE
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World A Flowers E
+      }
+   }  
+}
+
+//==============================================================================
+define FlowerB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World A Flowers B
+      }
+   }  
+}
+//==============================================================================
+define empower
+{
+   SetSelector
+   {
+      EmpowerLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualnone Jimmy
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualparticle SFX E Pharaoh Empower Large
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+			CivilizationLogic isis/ra/set
+			SetSelector
+			{	
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Isis Wonder
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Wonder Con1
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Isis Wonder Con2
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Isis Wonder Con3
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+			}
+			SetSelector
+			{	
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Ra Wonder
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Wonder Con1
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Ra Wonder Con2
+							connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Ra Wonder Con3
+							connect ATTACHPOINT empower hotspot
+					}
+				}
+			}
+			SetSelector
+			{	
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Set Wonder
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Wonder Con1
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Set Wonder Con2
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Set Wonder Con3
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+			}
+      }
+      SetSelector
+      {
+			CivilizationLogic hades/poseidon/zeus
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+                 Visual Building G Hades Wonder
+						connect Leftear CypressA hotspot
+						connect Neck CypressB hotspot
+						connect Leftleg CypressB hotspot
+						connect Leftthigh VineB hotspot
+						//connect Leftshoulder CypressB hotspot
+						//connect Leftfoot CypressB hotspot
+						//connect Lefthand CypressA hotspot
+						connect Rightear CypressA hotspot
+						connect Face CypressB hotspot
+						connect Rightleg CypressB hotspot
+						connect Rightthigh VineB hotspot
+						connect Rightforearm VineB hotspot
+						connect Righthand VineA hotspot
+						connect BackChest FlowerE hotspot
+						connect Backabdomen flowerB hotspot
+						connect TopofHead FlowerE hotspot
+						connect Pelvis flowerB hotspot
+						connect Forehead FlowerE hotspot
+						connect RightShoulder flowerB hotspot
+						connect FRONTABDOMEN FlowerE hotspot
+						connect LEFTFOREARM FlowerB hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G HadesWonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G HadesWonder Con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Wonder
+						connect Leftear CypressA hotspot
+						connect Neck CypressB hotspot
+						connect Leftleg CypressB hotspot
+						connect Leftthigh VineB hotspot
+						connect Leftshoulder CypressB hotspot
+						connect Leftfoot CypressB hotspot
+						connect Lefthand CypressA hotspot
+						connect Rightear CypressA hotspot
+						connect Face CypressB hotspot
+						connect Rightleg CypressB hotspot
+						connect Rightthigh VineB hotspot
+						connect Rightforearm VineB hotspot
+						connect Righthand VineA hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+                 Visual Building G Zeus Wonder
+					connect Leftear CypressA hotspot
+					connect Rightear CypressA hotspot
+					connect Neck CypressA hotspot
+					connect Face CypressA hotspot
+					connect Leftleg CypressA hotspot
+					connect Rightleg CypressA hotspot
+					connect Leftshoulder CypressA hotspot
+					connect Rightshoulder CypressA hotspot
+					connect Leftfoot CypressA hotspot
+					connect Rightfoot CypressA hotspot
+					connect Lefthand CypressA hotspot
+					connect Righthand CypressA hotspot
+					connect Face CypressA hotspot
+					connect Topofhead CypressA hotspot
+					connect Backchest CypressA hotspot
+					connect BACKABDOMEN CypressA hotspot
+					connect FOREHEAD CypressA hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Zeus Wonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Zeus Wonder Con3
+					}
+				}
+			}
+      }
+      setSelector
+      {
+			CivilizationLogic loki/odin/thor
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder
+						//connect ATTACHPOINT treeleaves hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Odin Wonder
+						connect hotspot Ravens hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Odin Wonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Odin Wonder Con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 25 50 75
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Wonder
+						connect ATTACHPOINT treeleaves hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor wonder con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor wonder con3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor wonder con4
+					}
+				}
+			}
+		}
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+			CivilizationLogic isis/ra/set
+			SetSelector
+			{	
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Isis Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Wonder Con1
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Isis Wonder Con2
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Isis Wonder Con3
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+			}
+			SetSelector
+			{	
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Ra Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Wonder Con1
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Ra Wonder Con2
+							connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Ra Wonder Con3
+							connect ATTACHPOINT empower hotspot
+					}
+				}
+			}
+			SetSelector
+			{	
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Set Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Wonder Con1
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Set Wonder Con2
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Set Wonder Con3
+						connect ATTACHPOINT empower hotspot
+					}
+				}
+			}
+      }
+      SetSelector
+      {
+			CivilizationLogic hades/poseidon/zeus
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+                 Visual Building G Hades Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G HadesWonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G HadesWonder Con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+                 Visual Building G Zeus Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Poisiden Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Zeus Wonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building G Zeus Wonder Con3
+					}
+				}
+			}
+      }
+		setSelector
+      {
+			CivilizationLogic loki/odin/thor
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Loki Wonder con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Odin Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Odin Wonder Con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Odin Wonder Con3
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 25 50 75
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Wonder_Death
+						connect smoke0 Dust hotspot
+						connect smoke1 Dust hotspot
+						connect smoke2 Dust hotspot
+						connect smoke3 Dust hotspot
+						connect smoke4 Dust hotspot
+						connect smoke5 Dust hotspot
+						connect smoke6 Dust hotspot
+						connect smoke7 Dust hotspot
+						connect smoke8 Dust hotspot
+						connect smoke9 Dust hotspot
+						connect Backabdomen Dust hotspot
+						connect chin Dust hotspot
+						connect forehead Dust hotspot
+						connect frontabdomen Dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor Wonder Con1
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor wonder con2
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor wonder con3
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building N Thor wonder con4
+					}
+				}
+			}
+		}
+   }
+}

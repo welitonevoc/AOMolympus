@@ -1,0 +1,81 @@
+//==============================================================================
+// healing spring object_anim.txt
+//==============================================================================
+
+define Ripple
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX A Healing Spring Ripple
+      }
+   }  
+}
+
+define Spray
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX A Healing Spring Mist
+      }
+   }  
+}
+
+define WaterFront
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX A Healing Spring Waterfront
+      }
+   }  
+}
+
+define WaterBack
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX A Healing Spring WaterBack
+      }
+   }  
+}
+
+define Waves
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX A Healing Spring Waves
+      }
+   }  
+}
+//==============================================================================
+
+anim idle
+{
+	SetSelector none
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Healing Spring
+				connect Attachpoint Ripple HOTSPOT
+				connect Attachpoint Waves HOTSPOT
+				connect Face Spray HOTSPOT
+				connect Neck Spray HOTSPOT
+				connect Forehead WaterFront HOTSPOT
+				connect Forehead WaterBack HOTSPOT
+			}
+		}
+	}
+}
+
+

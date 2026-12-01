@@ -1,0 +1,48 @@
+//==============================================================================
+// Hawskbill_anim.txt
+//==============================================================================
+
+//==============================================================================
+define wakewalk
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Animal Hawksbill Wake
+      }
+   }
+}
+
+
+//==============================================================================
+define Turtle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Turtle_Swim
+				connect CHIN wakewalk Hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Turtle Attachpoint
+				connect attachpoint Turtle Hotspot
+         }
+      }
+   }
+}

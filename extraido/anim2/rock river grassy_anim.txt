@@ -1,0 +1,70 @@
+//==============================================================================
+// rock grassy_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock F
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock G
+			}
+		}	
+		set hotspot
+		{
+			version
+			{
+				Visual World A Grassyriverrock H
+			}
+		}		
+	}
+}
+

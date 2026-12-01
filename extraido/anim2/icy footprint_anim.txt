@@ -1,0 +1,40 @@
+//==============================================================================
+// Icy footprint_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Footprint
+{
+   set hotspot
+   {
+      version
+      {
+       	Visualparticle Special N Frost Footprint
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+   	      visual Special N Frost Giant Footprint01
+//		      Connect ATTACHPOINT Footprint hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+   	      visual Special N Frost Giant Footprint02
+//		      Connect ATTACHPOINT Footprint hotspot
+         }
+      }
+   }
+}

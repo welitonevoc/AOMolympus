@@ -1,0 +1,79 @@
+//==============================================================================
+// Thor Hammer Head_anim.txt
+//==============================================================================
+
+//==============================================================================
+define wheel
+{
+   set hotspot
+   {
+      version
+      {
+         Visual attachments n oxcart wheel
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual scenario n thors hammercart_idlea
+				connect leftshoulder wheel hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim walk
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual scenario n thors hammercart_walka
+				connect leftshoulder wheel hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim bored
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual scenario n thors hammercart_boreda
+				connect leftshoulder wheel hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim death
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual scenario n thors hammercart_deatha
+				connect leftshoulder wheel hotspot
+			}
+		}
+	}
+}

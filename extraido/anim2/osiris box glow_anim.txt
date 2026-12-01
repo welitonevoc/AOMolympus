@@ -1,0 +1,46 @@
+//==============================================================================
+// Osiris Birth Box Glow_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Heavenlight
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Birth Box Heaven Light
+      }
+   }
+}
+
+//==============================================================================
+define Glowfast
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Birth Box Glow Fast
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual Scenario E Great Box Glow Main
+			Connect ATTACHPOINT Heavenlight hotspot
+			Connect ATTACHPOINT Glowfast hotspot
+         }
+      }
+   }
+}
+

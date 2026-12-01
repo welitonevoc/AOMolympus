@@ -1,0 +1,162 @@
+//==============================================================================
+// cinematic hero cavalry_anim.txt
+//==============================================================================
+
+//==============================================================================
+//==============================================================================
+define Sword
+{
+   TechLogic Copper Weapons/Bronze Weapons/Iron Weapons
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Bastard
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Short
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Long
+      }
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual LP G Hero Cavalry_idleA
+            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual LP G Hero Cavalry_runA
+            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+
+				Tag FootstepLeft 0.0 true
+				Tag FootstepRight 0.5 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry N Cavalry_DeathA
+            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual LP G Hero Cavalry_idleA
+            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry N Cavalry_attackA
+            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            Length 2
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim WalkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Cavalry N Cavalry_attackA
+            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            Length 22
+
+				Tag FootstepLeft 0.0 true
+				Tag FootstepRight 0.5 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Cinematic
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         name HP_Hero_Dismount
+         version
+         {
+            Visual HP G Hero_Dismount
+            connect RightHand Sword hotspot
+         }
+      }
+   }
+}

@@ -1,0 +1,44 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Hero Egyptian">
+		<SoundType name="Select">
+			<SoundSet name="HeroEgyptianSelect"/>
+		</SoundType>
+		<SoundType name="Attack">
+			<SoundSet name="PlaceHolder"/>
+		</SoundType>
+		<SoundType name="Grunt">
+			<SoundSet name="MaleGrunt"/>
+		</SoundType>
+		<SoundType name="Hit">
+			<DamageTypeLogic>
+				<Choice name="Hack">
+					<SoundSet name="GenericFleshHitHack"/>
+				</Choice>
+				<Choice name="Slash">
+					<SoundSet name="GenericFleshHitSlash"/>
+				</Choice>
+				<Choice name="Pierce">
+					<SoundSet name="GenericFleshHitPierce"/>
+				</Choice>
+				<Choice name="Crush">
+					<SoundSet name="GenericFleshHitCrush"/>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name="Death">
+			<SoundSet name="GenericMilitaryDeath"/>
+		</SoundType>
+		<SoundType name="Creation">
+			<SoundSet name="GenericHeroCreation"/>
+		</SoundType>
+		<SoundType name="Move">
+			<SoundSet name="PlaceHolder"/>
+		</SoundType>
+		<SoundType name="Acknowledge">
+			<SoundSet name="HeroEgyptianAcknowledge"/>
+		</SoundType>
+		<SoundType name="GodPowerFailed">
+			<SoundSet name="GenericGodPowerFailed"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

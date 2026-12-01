@@ -1,0 +1,129 @@
+//==============================================================================
+// War Ship.txt
+//==============================================================================
+
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit75_Idle
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme_idle
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship_idle
+         }
+
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit75_Walk
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme_walk
+            Tag FootstepLeft 0.2 true
+            Tag FootstepRight 0.2 true
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship_walk
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim attack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit75_attack
+         }
+      }
+	   set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme_attack
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship_attack
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Naval E Kebenit75_death
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval G Trireme_death
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Naval N Longship_death
+         }
+      }
+   }
+}

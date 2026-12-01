@@ -1,0 +1,579 @@
+//==============================================================================
+// wonder_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+
+//==============================================================================
+define Light
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle Building SFX Outpost Light
+      }
+   }  
+}
+
+//==============================================================================
+define GenericSmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny
+      }
+   }  
+}
+
+//==============================================================================
+define smoketiny
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+define empower
+{
+   SetSelector
+   {
+      EmpowerLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualnone Jimmy
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualparticle SFX E Pharaoh Empower Large
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+define Stand
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building E Monument5 stand
+      }
+   }
+}
+
+//==============================================================================
+define ring
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX E Isis Monument Ring
+      }
+   }
+}
+
+//==============================================================================
+anim Build
+{
+   SetSelector
+   {
+		set hotspot
+		{
+			version
+			{
+			  Visual Building E Monument5
+				connect ATTACHPOINT ring hotspot
+				connect hotspot stand hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+		CinematicLogic
+		SetSelector
+		{
+			CivilizationLogic Isis/Ra/Set
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Isis
+						connect hotspot stand hotspot
+						connect hotspot empower hotspot
+						connect leftear GenericSmoke hotspot
+						connect leftfoot GenericSmoke hotspot
+						connect lefthand GenericSmoke hotspot
+						connect leftleg GenericSmoke hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 A
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 B
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Isis Construction
+						connect hotspot empower hotspot
+				  		connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Ra
+						connect hotspot stand hotspot
+						connect hotspot empower hotspot
+						connect leftear GenericSmoke hotspot
+						connect leftfoot GenericSmoke hotspot
+						connect lefthand GenericSmoke hotspot
+						connect leftleg GenericSmoke hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 A
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 B
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Ra Construction
+						connect hotspot empower hotspot
+				  		connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Set
+						connect hotspot stand hotspot
+						connect hotspot empower hotspot
+						connect leftear GenericSmoke hotspot
+						connect leftfoot GenericSmoke hotspot
+						connect lefthand GenericSmoke hotspot
+						connect leftleg GenericSmoke hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 A
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 B
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Set Construction
+						connect hotspot empower hotspot
+				  		connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+			}
+		}
+		SetSelector
+		{
+			CivilizationLogic Isis/Ra/Set
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Monument5 Isis_cinematic
+					connect hotspot stand hotspot
+					connect hotspot empower hotspot
+					connect leftear GenericSmoke hotspot
+					connect leftfoot GenericSmoke hotspot
+					connect lefthand GenericSmoke hotspot
+					connect leftleg GenericSmoke hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Monument5 Ra_cinematic
+					connect hotspot stand hotspot
+					connect hotspot empower hotspot
+					connect leftear GenericSmoke hotspot
+					connect leftfoot GenericSmoke hotspot
+					connect lefthand GenericSmoke hotspot
+					connect leftleg GenericSmoke hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Monument5 Set_cinematic
+					connect hotspot stand hotspot
+					connect hotspot empower hotspot
+					connect leftear GenericSmoke hotspot
+					connect leftfoot GenericSmoke hotspot
+					connect lefthand GenericSmoke hotspot
+					connect leftleg GenericSmoke hotspot
+				}
+			}
+		}			
+	}
+}
+
+//==============================================================================
+anim DEATH
+{
+   SetSelector
+   {
+		CinematicLogic
+		SetSelector
+		{
+			CivilizationLogic Isis/Ra/Set
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Isis_death
+						connect hotspot stand hotspot
+						connect hotspot empower hotspot
+						connect smoke0 dust hotspot
+						connect smoke1 dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 A
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 B
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Isis Construction
+						connect hotspot empower hotspot
+				  		connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Ra_death
+						connect hotspot stand hotspot
+						connect hotspot empower hotspot
+						connect smoke0 dust hotspot
+						connect smoke1 dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 A
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 B
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Isis Construction
+						connect hotspot empower hotspot
+				  		connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+			}
+			SetSelector
+			{
+				ConstructionLogic 0 33 66
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Set_death
+						connect hotspot stand hotspot
+						connect hotspot empower hotspot
+						connect smoke0 dust hotspot
+						connect smoke1 dust hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 A
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building Construction3x3 B
+						connect ATTACHPOINT empower hotspot
+						connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+				set hotspot
+				{
+					version
+					{
+						Visual Building E Monument5 Isis Construction
+						connect hotspot empower hotspot
+				  		connect attachpoint E_Long_Brick hotspot
+						connect face E_Long_Brick hotspot
+						connect chin E_Medium_Brick hotspot
+						connect leftfoot E_Medium_Brick hotspot
+						connect lefthand E_Small_Brick hotspot
+						connect leftleg E_Small_Brick hotspot
+					}
+				}
+			}
+		}
+		SetSelector
+		{
+			CivilizationLogic Isis/Ra/Set
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Monument5 Isis_cinematic
+					connect hotspot stand hotspot
+					connect hotspot empower hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Monument5 Ra_cinematic
+					connect hotspot stand hotspot
+					connect hotspot empower hotspot
+					connect leftear GenericSmoke hotspot
+					connect leftfoot GenericSmoke hotspot
+					connect lefthand GenericSmoke hotspot
+					connect leftleg GenericSmoke hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Building E Monument5 Set_cinematic
+					connect hotspot stand hotspot
+					connect hotspot empower hotspot
+					connect leftear GenericSmoke hotspot
+					connect leftfoot GenericSmoke hotspot
+					connect lefthand GenericSmoke hotspot
+					connect leftleg GenericSmoke hotspot
+				}
+			}
+		}			
+	}
+}

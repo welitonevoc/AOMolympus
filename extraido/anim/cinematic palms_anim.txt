@@ -1,0 +1,34 @@
+//==============================================================================
+// Cinematic Trees_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World E Palm C Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World E Palm F Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Oak D Cinematic
+			}
+		}
+	}	
+}

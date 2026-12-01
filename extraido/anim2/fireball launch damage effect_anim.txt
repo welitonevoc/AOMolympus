@@ -1,0 +1,62 @@
+//==============================================================================
+// Hero Birth_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define LargeDebris
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Volcano Debris large
+      }
+   }
+}
+
+//==============================================================================
+define SmallDebris
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Volcano Debris Small
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect hotspot smallDebris hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect hotspot largeDebris hotspot
+         }
+      }
+   }
+}

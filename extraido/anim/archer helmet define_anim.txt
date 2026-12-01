@@ -1,0 +1,35 @@
+2//==============================================================================
+define GreekHelmet
+{
+   TechLogic none/Medium Archers/Heavy Archers/Champion Archers
+   set hotspot
+   {
+      version
+      {
+         Visualnone jimmy
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments G Archer Helmet_01
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments G Archer Helmet_02
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments G Archer Helmet_03
+      }
+   }
+}
+
+//==============================================================================

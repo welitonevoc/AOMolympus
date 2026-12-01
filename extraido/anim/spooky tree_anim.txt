@@ -1,0 +1,67 @@
+//==============================================================================
+// spooky tree_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      VariationLogic
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual World Spooky Tree A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Spooky Stump
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual World Spooky Tree B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Spooky Stump
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual World Spooky Tree C
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Spooky Stump
+            }
+         }
+      }
+   }
+}

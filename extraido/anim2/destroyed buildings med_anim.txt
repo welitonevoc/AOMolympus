@@ -1,0 +1,81 @@
+//==============================================================================
+// Cinematic Pirate Ship_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Rubble
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building G Rubble4x4
+      }
+   }  
+}
+//==============================================================================
+define Rubble1
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building N Rubble4x4
+      }
+   }  
+}
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Building E Barracks 2 Destructed
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building G Barracks Destructed
+				connect righthand Rubble hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building G Armory Destructed
+				connect righthand Rubble hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building N Longhouse Destructed
+				connect righthand Rubble1 hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building N Armory Destructed
+				connect righthand Rubble1 hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building G Stable Destructed
+				connect righthand Rubble hotspot
+			}
+		}
+	}	
+}

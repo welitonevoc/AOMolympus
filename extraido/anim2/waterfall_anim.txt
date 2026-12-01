@@ -1,0 +1,58 @@
+//==============================================================================
+// waterfall_anim.txt
+//==============================================================================
+
+//==============================================================================
+
+
+define mistbottom
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Water Mist Large
+      }
+   }
+}
+
+define mistmiddle
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Water Mist Small
+      }
+   }
+}
+
+define misttop
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Water Mist Top
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Waterfall_idleA
+			Connect FACE mistbottom hotspot
+			Connect RIGHTLEG mistmiddle hotspot
+			Connect RIGHTTHIGH misttop hotspot
+         }
+      }
+   }
+}
+

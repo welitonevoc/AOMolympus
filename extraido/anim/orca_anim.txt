@@ -1,0 +1,267 @@
+//==============================================================================
+// Orca_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Spout
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca Spout
+      }
+   }
+}
+
+//==============================================================================
+define SpoutB
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca SpoutB
+      }
+   }
+}
+
+//==============================================================================
+define SpoutC
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca SpoutC
+      }
+   }
+}
+
+//==============================================================================
+define SpoutD
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle animal orca spoutD
+      }
+   }
+}
+
+//==============================================================================
+//==============================================================================
+define Wake
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca Wake
+      }
+   }
+}
+//==============================================================================
+define WakeB
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca WakeB
+      }
+   }
+}
+//==============================================================================
+define WakeC
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca WakeC
+      }
+   }
+}
+//==============================================================================
+define WakeD
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca WakeD
+      }
+   }
+}
+
+//==============================================================================
+//==============================================================================
+define Ring
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca Ring
+      }
+   }
+}
+//==============================================================================
+define RingB
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca RingB
+      }
+   }
+}
+//==============================================================================
+define RingC
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca RingC
+      }
+   }
+}
+//==============================================================================
+define RingD
+{
+   set hotspot
+   {
+      version
+      {
+			Visualparticle Animal Orca RingD
+      }
+   }
+}
+
+//==============================================================================
+define Bouy
+{
+   set hotspot
+   {
+      version
+      {
+			Visual World A Bouy
+      }
+   }
+}
+
+//==============================================================================
+define OrcaA
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual animal Orca_walkA
+				connect Topofhead Spout Hotspot
+				connect CHIN Wake Hotspot
+				connect CHIN Ring Hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+define OrcaTwo
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual animal Orca_walkB
+				connect Topofhead SpoutB Hotspot
+				connect CHIN WakeB Hotspot
+				connect CHIN RingB Hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+define OrcaC
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual animal Orca_walkC
+				connect Topofhead SpoutC Hotspot
+				connect CHIN WakeC Hotspot
+				connect CHIN RingC Hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+define OrcaD
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual animal Orca_walkD
+				connect Topofhead SpoutD Hotspot
+				connect CHIN WakeD Hotspot
+				connect CHIN RingD Hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+		WorkedOnLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal Orca_dummy
+					connect ATTACHPOINT OrcaA HOTSPOT
+					connect FACE OrcaTwo HOTSPOT
+					connect BACKCHEST OrcaC HOTSPOT
+					connect BACKABDOMEN OrcaD HOTSPOT
+				}
+			}
+		}
+		setSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual Animal Orca_dummy
+					connect ATTACHPOINT OrcaA HOTSPOT
+					connect FACE OrcaTwo HOTSPOT
+					connect BACKCHEST OrcaC HOTSPOT
+					connect BACKABDOMEN OrcaD HOTSPOT
+					connect ATTACHPOINT Bouy HOTSPOT
+				}
+			}
+		}
+   }
+}

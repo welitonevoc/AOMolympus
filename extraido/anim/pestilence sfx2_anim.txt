@@ -1,0 +1,45 @@
+//==============================================================================
+// Pestilence God Power SFX 1 Large Sized Buildings
+//==============================================================================
+
+//==============================================================================
+define flies
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Pestilence Flies Large
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Pestilence Smoke Large
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+			Connect ATTACHPOINT flies hotspot
+			Connect ATTACHPOINT smoke hotspot
+         }
+      }
+   }
+}
+

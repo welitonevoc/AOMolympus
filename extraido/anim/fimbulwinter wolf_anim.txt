@@ -1,0 +1,132 @@
+//==============================================================================
+// wolf_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim idle
+{
+   SetSelector none
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual Animal Wolf_idleA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Wolf_runA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Wolf_runA
+			length .4
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal wolf_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal wolf_attackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual Animal Wolf_BoredA
+         }
+		 version
+         {
+			Visual Animal Wolf_BoredB
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual Animal Wolf_DeathA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Flail
+{
+   SetSelector none
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual Animal Wolf_FlailA
+         }
+      }
+   }
+}

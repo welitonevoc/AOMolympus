@@ -1,0 +1,109 @@
+//==============================================================================
+// lava bubble_anim.xt
+//==============================================================================
+
+//==============================================================================
+define birthDust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle world A Volcano birth dust
+      }
+   }
+}
+
+//==============================================================================
+define LavaSpewlarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a lava Spew large
+      }
+   }
+}
+
+//==============================================================================
+define BiglavaVapor
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Volcano Fire
+      }
+   }  
+}
+
+//==============================================================================
+define LargeSmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Volcano Smoke
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual World X Volcano_idle
+				//Connect Smoke0 LavaSpewlarge hotspot
+				//Connect Smoke1 LavaSpewlarge hotspot
+				//Connect Smoke2 LavaSpewlarge hotspot
+				//Connect Hotspot LargeSmoke hotspot
+				//Connect HotSpot BiglavaVapor hotspot
+			}
+		}
+	}
+}
+
+
+//==============================================================================
+anim Birth
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual World X Volcano_idle
+				Connect HotSpot LavaSpewlarge hotspot
+				Connect HotSpot LargeSmoke hotspot
+				Connect HotSpot BirthDust hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual World X Volcano_idle
+				//Connect Hotspot LargeSmoke hotspot
+				//Connect HotSpot LavaSpewlarge hotspot
+				//Connect HotSpot BiglavaVapor hotspot
+				//Connect HotSpot BirthDust hotspot
+			}
+		}
+	}
+}

@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Reginleif">
+		<SoundType name ="Select">
+			<SoundSet name ="ReginleifSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<SoundSet name ="ReginleifGrunt"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Fire">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="ReginleifDie"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="HeroBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<TargetLogic>
+				<Choice name ="default">
+					<SoundSet name ="ReginleifAcknowledge"></SoundSet>
+				</Choice>
+				<Choice name ="enemy">
+					<SoundSet name ="ReginleifAttack"></SoundSet>
+				</Choice>
+			</TargetLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

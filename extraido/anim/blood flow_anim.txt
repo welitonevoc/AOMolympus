@@ -1,0 +1,32 @@
+//==============================================================================
+// blood flow_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define blood
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle sfx a blood flow large
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+          	Visualnone jimmy loves you baby
+			connect HOTSPOT blood hotspot
+         }
+      }
+   }
+}

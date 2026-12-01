@@ -1,0 +1,138 @@
+//==============================================================================
+// Greek Excavation_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Heavenlite
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario E Excavetion Heaven Light
+      }
+   }
+}
+
+//==============================================================================
+define ColumnA
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World E Column BrokenB
+      }
+   }  
+}
+
+//==============================================================================
+define ColumnB
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World E Column BrokenC
+      }
+   }  
+}
+
+//==============================================================================
+define ColumnC
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World E Column BrokenD
+      }
+   }  
+}
+
+//==============================================================================
+define ColumnD
+{
+   set hotspot
+   {
+      version
+      {
+         Visual World E Column BrokenA
+      }
+   }  
+}
+
+//==============================================================================
+define SwordGlow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Excavation Sword Glow
+      }
+   }  
+}
+
+//==============================================================================
+anim None
+{
+	SetSelector none 
+	{
+		ConstructionLogic 00 35 70 100
+
+		set hotspot
+		{
+			version
+			{
+				Visual World A Excavation 100
+				Connect FACE ColumnA hotspot
+				Connect CHIN ColumnB hotspot
+				Connect FOREHEAD ColumnC hotspot
+				Connect LEFTEAR ColumnD hotspot
+				Connect LEFTFOOT SwordGlow hotspot
+				Connect LEFTFOOT Heavenlite hotspot
+			}
+		}	
+		set hotspot
+		{
+			version
+			{
+				Visual World A Excavation 00
+				Connect FACE ColumnA hotspot
+				Connect CHIN ColumnB hotspot
+				Connect FOREHEAD ColumnC hotspot
+				Connect LEFTEAR ColumnD hotspot
+				Connect LEFTFOOT SwordGlow hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Excavation 35
+				Connect FACE ColumnA hotspot
+				Connect CHIN ColumnB hotspot
+				Connect FOREHEAD ColumnC hotspot
+				Connect LEFTEAR ColumnD hotspot
+				Connect LEFTFOOT SwordGlow hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Excavation 70
+				Connect FACE ColumnA hotspot
+				Connect CHIN ColumnB hotspot
+				Connect FOREHEAD ColumnC hotspot
+				Connect LEFTEAR ColumnD hotspot
+				Connect LEFTFOOT SwordGlow hotspot
+			}
+		}				
+	}
+}
+
+
+
+

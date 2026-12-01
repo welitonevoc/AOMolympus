@@ -1,0 +1,31 @@
+//==============================================================================
+// splash footprint_anim.xt
+//==============================================================================
+
+//==============================================================================
+define splash
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle sfx a unit water wake small
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+          	Visualnone jimmy loves you baby
+			connect HOTSPOT splash hotspot
+         }
+      }
+   }
+}

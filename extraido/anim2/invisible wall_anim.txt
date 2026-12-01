@@ -1,0 +1,34 @@
+//==============================================================================
+// invisible wall_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      EditorModeLogic
+      setSelector
+      {
+			set hotspot
+			{
+				version
+				{
+					VisualNone yousuck
+				}
+			}
+      }
+		setSelector
+      {
+			set hotspot
+			{
+				version
+				{
+               Visual Building Wall long
+				}
+			}
+      }
+   }
+}
+

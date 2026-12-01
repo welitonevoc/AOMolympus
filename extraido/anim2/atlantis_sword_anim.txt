@@ -1,0 +1,37 @@
+//==============================================================================
+define AtlantisSword
+{
+   SetSelector
+   {
+       
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Sword Standard
+         }
+      }         
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Sword Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Sword Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments X Sword Iron
+         }
+      }
+   }     
+}

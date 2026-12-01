@@ -1,0 +1,115 @@
+//==============================================================================
+// Camel_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Camel_IdleA
+         }
+         version
+         {
+            Visual Animal Camel_IdleB
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Camel_BoredA
+         }
+		 version
+         {
+            Visual Animal Camel_BoredB
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Camel_death
+         }
+      }
+      
+   }
+}
+
+
+//==============================================================================
+//anim Attack
+//{
+//   SetSelector none 
+//   {
+//      set hotspot
+//      {
+//         version
+//         {
+//            Visual Animal Camel_AttackA
+//            Tag Attack 0.4 true
+//            Tag GenericSound 0.4 true
+//         }
+//         version
+//         {
+//            Visual Animal Camel_AttackB
+//            Tag Attack 0.4 true
+//            Tag GenericSound 0.4 true
+//         }
+//      }
+//   }
+//}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Camel_Walk
+			tag FootstepLeft 0.10 true   
+			tag FootstepRight 0.35 true   
+			tag FootstepLeft 0.15 true   
+			tag FootstepRight 0.95 true	
+         }
+      }
+   }
+}
+
+//==============================================================================
+//anim Run
+//{
+//   SetSelector none 
+//   {
+//      set hotspot
+//      {
+//         version
+//         {
+//            Visual Animal Camel_Run
+//         }
+//      }
+//   }
+//}

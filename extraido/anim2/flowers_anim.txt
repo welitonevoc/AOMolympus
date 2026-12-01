@@ -1,0 +1,50 @@
+//==============================================================================
+// bush_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+			   Visual World A flowers A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			   Visual World A flowers B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			   Visual World A flowers C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			   Visual World A flowers D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			   Visual World A flowers E
+			}
+		}
+	}
+}
+
+

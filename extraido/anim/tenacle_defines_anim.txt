@@ -1,0 +1,28 @@
+//==============================================================================
+// Tenacle_defines_anim.txt
+
+//==============================================================================
+define TenacleA
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Naval N Kraken TenacleA
+      }
+   }
+}
+
+//==============================================================================
+Define billboardFace
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Billboardface
+			Connect TOPOFHEAD TenacleA hotspot
+      }
+   }
+}
+

@@ -1,0 +1,130 @@
+//==============================================================================
+//Mini Atlantis
+//==============================================================================
+
+//==============================================================================
+define waterbubbles
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Cinematic Atlantis Water Bubbles
+      }
+   }
+}
+
+//==============================================================================
+define watersplash
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Cinematic Atlantis Water Splash
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a atlantis smoke
+      }
+   }
+}
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a atlantis fire
+      }
+   }
+}
+
+//==============================================================================
+define fireB
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a atlantis fireB
+      }
+   }
+}
+
+//==============================================================================
+define wavewall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a atlantis wavewall
+      }
+   }
+}
+
+
+//==============================================================================
+anim idle
+{ 
+   SetSelector
+   {
+		set hotspot
+		{
+			version
+			{
+				Visual World A Atlantis
+				Connect SMOKE0 smoke hotspot
+				Connect SMOKE1 smoke hotspot
+				Connect SMOKE2 smoke hotspot
+				Connect SMOKE3 smoke hotspot
+				Connect SMOKE4 smoke hotspot
+				Connect LEFTFOOT fire hotspot
+				Connect LEFTHAND fireB hotspot
+				Connect LEFTEAR fireB hotspot
+				Connect LEFTTHIGH fireB hotspot
+				Connect LEFTLEG fireB hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Cinematic
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         name AtlantisSinking
+         version
+         {
+            Visual AtlantisSinking
+			Connect SMOKE0 smoke hotspot
+			Connect SMOKE1 smoke hotspot
+			Connect SMOKE2 smoke hotspot
+			Connect SMOKE3 smoke hotspot
+			Connect SMOKE4 smoke hotspot
+			Connect LEFTFOOT fire hotspot
+			Connect LEFTHAND fireB hotspot
+			Connect LEFTEAR fireB hotspot
+			Connect LEFTTHIGH fireB hotspot
+			Connect LEFTLEG fireB hotspot
+			Connect RIGHTLEG wavewall hotspot
+			Connect PElVIS waterbubbles hotspot
+			Connect PElVIS watersplash hotspot
+         }
+	  }	  
+   }
+}

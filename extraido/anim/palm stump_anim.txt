@@ -1,0 +1,33 @@
+//==============================================================================
+// palm stump_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+		VariationLogic
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World E Palm Stump
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot
+			{
+				version
+				{
+					Visual World E Palm StumpB
+				}
+			}
+		}
+   }
+}

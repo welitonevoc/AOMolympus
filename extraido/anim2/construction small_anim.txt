@@ -1,0 +1,37 @@
+//==============================================================================
+// construction small_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      SetSelector
+      {
+         VariationLogic
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Small A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Small B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction Small C
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,150 @@
+//==============================================================================
+// Settlement
+//==============================================================================
+
+import Civ_statue_defines_anim.txt
+
+//==============================================================================
+define empower
+{
+   SetSelector
+   {
+      EmpowerLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualnone Jimmy
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualparticle SFX E Pharaoh Empower Large
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+define Grass
+{
+	set hotspot
+	{
+		version
+		{
+		   Visual World A Grass a
+		}
+		version
+		{
+		   Visual World A Grass B
+		}
+		version
+		{
+		   Visual World A Grass C
+		}
+		version
+		{
+		   Visual World A Grass D
+		}
+		version
+		{
+		   Visual World A Grass E
+		}
+		version
+		{
+		   Visual World A Grass F
+		}
+		version
+		{
+		   Visual World A Grass G
+		}
+		version
+		{
+		   Visual World A Grass H
+		}
+	}  
+}
+//==============================================================================
+define GenericSmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny
+      }
+   }  
+}
+//==============================================================================
+define smoketiny
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+		UpgradeLogic 0 0.01 50
+		set hotspot
+		{
+			version
+			{
+				Visual Building Settlement
+            connect ATTACHPOINT empower hotspot
+            //connect NECK Statue HOTSPOT
+            //Connect attachpoint GenericSmoke hotspot
+		      //connect RIGHTFOREARM smoketiny hotspot
+			   connect RIGHTHAND Grass HOTSPOT
+			   connect RIGHTFOOT Grass HOTSPOT
+			   connect RIGHTEAR Grass HOTSPOT
+			   connect RIGHTLEG Grass HOTSPOT
+			   connect RIGHTSHOULDER Grass HOTSPOT
+			   connect RIGHTTHIGH Grass HOTSPOT
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				visual Building Settlement_Construction
+				connect ATTACHPOINT empower hotspot
+			   connect RIGHTHAND Grass HOTSPOT
+			   connect RIGHTFOOT Grass HOTSPOT
+			   connect RIGHTEAR Grass HOTSPOT
+			   connect RIGHTLEG Grass HOTSPOT
+			   connect RIGHTSHOULDER Grass HOTSPOT
+			   connect RIGHTTHIGH Grass HOTSPOT
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building Settlement_Construction
+				connect ATTACHPOINT empower hotspot
+			   connect RIGHTHAND Grass HOTSPOT
+			   connect RIGHTFOOT Grass HOTSPOT
+			   connect RIGHTEAR Grass HOTSPOT
+			   connect RIGHTLEG Grass HOTSPOT
+			   connect RIGHTSHOULDER Grass HOTSPOT
+			   connect RIGHTTHIGH Grass HOTSPOT
+			}
+		}
+	}
+}

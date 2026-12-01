@@ -1,0 +1,35 @@
+//==============================================================================
+// rock formation_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Rock Formation A
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Rock Formation B
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Rock Formation C
+         }
+      }
+   }
+}
+

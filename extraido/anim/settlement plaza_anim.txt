@@ -1,0 +1,84 @@
+//==============================================================================
+
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual World A Settlement Pedestal
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual World A Settlement Pedestal
+            }
+         }
+         
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual World A Settlement Pedestal
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual World A Settlement House Destruction
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual World A Settlement House Destruction
+            }
+         }
+         
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual World A Settlement House Destruction
+            }
+         }
+      }
+   }
+}

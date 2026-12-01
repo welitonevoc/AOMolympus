@@ -1,0 +1,7 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Rain Small">
+		<SoundType name="Exists">
+			<SoundSet name="Rain"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

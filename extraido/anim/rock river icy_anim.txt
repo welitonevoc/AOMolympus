@@ -1,0 +1,70 @@
+//==============================================================================
+// rock icy_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock F
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock G
+			}
+		}	
+		set hotspot
+		{
+			version
+			{
+				Visual World A Icyriverrock H
+			}
+		}		
+	}
+}
+

@@ -1,0 +1,49 @@
+//==============================================================================
+// Plenty_anim.txt
+//==============================================================================
+
+//==============================================================================
+define glow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G Plenty Glow
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+	  	set hotspot
+      {
+         version
+         {
+			Visual SFX G Plenty
+			Connect ATTACHPOINT glow hotspot
+         }
+      }
+   }
+}
+
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+			Visual SFX G Plenty
+         }
+      }
+   }
+}
+

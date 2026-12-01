@@ -1,0 +1,377 @@
+//==============================================================================
+// swordman_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Sword
+{
+   TechLogic none/Bronze Infantry Weapons/Iron Infantry Weapons
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Bastard
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Short
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Sword Long
+      }
+   }
+}
+
+//==============================================================================
+define Shield
+{
+   TechLogic none/Bronze Infantry Armor/Iron Infantry Armor
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Shield Buckler
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Shield Bronze
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Weapon Shield Tower
+      }
+   }
+}
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_IdleA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_IdleB
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_IdleC
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal G Infantry_IdleA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+//         version
+//         {
+//            Visual Normal G Infantry_IdleB
+//            connect RightHand Sword hotspot
+//           connect LeftForearm Shield hotspot
+//         }
+//         version
+//         {
+//            Visual Normal G Infantry_IdleC
+//            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+//         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal N Infantry_IdleA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+//         version
+//         {
+//            Visual Normal N Infantry_IdleB
+//            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+//         }
+//         version
+//         {
+//            Visual Normal N Infantry_IdleC
+//            connect RightHand Sword hotspot
+//            connect LeftForearm Shield hotspot
+//         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim run
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_RunA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_RunA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_RunA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_AttackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+         version
+         {
+            Visual Normal E Infantry_AttackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+         version
+         {
+            Visual Normal E Infantry_AttackC
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+           Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_AttackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+         version
+         {
+            Visual Normal E Infantry_AttackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+         version
+         {
+            Visual Normal E Infantry_AttackC
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_AttackA
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+         version
+         {
+            Visual Normal E Infantry_AttackB
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+         version
+         {
+            Visual Normal E Infantry_AttackC
+            Tag Attack 0.4 true
+            Tag GenericSound 0.4 true
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+            Length 2
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_DeathA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_DeathB
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_DeathC
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_DeathA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_DeathB
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_DeathC
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Normal E Infantry_DeathA
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_DeathB
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+         version
+         {
+            Visual Normal E Infantry_DeathC
+            connect RightHand Sword hotspot
+            connect LeftForearm Shield hotspot
+         }
+      }
+   }
+}
+
+

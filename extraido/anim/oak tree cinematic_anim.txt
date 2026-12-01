@@ -1,0 +1,200 @@
+//==============================================================================
+// oak cinematic tree_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling B
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic C
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling C
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic D
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling D
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic E
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling E
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic F
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling F
+            }
+         }
+	  }
+	  SetSelector
+     {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak cinematic G
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain G oak Falling G
+            }
+         }
+     }
+	  
+   }
+}
+
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain E Pine Fallen
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain G oak cinematic Falling B
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain G oak cinematic Falling C
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain G oak cinematic Falling D
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain G oak cinematic Falling E
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain G oak cinematic Falling F
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain G oak cinematic Falling G
+         }
+      }
+   }
+}

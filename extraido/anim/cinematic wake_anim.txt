@@ -1,0 +1,32 @@
+//==============================================================================
+// Cinematic Wake_anim.txt
+//==============================================================================
+
+//==============================================================================
+define wake
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle cinematic naval a boat walk
+      }
+   }
+}
+
+
+//==============================================================================
+anim idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual cinematic naval a boat wake
+				Connect ATTACHPOINT wake hotspot
+			}
+		}
+ 	}
+}

@@ -1,0 +1,36 @@
+//==============================================================================
+// kraken bits_anim.txt
+//==============================================================================
+
+
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Naval N Kraken_BitsA
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Naval N Kraken_BitsB
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Naval N Kraken_BitsC
+			}
+		}
+	}
+}

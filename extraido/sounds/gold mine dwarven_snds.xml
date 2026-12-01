@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Gold Mine Dwarven">
+		<SoundType name ="Exists">
+			<SoundSet name ="DwarvenMineExist"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

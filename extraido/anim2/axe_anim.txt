@@ -1,0 +1,94 @@
+//==============================================================================
+// axe_anim.txt
+//==============================================================================
+
+//==============================================================================
+define flame
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Flaming Axe
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      Techlogic none/Flaming Weapons
+      SetSelector
+      {
+         TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Standard
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Copper
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Bronze
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Iron
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Standard
+               connect Attachpoint Flame hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Copper
+               connect Attachpoint Flame hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Bronze
+               connect Attachpoint Flame hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Projectile N Axe Iron
+               connect Attachpoint Flame hotspot
+            }
+         }
+      }
+   }
+}
+

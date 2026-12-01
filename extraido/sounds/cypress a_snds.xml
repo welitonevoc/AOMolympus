@@ -1,0 +1,20 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Cypress A">
+		<SoundType name="Hit">
+			<DamageTypeLogic>
+				<Choice name="Hack">
+					<SoundSet name="TreeHit"/>
+				</Choice>
+				<Choice name="Slash">
+					<SoundSet name="TreeHit"/>
+				</Choice>
+				<Choice name="Pierce">
+					<SoundSet name="TreeHit"/>
+				</Choice>
+				<Choice name="Crush">
+					<SoundSet name="TreeHit"/>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

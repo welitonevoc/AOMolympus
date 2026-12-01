@@ -1,0 +1,91 @@
+//==============================================================================
+// Cinematic Pirate Ship_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a building smoke small
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building G Rubble5x5
+      }
+   }  
+}
+
+//==============================================================================
+define Rubble1
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building G Rubble4x4
+      }
+   }  
+}
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Building G Fortress Destructed
+				connect lefthand rubble1 hotspot
+				connect leftear rubble1 hotspot
+				connect leftleg rubble1 hotspot
+				connect leftthigh rubble1 hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building G Fortress CinDestructed
+				connect righthand Rubble1 hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Building G Wonder Destructed
+					connect topofhead rubble hotspot
+					connect leftfoot rubble hotspot
+					connect leftleg rubble hotspot
+					connect neck rubble hotspot
+					connect rightfoot rubble hotspot
+					connect righthand rubble hotspot
+					connect rightleg rubble hotspot
+					connect leftear smoke hotspot
+					connect lefthand smoke hotspot
+					connect neck smoke hotspot
+					connect rightear smoke hotspot
+					connect righthand smoke hotspot
+					connect smoke0 smoke hotspot
+					connect smoke1 smoke hotspot
+					connect smoke2 smoke hotspot
+					connect smoke3 smoke hotspot
+					connect smoke4 smoke hotspot
+					connect smoke5 smoke hotspot
+			}
+		}
+	}	
+}

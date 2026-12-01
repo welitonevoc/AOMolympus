@@ -1,0 +1,31 @@
+//==============================================================================
+// Skeleton_anim.txt
+//==============================================================================
+
+
+anim Idle
+{
+   SetSelector
+   {
+     set hotspot
+     {
+            version
+            {
+				Visual World A SkeletonA
+            }
+			version
+            {
+				Visual World A SkeletonB
+            }
+			version
+            {
+				Visual World A SkeletonC
+            }
+			version
+            {
+				Visual World A SkeletonD
+            }
+		}
+   }
+}
+

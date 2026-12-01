@@ -1,0 +1,55 @@
+//===========================================================================
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle scenario U hole explosion fire
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle scenario U hole explosion smoke
+      }
+   }
+}
+
+//==============================================================================
+define embers
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle scenario U hole explosion embers
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario U Hole Explosion
+			Connect ATTACHPOINT fire hotspot
+			Connect ATTACHPOINT smoke hotspot
+			Connect ATTACHPOINT embers hotspot
+         }
+      }
+   }
+}

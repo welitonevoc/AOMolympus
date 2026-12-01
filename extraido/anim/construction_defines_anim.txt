@@ -1,0 +1,143 @@
+//==============================================================================
+define FlagBarracks
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Flag Barracks
+      }
+   }  
+}
+
+//==============================================================================
+define FlagArcheryRange
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Flag Archery
+      }
+   }  
+}
+
+//==============================================================================
+define FlagStable
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Flag Stable
+      }
+   }  
+}
+
+//==============================================================================
+define G_Long_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction G Long Brick
+      }
+   }  
+}
+
+//==============================================================================
+define G_Medium_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction G Medium Brick
+      }
+   }  
+}
+
+//==============================================================================
+define G_Small_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction G Small Brick
+      }
+   }  
+}
+
+//==============================================================================
+define E_Long_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction E Long Brick
+      }
+   }  
+}
+
+//==============================================================================
+define E_Medium_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction E Medium Brick
+      }
+   }  
+}
+
+//==============================================================================
+define E_Small_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction E Small Brick
+      }
+   }  
+}
+
+//==============================================================================
+define N_Long_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction N Long Brick
+      }
+   }  
+}
+
+//==============================================================================
+define N_Medium_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction N Medium Brick
+      }
+   }  
+}
+
+//==============================================================================
+define N_Small_Brick
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction N Small Brick
+      }
+   }  
+}

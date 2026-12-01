@@ -1,0 +1,48 @@
+//==============================================================================
+// fountain_anim.txt
+//==============================================================================
+
+//==============================================================================
+define water
+{
+   set hotspot
+   {
+      version
+      {
+         Visual fountain_water
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Fountain A
+            connect AttachPoint water hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building G Fountain A
+            connect AttachPoint water hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building N Fountain A
+            connect AttachPoint water hotspot
+         }
+      }
+   }
+}

@@ -1,0 +1,48 @@
+//==============================================================================
+// Hero Birth_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Tremor
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a Tremor
+      }
+   }
+}
+
+
+//==============================================================================
+anim Birth
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+				connect hotspot Tremor hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone Jimmy
+				connect hotspot Tremor hotspot
+         }
+      }
+   }
+}

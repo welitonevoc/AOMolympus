@@ -1,0 +1,1537 @@
+//==============================================================================
+// Shield defines_anim.txt
+//==============================================================================
+
+//==============================================================================
+
+define LargeGreekShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Copper
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Copper
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Large Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+
+define GreekCavalryShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Cavalry/Heavy Cavalry/Champion Cavalry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+
+define GreekArcherShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Archers/Heavy Archers/Champion Archers
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Copper
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Bronze
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments G Shield Small Iron
+					ReplaceTexture Attachments G Shield Copper/Attachments G Shield Iron
+				}
+			}
+		}
+	}
+}
+
+
+//==============================================================================
+define LargeNorseShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Large Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+define NorseCavalryShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Cavalry/Heavy Cavalry/Champion Cavalry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+define NorseArcherShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Copper
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Bronze
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments N Shield Small Iron
+					ReplaceTexture Attachments N Shield Copper/Attachments N Shield Iron
+				}
+			}
+		}
+	}
+}
+
+
+
+//==============================================================================
+define EgyptianSlingerShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Slingers/Heavy Slingers/Champion Slingers
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+define EgyptianCamelryShield
+{
+	SetSelector
+	{
+		TechLogic none/Heavy Camelry/Champion Camelry
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+define EgyptianAxemanShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Axemen/Heavy Axemen/Champion Axemen
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+define EgyptianSpearmanShield
+{
+	SetSelector
+	{
+		TechLogic none/Medium Spearmen/Heavy Spearmen/Champion Spearmen
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Copper
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Large Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+		}
+	}
+}
+
+
+//==============================================================================
+define EgyptianChariotArcherShield
+{
+	SetSelector
+	{
+		TechLogic none/Heavy Chariots/Champion Chariots
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Bronze
+				}
+			}
+		}
+		SetSelector
+		{
+			TechLogic none/Copper shields/Bronze shields/Iron shields
+			set hotspot
+			{
+				version
+				{
+					visualnone Jimmy
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Copper
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Bronze
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					visual Attachments E Shield Small Iron
+					ReplaceTexture Attachments E Shield Copper/Attachments E Shield Iron
+				}
+			}
+		}
+	}
+}

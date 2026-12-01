@@ -1,0 +1,42 @@
+//==============================================================================
+// construction medium_anim.txt
+//==============================================================================
+
+//==============================================================================
+define wake
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A building rubble wake
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+         set hotspot
+         {
+            version
+            {
+               Visual Building Dock Rubble3x3
+					connect neck wake hotspot
+					connect smoke0 wake hotspot
+					connect smoke1 wake hotspot
+					connect smoke2 wake hotspot
+					connect smoke3 wake hotspot
+					connect smoke4 wake hotspot
+					connect smoke5 wake hotspot
+					connect smoke6 wake hotspot
+					connect smoke7 wake hotspot
+					connect smoke8 wake hotspot
+					connect smoke9 wake hotspot
+            }
+         }
+   }
+  
+}

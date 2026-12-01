@@ -1,0 +1,46 @@
+//==============================================================================
+// Implode Lighting Effect_anim.txt
+//==============================================================================
+
+//==============================================================================
+define lightingspark
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode lighting spark
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+  		set hotspot
+		{
+			version
+			{
+			VisualLightning sfx a implode lightning birth
+			}
+		}
+  		set hotspot
+		{
+			version
+			{
+			VisualLightning sfx a implode lightning
+			}
+		}
+  		set hotspot
+		{
+			version
+			{
+			VisualLightning sfx a implode lightning death
+			}
+		}
+	}
+}

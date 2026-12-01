@@ -1,0 +1,63 @@
+//==============================================================================
+// PR Monkey_anim.txt
+//==============================================================================
+
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual PR Monkey Chop Wood
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual PR Monkey Run Scared
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual PR Monkey Raft
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual PR Monkey Roasting Banana
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual PR Monkey Santa
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual PR Santa
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Special A Snowman
+			}
+		}
+	}	
+}

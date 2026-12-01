@@ -1,0 +1,102 @@
+//==============================================================================
+// Osiris Birth_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Light
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Birth Light
+      }
+   }
+}
+
+//==============================================================================
+define Lighttrail
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Birth Light Trail
+      }
+   }
+}
+
+//==============================================================================
+define Boxglow
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Birth Box Glow
+      }
+   }
+}
+
+//==============================================================================
+define Flash
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Birth Flash
+      }
+   }
+}
+
+//==============================================================================
+define Groundfire
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario E Osiris Ground Fire
+      }
+   }
+}
+
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Osiris Birth Main
+			Connect ATTACHPOINT Flash hotspot
+
+			Connect LEFTFOOT Light hotspot
+			Connect LEFTHAND Light hotspot
+			Connect RIGHTFOOT Light hotspot
+			Connect RIGHTHAND Light hotspot
+
+			Connect LEFTFOOT Lighttrail hotspot
+			Connect LEFTHAND Lighttrail hotspot
+			Connect RIGHTFOOT Lighttrail hotspot
+			Connect RIGHTHAND Lighttrail hotspot
+
+			Connect LEFTSHOULDER Boxglow hotspot
+			Connect LEFTLEG Boxglow hotspot
+			Connect RIGHTSHOULDER Boxglow hotspot
+			Connect RIGHTLEG Boxglow hotspot
+
+			Connect LEFTFOOT Groundfire hotspot
+			Connect LEFTHAND Groundfire hotspot
+			Connect RIGHTFOOT Groundfire hotspot
+			Connect RIGHTHAND Groundfire hotspot
+         }
+      }
+   }
+}
+

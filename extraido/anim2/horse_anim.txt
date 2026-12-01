@@ -1,0 +1,146 @@
+//==============================================================================
+// horse_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse A_idleA
+         }
+         version
+         {
+            Visual Animal Horse A_idleB
+         }
+         version
+         {
+            Visual Animal Horse A_idleC
+         }
+         version
+         {
+            Visual Animal Horse A_idleD
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse B_idleA
+         }
+         version
+         {
+            Visual Animal Horse B_idleB
+         }
+         version
+         {
+            Visual Animal Horse B_idleC
+         }
+         version
+         {
+            Visual Animal Horse B_idleD
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim walk
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse A_walkA
+         }
+         version
+         {
+            Visual Animal Horse A_walkB
+         }
+         version
+         {
+            Visual Animal Horse A_walkC
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse B_walkA
+         }
+         version
+         {
+            Visual Animal Horse B_walkB
+         }
+         version
+         {
+            Visual Animal Horse B_walkC
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim bored
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse A_boredA
+         }
+         version
+         {
+            Visual Animal Horse A_boredB
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse B_boredA
+         }
+         version
+         {
+            Visual Animal Horse B_boredB
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse A_deathA
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Animal Horse B_deathA
+         }
+      }
+   }
+}
+

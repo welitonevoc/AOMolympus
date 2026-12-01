@@ -1,0 +1,54 @@
+//===========================================================================
+//Skeleton Animals
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+		version
+			{
+			Visual Animal Skeleton A
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Animal Skeleton B
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Animal Skeleton C
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Animal Skeleton D
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Animal Skeleton E
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual Animal Skeleton F
+			}
+		}
+	}
+}

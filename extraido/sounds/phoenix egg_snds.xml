@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Phoenix Egg">
+		<SoundType name ="Death">
+			<SoundSet name ="FireGiantDeath"></SoundSet>
+		</SoundType>
+		<SoundType name ="Exists">
+			<SoundSet name ="FireGiantExist"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

@@ -1,0 +1,62 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Dwarf">
+		<SoundType name ="Select">
+			<SoundSet name ="DwarfSelect"></SoundSet>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<SoundSet name ="DwarfGrunt"></SoundSet>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<SoundSet name ="DwarfDie"></SoundSet>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="VillagerBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<TargetLogic>
+				<Choice name ="default">
+					<SoundSet name ="DwarfAcknowledge"></SoundSet>
+				</Choice>
+				<Choice name ="enemy">
+					<SoundSet name ="DwarfAttack"></SoundSet>
+				</Choice>
+				<Choice name ="Huntable">
+					<SoundSet name ="DwarfHunt"></SoundSet>
+				</Choice>
+				<Choice name ="Fish">
+					<SoundSet name ="DwarfFish"></SoundSet>
+				</Choice>
+				<Choice name ="Farm">
+					<SoundSet name ="DwarfFarm"></SoundSet>
+				</Choice>
+				<Choice name ="Berry Bush">
+					<SoundSet name ="DwarfForage"></SoundSet>
+				</Choice>
+				<Choice name ="Tree">
+					<SoundSet name ="DwarfLumberjack"></SoundSet>
+				</Choice>
+				<Choice name ="Gold">
+					<SoundSet name ="DwarfMine"></SoundSet>
+				</Choice>
+			</TargetLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

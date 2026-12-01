@@ -1,0 +1,7 @@
+<ProtoUnitSoundDef>
+	<ProtoUnit name="Wild">
+		<SoundType name="Creation">
+			<SoundSet name="Wild"/>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

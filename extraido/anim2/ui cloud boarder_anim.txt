@@ -1,0 +1,32 @@
+//===========================================================================
+
+//==============================================================================
+define clouds
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle UI clouds
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual UI cloud Boarder
+			Connect TOPOFHEAD clouds hotspot
+			Connect RIGHTHAND clouds hotspot
+			Connect LEFTHAND clouds hotspot
+			Connect FRONTCHEST clouds hotspot
+         }
+      }
+   }
+}

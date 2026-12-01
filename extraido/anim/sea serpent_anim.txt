@@ -1,0 +1,84 @@
+//==============================================================================
+// Sea Serpent_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Serpent_idleA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Serpent_walkA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Serpent_attackA
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+/*
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Serpent_attackA
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+         }
+      }
+   }
+}
+*/
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Serpent_deathA
+         }
+      }
+   }
+}

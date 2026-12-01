@@ -1,0 +1,79 @@
+//==============================================================================
+// torch_anim.txt
+//==============================================================================
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny
+      }
+   }
+}
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+//==============================================================================
+define firebowl
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny Bowl
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		set hotspot
+		{
+		version
+			{
+			Visual World E Torch Short
+			Connect TOPOFHEAD fire hotspot
+			Connect TOPOFHEAD firebowl hotspot
+			Connect TOPOFHEAD smoke hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual World G Torch Short
+            Connect TOPOFHEAD fire hotspot
+			Connect TOPOFHEAD firebowl hotspot
+			Connect TOPOFHEAD smoke hotspot
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+            Visual World N Torch Short
+            Connect TOPOFHEAD fire hotspot
+			Connect TOPOFHEAD firebowl hotspot
+			Connect TOPOFHEAD smoke hotspot
+			}
+		}
+	}
+}
+

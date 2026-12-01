@@ -1,0 +1,95 @@
+//==============================================================================
+// stable_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+import building_damage_defines_anim.txt
+
+//==============================================================================
+define empower
+{
+   SetSelector
+   {
+      EmpowerLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualnone Jimmy
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualparticle SFX E Pharaoh Empower Large
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+//---------------------------------Egyptian---------------------------------------//
+       //---------------------------Age 1--------------------------------//  
+SetSelector
+{
+   ConstructionLogic 0 33 66
+   set hotspot
+   {
+      version
+      {
+         Visual Building E Charioteria Age3
+         connect ATTACHPOINT empower hotspot
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction Medium A
+         connect ATTACHPOINT empower hotspot
+		   connect attachpoint E_Long_Brick hotspot
+		   connect face E_Long_Brick hotspot
+		   connect chin E_Medium_Brick hotspot
+		   connect leftfoot E_Medium_Brick hotspot
+		   connect lefthand E_Small_Brick hotspot
+		   connect leftleg E_Small_Brick hotspot
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction Medium B
+         connect ATTACHPOINT empower hotspot
+		   connect attachpoint E_Long_Brick hotspot
+		   connect face E_Long_Brick hotspot
+		   connect chin E_Medium_Brick hotspot
+		   connect leftfoot E_Medium_Brick hotspot
+		   connect lefthand E_Small_Brick hotspot
+		   connect leftleg E_Small_Brick hotspot
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Building Construction Medium B
+         connect ATTACHPOINT empower hotspot
+		   connect attachpoint E_Long_Brick hotspot
+		   connect face E_Long_Brick hotspot
+		   connect chin E_Medium_Brick hotspot
+		   connect leftfoot E_Medium_Brick hotspot
+		   connect lefthand E_Small_Brick hotspot
+		   connect leftleg E_Small_Brick hotspot
+      }
+   }
+}

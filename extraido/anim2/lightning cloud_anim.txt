@@ -1,0 +1,59 @@
+//==============================================================================
+// lightning cloud.txt
+//==============================================================================
+
+
+//==============================================================================
+define Rain
+{
+   set hotspot
+   {
+      version
+      {
+        Visualparticle VisualParticle SFX G Lightning Rain
+      }
+   }
+}
+
+//==============================================================================
+define Clouds
+{
+   set hotspot
+   {
+      version
+      {
+        Visualparticle sfx g lightning clouds
+      }
+   }
+}
+
+//==============================================================================
+define Cloudshadow
+{
+	set hotspot
+	{
+		version
+		{
+			Visualparticle sfx g lightning clouds shadow
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visualnone jimmy
+			Connect ATTACHPOINT Clouds hotspot
+			Connect ATTACHPOINT Cloudshadow hotspot
+			Connect ATTACHPOINT Rain hotspot
+         }
+      }
+   }
+}
+

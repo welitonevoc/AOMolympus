@@ -1,0 +1,42 @@
+
+define particleheal
+{
+   set hotspot
+   {
+      version
+      {
+		Visualparticle SFX A Enrage Glow Small
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+	  	set hotspot
+      {
+         version
+         {
+         visualnone jimmy
+			connect ATTACHPOINT particleheal HOTSPOT
+         }
+      }
+   }
+}
+
+anim Death
+{
+   SetSelector none 
+   {
+	  	set hotspot
+      {
+         version
+         {
+         visualnone jimmy
+			connect ATTACHPOINT particleheal HOTSPOT
+         }
+      }
+   }
+}

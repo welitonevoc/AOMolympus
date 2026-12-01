@@ -1,0 +1,211 @@
+//==============================================================================
+// dwarf_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Myth Dwarf
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Myth Dwarf_AttackA
+            Tag Attack 0.6 true
+            Tag GenericSound 0.6 true
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+         version
+         {
+            Visual Myth Dwarf_AttackB
+            Tag Attack 0.55 true
+            Tag GenericSound 0.55 true
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+         version
+         {
+            Visual Myth Dwarf_AttackC
+            Tag Attack 0.55 true
+            Tag GenericSound 0.55 true
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Myth Dwarf_DeathA
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+         version
+         {
+            Visual Myth Dwarf_DeathB
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Myth Dwarf_IdleA
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+         version
+         {
+            Visual Myth Dwarf_IdleB
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Myth Dwarf_RunA
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Myth Dwarf_WalkA
+            SetSelector RightHand
+            {
+               Set hotspot
+               {
+                  version
+                  {
+                     Visual Tool Hatchet
+                  }
+               }
+            }
+         }
+      }
+   }
+}

@@ -1,0 +1,104 @@
+//==============================================================================
+// Ice Block_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Evaporate
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX N Frost Ice Block Evaporate
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      SetSelector 
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual SFX N Frost Ice Block Small_idle
+            }
+         }
+      }
+      SetSelector 
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual SFX N Frost Ice Block Large_idle
+            }
+         }
+      }
+   }   
+}
+
+anim Birth
+{
+   SetSelector
+      {
+      VariationLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual SFX N Frost Ice Block Small_birth
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual SFX N Frost Ice Block Large_birth
+            }
+         }
+      }
+   }   
+}
+
+anim Death
+{
+   SetSelector
+   {
+      VariationLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual SFX N Frost Ice Block Small_death
+			   Connect ATTACHPOINT Evaporate hotspot
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+			Visual SFX N Frost Ice Block Large_death
+			Connect ATTACHPOINT Evaporate hotspot
+            }
+         }
+      }
+   }
+}

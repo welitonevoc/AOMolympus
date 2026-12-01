@@ -1,0 +1,48 @@
+//==============================================================================
+// Arrow Signal_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define Smoke
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario A Signal Arrow Smoke
+      }
+   }
+}
+
+//==============================================================================
+define Fire
+{
+   set hotspot
+   {
+      version
+      {
+       Visualparticle Scenario A Signal Arrow Fire
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario A Signal Arrows
+			Connect LEFTHAND Smoke hotspot
+			Connect LEFTHAND Fire hotspot
+			Connect RIGHTHAND Fire hotspot
+			Connect RIGHTHAND Smoke hotspot
+         }
+      }
+   }
+}
+

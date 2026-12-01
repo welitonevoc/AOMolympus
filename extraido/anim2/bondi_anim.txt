@@ -1,0 +1,626 @@
+//==============================================================================
+// Bondi_anim.txt
+//==============================================================================
+
+import Large_Norse_Shield_anim.txt
+import spear_defines_anim.txt
+
+//==============================================================================
+
+define Head
+{
+   SetSelector
+   {
+      TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi Head Standard
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi Head Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi Head Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi Head Iron
+         }
+      }
+   }
+}
+
+//==============================================================================
+
+define hammer
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Tool Hammer
+      }
+   }
+}
+
+//==============================================================================
+
+anim Bored
+{
+   SetSelector
+   {
+      TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi_boredA
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredB
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredC
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi_boredA
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredB
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredC
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi_boredA
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredB
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredC
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Infantry N Bondi_boredA
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredB
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+         version
+         {
+            Visual Infantry N Bondi_boredC
+            ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+            connect RightHand shield hotspot
+            connect LeftForearm LargeNorseShield hotspot
+            Connect TopOfHead Head hotspot
+            connect rightHand spear hotspot
+         }
+	   }
+	}
+}
+
+
+//==============================================================================
+
+anim Idle
+{
+      SetSelector
+      {
+         TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_IdleA
+               connect RightHand shield hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+               connect rightHand spear hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_IdleA
+               ReplaceTexture Infantry N Normal Standard/Infantry N Normal Copper
+               connect RightHand shield hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+               connect rightHand spear hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_IdleA
+               ReplaceTexture Infantry N Normal Standard/Infantry N Normal Bronze
+               connect RightHand shield hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+               connect rightHand spear hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_IdleA
+               ReplaceTexture Infantry N Normal Standard/Infantry N Normal Iron
+               connect RightHand shield hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+               connect rightHand spear hotspot
+	         }
+	      }
+	   }
+   }
+}
+
+//==============================================================================
+
+anim Build
+{
+      SetSelector
+      {
+         TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_BuildA
+               connect RightHand Hammer hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_BuildA
+               ReplaceTexture Infantry N Normal Standard/Infantry N Normal Copper
+               connect RightHand Hammer hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_BuildA
+               ReplaceTexture Infantry N Normal Standard/Infantry N Normal Bronze
+               connect RightHand Hammer hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Infantry N Bondi_BuildA
+               ReplaceTexture Infantry N Normal Standard/Infantry N Normal Iron
+               connect RightHand Hammer hotspot
+               connect LeftForearm LargeNorseShield hotspot
+               Connect TopOfHead Head hotspot
+	         }
+	      }
+	   }
+   }
+}
+
+//==============================================================================
+
+anim Walk
+{
+      SetSelector
+      {
+         TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+         set hotspot
+         {
+            version
+            {
+				Visual Infantry N Bondi_WalkA
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+				connect rightHand spear hotspot
+				Tag FootstepLeft 0.3 true
+				Tag FootstepRight 0.7 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+				Visual Infantry N Bondi_WalkA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+				connect rightHand spear hotspot
+				Tag FootstepLeft 0.3 true
+				Tag FootstepRight 0.7 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+				Visual Infantry N Bondi_WalkA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+				connect rightHand spear hotspot
+				Tag FootstepLeft 0.3 true
+				Tag FootstepRight 0.7 true
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+				Visual Infantry N Bondi_WalkA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+				connect rightHand spear hotspot
+				Tag FootstepLeft 0.3 true
+				Tag FootstepRight 0.7 true
+	         }
+	      }
+	   }
+   }
+}
+
+//==============================================================================
+
+anim Attack
+{
+   SetSelector
+   {
+      TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_AttackA
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+         version
+         {
+				Visual Infantry N Bondi_AttackB
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_AttackA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+         version
+         {
+				Visual Infantry N Bondi_AttackB
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_AttackA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+         version
+         {
+				Visual Infantry N Bondi_AttackB
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+         version
+         {
+				Visual Infantry N Bondi_AttackA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+         version
+         {
+				Visual Infantry N Bondi_AttackB
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+				Connect TopOfHead Head hotspot
+				Tag Attack 0.4 true
+				Tag GenericSound 0.4 true
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Length 2
+         }
+      }
+   }
+}
+
+//==============================================================================
+
+anim Death
+{
+   SetSelector
+   {
+      TechLogic none/Medium Infantry/Heavy Infantry/Champion Infantry
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_DeathA
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Connect TopOfHead Head hotspot
+         }
+         version
+         {
+				Visual Infantry N Bondi_DeathB
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				connect rightHand spear hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_DeathA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+         version
+         {
+				Visual Infantry N Bondi_DeathB
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_DeathA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+         version
+         {
+				Visual Infantry N Bondi_DeathB
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_DeathA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+         version
+         {
+				Visual Infantry N Bondi_DeathB
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+
+anim Flail
+{
+   SetSelector
+   {
+      TechLogic none/Copper Mail/Bronze Mail/Iron Mail
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_FlailA
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+				connect rightHand spear hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_FlailA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Copper
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_FlailA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Bronze
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Infantry N Bondi_FlailA
+				ReplaceTexture Infantry N Bondi Standard/Infantry N Bondi Iron
+				connect rightHand spear hotspot
+				connect RightHand shield hotspot
+				connect LeftForearm LargeNorseShield hotspot
+				Connect TopOfHead Head hotspot
+         }
+      }
+   }
+}

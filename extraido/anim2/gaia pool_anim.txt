@@ -1,0 +1,57 @@
+//==============================================================================
+// Well of Urd_anim.txt
+//==============================================================================
+
+define WellofUrdGlowA
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx n well of urd water glow
+      }
+   }
+}
+
+//==============================================================================
+define WellofUrdMistA
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx n well of urd water mist
+      }
+   }
+}
+
+//==============================================================================
+define Spray
+{
+   set hotspot
+   {
+      version
+      {
+			VisualParticle SFX A Healing Spring Waves
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual SFX X Gaia Pool
+				Connect LEFTFOOT WellofUrdGlowA hotspot
+				Connect LEFTEAR WellofUrdMistA hotspot
+				Connect LEFTEAR Spray hotspot
+			}
+		}
+	}
+}

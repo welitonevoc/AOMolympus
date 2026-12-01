@@ -1,0 +1,48 @@
+//==============================================================================
+// torch2_anim.txt
+//==============================================================================
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Fire Tiny
+      }
+   }
+}
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Generic Smoke Tiny
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Torch_idle
+            Connect ATTACHPOINT Fire hotspot
+			Connect ATTACHPOINT Smoke hotspot
+         }
+      }
+   }
+}
+
+
+
+    

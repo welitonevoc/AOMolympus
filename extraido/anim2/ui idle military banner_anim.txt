@@ -1,0 +1,111 @@
+//==============================================================================
+// UI Army Banner Plain_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse/Atlantean
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_Idle Military
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Egypt_Idle Military2
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Idle Military
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Idle Military2
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_Idle Military
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Norse_Idle Military
+					}
+				}
+			}
+		}
+      SetSelector
+		{
+			VariationLogic
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Idle Military
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+			SetSelector
+			{
+				set hotspot
+				{
+					version
+					{
+						Visual UI_Banner_Idle_Greek_Idle Military2
+						replaceTexture UI_Banners greek2/UI_Banners Atlantean2
+					}
+				}
+			}
+		}		
+   }
+}

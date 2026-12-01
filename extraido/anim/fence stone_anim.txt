@@ -1,0 +1,44 @@
+//==============================================================================
+// fence stone_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Stone Large
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Stone Medium
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Stone Small
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Fence Stone Tiny
+			}
+		}
+	}
+}
+
+
+    

@@ -1,0 +1,34 @@
+//==============================================================================
+// camp_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Camp
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Camp
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building N Mining Camp
+         }
+      }
+   }
+}

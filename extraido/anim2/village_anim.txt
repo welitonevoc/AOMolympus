@@ -1,0 +1,44 @@
+//==============================================================================
+// Village_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Building E House A
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Building E House A
+            }
+         }
+         
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visual Building E House A
+            }
+         }
+      }
+   }
+}

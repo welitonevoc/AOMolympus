@@ -1,0 +1,49 @@
+//==============================================================================
+// Perch_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define buoy
+{
+   set hotspot
+   {
+      version
+      {
+			Visual World A Bouy
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+		WorkedOnLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Animal Fish Perch_A
+			}
+			version
+			{
+				Visual Animal Fish Perch_B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual Animal Fish Perch_A
+				connect ATTACHPOINT buoy HOTSPOT
+			}
+			version
+			{
+				Visual Animal Fish Perch_B
+				connect ATTACHPOINT buoy HOTSPOT
+			}
+		}				
+   }
+}

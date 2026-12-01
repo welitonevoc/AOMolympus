@@ -1,0 +1,242 @@
+//==============================================================================
+define ZeusStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World G Zeus Stand
+		}
+	}
+}
+
+//==============================================================================
+define PoseidonStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World G Poseidon Stand
+		}
+	}
+}
+
+//==============================================================================
+define HadesStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World G Hades Stand
+		}
+	}
+}
+//==============================================================================
+define IsisStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World E Isis Stand
+		}
+	}
+}
+
+//==============================================================================
+define SetStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World E Set Stand
+		}
+	}
+}
+
+//==============================================================================
+define RaStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World E Ra Stand
+		}
+	}
+}
+//==============================================================================
+define LokiStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World N Loki Stand
+		}
+	}
+}
+
+//==============================================================================
+define OdinStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World N Odin Stand
+		}
+	}
+}
+
+//==============================================================================
+define ThorStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual World N Thor Stand
+		}
+	}
+}
+//==============================================================================
+define GaiaStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Gaia Base
+		}
+	}
+}
+
+//==============================================================================
+define OranosStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Oranos Base 
+		}
+	}
+}
+
+//==============================================================================
+define KronosStand
+{
+	set hotspot
+	{
+		version
+		{
+			Visual Statue X Kronos Base
+		}
+	}
+}
+//==============================================================================
+define Statue
+{
+   CivilizationLogic isis/ra/set/hades/poseidon/zeus/loki/odin/thor/Kronos/Gaia/Ouranos
+   Set Hotspot
+   {
+      version
+      {
+         Visual World E Statue Isis
+			connect hotspot IsisStand hotspot
+
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World E Statue Ra
+			connect hotspot RaStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World E Statue Set
+			connect hotspot SetStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World G Statue Hades
+			connect hotspot HadesStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World G Statue Poseidon
+			connect hotspot PoseidonStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World G Statue Zeus
+			connect hotspot ZeusStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World N Statue Loki
+			connect hotspot LokiStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World N Statue Odin
+			connect hotspot OdinStand hotspot
+      }
+   }
+   Set Hotspot
+   {
+      version
+      {
+         Visual World N Statue Thor
+			connect hotspot ThorStand hotspot
+      }
+   }
+	Set Hotspot
+   {
+      version
+      {
+         Visual Statue X Kronos
+			connect hotspot KronosStand hotspot
+      }
+   }
+	Set Hotspot
+   {
+      version
+      {
+         Visual Statue X Gaia
+			connect hotspot GaiaStand hotspot
+      }
+   }
+	Set Hotspot
+   {
+      version
+      {
+         Visual Statue X Oranos
+			connect hotspot OranosStand hotspot
+      }
+   }
+}

@@ -1,0 +1,63 @@
+//==============================================================================
+// bush_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Wheels
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Scenario E Great BoxCart_Wheel
+      }
+   }
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Great BoxCart_walkA
+				Connect Rightshoulder Wheels hotspot
+				Connect Leftshoulder Wheels hotspot
+				Connect Leftthigh Wheels hotspot
+				Connect Rightthigh Wheels hotspot
+					tag FootstepLeft 0.00 true   
+					tag FootstepRight 0.00 true
+					tag FootstepLeft 0.2 true   
+					tag FootstepRight 0.2 true
+					tag FootstepLeft 0.4 true   
+					tag FootstepRight 0.4 true
+					tag FootstepLeft 0.6 true   
+					tag FootstepRight 0.6 true
+					tag FootstepLeft 0.8 true   
+					tag FootstepRight 0.8 true 
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario E Great BoxCart_IdleA
+				Connect Rightshoulder Wheels hotspot
+				Connect Leftshoulder Wheels hotspot
+				Connect Leftthigh Wheels hotspot
+				Connect Rightthigh Wheels hotspot
+         }
+      }
+   }
+}

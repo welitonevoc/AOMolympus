@@ -1,0 +1,47 @@
+//==============================================================================
+// papyrus_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define WaterLillyRipple
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a WaterLillyRipple
+      }
+   }
+}
+
+//==============================================================================
+define PapyrusRipple
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a PapyrusRipple
+      }
+   }
+}
+
+//==============================================================================
+
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual World A Papyrus A
+			Connect LEFTFOOT PapyrusRipple hotspot
+			Connect LEFTHAND PapyrusRipple hotspot
+         }
+      }
+   }
+}

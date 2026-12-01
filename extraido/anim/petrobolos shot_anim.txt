@@ -1,0 +1,27 @@
+//==============================================================================
+// Catapult shot_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Siege G Petrobolos Projectile A
+         }
+         version
+         {
+            Visual Siege G Petrobolos Projectile B
+         }
+         version
+         {
+            Visual Siege G Petrobolos Projectile C
+         }
+		}
+	}
+}

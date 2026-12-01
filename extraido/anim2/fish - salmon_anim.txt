@@ -1,0 +1,50 @@
+//==============================================================================
+// Salmon_anim.txt
+//==============================================================================
+
+
+
+//==============================================================================
+define buoy
+{
+   set hotspot
+   {
+      version
+      {
+			Visual World A Bouy
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+      WorkedOnLogic
+      set hotspot
+      {
+         version
+         {
+				Visual Animal Fish Salmon_A
+         }
+         version
+         {
+				Visual Animal Fish Salmon_B
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				Visual Animal Fish Salmon_A
+				connect ATTACHPOINT buoy HOTSPOT
+         }
+         version
+         {
+				Visual Animal Fish Salmon_B
+				connect ATTACHPOINT buoy HOTSPOT
+         }
+      }
+   }
+}

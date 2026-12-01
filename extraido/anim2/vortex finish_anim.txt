@@ -1,0 +1,73 @@
+//==============================================================================
+// vortex_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define dustsmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex dust small
+      }
+   }
+}
+
+//==============================================================================
+define dustmedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex dust medium
+      }
+   }
+}
+
+//==============================================================================
+define dustlarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a vortex dust large
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visualnone test object
+				Connect ATTACHPOINT dustsmall hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone test object
+				Connect ATTACHPOINT dustmedium hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visualnone test object
+				Connect ATTACHPOINT dustlarge hotspot
+			}
+		}
+	}
+}

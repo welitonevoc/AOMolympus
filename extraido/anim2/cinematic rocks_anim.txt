@@ -1,0 +1,140 @@
+//==============================================================================
+// rock_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite A Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite B Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite C Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite D Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite E Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite F Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite G Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Granite H Cinematic
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Stone Blocks
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Stone Block
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock E
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock F
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock G
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A Underworld Rock H
+			}
+		}
+	}
+}
+

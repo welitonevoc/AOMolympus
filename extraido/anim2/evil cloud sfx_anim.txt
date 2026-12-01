@@ -1,0 +1,44 @@
+//==============================================================================
+// evil cloud_anim.txt
+//==============================================================================
+
+//==============================================================================
+define darksmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario U Hades Gate Evil Smoke
+      }
+   }
+}
+
+//==============================================================================
+define evilight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario U Hades Gate Evil Light
+      }
+   }
+}
+
+//==============================================================================
+anim idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual Scenario U Hades Gate Evil Cloud
+				Connect ATTACHPOINT darksmoke hotspot
+				Connect ATTACHPOINT evilight hotspot
+			}
+		}
+ 	}
+}

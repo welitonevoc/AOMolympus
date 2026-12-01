@@ -1,0 +1,636 @@
+//==============================================================================
+// dock_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+import building_damage_defines_anim.txt
+
+//==============================================================================
+define DustWater
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustB
+      }
+   }  
+}
+
+//==============================================================================
+define Wake
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building Wake
+      }
+   }  
+}
+
+//==============================================================================
+define empower
+{
+   SetSelector
+   {
+      EmpowerLogic
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualnone Jimmy
+            }
+         }
+      }
+      SetSelector
+      {
+         set hotspot
+         {
+            version
+            {
+               Visualparticle SFX E Pharaoh Empower Large
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX Smoke small
+      }
+   }
+}
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX Fire small
+         Connect ATTACHPOINT smoke hotspot
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Dock Age1
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Dock Age2
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Dock Age3
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/age 3/age 4
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G DockAge1
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G DockAge2
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G DockAge3
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Dock Age1
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Dock Age2
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Dock Age3
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Dock Age1_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Dock Age2_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building E Dock Age3_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+                  connect ATTACHPOINT empower hotspot
+               }
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/age 3/age 4
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G DockAge1_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G DockAge2_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building G DockAge3_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+      }
+      SetSelector
+      {
+         TechLogic none/age 2/age 3
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Dock Age1_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Dock Age2_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+         setSelector
+         {
+            ConstructionLogic 0 33 66
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N Dock Age3_Death
+							connect Neck Wake hotspot
+							connect Smoke0 DustWater hotspot
+							connect Smoke1 DustWater hotspot
+							connect Smoke2 DustWater hotspot
+							connect Smoke3 DustWater hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock A
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Dock B
+               }
+            }
+         }
+      }
+   }
+}

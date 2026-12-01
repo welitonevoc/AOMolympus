@@ -1,0 +1,35 @@
+//==============================================================================
+// stone mine_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      InventoryLogic 100 50 10
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain Stone Mine A
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain Stone Mine B
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain Stone Mine C
+         }
+      }
+   }
+}
+

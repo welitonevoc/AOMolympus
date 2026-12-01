@@ -1,0 +1,201 @@
+//==============================================================================
+// locust swarm_anim.txt
+//==============================================================================
+
+//==============================================================================
+define SwarmIdle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm Idle
+			}
+		}
+	}
+}
+
+//==============================================================================
+define SwarmIdleShadow
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm Idle Shadow
+			}
+		}
+	}
+}
+
+//==============================================================================
+define SwarmWalkShadow
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm Walk Shadow
+			}
+		}
+	}
+}
+
+//==============================================================================
+define SwarmWalk
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm Walk
+			}
+		}
+	}
+}
+
+//==============================================================================
+define SwarmAttack
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm Attack
+			}
+		}
+	}
+}
+
+//==============================================================================
+define SwarmAttackShadow
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm Attack Shadow
+			}
+		}
+	}
+}
+
+//==============================================================================
+define SwarmWalkAttack
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visualparticle SFX E Locust Swarm WalkAttack
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Birth
+{
+	SetSelector
+	{
+		set hotspot
+		{
+		version
+			{
+            Visual SFX E Locust Main
+				connect ATTACHPOINT SwarmIdle HOTSPOT
+				connect ATTACHPOINT SwarmIdleShadow HOTSPOT
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+		version
+			{
+            Visual SFX E Locust Main
+			   connect ATTACHPOINT SwarmIdle HOTSPOT
+			   connect ATTACHPOINT SwarmIdleShadow HOTSPOT
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Walk
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual SFX E Locust Main
+			   connect ATTACHPOINT SwarmWalk HOTSPOT
+			   connect ATTACHPOINT SwarmWalkShadow HOTSPOT
+         }
+      }
+   }
+}
+
+
+
+//==============================================================================
+anim Attack
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+            Visual SFX E Locust Main
+			   connect ATTACHPOINT SwarmAttack HOTSPOT
+			   connect ATTACHPOINT SwarmAttackShadow HOTSPOT
+            Tag Attack 0.1 true
+			   Tag GenericSound 0.1 true
+            length 2
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim WalkAttack
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+            Visual SFX E Locust Main
+			   connect ATTACHPOINT SwarmWalkAttack HOTSPOT
+			   connect ATTACHPOINT SwarmIdleShadow HOTSPOT
+            Tag Attack 0.1 true
+			   Tag GenericSound 0.1 true
+            length 2
+			}
+		}
+	}
+}

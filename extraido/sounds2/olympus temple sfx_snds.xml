@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+
+<protounitsounddef>
+	<protounit name ="Olympus Temple SFX">
+		<soundtype name ="Creation">
+			<soundset name ="OlympTempSFX"></soundset>
+		</soundtype>
+	</protounit>
+</protounitsounddef>

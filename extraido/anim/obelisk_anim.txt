@@ -1,0 +1,78 @@
+//==============================================================================
+// obelisk_anim.txt
+//==============================================================================
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+			Visual Building E ObeliskA
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual Building E ObeliskB
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual Building E ObeliskC
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+			Visual Building E ObeliskA_Death
+			connect hotspot Dust Hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual Building E ObeliskB_Death
+			connect hotspot Dust Hotspot
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+			Visual Building E ObeliskC_Death
+			connect hotspot Dust Hotspot
+			}
+		}
+	}
+}
+

@@ -1,0 +1,91 @@
+//==============================================================================
+// flag_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		CultureLogic Egyptian/Greek/Norse
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World E Flag Large
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Flag Medium
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World E Flag Small
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World G Flag Large
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Flag Medium
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World G Flag Small
+				}
+			}
+		}
+		SetSelector
+		{
+			VariationLogic
+			set hotspot
+			{
+				version
+				{
+					Visual World N Flag Large
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Flag Medium
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual World N Flag Small
+				}
+			}
+		}
+	}
+}
+
+
+

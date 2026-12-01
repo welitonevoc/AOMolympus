@@ -1,0 +1,163 @@
+//==============================================================================
+// house_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      setSelector
+      {
+		 ConstructionLogic 0 33 66
+         set hotspot
+         {
+			 VariationLogic
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building E House A
+				}
+			 }
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building E House B
+				}
+			 }
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building E House C
+				}
+			 }
+		 }
+	     set hotspot
+         {
+            version
+            {
+               Visual Building Construction small A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction small B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction small C
+            }
+         }
+      }
+      setSelector
+      {
+		 ConstructionLogic 0 33 66
+         set hotspot
+         {
+			 VariationLogic
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building G House A
+				}
+			 }
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building G House B
+				}
+			 }
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building G House C
+				}
+			 }
+		 }
+	     set hotspot
+         {
+            version
+            {
+               Visual Building Construction small A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction small B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction small C
+            }
+         }
+      }
+      setSelector
+      {
+		 ConstructionLogic 0 33 66
+         set hotspot
+		 {
+			 VariationLogic
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building N House A
+				}
+			 }
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building N House B
+				}
+			 }
+			 set hotspot
+			 {
+				version
+				{
+				   Visual Building N House C
+				}
+			 }
+		 }
+	     set hotspot
+         {
+            version
+            {
+               Visual Building Construction small A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction small B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Building Construction small C
+            }
+         }
+      }
+   }
+}

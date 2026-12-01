@@ -1,0 +1,68 @@
+<PlayLists>
+	<PlayList name = "Primary">
+		<MusicSet name="Egypt" culture="Egyptian">
+			<File volume="1.0" mood="normal">Music\Culture\N. D. Nile.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Culture\N. D. Nile.mp3</File>
+		</MusicSet>
+		<MusicSet name="Norse" culture="Norse">
+			<File volume="1.0" mood="normal">Music\Culture\Of Norse Not!.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Culture\Of Norse Not!.mp3</File>
+		</MusicSet>
+      <MusicSet name="Greek" culture="Greek">
+			<File volume="1.0" mood="normal">Music\Culture\Greek To Me.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Culture\Greek To Me.mp3</File>
+		</MusicSet>
+		<MusicSet name="EatYourPotatoes">
+			<File volume="1.0" mood="normal">Music\Standard\Eat Your Potatoes.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Eat Your Potatoes (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="ChocolateOutline">
+			<File volume="1.0" mood="normal">Music\Standard\Chocolate Outline.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Chocolate Outline (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="NeverMindtheSlacksandBashers">
+			<File volume="1.0" mood="normal">Music\Standard\Never Mind the Slacks and Bashers.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Never Mind the Slacks and Bashers (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="SutureSelf">
+			<File volume="1.0" mood="normal">Music\Standard\Suture Self.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Suture Self (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="FlavorCats">
+			<File volume="1.0" mood="normal">Music\Standard\Flavor Cats (In the Comfort Zone).mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Flavor Cats (In the Comfort Zone) (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="Slaysenflite">
+			<File volume="1.0" mood="normal">Music\Standard\(Fine Layers Of) Slaysenflite.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\(Fine Layers Of) Slaysenflite (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="HopingForRealBetterness">
+			<File volume="1.0" mood="normal">Music\Standard\Hoping For Real Betterness.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Hoping For Real Betterness (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="AdultSwim">
+			<File volume="1.0" mood="normal">Music\Standard\Adult Swim.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Adult Swim (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="TheBalladofAceLeBaron">
+			<File volume="1.0" mood="normal">Music\Standard\The Ballad of Ace LeBaron.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\The Ballad of Ace LeBaron (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="InaPileofItsOwnGood">
+			<File volume="1.0" mood="normal">Music\Standard\In a Pile of Its Own Good.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\In a Pile of Its Own Good (Mellow Mix).mp3</File>
+		</MusicSet>
+		<MusicSet name="BeholdtheGreatScienceFi">
+			<File volume="1.0" mood="normal">Music\Standard\Behold the Great Science Fi.mp3</File>
+			<File volume="1.0" mood="quiet">Music\Quiet\Behold the Great Science Fi (Mellow Mix).mp3</File>
+		</MusicSet>
+	</PlayList>
+	<PlayList name = "battle">
+		<File volume="1.0">Music\Fight\The Fire Brigade.mp3</File>
+		<File volume="1.0">Music\Fight\Li'l Drips.mp3</File>
+		<File volume="1.0">Music\Fight\Meatier Shower.mp3</File>
+		<File volume="1.0">Music\Fight\Oi, That Pops!!!.mp3</File>
+		<File volume="1.0">Music\Fight\Rot Loaf.mp3</File>
+		<File volume="1.0">Music\Fight\I wish I could Throw Shapes.mp3</File>	
+	</PlayList>
+</PlayLists>

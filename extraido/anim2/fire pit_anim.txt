@@ -1,0 +1,52 @@
+//==============================================================================
+// fire pit_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX Fire small
+         //Connect ATTACHPOINT smoke hotspot
+      }
+   }
+}
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+				 VisualParticle SFX Fire small
+//         Connect ATTACHPOINT smoke hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				VisualParticle VD SFX Fire small
+//         Connect ATTACHPOINT smoke hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+				VisualParticle VD SFX Fire small
+//         Connect ATTACHPOINT smoke hotspot
+         }
+      }
+   }
+}
+

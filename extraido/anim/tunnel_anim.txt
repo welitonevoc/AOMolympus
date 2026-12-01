@@ -1,0 +1,44 @@
+//==============================================================================
+// Underworld Passage_anim.txt
+//==============================================================================
+
+//==============================================================================
+define fire
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Underworld Passage Fire
+      }
+   }
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle World A Underworld Passage Smoke
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+		version
+			{
+			Visual World A Underworld Passage
+//			Connect ATTACHPOINT smoke hotspot
+			Connect ATTACHPOINT fire hotspot
+			}
+		}
+	}
+}

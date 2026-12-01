@@ -1,0 +1,115 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Villager Norse">
+		<SoundType name ="Select">
+			<VariationLogic>
+				<Choice name="0">
+					<SoundSet name ="VillagerNorseSelect"></SoundSet>
+				</Choice>
+				<Choice name="1">
+					<SoundSet name ="VillagerNorseFemaleSelect"></SoundSet>
+				</Choice>
+			</VariationLogic>
+		</SoundType>
+		<SoundType name ="Grunt">
+			<VariationLogic>
+				<Choice name="0">
+					<SoundSet name ="MaleGrunt"></SoundSet>
+				</Choice>
+				<Choice name="1">
+					<SoundSet name ="FemaleGrunt"></SoundSet>
+				</Choice>
+			</VariationLogic>
+		</SoundType>
+		<SoundType name ="Death">
+			<VariationLogic>
+				<Choice name="0">
+					<SoundSet name ="MaleDeath"></SoundSet>
+				</Choice>
+				<Choice name="1">
+					<SoundSet name ="FemaleDeath"></SoundSet>
+				</Choice>
+			</VariationLogic>
+		</SoundType>
+		<SoundType name ="Hit">
+			<DamageTypeLogic>
+				<Choice name ="Hack">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Slash">
+					<SoundSet name ="HackFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Pierce">
+					<SoundSet name ="PierceFlesh"></SoundSet>
+				</Choice>
+				<Choice name ="Crush">
+					<SoundSet name ="CrushFlesh"></SoundSet>
+				</Choice>
+			</DamageTypeLogic>
+		</SoundType>
+		<SoundType name ="Creation">
+			<SoundSet name ="VillagerBirth"></SoundSet>
+		</SoundType>
+		<SoundType name ="Acknowledge">
+			<VariationLogic>
+				<Choice name="0">
+					<TargetLogic>
+						<Choice name ="default">
+							<SoundSet name ="VillagerNorseAcknowledge"></SoundSet>
+						</Choice>
+						<Choice name ="enemy">
+							<SoundSet name ="VillagerNorseAttack"></SoundSet>
+						</Choice>
+						<Choice name ="Berry Bush">
+							<SoundSet name ="VillagerNorseForage"></SoundSet>
+						</Choice>
+						<Choice name ="Farm">
+							<SoundSet name ="VillagerNorseFarm"></SoundSet>
+						</Choice>
+						<Choice name ="Tree">
+							<SoundSet name ="VillagerNorseLumberjack"></SoundSet>
+						</Choice>
+							<Choice name ="Gold">
+						<SoundSet name ="VillagerNorseMine"></SoundSet>
+						</Choice>
+						<Choice name ="Fish">
+							<SoundSet name ="VillagerNorseFish"></SoundSet>
+						</Choice>
+						<Choice name ="Huntable">
+							<SoundSet name ="VillagerNorseHunt"></SoundSet>
+						</Choice>
+					</TargetLogic>
+				</Choice>
+				<Choice name="1">
+					<TargetLogic>
+						<Choice name ="default">
+							<SoundSet name ="VillagerNorseFemaleAcknowledge"></SoundSet>
+						</Choice>
+						<Choice name ="enemy">
+							<SoundSet name ="VillagerNorseFemaleAttack"></SoundSet>
+						</Choice>
+						<Choice name ="Berry Bush">
+							<SoundSet name ="VillagerNorseFemaleForage"></SoundSet>
+						</Choice>
+						<Choice name ="Farm">
+							<SoundSet name ="VillagerNorseFemaleFarm"></SoundSet>
+						</Choice>
+							<Choice name ="Tree">
+						<SoundSet name ="VillagerNorseFemaleLumberjack"></SoundSet>
+						</Choice>
+						<Choice name ="Gold">
+							<SoundSet name ="VillagerNorseFemaleMine"></SoundSet>
+						</Choice>
+						<Choice name ="Fish">
+							<SoundSet name ="VillagerNorseFemaleFish"></SoundSet>
+						</Choice>
+						<Choice name ="Huntable">
+							<SoundSet name ="VillagerNorseFemaleHunt"></SoundSet>
+						</Choice>
+					</TargetLogic>
+				</Choice>
+  			</VariationLogic>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

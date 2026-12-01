@@ -1,0 +1,174 @@
+//==============================================================================
+// dwarven forge_anim.txt
+//==============================================================================
+
+import Construction_defines_anim.txt
+
+//==============================================================================
+define Dust
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Building DustA
+      }
+   }  
+}
+
+//==============================================================================
+define Pump
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Building N ThorArmoryPump
+      }
+   }  
+}
+//==============================================================================
+define lava
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario A Dwarven Forge Lava
+      }
+   }  
+}
+
+//==============================================================================
+define smoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Building N ThorArmorySteam
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      ConstructionLogic 0 33 66
+      set hotspot
+      {
+         version
+         {
+            Visual Building N ThorArmory
+					connect Neck Pump hotspot
+					connect face Lava hotspot
+					connect leftleg smoke hotspot
+					connect rightleg smoke hotspot
+         }
+      }
+	        set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Medium A
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Medium B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N ThorArmory Construction
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector
+   {
+      ConstructionLogic 0 33 66
+      set hotspot
+      {
+         version
+         {
+            Visual Building N ThorArmory_Death
+				connect Neck Pump hotspot
+				connect Smoke0 Dust hotspot
+				connect Smoke1 Dust hotspot
+				connect Smoke2 Dust hotspot
+				connect Smoke3 Dust hotspot
+         }
+      }
+	        set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Medium A
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building Construction Medium B
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+               }
+            }
+            set hotspot
+            {
+               version
+               {
+                  Visual Building N ThorArmory Construction
+		            connect attachpoint N_Long_Brick hotspot
+		            connect face N_Long_Brick hotspot
+		            connect chin N_Medium_Brick hotspot
+		            connect leftfoot N_Medium_Brick hotspot
+		            connect lefthand N_Small_Brick hotspot
+		            connect leftleg N_Small_Brick hotspot
+         }
+      }
+   }
+}
+
+

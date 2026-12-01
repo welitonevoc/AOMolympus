@@ -1,0 +1,34 @@
+//==============================================================================
+// internal mine_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      CultureLogic Egyptian/Greek/Norse
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Internal Mine
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Internal Mine
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Building E Internal Mine
+         }
+      }
+   }
+}

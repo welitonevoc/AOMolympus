@@ -1,0 +1,200 @@
+//==============================================================================
+// pine cinematic_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+      SetSelector
+      {
+         DamageLogic 0 90
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic A
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N Pine cinematic Falling A
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic B
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen B
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic C
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen C
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic D
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen D
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic E
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen E
+            }
+         }
+      }
+      SetSelector
+      {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic F
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen F
+            }
+         }
+	  }
+	  SetSelector
+     {
+         DamageLogic 0 99
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain N pine cinematic G
+            }
+         }
+         set hotspot
+         {
+            version
+            {
+               Visual Terrain E Palm Fallen G
+            }
+         }
+     }
+	  
+   }
+}
+
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling A
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling B
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling C
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling D
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling E
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling F
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Terrain N pine cinematic Falling G
+         }
+      }
+   }
+}

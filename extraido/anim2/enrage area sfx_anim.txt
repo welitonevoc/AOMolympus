@@ -1,0 +1,28 @@
+
+define particleheal
+{
+   set hotspot
+   {
+      version
+      {
+		Visualparticle SFX A Enrage Area
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+	  	set hotspot
+      {
+         version
+         {
+         visualnone jimmy
+			connect ATTACHPOINT particleheal HOTSPOT
+         }
+      }
+   }
+}
+

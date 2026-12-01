@@ -1,0 +1,177 @@
+//==============================================================================
+// Implode Sphere Effect_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define cloudssmall
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode clouds small
+      }
+   }
+}
+
+//==============================================================================
+define cloudsmedium
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode clouds medium
+      }
+   }
+}
+
+//==============================================================================
+define cloudslarge
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode clouds large
+      }
+   }
+}
+
+//==============================================================================
+define lightrays
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode light rays
+      }
+   }
+}
+
+//==============================================================================
+define ring
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode ring
+      }
+   }
+}
+
+//==============================================================================
+define arealightning
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode area lightning
+      }
+   }
+}
+
+//==============================================================================
+define spherebirth
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode spherebirth
+      }
+   }
+}
+
+//==============================================================================
+define deathflair
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode death flair
+      }
+   }
+}
+
+//==============================================================================
+define dustdebris
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle sfx a implode dust
+      }
+   }
+}
+
+//==============================================================================
+anim Birth
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				VisualLightning sfx a implode lightning birth
+				Connect ATTACHPOINT lightrays hotspot
+				Connect ATTACHPOINT spherebirth hotspot
+				Connect ATTACHPOINT dustdebris hotspot
+
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Implode Main
+				Connect ATTACHPOINT lightrays hotspot
+				Connect ATTACHPOINT ring hotspot
+				Connect ATTACHPOINT arealightning hotspot
+				Connect SMOKE0 cloudslarge hotspot
+				Connect SMOKE1 cloudslarge hotspot
+				Connect SMOKE2 cloudsmedium hotspot
+				Connect SMOKE3 cloudsmedium hotspot
+				Connect SMOKE4 cloudsmedium hotspot
+				Connect SMOKE5 cloudssmall hotspot
+				Connect SMOKE6 cloudssmall hotspot
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual sfx a implode blast
+				Connect ATTACHPOINT deathflair hotspot
+			}
+		}
+	}
+}
+
+
+
+
+

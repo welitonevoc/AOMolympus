@@ -1,0 +1,122 @@
+//==============================================================================
+// Apep_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_idleA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_attackA
+            Tag Attack 0.6 true
+		Tag GenericSound 0.35 true
+         }
+      }
+   }
+}
+
+//==============================================================================
+/*
+anim walkAttack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_attackA
+            Tag Attack 0.6 true
+		Tag GenericSound 0.60 true
+         }
+      }
+   }
+}
+*/
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_deathA
+//         }
+//         version
+//         {
+//            Visual Special E Apep_deathB
+//
+//         }
+//         version
+//         {
+//            Visual Special E Apep_deathC
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Run
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_walkA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim bored
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_boredA
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Special E Apep_walkA
+         }
+      }
+   }
+}

@@ -1,0 +1,64 @@
+//==============================================================================
+// fire pit_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Menu Flare_idle
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Attack
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Menu Flare_attack
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Birth
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Menu Flare_birth
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim death
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Menu Flare_death
+         }
+      }
+   }
+}

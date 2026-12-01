@@ -1,0 +1,49 @@
+//==============================================================================
+// rock_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector none
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A SandStone A
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A SandStone B
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A SandStone C
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A SandStone D
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World A SandStone E
+			}
+		}
+	}
+}
+

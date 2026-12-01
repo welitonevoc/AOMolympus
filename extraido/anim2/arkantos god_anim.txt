@@ -1,0 +1,626 @@
+//==============================================================================
+// arkantos god_anim.txt
+//==============================================================================
+
+//==============================================================================
+define heavenlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos Heaven Light
+      }
+   }
+}
+
+//==============================================================================
+define Streak
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos Birth Streak
+      }
+   }
+}
+
+//==============================================================================
+define godglow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos god glow
+      }
+   }
+}
+
+//==============================================================================
+define godlight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX X Arkantos god light
+      }
+   }
+}
+
+//==============================================================================
+define Sphere
+{
+   set hotspot
+   {
+      version
+      {
+         Visual SFX X Arkantos Birth Spiral        
+      }
+   }
+}
+
+//==============================================================================
+define AtlanteanBirthSFX
+{
+   set hotspot
+   {
+      version
+      {
+         VisualParticle SFX X Myth Unit Birth Effect
+      }
+   }
+}
+
+//==============================================================================
+define SunLight
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A God Power Summon Sunlight
+      }
+   }
+}
+
+//==============================================================================
+define GroundGlow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A God Power Summon GroundGlow
+      }
+   }
+}
+
+//==============================================================================
+define heroglow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G Arkantos Glow
+      }
+   }
+}
+
+//==============================================================================
+define arkantosflash
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G Arkantos Flash
+      }
+   }
+}
+
+//==============================================================================
+define specialattack
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX G Arkantos Whirlwind
+      }
+   }
+}
+
+
+//==============================================================================
+define soul
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul
+      }
+   }
+}
+
+//==============================================================================
+define soulaurora
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul Aurora
+      }
+   }
+}
+
+//==============================================================================
+define soulbirth
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle SFX A Hero Soul Birth
+      }
+   }
+}
+
+//==============================================================================
+anim Birth
+{
+   SetSelector
+   {
+      CinematicLogic
+		SetSelector
+		{
+			set hotspot 
+			{
+				version
+				{
+					Visual arkgodlp_x05entrance
+					Connect hotspot Streak hotspot			
+					Connect hotspot heavenLight hotspot
+					Connect hotspot godglow hotspot
+					Connect hotspot godlight hotspot
+				}
+			}
+		}
+		SetSelector
+		{
+			set hotspot 
+			{
+				version
+				{
+					Visual arkgod_x05entrance
+					Connect hotspot Streak hotspot			
+					Connect hotspot heavenLight hotspot
+					Connect hotspot godglow hotspot
+					Connect hotspot godlight hotspot
+				}
+			}
+		}
+	}
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      CinematicLogic
+		SetSelector 
+		{
+			ContainLogic
+   		set hotspot 
+   		{
+				version
+				{
+					Visual Scenario A Arkantos Man_idleA
+					ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+					Connect FRONTABDOMEN heroglow hotspot
+					Connect FRONTABDOMEN arkantosflash hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Scenario A Arkantos Man_carryIdleA
+					ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+					Connect FRONTABDOMEN heroglow hotspot
+					Connect FRONTABDOMEN arkantosflash hotspot
+				}
+			}
+		}
+		SetSelector 
+		{
+			set hotspot
+			{
+				version
+				{
+					VisualGranny ArkGod_idleA
+				}
+			}
+   	}
+   }
+}
+
+//==============================================================================
+anim Bored
+{
+   SetSelector
+   {
+      CinematicLogic
+		SetSelector 
+		{
+			ContainLogic
+   		set hotspot 
+   		{
+				version
+				{
+					Visual Scenario A Arkantos Man_boredA
+					ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+					Connect FRONTABDOMEN heroglow hotspot
+					Connect FRONTABDOMEN arkantosflash hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Scenario A Arkantos Man_carryboredA
+					ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+					Connect FRONTABDOMEN heroglow hotspot
+					Connect FRONTABDOMEN arkantosflash hotspot
+				}
+			}
+		}
+		SetSelector 
+		{
+			set hotspot
+			{
+				version
+				{
+					VisualGranny ArkGod_idleA
+				}
+			}
+   	}
+   }
+}
+
+//==============================================================================
+anim attack
+{
+	SetSelector
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual Scenario A Arkantos Man_AttackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+            tag Attack 0.50 true   
+            tag GenericSound 0.40 true   
+//-- end auto generated section
+				ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+				Connect FRONTABDOMEN heroglow hotspot
+				Connect FRONTABDOMEN arkantosflash hotspot
+			}
+		}
+	}
+}
+
+
+//==============================================================================
+anim death
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+				Visual Scenario A Arkantos Man_deathA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+            tag SpecificSoundSet 0.00 false AHeroHasFallen  checkOwner
+//-- end auto generated section
+				ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+				connect ATTACHPOINT soul hotspot
+				connect ATTACHPOINT soulaurora hotspot
+				connect ATTACHPOINT heavenlight hotspot
+				connect ATTACHPOINT soulbirth hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Recover
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario A Arkantos Man_recoverA
+				ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+				Connect FRONTABDOMEN heroglow hotspot
+				connect hotspot sunlight hotspot
+				connect hotspot groundglow hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Walk
+{
+   SetSelector
+   {
+      CinematicLogic
+		SetSelector 
+		{
+			ContainLogic
+   		set hotspot 
+   		{
+				version
+				{
+					Visual Scenario A Arkantos Man_WalkA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag FootstepLeft 0.30 true   
+               tag FootstepRight 0.80 true   
+//-- end auto generated section
+					ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+					Connect FRONTABDOMEN heroglow hotspot
+					Connect FRONTABDOMEN arkantosflash hotspot
+				}
+			}
+			set hotspot
+			{
+				version
+				{
+					Visual Scenario A Arkantos Man_carryA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag FootstepLeft 0.30 true   
+               tag FootstepRight 0.80 true   
+//-- end auto generated section
+					ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+					Connect FRONTABDOMEN heroglow hotspot
+					Connect FRONTABDOMEN arkantosflash hotspot
+				}
+			}
+		}
+		SetSelector 
+		{
+			set hotspot
+			{
+				version
+				{
+					VisualGranny ArkGod_walkA
+				}
+			}
+   	}
+   }
+}
+
+//==============================================================================
+anim Flail
+{
+   SetSelector 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario A Arkantos Man_FlailA
+				ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+				Connect FRONTABDOMEN heroglow hotspot
+				Connect FRONTABDOMEN arkantosflash hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Gore
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+				Visual Scenario A Arkantos Man_SpecialAttackA
+//-- auto generated by the bang animation tool
+//-- do not hand edit these values
+               tag Attack 0.57 true   
+               tag GenericSound 0.60 true   
+               tag SpecificSoundSet 0.52 false SwordSwing checkVisible 
+               tag SpecificSoundSet 0.00 false LightningStrike checkVisible 
+//-- end auto generated section
+				ReplaceTexture scenario g arkantos man map/scenario g arkantos god map
+				Connect FRONTABDOMEN heroglow hotspot
+				Connect FRONTABDOMEN arkantosflash hotspot
+				Connect FRONTABDOMEN specialattack hotspot
+         }
+      }
+   }
+}
+
+//==============================================================================
+anim Cinematic
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         name arkgod_x05TheAtlanteans
+         version
+         {
+            VisualGranny arkgod_x05TheAtlanteans
+         }
+      }
+		set hotspot
+      {
+         name arkgod_x05QueenAmanra
+         version
+         {
+            VisualGranny arkgod_x05QueenAmanra
+         }
+      }
+		set hotspot
+      {
+         name arkgod_x05NotInGreece
+         version
+         {
+            VisualGranny arkgod_x05NotInGreece
+         }
+      }
+		set hotspot
+      {
+         name arkgod_x05cometowarnyou
+         version
+         {
+            VisualGranny arkgod_x05cometowarnyou
+         }
+      }
+		set hotspot
+      {
+         name arkgod_x05entrance
+         version
+         {
+				Visual arkgod_x05entrance
+				Connect hotspot Streak hotspot			
+				Connect hotspot heavenLight hotspot
+				Connect hotspot godglow hotspot
+				Connect hotspot godlight hotspot
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x05gotogreece
+         version
+         {
+            VisualGranny arkGod_x05gotogreece
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x05heisbeing
+         version
+         {
+            VisualGranny arkGod_x05heisbeing
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x05leadbymyson
+         version
+         {
+            VisualGranny arkGod_x05leadbymyson
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x10onlyyoucan
+         version
+         {
+            VisualGranny arkGod_x10onlyyoucan
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x10youhavedone
+         version
+         {
+            VisualGranny arkGod_x10youhavedone
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x10youmustdestroy
+         version
+         {
+            VisualGranny arkGod_x10youmustdestroy
+         }
+      }
+		set hotspot
+      {
+         name arkgod_x07thereareother
+         version
+         {
+            VisualGranny arkgod_x07thereareother
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x07kastortheplace
+         version
+         {
+            VisualGranny arkGod_x07kastortheplace
+         }
+      }
+		set hotspot
+      {
+         name arkgod_x07donotdwell
+         version
+         {
+            VisualGranny arkgod_x07donotdwell
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x07yesandone
+         version
+         {
+            VisualGranny arkGod_x07yesandone
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x12partofit
+         version
+         {
+            VisualGranny arkGod_x12partofit
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x12theatlanteans
+         version
+         {
+            VisualGranny arkGod_x12theatlanteans
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x12dowell
+         version
+         {
+            VisualGranny arkGod_x12dowell
+         }
+      }
+		set hotspot
+      {
+         name arkGod_x12givestaff
+         version
+         {
+            Visualgranny arkGod_x12givestaff
+         }
+      }
+	}
+}
+

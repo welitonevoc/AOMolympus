@@ -1,0 +1,27 @@
+//==============================================================================
+// Fertile Terrain Farm_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim idle
+{
+   SetSelector
+   {
+      ConstructionLogic 100 0
+      set hotspot
+      {
+         version
+         {
+            Visual World A Farm Olive
+         }
+	  }
+      set hotspot
+      {
+         version
+         {
+            Visual World A Farm Fertile Construction
+         }
+      }
+   }
+}

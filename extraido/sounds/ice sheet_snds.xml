@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+
+<ProtoUnitSoundDef>
+	<ProtoUnit name ="Ice Sheet">
+		<SoundType name ="Creation">
+			<SoundSet name ="IceStereo"></SoundSet>
+		</SoundType>
+		<SoundType name ="Exists">
+			<SoundSet name ="FrostWindLoop"></SoundSet>
+		</SoundType>
+	</ProtoUnit>
+</ProtoUnitSoundDef>

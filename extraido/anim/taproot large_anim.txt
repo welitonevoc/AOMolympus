@@ -1,0 +1,58 @@
+//==============================================================================
+// Taproot Large_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+define LargeRootGlow
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario LargeRoot Glow
+      }
+   }
+}
+
+//==============================================================================
+define LargeRootGlowB
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario LargeRoot GlowB
+      }
+   }
+}
+
+//==============================================================================
+define LargeRootGlowC
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Scenario LargeRoot GlowC
+      }
+   }
+}
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual World A Taproot Large
+				Connect LEFTEAR LargeRootGlow hotspot
+				Connect LEFTFOOT LargeRootGlowB hotspot
+				Connect LEFTHAND LargeRootGlowC hotspot
+         }
+      }
+   }
+}

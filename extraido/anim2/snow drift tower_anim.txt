@@ -1,0 +1,48 @@
+//==============================================================================
+// Snow Drift Tower_anim.txt
+//==============================================================================
+
+//==============================================================================
+anim Birth
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Tower_birth
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version
+			{
+				Visual SFX A Frost Building Tower_idle
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim Death
+{
+	SetSelector none 
+	{
+		set hotspot
+		{
+			version 
+			{
+				Visual SFX A Frost Building Tower_death
+			}
+		}
+	}	
+}

@@ -1,0 +1,397 @@
+//==============================================================================
+// palm tree_anim.txt
+//==============================================================================
+
+//==============================================================================
+define Stump
+{
+   set hotspot
+   {
+      version
+      {
+//         Visual World A Tree Root Large
+      }
+   }  
+}
+
+//==============================================================================
+define Roots
+{
+   set hotspot
+   {
+      version
+      {
+//         Visual World A Tree Root
+      }
+   }  
+}
+
+//==============================================================================
+define Grass
+{
+   set hotspot
+   {
+      version
+      {
+         Visual Palm Tree Grass
+      }
+   }  
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+      VariationLogic
+
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm A
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite A
+            }
+         }
+      }
+
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm B
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite B
+            }
+         }
+      }
+
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm C
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite C
+            }
+         }
+      }
+
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm D
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite D
+            }
+         }
+      }
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm E
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite E
+            }
+         }
+      }
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm F
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite F
+            }
+         }
+      }
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm G
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite G
+            }
+         }
+      }
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm H
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite H
+            }
+         }
+      }
+      SetSelector
+      {
+         SpriteLogic
+         set hotspot
+         {
+            version
+            {
+               Visual World E Palm I
+	       connect ATTACHPOINT Grass Hotspot
+            }
+         }
+         set hotspot
+         {   
+            version
+            {
+               Visual Terrain E Palm Sprite I
+            }
+         }
+      }
+   }
+}
+
+
+
+//==============================================================================
+anim Death
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm A_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm B_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm C_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm D_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm E_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm F_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm G_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+	  set hotspot
+      {
+         version
+         {
+            Visual World E Palm H_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+	  set hotspot
+      {
+         version
+         {
+            Visual World E Palm I_falling
+			connect ATTACHPOINT Stump HOTSPOT
+	       connect ATTACHPOINT Grass Hotspot
+         }
+      }
+   }
+}
+
+
+//==============================================================================
+anim Flail
+{
+   SetSelector none 
+   {
+      VariationLogic
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm A_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm B_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm C_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm D_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm E_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm F_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual World E Palm G_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+	  set hotspot
+      {
+         version
+         {
+            Visual World E Palm H_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+	  set hotspot
+      {
+         version
+         {
+            Visual World E Palm I_flail
+			connect ATTACHPOINT Roots HOTSPOT
+         }
+      }
+   }
+}

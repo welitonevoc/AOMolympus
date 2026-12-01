@@ -1,0 +1,99 @@
+//==============================================================================
+// bush_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World G Weapons 1
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Weapons 2
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Weapons 3
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World G Weapons 4
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World E Weapons 1
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World E Weapons 2
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World E Weapons 3
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World E Weapons 4
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Weapons 1
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Weapons 2
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Weapons 3
+			}
+		}
+		set hotspot
+		{
+			version
+			{
+				Visual World N Weapons 4
+			}
+		}
+	}
+}
+
+

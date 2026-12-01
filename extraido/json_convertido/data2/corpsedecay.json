@@ -1,0 +1,15 @@
+{
+  "source": "/sdcard/Extraido/data2/corpsedecay.xmb",
+  "magic": "l33t",
+  "version": 252,
+  "decompressed_size": 252,
+  "schema": [],
+  "strings_found": [
+    "corpsedecay",
+    "sinkrate",
+    "defaultdecaydelay",
+    "defaultdecaltime",
+    "80.0"
+  ],
+  "text_preview": "ㅘö\u0000剘\u0004\u0000\u0007\u0000\u0004\u0000\u000b\u0000corpsedecay\b\u0000sinkrate\u0011\u0000defaultdecaydelay\u0010\u0000defaultdecaltime\u0000\u0000乘f\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0003\u0000乘\u0016\u0000\u0003\u00000.1\u0001\u0000\u0000\u0000\u0000\u0000乘\u0016\u0000\u0003\u00002.0\u0002\u0000\u0000\u0000\u0000\u0000乘\u0018\u0000\u0004\u000080.0\u0003\u0000\u0000\u0000\u0000\u0000"
+}

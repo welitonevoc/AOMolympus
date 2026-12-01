@@ -1,0 +1,62 @@
+//==============================================================================
+// raft_anim.xt
+//==============================================================================
+
+//==============================================================================
+define wakewalk
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Naval A Large Boat Walk
+      }
+   }
+}
+
+//==============================================================================
+define rippleidle
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Naval A Large Boat Idle
+      }
+   }
+}
+
+//==============================================================================
+anim walk
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Baboon Raft
+				connect hotspot wakewalk hotspot
+			}
+		}
+	}	
+}
+
+//==============================================================================
+anim idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual World A Baboon Raft
+				connect hotspot rippleidle hotspot
+			}
+		}
+	}	
+}
+

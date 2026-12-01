@@ -1,0 +1,32 @@
+//==============================================================================
+// SeaGull flock_anim.txt
+//==============================================================================
+
+//==============================================================================
+define seagulls
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Animal Sea Gull Flock
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+	SetSelector
+	{
+		VariationLogic
+		set hotspot
+		{
+			version
+			{
+				Visual Animal Sea Gull Arrow Small
+				Connect ATTACHPOINT seagulls hotspot
+			}
+		}
+	}	
+}

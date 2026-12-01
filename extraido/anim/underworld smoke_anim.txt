@@ -1,0 +1,32 @@
+//===========================================================================
+//underworld smoke
+//===========================================================================
+
+
+//==============================================================================
+define embers
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle scenario U hole embers
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            Visual Scenario U Hole Smoke
+				Connect ATTACHPOINT embers hotspot
+         }
+      }
+   }
+}

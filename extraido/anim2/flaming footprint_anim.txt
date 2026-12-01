@@ -1,0 +1,65 @@
+
+
+//==============================================================================
+// Footprint_anim.txt
+//==============================================================================
+
+//==============================================================================
+define FireFootprint
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Special N Fire Giant Footprint
+      }
+   }
+}
+
+//==============================================================================
+define FireFootprintsmoke
+{
+   set hotspot
+   {
+      version
+      {
+         Visualparticle Special N Fire Giant Footprint smoke
+      }
+   }
+}
+
+//==============================================================================
+anim Idle
+{
+   SetSelector none 
+   {
+		VariationLogic
+		set hotspot
+      {
+         version
+         {
+            Visual Special N Fire Giant Footprint01
+		      Connect ATTACHPOINT FireFootprint hotspot
+//		      Connect ATTACHPOINT FireFootprintsmoke hotspot
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual Special N Fire Giant Footprint02
+		      Connect ATTACHPOINT FireFootprint hotspot
+//		      Connect ATTACHPOINT FireFootprintsmoke hotspot
+         }
+      }
+	  	set hotspot
+      {
+         version
+         {
+            Visual Special N Fire Giant Footprint03
+		      Connect ATTACHPOINT FireFootprint hotspot
+//		      Connect ATTACHPOINT FireFootprintsmoke hotspot
+         }
+      }
+   }
+}

@@ -1,0 +1,115 @@
+//==============================================================================
+// sword_anim.txt
+//==============================================================================
+
+//==============================================================================
+define EgyptianSword
+{
+   SetSelector
+   {
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments E Sword Standard
+         }
+      }         
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments E Sword Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments E Sword Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments E Sword Iron
+         }
+      }
+   }
+}
+
+//==============================================================================
+define GreekSword
+{
+   SetSelector
+   {
+       
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Standard
+         }
+      }         
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments G Sword Iron
+         }
+      }
+   }     
+}
+
+//==============================================================================
+define NorseSword
+{
+   SetSelector
+   {
+      TechLogic none/Copper Weapons/Bronze Weapons/Iron Weapons
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Standard
+         }
+      }         
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Copper
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Bronze
+         }
+      }
+      set hotspot
+      {
+         version
+         {
+            Visual Attachments N Sword Iron
+         }
+      }
+   }
+}

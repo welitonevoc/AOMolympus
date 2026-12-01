@@ -1,0 +1,35 @@
+//==============================================================================
+define GreekHelmet
+{
+   TechLogic none/Archer Training 1/Archer Training 2/Archer Training 3
+   set hotspot
+   {
+      version
+      {
+         Visualnone jimmy
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments G Archer Helmet copper
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments G Archer Helmet Bronze
+      }
+   }
+   set hotspot
+   {
+      version
+      {
+         Visual Attachments G Archer Helmet Iron
+      }
+   }
+}
+
+//==============================================================================

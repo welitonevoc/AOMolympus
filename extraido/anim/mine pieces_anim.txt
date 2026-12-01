@@ -1,0 +1,48 @@
+//===========================================================================
+//Tunnel and Cave parts
+//==============================================================================
+
+
+//==============================================================================
+anim Idle
+{
+	SetSelector none 
+	{
+		VariationLogic
+		set hotspot
+		{
+		version
+			{
+			Visual Scenario N Dwarven Mine Cliff A
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+			Visual Scenario N Dwarven Mine Cliff B
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+			Visual Scenario N Dwarven Mine Cliff C
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+			Visual Scenario N Dwarven Mine Cliff D
+			}
+		}
+		set hotspot
+		{
+		version
+			{
+			Visual Scenario N Dwarven Mine Cliff E
+			}
+		}
+	}
+}

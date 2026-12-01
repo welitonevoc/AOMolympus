@@ -1,0 +1,45 @@
+//==============================================================================
+// Greek Excavation_anim.txt
+//==============================================================================
+
+
+//==============================================================================
+anim None
+{
+   SetSelector none 
+   {
+       ConstructionLogic 00 30 70 100
+
+      set hotspot
+      {
+         version
+         {
+            Visual World A Taproot 100
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual World A Taproot 00
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual World A Taproot 30
+         }
+      }
+		set hotspot
+      {
+         version
+         {
+            Visual World A Taproot 70
+         }
+      }
+   }
+}
+
+
+

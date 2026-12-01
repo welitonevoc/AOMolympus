@@ -1,0 +1,29 @@
+anim idle
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            visualnone special x spider door
+         }
+      }
+   }
+}
+
+anim attack
+{
+   SetSelector
+   {
+      set hotspot
+      {
+         version
+         {
+            visualnone special x spider door
+            tag attack 0.60 true
+            tag GenericSound 0.60 true
+         }
+      }
+   }
+}
