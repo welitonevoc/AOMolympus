@@ -1,8 +1,6 @@
 class_name TitleScreen
 extends Control
 
-print("[TitleScreen] SCRIPT CARREGADO - Top level")
-
 signal game_started(config: Dictionary)
 signal game_loaded(save_id: String)
 signal options_opened()
