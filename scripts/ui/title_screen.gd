@@ -1827,7 +1827,7 @@ func _build_galeria_olympus() -> void:
 	if galeria_scene == null:
 		push_error("Falha ao carregar cena da Galeria Olympus: %s" % GALERIA_TSCN_PATH)
 		return
-	_galeria_olympus = galeria_scene.instantiate() as GaleriaOlympus
+	_galeria_olympus = galeria_scene.instantiate() as CanvasLayer
 	_galeria_olympus.name = "GaleriaOlympus"
 	_galeria_olympus.visible = false
 	_galeria_olympus.gallery_closed.connect(func() -> void:
