@@ -15,49 +15,53 @@ enum MenuState {
 	MORE_SUBMENU
 }
 
-@onready var main_vbox: VBoxContainer = _create_main_vbox()
-@onready var background: TextureRect = _create_background()
-
+var main_vbox: VBoxContainer
+var background: TextureRect
 var current_state: MenuState = MenuState.MAIN_MENU
 var submenu_stack: Array[MenuState] = []
 
 func _ready() -> void:
-	size = Vector2(1280, 720)
+	# Configurar o próprio Control para preencher a tela
+	anchors_preset = Control.PRESET_FULL_RECT
+	offset_left = 0
+	offset_top = 0
+	offset_right = 0
+	offset_bottom = 0
+	
+	_create_background()
+	_create_main_vbox()
 	_show_main_menu()
 	print("[TitleScreen] Menu inicial carregado com submenus AoM-style")
 
-func _create_background() -> TextureRect:
-	var bg = TextureRect.new()
-	bg.name = "Background"
-	bg.anchors_preset = Control.PRESET_FULL_RECT
-	bg.offset_left = 0
-	bg.offset_top = 0
-	bg.offset_right = 0
-	bg.offset_bottom = 0
-	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	# Usar textura de fundo se disponível, senão cor sólida
-	# bg.texture = preload("res://assets/ui/pregame_background.dds")
-	bg.modulate = Color(0.1, 0.1, 0.12, 1.0)  # Cor escura estilo AoM
-	add_child(bg)
-	bg.move_to_back()
-	return bg
+func _create_background() -> void:
+	background = TextureRect.new()
+	background.name = "Background"
+	background.anchors_preset = Control.PRESET_FULL_RECT
+	background.offset_left = 0
+	background.offset_top = 0
+	background.offset_right = 0
+	background.offset_bottom = 0
+	background.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	background.modulate = Color(0.1, 0.1, 0.12, 1.0)  # Cor escura estilo AoM
+	add_child(background)
+	background.move_to_back()
 
-func _create_main_vbox() -> VBoxContainer:
-	var vbox = VBoxContainer.new()
-	vbox.name = "MainVBox"
-	vbox.anchors_preset = Control.PRESET_CENTER
-	vbox.anchor_left = 0.5
-	vbox.anchor_top = 0.5
-	vbox.anchor_right = 0.5
-	vbox.anchor_bottom = 0.5
-	vbox.offset_left = -160
-	vbox.offset_top = -100
-	vbox.offset_right = 160
-	vbox.offset_bottom = 100
-	vbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	vbox.add_theme_constant_override("separation", 15)
-	add_child(vbox)
-	return vbox
+func _create_main_vbox() -> void:
+	main_vbox = VBoxContainer.new()
+	main_vbox.name = "MainVBox"
+	# Centralizado na tela com tamanho fixo
+	main_vbox.anchors_preset = Control.PRESET_CENTER
+	main_vbox.anchor_left = 0.5
+	main_vbox.anchor_top = 0.5
+	main_vbox.anchor_right = 0.5
+	main_vbox.anchor_bottom = 0.5
+	main_vbox.offset_left = -160
+	main_vbox.offset_top = -150
+	main_vbox.offset_right = 160
+	main_vbox.offset_bottom = 150
+	main_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
+	main_vbox.add_theme_constant_override("separation", 15)
+	add_child(main_vbox)
 
 func _clear_vbox() -> void:
 	for child in main_vbox.get_children():
@@ -141,7 +145,7 @@ func _add_title_label(text: String) -> void:
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 28)
-	label.add_theme_color_override("font_color", Color(0.96, 0.88, 0.55, 1.0))  # Dourado AoM
+	label.add_theme_color_override("font_color", Color(0.96, 0.88, 0.55, 1.0))
 	label.custom_minimum_size = Vector2(320, 50)
 	main_vbox.add_child(label)
 
@@ -176,7 +180,6 @@ func _on_continue_campaign() -> void:
 
 func _on_select_mission() -> void:
 	print("[TitleScreen] Selecionar Missão")
-	# TODO: abrir tela de seleção de missão
 
 func _on_standard_game() -> void:
 	print("[TitleScreen] Partida Padrão (Skirmish)")
@@ -184,23 +187,18 @@ func _on_standard_game() -> void:
 
 func _on_custom_game() -> void:
 	print("[TitleScreen] Partida Personalizada")
-	# TODO: abrir tela de configuração avançada (uisingleplayersetup style)
 
 func _on_scenario() -> void:
 	print("[TitleScreen] Cenário")
-	# TODO: abrir browser de cenários
 
 func _on_create_multiplayer() -> void:
 	print("[TitleScreen] Criar Partida Multijogador")
-	# TODO: lobby creation
 
 func _on_join_multiplayer() -> void:
 	print("[TitleScreen] Entrar em Partida")
-	# TODO: lobby browser
 
 func _on_lan_game() -> void:
 	print("[TitleScreen] LAN / Local")
-	# TODO: LAN discovery
 
 func _on_graphics_options() -> void:
 	print("[TitleScreen] Opções de Gráficos")
