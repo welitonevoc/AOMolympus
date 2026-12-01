@@ -1,5 +1,5 @@
-extends CanvasLayer
 class_name OlympusCinematicPlayer
+extends CanvasLayer
 
 ## OlympusCinematicPlayer — Reprodutor Cinemático Mobile de Age of Mythology: Olympus
 ## Inspirado no sistema de playlists de vídeo do AoM clássico (avi/playlist.aom e .bik).

@@ -1,5 +1,5 @@
-extends SubViewportContainer
 class_name Galeria3DStage
+extends SubViewportContainer
 
 ## ============================================================================
 ## Galeria3DStage — Palco 3D isolado para visualização de modelos na Galeria

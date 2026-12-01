@@ -1,5 +1,5 @@
-extends Node
 class_name GaleriaModelLoader
+extends Node
 
 ## ============================================================================
 ## GaleriaModelLoader — carrega o visual 3D de uma unidade/construção.

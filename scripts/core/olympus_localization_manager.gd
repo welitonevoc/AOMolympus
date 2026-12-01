@@ -1,5 +1,5 @@
-extends Node
 class_name OlympusLocalizationManager
+extends Node
 
 ## OlympusLocalizationManager — Sistema Central de Internacionalização e Localização Multi-idioma
 ## Traduz os 30 LCIDs (pastas 1025 a 3082 do AoM clássico) para o sistema moderno do Godot 4.x.

@@ -1,5 +1,5 @@
-extends Node
 class_name OlympusAnimationDirector
+extends Node
 
 ## OlympusAnimationDirector — Diretor de Lógica de Animações e Sockets 3D para Age of Mythology: Olympus
 ## Traduz os 1.944 scripts de animação do anim.bar e anim2.bar (*_anim.txt) clássicos:

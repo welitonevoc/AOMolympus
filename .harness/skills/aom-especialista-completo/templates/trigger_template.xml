@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Template de Trigger do Age of Mythology
+     Copie este arquivo e preencha os parâmetros conforme necessário.
+     IDs numéricos ($$XXXX$$) devem ser únicos no seu cenário.
+     VarTypes válidos: string, long, float, bool, player, protounit, unit, operator, vector, tech, godpower, stringid
+-->
+<trigger version="2">
+
+  <Conditions>
+
+    <!-- Exemplo: Timer que dispara após X segundos -->
+    <Condition name="$$22600$$Meu Timer">
+      <Param name="Param1" dispName="Segundos" VarType="long">60</Param>
+      <Expression>(trTime()-cActivationTime) >= %Param1%</Expression>
+    </Condition>
+
+    <!-- Exemplo: Quest Var condicional -->
+    <Condition name="$$22601$$Quest Var">
+      <Param name="VarName" dispName="Nome da Variável" VarType="string">qv_wave</Param>
+      <Param name="Op" dispName="Operador" VarType="operator">&gt;=</Param>
+      <Param name="Value" dispName="Valor" VarType="long">5</Param>
+      <Expression>trQuestVarGet("%VarName%") %Op% %Value%</Expression>
+    </Condition>
+
+    <!-- Exemplo: Unidades em área -->
+    <Condition name="$$22602$$Unidades em Área">
+      <Param name="DstObject" dispName="Unidade Centro" VarType="unit">default</Param>
+      <Param name="Player" dispName="Jogador" VarType="player">1</Param>
+      <Param name="UnitType" dispName="Tipo de Unidade" VarType="string">Hoplite</Param>
+      <Param name="Dist" dispName="Raio" VarType="float">10</Param>
+      <Param name="Op" dispName="Operador" VarType="operator">&gt;=</Param>
+      <Param name="Count" dispName="Contagem" VarType="float">1</Param>
+      <Command>trUnitSelectClear();</Command>
+      <Command loop="" loopParm="DstObject">trUnitSelect("%DstObject%");</Command>
+      <Expression>trCountUnitsInArea("%DstObject%",%Player%,"%UnitType%",%Dist%) %Op% %Count%</Expression>
+    </Condition>
+
+    <!-- Sempre verdadeiro (para triggers que rodam sempre) -->
+    <Condition name="$$22289$$Always">
+      <Expression>true</Expression>
+    </Condition>
+
+  </Conditions>
+
+  <Effects>
+
+    <!-- Exemplo: Criar unidade -->
+    <Effect name="$$22610$$Criar Unidade">
+      <Param name="ProtoUnit" dispName="Proto Unit" VarType="protounit">Villager</Param>
+      <Param name="Player" dispName="Jogador" VarType="player">1</Param>
+      <Command>trUnitCreate("%ProtoUnit%", %Player%);</Command>
+    </Effect>
+
+    <!-- Exemplo: Definir Quest Var -->
+    <Effect name="$$22611$$Definir Quest Var">
+      <Param name="VarName" dispName="Nome" VarType="string">qv_wave</Param>
+      <Param name="Value" dispName="Valor" VarType="long">0</Param>
+      <Command>trQuestVarSet("%VarName%", %Value%);</Command>
+    </Effect>
+
+    <!-- Exemplo: Vitória -->
+    <Effect name="$$22612$$Vitória">
+      <Param name="Player" dispName="Jogador" VarType="player">1</Param>
+      <Command>trPlayerVictory(%Player%);</Command>
+    </Effect>
+
+    <!-- Exemplo: Invocar God Power -->
+    <Effect name="$$22613$$God Power">
+      <Param name="Player" dispName="Jogador" VarType="player">1</Param>
+      <Param name="GodPower" dispName="God Power" VarType="string">Lightning Bolt</Param>
+      <Command>trInvokeGodPower(%Player%, "%GodPower%", vector(0,0,0));</Command>
+    </Effect>
+
+  </Effects>
+
+</trigger>

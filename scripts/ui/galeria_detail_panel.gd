@@ -1,5 +1,5 @@
-extends Control
 class_name GaleriaDetailPanel
+extends Control
 
 ## ============================================================================
 ## GaleriaDetailPanel — Painel de detalhes dinâmico da unidade selecionada

@@ -1,5 +1,5 @@
-extends Control
 class_name GaleriaFilterBar
+extends Control
 
 ## ============================================================================
 ## GaleriaFilterBar — Barra de filtros hierárquica para a Galeria 3D

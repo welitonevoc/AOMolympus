@@ -1,5 +1,5 @@
-extends Node
 class_name OlympusCampaignSystem
+extends Node
 
 ## OlympusCampaignSystem — Sistema Autoral de Campanhas Narrativas de Age of Mythology: Olympus
 ## Baseado na estrutura épica do main campaign.cpn (60 cenários), traduzido para a saga autoral:

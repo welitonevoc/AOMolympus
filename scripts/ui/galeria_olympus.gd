@@ -1,5 +1,5 @@
-extends CanvasLayer
 class_name GaleriaOlympus
+extends CanvasLayer
 
 ## ============================================================================
 ## Galeria Olympus — Galeria 3D nativa (REFAATORADA - componentes modulares)

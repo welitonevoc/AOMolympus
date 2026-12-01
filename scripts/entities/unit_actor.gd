@@ -1,5 +1,5 @@
-extends CharacterBody3D
 class_name UnitActor
+extends CharacterBody3D
 ## Unidade RTS completa (Fase 2): Aldeoes + Infantaria + Arqueiros + Cavalaria + Herois + Miticas + Cerco.
 ## Suporta triangulo de contra-ataque, 5 formacoes, 3 posturas, projeteis 3D, Favor Nordico em combate
 ## e Promocao individual de unidades Atlantes para Herois em campo.
