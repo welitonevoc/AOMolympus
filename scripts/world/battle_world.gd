@@ -68,12 +68,25 @@ func _update_camera_transform() -> void:
 	rts_camera.look_at(camera_target, Vector3.UP)
 
 func _spawn_starting_base() -> void:
-	_spawn_glb("res://models/civilizations/gregos/cidade/centro_urbano/centro_urbano_base.glb", Vector3(0.0, 0.0, 0.0))
-	_spawn_glb("res://models/civilizations/gregos/aldeao/aldeao_base.glb", Vector3(-3.5, 0.0, 4.0))
-	_spawn_glb("res://models/civilizations/gregos/aldeao/aldeao_base.glb", Vector3(-1.5, 0.0, 4.5))
-	_spawn_glb("res://models/civilizations/gregos/hoplita/hoplita_base.glb", Vector3(3.0, 0.0, 4.0))
+	var p := GameState.active_pantheon
+	if p == "egyptian":
+		_spawn_glb("res://models/civilizations/egipcios/cidade/centro_urbano/centro_urbano_base.glb", Vector3.ZERO, true)
+		_spawn_glb("res://models/civilizations/egipcios/trabalhador/trabalhador_base.glb", Vector3(-3.5, 0.0, 4.0), false)
+		_spawn_glb("res://models/civilizations/egipcios/farao/farao_base.glb", Vector3(3.0, 0.0, 4.0), false)
+	elif p == "norse":
+		_spawn_glb("res://models/civilizations/nordicos/cidade/centro_urbano/centro_urbano_base.glb", Vector3.ZERO, true)
+		_spawn_glb("res://models/civilizations/nordicos/ulfsark/ulfsark_base.glb", Vector3(-3.0, 0.0, 4.0), false)
+		_spawn_glb("res://models/civilizations/nordicos/carroca_boi/carroca_boi_base.glb", Vector3(3.0, 0.0, 4.0), false)
+	elif p == "atlantean":
+		_spawn_glb("res://models/civilizations/atlantes/cidade/centro_urbano/centro_urbano_base.glb", Vector3.ZERO, true)
+		_spawn_glb("res://models/civilizations/atlantes/cidadao/cidadao_base.glb", Vector3(-3.0, 0.0, 4.0), false)
+	else:
+		_spawn_glb("res://models/civilizations/gregos/cidade/centro_urbano/centro_urbano_base.glb", Vector3.ZERO, true)
+		_spawn_glb("res://models/civilizations/gregos/aldeao/aldeao_base.glb", Vector3(-3.5, 0.0, 4.0), false)
+		_spawn_glb("res://models/civilizations/gregos/aldeao/aldeao_base.glb", Vector3(-1.5, 0.0, 4.5), false)
+		_spawn_glb("res://models/civilizations/gregos/hoplita/hoplita_base.glb", Vector3(3.0, 0.0, 4.0), false)
 
-func _spawn_glb(path: String, pos: Vector3) -> void:
+func _spawn_glb(path: String, pos: Vector3, is_building: bool = false) -> void:
 	if not FileAccess.file_exists(path):
 		return
 	var bytes := FileAccess.get_file_as_bytes(path)
@@ -86,29 +99,59 @@ func _spawn_glb(path: String, pos: Vector3) -> void:
 		if node != null:
 			node.position = pos
 			add_child(node)
+			if is_building:
+				buildings.append(node)
+			else:
+				units.append(node)
+
+var res_label: Label
+var obj_label: Label
 
 func _setup_hud() -> void:
 	var canvas := CanvasLayer.new()
 	add_child(canvas)
 
 	var top_bar := HBoxContainer.new()
-	top_bar.position = Vector2(16, 16)
-	top_bar.add_theme_constant_override("separation", 16)
+	top_bar.position = Vector2(16, 12)
+	top_bar.add_theme_constant_override("separation", 20)
 	canvas.add_child(top_bar)
 
-	var mode_text := "Campanha: " + GameState.active_campaign_id if GameState.active_campaign_id != "" else "Partida Rápida (Skirmish)"
+	res_label = Label.new()
+	res_label.add_theme_font_size_override("font_size", 16)
+	res_label.add_theme_color_override("font_color", Color(0.98, 0.92, 0.65))
+	top_bar.add_child(res_label)
+	_on_resources_changed(GameState.resources)
+	GameState.resources_changed.connect(_on_resources_changed)
+
+	var mode_text := "Campanha: " + GameState.active_campaign_id if GameState.active_campaign_id != "" else "Modo: " + GameState.victory_condition.capitalize()
 	var info := Label.new()
-	info.text = mode_text
-	info.add_theme_font_size_override("font_size", 18)
-	info.add_theme_color_override("font_color", Color(0.98, 0.90, 0.55))
+	info.text = mode_text + " | Era Arcaica"
+	info.add_theme_font_size_override("font_size", 15)
+	info.add_theme_color_override("font_color", Color(0.85, 0.85, 0.85))
 	top_bar.add_child(info)
 
 	var back_btn := Button.new()
-	back_btn.text = "Voltar ao Menu"
+	back_btn.text = "Menu"
 	back_btn.pressed.connect(func() -> void:
 		get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 	)
 	top_bar.add_child(back_btn)
+
+	obj_label = Label.new()
+	obj_label.position = Vector2(16, 48)
+	obj_label.add_theme_font_size_override("font_size", 14)
+	obj_label.add_theme_color_override("font_color", Color(0.95, 0.85, 0.45))
+	canvas.add_child(obj_label)
+
+func _on_resources_changed(r: Dictionary) -> void:
+	if res_label == null:
+		return
+	res_label.text = "Comida: %d  |  Madeira: %d  |  Ouro: %d  |  Favor: %d" % [
+		int(r.get("food", 0)),
+		int(r.get("wood", 0)),
+		int(r.get("gold", 0)),
+		int(r.get("favor", 0))
+	]
 
 func _setup_campaign_objectives() -> void:
 	if GameState.active_campaign_id == "atlantis_01" or GameState.active_campaign_id == "fall_of_the_trident_01":
@@ -117,6 +160,8 @@ func _setup_campaign_objectives() -> void:
 			"Mantenha Arkantos vivo"
 		]
 		GameState.campaign_objectives_changed.emit(GameState.active_campaign_id, "1. Omens (Atlantis)", objectives)
+		if obj_label != null:
+			obj_label.text = "Objetivos (1. Omens):\n- " + "\n- ".join(objectives)
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:

@@ -362,8 +362,25 @@ func _on_custom_game() -> void:
 func _on_scenario() -> void:
 	print("[TitleScreen] Cenário")
 
+var mp_pantheon: String = "greek"
+var mp_god: String = "zeus_major"
+var mp_biome: String = "mediterranean"
+
 func _on_create_multiplayer() -> void:
-	print("[TitleScreen] Criar Partida Multijogador")
+	get_tree().change_scene_to_file("res://scenes/mp_lobby.tscn")
+
+func _select_mp_pantheon(pantheon: String, god: String) -> void:
+	mp_pantheon = pantheon
+	mp_god = god
+	print("[TitleScreen] Panteão selecionado: ", pantheon, " (", god, ")")
+
+func _start_multiplayer_match() -> void:
+	GameState.active_campaign_id = ""
+	GameState.active_pantheon = mp_pantheon
+	GameState.active_major_god = mp_god
+	GameState.active_biome = mp_biome
+	game_started.emit({"mode": "multiplayer_host", "pantheon": mp_pantheon, "god": mp_god, "biome": mp_biome})
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_join_multiplayer() -> void:
 	print("[TitleScreen] Entrar em Partida")
