@@ -24,10 +24,23 @@ var submenu_stack: Array[MenuState] = []
 
 func _ready() -> void:
 	print("[TitleScreen] _ready() CHAMADO")
+	print("[TitleScreen] self:", self)
+	print("[TitleScreen] is_inside_tree:", is_inside_tree())
 	_create_background()
 	_create_main_vbox()
 	_show_main_menu()
 	print("[TitleScreen] Menu inicial carregado com submenus AoM-style")
+
+func _notification(what: int) -> void:
+	match what:
+		NOTIFICATION_READY:
+			print("[TitleScreen] NOTIFICATION_READY")
+		NOTIFICATION_SCENE_INSTANTIATED:
+			print("[TitleScreen] NOTIFICATION_SCENE_INSTANTIATED")
+		NOTIFICATION_ENTER_TREE:
+			print("[TitleScreen] NOTIFICATION_ENTER_TREE")
+		NOTIFICATION_EXIT_TREE:
+			print("[TitleScreen] NOTIFICATION_EXIT_TREE")
 
 func _create_background() -> void:
 	background = TextureRect.new()
