@@ -1,6 +1,8 @@
 class_name TitleScreen
 extends Control
 
+print("[TitleScreen] SCRIPT CARREGADO - Top level")
+
 signal game_started(config: Dictionary)
 signal game_loaded(save_id: String)
 signal options_opened()
@@ -21,6 +23,7 @@ var current_state: MenuState = MenuState.MAIN_MENU
 var submenu_stack: Array[MenuState] = []
 
 func _ready() -> void:
+	print("[TitleScreen] _ready() CHAMADO")
 	_create_background()
 	_create_main_vbox()
 	_show_main_menu()
