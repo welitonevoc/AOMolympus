@@ -21,13 +21,6 @@ var current_state: MenuState = MenuState.MAIN_MENU
 var submenu_stack: Array[MenuState] = []
 
 func _ready() -> void:
-	# Configurar o próprio Control para preencher a tela
-	anchors_preset = Control.PRESET_FULL_RECT
-	offset_left = 0
-	offset_top = 0
-	offset_right = 0
-	offset_bottom = 0
-	
 	_create_background()
 	_create_main_vbox()
 	_show_main_menu()
