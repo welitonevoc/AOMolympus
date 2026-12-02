@@ -424,11 +424,7 @@ static func consolidate_unit_animations(base_node: Node3D, bundle_dir: String, s
 		if not FileAccess.file_exists(glb_path):
 			continue
 
-		var glb_scene: PackedScene = ResourceLoader.load(glb_path) as PackedScene
-		if glb_scene == null:
-			continue
-
-		var glb_instance: Node3D = glb_scene.instantiate() as Node3D
+		var glb_instance: Node3D = _try_instantiate_glb(glb_path)
 		if glb_instance == null:
 			continue
 
@@ -444,6 +440,14 @@ static func consolidate_unit_animations(base_node: Node3D, bundle_dir: String, s
 				continue
 			# Renomeia para o nome da acao (ex: "gather_bush" -> "gather_bush")
 			var new_anim: Animation = anim_res.duplicate()
+			# Remove tracks de blend_shape que nao existem no modelo base para evitar erros no AnimationMixer
+			for t_idx in range(new_anim.get_track_count() - 1, -1, -1):
+				if new_anim.track_get_type(t_idx) == Animation.TYPE_BLEND_SHAPE:
+					var t_path: NodePath = new_anim.track_get_path(t_idx)
+					var bs_name: StringName = t_path.get_subname(0) if t_path.get_subname_count() > 0 else &""
+					var target_node: Node = base_node.get_node_or_null(NodePath(t_path.get_concatenated_names()))
+					if not (target_node is MeshInstance3D) or (target_node as MeshInstance3D).find_blend_shape_by_name(bs_name) == -1:
+						new_anim.remove_track(t_idx)
 			new_anim.resource_name = action_name
 			new_anim.loop_mode = Animation.LOOP_LINEAR
 			if anim_lib.has_animation(action_name):

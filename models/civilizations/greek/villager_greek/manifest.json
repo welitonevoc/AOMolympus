@@ -3,7 +3,7 @@
   "civ": "greek",
   "category": "unidades",
   "source_anim_txt": "villager greek_anim.txt",
-  "base": "greek_consolidated.glb",
+  "base": "villager_greek_base.glb",
   "sockets": [
     "LEFTHAND",
     "RIGHTHAND",
@@ -18,16 +18,15 @@
     "HITPOINTBAR"
   ],
   "animations": {
-    "gather": "greek_consolidated.glb",
-    "gather_bush": "greek_consolidated.glb",
-    "attack": "greek_consolidated.glb",
-    "death": "greek_consolidated.glb",
-    "idle": "greek_consolidated.glb",
-    "walk": "greek_consolidated.glb",
-    "build": "greek_consolidated.glb",
-    "pray": "greek_consolidated.glb"
+    "gather": "animations/gather.glb",
+    "gather_bush": "animations/gather.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb",
+    "idle": "animations/idle.glb",
+    "walk": "animations/walk.glb",
+    "build": "animations/idle.glb",
+    "pray": "animations/idle.glb"
   },
-  "consolidated": true,
   "accessories": {
     "RightHand": "accessories/attachments_a_axe_hatchet.glb",
     "LeftHand": "accessories/attachments_a_bow.glb",

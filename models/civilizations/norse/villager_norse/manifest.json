@@ -3,7 +3,7 @@
   "civ": "norse",
   "category": "unidades",
   "source_anim_txt": "villager norse_anim.txt",
-  "base": "norse_consolidated.glb",
+  "base": "villager_norse_base.glb",
   "sockets": [
     "LEFTHAND",
     "RIGHTHAND",
@@ -18,16 +18,15 @@
     "HITPOINTBAR"
   ],
   "animations": {
-    "gather": "norse_consolidated.glb",
-    "gather_bush": "norse_consolidated.glb",
-    "attack": "norse_consolidated.glb",
-    "death": "norse_consolidated.glb",
-    "idle": "norse_consolidated.glb",
-    "walk": "norse_consolidated.glb",
-    "build": "norse_consolidated.glb",
-    "pray": "norse_consolidated.glb"
+    "gather": "animations/gather.glb",
+    "gather_bush": "animations/gather.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb",
+    "idle": "animations/idle.glb",
+    "walk": "animations/walk.glb",
+    "build": "animations/idle.glb",
+    "pray": "animations/idle.glb"
   },
-  "consolidated": true,
   "accessories": {
     "RightHand": "accessories/attachments_a_axe_hatchet.glb",
     "LeftHand": "accessories/attachments_a_bow.glb",

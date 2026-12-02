@@ -3,7 +3,7 @@
   "civ": "egyptian",
   "category": "unidades",
   "source_anim_txt": "villager egyptian_anim.txt",
-  "base": "egyptian_consolidated.glb",
+  "base": "villager_egyptian_base.glb",
   "sockets": [
     "LEFTHAND",
     "RIGHTHAND",
@@ -19,16 +19,15 @@
     "HITPOINTBAR_1"
   ],
   "animations": {
-    "gather": "egyptian_consolidated.glb",
-    "gather_bush": "egyptian_consolidated.glb",
-    "attack": "egyptian_consolidated.glb",
-    "death": "egyptian_consolidated.glb",
-    "idle": "egyptian_consolidated.glb",
-    "walk": "egyptian_consolidated.glb",
-    "build": "egyptian_consolidated.glb",
-    "pray": "egyptian_consolidated.glb"
+    "gather": "animations/gather.glb",
+    "gather_bush": "animations/gather.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb",
+    "idle": "animations/idle.glb",
+    "walk": "animations/walk.glb",
+    "build": "animations/idle.glb",
+    "pray": "animations/idle.glb"
   },
-  "consolidated": true,
   "accessories": {
     "RightHand": "accessories/attachments_a_axe_hatchet.glb",
     "LeftHand": "accessories/attachments_a_bow.glb",
