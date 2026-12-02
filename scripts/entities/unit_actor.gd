@@ -719,12 +719,7 @@ func _process_building(delta: float) -> void:
 	velocity = Vector3.ZERO
 	_face_towards(target_building.global_position, delta)
 	# Animação de construção com martelo (Villager_BuildA)
-	if _anim_player != null:
-		_anim_player.play("build")
-		pass
-	elif _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, "build"):
-		pass
-	else:
+	if not _set_visual_action("build"):
 		_animate_work()
 
 	if faction == "player":
@@ -737,8 +732,7 @@ func _process_building(delta: float) -> void:
 		target_building = null
 		state = State.IDLE
 		# Limpa animação de construção (martelo) e volta para idle
-		if _visual_holder != null:
-			ModelLibrary.switch_aom_action(_visual_holder, "idle")
+		_set_visual_action("idle")
 
 
 func command_pray(temple: BuildingActor) -> void:
@@ -762,11 +756,6 @@ func command_pray(temple: BuildingActor) -> void:
 		_nav_agent.target_position = temple.global_position
 	if faction == "player":
 		AudioDirector.play_voice(pantheon_id, role, "build", global_position)
-	# Força animação de oração imediatamente (mãos juntas 🙏)
-	if _anim_player != null:
-		_anim_player.play("pray")
-	elif _visual_holder != null:
-		ModelLibrary.switch_aom_action(_visual_holder, "pray")
 
 
 func _process_praying(delta: float) -> void:
@@ -777,10 +766,7 @@ func _process_praying(delta: float) -> void:
 		state = State.IDLE
 		_prayer_timer = 0.0
 		# Volta para animação idle ao parar de orar
-		if _anim_player != null:
-			_anim_player.play("idle")
-		elif _visual_holder != null:
-			ModelLibrary.switch_aom_action(_visual_holder, "idle")
+		_set_visual_action("idle")
 		return
 	var b_fp: float = float(PantheonCatalog.get_building_spec(target_building.building_kind).get("footprint", 2.4))
 	var dist_xz: float = Vector2(global_position.x - target_building.global_position.x, global_position.z - target_building.global_position.z).length()
@@ -788,17 +774,11 @@ func _process_praying(delta: float) -> void:
 	if dist_xz > b_fp + 1.5:
 		_step_navigation(delta)
 		_prayer_timer = 0.0
-		# Enquanto caminha, mantém animação de oração (mãos juntas)
-		if _anim_player != null:
-			_anim_player.play("pray")
-		elif _visual_holder != null:
-			ModelLibrary.switch_aom_action(_visual_holder, "pray")
 		return
 	velocity = Vector3.ZERO
 	_face_towards(target_building.global_position, delta)
-	# Animação de oração do aldeão (maos juntas 🙏)
-	if _anim_player != null:
-		_anim_player.play("pray")
+	# Animação de oração do aldeão (mãos vazias / oração)
+	_set_visual_action("pray")
 	_prayer_timer += delta
 	if faction == "player" and _prayer_timer > 0.5:
 		GameState.add_resource("favor", 0.35 * delta)
@@ -874,20 +854,16 @@ func _step_navigation(delta: float) -> void:
 						_avoid_side = 1.0 if (randf() > 0.5) else -1.0
 						_avoid_timer = 0.8
 
-		_face_towards(global_position + move_dir, delta)
-		if _anim_player != null:
-			_anim_player.play("walk")
+	_face_towards(global_position + move_dir, delta)
+	if _set_visual_action("walk"):
+		if _visual_holder != null:
 			_visual_holder.position.y = 0.0
 			_visual_holder.rotation.x = 0.0
-		elif _visual_holder != null:
-			if ModelLibrary.switch_aom_action(_visual_holder, "walk"):
-				_visual_holder.position.y = 0.0
-				_visual_holder.rotation.x = 0.0
-			elif _anim_player != null:
-				_play_named_anim("andar")
-			else:
-				_visual_holder.position.y = absf(sin(_anim_time * 10.5)) * 0.09
-				_visual_holder.rotation.x = 0.0
+	elif _anim_player != null and is_instance_valid(_anim_player):
+		_play_named_anim("andar")
+	elif _visual_holder != null:
+		_visual_holder.position.y = absf(sin(_anim_time * 10.5)) * 0.09
+		_visual_holder.rotation.x = 0.0
 
 
 func _compute_obstacle_avoidance(desired_dir: Vector3, _target_dest: Vector3) -> Vector3:
@@ -961,15 +937,23 @@ func _face_towards(target_pos: Vector3, delta: float) -> void:
 		rotation.y = lerp_angle(rotation.y, atan2(dir.x, dir.z), clampf(10.0 * delta, 0.0, 1.0))
 
 
+func _set_visual_action(action: String) -> bool:
+	if _visual_holder != null and _visual_holder.get_child_count() > 0:
+		var current: Node = _visual_holder.get_child(0)
+		if current != null and current.has_meta("aom_bundle_dir"):
+			if ModelLibrary.switch_aom_action(_visual_holder, action):
+				_anim_player = _find_anim_player(_visual_holder)
+				return true
+	if _anim_player != null and is_instance_valid(_anim_player) and _anim_player.has_animation(action):
+		if _anim_player.current_animation != action:
+			_anim_player.play(action)
+		return true
+	return false
+
+
 func _animate_idle(delta: float = 0.0) -> void:
-	if _anim_player != null and _anim_player.has_animation("idle"):
-		if _anim_player.current_animation != "idle":
-			_anim_player.play("idle")
-		if _visual_holder != null:
-			_visual_holder.position.y = lerpf(_visual_holder.position.y, 0.0, 0.15)
-			_visual_holder.rotation.x = lerpf(_visual_holder.rotation.x, 0.0, 0.15)
-	elif _visual_holder != null:
-		ModelLibrary.switch_aom_action(_visual_holder, "idle")
+	_set_visual_action("idle")
+	if _visual_holder != null:
 		_visual_holder.position.y = lerpf(_visual_holder.position.y, 0.0, 0.15)
 		_visual_holder.rotation.x = lerpf(_visual_holder.rotation.x, 0.0, 0.15)
 
@@ -996,17 +980,13 @@ func _animate_work() -> void:
 			gather_act = "gather_bush"
 		else:
 			gather_act = "gather_%s" % r_kind
-	if _anim_player != null and _anim_player.has_animation(gather_act):
-		if _anim_player.current_animation != gather_act:
-			_anim_player.play(gather_act)
-		return
-	if _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, gather_act):
-		if gather_act in ["gather_wood", "gather_gold"]:
+	if _set_visual_action(gather_act):
+		if _visual_holder != null and gather_act in ["gather_wood", "gather_gold"]:
 			var rh := _visual_holder.find_child("RIGHTHAND_Socket", true, false) as Node3D
 			if rh != null:
 				rh.rotation_degrees.x = -25.0 + sin(_anim_time * 7.5) * 52.0
 		return
-	if _anim_player != null:
+	if _anim_player != null and is_instance_valid(_anim_player):
 		if carried_kind == "gold" or (target_resource != null and target_resource.resource_kind == "gold"):
 			_play_named_anim("ouro")
 		elif carried_kind == "fish" or (target_resource != null and target_resource.resource_kind == "fish"):
@@ -1018,12 +998,9 @@ func _animate_work() -> void:
 
 
 func _animate_attack() -> void:
-	if _anim_player != null:
-		_anim_player.play("attack")
+	if _set_visual_action("attack"):
 		return
-	if _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, "attack"):
-		return
-	if _anim_player != null:
+	if _anim_player != null and is_instance_valid(_anim_player):
 		_play_named_anim("atacar")
 	else:
 		_animate_work()

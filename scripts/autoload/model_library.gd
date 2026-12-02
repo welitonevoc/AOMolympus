@@ -325,8 +325,9 @@ static func create_unit_visual(
 			var bundle_dir: String = "res://models/civilizations/%s/%s" % [c_dir, slug]
 			var assembled: Node3D = _instantiate_aom_bundle(bundle_dir, slug, "idle")
 			if assembled != null:
-				# Consolida todas as animacoes dos GLBs separados em um unico AnimationPlayer
-				ModelLibrary.consolidate_unit_animations(assembled, bundle_dir, slug)
+				# Modelos AoM usam morph targets (blend shapes) separados por GLB;
+				# consolidar em um unico AnimationPlayer descartaria os morph targets de walk/gather/attack/death.
+				# A troca de acao + acessorios e feita por ModelLibrary.switch_aom_action().
 				if is_promoted_hero:
 					_attach_hero_aura(assembled, Color("#38bdf8"))
 				return assembled
@@ -356,6 +357,8 @@ static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_ac
 	var anims: Dictionary = manifest.get("animations", {})
 	var base_action: String = initial_action
 	if not anims.has(base_action) and initial_action.begins_with("gather_"):
+		base_action = "gather"
+	elif base_action == "build" and String(anims.get("build", "")) == "animations/idle.glb" and anims.has("gather"):
 		base_action = "gather"
 	if anims.has(base_action):
 		glb_path = "%s/%s" % [bundle_dir, String(anims[base_action])]
@@ -537,7 +540,7 @@ static func _attach_aom_accessories(root: Node3D, bundle_dir: String, manifest: 
 			# - attack: faquinha/adaga (attachments_a_knife.glb) na RightHand
 			# - gather_bush: cesto na LeftHand (sem machado na RightHand)
 			# - gather / build: ferramenta na RightHand (sem arco na LeftHand)
-			if act_low in ["idle", "walk", "death", "bored", "gather_food"]:
+			if act_low in ["idle", "walk", "death", "bored", "gather_food", "pray"]:
 				continue
 			if act_low == "gather_bush":
 				# Cesto na LeftHand, nada na RightHand
@@ -658,6 +661,8 @@ static func switch_aom_action(visual_holder: Node3D, action: String) -> bool:
 	var anims: Dictionary = manifest.get("animations", {})
 	var base_action: String = action
 	if not anims.has(base_action) and action.begins_with("gather_"):
+		base_action = "gather"
+	elif base_action == "build" and String(anims.get("build", "")) == "animations/idle.glb" and anims.has("gather"):
 		base_action = "gather"
 	if not anims.has(base_action):
 		return false
