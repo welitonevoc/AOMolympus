@@ -96,9 +96,9 @@ func _process(delta: float) -> void:
 		else:
 			_flee_direction = -_flee_direction
 			if _visual_root != null and _flee_direction.length_squared() > 0.001:
-				_visual_root.look_at(global_position + _flee_direction, Vector3.UP)
+				_visual_root.look_at(global_position - _flee_direction, Vector3.UP)
 		if _visual_root != null and _flee_direction.length_squared() > 0.001:
-			_visual_root.look_at(global_position + _flee_direction, Vector3.UP)
+			_visual_root.look_at(global_position - _flee_direction, Vector3.UP)
 	else:
 		# Comportamento natural de pastoreio calmo (move-se devagar aleatoriamente)
 		_graze_timer -= delta
@@ -108,7 +108,7 @@ func _process(delta: float) -> void:
 				var ang: float = randf_range(0.0, TAU)
 				_graze_direction = Vector3(cos(ang), 0.0, sin(ang))
 				if _visual_root != null and _graze_direction.length_squared() > 0.001:
-					_visual_root.look_at(global_position + _graze_direction, Vector3.UP)
+					_visual_root.look_at(global_position - _graze_direction, Vector3.UP)
 			else:
 				_graze_direction = Vector3.ZERO
 				if _visual_root != null:
@@ -147,8 +147,12 @@ func harvest(requested: float) -> float:
 	# Mecânica Canônica AoM: Caça viva vs Carcaça de Alimento
 	if is_animal and not _is_carcass:
 		_is_carcass = true
+		set_physics_process(false)
 		# Animal de caça tomba em carcaça ao ser abatido pelos caçadores
 		if _visual_root != null and is_instance_valid(_visual_root):
+			var anim_p := _visual_root.find_child("AnimationPlayer", true, false) as AnimationPlayer
+			if anim_p != null:
+				anim_p.stop()
 			if _death_tween != null and _death_tween.is_valid():
 				_death_tween.kill()
 			_death_tween = create_tween().set_trans(Tween.TRANS_BOUNCE).set_ease(Tween.EASE_OUT)
@@ -191,6 +195,8 @@ func flash_target() -> void:
 func trigger_panic_flee(threat_pos: Vector3) -> void:
 	if not is_fauna_animal() or _is_carcass:
 		return
+	if not bool(MapEcology.SPECIES.get(variant, {}).get("flees", true)):
+		return
 	var away := global_position - threat_pos
 	away.y = 0.0
 	if away.length_squared() < 0.01:
@@ -198,7 +204,7 @@ func trigger_panic_flee(threat_pos: Vector3) -> void:
 	_flee_direction = away.normalized()
 	_flee_timer = randf_range(1.2, 2.0)
 	if _visual_root != null:
-		_visual_root.look_at(global_position + _flee_direction, Vector3.UP)
+		_visual_root.look_at(global_position - _flee_direction, Vector3.UP)
 
 
 func get_display_name() -> String:

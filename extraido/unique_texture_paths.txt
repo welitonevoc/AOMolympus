@@ -1,0 +1,119 @@
+UI\background egypt opaque
+UI\background egypt opaque dark
+UI\background egypt transparent
+UI\background norse opaque
+UI\background norse opaque dark
+UI\background norse transparent
+UI\boarder egypt bottom left corner
+UI\boarder egypt bottom middle
+UI\boarder egypt bottom right corner
+UI\boarder egypt middle left
+UI\boarder egypt middle right
+UI\boarder egypt top left corner
+UI\boarder egypt top middle
+UI\boarder egypt top right corner
+UI\boarder norse bottom left corner
+UI\boarder norse bottom middle
+UI\boarder norse bottom right corner
+UI\boarder norse middle left
+UI\boarder norse middle right
+UI\boarder norse top left corner
+UI\boarder norse top middle
+UI\boarder norse top right corner
+UI\campmap_B_Egypt7
+UI\campmap_B_Greece7
+UI\campmap_B_Greece8
+UI\campmap_B_Norselands3
+UI\campmap_B_Norselands4
+UI\campmap_B_atlantis6
+UI\campmap_B_atlantis7
+UI\campmap_C_Egypt7
+UI\campmap_C_Greece7
+UI\campmap_C_Greece8
+UI\campmap_C_Norselands3
+UI\campmap_C_Norselands4
+UI\campmap_C_atlantis6
+UI\campmap_C_atlantis7
+UI\campmap_F_Egypt7
+UI\campmap_F_Greece7
+UI\campmap_F_Greece8
+UI\campmap_F_Norselands3
+UI\campmap_F_Norselands4
+UI\campmap_F_atlantis6
+UI\campmap_F_atlantis7
+UI\campmap_G_Egypt7
+UI\campmap_G_Greece7
+UI\campmap_G_Greece8
+UI\campmap_G_Norselands3
+UI\campmap_G_Norselands4
+UI\campmap_G_atlantis6
+UI\campmap_G_atlantis7
+UI\campmap_I_Egypt7
+UI\campmap_I_Greece7
+UI\campmap_I_Greece8
+UI\campmap_I_Norselands3
+UI\campmap_I_Norselands4
+UI\campmap_I_atlantis6
+UI\campmap_I_atlantis7
+UI\campmap_K_Egypt7
+UI\campmap_K_Greece7
+UI\campmap_K_Greece8
+UI\campmap_K_Norselands3
+UI\campmap_K_Norselands4
+UI\campmap_K_atlantis6
+UI\campmap_K_atlantis7
+UI\campmap_S_Egypt7
+UI\campmap_S_Greece7
+UI\campmap_S_Greece8
+UI\campmap_S_Norselands3
+UI\campmap_S_Norselands4
+UI\campmap_S_atlantis6
+UI\campmap_S_atlantis7
+UI\ui border egypt bottom left corner
+UI\ui border egypt bottom middle
+UI\ui border egypt bottom right corner
+UI\ui border egypt left middle
+UI\ui border egypt right middle
+UI\ui border egypt top left corner
+UI\ui border egypt top middle
+UI\ui border egypt top right corner
+UI\ui border norse bottom left corner
+UI\ui border norse bottom middle
+UI\ui border norse bottom right corner
+UI\ui border norse left middle
+UI\ui border norse right middle
+UI\ui border norse top left corner
+UI\ui border norse top middle
+UI\ui border norse top right corner
+icons\E Charge Bar
+icons\N Charge Bar
+icons\button background Egyptian
+icons\button background Norse
+icons\icon object stat empty Egyptian
+icons\icon object stat empty Norse
+icons\icon object stat full Egyptian
+icons\icon object stat full Norse
+icons\ui_E_bottom tab in
+icons\ui_E_bottom tab out
+icons\ui_E_flare
+icons\ui_E_flare_In
+icons\ui_E_home
+icons\ui_E_home_In
+icons\ui_E_menuicon
+icons\ui_E_top tab in
+icons\ui_E_top tab out
+icons\ui_N_bottom tab in
+icons\ui_N_bottom tab out
+icons\ui_N_flare_In
+icons\ui_N_home
+icons\ui_N_home_In
+icons\ui_N_menuicon
+icons\ui_N_top tab in
+icons\ui_N_top tab out
+icons\ui_e_furledbanner
+icons\ui_g_furledbanner
+icons\ui_n_flare
+icons\ui_n_idlevillager_banner
+icons\ui_n_idlevillager_banner_10
+icons\ui_n_idlevillager_banner_2
+icons\ui_n_idlevillager_banner_5

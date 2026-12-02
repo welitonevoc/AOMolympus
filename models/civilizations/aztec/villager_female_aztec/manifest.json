@@ -1,10 +1,9 @@
 {
-  "slug": "villager_female_aztec",
-  "name": "Macehualli Feminina",
-  "civilization": "aztec",
+  "unit": "villager_female_aztec",
+  "civ": "aztec",
   "category": "unit",
   "role": "worker",
-  "base": "villager_female_aztec_base.glb",
+  "base": "aztec_female_consolidated.glb",
   "source_brg": "villager m female_carryidleb.brg",
   "frames": 2,
   "vertices": 174,
@@ -57,7 +56,7 @@
     "BACKABDOMEN_Socket": [
       0.0038,
       1.3672,
-      0.0031
+      -0.0031
     ],
     "LEFTLEG_Socket": [
       0.1943,
@@ -102,6 +101,11 @@
   },
   "accessories": [],
   "animations": {
-    "idle": "villager_female_aztec_base.glb"
-  }
+    "idle": "aztec_female_consolidated.glb",
+    "build": "aztec_female_consolidated.glb",
+    "pray": "aztec_female_consolidated.glb",
+    "gather": "aztec_female_consolidated.glb",
+    "gather_bush": "aztec_female_consolidated.glb"
+  },
+  "consolidated": true
 }

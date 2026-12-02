@@ -128,7 +128,11 @@ func _on_pointer_up(screen_pos: Vector2) -> void:
 		return
 
 	if not GameState.pending_build_kind.is_empty():
-		_confirm_build_placement(screen_pos)
+		var gpos: Variant = _project_to_ground(screen_pos)
+		if _build_ghost != null and _build_ghost.visible and _build_ghost.global_position != Vector3.ZERO and gpos is Vector3 and (gpos as Vector3).distance_to(_build_ghost.global_position) < 4.5:
+			_confirm_build_placement(screen_pos)
+		else:
+			_update_build_ghost(screen_pos)
 		_cancel_tracking()
 		return
 
@@ -184,6 +188,13 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 				AudioDirector.play_sfx_3d("voice_order", collider.global_position, GameState.active_pantheon)
 				GameState.notify("Aldeoes enviados para concluir %s." % collider.get_display_name(), false)
 				return
+			if collider.building_kind == "temple" and collider.is_constructed and selected_villagers.size() > 0:
+				for v in selected_villagers:
+					v.command_pray(collider)
+				_spawn_ring_marker(collider.global_position, Color("#eab308"), Color("#fef08a"), CursorManager.CursorType.BUILD)
+				AudioDirector.play_sfx_3d("voice_order", collider.global_position, GameState.active_pantheon)
+				GameState.notify("Aldeões adorando no Templo (+Favor).", false)
+				return
 			GameState.set_selection([collider])
 			return
 
@@ -198,6 +209,8 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 				AudioDirector.play_sfx_3d("voice_order", collider.global_position, GameState.active_pantheon)
 				GameState.notify("Coletando %s." % collider.get_display_name(), false)
 				return
+			GameState.set_selection([collider])
+			return
 
 	if selected_units.size() > 0:
 		var ground_pos: Variant = _project_to_ground(screen_pos)
@@ -220,6 +233,18 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 			_spawn_ring_marker(ground_pos, Color("#d4af37"), Color("#f6e08b"), CursorManager.CursorType.MOVE)
 			AudioDirector.play_sfx_3d("voice_order", ground_pos, GameState.active_pantheon)
 	else:
+		var selected_buildings: Array = []
+		for e in GameState.selected_entities:
+			if is_instance_valid(e) and e is BuildingActor and (e as BuildingActor).faction == "player":
+				selected_buildings.append(e)
+		if selected_buildings.size() > 0:
+			var ground_pos: Variant = _project_to_ground(screen_pos)
+			if ground_pos is Vector3:
+				for sb in selected_buildings:
+					(sb as BuildingActor).set_rally_point(ground_pos)
+				_spawn_ring_marker(ground_pos, Color("#38bdf8"), Color("#bae6fd"), CursorManager.CursorType.MOVE)
+				GameState.notify("Ponto de encontro definido.", false)
+				return
 		GameState.set_selection([])
 
 
@@ -471,14 +496,16 @@ func _on_build_mode_changed(kind: String) -> void:
 
 
 func _update_build_ghost(screen_pos: Vector2) -> void:
-	if _build_ghost == null or not _build_ghost.visible:
+	if _build_ghost == null:
 		return
+	_build_ghost.visible = true
 	var ground_pos: Variant = _project_to_ground(screen_pos)
 	if not (ground_pos is Vector3):
 		return
-	var snapped := Vector3(snappedf(ground_pos.x, 1.0), 1.0, snappedf(ground_pos.z, 1.0))
+	# Usa a altura real do relevo (plateaus elevados na Acropolis, etc.)
+	var snapped := Vector3(snappedf(ground_pos.x, 1.0), ground_pos.y, snappedf(ground_pos.z, 1.0))
 	_build_ghost.global_position = snapped
-	var valid: bool = _can_place_at(Vector3(snapped.x, 0.0, snapped.z), GameState.pending_build_kind)
+	var valid: bool = _can_place_at(Vector3(snapped.x, snapped.y, snapped.z), GameState.pending_build_kind)
 	_build_ghost.material_override = _ghost_valid_mat if valid else _ghost_invalid_mat
 
 
@@ -487,7 +514,7 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 	var ground_pos: Variant = _project_to_ground(screen_pos)
 	if not (ground_pos is Vector3):
 		return
-	var pos := Vector3(snappedf(ground_pos.x, 1.0), 0.0, snappedf(ground_pos.z, 1.0))
+	var pos := Vector3(snappedf(ground_pos.x, 1.0), ground_pos.y, snappedf(ground_pos.z, 1.0))
 	if not _can_place_at(pos, kind):
 		GameState.notify("Local obstruido ou fora do terreno jogavel.", true)
 		return
@@ -535,12 +562,16 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 	for b in get_tree().get_nodes_in_group("buildings"):
 		if b is BuildingActor:
 			var fp_other: float = float(PantheonCatalog.get_building_spec(b.building_kind).get("footprint", 2.2))
-			var min_dist: float = (fp_new + fp_other) * 1.15 + 1.4
+			var min_dist: float = (fp_new + fp_other) * 1.25 + 1.8
+			if kind == "town_center" and b.building_kind == "town_center":
+				min_dist = maxf(min_dist, 24.0)
 			if b.global_position.distance_to(pos) < min_dist:
 				return false
 	for r in get_tree().get_nodes_in_group("resources"):
-		if r is ResourceNode and r.global_position.distance_to(pos) < fp_new * 1.15 + 1.8:
-			return false
+		if r is ResourceNode and not r.is_depleted():
+			var d_xz := Vector2(r.global_position.x - pos.x, r.global_position.z - pos.z).length()
+			if d_xz < fp_new * 1.15 + 1.8:
+				return false
 	return true
 
 
@@ -672,11 +703,17 @@ func _setup_build_ghost() -> void:
 	_ghost_valid_mat.albedo_color = Color(0.13, 0.77, 0.37, 0.45)
 	_ghost_valid_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_ghost_valid_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ghost_valid_mat.emission_enabled = true
+	_ghost_valid_mat.emission = Color(0.13, 0.77, 0.37, 1.0)
+	_ghost_valid_mat.emission_energy_multiplier = 0.6
 
 	_ghost_invalid_mat = StandardMaterial3D.new()
 	_ghost_invalid_mat.albedo_color = Color(0.94, 0.27, 0.27, 0.5)
 	_ghost_invalid_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	_ghost_invalid_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_ghost_invalid_mat.emission_enabled = true
+	_ghost_invalid_mat.emission = Color(0.94, 0.27, 0.27, 1.0)
+	_ghost_invalid_mat.emission_energy_multiplier = 0.6
 
 	_build_ghost = MeshInstance3D.new()
 	_build_ghost.visible = false

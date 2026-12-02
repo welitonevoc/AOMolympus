@@ -1,0 +1,160 @@
+{
+  "background": {
+    "egypt": {
+      "opaque": "UI\\background egypt opaque",
+      "opaque_dark": "UI\\background egypt opaque dark",
+      "transparent": "UI\\background egypt transparent"
+    },
+    "norse": {
+      "opaque": "UI\\background norse opaque",
+      "opaque_dark": "UI\\background norse opaque dark",
+      "transparent": "UI\\background norse transparent"
+    }
+  },
+  "boarder": {
+    "egypt": {
+      "bottom_left_corner": "UI\\boarder egypt bottom left corner",
+      "bottom_middle": "UI\\boarder egypt bottom middle",
+      "bottom_right_corner": "UI\\boarder egypt bottom right corner",
+      "middle_left": "UI\\boarder egypt middle left",
+      "middle_right": "UI\\boarder egypt middle right",
+      "top_left_corner": "UI\\boarder egypt top left corner",
+      "top_middle": "UI\\boarder egypt top middle",
+      "top_right_corner": "UI\\boarder egypt top right corner"
+    },
+    "norse": {
+      "bottom_left_corner": "UI\\boarder norse bottom left corner",
+      "bottom_middle": "UI\\boarder norse bottom middle",
+      "bottom_right_corner": "UI\\boarder norse bottom right corner",
+      "middle_left": "UI\\boarder norse middle left",
+      "middle_right": "UI\\boarder norse middle right",
+      "top_left_corner": "UI\\boarder norse top left corner",
+      "top_middle": "UI\\boarder norse top middle",
+      "top_right_corner": "UI\\boarder norse top right corner"
+    }
+  },
+  "campmap": {
+    "egypt": {
+      "B": "UI\\campmap_B_Egypt7",
+      "C": "UI\\campmap_C_Egypt7",
+      "F": "UI\\campmap_F_Egypt7",
+      "G": "UI\\campmap_G_Egypt7",
+      "I": "UI\\campmap_I_Egypt7",
+      "K": "UI\\campmap_K_Egypt7",
+      "S": "UI\\campmap_S_Egypt7"
+    },
+    "norse": {
+      "B": "UI\\campmap_B_Norselands3",
+      "C": "UI\\campmap_C_Norselands3",
+      "F": "UI\\campmap_F_Norselands3",
+      "G": "UI\\campmap_G_Norselands3",
+      "I": "UI\\campmap_I_Norselands3",
+      "K": "UI\\campmap_K_Norselands3",
+      "S": "UI\\campmap_S_Norselands3"
+    },
+    "greece7": {
+      "B": "UI\\campmap_B_Greece7",
+      "C": "UI\\campmap_C_Greece7",
+      "F": "UI\\campmap_F_Greece7",
+      "G": "UI\\campmap_G_Greece7",
+      "I": "UI\\campmap_I_Greece7",
+      "K": "UI\\campmap_K_Greece7",
+      "S": "UI\\campmap_S_Greece7"
+    },
+    "greece8": {
+      "B": "UI\\campmap_B_Greece8",
+      "C": "UI\\campmap_C_Greece8",
+      "F": "UI\\campmap_F_Greece8",
+      "G": "UI\\campmap_G_Greece8",
+      "I": "UI\\campmap_I_Greece8",
+      "K": "UI\\campmap_K_Greece8",
+      "S": "UI\\campmap_S_Greece8"
+    }
+  },
+  "ui_border": {
+    "egypt": {
+      "bottom_left_corner": "UI\\ui border egypt bottom left corner",
+      "bottom_middle": "UI\\ui border egypt bottom middle",
+      "bottom_right_corner": "UI\\ui border egypt bottom right corner",
+      "left_middle": "UI\\ui border egypt left middle",
+      "right_middle": "UI\\ui border egypt right middle",
+      "top_left_corner": "UI\\ui border egypt top left corner",
+      "top_middle": "UI\\ui border egypt top middle",
+      "top_right_corner": "UI\\ui border egypt top right corner"
+    },
+    "norse": {
+      "bottom_left_corner": "UI\\ui border norse bottom left corner",
+      "bottom_middle": "UI\\ui border norse bottom middle",
+      "bottom_right_corner": "UI\\ui border norse bottom right corner",
+      "left_middle": "UI\\ui border norse left middle",
+      "right_middle": "UI\\ui border norse right middle",
+      "top_left_corner": "UI\\ui border norse top left corner",
+      "top_middle": "UI\\ui border norse top middle",
+      "top_right_corner": "UI\\ui border norse top right corner"
+    }
+  },
+  "ui_tabs": {
+    "bottom_in": {
+      "E": "icons\\ui_E_bottom tab in",
+      "N": "icons\\ui_N_bottom tab in"
+    },
+    "bottom_out": {
+      "E": "icons\\ui_E_bottom tab out",
+      "N": "icons\\ui_N_bottom tab out"
+    },
+    "flare": {
+      "E": "icons\\ui_E_flare",
+      "N": "icons\\ui_N_flare"
+    },
+    "flare_in": {
+      "E": "icons\\ui_E_flare_In",
+      "N": "icons\\ui_N_flare_In"
+    },
+    "home": {
+      "E": "icons\\ui_E_home",
+      "N": "icons\\ui_N_home"
+    },
+    "home_in": {
+      "E": "icons\\ui_E_home_In",
+      "N": "icons\\ui_N_home_In"
+    },
+    "menuicon": {
+      "E": "icons\\ui_E_menuicon",
+      "N": "icons\\ui_N_menuicon"
+    },
+    "top_in": {
+      "E": "icons\\ui_E_top tab in",
+      "N": "icons\\ui_N_top tab in"
+    },
+    "top_out": {
+      "E": "icons\\ui_E_top tab out",
+      "N": "icons\\ui_N_top tab out"
+    }
+  },
+  "ui_furledbanner": {
+    "e": "icons\\ui_e_furledbanner",
+    "g": "icons\\ui_g_furledbanner"
+  },
+  "ui_idlevillager_banner": {
+    "banner_10": "icons\\ui_n_idlevillager_banner_10",
+    "banner_5": "icons\\ui_n_idlevillager_banner_5",
+    "banner_2": "icons\\ui_n_idlevillager_banner_2",
+    "banner": "icons\\ui_n_idlevillager_banner"
+  },
+  "ui_charge_bar": {
+    "E": "icons\\E Charge Bar",
+    "N": "icons\\N Charge Bar"
+  },
+  "ui_button_background": {
+    "Egyptian": "icons\\button background Egyptian",
+    "Norse": "icons\\button background Norse"
+  },
+  "ui_icon_stat_empty": {
+    "Egyptian": "icons\\icon object stat empty Egyptian",
+    "Norse": "icons\\icon object stat empty Norse"
+  },
+  "ui_icon_stat_full": {
+    "Egyptian": "icons\\icon object stat full Egyptian",
+    "Norse": "icons\\icon object stat full Norse"
+  }
+}

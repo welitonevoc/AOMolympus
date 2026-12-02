@@ -1,0 +1,4297 @@
+{
+  "!house": [
+    "Idle"
+  ],
+  "academy": [
+    "idle",
+    "Death"
+  ],
+  "agamemnon": [
+    "Idle",
+    "Walk",
+    "Attack",
+    "Bored",
+    "Death",
+    "Recover",
+    "Flail",
+    "Cinematic"
+  ],
+  "ajax": [
+    "Idle",
+    "Bored",
+    "Flail",
+    "Attack",
+    "Gore",
+    "death",
+    "Recover",
+    "Walk",
+    "Cinematic"
+  ],
+  "amanra": [
+    "Idle",
+    "Bored",
+    "flail",
+    "carry",
+    "attack",
+    "death",
+    "recover",
+    "JumpFly",
+    "Walk",
+    "Cinematic"
+  ],
+  "animal attractor": [
+    "Idle",
+    "Birth",
+    "Death"
+  ],
+  "anubite": [
+    "Idle",
+    "Birth",
+    "Attack",
+    "Death",
+    "Run",
+    "Bored",
+    "walk",
+    "JumpTakeoff",
+    "JumpFly",
+    "JumpLand"
+  ],
+  "ape of set": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Attack",
+    "Flail"
+  ],
+  "apep": [
+    "Idle",
+    "Attack",
+    "walkAttack",
+    "death",
+    "Run",
+    "bored",
+    "walk"
+  ],
+  "archer": [
+    "Idle",
+    "run",
+    "walk",
+    "WalkAttack",
+    "RangedAttack",
+    "Death",
+    "Bored",
+    "Flail"
+  ],
+  "archery range": [
+    "idle",
+    "Death"
+  ],
+  "arkantos boost sfx": [
+    "idle"
+  ],
+  "arkantos": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Recover",
+    "Walk",
+    "Flail",
+    "whirlwindAttack",
+    "Cinematic"
+  ],
+  "arkantosman": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Recover",
+    "Walk",
+    "Flail",
+    "Gore"
+  ],
+  "armor glow small": [
+    "None"
+  ],
+  "armory": [
+    "Idle",
+    "Death"
+  ],
+  "arrow flaming": [
+    "Idle",
+    "Bored"
+  ],
+  "arrow signal": [
+    "idle"
+  ],
+  "arrow splash sfx": [
+    "Idle"
+  ],
+  "arrow": [
+    "Idle",
+    "Bored"
+  ],
+  "athena": [
+    "Birth",
+    "Idle",
+    "Attack",
+    "Flail",
+    "death",
+    "Walk",
+    "Bored",
+    "Cinematic"
+  ],
+  "atlantis tile dead": [
+    "Idle"
+  ],
+  "atlantis tile": [
+    "Idle",
+    "Death"
+  ],
+  "atlantis wall connector": [
+    "None"
+  ],
+  "atlantis wall long": [
+    "None"
+  ],
+  "atlantis wall short": [
+    "None"
+  ],
+  "atlantis": [
+    "idle",
+    "Cinematic"
+  ],
+  "aurochs": [
+    "Idle",
+    "Death",
+    "Walk",
+    "Attack",
+    "Flail"
+  ],
+  "avalanche": [
+    "Idle",
+    "Walk"
+  ],
+  "avenger": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "Attack",
+    "whirlwindAttack",
+    "Flail"
+  ],
+  "axe": [
+    "Idle"
+  ],
+  "axeman": [
+    "Idle",
+    "run",
+    "walk",
+    "Attack",
+    "WalkAttack",
+    "Death",
+    "Bored",
+    "Flail",
+    "Cinematic"
+  ],
+  "baboon": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Attack",
+    "Flail"
+  ],
+  "ball of fire impact": [
+    "Idle"
+  ],
+  "ball of fire": [
+    "Idle"
+  ],
+  "ballista shot": [
+    "idle"
+  ],
+  "ballista tower": [
+    "Idle",
+    "RangedAttack",
+    "death"
+  ],
+  "ballista": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "Death"
+  ],
+  "bandit migdol": [
+    "idle",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "barracks": [
+    "idle",
+    "Death"
+  ],
+  "barrel": [
+    "Idle"
+  ],
+  "barrels": [
+    "Idle"
+  ],
+  "battle boar": [
+    "Bored",
+    "Flail",
+    "Death",
+    "Birth",
+    "Idle",
+    "Walk",
+    "Attack",
+    "Gore"
+  ],
+  "bear": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Flail"
+  ],
+  "berry bush new": [
+    "Idle"
+  ],
+  "berry bush": [
+    "None"
+  ],
+  "big gold mine": [
+    "None"
+  ],
+  "bigrock": [
+    "None"
+  ],
+  "bird flock": [
+    "idle",
+    "walk"
+  ],
+  "bird": [
+    "Attack",
+    "Death",
+    "Idle",
+    "Bored",
+    "run",
+    "Walk"
+  ],
+  "blood cinematic": [
+    "Idle"
+  ],
+  "blood flow": [
+    "Idle"
+  ],
+  "blood gore": [
+    "Idle"
+  ],
+  "blood": [
+    "None"
+  ],
+  "blowing leaves": [
+    "Idle"
+  ],
+  "blowing tree": [
+    "Death",
+    "Idle"
+  ],
+  "boar": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Attack"
+  ],
+  "bolder rolling 2": [
+    "Idle",
+    "Death",
+    "walk"
+  ],
+  "bolder rolling dead": [
+    "idle"
+  ],
+  "bolder rolling": [
+    "Idle",
+    "Death",
+    "walk"
+  ],
+  "bolder wall": [
+    "Idle"
+  ],
+  "bolt scorch": [
+    "Idle"
+  ],
+  "bolt strike": [
+    "Idle"
+  ],
+  "bondi": [
+    "Bored",
+    "Idle",
+    "Build",
+    "Walk",
+    "Attack",
+    "Death",
+    "Flail"
+  ],
+  "bouy": [
+    "Idle"
+  ],
+  "bramble base": [
+    "idle"
+  ],
+  "bramble stem": [
+    "Idle",
+    "Flail",
+    "Attack",
+    "death",
+    "Pickup"
+  ],
+  "bramble": [
+    "Idle"
+  ],
+  "bridge": [
+    "Idle",
+    "death"
+  ],
+  "broken siege weapons": [
+    "None"
+  ],
+  "brokk": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedAttack",
+    "Death",
+    "Recover",
+    "Idle",
+    "Bored",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "GatherHunt",
+    "GatherBush",
+    "carry",
+    "Cinematic"
+  ],
+  "building e temple b_ruins": [
+    "None"
+  ],
+  "bush": [
+    "None"
+  ],
+  "camel": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk"
+  ],
+  "camelry": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "camera motion arrow": [
+    "Idle"
+  ],
+  "camera start": [
+    "Idle"
+  ],
+  "camera": [
+    "Idle"
+  ],
+  "camp": [
+    "None"
+  ],
+  "campfire": [
+    "Idle"
+  ],
+  "caravan egyptian": [
+    "idle",
+    "walk",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "caravan greek": [
+    "idle",
+    "Flail",
+    "walk",
+    "Bored",
+    "Death"
+  ],
+  "caravan norse": [
+    "idle",
+    "walk",
+    "Bored",
+    "Flail",
+    "Death"
+  ],
+  "carcinos": [
+    "Walk",
+    "Idle",
+    "Attack",
+    "Death",
+    "Bored",
+    "Flail",
+    "Birth"
+  ],
+  "caribou": [
+    "Bored",
+    "Death",
+    "Idle",
+    "walk",
+    "attack",
+    "Run",
+    "Flail"
+  ],
+  "carved stone block": [
+    "None"
+  ],
+  "cataphract": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "catapult shot": [
+    "None",
+    "Bored"
+  ],
+  "catapult": [
+    "death",
+    "RangedAttack",
+    "walk",
+    "idle"
+  ],
+  "cattle": [
+    "None"
+  ],
+  "centaur": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Bored",
+    "Death",
+    "Walk",
+    "rangedAttack",
+    "charging",
+    "Birth"
+  ],
+  "chariot archer": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "RangedAttack",
+    "Flail"
+  ],
+  "chariot": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Attack",
+    "Walk",
+    "WalkAttack"
+  ],
+  "charioteria": [
+    "idle"
+  ],
+  "charon ferry": [
+    "Idle",
+    "Walk",
+    "Pickup",
+    "RangedAttack",
+    "death",
+    "Birth"
+  ],
+  "charred building": [
+    "None"
+  ],
+  "charred ground": [
+    "none"
+  ],
+  "chicken blood": [
+    "Idle"
+  ],
+  "chicken exploding": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk"
+  ],
+  "chicken": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk"
+  ],
+  "chimera": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "Attack",
+    "Flail",
+    "Charging"
+  ],
+  "chiron": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Recover",
+    "Flail",
+    "Walk",
+    "RangedAttack",
+    "Charging",
+    "Cinematic"
+  ],
+  "cinematic block": [
+    "None"
+  ],
+  "cinematic dead bodies": [
+    "Idle"
+  ],
+  "cinematic hero horse": [
+    "Idle",
+    "Death",
+    "Attack",
+    "walkAttack",
+    "Walk",
+    "Run"
+  ],
+  "cinematic hero mounted": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "WalkAttack",
+    "Cinematic"
+  ],
+  "cinematic hero on foot": [
+    "Idle",
+    "Walk",
+    "Build",
+    "Run",
+    "CastAttack",
+    "Attack",
+    "walkAttack",
+    "Death",
+    "Cinematic"
+  ],
+  "cinematic palms": [
+    "Idle"
+  ],
+  "cinematic rocks": [
+    "None"
+  ],
+  "cinematic scorch": [
+    "Idle"
+  ],
+  "cinematic trees": [
+    "Idle"
+  ],
+  "cinematic wake": [
+    "idle"
+  ],
+  "circe": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Flail",
+    "Walk",
+    "Charging",
+    "Cinematic"
+  ],
+  "citadel center": [
+    "Idle",
+    "RangedAttack",
+    "Birth",
+    "Death"
+  ],
+  "cliff": [
+    "None"
+  ],
+  "clone sfx": [
+    "Idle"
+  ],
+  "colossus": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Eat",
+    "Death",
+    "Walk",
+    "Attack",
+    "Flail"
+  ],
+  "columns broken": [
+    "Idle"
+  ],
+  "columns fallen": [
+    "idle"
+  ],
+  "columns": [
+    "idle"
+  ],
+  "construction extra large": [
+    "None"
+  ],
+  "construction large": [
+    "None"
+  ],
+  "construction medium": [
+    "None"
+  ],
+  "construction small": [
+    "None"
+  ],
+  "conversion sfx": [
+    "Idle"
+  ],
+  "cow": [
+    "Idle",
+    "Bored",
+    "death",
+    "Walk",
+    "Run",
+    "Flail"
+  ],
+  "crab blood": [
+    "Idle"
+  ],
+  "crate small": [
+    "None"
+  ],
+  "crate": [
+    "None"
+  ],
+  "crocodile of set": [
+    "Birth",
+    "bored",
+    "death",
+    "attack",
+    "walk",
+    "run",
+    "idle",
+    "Flail"
+  ],
+  "crocodile summoned": [
+    "bored",
+    "death",
+    "attack",
+    "walkAttack",
+    "walk",
+    "run",
+    "idle",
+    "Flail"
+  ],
+  "crocodile wild": [
+    "bored",
+    "death",
+    "attack",
+    "walk",
+    "run",
+    "idle",
+    "Flail"
+  ],
+  "crocodile": [
+    "Birth",
+    "bored",
+    "death",
+    "attack",
+    "walk",
+    "run",
+    "idle",
+    "Flail"
+  ],
+  "crossbowman": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "crowned crane": [
+    "Bored",
+    "Death",
+    "Idle",
+    "walk",
+    "Run",
+    "Flail",
+    "Attack"
+  ],
+  "curse sfx": [
+    "Idle",
+    "Death"
+  ],
+  "cyclops": [
+    "Flail",
+    "Birth",
+    "Idle",
+    "Bored",
+    "Attack",
+    "death",
+    "Pickup",
+    "Walk"
+  ],
+  "cypress a": [
+    "Idle"
+  ],
+  "cypress b": [
+    "Idle"
+  ],
+  "cypress": [
+    "None"
+  ],
+  "deer": [
+    "Bored",
+    "Death",
+    "Idle",
+    "walk",
+    "attack",
+    "Run",
+    "Flail"
+  ],
+  "destroyed buildings large": [
+    "Idle"
+  ],
+  "destroyed buildings med": [
+    "Idle"
+  ],
+  "destroyed buildings small": [
+    "Idle"
+  ],
+  "destruction 1x1": [
+    "None"
+  ],
+  "destruction 2x2": [
+    "None"
+  ],
+  "destruction 3x3": [
+    "Idle"
+  ],
+  "destruction 4x4": [
+    "None"
+  ],
+  "destruction 5x5": [
+    "None"
+  ],
+  "destruction 8x8": [
+    "None"
+  ],
+  "destruction citadel": [
+    "Idle"
+  ],
+  "destruction extra large": [
+    "None"
+  ],
+  "destruction large": [
+    "None"
+  ],
+  "destruction medium": [
+    "None"
+  ],
+  "destruction settlement": [
+    "Idle"
+  ],
+  "destruction small": [
+    "None"
+  ],
+  "dig pile": [
+    "None"
+  ],
+  "dock": [
+    "Idle",
+    "Death"
+  ],
+  "dog": [
+    "None"
+  ],
+  "dove": [
+    "Idle"
+  ],
+  "drowned man": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Bored",
+    "Death",
+    "walkAttack",
+    "Attack"
+  ],
+  "dust devil": [
+    "idle"
+  ],
+  "dust large": [
+    "Idle"
+  ],
+  "dust medium": [
+    "Idle"
+  ],
+  "dust small": [
+    "Idle"
+  ],
+  "dwarf foundry": [
+    "Idle",
+    "Death"
+  ],
+  "dwarf": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "run",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "GatherHunt",
+    "GatherBush",
+    "carry"
+  ],
+  "dwarven forge": [
+    "Idle"
+  ],
+  "einheriar boost sfx": [
+    "idle"
+  ],
+  "einheriar": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Flail",
+    "Death",
+    "Attack",
+    "whirlwindAttack",
+    "Walk"
+  ],
+  "eitri": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedAttack",
+    "Death",
+    "Recover",
+    "Idle",
+    "Bored",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "GatherHunt",
+    "carry",
+    "GatherBush",
+    "Cinematic"
+  ],
+  "elephant": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk",
+    "Birth",
+    "Flail"
+  ],
+  "elk": [
+    "Bored",
+    "Death",
+    "Idle",
+    "walk",
+    "Run",
+    "Flail",
+    "Attack"
+  ],
+  "enrage area sfx": [
+    "Idle"
+  ],
+  "enrage recover sfx": [
+    "Idle",
+    "Death"
+  ],
+  "enrage sfx": [
+    "Idle",
+    "Death"
+  ],
+  "evil cloud sfx": [
+    "idle"
+  ],
+  "excavation": [
+    "None"
+  ],
+  "falcon": [
+    "None"
+  ],
+  "falling palm": [
+    "Idle",
+    "Death"
+  ],
+  "fancy gate": [
+    "None"
+  ],
+  "fancy wall": [
+    "None"
+  ],
+  "farm": [
+    "Idle"
+  ],
+  "female": [
+    "Attack",
+    "Death",
+    "Idle",
+    "Bored",
+    "walk"
+  ],
+  "fence iron": [
+    "Idle"
+  ],
+  "fence stone": [
+    "Idle"
+  ],
+  "fence wood": [
+    "Idle"
+  ],
+  "fenris wolf": [
+    "Birth",
+    "idle",
+    "walk",
+    "run",
+    "Attack",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "ferryman": [
+    "Idle",
+    "Run"
+  ],
+  "fertile terrain farm": [
+    "idle"
+  ],
+  "fertile terrain plot": [
+    "idle"
+  ],
+  "fimbulwinter sfx": [
+    "Idle"
+  ],
+  "fimbulwinter wolf": [
+    "idle",
+    "walk",
+    "run",
+    "Attack",
+    "walkAttack",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "fire breath": [
+    "Idle"
+  ],
+  "fire giant": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "Attack",
+    "walkAttack",
+    "RangedAttack",
+    "Charging",
+    "Flail",
+    "Cinematic"
+  ],
+  "fire hades": [
+    "Idle"
+  ],
+  "fire object big": [
+    "Idle"
+  ],
+  "fire object": [
+    "Idle"
+  ],
+  "fire pit": [
+    "Idle"
+  ],
+  "fire wall": [
+    "None"
+  ],
+  "fire wood": [
+    "Idle"
+  ],
+  "fire": [
+    "Idle"
+  ],
+  "fish - anchovy": [
+    "idle"
+  ],
+  "fish - herring": [
+    "idle"
+  ],
+  "fish - mahi": [
+    "idle"
+  ],
+  "fish - perch": [
+    "idle"
+  ],
+  "fish - salmon": [
+    "idle"
+  ],
+  "fishing ship egyptian": [
+    "idle",
+    "walk",
+    "death",
+    "GatherFish",
+    "carry",
+    "pickup"
+  ],
+  "fishing ship greek": [
+    "Idle",
+    "Walk",
+    "Death",
+    "GatherFish",
+    "Carry",
+    "Pickup"
+  ],
+  "fishing ship norse": [
+    "idle",
+    "walk",
+    "death",
+    "GatherFish",
+    "Carry",
+    "Pickup"
+  ],
+  "flag numbered": [
+    "none"
+  ],
+  "flag pole": [
+    "None",
+    "idle"
+  ],
+  "flag": [
+    "Idle"
+  ],
+  "flaming footprint": [
+    "Idle"
+  ],
+  "floating ice": [
+    "None"
+  ],
+  "flowers": [
+    "None"
+  ],
+  "flying dwarf": [
+    "None",
+    "Attack",
+    "Death",
+    "Idle",
+    "run",
+    "Walk"
+  ],
+  "flying purple hippo": [
+    "Death",
+    "Attack",
+    "Walk",
+    "Idle",
+    "Birth",
+    "Flail"
+  ],
+  "flying scout": [
+    "Death",
+    "Walk",
+    "Idle",
+    "Bored",
+    "Attack",
+    "walkAttack"
+  ],
+  "flying unit": [
+    "None",
+    "Attack",
+    "Death",
+    "Idle",
+    "Bored",
+    "run",
+    "Walk"
+  ],
+  "folstag flag bearer": [
+    "Walk",
+    "Idle",
+    "Recover",
+    "Flail",
+    "Bored",
+    "Death",
+    "Cinematic"
+  ],
+  "folstag flag": [
+    "idle",
+    "bored",
+    "death"
+  ],
+  "footprint animal large": [
+    "Idle"
+  ],
+  "footprint animal small": [
+    "Idle"
+  ],
+  "footprint cavalry": [
+    "Idle"
+  ],
+  "footprint elephant": [
+    "Idle"
+  ],
+  "footprint giant": [
+    "Idle"
+  ],
+  "footprint hydra": [
+    "Idle"
+  ],
+  "footprint military": [
+    "Idle"
+  ],
+  "footprint portable ram": [
+    "Idle"
+  ],
+  "footprint scarab": [
+    "Idle"
+  ],
+  "footprint scorpion": [
+    "Idle"
+  ],
+  "footprint siege": [
+    "Idle"
+  ],
+  "footprint villager": [
+    "Idle"
+  ],
+  "footprint wheel": [
+    "Idle"
+  ],
+  "forage": [
+    "None"
+  ],
+  "forest block": [
+    "None"
+  ],
+  "forest fire sfx": [
+    "idle"
+  ],
+  "forest lair": [
+    "None"
+  ],
+  "forkboy": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Flail",
+    "Attack",
+    "death",
+    "Walk"
+  ],
+  "fortress": [
+    "idle",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "fountain": [
+    "Idle"
+  ],
+  "frost drift": [
+    "Idle"
+  ],
+  "frost giant": [
+    "Bored",
+    "Flail",
+    "Birth",
+    "Idle",
+    "Death",
+    "Walk",
+    "FreezeAttack",
+    "Attack"
+  ],
+  "gargarensis": [
+    "Idle",
+    "Bored",
+    "attack",
+    "Pickup",
+    "death",
+    "Flail",
+    "Walk",
+    "run",
+    "Cinematic"
+  ],
+  "garrison flag": [
+    "Idle"
+  ],
+  "gate ram 2": [
+    "idle",
+    "attack",
+    "Death"
+  ],
+  "gate ram destroyed": [
+    "idle"
+  ],
+  "gate ram": [
+    "idle",
+    "attack",
+    "Death"
+  ],
+  "gate": [
+    "None",
+    "Opening",
+    "Closing",
+    "Closed",
+    "Opened"
+  ],
+  "gazelle of set": [
+    "Birth",
+    "Idle",
+    "Death",
+    "Attack",
+    "Walk",
+    "Run",
+    "Bored"
+  ],
+  "gazelle": [
+    "Birth",
+    "Idle",
+    "Death",
+    "Attack",
+    "Walk",
+    "Run",
+    "Bored"
+  ],
+  "generic corpse": [
+    "Idle"
+  ],
+  "ghost ship": [
+    "Idle",
+    "Walk",
+    "Pickup",
+    "RangedAttack",
+    "death",
+    "Birth"
+  ],
+  "ghost": [
+    "Idle"
+  ],
+  "ghostly head a": [
+    "Idle"
+  ],
+  "ghostly head b": [
+    "Idle"
+  ],
+  "giant duck-billed platypus": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack"
+  ],
+  "giant footprint": [
+    "Idle"
+  ],
+  "giant": [
+    "None"
+  ],
+  "giraffe of set": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "attack",
+    "Run",
+    "Flail"
+  ],
+  "giraffe": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "attack",
+    "Run",
+    "Flail"
+  ],
+  "goat": [
+    "bored",
+    "death",
+    "walk",
+    "idle"
+  ],
+  "god power test a": [
+    "Idle"
+  ],
+  "gold mine dwarven": [
+    "Idle",
+    "Birth"
+  ],
+  "gold mine small": [
+    "None"
+  ],
+  "gold mine tiny": [
+    "None"
+  ],
+  "gold mine": [
+    "Idle",
+    "Birth"
+  ],
+  "golden fleece": [
+    "bored",
+    "death",
+    "walk",
+    "idle"
+  ],
+  "golden lion": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Run",
+    "attack"
+  ],
+  "golem": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "Attack",
+    "Birth",
+    "walkAttack"
+  ],
+  "granary": [
+    "idle",
+    "Death"
+  ],
+  "grass": [
+    "None"
+  ],
+  "great box cart 2": [
+    "Walk",
+    "Idle"
+  ],
+  "great box cart": [
+    "Walk",
+    "Idle"
+  ],
+  "great box": [
+    "None",
+    "Cinematic"
+  ],
+  "grid block": [
+    "None"
+  ],
+  "grid scale": [
+    "None"
+  ],
+  "griffon": [
+    "Death",
+    "Walk",
+    "Idle",
+    "Bored",
+    "Attack",
+    "Birth",
+    "walkAttack",
+    "Flail"
+  ],
+  "growth": [
+    "Idle"
+  ],
+  "guardian sleeping": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "Attack"
+  ],
+  "guardian": [
+    "Idle",
+    "Flail",
+    "Bored",
+    "Death",
+    "Walk",
+    "Attack",
+    "walkAttack"
+  ],
+  "hades door": [
+    "Idle",
+    "Cinematic"
+  ],
+  "hades fire": [
+    "Idle"
+  ],
+  "hades gate": [
+    "None"
+  ],
+  "harpy": [
+    "Death",
+    "Walk",
+    "Idle",
+    "Birth",
+    "Bored",
+    "Attack"
+  ],
+  "hawk": [
+    "Walk",
+    "Idle"
+  ],
+  "hawksbill": [
+    "Idle"
+  ],
+  "healing area sfx": [
+    "Idle"
+  ],
+  "healing sfx": [
+    "Idle",
+    "Death"
+  ],
+  "healing spring object": [
+    "idle"
+  ],
+  "heavenlight": [
+    "Idle"
+  ],
+  "helepolis": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "hero birth": [
+    "Idle"
+  ],
+  "hero boar 2": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack"
+  ],
+  "hero boar": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack"
+  ],
+  "hero death": [
+    "Idle"
+  ],
+  "hero egyptian": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Build",
+    "Run",
+    "CastAttack",
+    "Attack",
+    "walkAttack",
+    "Death"
+  ],
+  "hero greek achilles": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "hero greek ajax": [
+    "Idle",
+    "Bored",
+    "Flail",
+    "Attack",
+    "Gore",
+    "death",
+    "Recover",
+    "Walk",
+    "Run"
+  ],
+  "hero greek argo": [
+    "Idle",
+    "death",
+    "RangedAttack",
+    "Walk"
+  ],
+  "hero greek atalanta": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Flail",
+    "Walk"
+  ],
+  "hero greek bellerophon": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "JumpFly",
+    "Attack",
+    "Flail"
+  ],
+  "hero greek chiron": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Recover",
+    "Flail",
+    "Walk",
+    "RangedAttack"
+  ],
+  "hero greek heracles": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Walk",
+    "Flail"
+  ],
+  "hero greek hippolyta": [
+    "Idle",
+    "Bored",
+    "rangedAttack",
+    "death",
+    "Walk",
+    "Flail"
+  ],
+  "hero greek jason": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Walk",
+    "flail"
+  ],
+  "hero greek odysseus": [
+    "Idle",
+    "Bored",
+    "rangedattack",
+    "death",
+    "walk",
+    "Flail"
+  ],
+  "hero greek perseus": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Flail",
+    "Attack",
+    "FreezeAttack",
+    "Death"
+  ],
+  "hero greek polyphemus": [
+    "Flail",
+    "Idle",
+    "Bored",
+    "Attack",
+    "gore",
+    "walk",
+    "death"
+  ],
+  "hero greek theseus": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Walk",
+    "flail"
+  ],
+  "hero greek": [
+    "Idle",
+    "Walk",
+    "Build",
+    "Flail",
+    "Run",
+    "CastAttack",
+    "Attack",
+    "walkAttack",
+    "Death"
+  ],
+  "hero norse": [
+    "Walk",
+    "Idle",
+    "Bored",
+    "Flail",
+    "Build",
+    "Attack",
+    "Death",
+    "Cinematic"
+  ],
+  "hero ragnorok": [
+    "Walk",
+    "Idle",
+    "Bored",
+    "Flail",
+    "Build",
+    "Attack",
+    "Death"
+  ],
+  "hero who fights": [
+    "None",
+    "Idle",
+    "Bored",
+    "CastAttack",
+    "Build",
+    "attack",
+    "walkattack",
+    "death",
+    "walk",
+    "run"
+  ],
+  "hero with god powers": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Build",
+    "Run",
+    "CastAttack",
+    "Attack",
+    "walkAttack",
+    "Death"
+  ],
+  "hetairoi": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "hill fort": [
+    "idle",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "hippikon": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "hippo of set": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk"
+  ],
+  "hippo": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk"
+  ],
+  "hippocampus": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Birth",
+    "Walk",
+    "attack",
+    "Flail"
+  ],
+  "hoofprint": [
+    "Idle"
+  ],
+  "hoplite": [
+    "Bored",
+    "Idle",
+    "run",
+    "Walk",
+    "Attack",
+    "Death",
+    "Flail",
+    "Cinematic"
+  ],
+  "horse": [
+    "Idle",
+    "walk",
+    "bored",
+    "death"
+  ],
+  "house": [
+    "Idle",
+    "Death"
+  ],
+  "human death bones": [
+    "Idle"
+  ],
+  "huskarl": [
+    "Bored",
+    "Idle",
+    "Build",
+    "Walk",
+    "Attack",
+    "Death",
+    "Flail",
+    "Cinematic"
+  ],
+  "hydra": [
+    "Birth",
+    "Idle",
+    "Attack",
+    "Walk",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "hyena of set": [
+    "idle",
+    "walk",
+    "run",
+    "Attack",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "hyena": [
+    "idle",
+    "walk",
+    "run",
+    "Attack",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "hypaspist": [
+    "Idle",
+    "Walk",
+    "Attack",
+    "Death",
+    "Bored",
+    "Flail"
+  ],
+  "ice block": [
+    "Idle",
+    "Birth",
+    "Death"
+  ],
+  "ice sheet": [
+    "Idle"
+  ],
+  "icy footprint": [
+    "Idle"
+  ],
+  "increase prosperity large": [
+    "idle"
+  ],
+  "increase prosperity small": [
+    "idle"
+  ],
+  "inferno fire ground": [
+    "Idle",
+    "death"
+  ],
+  "inferno scorch": [
+    "None"
+  ],
+  "internal mine": [
+    "None"
+  ],
+  "invisible gate": [
+    "None"
+  ],
+  "jail wall": [
+    "idle"
+  ],
+  "jarl": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail",
+    "Cinematic"
+  ],
+  "jimmy no armor": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "WalkAttack"
+  ],
+  "jormund elver": [
+    "Death",
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "Flail"
+  ],
+  "kamos": [
+    "Idle",
+    "Bored",
+    "attack",
+    "Gore",
+    "death",
+    "flail",
+    "Walk",
+    "Cinematic"
+  ],
+  "kastor": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Walk",
+    "flail",
+    "Cinematic"
+  ],
+  "kebenit": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "death",
+    "Pickup"
+  ],
+  "knorr": [
+    "None",
+    "Idle"
+  ],
+  "kraken bits": [
+    "Idle"
+  ],
+  "kraken spc": [
+    "Idle",
+    "Walk",
+    "Attack",
+    "Death",
+    "Pickup",
+    "whirlwindAttack"
+  ],
+  "kraken": [
+    "Idle",
+    "Walk",
+    "Attack",
+    "Death",
+    "Pickup",
+    "whirlwindAttack"
+  ],
+  "lair": [
+    "None"
+  ],
+  "laser bear": [
+    "None",
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack"
+  ],
+  "lava bubbling": [
+    "Idle"
+  ],
+  "lazer bear": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack"
+  ],
+  "leviathan": [
+    "Idle",
+    "Attack",
+    "walk",
+    "Death"
+  ],
+  "lighthouse": [
+    "Idle",
+    "Death"
+  ],
+  "lightning cloud": [
+    "Idle"
+  ],
+  "lightning scorch": [
+    "Idle"
+  ],
+  "lightning sparks ground": [
+    "Idle"
+  ],
+  "lightning sparks": [
+    "Idle"
+  ],
+  "lightning storm": [
+    "Idle"
+  ],
+  "lightning strike": [
+    "Idle"
+  ],
+  "lion": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Run",
+    "attack"
+  ],
+  "locust swarm": [
+    "Birth",
+    "Idle",
+    "Walk",
+    "Attack",
+    "WalkAttack"
+  ],
+  "longboat": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "death",
+    "Pickup"
+  ],
+  "longhouse": [
+    "idle",
+    "Death"
+  ],
+  "lumber camp": [
+    "None",
+    "Death"
+  ],
+  "manticore barb": [
+    "Idle"
+  ],
+  "manticore": [
+    "rangedAttack",
+    "Walk",
+    "birth",
+    "Idle",
+    "Death",
+    "bored",
+    "flail",
+    "Charging"
+  ],
+  "market stall": [
+    "None"
+  ],
+  "market": [
+    "idle",
+    "Death"
+  ],
+  "marketstall": [
+    "None"
+  ],
+  "medusa": [
+    "FreezeAttack",
+    "walk",
+    "birth",
+    "idle",
+    "bored",
+    "RangedAttack",
+    "death",
+    "Flail"
+  ],
+  "mercenary cavalry": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "mercenary": [
+    "Idle",
+    "Bored",
+    "attack",
+    "walkattack",
+    "death",
+    "Walk",
+    "Flail"
+  ],
+  "meteor impact ground": [
+    "idle"
+  ],
+  "meteor impact water": [
+    "idle"
+  ],
+  "meteor": [
+    "birth",
+    "idle"
+  ],
+  "migdol stronghold": [
+    "idle",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "milestone": [
+    "Idle"
+  ],
+  "militia": [
+    "Bored",
+    "Idle",
+    "Walk",
+    "Attack",
+    "Death",
+    "Flail"
+  ],
+  "mine pieces": [
+    "Idle"
+  ],
+  "mine": [
+    "Idle"
+  ],
+  "mini atlantis": [
+    "idle",
+    "Cinematic"
+  ],
+  "mining camp": [
+    "None",
+    "Death"
+  ],
+  "minion bones": [
+    "Idle"
+  ],
+  "minion": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Bored",
+    "Death",
+    "Attack"
+  ],
+  "minotaur": [
+    "Birth",
+    "Idle",
+    "bored",
+    "Attack",
+    "Gore",
+    "Death",
+    "Walk",
+    "Flail"
+  ],
+  "misc building a": [
+    "None"
+  ],
+  "misc building b": [
+    "None"
+  ],
+  "misc building c": [
+    "None"
+  ],
+  "misc flag": [
+    "None"
+  ],
+  "misc objects": [
+    "None"
+  ],
+  "misc pedestal": [
+    "None"
+  ],
+  "misc silo 1": [
+    "None"
+  ],
+  "misc stairs": [
+    "Idle",
+    "Birth"
+  ],
+  "misc well": [
+    "None"
+  ],
+  "mist": [
+    "Idle"
+  ],
+  "monkey raft": [
+    "walk",
+    "idle"
+  ],
+  "monkey relic": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "flail",
+    "Attack"
+  ],
+  "monkey": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "flail",
+    "Attack"
+  ],
+  "monument 2": [
+    "Build",
+    "Idle",
+    "Death"
+  ],
+  "monument 3": [
+    "Build",
+    "Idle",
+    "Death"
+  ],
+  "monument 4": [
+    "Build",
+    "Idle",
+    "Death"
+  ],
+  "monument 5": [
+    "Build",
+    "Idle",
+    "DEATH"
+  ],
+  "monument": [
+    "Build",
+    "Idle",
+    "Death"
+  ],
+  "mountain giant": [
+    "Birth",
+    "Idle",
+    "Death",
+    "Bored",
+    "Flail",
+    "Walk",
+    "whirlwindAttack",
+    "Attack",
+    "Gore"
+  ],
+  "mountain lair": [
+    "None"
+  ],
+  "moveto": [
+    "idle",
+    "death"
+  ],
+  "mummy flies": [
+    "Idle"
+  ],
+  "mummy": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "rangedattack",
+    "Death",
+    "Walk",
+    "Convert",
+    "Flail"
+  ],
+  "myrmidon": [
+    "Idle",
+    "Bored",
+    "Attack",
+    "Death",
+    "Walk",
+    "Flail"
+  ],
+  "naval shipyard": [
+    "Idle",
+    "Death"
+  ],
+  "nemean lion": [
+    "Birth",
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Flail",
+    "attack",
+    "whirlwindAttack",
+    "Cinematic"
+  ],
+  "nidhogg": [
+    "Walk",
+    "Idle",
+    "death",
+    "Attack",
+    "Birth",
+    "Flail"
+  ],
+  "nubian goat": [
+    "bored",
+    "death",
+    "walk",
+    "idle"
+  ],
+  "oak autumn burning": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "oak autumn": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "oak stump burnt": [
+    "None"
+  ],
+  "oak stump": [
+    "None"
+  ],
+  "oak tree burning": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "oak tree cinematic": [
+    "Idle",
+    "Death"
+  ],
+  "oak tree with snow": [
+    "Idle",
+    "Death"
+  ],
+  "oak tree": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "obelisk": [
+    "Idle",
+    "Death"
+  ],
+  "ocean lair": [
+    "Idle"
+  ],
+  "odysseus": [
+    "Idle",
+    "Bored",
+    "rangedattack",
+    "death",
+    "Recover",
+    "walk",
+    "Cinematic"
+  ],
+  "old man": [
+    "Idle",
+    "walk",
+    "Cinematic"
+  ],
+  "omniscience": [
+    "None"
+  ],
+  "orca": [
+    "idle"
+  ],
+  "ornlu": [
+    "Birth",
+    "idle",
+    "walk",
+    "run",
+    "Attack",
+    "walkAttack",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "osiris birth": [
+    "idle"
+  ],
+  "osiris box glow": [
+    "idle"
+  ],
+  "osiris lightning": [
+    "Idle"
+  ],
+  "osiris sfx": [
+    "Idle"
+  ],
+  "osiris": [
+    "Idle",
+    "Attack",
+    "Charging",
+    "Walk",
+    "Cinematic"
+  ],
+  "outpost priest": [
+    "None"
+  ],
+  "outpost": [
+    "idle",
+    "Death"
+  ],
+  "ox cart": [
+    "Idle",
+    "Flail",
+    "walk",
+    "bored",
+    "death"
+  ],
+  "oxybeles": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack",
+    "Death"
+  ],
+  "palm 2 x 2": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "palm burning": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "palm small": [
+    "None"
+  ],
+  "palm stump": [
+    "None"
+  ],
+  "palm": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "papyrus": [
+    "Idle"
+  ],
+  "pedestal fountain": [
+    "Idle"
+  ],
+  "pegasus": [
+    "Walk",
+    "Idle",
+    "Birth",
+    "death",
+    "flail",
+    "Bored"
+  ],
+  "peltast": [
+    "Idle",
+    "Bored",
+    "walk",
+    "RangedAttack",
+    "Death",
+    "Flail"
+  ],
+  "pestilence sfx1": [
+    "idle"
+  ],
+  "pestilence sfx2": [
+    "idle"
+  ],
+  "petosuchus beam": [
+    "Idle"
+  ],
+  "petosuchus projectile": [
+    "Idle"
+  ],
+  "petosuchus": [
+    "bored",
+    "death",
+    "attack",
+    "walk",
+    "run",
+    "idle",
+    "Flail",
+    "Charging",
+    "Birth"
+  ],
+  "petrobolos shot": [
+    "None"
+  ],
+  "petrobolos": [
+    "death",
+    "RangedAttack",
+    "walk",
+    "idle"
+  ],
+  "petsuchos beam": [
+    "Idle"
+  ],
+  "petsuchos": [
+    "Birth",
+    "bored",
+    "death",
+    "attack",
+    "walk",
+    "idle",
+    "Flail",
+    "RangedAttack",
+    "Charging"
+  ],
+  "pharaoh of osiris": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Charging",
+    "Death",
+    "Empower",
+    "Heal",
+    "Build",
+    "Flail"
+  ],
+  "pharaoh secondary": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Empower",
+    "Heal",
+    "build",
+    "RangedAttack",
+    "Attack",
+    "Death",
+    "convert",
+    "Flail"
+  ],
+  "pharaoh": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Empower",
+    "Heal",
+    "build",
+    "RangedAttack",
+    "Attack",
+    "Death",
+    "convert",
+    "Flail",
+    "Birth",
+    "Cinematic"
+  ],
+  "phoenix egg": [
+    "Idle",
+    "Death"
+  ],
+  "phoenix": [
+    "Idle",
+    "Walk",
+    "attack",
+    "Death",
+    "Flail",
+    "Birth"
+  ],
+  "pier": [
+    "None"
+  ],
+  "pig special": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk"
+  ],
+  "pig": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk"
+  ],
+  "pine burning": [
+    "Idle",
+    "Death"
+  ],
+  "pine cinematic": [
+    "Idle",
+    "Death"
+  ],
+  "pine dead burning": [
+    "Idle",
+    "Death"
+  ],
+  "pine dead": [
+    "Idle",
+    "Death"
+  ],
+  "pine small": [
+    "Idle",
+    "Death"
+  ],
+  "pine snow burning": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "pine snow": [
+    "Idle",
+    "Death",
+    "Flail"
+  ],
+  "pine stump": [
+    "None"
+  ],
+  "pine": [
+    "Idle",
+    "Death"
+  ],
+  "pirate ship": [
+    "Idle",
+    "death",
+    "RangedAttack",
+    "Walk",
+    "pickup",
+    "Cinematic"
+  ],
+  "plenty vault koth": [
+    "Idle",
+    "Death"
+  ],
+  "plenty vault": [
+    "Idle",
+    "Death"
+  ],
+  "poison sfx": [
+    "Idle"
+  ],
+  "polar bear": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Flail",
+    "Cinematic"
+  ],
+  "polaris": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Flail"
+  ],
+  "portable ram": [
+    "Death",
+    "Idle",
+    "Bored",
+    "walk",
+    "attack",
+    "Flail"
+  ],
+  "poseidon statue": [
+    "Idle",
+    "Cinematic"
+  ],
+  "pots": [
+    "None"
+  ],
+  "pr monkey": [
+    "Idle"
+  ],
+  "pregame object default scenario": [
+    "Idle",
+    "Death"
+  ],
+  "pregame object exit": [
+    "Idle",
+    "Death"
+  ],
+  "pregame object logo": [
+    "Idle",
+    "Death"
+  ],
+  "pregame object multiplayer": [
+    "Idle",
+    "Death"
+  ],
+  "pregame object random map": [
+    "Idle",
+    "Death"
+  ],
+  "pregame object scenario editor": [
+    "Idle",
+    "Death"
+  ],
+  "priest projectile": [
+    "Idle"
+  ],
+  "priest": [
+    "Idle",
+    "Flail",
+    "Bored",
+    "RangedAttack",
+    "Attack",
+    "Empower",
+    "build",
+    "death",
+    "convert",
+    "walk",
+    "Cinematic",
+    "heal",
+    "Birth"
+  ],
+  "prisoner": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedWalkAttack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "Run",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "Gatherbush",
+    "GatherHunt",
+    "carry",
+    "Pray",
+    "flail"
+  ],
+  "prodromos": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "pyramid large": [
+    "idle"
+  ],
+  "pyramid small": [
+    "None"
+  ],
+  "raft": [
+    "Idle"
+  ],
+  "ragnorok sfx": [
+    "Idle",
+    "Death"
+  ],
+  "raiding cavalry": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack",
+    "Flail"
+  ],
+  "rain small": [
+    "Idle"
+  ],
+  "rain": [
+    "Idle"
+  ],
+  "rainfall": [
+    "Idle"
+  ],
+  "ram": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Attack",
+    "walkAttack"
+  ],
+  "ramming ship egyptian": [
+    "Death",
+    "Idle",
+    "Attack",
+    "Walk",
+    "WalkAttack",
+    "Pickup"
+  ],
+  "ramming ship greek": [
+    "Idle",
+    "Attack",
+    "Walk",
+    "WalkAttack",
+    "Death",
+    "Pickup"
+  ],
+  "ramming ship norse": [
+    "Idle",
+    "Attack",
+    "Walk",
+    "WalkAttack",
+    "Death",
+    "Pickup"
+  ],
+  "raven": [
+    "Walk",
+    "Idle",
+    "death",
+    "Flail",
+    "Birth"
+  ],
+  "regeneration sfx": [
+    "Idle"
+  ],
+  "reginleif": [
+    "Idle",
+    "Bored",
+    "Rangedattack",
+    "death",
+    "Recover",
+    "Heal",
+    "Flail",
+    "walk",
+    "Cinematic"
+  ],
+  "relic": [
+    "Idle"
+  ],
+  "revealer to player": [
+    "None"
+  ],
+  "revealer": [
+    "None"
+  ],
+  "rhinoceros of set": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk",
+    "Run"
+  ],
+  "rhinocerous": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk",
+    "Run"
+  ],
+  "roads": [
+    "None"
+  ],
+  "roc": [
+    "Death",
+    "Walk",
+    "Idle",
+    "Flail",
+    "Birth"
+  ],
+  "rock big": [
+    "None"
+  ],
+  "rock formation": [
+    "None"
+  ],
+  "rock granite big": [
+    "None"
+  ],
+  "rock granite small": [
+    "None"
+  ],
+  "rock granite sprite": [
+    "None"
+  ],
+  "rock limestone big": [
+    "None"
+  ],
+  "rock limestone small": [
+    "None"
+  ],
+  "rock limestone sprite": [
+    "None"
+  ],
+  "rock limestone sprites": [
+    "None"
+  ],
+  "rock river grassy": [
+    "None"
+  ],
+  "rock river icy": [
+    "None"
+  ],
+  "rock river sandy": [
+    "None"
+  ],
+  "rock sandstone big": [
+    "None"
+  ],
+  "rock sandstone small": [
+    "None"
+  ],
+  "rock sandstone sprite": [
+    "None"
+  ],
+  "rock snow": [
+    "None"
+  ],
+  "rock sprites": [
+    "None"
+  ],
+  "rock symbols": [
+    "None"
+  ],
+  "rock": [
+    "None"
+  ],
+  "rotting log": [
+    "None"
+  ],
+  "rugs": [
+    "Idle"
+  ],
+  "ruins": [
+    "Idle"
+  ],
+  "runestone": [
+    "None"
+  ],
+  "sand drift dune": [
+    "Idle"
+  ],
+  "sand drift patch": [
+    "Idle"
+  ],
+  "sand drift plain": [
+    "Idle"
+  ],
+  "sand giant": [
+    "None"
+  ],
+  "sapling": [
+    "None"
+  ],
+  "savannah stump": [
+    "None"
+  ],
+  "savannah tree burning": [
+    "Idle",
+    "Death"
+  ],
+  "savannah tree": [
+    "Idle",
+    "Death"
+  ],
+  "scaffolding": [
+    "None"
+  ],
+  "scarab blood": [
+    "Idle"
+  ],
+  "scarab": [
+    "Birth",
+    "Idle",
+    "Attack",
+    "Walk",
+    "Death",
+    "Bored",
+    "Flail"
+  ],
+  "scorpian tail": [
+    "Attack",
+    "bored",
+    "death",
+    "idle",
+    "walk"
+  ],
+  "scorpion man": [
+    "Birth",
+    "Idle",
+    "bored",
+    "Attack",
+    "whirlwindAttack",
+    "Death",
+    "walk",
+    "Flail"
+  ],
+  "scout": [
+    "Bored",
+    "Walk",
+    "Death",
+    "Idle",
+    "Attack"
+  ],
+  "scylla": [
+    "Birth",
+    "Idle",
+    "Attack",
+    "Walk",
+    "Bored",
+    "Death",
+    "Flail"
+  ],
+  "sea serpent": [
+    "Idle",
+    "Walk",
+    "Attack",
+    "walkAttack",
+    "Death"
+  ],
+  "sea snake": [
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack",
+    "birth",
+    "Flail"
+  ],
+  "sea turtle": [
+    "Idle",
+    "walk",
+    "death",
+    "bored",
+    "Attack",
+    "Gore"
+  ],
+  "seagull": [
+    "Idle"
+  ],
+  "seaweed": [
+    "idle"
+  ],
+  "secret town center": [
+    "idle",
+    "RangedAttack"
+  ],
+  "seige broken": [
+    "None"
+  ],
+  "sentinel base": [
+    "idle"
+  ],
+  "sentinel main": [
+    "Idle",
+    "RangedAttack",
+    "death",
+    "birth"
+  ],
+  "serpent": [
+    "Death",
+    "Bored",
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack",
+    "walkAttack",
+    "birth",
+    "Flail"
+  ],
+  "setna": [
+    "Idle",
+    "Bored",
+    "rangedattack",
+    "heal",
+    "Flail",
+    "death",
+    "Recover",
+    "walk",
+    "Cinematic"
+  ],
+  "settlement house": [
+    "None",
+    "death"
+  ],
+  "settlement level 1": [
+    "Idle",
+    "RangedAttack",
+    "Death"
+  ],
+  "settlement level 2": [
+    "Idle",
+    "RangedAttack"
+  ],
+  "settlement level 3": [
+    "Idle",
+    "RangedAttack"
+  ],
+  "settlement plaza": [
+    "None",
+    "death"
+  ],
+  "settlement statue": [
+    "None",
+    "death"
+  ],
+  "settlement": [
+    "Idle"
+  ],
+  "shaba ka": [
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "Flail",
+    "walk",
+    "Cinematic"
+  ],
+  "shade of erebus": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Bored",
+    "Death",
+    "Attack"
+  ],
+  "shade of hades": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Bored",
+    "Death",
+    "Attack"
+  ],
+  "shade": [
+    "Birth",
+    "Idle",
+    "Flail",
+    "Walk",
+    "Bored",
+    "Death",
+    "Attack"
+  ],
+  "shadow": [
+    "none"
+  ],
+  "shark": [
+    "idle"
+  ],
+  "shifting sands in": [
+    "Idle"
+  ],
+  "shifting sands out effect": [
+    "Idle"
+  ],
+  "shifting sands out": [
+    "Idle"
+  ],
+  "shipwreck": [
+    "Idle"
+  ],
+  "shrine": [
+    "idle"
+  ],
+  "shrub": [
+    "None"
+  ],
+  "siege camp": [
+    "idle",
+    "Death"
+  ],
+  "siege ship egyptian": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack",
+    "death",
+    "Pickup"
+  ],
+  "siege ship greek": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack",
+    "death",
+    "Pickup"
+  ],
+  "siege ship norse": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack",
+    "death",
+    "Pickup"
+  ],
+  "siege tower": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "siege": [
+    "Idle"
+  ],
+  "sign": [
+    "Idle"
+  ],
+  "siren": [
+    "None"
+  ],
+  "skeleton animal": [
+    "Idle"
+  ],
+  "skeleton giant": [
+    "Idle"
+  ],
+  "skeleton": [
+    "Idle"
+  ],
+  "skraeling": [
+    "Idle",
+    "Build",
+    "Walk",
+    "Attack",
+    "Death",
+    "Bored",
+    "Flail"
+  ],
+  "skult": [
+    "Walk",
+    "Idle",
+    "Bored",
+    "Attack",
+    "Death",
+    "Flail",
+    "Cinematic"
+  ],
+  "sleeping guardian": [
+    "Idle"
+  ],
+  "sling stone": [
+    "Idle"
+  ],
+  "slinger stone": [
+    "Idle"
+  ],
+  "slinger": [
+    "Bored",
+    "run",
+    "Walk",
+    "RangedAttack",
+    "Death",
+    "Flail"
+  ],
+  "smoke big": [
+    "Idle"
+  ],
+  "smoke giant": [
+    "idle"
+  ],
+  "smoke": [
+    "Idle"
+  ],
+  "snow drift archery": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift barracks": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift major temple": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift minor temple": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift settlements": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift siege": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift stable": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift tower": [
+    "Birth",
+    "Idle",
+    "Death"
+  ],
+  "snow drift": [
+    "Idle"
+  ],
+  "snow storm": [
+    "Idle"
+  ],
+  "sound bird 1": [
+    "None"
+  ],
+  "sound bird 2": [
+    "None"
+  ],
+  "sound snow wind": [
+    "None"
+  ],
+  "sound wave": [
+    "None"
+  ],
+  "sound wind": [
+    "None"
+  ],
+  "sound wolf": [
+    "None"
+  ],
+  "sound woods": [
+    "None"
+  ],
+  "spcmeteor": [
+    "idle"
+  ],
+  "spear flaming": [
+    "Idle"
+  ],
+  "spearman": [
+    "Bored",
+    "Idle",
+    "run",
+    "Walk",
+    "Attack",
+    "Death",
+    "Flail"
+  ],
+  "sphinx": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "Attack",
+    "WhirlwindAttack",
+    "Walk",
+    "death",
+    "TeleportIn",
+    "TeleportOut",
+    "Flail"
+  ],
+  "splash footprint": [
+    "Idle"
+  ],
+  "splash": [
+    "Idle"
+  ],
+  "spooky stump": [
+    "None"
+  ],
+  "spooky tree": [
+    "None"
+  ],
+  "spy eye": [
+    "idle"
+  ],
+  "squid": [
+    "None"
+  ],
+  "stable": [
+    "idle",
+    "Death"
+  ],
+  "stalactite": [
+    "Idle"
+  ],
+  "stalagmite": [
+    "Idle"
+  ],
+  "starting tower": [
+    "Idle",
+    "RangedAttack",
+    "Death"
+  ],
+  "statue lion left": [
+    "None"
+  ],
+  "statue lion right": [
+    "None"
+  ],
+  "statue of lightning": [
+    "Idle",
+    "Charging",
+    "Death"
+  ],
+  "statue of loki": [
+    "None"
+  ],
+  "statue of major god": [
+    "Idle",
+    "Death"
+  ],
+  "statue of odin": [
+    "None"
+  ],
+  "statue of thor": [
+    "None"
+  ],
+  "statue pharaoh": [
+    "None"
+  ],
+  "stone mine": [
+    "None"
+  ],
+  "stop combat": [
+    "Idle"
+  ],
+  "storehouse": [
+    "idle",
+    "Death"
+  ],
+  "summon enrage": [
+    "Idle"
+  ],
+  "summon frost": [
+    "Idle"
+  ],
+  "summon gold": [
+    "Idle"
+  ],
+  "summon heal": [
+    "Idle"
+  ],
+  "summon inferno": [
+    "Idle"
+  ],
+  "summon lightning storm": [
+    "Idle"
+  ],
+  "summon locust swarm": [
+    "Idle"
+  ],
+  "summon meteor": [
+    "Idle"
+  ],
+  "summon shepherd": [
+    "Idle"
+  ],
+  "summon shifting sands": [
+    "Idle"
+  ],
+  "summon skeleton power": [
+    "Idle"
+  ],
+  "summon tornado": [
+    "Idle"
+  ],
+  "summon tunnel": [
+    "Idle"
+  ],
+  "summon wild": [
+    "Idle"
+  ],
+  "sword bearers": [
+    "Death",
+    "Idle",
+    "Bored",
+    "walk"
+  ],
+  "swordsman": [
+    "None",
+    "Idle",
+    "run",
+    "Attack",
+    "Death"
+  ],
+  "tamarisk tree dead": [
+    "None"
+  ],
+  "tamarisk tree": [
+    "None"
+  ],
+  "tanrack": [
+    "None"
+  ],
+  "taproot large": [
+    "None"
+  ],
+  "taproot small": [
+    "Idle"
+  ],
+  "taproot": [
+    "None"
+  ],
+  "temple underworld": [
+    "Idle"
+  ],
+  "temple": [
+    "idle",
+    "heal",
+    "Death"
+  ],
+  "tent": [
+    "Idle",
+    "Death"
+  ],
+  "test attack dummy": [
+    "None"
+  ],
+  "test dummy building 5x10": [
+    "None"
+  ],
+  "test dummy building 5x2": [
+    "None"
+  ],
+  "test dummy building 5x5": [
+    "None"
+  ],
+  "test misc building a": [
+    "None"
+  ],
+  "test misc building b": [
+    "None"
+  ],
+  "test misc building c": [
+    "None"
+  ],
+  "test misc building d": [
+    "None"
+  ],
+  "test misc building g": [
+    "None"
+  ],
+  "test misc building h": [
+    "None"
+  ],
+  "theocrat": [
+    "Idle",
+    "Bored",
+    "Walk",
+    "Attack",
+    "Death",
+    "Recover",
+    "Flail",
+    "Cinematic"
+  ],
+  "theris": [
+    "Idle",
+    "Birth",
+    "Attack",
+    "Death",
+    "Run",
+    "Bored",
+    "Walk",
+    "JumpTakeoff",
+    "JumpFly",
+    "JumpLand"
+  ],
+  "thor hammer haft": [
+    "idle",
+    "walk",
+    "bored",
+    "death",
+    "Flail"
+  ],
+  "thor hammer head": [
+    "idle",
+    "walk",
+    "bored",
+    "death"
+  ],
+  "thor hammer": [
+    "Idle",
+    "Cinematic"
+  ],
+  "throwing axeman": [
+    "Idle",
+    "Build",
+    "Bored",
+    "Walk",
+    "RangedAttack",
+    "Death",
+    "Flail"
+  ],
+  "tidal wave": [
+    "Idle"
+  ],
+  "tidalwave": [
+    "Idle"
+  ],
+  "titan bad": [
+    "Idle",
+    "Death",
+    "Flail",
+    "Walk",
+    "Attack",
+    "Cinematic"
+  ],
+  "titan": [
+    "Idle",
+    "Death",
+    "Walk",
+    "Bored",
+    "Attack",
+    "walkAttack",
+    "Charging"
+  ],
+  "torch lit": [
+    "Idle"
+  ],
+  "torch short": [
+    "Idle"
+  ],
+  "torch tall": [
+    "Idle"
+  ],
+  "torch2": [
+    "Idle"
+  ],
+  "torch": [
+    "Idle"
+  ],
+  "tornado debris": [
+    "Idle"
+  ],
+  "tornado": [
+    "Idle",
+    "Walk",
+    "Attack"
+  ],
+  "tower": [
+    "Idle",
+    "RangedAttack",
+    "Attack",
+    "Death"
+  ],
+  "town center": [
+    "idle",
+    "RangedAttack"
+  ],
+  "toxotes": [
+    "Idle",
+    "walk",
+    "RangedAttack",
+    "Death",
+    "Bored",
+    "Flail",
+    "Cinematic"
+  ],
+  "trade ship": [
+    "None",
+    "Idle",
+    "Walk",
+    "Death"
+  ],
+  "transport ship egyptian": [
+    "idle",
+    "walk",
+    "death",
+    "Pickup"
+  ],
+  "transport ship greek": [
+    "idle",
+    "walk",
+    "death",
+    "Pickup",
+    "Cinematic"
+  ],
+  "transport ship norse": [
+    "idle",
+    "walk",
+    "death",
+    "Pickup"
+  ],
+  "transport ship": [
+    "none",
+    "idle",
+    "walk",
+    "death"
+  ],
+  "tree pine": [
+    "None"
+  ],
+  "trident": [
+    "Idle"
+  ],
+  "trireme": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack",
+    "Death",
+    "Pickup",
+    "Cinematic"
+  ],
+  "trojan horse": [
+    "Idle",
+    "Walk",
+    "Death"
+  ],
+  "troll": [
+    "Birth",
+    "Idle",
+    "Walk",
+    "Flail",
+    "Bored",
+    "RangedAttack",
+    "Death"
+  ],
+  "troy gate dead": [
+    "IDle"
+  ],
+  "troy gate": [
+    "None",
+    "Opening",
+    "Closing",
+    "Closed"
+  ],
+  "troy lighthouse": [
+    "Idle"
+  ],
+  "troy wall connector": [
+    "Idle"
+  ],
+  "troy wall long": [
+    "Idle"
+  ],
+  "troy wall short": [
+    "Idle"
+  ],
+  "tunnel opening": [
+    "Idle"
+  ],
+  "tunnel": [
+    "Idle"
+  ],
+  "uberhero": [
+    "Idle",
+    "Walk",
+    "Build",
+    "Flail",
+    "Run",
+    "CastAttack",
+    "Attack",
+    "walkAttack",
+    "Death",
+    "Birth"
+  ],
+  "ui army banner archer": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner building": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner caravan": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner cavalry": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner gaia": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner hero": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner infantry": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner myth": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner naval": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner npc": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner ox cart": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner oxcart": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner pharoh": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner plain": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner priest": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner siege": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner tradecart": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui army banner villager": [
+    "Idle",
+    "Attack",
+    "Build",
+    "Bored"
+  ],
+  "ui banner objective": [
+    "Idle",
+    "Bored"
+  ],
+  "ui cloud boarder": [
+    "Idle"
+  ],
+  "ui default scenario": [
+    "Idle",
+    "Attack"
+  ],
+  "ui exit": [
+    "Idle",
+    "Attack"
+  ],
+  "ui hero banner": [
+    "Idle",
+    "Build",
+    "Attack",
+    "Bored"
+  ],
+  "ui idle banner": [
+    "Idle",
+    "Attack"
+  ],
+  "ui idle military banner": [
+    "Idle"
+  ],
+  "ui idle villager banner": [
+    "Idle",
+    "Bored"
+  ],
+  "ui load scenario": [
+    "Idle",
+    "Attack"
+  ],
+  "ui logo": [
+    "Idle",
+    "Attack"
+  ],
+  "ui menu flare": [
+    "Idle",
+    "Attack",
+    "Birth",
+    "death"
+  ],
+  "ui multiplayer": [
+    "Idle",
+    "Attack"
+  ],
+  "ui player options": [
+    "Idle",
+    "Attack"
+  ],
+  "ui player select": [
+    "Idle",
+    "Attack"
+  ],
+  "ui profile select": [
+    "Idle",
+    "Attack"
+  ],
+  "ui random map": [
+    "Idle",
+    "Attack"
+  ],
+  "ui range indicator egypt sfx": [
+    "Idle"
+  ],
+  "ui range indicator greek sfx": [
+    "Idle"
+  ],
+  "ui range indicator norse sfx": [
+    "Idle"
+  ],
+  "ui range indicator sfx": [
+    "idle"
+  ],
+  "ui scenario editor": [
+    "Idle",
+    "Attack"
+  ],
+  "ui sparkle": [
+    "Idle"
+  ],
+  "ui town bell banner": [
+    "Idle",
+    "Attack"
+  ],
+  "ulfsark": [
+    "Idle",
+    "Build",
+    "Walk",
+    "Attack",
+    "Death",
+    "Bored",
+    "Flail",
+    "Cinematic"
+  ],
+  "undermine building destruction sfx": [
+    "Idle"
+  ],
+  "undermine ground decal corner": [
+    "Idle"
+  ],
+  "undermine ground decal long": [
+    "Idle"
+  ],
+  "undermine ground decal short": [
+    "Idle"
+  ],
+  "underworld explosion": [
+    "Idle"
+  ],
+  "underworld passage spc": [
+    "Idle"
+  ],
+  "underworld shade": [
+    "Walk",
+    "Bored",
+    "Death",
+    "Attack"
+  ],
+  "underworld smoke": [
+    "Idle"
+  ],
+  "utility ship": [
+    "none",
+    "idle",
+    "walk",
+    "death"
+  ],
+  "valkyrie": [
+    "Birth",
+    "Idle",
+    "Bored",
+    "attack",
+    "death",
+    "walk",
+    "Flail",
+    "Heal"
+  ],
+  "vegetable patch": [
+    "Idle"
+  ],
+  "vegetablepatch": [
+    "Idle"
+  ],
+  "village": [
+    "None"
+  ],
+  "villager atlantean": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedWalkAttack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "Run",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "Gatherbush",
+    "GatherHunt",
+    "carry",
+    "Pray",
+    "flail"
+  ],
+  "villager egyptian": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "GatherHunt",
+    "carry",
+    "pray",
+    "flail",
+    "Gatherbush"
+  ],
+  "villager greek": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedWalkAttack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "Gatherbush",
+    "GatherHunt",
+    "carry",
+    "Pray",
+    "flail",
+    "Cinematic"
+  ],
+  "villager norse": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "GatherHunt",
+    "carry",
+    "flail",
+    "Gatherbush"
+  ],
+  "villager": [
+    "GatherChop",
+    "GatherMine",
+    "Attack",
+    "WalkAttack",
+    "RangedAttack",
+    "Death",
+    "Idle",
+    "Bored",
+    "Run",
+    "walk",
+    "Build",
+    "GatherFarm",
+    "GatherHunt",
+    "carry",
+    "pray",
+    "flail"
+  ],
+  "vision revealer": [
+    "Idle"
+  ],
+  "vision sfx": [
+    "Idle"
+  ],
+  "vision": [
+    "Idle"
+  ],
+  "volley": [
+    "Idle"
+  ],
+  "vulture": [
+    "Walk",
+    "Flail",
+    "Idle",
+    "death"
+  ],
+  "wadjet spit": [
+    "Idle"
+  ],
+  "wadjet": [
+    "Death",
+    "Idle",
+    "Bored",
+    "Walk",
+    "Run",
+    "RangedAttack",
+    "walkAttack",
+    "birth",
+    "Flail"
+  ],
+  "walking berry bush": [
+    "Death",
+    "Idle",
+    "Walk",
+    "attack",
+    "Birth",
+    "Bored"
+  ],
+  "walking woods oak": [
+    "Death",
+    "Idle",
+    "Walk",
+    "attack",
+    "Birth",
+    "Bored"
+  ],
+  "walking woods palm": [
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Birth",
+    "Bored"
+  ],
+  "walking woods pine snow": [
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Birth",
+    "Bored"
+  ],
+  "walking woods pine": [
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Birth",
+    "Bored"
+  ],
+  "walking woods savannah": [
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Birth",
+    "Bored"
+  ],
+  "walking woods sfx": [
+    "Idle",
+    "Death"
+  ],
+  "wall connector destruction sfx": [
+    "Idle"
+  ],
+  "wall connector": [
+    "None",
+    "Death"
+  ],
+  "wall e large center": [
+    "None"
+  ],
+  "wall e large end": [
+    "None"
+  ],
+  "wall e small center": [
+    "None"
+  ],
+  "wall e small end": [
+    "None"
+  ],
+  "wall long destruction sfx": [
+    "Idle"
+  ],
+  "wall long": [
+    "None",
+    "Death"
+  ],
+  "wall medium": [
+    "None",
+    "Death"
+  ],
+  "wall short destruction sfx": [
+    "Idle"
+  ],
+  "wall short": [
+    "None",
+    "Death"
+  ],
+  "wall": [
+    "None"
+  ],
+  "walrus": [
+    "Idle",
+    "Death",
+    "Bored",
+    "Walk",
+    "Run",
+    "attack",
+    "walkattack",
+    "flail"
+  ],
+  "war elephant": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk",
+    "Flail"
+  ],
+  "war ship 75": [
+    "Idle",
+    "Walk",
+    "attack",
+    "death"
+  ],
+  "war ship": [
+    "Idle",
+    "Walk",
+    "RangedAttack",
+    "WalkAttack",
+    "RangedWalkAttack",
+    "death"
+  ],
+  "water buffalo": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Walk",
+    "Run",
+    "Attack",
+    "Flail"
+  ],
+  "water decoration": [
+    "None"
+  ],
+  "water lilly": [
+    "idle"
+  ],
+  "water reeds": [
+    "None"
+  ],
+  "waterfall": [
+    "Idle"
+  ],
+  "wave": [
+    "Idle"
+  ],
+  "waypoint flag": [
+    "idle"
+  ],
+  "weapons": [
+    "None"
+  ],
+  "well of urd": [
+    "Idle"
+  ],
+  "whale": [
+    "Idle"
+  ],
+  "wild bear": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "attack",
+    "Flail"
+  ],
+  "wild boar": [
+    "Bored",
+    "Death",
+    "Idle",
+    "Walk",
+    "Run",
+    "Attack",
+    "walkAttack"
+  ],
+  "wild elk": [
+    "Bored",
+    "Death",
+    "Idle",
+    "walk",
+    "Run",
+    "Flail",
+    "Attack"
+  ],
+  "wolf": [
+    "idle",
+    "walk",
+    "run",
+    "Attack",
+    "Bored",
+    "Death",
+    "Flail",
+    "Cinematic"
+  ],
+  "wonder spc": [
+    "idle",
+    "Death"
+  ],
+  "wonder": [
+    "idle",
+    "Death"
+  ],
+  "wood pile 1": [
+    "Idle"
+  ],
+  "wood pile 2": [
+    "Idle"
+  ],
+  "wood pile 3": [
+    "Idle"
+  ],
+  "world e brazier": [
+    "Idle"
+  ],
+  "world g brazier": [
+    "Idle"
+  ],
+  "world n brazier": [
+    "Idle"
+  ],
+  "wraith b": [
+    "Idle"
+  ],
+  "wraith": [
+    "Idle"
+  ],
+  "yardstick": [
+    "None"
+  ],
+  "zebra": [
+    "Idle",
+    "Bored",
+    "Death",
+    "Attack",
+    "Walk",
+    "Flail"
+  ]
+}

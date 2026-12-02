@@ -3,8 +3,8 @@ extends Node3D
 ## Camera RTS nativa para Android (toque 1 dedo = pan, pinca 2 dedos = zoom,
 ## giro 2 dedos = rotacao orbital) com fallback de mouse/WASD para testes no PC.
 
-@export var min_distance: float = 12.0
-@export var max_distance: float = 46.0
+@export var min_distance: float = 18.0
+@export var max_distance: float = 60.0
 @export var map_limit: float = 42.0
 @export var pitch_degrees: float = 48.0
 @export var damping: float = 10.0
@@ -12,10 +12,10 @@ extends Node3D
 var camera: Camera3D
 
 var _target_focus: Vector3 = Vector3(-18.0, 0.0, 16.0)
-var _target_distance: float = 24.0
+var _target_distance: float = 36.0
 var _target_yaw: float = 0.0
 
-var _current_distance: float = 24.0
+var _current_distance: float = 36.0
 var _current_yaw: float = 0.0
 
 var _touches: Dictionary = {}
@@ -25,15 +25,18 @@ var _mouse_dragging: bool = false
 
 
 func _ready() -> void:
-	global_position = _target_focus
-	camera = Camera3D.new()
-	camera.name = "Camera3D"
-	camera.fov = 46.0
-	camera.near = 0.3
-	camera.far = 260.0
-	camera.current = true
-	add_child(camera)
-	_apply_camera_transform()
+		global_position = _target_focus
+		# Use existing Camera3D node from scene, or create one if none exists
+		camera = get_node_or_null("Camera3D") as Camera3D
+		if camera == null:
+			camera = Camera3D.new()
+			camera.name = "Camera3D"
+			add_child(camera)
+		camera.fov = 46.0
+		camera.near = 0.3
+		camera.far = 260.0
+		camera.current = true
+		_apply_camera_transform()
 
 
 func _process(delta: float) -> void:

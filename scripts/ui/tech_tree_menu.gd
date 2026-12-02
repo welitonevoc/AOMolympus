@@ -1,7 +1,8 @@
+extends Control
 # Tech Tree Menu Script - Age of Mythology: Olympus (simplified)
 
-signal_tech_researched(tech_name: String, civilization: String, age: int)
-signal_age_changed(age: int, civilization: String)
+signal tech_researched(tech_name: String, civilization: String, age: int)
+signal age_changed(age: int, civilization: String)
 
 enum Age { STONE, CLASSICAL, FIGHTING, MYTHIC }
 
@@ -17,12 +18,14 @@ func _ready():
 	print("Tech tree ready")
 
 func init_civilizations():
-	for civ in CIVILIZATIONS:
-		cmb_civilization.add_item(civ) if has_node("cmb_civilization") else true
-	cmb_civilization.select(0)
+	var cmb = get_node_or_null("cmb_civilization")
+	if cmb:
+		for civ in CIVILIZATIONS:
+			cmb.add_item(civ)
+		cmb.select(0)
 
 func load_tech_tree(civ_name: String):
 	current_civilization = civ_name
-	var lst = lst_techs if has_node("lst_techs") else null
+	var lst = get_node_or_null("lst_techs")
 	if lst: lst.clear()
 	print("Loaded tech tree for: " + civ_name)

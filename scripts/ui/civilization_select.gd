@@ -1,9 +1,16 @@
 # Civilization Selection Script - Age of Mythology: Olympus
 # Based on AoM civilization selection from protox data and uiprofileselect.xMB
 
-# Signals
-signal_civilization_selected(civilization: String, color: Color)
-signal_civilization_deselected(civilization: String)
+extends Control
+
+# Exported variables (exposed to the editor)
+@export var civ_buttons: Dictionary = {}   # civ_name -> Button
+@export var lbl_description: RichTextLabel
+@export var lbl_color_preview: ColorRect
+
+# Signals (no default parameter values)
+signal civilization_selected(civilization: String, color: Color)
+signal civilization_deselected(civilization: String)
 
 # AoM Civilizations with their properties (from protox / data_sistema.md)
 const CIVILIZATION_DATA = {
@@ -19,7 +26,7 @@ const CIVILIZATION_DATA = {
 		"bonus": "+20% Villager spawn rate",
 		"favored_god": "Ra",
 		"units": ["War Elephant", "Bowman", "Chariot Archer", "Sphinx"],
-		"god_powers": ["Plague", "Sun Beam", " Scarab"]
+		"god_powers": ["Plague", "Sun Beam", "Scarab"]
 	},
 	"Norse": {
 		"color": Color(0.8, 0.6, 0.2),  # Gold/Brown
@@ -56,70 +63,49 @@ var player_slots: Array[Dictionary] = []
 var selected_civilization: String = "Greek"
 var selected_color: Color = Color.WHITE
 
-# UI References (set in editor)
-export var civ_buttons: Dictionary = {}  # civ_name -> Button
-export var lbl_description: RichTextLabel
-export var lbl_color_preview: ColorRect
+
 
 func _ready():
-	# Initialize civilization buttons
 	init_civilization_buttons()
-	
-	# Set default description
 	update_civilization_description("Greek")
-	
-	# Set default color
 	selected_color = Color.WHITE
 	if lbl_color_preview:
 		lbl_color_preview.color = selected_color
-	
 	print("Civilization selection ready - " + str(CIVILIZATION_DATA.size()) + " civilizations")
 
 func init_civilization_buttons():
-	for civ_name, civ_data in CIVILIZATION_DATA:
+	for civ_name in CIVILIZATION_DATA:
+		var civ_data = CIVILIZATION_DATA[civ_name]
 		if has_node(civ_name):
 			var btn = get_node(civ_name)
 			civ_buttons[civ_name] = btn
-			
-			btn.pressed.connect(
-				{civ: civ_name}, 
-				func() { _on_civilization_selected(civ) }
-			)
-			
-			# Set initial color
+			btn.pressed.connect(_on_civilization_selected.bind(civ_name))
 			if lbl_color_preview:
 				lbl_color_preview.color = civ_data["color"]
 
 func _on_civilization_selected(civilization: String):
 	selected_civilization = civilization
 	var civ_data = CIVILIZATION_DATA[civilization]
-	
 	if civ_data:
-		# Update UI
-		if lbl_description:
-			lbl_description.text = generate_description(civ_data)
-		
+		update_civilization_description(civilization)
 		if lbl_color_preview:
 			lbl_color_preview.color = civ_data["color"]
-		
-		# Emit signal
-		signal_civilization_selected.emit(civilization, civ_data["color"])
-		
+		civilization_selected.emit(civilization, civ_data["color"])
 		print("Civilization selected: " + civilization + " - " + civ_data["bonus"])
 
 func _on_civilization_deselected(civilization: String):
 	selected_civilization = "Greek"  # Default fallback
-	
-	if lbl_description:
-		lbl_description.text = generate_description(CIVILIZATION_DATA["Greek"])
-	
+	update_civilization_description("Greek")
 	if lbl_color_preview:
 		lbl_color_preview.color = CIVILIZATION_DATA["Greek"]["color"]
-	
-	signal_civilization_deselected.emit(civilization)
+	civilization_deselected.emit(civilization)
+
+func update_civilization_description(civilization: String):
+	if lbl_description and CIVILIZATION_DATA.has(civilization):
+		lbl_description.text = generate_description(CIVILIZATION_DATA[civilization])
 
 func generate_description(civ_data: Dictionary) -> String:
-	var desc = "[size=large]" + civ_data["color"] + "[/size]\n"
+	var desc = "[size=large]" + str(civ_data["color"]) + "[/size]\n"
 	desc += "Bonus: " + civ_data["bonus"] + "\n"
 	desc += "Deidade favorita: " + civ_data["favored_god"] + "\n"
 	desc += "Unidades: " + ", ".join(civ_data["units"]) + "\n"

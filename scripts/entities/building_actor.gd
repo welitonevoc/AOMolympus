@@ -24,6 +24,44 @@ var vision_radius: float = 14.0
 
 var training_queue: Array[String] = []
 var training_elapsed: float = 0.0
+var has_rally_point: bool = false
+var rally_point: Vector3 = Vector3.ZERO
+var _rally_banner: Node3D = null
+
+
+func set_rally_point(world_pos: Vector3) -> void:
+	has_rally_point = true
+	rally_point = world_pos
+	if _rally_banner == null or not is_instance_valid(_rally_banner):
+		_rally_banner = Node3D.new()
+		_rally_banner.name = "RallyBanner"
+		var pole := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.05
+		cyl.bottom_radius = 0.06
+		cyl.height = 2.6
+		pole.mesh = cyl
+		pole.position.y = 1.3
+		var pole_mat := StandardMaterial3D.new()
+		pole_mat.albedo_color = Color("#d4af37")
+		pole.material_override = pole_mat
+		_rally_banner.add_child(pole)
+		var flag := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.9, 0.55, 0.06)
+		flag.mesh = box
+		flag.position = Vector3(0.45, 2.25, 0.0)
+		var flag_mat := StandardMaterial3D.new()
+		flag_mat.albedo_color = Color("#2563eb")
+		flag_mat.emission_enabled = true
+		flag_mat.emission = Color("#1d4ed8")
+		flag_mat.emission_energy_multiplier = 0.5
+		flag.material_override = flag_mat
+		_rally_banner.add_child(flag)
+		if get_parent() != null:
+			get_parent().add_child(_rally_banner)
+	_rally_banner.global_position = world_pos
+	_rally_banner.visible = true
 var _attack_timer: float = 0.0
 var _anim_time: float = 0.0
 var _pop_granted: bool = false

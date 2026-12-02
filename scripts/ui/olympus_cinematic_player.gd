@@ -78,6 +78,7 @@ func _build_ui() -> void:
 	_progress_bar.anchor_top = 0.985
 	_progress_bar.anchor_bottom = 1.0
 	_progress_bar.show_percentage = false
+
 	_progress_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_overlay.add_child(_progress_bar)
 

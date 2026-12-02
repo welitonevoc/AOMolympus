@@ -9,8 +9,8 @@ extends RefCounted
 ## Especies: food = alimento total do no; hunt = caca; herd = rebanho domesticavel.
 const SPECIES: Dictionary = {
 	"berry": {"food": 200.0, "kind": "berry", "color": "#b91c5c", "scale": 0.8},
-	"chicken": {"food": 50.0, "kind": "herd", "color": "#f1f5f9", "scale": 0.45},
-	"goat": {"food": 100.0, "kind": "herd", "color": "#d6c7a1", "scale": 0.7},
+	"chicken": {"food": 50.0, "kind": "herd", "color": "#f1f5f9", "scale": 0.45, "flees": false, "anims": ["Idle", "Bored", "Walk", "Death"]},
+	"goat": {"food": 100.0, "kind": "herd", "color": "#d6c7a1", "scale": 0.7, "flees": false, "fattens": true, "anims": ["idle", "bored", "walk", "death"]},
 	"pig": {"food": 150.0, "kind": "herd", "color": "#f0a6a6", "scale": 0.75},
 	"cow": {"food": 300.0, "kind": "herd", "color": "#8b5e3c", "scale": 1.0},
 	"deer": {"food": 300.0, "kind": "hunt", "color": "#a16c3a", "scale": 0.95},

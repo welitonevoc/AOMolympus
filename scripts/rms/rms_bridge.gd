@@ -52,7 +52,7 @@ static func build_from_xs(
 	BiomeMapGenerator._height_step = step
 	BiomeMapGenerator._height_data = rt.heights
 
-	# Gera malha 3D do terreno
+	# Gera malha 3D do terreno com cores por tile de rt.terrain_grid
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for gz in range(rt.grid_h):
@@ -69,20 +69,28 @@ static func build_from_xs(
 			var uv10 := Vector2(float(gx + 1) / float(rt.grid_w), float(gz) / float(rt.grid_h))
 			var uv01 := Vector2(float(gx) / float(rt.grid_w), float(gz + 1) / float(rt.grid_h))
 			var uv11 := Vector2(float(gx + 1) / float(rt.grid_w), float(gz + 1) / float(rt.grid_h))
-			st.set_uv(uv00); st.add_vertex(v00)
-			st.set_uv(uv10); st.add_vertex(v10)
-			st.set_uv(uv11); st.add_vertex(v11)
-			st.set_uv(uv00); st.add_vertex(v00)
-			st.set_uv(uv11); st.add_vertex(v11)
-			st.set_uv(uv01); st.add_vertex(v01)
+			var slope := maxf(absf(rt.heights[i10] - rt.heights[i00]), absf(rt.heights[i01] - rt.heights[i00]))
+			var c00 := Color(0.50, 0.48, 0.44) if slope > 0.75 else _terrain_tile_color(rt.terrain_grid[i00], rt.heights[i00], rt.sea_level)
+			var c10 := Color(0.50, 0.48, 0.44) if slope > 0.75 else _terrain_tile_color(rt.terrain_grid[i10], rt.heights[i10], rt.sea_level)
+			var c01 := Color(0.50, 0.48, 0.44) if slope > 0.75 else _terrain_tile_color(rt.terrain_grid[i01], rt.heights[i01], rt.sea_level)
+			var c11 := Color(0.50, 0.48, 0.44) if slope > 0.75 else _terrain_tile_color(rt.terrain_grid[i11], rt.heights[i11], rt.sea_level)
+			st.set_color(c00); st.set_uv(uv00); st.add_vertex(v00)
+			st.set_color(c10); st.set_uv(uv10); st.add_vertex(v10)
+			st.set_color(c11); st.set_uv(uv11); st.add_vertex(v11)
+			st.set_color(c00); st.set_uv(uv00); st.add_vertex(v00)
+			st.set_color(c11); st.set_uv(uv11); st.add_vertex(v11)
+			st.set_color(c01); st.set_uv(uv01); st.add_vertex(v01)
 	st.generate_normals()
 	st.generate_tangents()
 
 	var biome: Dictionary = PantheonCatalog.get_biome(biome_id)
+	var ground_mat: StandardMaterial3D = BiomeMapGenerator._make_terrain_material(biome, biome_id, map_seed)
+	ground_mat.vertex_color_use_as_albedo = true
+	ground_mat.albedo_color = Color.WHITE
 	var ground_inst := MeshInstance3D.new()
 	ground_inst.name = "TerrainMesh"
 	ground_inst.mesh = st.commit()
-	ground_inst.material_override = BiomeMapGenerator._make_terrain_material(biome, biome_id, map_seed)
+	ground_inst.material_override = ground_mat
 	terrain_root.add_child(ground_inst)
 
 	# Colisor físico do terreno
@@ -96,32 +104,46 @@ static func build_from_xs(
 	hshape.map_depth = rt.grid_h + 1
 	hshape.map_data = rt.heights
 	terrain_col.shape = hshape
+	terrain_col.scale = Vector3(step, 1.0, step)
 	terrain_body.add_child(terrain_col)
 	terrain_root.add_child(terrain_body)
 
-	# Plano de água no nível do mar do RMS
-	var water_mesh := MeshInstance3D.new()
-	water_mesh.name = "RmsWater"
-	var plane := PlaneMesh.new()
-	plane.size = Vector2(arena_size * 1.4, arena_size * 1.4)
-	water_mesh.mesh = plane
-	water_mesh.position = Vector3(0.0, rt.sea_level - 0.15, 0.0)
-	water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed)
-	terrain_root.add_child(water_mesh)
+	# Plano de água apenas se o mapa realmente tiver água no water_grid
+	if rt.water_grid.find(1) != -1:
+		var water_mesh := MeshInstance3D.new()
+		water_mesh.name = "RmsWater"
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(arena_size * 1.4, arena_size * 1.4)
+		water_mesh.mesh = plane
+		water_mesh.position = Vector3(0.0, rt.sea_level - 0.15, 0.0)
+		water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, rt.sea_type)
+		terrain_root.add_child(water_mesh)
 
 	# Converte objetos posicionados pelo .xs para o formato do BattleWorld
 	var resources: Array = []
 	for obj in rt._placed_objects:
 		var otype := String(obj["type"]).to_lower()
 		var pos: Vector3 = obj["pos"]
+		if BiomeMapGenerator.get_height(pos.x, pos.z) < rt.sea_level - 0.15:
+			continue
 		if otype.contains("gold"):
 			resources.append({"kind": "gold", "pos": pos, "amount": 800.0, "variant": ""})
-		elif otype.contains("tree"):
-			resources.append({"kind": "wood", "pos": pos, "amount": 350.0, "variant": ""})
+		elif otype.contains("tree") or otype.contains("pine") or otype.contains("palm") or otype.contains("oak"):
+			var tstyle := "oak"
+			if otype.contains("snow"): tstyle = "pine_snow"
+			elif otype.contains("pine"): tstyle = "pine"
+			elif otype.contains("palm"): tstyle = "palm"
+			elif otype.contains("savannah"): tstyle = "savannah"
+			elif otype.contains("jungle") or otype.contains("marsh"): tstyle = "jungle"
+			elif otype.contains("dead") or otype.contains("hades"): tstyle = "dead"
+			resources.append({"kind": "wood", "pos": pos, "amount": 350.0, "variant": tstyle})
 		elif otype.contains("berry"):
 			resources.append({"kind": "food", "pos": pos, "amount": 250.0, "variant": "berry"})
 		elif otype.contains("pig") or otype.contains("cow") or otype.contains("goat"):
-			resources.append({"kind": "food", "pos": pos, "amount": 300.0, "variant": "cow" if otype.contains("cow") else "pig"})
+			var herd_v := "pig"
+			if otype.contains("cow"): herd_v = "cow"
+			elif otype.contains("goat"): herd_v = "goat"
+			resources.append({"kind": "food", "pos": pos, "amount": 300.0, "variant": herd_v})
 		elif otype.contains("chicken"):
 			resources.append({"kind": "food", "pos": pos, "amount": 100.0, "variant": "chicken"})
 		elif otype.contains("deer") or otype.contains("elk") or otype.contains("gazelle") or otype.contains("boar") or otype.contains("aurochs"):
@@ -148,3 +170,26 @@ static func build_from_xs(
 		"resources": resources,
 		"preset": {"relic_count": 4},
 	}
+
+
+static func _terrain_tile_color(ttype: String, height: float, sea_level: float) -> Color:
+	var t := ttype.to_lower()
+	if height < sea_level - 0.1 or t.contains("water"):
+		return Color(0.55, 0.50, 0.38) # Fundo de areia submerso
+	if t.contains("snow") or t.contains("ice"):
+		return Color(0.92, 0.95, 0.98)
+	if t.contains("sand") or t.contains("beach") or t.contains("desert"):
+		return Color(0.88, 0.78, 0.54)
+	if t.contains("cliff") or t.contains("rock") or t.contains("stone"):
+		return Color(0.52, 0.50, 0.46)
+	if t.contains("forest"):
+		return Color(0.32, 0.44, 0.24)
+	if t.contains("road") or t.contains("dirt") or t.contains("earth"):
+		return Color(0.68, 0.58, 0.42)
+	if t.contains("hades") or t.contains("lava") or t.contains("volcan"):
+		return Color(0.32, 0.22, 0.20)
+	if t.contains("marsh") or t.contains("mud"):
+		return Color(0.42, 0.48, 0.32)
+	if t.contains("savannah"):
+		return Color(0.76, 0.68, 0.40)
+	return Color(0.56, 0.72, 0.38) # Grama mediterrânea padrão

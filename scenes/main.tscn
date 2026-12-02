@@ -9,7 +9,44 @@
 [ext_resource type="Script" uid="uid://cibvnq7hgk8h8" path="res://scripts/divine/divine_power_system.gd" id="7_powers"]
 [ext_resource type="Script" uid="uid://kghm5lbpo20h" path="res://scripts/campaign/campaign_manager.gd" id="8_campaign"]
 
+[sub_resource type="ProceduralSkyMaterial" id="2_sky"]
+sky_top_color = Color(0.4, 0.6, 0.8, 1.0)
+sky_horizon_color = Color(0.7, 0.8, 0.9, 1.0)
+ground_bottom_color = Color(0.2, 0.3, 0.4, 1.0)
+ground_horizon_color = Color(0.3, 0.4, 0.5, 1.0)
+
+[sub_resource type="Sky" id="Sky_main"]
+sky_material = SubResource("2_sky")
+
+[sub_resource type="Environment" id="1_environment"]
+background_mode = 2
+sky = SubResource("Sky_main")
+ambient_light_source = 1
+ambient_light_color = Color(0.4, 0.45, 0.5, 1.0)
+ambient_light_energy = 0.4
+tonemap_mode = 1
+
 [node name="Main" type="Node3D" unique_id=196497159]
+
+[node name="TouchRTSCamera" type="Node3D" parent="." unique_id=1810142898]
+script = ExtResource("2_camera")
+
+[node name="Camera3D" type="Camera3D" parent="TouchRTSCamera"]
+position = Vector3(-18.0, 36.0, 16.0)
+rotation_degrees = Vector3(-45.0, 45.0, 0.0)
+fov = 45.0
+current = true
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+position = Vector3(0.0, 10.0, 0.0)
+rotation_degrees = Vector3(-45.0, 45.0, 0.0)
+shadow_enabled = true
+directional_shadow_mode = 2
+light_energy = 1.0
+light_color = Color(1.0, 1.0, 1.0, 1.0)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("1_environment")
 
 [node name="BattleWorld" type="Node3D" parent="." unique_id=1948869483]
 script = ExtResource("1_world")
@@ -25,9 +62,6 @@ script = ExtResource("6_ai")
 
 [node name="CampaignManager" type="Node" parent="." unique_id=668356678]
 script = ExtResource("8_campaign")
-
-[node name="TouchRTSCamera" type="Node3D" parent="." unique_id=1810142898]
-script = ExtResource("2_camera")
 
 [node name="SelectionController" type="Node" parent="." unique_id=692502926]
 script = ExtResource("3_select")

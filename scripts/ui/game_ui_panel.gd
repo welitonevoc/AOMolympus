@@ -5,5 +5,5 @@ extends Control
 # updating resource displays, pause menu interaction, etc.
 
 func _ready() -> void:
-    # Initialize any UI elements or connections here.
-    print("Game UI Panel ready")
+	# Initialize any UI elements or connections here.
+	print("Game UI Panel ready")

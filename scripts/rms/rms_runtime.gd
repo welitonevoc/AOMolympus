@@ -76,9 +76,15 @@ func rmSetSeaType(stype: String) -> void:
 func rmSetLightingSet(lset: String) -> void:
 	lighting_set = lset
 
-func rmTerrainInitialize(ttype: String, _height: float = 0.0) -> void:
+func rmTerrainInitialize(ttype: String, height: float = 0.0) -> void:
 	base_terrain = ttype
 	terrain_grid.fill(ttype)
+	if ttype.to_lower().contains("water"):
+		water_grid.fill(1)
+		heights.fill(sea_level - 2.0)
+	else:
+		water_grid.fill(0)
+		heights.fill(height)
 
 func rmSetGaiaCiv(_civ: int) -> void: pass
 func rmAddPlayerResource(_pid: int, _res: String, _amt: float) -> void: pass
@@ -226,13 +232,16 @@ func rmAddAreaToClass(aid: int, cid: int) -> void:
 func rmAddAreaConstraint(aid: int, cid: int) -> void:
 	if aid >= 0 and aid < _areas.size(): _areas[aid]["constraints"].append(cid)
 
-func rmSetAreaCoherence(_aid: int, _v: float) -> void: pass
+func rmSetAreaCoherence(aid: int, v: float) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["coherence"] = clampf(v, 0.0, 1.0)
 func rmSetAreaMinBlobs(_aid: int, _v: int) -> void: pass
 func rmSetAreaMaxBlobs(_aid: int, _v: int) -> void: pass
 func rmSetAreaMinBlobDistance(_aid: int, _v: float) -> void: pass
 func rmSetAreaMaxBlobDistance(_aid: int, _v: float) -> void: pass
-func rmSetAreaSmoothDistance(_aid: int, _v: int) -> void: pass
-func rmSetAreaHeightBlend(_aid: int, _v: int) -> void: pass
+func rmSetAreaSmoothDistance(aid: int, v: int) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["smooth_dist"] = maxi(1, v)
+func rmSetAreaHeightBlend(aid: int, v: int) -> void:
+	if aid >= 0 and aid < _areas.size(): _areas[aid]["height_blend"] = maxi(1, v)
 func rmSetAreaWarnFailure(_aid: int, _v: bool) -> void: pass
 func rmAddAreaTerrainLayer(_aid: int, _t: String, _a: float, _b: float) -> void: pass
 func rmSetAreaTerrainLayerVariance(_aid: int, _v: bool) -> void: pass
@@ -249,7 +258,7 @@ func rmBuildArea(aid: int) -> bool:
 	var area: Dictionary = _areas[aid]
 	area["built"] = true
 
-	var center_frac: Vector2 = area["loc"] if area["has_loc"] else Vector2(rng.randf_range(0.15, 0.85), rng.randf_range(0.15, 0.85))
+	var center_frac: Vector2 = area["loc"] if area["has_loc"] else Vector2(rng.randf_range(0.14, 0.86), rng.randf_range(0.14, 0.86))
 	var center_w := _frac_to_world(center_frac.x, center_frac.y)
 	var area_frac := rng.randf_range(float(area["size_min"]), float(area["size_max"]))
 	var radius_m := sqrt(maxf(0.0001, area_frac) * map_size_x * map_size_z / PI)
@@ -259,35 +268,59 @@ func rmBuildArea(aid: int) -> bool:
 
 	var gx_c := int((center_w.x + map_size_x * 0.5) / TILE_METERS)
 	var gz_c := int((center_w.y + map_size_z * 0.5) / TILE_METERS)
-	var r_tiles := maxi(1, int(radius_m / TILE_METERS))
+	var r_tiles := maxi(2, int(radius_m / TILE_METERS))
+	var coherence: float = float(area.get("coherence", 0.5))
+	var blend_tiles: float = float(maxi(2, int(area.get("height_blend", 2)) + int(area.get("smooth_dist", 2))))
+	var p1 := rng.randf_range(0.0, TAU)
+	var p2 := rng.randf_range(0.0, TAU)
+	var amp := (1.0 - coherence) * 0.28
+	var is_water_area := String(area["water"]) != ""
+	var is_forest_area := String(area["forest"]) != ""
 
-	for dz in range(-r_tiles, r_tiles + 1):
-		for dx in range(-r_tiles, r_tiles + 1):
+	var r_outer := r_tiles + int(ceil(blend_tiles))
+	for dz in range(-r_outer, r_outer + 1):
+		for dx in range(-r_outer, r_outer + 1):
 			var gx := gx_c + dx
 			var gz := gz_c + dz
 			if gx < 0 or gx > grid_w or gz < 0 or gz > grid_h:
 				continue
-			if dx * dx + dz * dz <= r_tiles * r_tiles:
-				var idx := gz * (grid_w + 1) + gx
-				if area["has_height"]:
-					heights[idx] = float(area["base_height"])
-				elif float(area["cliff_height"]) != 0.0:
-					heights[idx] = float(area["cliff_height"])
-				if String(area["terrain"]) != "":
-					terrain_grid[idx] = String(area["terrain"])
-				if String(area["water"]) != "":
+			var ang := atan2(float(dz), float(dx))
+			var organic_r := float(r_tiles) * (1.0 + amp * sin(ang * 3.0 + p1) + (amp * 0.5) * cos(ang * 5.0 + p2))
+			var d := sqrt(float(dx * dx + dz * dz))
+			if d > organic_r + blend_tiles:
+				continue
+			var t := clampf(1.0 - maxf(0.0, d - (organic_r - blend_tiles * 0.35)) / maxf(1.0, blend_tiles * 1.35), 0.0, 1.0)
+			t = t * t * (3.0 - 2.0 * t)
+			var idx := gz * (grid_w + 1) + gx
+			if is_water_area:
+				heights[idx] = lerpf(heights[idx], sea_level - 1.8, t)
+				if d <= organic_r:
 					water_grid[idx] = 1
-					heights[idx] = sea_level - 1.5
+					terrain_grid[idx] = "water"
+			else:
+				if area["has_height"]:
+					heights[idx] = lerpf(heights[idx], float(area["base_height"]), t)
+				elif float(area["cliff_height"]) != 0.0:
+					heights[idx] = lerpf(heights[idx], float(area["cliff_height"]), t)
+				elif water_grid[idx] == 1 and String(area["terrain"]) != "":
+					heights[idx] = lerpf(heights[idx], sea_level + 1.2, t)
+				if d <= organic_r:
+					water_grid[idx] = 0
+					if String(area["terrain"]) != "":
+						terrain_grid[idx] = String(area["terrain"])
+					elif is_forest_area:
+						terrain_grid[idx] = "ForestFloor"
 
-	if String(area["forest"]) != "":
-		var tree_count := maxi(4, int(radius_m * 0.85))
+	if is_forest_area:
+		var ftype := String(area["forest"])
+		var tree_count := clampi(int(PI * radius_m * radius_m / 18.0), 14, 65)
 		for _t in range(tree_count):
 			var ang := rng.randf_range(0.0, TAU)
-			var dist := rng.randf_range(0.0, radius_m * 0.85)
+			var dist := sqrt(rng.randf()) * radius_m * 0.90
 			var tx := center_w.x + cos(ang) * dist
 			var tz := center_w.y + sin(ang) * dist
 			_placed_objects.append({
-				"type": "Tree", "pos": Vector3(tx, 0.0, tz), "owner": 0, "class_ids": area["classes"]
+				"type": "Tree:" + ftype, "pos": Vector3(tx, 0.0, tz), "owner": 0, "class_ids": area["classes"]
 			})
 	return true
 

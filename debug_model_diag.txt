@@ -10,15 +10,15 @@
 === [4] RESOURCE:gold | path=res://models/civilizations/norse/gold_mine_dwarven/gold_mine_dwarven_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
   MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.929688, 0.0, -2.828125), S: (3.890625, 1.992188, 5.765625)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
   total_mesh_instances=1
-=== [5] RESOURCE:wood | path=res://models/civilizations/greek/oak_tree/oak_tree_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
-  MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.75, 0.0, -2.375), S: (4.578125, 8.6875, 4.304688)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
+=== [5] RESOURCE:gold | path=res://models/civilizations/norse/gold_mine_dwarven/gold_mine_dwarven_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
+  MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.929688, 0.0, -2.828125), S: (3.890625, 1.992188, 5.765625)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
   total_mesh_instances=1
-=== [6] RESOURCE:wood | path=res://models/civilizations/greek/oak_tree/oak_tree_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
-  MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.75, 0.0, -2.375), S: (4.578125, 8.6875, 4.304688)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
+=== [6] RESOURCE:gold | path=res://models/civilizations/norse/gold_mine_dwarven/gold_mine_dwarven_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
+  MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.929688, 0.0, -2.828125), S: (3.890625, 1.992188, 5.765625)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
   total_mesh_instances=1
-=== [7] RESOURCE:wood | path=res://models/civilizations/greek/oak_tree/oak_tree_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
-  MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.75, 0.0, -2.375), S: (4.578125, 8.6875, 4.304688)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
+=== [7] BUILDING:town_center | path=res://models/civilizations/greek/cidade/town_center/town_center_age1.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
+  MI: MeshRoot vis=true layers=1 sc=4 aabb=[P: (-5.125, -3.375, -5.40625), S: (10.5, 6.6875, 10.625)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
   total_mesh_instances=1
-=== [8] RESOURCE:wood | path=res://models/civilizations/greek/oak_tree/oak_tree_base.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
-  MI: MeshRoot vis=true layers=1 sc=1 aabb=[P: (-1.75, 0.0, -2.375), S: (4.578125, 8.6875, 4.304688)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
+=== [8] UNIT:villager_greek:idle | path=res://models/civilizations/greek/villager_greek/greek_consolidated.glb | root=Node3D pos=(0.0, 1.398438, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
+  MI: MeshRoot vis=true layers=1 sc=3 aabb=[P: (-0.466797, -1.398438, -0.145508), S: (0.859375, 2.113281, 0.436523)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
   total_mesh_instances=1

@@ -137,3 +137,10 @@ Use como **consulta de referência** (sob TASK do CEO) quando o pedido envolver 
 ---
 
 **Se faltar informação crítica** (qual civ, qual idade, EE vs Retold vs The Titans, Voobly patch vs vanilla), faço **uma** pergunta objetiva e avanço com suposição declarada.
+
+
+### Descoberta Crítica: Texturas RGBA & `alphaMode: "MASK"` nos GLBs (Árvores e Frutas)
+- **Causa raiz dos "quadrados"**: Os GLBs originais convertidos em `models/civilizations/...` e `models/fauna/berry/berry_base.glb` tinham suas texturas embutidas salvas em **`RGB` (sem canal alfa)** e materiais com **`alphaMode: "OPAQUE"`**. Sem canal alfa, `ALPHA_SCISSOR` no Godot não tem o que recortar.
+- **Onde está o alfa original**: Os PNGs extraídos em `extraido/textures/png/` (`world g oak mapb.png`, `world e palm mapb.png`, `world e savannah map.png`, `world n pine map2.png`, `world n pine map2snow.png`, `world n pine map2 dead tree.png`, `world a berries.png`) estão em **`RGBA`** com o canal alfa intacto `(0, 255)`.
+- **Correção nos GLBs**: Ao reempacotar/corrigir GLBs de vegetação, injetar o PNG `RGBA` de `extraido/textures/png/` no `bufferView` da imagem e definir no material glTF: `alphaMode: "MASK"`, `alphaCutoff: 0.5`, `doubleSided: true`.
+- **Regra para Frutas (`berry`) em `model_library.gd`**: Em `create_fauna_placeholder("berry")`, `berry_base.glb` **também** deve passar por `_apply_alpha_scissor_foliage(inst)` e **nunca** por `_force_opaque_materials(inst)`.

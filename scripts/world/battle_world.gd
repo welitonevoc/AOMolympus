@@ -156,25 +156,35 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	player_base_pos = Vector3(-arena_size * ratio, 0.0, arena_size * (ratio * 0.90))
 	enemy_base_pos = Vector3(arena_size * ratio, 0.0, -arena_size * (ratio * 0.90))
 
-	# 2. Gera o mapa via motor RMS original (.xs) se existir, senão usa BiomeMapGenerator
-	var xs_path := "res://data/rm/%s.xs" % GameState.active_random_map_preset
-	if not FileAccess.file_exists(xs_path):
-		xs_path = "res://data/rm/mediterranean.xs"
-	var gen_result: Dictionary = {}
-	if FileAccess.file_exists(xs_path):
-		gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
-			xs_path,
-			_terrain_holder,
-			GameState.active_biome,
-			GameState.active_map_size,
-			GameState.map_seed,
-			2
-		)
-		if not gen_result.is_empty():
-			arena_size = float(gen_result.get("arena_size", arena_size))
-			player_base_pos = gen_result.get("player_base", player_base_pos)
-			enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
-			_setup_navigation_mesh()
+	# 2. Gera o mapa via Motor Nativo AoM (se suportado), senão via RMS (.xs) ou BiomeMapGenerator
+	var gen_result: Dictionary = preload("res://scripts/world/native_aom_map_generator.gd").build_map(
+		GameState.active_random_map_preset,
+		_terrain_holder,
+		GameState.active_biome,
+		arena_size,
+		GameState.map_seed
+	)
+	if not gen_result.is_empty():
+		arena_size = float(gen_result.get("arena_size", arena_size))
+		player_base_pos = gen_result.get("player_base", player_base_pos)
+		enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
+		_setup_navigation_mesh()
+	else:
+		var xs_path := "res://data/rm/%s.xs" % GameState.active_random_map_preset
+		if FileAccess.file_exists(xs_path):
+			gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
+				xs_path,
+				_terrain_holder,
+				GameState.active_biome,
+				GameState.active_map_size,
+				GameState.map_seed,
+				2
+			)
+			if not gen_result.is_empty():
+				arena_size = float(gen_result.get("arena_size", arena_size))
+				player_base_pos = gen_result.get("player_base", player_base_pos)
+				enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
+				_setup_navigation_mesh()
 	if gen_result.is_empty():
 		gen_result = BiomeMapGenerator.build_biome_environment(
 			_terrain_holder,
@@ -206,36 +216,26 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		if r_pos.distance_to(player_base_pos) > 22.0 and r_pos.distance_to(enemy_base_pos) > 22.0:
 			_spawn_relic_altar(r_data, r_pos)
 
-	# 4. === BASE DO JOGADOR (Sudoeste) ===
+	# 4. === BASE DO JOGADOR (Padrão AoM Original: 1 TC + 3 Aldeões + 1 Batedor) ===
 	var tc: BuildingActor = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
-	spawn_building("barracks", player_base_pos + Vector3(8.5, 0.0, 3.5), true, "player", pantheon_id, 1)
 
 	var starting_villagers: Array = []
-	for offset in [Vector3(-4.0, 0.0, 4.5), Vector3(0.0, 0.0, 5.5), Vector3(4.0, 0.0, 4.5), Vector3(-2.0, 0.0, 7.0)]:
+	for offset in [Vector3(-5.0, 0.0, 7.5), Vector3(0.0, 0.0, 8.2), Vector3(5.0, 0.0, 7.5)]:
 		var v: UnitActor = spawn_unit("villager", player_base_pos + offset, "player", pantheon_id)
 		starting_villagers.append(v)
 
 	if not starting_villagers.is_empty():
 		call_deferred("_start_villager_demo_action", starting_villagers[0])
 
-	spawn_unit("infantry", player_base_pos + Vector3(6.0, 0.0, -4.0), "player", pantheon_id)
-	spawn_unit("infantry", player_base_pos + Vector3(8.0, 0.0, -3.0), "player", pantheon_id)
-	spawn_unit("archer", player_base_pos + Vector3(5.0, 0.0, -6.0), "player", pantheon_id)
-	spawn_unit("cavalry", player_base_pos + Vector3(9.5, 0.0, -5.0), "player", pantheon_id)
-	spawn_unit("myth", player_base_pos + Vector3(3.0, 0.0, -7.0), "player", pantheon_id)
+	var scout: UnitActor = spawn_unit("scout", player_base_pos + Vector3(8.0, 0.0, -4.0), "player", pantheon_id)
+	if scout != null:
+		scout.set_auto_scout(true)
 
-	# 5. === CIDADELA INIMIGA (Nordeste — gerida pela IA multi-dificuldade) ===
+	# 5. === CIDADELA INIMIGA (Padrão AoM Original: 1 TC + 3 Aldeões + 1 Batedor) ===
 	spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
-	spawn_building("barracks", enemy_base_pos + Vector3(-8.0, 0.0, 4.0), true, "enemy", enemy_pantheon_id, 1)
-	spawn_building("tower", enemy_base_pos + Vector3(-7.5, 0.0, -5.0), true, "enemy", enemy_pantheon_id, 1)
-
-	spawn_unit("infantry", enemy_base_pos + Vector3(-5.5, 0.0, 7.0), "enemy", enemy_pantheon_id)
-	spawn_unit("infantry", enemy_base_pos + Vector3(-3.0, 0.0, 8.0), "enemy", enemy_pantheon_id)
-	spawn_unit("archer", enemy_base_pos + Vector3(-8.0, 0.0, 5.5), "enemy", enemy_pantheon_id)
-	if GameState.ai_difficulty != "easy":
-		spawn_unit("cavalry", enemy_base_pos + Vector3(-10.5, 0.0, 9.5), "enemy", enemy_pantheon_id)
-	if GameState.ai_difficulty == "hard":
-		spawn_unit("myth", enemy_base_pos + Vector3(-4.0, 0.0, 4.5), "enemy", enemy_pantheon_id)
+	for e_offset in [Vector3(-5.0, 0.0, 7.5), Vector3(0.0, 0.0, 8.2), Vector3(5.0, 0.0, 7.5)]:
+		spawn_unit("villager", enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
+	spawn_unit("scout", enemy_base_pos + Vector3(-8.0, 0.0, 4.0), "enemy", enemy_pantheon_id)
 
 	# 6. Sincroniza Fog of War e limites da câmera com o tamanho da arena
 	if _fog_system != null:
@@ -509,10 +509,12 @@ func _find_nearest_resource_of_kind(pos: Vector3, kind: String) -> ResourceNode:
 
 func _on_building_training_completed(building: BuildingActor, unit_kind: String, spawn_pos: Vector3) -> void:
 	var u: UnitActor = spawn_unit(unit_kind, spawn_pos, building.faction, building.pantheon_id)
+	if u != null and building.has_rally_point:
+		u.command_move(building.rally_point)
 	if building.faction == "player":
 		var u_name: String = PantheonCatalog.get_unit_spec(building.pantheon_id, unit_kind)["display_name"]
 		GameState.notify("%s pronto para combate!" % u_name, false)
-		if unit_kind == "villager" and GameState.villager_priority_preset != "off":
+		if unit_kind == "villager" and not building.has_rally_point and GameState.villager_priority_preset != "off":
 			_auto_assign_single_villager(u)
 
 

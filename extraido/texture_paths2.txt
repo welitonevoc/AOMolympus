@@ -1,0 +1,251 @@
+UI\background egypt opaque
+UI\background egypt opaque dark
+UI\background egypt transparent
+UI\background fade green
+UI\background norse opaque
+UI\background norse opaque dark
+UI\background norse transparent
+UI\campmap_B_Egypt7
+UI\campmap_B_Greece7
+UI\campmap_B_Greece8
+UI\campmap_B_New_Atlantis6
+UI\campmap_B_New_Atlantis7
+UI\campmap_B_Norselands3
+UI\campmap_B_Norselands4
+UI\campmap_B_atlantis6
+UI\campmap_B_atlantis7
+UI\campmap_C_Egypt7
+UI\campmap_C_Greece7
+UI\campmap_C_Greece8
+UI\campmap_C_New_Atlantis6
+UI\campmap_C_New_Atlantis7
+UI\campmap_C_Norselands3
+UI\campmap_C_Norselands4
+UI\campmap_C_atlantis6
+UI\campmap_C_atlantis7
+UI\campmap_F_Egypt7
+UI\campmap_F_Greece7
+UI\campmap_F_Greece8
+UI\campmap_F_New_Atlantis6
+UI\campmap_F_New_Atlantis7
+UI\campmap_F_Norselands3
+UI\campmap_F_Norselands4
+UI\campmap_F_atlantis6
+UI\campmap_F_atlantis7
+UI\campmap_G_Egypt7
+UI\campmap_G_Greece7
+UI\campmap_G_Greece8
+UI\campmap_G_New_Atlantis6
+UI\campmap_G_New_Atlantis7
+UI\campmap_G_Norselands3
+UI\campmap_G_Norselands4
+UI\campmap_G_atlantis6
+UI\campmap_G_atlantis7
+UI\campmap_I_Egypt7
+UI\campmap_I_Greece7
+UI\campmap_I_Greece8
+UI\campmap_I_New_Atlantis6
+UI\campmap_I_New_Atlantis7
+UI\campmap_I_Norselands3
+UI\campmap_I_Norselands4
+UI\campmap_I_atlantis6
+UI\campmap_I_atlantis7
+UI\campmap_K_Egypt7
+UI\campmap_K_Greece7
+UI\campmap_K_Greece8
+UI\campmap_K_New_Atlantis6
+UI\campmap_K_New_Atlantis7
+UI\campmap_K_Norselands3
+UI\campmap_K_Norselands4
+UI\campmap_K_atlantis6
+UI\campmap_K_atlantis7
+UI\campmap_S_Egypt7
+UI\campmap_S_Greece7
+UI\campmap_S_Greece8
+UI\campmap_S_New_Atlantis6
+UI\campmap_S_New_Atlantis7
+UI\campmap_S_Norselands3
+UI\campmap_S_Norselands4
+UI\campmap_S_atlantis6
+UI\campmap_S_atlantis7
+UI\ui background opaque 1
+UI\ui background opaque 2
+UI\ui border X bottom left corner
+UI\ui border egypt bottom left corner
+UI\ui border egypt bottom middle
+UI\ui border egypt bottom right corner
+UI\ui border egypt left middle
+UI\ui border egypt right middle
+UI\ui border egypt top left corner
+UI\ui border egypt top middle
+UI\ui border egypt top right corner
+UI\ui border norse bottom left corner
+UI\ui border norse bottom middle
+UI\ui border norse bottom right corner
+UI\ui border norse left middle
+UI\ui border norse right middle
+UI\ui border norse top left corner
+UI\ui border norse top middle
+UI\ui border norse top right corner
+UI\ui border x bottom middle
+UI\ui border x bottom right corner
+UI\ui border x left middle
+UI\ui border x right middle
+UI\ui border x top left corner
+UI\ui border x top middle
+UI\ui border x top right corner
+UI\ui pregame transparency background
+minimap_border_e
+minimap_border_n
+minimap_border_x
+resources_x
+ui_e_bottombar_a_isis
+ui_e_bottombar_a_ra
+ui_e_bottombar_a_set
+ui_e_bottombar_b_isis
+ui_e_bottombar_b_ra
+ui_e_bottombar_b_set
+ui_e_bottombar_c_isis
+ui_e_bottombar_c_ra
+ui_e_bottombar_c_set
+ui_e_bottombar_d_isis
+ui_e_bottombar_d_ra
+ui_e_bottombar_d_set
+ui_e_bottomcap_a_isis
+ui_e_bottomcap_a_ra
+ui_e_bottomcap_a_set
+ui_e_bottomcap_b_isis
+ui_e_bottomcap_b_ra
+ui_e_bottomcap_b_set
+ui_e_bottomcap_c_isis
+ui_e_bottomcap_c_ra
+ui_e_bottomcap_c_set
+ui_e_bottomcap_d_isis
+ui_e_bottomcap_d_ra
+ui_e_bottomcap_d_set
+ui_e_bottomcap_head1_isis
+ui_e_bottomcap_head1_ra
+ui_e_bottomcap_head1_set
+ui_e_bottomcap_head2_isis
+ui_e_bottomcap_head2_ra
+ui_e_bottomcap_head2_set
+ui_e_menu_isis
+ui_e_menu_ra
+ui_e_menu_set
+ui_e_title_isis
+ui_e_title_ra
+ui_e_title_set
+ui_e_top_bar_isis
+ui_e_top_bar_ra
+ui_e_top_bar_set
+ui_g_bottombar_a_hades
+ui_g_bottombar_a_poseidon
+ui_g_bottombar_a_zeus
+ui_g_bottombar_b_hades
+ui_g_bottombar_b_poseidon
+ui_g_bottombar_b_zeus
+ui_g_bottombar_c_hades
+ui_g_bottombar_c_poseidon
+ui_g_bottombar_c_zeus
+ui_g_bottombar_d_hades
+ui_g_bottombar_d_poseidon
+ui_g_bottombar_d_zeus
+ui_g_bottomcap_a_hades
+ui_g_bottomcap_a_poseidon
+ui_g_bottomcap_a_zeus
+ui_g_bottomcap_b_hades
+ui_g_bottomcap_b_poseidon
+ui_g_bottomcap_b_zeus
+ui_g_bottomcap_c_hades
+ui_g_bottomcap_c_poseidon
+ui_g_bottomcap_c_zeus
+ui_g_bottomcap_d_hades
+ui_g_bottomcap_d_poseidon
+ui_g_bottomcap_d_zeus
+ui_g_bottomcap_head1_hades
+ui_g_bottomcap_head1_poseidon
+ui_g_bottomcap_head1_zeus
+ui_g_bottomcap_head2_hades
+ui_g_bottomcap_head2_poseidon
+ui_g_bottomcap_head2_zeus
+ui_g_menu_hades
+ui_g_menu_poseidon
+ui_g_menu_zeus
+ui_g_title_hades
+ui_g_title_poseidon
+ui_g_title_zeus
+ui_g_top_bar_hades
+ui_g_top_bar_poseidon
+ui_g_top_bar_zeus
+ui_n_bottombar_a_loki
+ui_n_bottombar_a_odin
+ui_n_bottombar_a_thor
+ui_n_bottombar_b_loki
+ui_n_bottombar_b_odin
+ui_n_bottombar_b_thor
+ui_n_bottombar_c_loki
+ui_n_bottombar_c_odin
+ui_n_bottombar_c_thor
+ui_n_bottombar_d_loki
+ui_n_bottombar_d_odin
+ui_n_bottombar_d_thor
+ui_n_bottomcap_a_loki
+ui_n_bottomcap_a_odin
+ui_n_bottomcap_a_thor
+ui_n_bottomcap_b_loki
+ui_n_bottomcap_b_odin
+ui_n_bottomcap_b_thor
+ui_n_bottomcap_c_loki
+ui_n_bottomcap_c_odin
+ui_n_bottomcap_c_thor
+ui_n_bottomcap_d_loki
+ui_n_bottomcap_d_odin
+ui_n_bottomcap_d_thor
+ui_n_bottomcap_head1_loki
+ui_n_bottomcap_head1_odin
+ui_n_bottomcap_head1_thor
+ui_n_bottomcap_head2_loki
+ui_n_bottomcap_head2_odin
+ui_n_bottomcap_head2_thor
+ui_n_menu_loki
+ui_n_menu_odin
+ui_n_menu_thor
+ui_n_title_loki
+ui_n_title_odin
+ui_n_title_thor
+ui_n_top_bar_loki
+ui_n_top_bar_odin
+ui_n_top_bar_thor
+ui_x_bottombar_a_gaia
+ui_x_bottombar_a_kronos
+ui_x_bottombar_a_oranos
+ui_x_bottombar_b_gaia
+ui_x_bottombar_b_kronos
+ui_x_bottombar_b_oranos
+ui_x_bottombar_c_gaia
+ui_x_bottombar_c_kronos
+ui_x_bottombar_c_oranos
+ui_x_bottombar_d_gaia
+ui_x_bottombar_d_kronos
+ui_x_bottombar_d_oranos
+ui_x_bottomcap_a_gaia
+ui_x_bottomcap_a_kronos
+ui_x_bottomcap_a_oranos
+ui_x_bottomcap_b_gaia
+ui_x_bottomcap_b_kronos
+ui_x_bottomcap_b_oranos
+ui_x_bottomcap_c_gaia
+ui_x_bottomcap_c_kronos
+ui_x_bottomcap_c_oranos
+ui_x_bottomcap_d_gaia
+ui_x_bottomcap_d_kronos
+ui_x_bottomcap_d_oranos
+ui_x_bottomcap_head1_gaia
+ui_x_bottomcap_head1_kronos
+ui_x_bottomcap_head1_oranos
+ui_x_bottomcap_head2_gaia
+ui_x_bottomcap_head2_kronos
+ui_x_bottomcap_head2_oranos
+ui_x_menu_
+ui_x_title_
+ui_x_top_bar_

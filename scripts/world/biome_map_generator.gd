@@ -92,6 +92,7 @@ static func build_biome_environment(
 	height_map_shape.map_depth = _height_grid + 1
 	height_map_shape.map_data = _height_data
 	terrain_col.shape = height_map_shape
+	terrain_col.scale = Vector3(_height_step, 1.0, _height_step)
 	terrain_body.add_child(terrain_col)
 	terrain_root.add_child(terrain_body)
 
@@ -112,7 +113,7 @@ static func build_biome_environment(
 	# 2. Mar / Fiorde / Rio de Lava circundante
 	var sea_mesh := PlaneMesh.new()
 	sea_mesh.size = Vector2(arena_size * 3.5, arena_size * 3.5)
-	var sea_mat: StandardMaterial3D = _make_water_material(biome, map_seed)
+	var sea_mat: Material = _make_water_material(biome, map_seed)
 	var sea := MeshInstance3D.new()
 	sea.name = "PerimeterWater"
 	sea.mesh = sea_mesh
@@ -408,19 +409,8 @@ static func _make_terrain_material(biome: Dictionary, biome_id: String, map_seed
 	norm_tex.noise = noise
 
 	var mat := StandardMaterial3D.new()
-	var tex_key := "mediterranean"
-	if biome_id in ["desert", "nile_desert"]:
-		tex_key = "desert"
-	elif biome_id in ["norse", "nordic_tundra"]:
-		tex_key = "norse"
-	elif biome_id == "atlantis":
-		tex_key = "atlantis"
-	var aom_tex_path := "res://assets/textures/terrain/%s.png" % tex_key
-	if ResourceLoader.exists(aom_tex_path):
-		mat.albedo_texture = load(aom_tex_path) as Texture2D
-		mat.albedo_color = Color(1.0, 1.0, 1.0).lerp(g_col, 0.25)
-	else:
-		mat.albedo_texture = albedo_tex
+	mat.albedo_texture = albedo_tex
+	mat.albedo_color = Color(1.0, 1.0, 1.0).lerp(g_col, 0.15)
 	mat.normal_enabled = true
 	mat.normal_texture = norm_tex
 	mat.normal_scale = 0.85
@@ -430,12 +420,25 @@ static func _make_terrain_material(biome: Dictionary, biome_id: String, map_seed
 	return mat
 
 
-static func _make_water_material(biome: Dictionary, map_seed: int) -> StandardMaterial3D:
+static func _waterbody_color(sea_type: String, fallback: Color) -> Color:
+	var k := sea_type.strip_edges().to_lower()
+	if k in ["mediterranean sea", "greek river", "norse river", "aegean sea", "tundra pool", "norwegian sea", "north atlantic ocean"]:
+		return Color(0.0 / 255.0, 50.0 / 255.0, 170.0 / 255.0, 0.88)
+	if k in ["egyptian nile", "savannah water hole", "red sea"]:
+		return Color(0.0 / 255.0, 175.0 / 255.0, 235.0 / 255.0, 0.88)
+	if k in ["egyptian nile shallow", "marsh pool"]:
+		return Color(117.0 / 255.0, 168.0 / 255.0, 130.0 / 255.0, 0.86)
+	if k == "styx river":
+		return Color(2.0 / 255.0, 2.0 / 255.0, 2.0 / 255.0, 0.94)
+	return fallback
+
+
+static func _make_water_material(biome: Dictionary, map_seed: int, sea_type: String = "") -> Material:
 	var w_noise := FastNoiseLite.new()
 	w_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
 	w_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
 	w_noise.fractal_octaves = 3
-	w_noise.frequency = 0.04
+	w_noise.frequency = 0.045
 	w_noise.seed = map_seed + 99
 
 	var w_norm := NoiseTexture2D.new()
@@ -443,24 +446,92 @@ static func _make_water_material(biome: Dictionary, map_seed: int) -> StandardMa
 	w_norm.height = 256
 	w_norm.seamless = true
 	w_norm.as_normal_map = true
-	w_norm.bump_strength = 3.5
+	w_norm.bump_strength = 4.0
 	w_norm.noise = w_noise
 
-	var sea_mat := StandardMaterial3D.new()
-	sea_mat.albedo_color = biome["water_color"]
-	var wave_path := "res://assets/textures/terrain/water_wave.png"
-	if ResourceLoader.exists(wave_path):
-		sea_mat.albedo_texture = load(wave_path) as Texture2D
-	sea_mat.normal_enabled = true
-	sea_mat.normal_texture = w_norm
-	sea_mat.normal_scale = 0.65
-	sea_mat.uv1_scale = Vector3(24.0, 24.0, 24.0)
-	sea_mat.roughness = 0.16
-	sea_mat.metallic = 0.22
+	var shader := Shader.new()
+	shader.code = """
+shader_type spatial;
+render_mode blend_mix, depth_draw_opaque, cull_back, specular_schlick_ggx;
+
+uniform vec4 water_color : source_color = vec4(0.08, 0.34, 0.56, 0.92);
+uniform vec4 deep_color : source_color = vec4(0.03, 0.16, 0.32, 0.96);
+uniform sampler2D normal_tex : hint_normal, repeat_enable;
+uniform float uv_scale = 22.0;
+uniform float wave_speed = 0.035;
+uniform float emissive_strength = 0.0;
+
+uniform sampler2D crest_tex : repeat_enable, filter_linear_mipmap;
+uniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;
+uniform vec4 shallow_color : source_color = vec4(0.25, 0.65, 0.75, 1.0);
+uniform vec4 foam_color : source_color = vec4(0.94, 0.97, 1.0, 1.0);
+uniform float lake_radius = 0.0;
+
+varying vec3 local_pos;
+
+void vertex() {
+	local_pos = VERTEX;
+}
+
+void fragment() {
+	vec2 uv1 = UV * uv_scale + vec2(TIME * wave_speed, TIME * wave_speed * 0.6);
+	vec2 uv2 = UV * (uv_scale * 1.45) - vec2(TIME * wave_speed * 0.75, -TIME * wave_speed * 0.45);
+	vec3 n1 = texture(normal_tex, uv1).rgb * 2.0 - 1.0;
+	vec3 n2 = texture(normal_tex, uv2).rgb * 2.0 - 1.0;
+	vec3 n = normalize(vec3(n1.xy + n2.xy, 1.0));
+	NORMAL_MAP = n * 0.5 + 0.5;
+	NORMAL_MAP_DEPTH = 0.35;
+
+	// Profundidade da água (distância entre a superfície e o fundo/terreno)
+	float d = texture(depth_tex, SCREEN_UV).r;
+	vec3 ndc = vec3(SCREEN_UV * 2.0 - 1.0, d);
+	vec4 vp = INV_PROJECTION_MATRIX * vec4(ndc, 1.0);
+	vp.xyz /= vp.w;
+	float depth = clamp(-vp.z - (-VERTEX.z), 0.0, 20.0);
+
+	float fresnel = pow(1.0 - clamp(dot(NORMAL, VIEW), 0.0, 1.0), 4.0);
+	// Gradiente oficial: raso (margem) -> cor da água -> fundo escuro
+	vec3 col = mix(shallow_color.rgb, water_color.rgb, smoothstep(0.0, 1.6, depth));
+	col = mix(col, deep_color.rgb, smoothstep(1.6, 6.0, depth) * 0.6);
+	col += vec3(0.06, 0.12, 0.16) * fresnel;
+
+	// Espuma de arrebentação: usa distância exata da borda se lake_radius > 0
+	float edge_dist = depth;
+	if (lake_radius > 0.0) {
+		edge_dist = max(0.0, lake_radius - length(local_pos.xz));
+	}
+	float crest = texture(crest_tex, UV * uv_scale * 0.9 + vec2(TIME * 0.015, TIME * 0.01)).a;
+	float crest2 = texture(crest_tex, UV * uv_scale * 1.3 - vec2(TIME * 0.012, 0.0)).a;
+	float breakup = max(crest, crest2 * 0.8);
+	float wave_phase = 0.5 + 0.5 * sin(TIME * 1.1 + edge_dist * 3.0);
+	float edge = 0.35 + 0.35 * wave_phase;
+	float foam = (1.0 - smoothstep(edge * 0.45, edge + 0.25, edge_dist)) * smoothstep(0.10, 0.55, breakup + 0.25);
+	float foam_line = (1.0 - smoothstep(0.0, 0.16, edge_dist));
+	foam = clamp(foam * 0.9 + foam_line, 0.0, 1.0);
+	col = mix(col, foam_color.rgb, foam);
+
+	ALBEDO = col;
+	ALPHA = mix(0.88, 1.0, foam) * smoothstep(0.0, 0.08, depth + 0.02);
+	ROUGHNESS = mix(0.22, 0.9, foam);
+	METALLIC = 0.0;
+	SPECULAR = 0.18;
+	if (emissive_strength > 0.0) {
+		EMISSION = water_color.rgb * emissive_strength;
+	}
+}
+"""
+	var sea_mat := ShaderMaterial.new()
+	sea_mat.shader = shader
+	var w_col: Color = _waterbody_color(sea_type, biome["water_color"])
+	sea_mat.set_shader_parameter("water_color", Color(w_col.r, w_col.g, w_col.b, 0.92))
+	sea_mat.set_shader_parameter("deep_color", w_col.darkened(0.45))
+	sea_mat.set_shader_parameter("shallow_color", w_col.lerp(Color(0.55, 0.85, 0.80), 0.55))
+	sea_mat.set_shader_parameter("normal_tex", w_norm)
+	var crest_res := "res://assets/textures/water/wave_crest.png"
+	if ResourceLoader.exists(crest_res):
+		sea_mat.set_shader_parameter("crest_tex", load(crest_res))
 	if bool(biome.get("water_emissive", false)):
-		sea_mat.emission_enabled = true
-		sea_mat.emission = biome["water_color"]
-		sea_mat.emission_energy_multiplier = 1.45
+		sea_mat.set_shader_parameter("emissive_strength", 1.35)
 	return sea_mat
 
 

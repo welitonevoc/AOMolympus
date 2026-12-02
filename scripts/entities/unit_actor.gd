@@ -4,7 +4,7 @@ extends CharacterBody3D
 ## Suporta triangulo de contra-ataque, 5 formacoes, 3 posturas, projeteis 3D, Favor Nordico em combate
 ## e Promocao individual de unidades Atlantes para Herois em campo.
 
-enum State { IDLE, MOVING, GATHERING, RETURNING, BUILDING, ATTACKING }
+enum State { IDLE, MOVING, GATHERING, RETURNING, BUILDING, ATTACKING, PRAYING }
 
 signal projectile_requested(start_pos: Vector3, target: Node3D, damage: float, faction: String, pantheon: String, kind: String)
 
@@ -48,11 +48,14 @@ var gather_rate: float = 4.5
 var _selected: bool = false
 var _dead: bool = false
 var _anim_time: float = 0.0
+var auto_scout: bool = false
+var _auto_scout_rng := RandomNumberGenerator.new()
 var _attack_timer: float = 0.0
 var _aggro_scan_timer: float = 0.25
 var _freeze_timer: float = 0.0
 var _gather_sfx_timer: float = 0.0
 var _build_sfx_timer: float = 0.0
+var _prayer_timer: float = 0.0
 var _bored_timer: float = 8.0
 var _avoid_side: float = 0.0
 var _avoid_timer: float = 0.0
@@ -148,7 +151,7 @@ func _ready() -> void:
 		if role == "titan":
 			add_to_group("titans")
 	collision_layer = 1
-	collision_mask = 1 | 2 | 4
+	collision_mask = 2 | 4
 	floor_max_angle = deg_to_rad(65.0)
 	floor_snap_length = 0.6
 	floor_stop_on_slope = false
@@ -258,13 +261,15 @@ func _physics_process(delta: float) -> void:
 		State.IDLE:
 			velocity = Vector3.ZERO
 			_animate_idle(delta)
-			if role != "worker":
+			if auto_scout and faction == "player":
+				_pick_next_auto_scout_point()
+			elif role != "worker":
 				_scan_for_enemies(delta)
 		State.MOVING:
 			_step_navigation(delta)
 			var dest_flat := Vector2(_anchor_pos.x, _anchor_pos.z)
 			var pos_flat := Vector2(global_position.x, global_position.z)
-			if _nav_agent.is_navigation_finished() or pos_flat.distance_to(dest_flat) <= _nav_agent.target_desired_distance:
+			if pos_flat.distance_to(dest_flat) <= maxf(_nav_agent.target_desired_distance, 0.85):
 				velocity = Vector3.ZERO
 				_anchor_pos = global_position
 				_stuck_timer = 0.0
@@ -288,6 +293,8 @@ func _physics_process(delta: float) -> void:
 			_process_returning(delta)
 		State.BUILDING:
 			_process_building(delta)
+		State.PRAYING:
+			_process_praying(delta)
 		State.ATTACKING:
 			_process_attacking(delta)
 
@@ -303,6 +310,26 @@ func command_move(world_pos: Vector3) -> void:
 	_nav_agent.target_position = _anchor_pos
 	if faction == "player":
 		AudioDirector.play_voice(pantheon_id, role, "move", global_position)
+
+
+func set_auto_scout(enabled: bool) -> void:
+	auto_scout = enabled
+	if auto_scout:
+		_auto_scout_rng.randomize()
+
+
+func _pick_next_auto_scout_point() -> void:
+	var half: float = GameState.get_active_arena_size() * 0.42
+	for _i in range(8):
+		var rx: float = _auto_scout_rng.randf_range(-half, half)
+		var rz: float = _auto_scout_rng.randf_range(-half, half)
+		if not preload("res://scripts/world/olympus_map_ecology.gd").is_water(rx, rz):
+			_anchor_pos = Vector3(rx, 0.0, rz)
+			_stuck_timer = 0.0
+			_last_stuck_pos = global_position
+			state = State.MOVING
+			_nav_agent.target_position = _anchor_pos
+			return
 
 
 func command_stop() -> void:
@@ -533,17 +560,11 @@ func _process_attacking(delta: float) -> void:
 		)
 		if is_ranged:
 			AudioDirector.play_sfx_3d("arrow", global_position, pantheon_id)
-			projectile_requested.emit(
-				global_position + Vector3(0.0, 1.35, 0.0),
-				combat_target,
-				dmg,
-				faction,
-				pantheon_id,
-				projectile_kind
-			)
-		elif combat_target.has_method("take_damage"):
-			AudioDirector.play_sfx_3d("combat_hit", global_position, pantheon_id)
-			combat_target.take_damage(dmg, faction, pantheon_id)
+			projectile_requested.emit(global_position + Vector3(0.0, 1.35, 0.0), combat_target, dmg, faction, pantheon_id, projectile_kind)
+		else:
+			if combat_target.has_method("take_damage"):
+				AudioDirector.play_sfx_3d("combat_hit", global_position, pantheon_id)
+				combat_target.take_damage(dmg, faction, pantheon_id)
 
 
 func _scan_for_enemies(delta: float) -> void:
@@ -616,7 +637,7 @@ func _process_gathering(delta: float) -> void:
 					sfx_kind = "gather_gold"
 				"food":
 					var is_animal: bool = target_resource.variant != "berry" and not (target_resource.variant in ["fish", "whale"])
-					sfx_kind = "attack_bow" if is_animal else "gather_forage"
+					sfx_kind = "combat_hit" if is_animal else "gather_forage"
 				_:
 					sfx_kind = "gather_wood"
 			AudioDirector.play_sfx_3d(sfx_kind, global_position, pantheon_id)
@@ -664,7 +685,9 @@ func _process_returning(delta: float) -> void:
 		if dropoff_building == null:
 			state = State.IDLE
 			return
-	if global_position.distance_to(dropoff_building.global_position) > 3.8:
+	var drop_fp: float = float(PantheonCatalog.get_building_spec(dropoff_building.building_kind).get("footprint", 2.4))
+	var dist_xz: float = Vector2(global_position.x - dropoff_building.global_position.x, global_position.z - dropoff_building.global_position.z).length()
+	if dist_xz > drop_fp + 2.2:
 		_step_navigation(delta)
 		return
 
@@ -689,13 +712,20 @@ func _process_building(delta: float) -> void:
 		state = State.IDLE
 		return
 	var spec: Dictionary = PantheonCatalog.get_building_spec(target_building.building_kind)
-	var reach: float = float(spec["footprint"]) + 1.45
+	var reach: float = float(spec["footprint"]) + 2.5
 	if global_position.distance_to(target_building.global_position) > reach:
 		_step_navigation(delta)
 		return
 	velocity = Vector3.ZERO
 	_face_towards(target_building.global_position, delta)
-	_animate_work()
+	# Animação de construção com martelo (Villager_BuildA)
+	if _anim_player != null:
+		_anim_player.play("build")
+		pass
+	elif _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, "build"):
+		pass
+	else:
+		_animate_work()
 
 	if faction == "player":
 		_build_sfx_timer -= delta
@@ -706,6 +736,72 @@ func _process_building(delta: float) -> void:
 	if target_building.advance_construction(delta):
 		target_building = null
 		state = State.IDLE
+		# Limpa animação de construção (martelo) e volta para idle
+		if _visual_holder != null:
+			ModelLibrary.switch_aom_action(_visual_holder, "idle")
+
+
+func command_pray(temple: BuildingActor) -> void:
+	if not is_instance_valid(temple):
+		return
+	target_resource = null
+	combat_target = null
+	target_building = temple
+	auto_scout = false
+	state = State.PRAYING
+	# Posiciona o alvo na borda do templo (fora da colisão), perto do aldeão
+	# Usa b_fp + 1.0 para ficar bem na borda, dentro do limite de parada (_process_praying usa b_fp + 1.5)
+	var b_fp: float = float(PantheonCatalog.get_building_spec(temple.building_kind).get("footprint", 2.4))
+	var to_temple: Vector3 = temple.global_position - global_position
+	to_temple.y = 0.0
+	if to_temple.length_squared() > 0.001:
+		var dir_from_temple: Vector3 = -to_temple.normalized()
+		var edge_pos: Vector3 = temple.global_position + dir_from_temple * (b_fp + 1.0)
+		_nav_agent.target_position = edge_pos
+	else:
+		_nav_agent.target_position = temple.global_position
+	if faction == "player":
+		AudioDirector.play_voice(pantheon_id, role, "build", global_position)
+	# Força animação de oração imediatamente (mãos juntas 🙏)
+	if _anim_player != null:
+		_anim_player.play("pray")
+	elif _visual_holder != null:
+		ModelLibrary.switch_aom_action(_visual_holder, "pray")
+
+
+func _process_praying(delta: float) -> void:
+	if not is_instance_valid(target_building) or target_building.is_dead():
+		if target_building != null and target_building.has_method("on_villager_praying"):
+			target_building.on_villager_praying(false)
+		target_building = null
+		state = State.IDLE
+		_prayer_timer = 0.0
+		# Volta para animação idle ao parar de orar
+		if _anim_player != null:
+			_anim_player.play("idle")
+		elif _visual_holder != null:
+			ModelLibrary.switch_aom_action(_visual_holder, "idle")
+		return
+	var b_fp: float = float(PantheonCatalog.get_building_spec(target_building.building_kind).get("footprint", 2.4))
+	var dist_xz: float = Vector2(global_position.x - target_building.global_position.x, global_position.z - target_building.global_position.z).length()
+	# Precisa chegar na borda do templo (fora da colisão) para começar a orar
+	if dist_xz > b_fp + 1.5:
+		_step_navigation(delta)
+		_prayer_timer = 0.0
+		# Enquanto caminha, mantém animação de oração (mãos juntas)
+		if _anim_player != null:
+			_anim_player.play("pray")
+		elif _visual_holder != null:
+			ModelLibrary.switch_aom_action(_visual_holder, "pray")
+		return
+	velocity = Vector3.ZERO
+	_face_towards(target_building.global_position, delta)
+	# Animação de oração do aldeão (maos juntas 🙏)
+	if _anim_player != null:
+		_anim_player.play("pray")
+	_prayer_timer += delta
+	if faction == "player" and _prayer_timer > 0.5:
+		GameState.add_resource("favor", 0.35 * delta)
 
 
 ## Mantem a unidade sobre o relevo: sobe instantaneo se estiver abaixo do chao, desce suavemente se acima (permite arcos de knockback).
@@ -732,11 +828,7 @@ func _step_navigation(delta: float) -> void:
 	else:
 		target_dest = _nav_agent.target_position
 
-	var next_point: Vector3 = _nav_agent.get_next_path_position()
-	# Se NavigationServer ainda nao sincronizou ou retornou a origem erroneamente,
-	# usar fallback direto para o destino desejado
-	if next_point.is_zero_approx() or next_point.distance_squared_to(global_position) < 0.001:
-		next_point = target_dest
+	var next_point: Vector3 = target_dest
 
 	var dir: Vector3 = next_point - global_position
 	dir.y = 0.0
@@ -753,8 +845,11 @@ func _step_navigation(delta: float) -> void:
 	var sep: Vector3 = _compute_unit_separation()
 	var avoid: Vector3 = _compute_obstacle_avoidance(dir, target_dest)
 	var move_dir: Vector3 = (dir + sep * 0.45 + avoid * 1.35).normalized()
+	var prev_pos := global_position
 	velocity = move_dir * base_speed * speed_mult
 	move_and_slide()
+	if global_position.distance_squared_to(prev_pos) < 0.00001 and get_slide_collision_count() == 0:
+		global_position += move_dir * base_speed * speed_mult * delta
 	if get_slide_collision_count() > 0:
 		var col := get_slide_collision(0)
 		if col != null:
@@ -774,21 +869,25 @@ func _step_navigation(delta: float) -> void:
 					# Deslocamento sutil ao longo da normal de colisao para impedir que a capsula fique cravada no obstaculo
 					if n.length_squared() > 0.01:
 						global_position += n * (0.04 * delta * base_speed)
-					# Se apos deslizar continuar colidindo frontalmente, alterna lado de contorno
+
 					if get_slide_collision_count() > 0 and _avoid_side == 0.0:
 						_avoid_side = 1.0 if (randf() > 0.5) else -1.0
 						_avoid_timer = 0.8
-	_snap_to_terrain(delta)
-	_face_towards(global_position + move_dir, delta)
-	if _visual_holder != null:
-		if ModelLibrary.switch_aom_action(_visual_holder, "walk"):
+
+		_face_towards(global_position + move_dir, delta)
+		if _anim_player != null:
+			_anim_player.play("walk")
 			_visual_holder.position.y = 0.0
 			_visual_holder.rotation.x = 0.0
-		elif _anim_player != null:
-			_play_named_anim("andar")
-		else:
-			_visual_holder.position.y = absf(sin(_anim_time * 10.5)) * 0.09
-			_visual_holder.rotation.x = 0.0
+		elif _visual_holder != null:
+			if ModelLibrary.switch_aom_action(_visual_holder, "walk"):
+				_visual_holder.position.y = 0.0
+				_visual_holder.rotation.x = 0.0
+			elif _anim_player != null:
+				_play_named_anim("andar")
+			else:
+				_visual_holder.position.y = absf(sin(_anim_time * 10.5)) * 0.09
+				_visual_holder.rotation.x = 0.0
 
 
 func _compute_obstacle_avoidance(desired_dir: Vector3, _target_dest: Vector3) -> Vector3:
@@ -863,12 +962,14 @@ func _face_towards(target_pos: Vector3, delta: float) -> void:
 
 
 func _animate_idle(delta: float = 0.0) -> void:
-	if _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, "idle"):
-		_visual_holder.position.y = lerpf(_visual_holder.position.y, 0.0, 0.15)
-		_visual_holder.rotation.x = lerpf(_visual_holder.rotation.x, 0.0, 0.15)
-	elif _anim_player != null:
-		_play_named_anim("base")
+	if _anim_player != null and _anim_player.has_animation("idle"):
+		if _anim_player.current_animation != "idle":
+			_anim_player.play("idle")
+		if _visual_holder != null:
+			_visual_holder.position.y = lerpf(_visual_holder.position.y, 0.0, 0.15)
+			_visual_holder.rotation.x = lerpf(_visual_holder.rotation.x, 0.0, 0.15)
 	elif _visual_holder != null:
+		ModelLibrary.switch_aom_action(_visual_holder, "idle")
 		_visual_holder.position.y = lerpf(_visual_holder.position.y, 0.0, 0.15)
 		_visual_holder.rotation.x = lerpf(_visual_holder.rotation.x, 0.0, 0.15)
 
@@ -886,7 +987,19 @@ func _animate_idle(delta: float = 0.0) -> void:
 func _animate_work() -> void:
 	var gather_act: String = "gather"
 	if is_instance_valid(target_resource):
-		gather_act = "gather_%s" % target_resource.resource_kind
+		var r_kind: String = target_resource.resource_kind
+		var is_berry: bool = r_kind == "food" and target_resource.variant == "berry"
+		var is_animal: bool = r_kind == "food" and target_resource.variant != "berry" and not (target_resource.variant in ["fish", "whale"])
+		if is_animal:
+			gather_act = "gather_hunt"
+		elif is_berry:
+			gather_act = "gather_bush"
+		else:
+			gather_act = "gather_%s" % r_kind
+	if _anim_player != null and _anim_player.has_animation(gather_act):
+		if _anim_player.current_animation != gather_act:
+			_anim_player.play(gather_act)
+		return
 	if _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, gather_act):
 		if gather_act in ["gather_wood", "gather_gold"]:
 			var rh := _visual_holder.find_child("RIGHTHAND_Socket", true, false) as Node3D
@@ -905,6 +1018,9 @@ func _animate_work() -> void:
 
 
 func _animate_attack() -> void:
+	if _anim_player != null:
+		_anim_player.play("attack")
+		return
 	if _visual_holder != null and ModelLibrary.switch_aom_action(_visual_holder, "attack"):
 		return
 	if _anim_player != null:
@@ -922,11 +1038,11 @@ func _rebuild_visual() -> void:
 	var mesh_root: Node3D
 	# Deuses da Era T5 usam visual divino com escala e aura especiais
 	if unit_kind.begins_with("zeus_") or unit_kind.begins_with("poseidon_") or unit_kind.begins_with("hades_") or \
-	   unit_kind.begins_with("ra_") or unit_kind.begins_with("isis_") or unit_kind.begins_with("set_") or \
-	   unit_kind.begins_with("thor_") or unit_kind.begins_with("odin_") or unit_kind.begins_with("loki_") or \
-	   unit_kind.begins_with("freyr_") or unit_kind.begins_with("kronos_") or unit_kind.begins_with("oranos_") or \
-	   unit_kind.begins_with("gaia_") or unit_kind.begins_with("fuxi_") or unit_kind.begins_with("nuwa_") or \
-	   unit_kind.begins_with("shennong_") or unit_kind.ends_with("_major") or unit_kind.ends_with("_minor"):
+			unit_kind.begins_with("ra_") or unit_kind.begins_with("isis_") or unit_kind.begins_with("set_") or \
+			unit_kind.begins_with("thor_") or unit_kind.begins_with("odin_") or unit_kind.begins_with("loki_") or \
+			unit_kind.begins_with("freyr_") or unit_kind.begins_with("kronos_") or unit_kind.begins_with("oranos_") or \
+			unit_kind.begins_with("gaia_") or unit_kind.begins_with("fuxi_") or unit_kind.begins_with("nuwa_") or \
+			unit_kind.begins_with("shennong_") or unit_kind.ends_with("_major") or unit_kind.ends_with("_minor"):
 		mesh_root = ModelLibrary.create_divine_unit_visual(unit_kind, faction)
 	else:
 		var god_ctx: String = major_god

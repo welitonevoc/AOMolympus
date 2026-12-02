@@ -325,6 +325,8 @@ static func create_unit_visual(
 			var bundle_dir: String = "res://models/civilizations/%s/%s" % [c_dir, slug]
 			var assembled: Node3D = _instantiate_aom_bundle(bundle_dir, slug, "idle")
 			if assembled != null:
+				# Consolida todas as animacoes dos GLBs separados em um unico AnimationPlayer
+				ModelLibrary.consolidate_unit_animations(assembled, bundle_dir, slug)
 				if is_promoted_hero:
 					_attach_hero_aura(assembled, Color("#38bdf8"))
 				return assembled
@@ -348,7 +350,7 @@ static func _load_aom_manifest(bundle_dir: String) -> Dictionary:
 	return data
 
 
-static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_action: String = "idle") -> Node3D:
+static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_action: String = "idle"):
 	var manifest: Dictionary = _load_aom_manifest(bundle_dir)
 	var glb_path: String = ""
 	var anims: Dictionary = manifest.get("animations", {})
@@ -385,12 +387,73 @@ static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_ac
 			var anim_res: Animation = anim_player.get_animation(list[0])
 			if anim_res != null:
 				anim_res.loop_mode = Animation.LOOP_LINEAR
-			anim_player.play(list[0])
+				anim_player.play(list[0])
 
 	loaded.set_meta("aom_bundle_dir", bundle_dir)
 	loaded.set_meta("aom_slug", slug)
 	loaded.set_meta("aom_action", initial_action)
 	return loaded
+
+
+## Consolida todas as animacoes dos GLBs separados em um unico AnimationPlayer no modelo base
+## Isso permite ter um unico modelo com varias animacoes (idle, walk, gather, attack, death, pray, build, etc.)
+static func consolidate_unit_animations(base_node: Node3D, bundle_dir: String, slug: String) -> bool:
+	var manifest: Dictionary = _load_aom_manifest(bundle_dir)
+	var anims: Dictionary = manifest.get("animations", {})
+	if anims.is_empty():
+		return false
+
+	var anim_player: AnimationPlayer = _find_animation_player(base_node)
+	if anim_player == null:
+		# Cria um AnimationPlayer se nao houver
+		anim_player = AnimationPlayer.new()
+		anim_player.name = "AnimationPlayer"
+		base_node.add_child(anim_player)
+
+	var anim_lib: AnimationLibrary = null
+	if anim_player.has_animation_library(""):
+		anim_lib = anim_player.get_animation_library("")
+	else:
+		anim_lib = AnimationLibrary.new()
+		anim_player.add_animation_library("", anim_lib)
+
+	var added_any: bool = false
+	for action_name in anims.keys():
+		var glb_rel: String = String(anims[action_name])
+		var glb_path: String = "%s/%s" % [bundle_dir, glb_rel]
+		if not FileAccess.file_exists(glb_path):
+			continue
+
+		var glb_scene: PackedScene = ResourceLoader.load(glb_path) as PackedScene
+		if glb_scene == null:
+			continue
+
+		var glb_instance: Node3D = glb_scene.instantiate() as Node3D
+		if glb_instance == null:
+			continue
+
+		var source_player: AnimationPlayer = _find_animation_player(glb_instance)
+		if source_player == null:
+			glb_instance.queue_free()
+			continue
+
+		# Copia cada animacao do GLB separado para o AnimationPlayer do modelo base
+		for anim_name in source_player.get_animation_list():
+			var anim_res: Animation = source_player.get_animation(anim_name)
+			if anim_res == null:
+				continue
+			# Renomeia para o nome da acao (ex: "gather_bush" -> "gather_bush")
+			var new_anim: Animation = anim_res.duplicate()
+			new_anim.resource_name = action_name
+			new_anim.loop_mode = Animation.LOOP_LINEAR
+			if anim_lib.has_animation(action_name):
+				anim_lib.remove_animation(action_name)
+			anim_lib.add_animation(action_name, new_anim)
+			added_any = true
+
+		glb_instance.queue_free()
+
+	return added_any
 
 
 static var _external_tex_cache: Dictionary = {}
@@ -468,10 +531,20 @@ static func _attach_aom_accessories(root: Node3D, bundle_dir: String, manifest: 
 			# No AoM original (villager greek_anim.txt):
 			# - idle / walk / death: maos vazias (sem arco/lanca/cesta)
 			# - attack: faquinha/adaga (attachments_a_knife.glb) na RightHand
+			# - gather_bush: cesto na LeftHand (sem machado na RightHand)
 			# - gather / build: ferramenta na RightHand (sem arco na LeftHand)
 			if act_low in ["idle", "walk", "death", "bored", "gather_food"]:
 				continue
-			if sock_up != "RIGHTHAND":
+			if act_low == "gather_bush":
+				# Cesto na LeftHand, nada na RightHand
+				if sock_up != "LEFTHAND":
+					continue
+				var basket_rel: String = "accessories/attachments_a_basket.glb"
+				if FileAccess.file_exists("%s/%s" % [bundle_dir, basket_rel]):
+					acc_rel = basket_rel
+				else:
+					continue
+			elif sock_up != "RIGHTHAND":
 				continue
 			if act_low == "attack":
 				var knife_rel: String = "accessories/attachments_a_knife.glb"
@@ -822,7 +895,10 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 	if ResourceLoader.exists(glb_path):
 		var inst: Node3D = _try_instantiate_glb(glb_path)
 		if inst != null:
-			_force_opaque_materials(inst)
+			if species_id == "berry":
+				_apply_alpha_scissor_foliage(inst)
+			else:
+				_force_opaque_materials(inst)
 			if species_id not in ["fish", "whale"]:
 				_align_model_to_ground(inst)
 				# Modelos originais AoM (.brg) tem a frente em +Z.
@@ -852,14 +928,30 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 	mat.albedo_color = col
 	mat.roughness = 0.9
 	if species_id == "berry":
-		var bush := MeshInstance3D.new()
-		var sph := SphereMesh.new()
-		sph.radius = 0.5 * sc
-		sph.height = 0.8 * sc
-		bush.mesh = sph
-		bush.material_override = mat
-		bush.position = Vector3(0.0, 0.4 * sc, 0.0)
-		root.add_child(bush)
+		var leaf_mat := StandardMaterial3D.new()
+		leaf_mat.albedo_color = Color("#2d5a27")
+		leaf_mat.roughness = 0.88
+		var berry_mat := StandardMaterial3D.new()
+		berry_mat.albedo_color = Color("#dc2626")
+		berry_mat.roughness = 0.35
+		for off in [Vector3(0.0, 0.35, 0.0), Vector3(0.28, 0.25, 0.18), Vector3(-0.26, 0.25, -0.15), Vector3(0.12, 0.28, -0.28)]:
+			var bush := MeshInstance3D.new()
+			var sph := SphereMesh.new()
+			sph.radius = 0.38 * sc
+			sph.height = 0.62 * sc
+			bush.mesh = sph
+			bush.material_override = leaf_mat
+			bush.position = off * sc
+			root.add_child(bush)
+		for b_off in [Vector3(0.18, 0.56, 0.14), Vector3(-0.18, 0.50, 0.10), Vector3(0.05, 0.58, -0.18), Vector3(-0.10, 0.44, -0.22), Vector3(0.28, 0.40, -0.05)]:
+			var b := MeshInstance3D.new()
+			var bsph := SphereMesh.new()
+			bsph.radius = 0.09 * sc
+			bsph.height = 0.18 * sc
+			b.mesh = bsph
+			b.material_override = berry_mat
+			b.position = b_off * sc
+			root.add_child(b)
 		return root
 	var body := MeshInstance3D.new()
 	var cap := CapsuleMesh.new()
@@ -895,25 +987,99 @@ static func create_fauna_placeholder(species_id: String) -> Node3D:
 	return root
 
 
+static func _apply_alpha_scissor_foliage(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		if mi.mesh != null:
+			for s in range(mi.mesh.get_surface_count()):
+				var mat := mi.get_active_material(s)
+				if mat is StandardMaterial3D:
+					var sm := (mat as StandardMaterial3D).duplicate() as StandardMaterial3D
+					sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+					sm.alpha_scissor_threshold = 0.45
+					sm.cull_mode = BaseMaterial3D.CULL_DISABLED
+					mi.set_surface_override_material(s, sm)
+	for child in node.get_children():
+		_apply_alpha_scissor_foliage(child)
+
+
+static func _create_organic_tree_visual(style: String) -> Node3D:
+	var root := Node3D.new()
+	var trunk_mat := StandardMaterial3D.new()
+	trunk_mat.albedo_color = Color("#5c3a21")
+	trunk_mat.roughness = 0.92
+
+	var tex_path := "res://assets/textures/terrain/world g oak sprite map.png"
+	if style in ["pine", "pine_snow"]:
+		tex_path = "res://assets/textures/terrain/world t tundra tree.png" if style == "pine_snow" else "res://assets/textures/terrain/world n tree all map.png"
+	elif style == "palm":
+		tex_path = "res://assets/textures/terrain/world e palm sprite map.png"
+
+	var trunk := MeshInstance3D.new()
+	var tmesh := CylinderMesh.new()
+	tmesh.top_radius = 0.14; tmesh.bottom_radius = 0.24
+	tmesh.height = 3.0 if style == "palm" else 2.0
+	trunk.mesh = tmesh; trunk.material_override = trunk_mat
+	trunk.position = Vector3(0.0, tmesh.height * 0.5, 0.0)
+	root.add_child(trunk)
+
+	var leaf_mat := StandardMaterial3D.new()
+	if ResourceLoader.exists(tex_path):
+		leaf_mat.albedo_texture = load(tex_path) as Texture2D
+	else:
+		leaf_mat.albedo_color = Color("#3d6b2c")
+	leaf_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+	leaf_mat.alpha_scissor_threshold = 0.40
+	leaf_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	leaf_mat.roughness = 0.85
+	var cols := 4
+	var rows := 3
+	var pick_col := randi() % cols
+	var pick_row := randi() % rows
+	leaf_mat.uv1_scale = Vector3(1.0 / float(cols), 1.0 / float(rows), 1.0)
+	leaf_mat.uv1_offset = Vector3(float(pick_col) / float(cols), float(pick_row) / float(rows), 0.0)
+
+	var card_y := 3.1 if style == "palm" else 2.35
+	var card_size := Vector2(3.0, 3.0) if style in ["pine", "pine_snow"] else Vector2(2.8, 2.6)
+	for i in range(3):
+		var card := MeshInstance3D.new()
+		var qm := QuadMesh.new()
+		qm.size = card_size
+		card.mesh = qm
+		card.material_override = leaf_mat
+		card.position = Vector3(0.0, card_y, 0.0)
+		card.rotation.y = float(i) * (PI / 3.0)
+		root.add_child(card)
+	return root
+
+
 static func create_resource_visual(resource_kind: String, variant: String = "") -> Node3D:
 	if resource_kind == "food" and not variant.is_empty():
 		return create_fauna_placeholder(variant)
 	if resource_kind == "wood" and TREE_STYLE_BUNDLES.has(variant):
-		for tpath in TREE_STYLE_BUNDLES[variant]:
+		var style_paths: Array = TREE_STYLE_BUNDLES[variant].duplicate()
+		style_paths.shuffle()
+		for tpath in style_paths:
 			var tree: Node3D = _try_instantiate_glb(String(tpath))
 			if tree != null:
-				_force_opaque_materials(tree)
+				_apply_alpha_scissor_foliage(tree)
 				_align_model_to_ground(tree)
+				tree.rotation.y = randf_range(0.0, TAU)
 				return tree
 	var key: String = resource_kind
 	if resource_kind == "wood":
 		var biome_key: String = "wood_%s" % GameState.active_biome
 		key = biome_key if AOM_RESOURCE_BUNDLES.has(biome_key) else "wood_mediterranean"
-	var candidates: Array = AOM_RESOURCE_BUNDLES.get(key, [])
+	var candidates: Array = AOM_RESOURCE_BUNDLES.get(key, []).duplicate()
+	if resource_kind == "wood":
+		candidates.shuffle()
 	for path in candidates:
 		var loaded: Node3D = _try_instantiate_glb(String(path))
 		if loaded != null:
-			_force_opaque_materials(loaded)
+			if resource_kind == "wood":
+				_apply_alpha_scissor_foliage(loaded)
+			else:
+				_force_opaque_materials(loaded)
 			_align_model_to_ground(loaded)
 			_log_model_diag("RESOURCE:" + resource_kind, String(path), loaded)
 			return loaded

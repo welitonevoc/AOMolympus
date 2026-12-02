@@ -78,7 +78,7 @@ func _connect_signals() -> void:
 		_model_loader.connect("model_loaded", _on_model_loaded)
 		_model_loader.connect("load_failed", _on_load_failed)
 		_model_loader.connect("load_progress", _on_load_progress)
-	
+
 	# DetailPanel sinais
 	if detail_panel != null:
 		detail_panel.connect("animation_play_requested", _on_animation_play)

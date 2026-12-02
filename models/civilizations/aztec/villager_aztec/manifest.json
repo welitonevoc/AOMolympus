@@ -1,10 +1,9 @@
 {
-  "slug": "villager_aztec",
-  "name": "Macehualli (Aldeão Asteca)",
-  "civilization": "aztec",
+  "unit": "villager_aztec",
+  "civ": "aztec",
   "category": "unit",
   "role": "worker",
-  "base": "villager_aztec_base.glb",
+  "base": "aztec_consolidated.glb",
   "source_brg": "villager m male_carryidleb.brg",
   "frames": 2,
   "vertices": 415,
@@ -52,7 +51,7 @@
     "BACKABDOMEN_Socket": [
       -0.0131,
       1.3125,
-      -0.0747
+      -0.0742
     ],
     "LEFTLEG_Socket": [
       0.1885,
@@ -97,6 +96,11 @@
   },
   "accessories": [],
   "animations": {
-    "idle": "villager_aztec_base.glb"
-  }
+    "idle": "aztec_consolidated.glb",
+    "build": "aztec_consolidated.glb",
+    "pray": "aztec_consolidated.glb",
+    "gather": "aztec_consolidated.glb",
+    "gather_bush": "aztec_consolidated.glb"
+  },
+  "consolidated": true
 }
