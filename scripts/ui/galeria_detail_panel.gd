@@ -21,6 +21,9 @@ var _current_model_path: String = ""
 var _current_model_name: String = ""
 var _model_stats: Dictionary = {}
 var _anim_buttons: Array[Button] = []
+var _anim_playing_index: int = -1
+var _anim_speed: float = 1.0
+var _anim_loop: bool = false
 
 # ─── Helpers de theme ────────────────────────────────────────────────────────
 
@@ -478,18 +481,66 @@ func _add_animations_section(parent: VBoxContainer) -> void:
 		parent.add_child(lbl)
 		return
 	
+	# Controles de animação (velocidade + loop)
+	var ctrl_hbox: HBoxContainer = HBoxContainer.new()
+	ctrl_hbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	ctrl_hbox.horizontal_spacing = 8
+	parent.add_child(ctrl_hbox)
+	
+	var lbl_speed: Label = Label.new()
+	lbl_speed.text = "Velocidade:"
+	lbl_speed.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
+	lbl_speed.add_theme_font_size_override("font_size", 11)
+	lbl_speed.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	ctrl_hbox.add_child(lbl_speed)
+	
+	for speed in [0.5, 1.0, 2.0]:
+		var btn: Button = Button.new()
+		btn.text = "%sx" % speed
+		btn.custom_minimum_size = Vector2(45, 28)
+		btn.add_theme_font_size_override("font_size", 10)
+		btn.toggle_mode = true
+		btn.pressed.connect(_on_anim_speed_changed.bind(speed))
+		if abs(speed - _anim_speed) < 0.01:
+			btn.button_pressed = true
+		ctrl_hbox.add_child(btn)
+	
+	var sep: VSeparator = VSeparator.new()
+	ctrl_hbox.add_child(sep)
+	
+	var lbl_loop: Label = Label.new()
+	lbl_loop.text = "Loop:"
+	lbl_loop.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
+	lbl_loop.add_theme_font_size_override("font_size", 11)
+	lbl_loop.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	ctrl_hbox.add_child(lbl_loop)
+	
+	var btn_loop: Button = Button.new()
+	btn_loop.text = "🔁"
+	btn_loop.custom_minimum_size = Vector2(32, 28)
+	btn_loop.add_theme_font_size_override("font_size", 10)
+	btn_loop.toggle_mode = true
+	btn_loop.button_pressed = _anim_loop
+	btn_loop.toggled.connect(_on_anim_loop_toggled)
+	btn_loop.tooltip_text = "Repetir animação"
+	ctrl_hbox.add_child(btn_loop)
+	
+	ctrl_hbox.add_child(Control.new()).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	
+	# Botões de animação
 	var flow: FlowContainer = FlowContainer.new()
 	flow.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	flow.horizontal_spacing = 8
 	flow.vertical_spacing = 6
 	parent.add_child(flow)
 	
-	for anim_name in animations:
+	for i in range(animations.size()):
+		var anim_name: String = animations[i]
 		var btn: Button = Button.new()
-		btn.text = "▶ %s" % anim_name
+		btn.text = ("⏸ " if i == _anim_playing_index else "▶ ") + anim_name
 		btn.custom_minimum_size = Vector2(180, 32)
 		btn.add_theme_font_size_override("font_size", 11)
-		btn.tooltip_text = "Clique para reproduzir '%s'" % anim_name
+		btn.tooltip_text = "Clique para %s '%s'" % ("parar" if i == _anim_playing_index else "reproduzir", anim_name)
 		btn.pressed.connect(_on_anim_button_pressed.bind(anim_name))
 		flow.add_child(btn)
 		_anim_buttons.append(btn)
@@ -608,6 +659,25 @@ func _add_export_section(parent: VBoxContainer) -> void:
 # ─── Callbacks ───────────────────────────────────────────────────────────────
 
 func _on_anim_button_pressed(anim_name: String) -> void:
+	var animations: Array = _model_stats.get("animations", [])
+	var index: int = animations.find(anim_name)
+	if index < 0:
+		animation_play_requested.emit(anim_name)
+		return
+	
+	# Se esta animação está tocando, para (toggle)
+	if index == _anim_playing_index:
+		_anim_playing_index = -1
+		_update_anim_button_visuals()
+		animation_stop_requested.emit()
+		return
+	
+	# Se outra animação estava tocando, para ela
+	if _anim_playing_index >= 0:
+		_update_anim_button_visuals()
+	
+	_anim_playing_index = index
+	_update_anim_button_visuals()
 	animation_play_requested.emit(anim_name)
 
 func _on_play_voice(role: String, pantheon: String) -> void:
@@ -621,6 +691,33 @@ func _clear_anim_buttons() -> void:
 		if is_instance_valid(btn):
 			btn.queue_free()
 	_anim_buttons.clear()
+	_anim_playing_index = -1
+
+func _update_anim_button_visuals() -> void:
+	var animations: Array = _model_stats.get("animations", [])
+	for i in range(_anim_buttons.size()):
+		if i < _anim_buttons.size() and i < animations.size():
+			var btn: Button = _anim_buttons[i]
+			var anim_name: String = animations[i]
+			var playing: bool = (i == _anim_playing_index)
+			btn.text = ("⏸ " if playing else "▶ ") + anim_name
+			btn.tooltip_text = "Clique para %s '%s'" % ("parar" if playing else "reproduzir", anim_name)
+			if playing:
+		btn.add_theme_color_override("font_color", _theme_color("accent_color"))
+	else:
+		btn.add_theme_color_override("font_color", _theme_color("font_color"))
+
+func _on_anim_speed_changed(speed: float) -> void:
+	_anim_speed = speed
+	# Se uma animação estiver tocando, re-play com nova velocidade
+	if _anim_playing_index >= 0 and _anim_playing_index < _model_stats.get("animations", []).size():
+		stage_3d.call("set_animation_speed", _model_stats.get("animations", [])[_anim_playing_index], speed)
+
+func _on_anim_loop_toggled(toggled: bool) -> void:
+	_anim_loop = toggled
+	# Se loop for ativado e animação tocando, reconfigurar playback
+	if _anim_loop and _anim_playing_index >= 0:
+		stage_3d.call("set_animation_loop", _anim_playing_index, true)
 
 # ─── Helpers ─────────────────────────────────────────────────────────────────
 
