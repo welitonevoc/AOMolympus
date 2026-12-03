@@ -59,12 +59,14 @@ func _ready() -> void:
 
 	_visual_root = ModelLibrary.create_resource_visual(resource_kind, variant)
 	add_child(_visual_root)
+	_base_visual_y = _visual_root.position.y
 
 	_highlight_ring = _create_ring(cyl.radius * 1.35, _color_for_kind())
 	_highlight_ring.visible = false
 	add_child(_highlight_ring)
 
 
+var _base_visual_y: float = 0.0
 var _flee_timer: float = 0.0
 var _flee_direction: Vector3 = Vector3.ZERO
 var _is_carcass: bool = false
@@ -112,7 +114,7 @@ func _process(delta: float) -> void:
 			else:
 				_graze_direction = Vector3.ZERO
 				if _visual_root != null:
-					_visual_root.position.y = 0.0
+					_visual_root.position.y = _base_visual_y
 					_visual_root.rotation.x = 0.0
 					_visual_root.rotation.z = 0.0
 		if _graze_direction.length_squared() > 0.01:
@@ -124,7 +126,7 @@ func _process(delta: float) -> void:
 				_graze_direction = Vector3.ZERO
 			if _visual_root != null:
 				var t_walk: float = Time.get_ticks_msec() * 0.007
-				_visual_root.position.y = absf(sin(t_walk)) * 0.06
+				_visual_root.position.y = _base_visual_y + absf(sin(t_walk)) * 0.06
 				_visual_root.rotation.x = sin(t_walk) * 0.05
 				_visual_root.rotation.z = cos(t_walk * 0.5) * 0.04
 

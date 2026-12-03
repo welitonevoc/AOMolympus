@@ -59,6 +59,22 @@ func _ready() -> void:
 	_connect_signals()
 	if _btn_voltar != null:
 		_btn_voltar.pressed.connect(_on_voltar)
+		var parent_bar := _btn_voltar.get_parent()
+		if parent_bar != null:
+			var gym_btn := Button.new()
+			gym_btn.name = "BtnTestGym"
+			gym_btn.text = "🧪 Testar no Gym 3D"
+			gym_btn.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+			gym_btn.offset_right = -130
+			gym_btn.offset_left = -295
+			gym_btn.offset_bottom = -16
+			gym_btn.offset_top = -54
+			gym_btn.pressed.connect(func() -> void:
+				Engine.set_meta("test_gym_unit_data", _current_unit_data)
+				Engine.set_meta("test_gym_model_path", _current_model_path)
+				get_tree().change_scene_to_file("res://scenes/animation_test_gym.tscn")
+			)
+			parent_bar.add_child(gym_btn)
 	if detail_panel != null:
 		detail_panel.call("clear")
 	if _panel_overlay != null:

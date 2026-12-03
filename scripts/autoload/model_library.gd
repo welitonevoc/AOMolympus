@@ -15,12 +15,13 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 		"archer": ["toxotes", "agrianian"],
 		"cavalry": ["hippikon", "amazon_horse_archer"],
 		"hero": [
-			"hero_physician", "hero_leonidas", "hero_alexander", "hero_amazon_queen", "hero_achilles_em",
-			"hero_greek_ajax", "ajax", "arkantos", "hero_greek_achilles",
-			"hector", "kos", "phocus", "pollux", "teleon", "idas", "tarkus",
-			"helle", "acheus", "libon", "philon", "zethos", "charon"
+			"hero_greek_ajax", "hero_greek_achilles", "hero_greek_heracles", "hero_greek_jason",
+			"hero_greek_theseus", "hero_greek_odysseus", "hero_greek_perseus", "arkantos",
+			"hero_leonidas", "hero_alexander", "hero_amazon_queen", "hero_achilles_em",
+			"ajax", "hector", "kos", "phocus", "pollux", "teleon", "idas", "tarkus",
+			"helle", "acheus", "libon", "philon", "zethos", "charon", "hero_physician"
 		],
-		"myth": ["colossus", "centaur", "cyclops", "chimera", "hippocampus"],
+		"myth": ["minotaur", "colossus", "centaur", "cyclops", "chimera", "hippocampus"],
 		"god": ["avatar_zeus", "avatar_poseidon", "avatar_hades"],
 	},
 	"egyptian": {
@@ -378,6 +379,8 @@ static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_ac
 
 	_force_opaque_materials(loaded)
 	_apply_external_manifest_texture(loaded, bundle_dir, manifest)
+	if "villager" in slug.to_lower() or "citizen" in slug.to_lower():
+		_enhance_human_skin_and_cloth(loaded)
 	_align_model_to_ground(loaded)
 	_attach_aom_accessories(loaded, bundle_dir, manifest, slug, initial_action)
 	_log_model_diag("UNIT:" + slug + ":" + initial_action, glb_path, loaded)
@@ -553,29 +556,187 @@ static func _attach_aom_accessories(root: Node3D, bundle_dir: String, manifest: 
 					continue
 			elif sock_up != "RIGHTHAND":
 				continue
-			if act_low == "attack":
-				var knife_rel: String = "accessories/attachments_a_knife.glb"
-				if FileAccess.file_exists("%s/%s" % [bundle_dir, knife_rel]):
-					acc_rel = knife_rel
+			if act_low in ["attack", "gather_hunt"]:
+				if FileAccess.file_exists("%s/accessories/tool_knife.glb" % bundle_dir):
+					acc_rel = "accessories/tool_knife.glb"
+				elif FileAccess.file_exists("%s/accessories/attachments_a_knife.glb" % bundle_dir):
+					acc_rel = "accessories/attachments_a_knife.glb"
+			elif act_low == "build":
+				if FileAccess.file_exists("%s/accessories/tool_hammer.glb" % bundle_dir):
+					acc_rel = "accessories/tool_hammer.glb"
+			elif act_low == "gather_farm":
+				if FileAccess.file_exists("%s/accessories/tool_hoe.glb" % bundle_dir):
+					acc_rel = "accessories/tool_hoe.glb"
+			elif act_low == "gather_gold":
+				if FileAccess.file_exists("%s/accessories/tool_pickaxe_stone.glb" % bundle_dir):
+					acc_rel = "accessories/tool_pickaxe_stone.glb"
 		var socket_node: Node3D = _find_socket_node(root, sock_str)
 		if socket_node == null:
 			continue
 		var acc_inst: Node3D = null
-		if is_villager and sock_up == "RIGHTHAND" and act_low == "gather_gold":
-			acc_inst = _build_pickaxe_prop()
-		else:
+		if is_villager and sock_up == "RIGHTHAND":
+			acc_inst = _build_epic_villager_tool(act_low)
+		if acc_inst == null:
 			var acc_path: String = "%s/%s" % [bundle_dir, acc_rel]
 			acc_inst = _try_instantiate_glb(acc_path)
 		if acc_inst != null:
 			_force_opaque_materials(acc_inst)
+			if sock_up == "TOPOFHEAD" and ("head" in acc_rel.to_lower()):
+				acc_inst.rotation_degrees.y = -90.0 if ("centaur" in slug.to_lower()) else 90.0
 			if "hoplite" in slug.to_lower():
-				if sock_up == "TOPOFHEAD":
-					acc_inst.rotation_degrees.y = 90.0
-				elif sock_up == "LEFTFOREARM":
+				if sock_up == "LEFTFOREARM":
 					acc_inst.rotation_degrees.y = 165.0
 				elif sock_up == "RIGHTHAND":
 					acc_inst.scale = Vector3(0.55, 1.0, 0.55)
 			socket_node.add_child(acc_inst)
+
+
+static func _build_epic_villager_tool(act_low: String) -> Node3D:
+	var root := Node3D.new()
+	root.name = "EpicTool_" + act_low
+
+	var wood_mat := StandardMaterial3D.new()
+	wood_mat.albedo_color = Color("#5c3a21")
+	wood_mat.roughness = 0.78
+
+	var steel_mat := StandardMaterial3D.new()
+	steel_mat.albedo_color = Color("#cbd5e1")
+	steel_mat.metallic = 0.90
+	steel_mat.roughness = 0.20
+
+	var bronze_mat := StandardMaterial3D.new()
+	bronze_mat.albedo_color = Color("#d49b42")
+	bronze_mat.metallic = 0.86
+	bronze_mat.roughness = 0.26
+
+	var gold_mat := StandardMaterial3D.new()
+	gold_mat.albedo_color = Color("#f5c542")
+	gold_mat.metallic = 0.92
+	gold_mat.roughness = 0.18
+
+	if act_low == "gather_gold":
+		# Picareta olímpica de aço forjado com anéis de bronze
+		var handle := MeshInstance3D.new()
+		var hm := CylinderMesh.new()
+		hm.top_radius = 0.024; hm.bottom_radius = 0.028; hm.height = 0.78
+		handle.mesh = hm; handle.material_override = wood_mat
+		handle.position = Vector3(0.0, 0.30, 0.0)
+		root.add_child(handle)
+
+		var collar := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.042; cm.bottom_radius = 0.042; cm.height = 0.09
+		collar.mesh = cm; collar.material_override = bronze_mat
+		collar.position = Vector3(0.0, 0.65, 0.0)
+		root.add_child(collar)
+
+		for side in [-1.0, 1.0]:
+			var spike := MeshInstance3D.new()
+			var sm := PrismMesh.new()
+			sm.size = Vector3(0.055, 0.24, 0.045)
+			spike.mesh = sm; spike.material_override = steel_mat
+			spike.position = Vector3(0.0, 0.65, side * 0.14)
+			spike.rotation_degrees = Vector3(side * 96.0, 0.0, 0.0)
+			root.add_child(spike)
+		return root
+
+	elif act_low == "build":
+		# Malho grego de construção em bronze e ouro
+		var handle := MeshInstance3D.new()
+		var hm := CylinderMesh.new()
+		hm.top_radius = 0.024; hm.bottom_radius = 0.028; hm.height = 0.56
+		handle.mesh = hm; handle.material_override = wood_mat
+		handle.position = Vector3(0.0, 0.22, 0.0)
+		root.add_child(handle)
+
+		var head := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.11, 0.11, 0.24)
+		head.mesh = bm; head.material_override = bronze_mat
+		head.position = Vector3(0.0, 0.48, 0.0)
+		root.add_child(head)
+
+		var band := MeshInstance3D.new()
+		var bnd := BoxMesh.new()
+		bnd.size = Vector3(0.125, 0.125, 0.05)
+		band.mesh = bnd; band.material_override = gold_mat
+		band.position = Vector3(0.0, 0.48, 0.0)
+		root.add_child(band)
+		return root
+
+	elif act_low == "gather_farm":
+		# Enxada de bronze curvada
+		var handle := MeshInstance3D.new()
+		var hm := CylinderMesh.new()
+		hm.top_radius = 0.022; hm.bottom_radius = 0.025; hm.height = 0.85
+		handle.mesh = hm; handle.material_override = wood_mat
+		handle.position = Vector3(0.0, 0.34, 0.0)
+		root.add_child(handle)
+
+		var blade := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.16, 0.025, 0.18)
+		blade.mesh = bm; blade.material_override = bronze_mat
+		blade.position = Vector3(0.0, 0.72, 0.09)
+		blade.rotation_degrees = Vector3(24.0, 0.0, 0.0)
+		root.add_child(blade)
+		return root
+
+	elif act_low in ["attack", "gather_hunt"]:
+		# Adaga grega (Xiphos curta) com guarda dourada e lâmina de aço
+		var grip := MeshInstance3D.new()
+		var gm := CylinderMesh.new()
+		gm.top_radius = 0.020; gm.bottom_radius = 0.022; gm.height = 0.16
+		grip.mesh = gm; grip.material_override = wood_mat
+		grip.position = Vector3(0.0, 0.06, 0.0)
+		root.add_child(grip)
+
+		var guard := MeshInstance3D.new()
+		var gdm := BoxMesh.new()
+		gdm.size = Vector3(0.12, 0.026, 0.04)
+		guard.mesh = gdm; guard.material_override = gold_mat
+		guard.position = Vector3(0.0, 0.14, 0.0)
+		root.add_child(guard)
+
+		var blade := MeshInstance3D.new()
+		var bld := PrismMesh.new()
+		bld.size = Vector3(0.055, 0.34, 0.018)
+		blade.mesh = bld; blade.material_override = steel_mat
+		blade.position = Vector3(0.0, 0.31, 0.0)
+		root.add_child(blade)
+		return root
+
+	else:
+		# Machado épico de lenhador (aço + detalhes em bronze/ouro)
+		var handle := MeshInstance3D.new()
+		var hm := CylinderMesh.new()
+		hm.top_radius = 0.024; hm.bottom_radius = 0.028; hm.height = 0.72
+		handle.mesh = hm; handle.material_override = wood_mat
+		handle.position = Vector3(0.0, 0.28, 0.0)
+		root.add_child(handle)
+
+		var collar := MeshInstance3D.new()
+		var cm := CylinderMesh.new()
+		cm.top_radius = 0.036; cm.bottom_radius = 0.036; cm.height = 0.08
+		collar.mesh = cm; collar.material_override = gold_mat
+		collar.position = Vector3(0.0, 0.58, 0.0)
+		root.add_child(collar)
+
+		var blade := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.028, 0.16, 0.18)
+		blade.mesh = bm; blade.material_override = steel_mat
+		blade.position = Vector3(0.0, 0.58, 0.09)
+		root.add_child(blade)
+
+		var edge := MeshInstance3D.new()
+		var em := PrismMesh.new()
+		em.size = Vector3(0.024, 0.17, 0.05)
+		edge.mesh = em; edge.material_override = bronze_mat
+		edge.position = Vector3(0.0, 0.58, 0.18)
+		edge.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+		root.add_child(edge)
+		return root
 
 
 static func _build_pickaxe_prop() -> Node3D:
@@ -3273,6 +3434,30 @@ static func _force_opaque_materials(node: Node) -> void:
 			mo.albedo_color.a = 1.0
 	for child in node.get_children():
 		_force_opaque_materials(child)
+
+
+static func _enhance_human_skin_and_cloth(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi: MeshInstance3D = node as MeshInstance3D
+		var mesh: Mesh = mi.mesh
+		if mesh != null:
+			for i in range(mesh.get_surface_count()):
+				var mat: Material = mi.get_surface_override_material(i)
+				if mat is StandardMaterial3D:
+					var sm: StandardMaterial3D = mat as StandardMaterial3D
+					sm.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+					sm.diffuse_mode = BaseMaterial3D.DIFFUSE_BURLEY
+					sm.roughness = 0.64
+					sm.metallic = 0.03
+					sm.rim_enabled = true
+					sm.rim = 0.32
+					sm.rim_tint = 0.45
+					sm.subsurf_scatter_enabled = true
+					sm.subsurf_scatter_strength = 0.28
+					sm.subsurf_scatter_skin_mode = true
+					sm.albedo_color = Color(1.06, 1.02, 0.98, 1.0)
+	for child in node.get_children():
+		_enhance_human_skin_and_cloth(child)
 
 
 static func _align_model_to_ground(root: Node3D) -> void:

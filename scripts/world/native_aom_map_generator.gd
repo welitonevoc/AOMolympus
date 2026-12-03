@@ -149,26 +149,29 @@ static func _build_acropolis(
 	# 3. Constrói malha 3D com paredes de pedra automáticas nos penhascos
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+
 	for gz in range(GRID_RES):
 		for gx in range(GRID_RES):
 			var i00 := gz * (GRID_RES + 1) + gx
 			var i10 := i00 + 1
 			var i01 := (gz + 1) * (GRID_RES + 1) + gx
 			var i11 := i01 + 1
-			var v00 := Vector3(-half + float(gx) * step, heights[i00], -half + float(gz) * step)
-			var v10 := Vector3(-half + float(gx + 1) * step, heights[i10], -half + float(gz) * step)
-			var v01 := Vector3(-half + float(gx) * step, heights[i01], -half + float(gz + 1) * step)
-			var v11 := Vector3(-half + float(gx + 1) * step, heights[i11], -half + float(gz + 1) * step)
+			var h00 := heights[i00]
+			var h10 := heights[i10]
+			var h01 := heights[i01]
+			var h11 := heights[i11]
+			var v00 := Vector3(-half + float(gx) * step, h00, -half + float(gz) * step)
+			var v10 := Vector3(-half + float(gx + 1) * step, h10, -half + float(gz) * step)
+			var v01 := Vector3(-half + float(gx) * step, h01, -half + float(gz + 1) * step)
+			var v11 := Vector3(-half + float(gx + 1) * step, h11, -half + float(gz + 1) * step)
 			var uv00 := Vector2(float(gx) / float(GRID_RES), float(gz) / float(GRID_RES))
 			var uv10 := Vector2(float(gx + 1) / float(GRID_RES), float(gz) / float(GRID_RES))
 			var uv01 := Vector2(float(gx) / float(GRID_RES), float(gz + 1) / float(GRID_RES))
 			var uv11 := Vector2(float(gx + 1) / float(GRID_RES), float(gz + 1) / float(GRID_RES))
-			var slope := maxf(absf(heights[i10] - heights[i00]), absf(heights[i01] - heights[i00]))
-			var is_cliff := slope > 1.35
-			var c00 := Color(0.52, 0.50, 0.46) if is_cliff else _shore_color(heights[i00], tile_types[i00])
-			var c10 := Color(0.52, 0.50, 0.46) if is_cliff else _shore_color(heights[i10], tile_types[i10])
-			var c01 := Color(0.52, 0.50, 0.46) if is_cliff else _shore_color(heights[i01], tile_types[i01])
-			var c11 := Color(0.52, 0.50, 0.46) if is_cliff else _shore_color(heights[i11], tile_types[i11])
+			var c00 := _shore_color(h00, tile_types[i00])
+			var c10 := _shore_color(h10, tile_types[i10])
+			var c01 := _shore_color(h01, tile_types[i01])
+			var c11 := _shore_color(h11, tile_types[i11])
 			st.set_color(c00); st.set_uv(uv00); st.add_vertex(v00)
 			st.set_color(c10); st.set_uv(uv10); st.add_vertex(v10)
 			st.set_color(c11); st.set_uv(uv11); st.add_vertex(v11)
@@ -180,13 +183,70 @@ static func _build_acropolis(
 
 	var biome: Dictionary = PantheonCatalog.get_biome(biome_id)
 	var ground_mat: StandardMaterial3D = BiomeMapGenerator._make_terrain_material(biome, biome_id, map_seed)
-	ground_mat.vertex_color_use_as_albedo = true
-	ground_mat.albedo_color = Color.WHITE
+
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+
+uniform sampler2D ground_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform vec2 uv_scale = vec2(26.0, 26.0);
+varying vec3 v_world_pos;
+varying vec3 v_world_normal;
+varying vec4 v_color;
+
+float hash21(vec2 p) {
+	p = fract(p * vec2(123.34, 456.21));
+	p += dot(p, p + 45.32);
+	return fract(p.x * p.y);
+}
+
+float noise2(vec2 p) {
+	vec2 i = floor(p);
+	vec2 f = fract(p);
+	f = f * f * (3.0 - 2.0 * f);
+	float a = hash21(i);
+	float b = hash21(i + vec2(1.0, 0.0));
+	float c = hash21(i + vec2(0.0, 1.0));
+	float d = hash21(i + vec2(1.0, 1.0));
+	return mix(mix(a, b, f.x), mix(c, d, f.x), f.y);
+}
+
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+	v_color = COLOR;
+}
+
+void fragment() {
+	vec3 grass_col = texture(ground_tex, UV * uv_scale).rgb * v_color.rgb;
+	// Rocha calcária mediterrânea estratificada (sem serrilhado e sem esticar)
+	vec2 rock_uv = vec2((v_world_pos.x + v_world_pos.z) * 0.22, v_world_pos.y * 0.75);
+	float strata = noise2(vec2(rock_uv.x * 0.6, rock_uv.y * 2.4)) * 0.55
+		+ noise2(rock_uv * 2.8) * 0.30
+		+ noise2(rock_uv * 7.5) * 0.15;
+	vec3 rock_dark = vec3(0.36, 0.33, 0.28);
+	vec3 rock_mid = vec3(0.56, 0.52, 0.44);
+	vec3 rock_light = vec3(0.70, 0.66, 0.57);
+	vec3 rock_col = mix(rock_dark, rock_mid, smoothstep(0.25, 0.62, strata));
+	rock_col = mix(rock_col, rock_light, smoothstep(0.62, 0.88, strata));
+
+	float slope = 1.0 - clamp(v_world_normal.y, 0.0, 1.0);
+	float cliff_mask = smoothstep(0.14, 0.34, slope + (strata - 0.5) * 0.08);
+	ALBEDO = mix(grass_col, rock_col, cliff_mask);
+	ROUGHNESS = mix(0.88, 0.94, cliff_mask);
+}
+"""
+	var terrain_shader_mat := ShaderMaterial.new()
+	terrain_shader_mat.shader = sh
+	if ground_mat.albedo_texture != null:
+		terrain_shader_mat.set_shader_parameter("ground_tex", ground_mat.albedo_texture)
+	terrain_shader_mat.set_shader_parameter("uv_scale", Vector2(ground_mat.uv1_scale.x, ground_mat.uv1_scale.y))
 
 	var ground_inst := MeshInstance3D.new()
 	ground_inst.name = "TerrainMesh"
 	ground_inst.mesh = st.commit()
-	ground_inst.material_override = ground_mat
+	ground_inst.material_override = terrain_shader_mat
 	terrain_root.add_child(ground_inst)
 
 	# Colisor físico escalado corretamente
@@ -214,33 +274,39 @@ static func _build_acropolis(
 	lake_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, "greek river")
 	terrain_root.add_child(lake_mesh)
 
-	# 4. Recursos e fauna iniciais nos platôs (padrão acropolis.xs)
+	# 4. Recursos e fauna iniciais nos platôs (fiel 1:1 ao acropolis.xs oficial)
 	for base in [p1_base, p2_base]:
 		var b2 := Vector2(base.x, base.z)
-		# Mina de ouro inicial
+		# Mina de ouro inicial (closeGoldID)
 		resources.append({"kind": "gold", "pos": Vector3(b2.x + 15.0, 0.0, b2.y - 8.0), "amount": 1000.0, "variant": ""})
-		# Galinhas (6 perto do TC)
-		for i in range(6):
-			var a := float(i) * TAU / 6.0
-			resources.append({"kind": "food", "pos": Vector3(b2.x - 13.0 + cos(a) * 2.5, 0.0, b2.y + 8.0 + sin(a) * 2.5), "amount": 50.0, "variant": "chicken"})
-		# Cabras (2 perto do TC)
-		for i in range(2):
-			resources.append({"kind": "food", "pos": Vector3(b2.x + 12.0 + float(i) * 2.5, 0.0, b2.y + 11.0), "amount": 100.0, "variant": "goat"})
-		# Frutas (5 arbustos)
-		for i in range(5):
-			var a := float(i) * TAU / 5.0
-			resources.append({"kind": "food", "pos": Vector3(b2.x - 14.0 + cos(a) * 2.8, 0.0, b2.y - 10.0 + sin(a) * 2.8), "amount": 200.0, "variant": "berry"})
-		# Pequeno bosque no platô
+		# Galinhas (closeChickensID: 5-10 perto do TC)
 		for i in range(7):
 			var a := float(i) * TAU / 7.0
+			resources.append({"kind": "food", "pos": Vector3(b2.x - 13.0 + cos(a) * 2.8, 0.0, b2.y + 8.0 + sin(a) * 2.8), "amount": 50.0, "variant": "chicken"})
+		# Cabras (closeGoatsID: 4 cabras no platô)
+		for i in range(4):
+			var a := float(i) * TAU / 4.0
+			resources.append({"kind": "food", "pos": Vector3(b2.x + 12.0 + cos(a) * 2.4, 0.0, b2.y + 11.0 + sin(a) * 2.4), "amount": 100.0, "variant": "goat"})
+		# Árvores isoladas no platô (stragglerTreeID: 2-5 carvalhos)
+		for i in range(5):
+			var a := float(i) * TAU / 5.0
 			resources.append({"kind": "wood", "pos": Vector3(b2.x + cos(a) * 19.0, 0.0, b2.y + sin(a) * 19.0), "amount": 350.0, "variant": "oak"})
 
-	# Minas extras e caça nas baixadas
-	for gpos in [Vector3(-28.0, 0.0, -32.0), Vector3(28.0, 0.0, 32.0), Vector3(-42.0, 0.0, -10.0), Vector3(42.0, 0.0, 10.0)]:
+	# Baixadas: minas de ouro distantes (farGoldID), frutas (farBerriesID: 10 arbustos), cervos (bonusHuntableID: 6-8) e cabras extras
+	for gpos in [Vector3(-34.0, 0.0, -38.0), Vector3(34.0, 0.0, 38.0), Vector3(-52.0, 0.0, -14.0), Vector3(52.0, 0.0, 14.0)]:
 		resources.append({"kind": "gold", "pos": gpos, "amount": 1000.0, "variant": ""})
-	for dpos in [Vector3(-18.0, 0.0, -24.0), Vector3(18.0, 0.0, 24.0)]:
-		for i in range(4):
-			resources.append({"kind": "food", "pos": dpos + Vector3(cos(float(i)) * 3.0, 0.0, sin(float(i)) * 3.0), "amount": 300.0, "variant": "deer"})
+	for bpos in [Vector3(-24.0, 0.0, 18.0), Vector3(24.0, 0.0, -18.0)]:
+		for i in range(10):
+			var a := float(i) * TAU / 10.0
+			var rad := 2.2 if (i % 2 == 0) else 3.8
+			resources.append({"kind": "food", "pos": bpos + Vector3(cos(a) * rad, 0.0, sin(a) * rad), "amount": 200.0, "variant": "berry"})
+	for dpos in [Vector3(-22.0, 0.0, -28.0), Vector3(22.0, 0.0, 28.0)]:
+		for i in range(7):
+			var a := float(i) * TAU / 7.0
+			resources.append({"kind": "food", "pos": dpos + Vector3(cos(a) * 3.4, 0.0, sin(a) * 3.4), "amount": 300.0, "variant": "deer"})
+	for mgpos in [Vector3(-14.0, 0.0, 34.0), Vector3(14.0, 0.0, -34.0)]:
+		for i in range(2):
+			resources.append({"kind": "food", "pos": mgpos + Vector3(float(i) * 2.2, 0.0, 0.0), "amount": 100.0, "variant": "goat"})
 
 	return {
 		"arena_size": arena_size,

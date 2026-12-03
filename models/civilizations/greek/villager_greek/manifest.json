@@ -19,13 +19,19 @@
   ],
   "animations": {
     "gather": "animations/gather.glb",
-    "gather_bush": "animations/gather.glb",
+    "gather_bush": "animations/gather_bush.glb",
     "attack": "animations/attack.glb",
     "death": "animations/death.glb",
     "idle": "animations/idle.glb",
     "walk": "animations/walk.glb",
-    "build": "animations/idle.glb",
-    "pray": "animations/idle.glb"
+    "build": "animations/build.glb",
+    "pray": "animations/pray.glb",
+    "gather_wood": "animations/gather_wood.glb",
+    "gather_gold": "animations/gather_gold.glb",
+    "gather_farm": "animations/gather_farm.glb",
+    "gather_hunt": "animations/gather_hunt.glb",
+    "carry": "animations/carry.glb",
+    "ranged_attack": "animations/ranged_attack.glb"
   },
   "accessories": {
     "RightHand": "accessories/attachments_a_axe_hatchet.glb",

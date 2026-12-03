@@ -284,13 +284,13 @@ const MAP_SIZES: Dictionary = {
 	},
 	"standard": {
 		"id": "standard",
-		"name": "Padrão (220m)",
+		"name": "Padrão (275m)",
 		"short_name": "Padrão",
-		"description": "Dimensão clássica do AoM com exploração e anéis balanceados de recursos",
-		"meters": 220.0,
+		"description": "Dimensão oficial 1v1 do AoM (275m) com exploração e anéis balanceados de recursos",
+		"meters": 275.0,
 		"player_base_ratio": 0.32,
 		"resource_mult": 1.5,
-		"camera_limit": 98.0,
+		"camera_limit": 124.0,
 	},
 	"epic": {
 		"id": "epic",

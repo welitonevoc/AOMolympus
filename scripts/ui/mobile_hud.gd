@@ -555,18 +555,19 @@ func _build_imperial_resource_tablet() -> void:
 	var wing_left := _make_tablet_wing(true)
 	tablet_h.add_child(wing_left)
 
-	# Painel Central Imperial
+	# Painel Central Imperial — Pedra Grega & Bronze Envelhecido (Estilo AoM Clássico)
 	var central_panel := PanelContainer.new()
 	var sb_tablet := StyleBoxFlat.new()
-	sb_tablet.bg_color = Color(0.06, 0.08, 0.12, 0.94)
-	sb_tablet.border_color = Color(0.85, 0.72, 0.32, 1.0) # Borda ouro imperial
-	sb_tablet.border_width_top = 2
-	sb_tablet.border_width_bottom = 2
-	sb_tablet.border_width_left = 0
-	sb_tablet.border_width_right = 0
-	sb_tablet.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
-	sb_tablet.shadow_size = 4
-	sb_tablet.shadow_offset = Vector2(0.0, 2.0)
+	sb_tablet.bg_color = Color(0.18, 0.14, 0.11, 0.96)
+	sb_tablet.border_color = Color(0.68, 0.53, 0.31, 1.0)
+	sb_tablet.border_width_top = 3
+	sb_tablet.border_width_bottom = 3
+	sb_tablet.border_width_left = 2
+	sb_tablet.border_width_right = 2
+	sb_tablet.set_corner_radius_all(4)
+	sb_tablet.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	sb_tablet.shadow_size = 6
+	sb_tablet.shadow_offset = Vector2(0.0, 3.0)
 	central_panel.add_theme_stylebox_override("panel", sb_tablet)
 	tablet_h.add_child(central_panel)
 
@@ -2690,7 +2691,7 @@ func _make_action_button(label_text: String, primary: bool, min_w: float, min_h:
 	var btn := Button.new()
 	btn.text = label_text
 	btn.custom_minimum_size = Vector2(min_w, min_h)
-	var text_col: Color = Color("#0d121c") if primary else Color("#f1f5f9")
+	var text_col: Color = Color("#f7ebd4") if primary else Color("#e6d8be")
 	OlympusTypography.apply_to_button(btn, OlympusTypography.Style.TACTICAL, 11, text_col)
 	btn.add_theme_stylebox_override("normal", _make_btn_style(primary, false, false))
 	btn.add_theme_stylebox_override("hover", _make_btn_style(primary, true, false))
@@ -2700,21 +2701,25 @@ func _make_action_button(label_text: String, primary: bool, min_w: float, min_h:
 	return btn
 
 
-func _make_panel_style(bg: Color, radius: int, border_col: Color = Color(0.88, 0.74, 0.30, 0.65), shadow: bool = true) -> StyleBoxFlat:
+func _make_panel_style(bg: Color, radius: int, border_col: Color = Color(0.66, 0.51, 0.30, 0.95), shadow: bool = true) -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = bg
-	sb.border_color = border_col
-	sb.border_width_left = 2
-	sb.border_width_right = 2
-	sb.border_width_top = 2
-	sb.border_width_bottom = 3
+	# Converte painéis azul-escuros antigos para pedra grega esculpida (#2d241d) mantendo a opacidade
+	if bg.b > bg.r + 0.015:
+		sb.bg_color = Color(0.20, 0.16, 0.13, maxf(bg.a, 0.94))
+	else:
+		sb.bg_color = bg
+	sb.border_color = Color(0.64, 0.50, 0.31, maxf(border_col.a, 0.90))
+	sb.border_width_left = 3
+	sb.border_width_right = 3
+	sb.border_width_top = 3
+	sb.border_width_bottom = 4
 	sb.border_blend = true
-	sb.set_corner_radius_all(radius)
+	sb.set_corner_radius_all(mini(radius, 5))
 	sb.anti_aliasing = true
 	if shadow:
-		sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
-		sb.shadow_size = 12
-		sb.shadow_offset = Vector2(0.0, 5.0)
+		sb.shadow_color = Color(0.0, 0.0, 0.0, 0.72)
+		sb.shadow_size = 10
+		sb.shadow_offset = Vector2(0.0, 4.0)
 	return sb
 
 
@@ -2722,62 +2727,64 @@ func _make_btn_style(primary: bool, hover: bool = false, pressed: bool = false) 
 	var sb := StyleBoxFlat.new()
 	sb.border_blend = true
 	sb.anti_aliasing = true
-	sb.content_margin_left = 6
-	sb.content_margin_right = 6
-	sb.content_margin_top = 4
-	sb.content_margin_bottom = 4
+	sb.content_margin_left = 8
+	sb.content_margin_right = 8
+	sb.content_margin_top = 5
+	sb.content_margin_bottom = 5
 	if primary:
+		# Terracota / Bronze esculpido (estilo botões "Aldeão Grego" / "Herói Grego" do AoM)
 		if pressed:
-			sb.bg_color = Color("#a8821d")
-			sb.border_color = Color("#e5c158")
-			sb.border_width_top = 1
+			sb.bg_color = Color("#3e2416")
+			sb.border_color = Color("#b88d4c")
+			sb.border_width_top = 2
 			sb.border_width_bottom = 1
 		elif hover:
-			sb.bg_color = Color("#f4d46c")
-			sb.border_color = Color("#fff7cc")
+			sb.bg_color = Color("#734529")
+			sb.border_color = Color("#e8c37a")
 			sb.border_width_top = 2
 			sb.border_width_bottom = 3
 		else:
-			sb.bg_color = Color("#d4af37")
-			sb.border_color = Color("#fce99a")
+			sb.bg_color = Color("#593520")
+			sb.border_color = Color("#c49a56")
 			sb.border_width_top = 2
 			sb.border_width_bottom = 3
-		sb.border_width_left = 1
-		sb.border_width_right = 1
-		sb.shadow_color = Color(0.95, 0.78, 0.25, 0.42)
-		sb.shadow_size = 6
+		sb.border_width_left = 2
+		sb.border_width_right = 2
+		sb.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+		sb.shadow_size = 5
 		sb.shadow_offset = Vector2(0.0, 2.0)
 	else:
+		# Pedra / Bronze escuro envelhecido
 		if pressed:
-			sb.bg_color = Color("#0b101b")
-			sb.border_color = Color("#f6e08b")
-			sb.border_width_top = 1
+			sb.bg_color = Color("#211a14")
+			sb.border_color = Color("#b59053")
+			sb.border_width_top = 2
 			sb.border_width_bottom = 1
 		elif hover:
-			sb.bg_color = Color("#1e2d48")
-			sb.border_color = Color(0.95, 0.82, 0.42, 0.85)
+			sb.bg_color = Color("#4a3a2d")
+			sb.border_color = Color("#d1aa64")
 			sb.border_width_top = 2
 			sb.border_width_bottom = 3
 		else:
-			sb.bg_color = Color("#121b2d")
-			sb.border_color = Color(0.83, 0.69, 0.22, 0.45)
+			sb.bg_color = Color("#342920")
+			sb.border_color = Color("#8f6f42")
 			sb.border_width_top = 2
 			sb.border_width_bottom = 3
-		sb.border_width_left = 1
-		sb.border_width_right = 1
-		sb.shadow_color = Color(0.0, 0.0, 0.0, 0.40)
+		sb.border_width_left = 2
+		sb.border_width_right = 2
+		sb.shadow_color = Color(0.0, 0.0, 0.0, 0.48)
 		sb.shadow_size = 4
 		sb.shadow_offset = Vector2(0.0, 2.0)
-	sb.set_corner_radius_all(9)
+	sb.set_corner_radius_all(4)
 	return sb
 
 
 func _make_btn_style_disabled() -> StyleBoxFlat:
 	var sb := StyleBoxFlat.new()
-	sb.bg_color = Color(0.06, 0.08, 0.13, 0.55)
-	sb.border_color = Color(0.30, 0.36, 0.46, 0.25)
-	sb.set_border_width_all(1)
-	sb.set_corner_radius_all(9)
+	sb.bg_color = Color(0.14, 0.11, 0.09, 0.72)
+	sb.border_color = Color(0.38, 0.30, 0.21, 0.45)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(4)
 	sb.anti_aliasing = true
 	return sb
 

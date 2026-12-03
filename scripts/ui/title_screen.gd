@@ -1838,9 +1838,7 @@ func _build_galeria_olympus() -> void:
 
 
 func _open_galeria_olympus() -> void:
-	_main_menu_panel.visible = false
-	if _galeria_olympus != null:
-		_galeria_olympus.open_gallery()
+	get_tree().change_scene_to_file("res://scenes/animation_test_gym.tscn")
 
 
 func _launch_skirmish() -> void:

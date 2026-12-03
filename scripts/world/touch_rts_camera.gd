@@ -4,7 +4,7 @@ extends Node3D
 ## giro 2 dedos = rotacao orbital) com fallback de mouse/WASD para testes no PC.
 
 @export var min_distance: float = 18.0
-@export var max_distance: float = 60.0
+@export var max_distance: float = 72.0
 @export var map_limit: float = 42.0
 @export var pitch_degrees: float = 48.0
 @export var damping: float = 10.0
@@ -12,10 +12,10 @@ extends Node3D
 var camera: Camera3D
 
 var _target_focus: Vector3 = Vector3(-18.0, 0.0, 16.0)
-var _target_distance: float = 36.0
+var _target_distance: float = 44.0
 var _target_yaw: float = 0.0
 
-var _current_distance: float = 36.0
+var _current_distance: float = 44.0
 var _current_yaw: float = 0.0
 
 var _touches: Dictionary = {}
