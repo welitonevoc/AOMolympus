@@ -1,3 +1,61 @@
+class CompassControl extends Control:
+	## Bússola visual desenhada via _draw: cardeais N/E/S/O + agulha rotativa.
+	var angle_rad: float = 0.0
+
+	func set_angle(radians: float) -> void:
+		angle_rad = radians
+		queue_redraw()
+
+	func _draw() -> void:
+		var size: float = min(size.x, size.y)
+		var center: Vector2 = size / 2.0
+		var radius: float = center * 0.9
+		var inner_radius: float = radius * 0.65
+		var text_radius: float = radius * 1.15
+
+		# Cores do theme
+		var text_color: Color = get_theme_color("font_color") if has_theme_color("font_color") else Color(1, 1, 1)
+		var accent_color: Color = get_theme_color("accent_color") if has_theme_color("accent_color") else Color(0.83, 0.69, 0.22)
+		var line_color: Color = get_theme_color("separator_color") if has_theme_color("separator_color") else Color(0.83, 0.69, 0.22, 0.3)
+
+		# Círculo externo
+		draw_circle(center, radius, line_color, 1.5)
+
+		# Cardeais N / E / S / O
+		var cardeais: Array[Dictionary] = [
+			{"label": "N", "angle": 0.0},
+			{"label": "E", "angle": PI / 2.0},
+			{"label": "S", "angle": PI},
+			{"label": "O", "angle": -PI / 2.0},
+		]
+		for c in cardeais:
+			var a: float = c["angle"] - angle_rad
+			var pos: Vector2 = center + Vector2(sin(a), -cos(a)) * text_radius
+			draw_string(camera_3d_get_font(), pos - Vector2(4, 6), c["label"], text_color, 24)
+
+		# Linhas cardeais curtas
+		for c in cardeais:
+			var a: float = c["angle"] - angle_rad
+			var p1: Vector2 = center + Vector2(sin(a), -cos(a)) * inner_radius
+			var p2: Vector2 = center + Vector2(sin(a), -cos(a)) * radius
+			draw_line(p1, p2, line_color, 2.0)
+
+		# Agulha (aponta para o norte relativo à câmera)
+		var needle_a: float = -angle_rad
+		var p_needle_inner: Vector2 = center + Vector2(sin(needle_a), -cos(needle_a)) * (inner_radius * 0.3)
+		var p_needle_tip: Vector2 = center + Vector2(sin(needle_a), -cos(needle_a)) * radius
+		draw_line(p_needle_inner, p_needle_tip, accent_color, 3.0)
+
+		# Centro
+		draw_circle(center, 3, accent_color)
+
+	func camera_3d_get_font() -> Font:
+		# Fallback: tentar obter fonte do theme, senão retorna null (draw_string usa default)
+		if has_theme_font("font"):
+			return get_theme_font("font")
+		return null
+
+
 class_name Galeria3DStage
 extends SubViewportContainer
 
@@ -30,7 +88,7 @@ signal ui_controls_visibility_changed(visible: bool)
 
 # UI Controls (criados dinamicamente)
 var _compass: CanvasLayer = null
-var _compass_needle: TextureRect = null
+	var _compass_control: CompassControl = null
 var _controls_container: CanvasLayer = null
 var _distance_slider: HSlider = null
 var _btn_reset_camera: Button = null
@@ -177,22 +235,10 @@ func _setup_compass() -> void:
 	compass_container.add_child(vbox)
 	vbox.alignment = VBoxContainer.ALIGNMENT_CENTER
 	
-	var compass_bg = TextureRect.new()
-	compass_bg.custom_minimum_size = Vector2(compass_size, compass_size)
-	compass_bg.expand_mode = TextureRect.EXPAND_KEEP_SIZE
-	compass_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	# Desenhar bússola via código no _draw_compass
-	compass_bg.set("custom_draw_callback", callable(_draw_compass))
-	vbox.add_child(compass_bg)
-	
-	_compass_needle = TextureRect.new()
-	_compass_needle.custom_minimum_size = Vector2(compass_size, compass_size)
-	_compass_needle.expand_mode = TextureRect.EXPAND_KEEP_SIZE
-	_compass_needle.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	# Agulha será desenhada sobre o bg
-	vbox.add_child(_compass_needle)
-	# Usar Z-order manual via posição na tree
-	_compass_needle.set_as_top_level(true)
+	var compass_ctrl = CompassControl.new()
+	compass_ctrl.custom_minimum_size = Vector2(compass_size, compass_size)
+	vbox.add_child(compass_ctrl)
+	_compass_control = compass_ctrl
 
 func _apply_theme() -> void:
 	var theme = load("res://themes/gallery_theme.tres")
@@ -201,16 +247,6 @@ func _apply_theme() -> void:
 			_controls_container.theme = theme
 		if _compass:
 			_compass.theme = theme
-
-func _draw_compass() -> void:
-	var canvas = _compass.get_child(0).get_child(0).get_child(0) as TextureRect
-	if not canvas:
-		return
-	
-	# Desenhar no canvas via _draw
-	# Nota: TextureRect não tem _draw, usamos um Control customizado
-	# Vamos criar um Control simples para a bússola na próxima iteração
-	pass
 
 # ─── Métodos Públicos de Controle de Câmera ──────────────────────────────────
 
@@ -366,11 +402,11 @@ func _input(event: InputEvent) -> void:
 		_last_input_time = Time.get_ticks_msec() / 1000.0
 	
 	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_UP:
-		adjust_camera_distance(-0.5)
-		_last_input_time = Time.get_ticks_msec() / 1000.0
-	elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
-		adjust_camera_distance(0.5)
-		_last_input_time = Time.get_ticks_msec() / 1000.0
+			adjust_camera_distance(-_camera_distance * 0.08)
+			_last_input_time = Time.get_ticks_msec() / 1000.0
+		elif event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			adjust_camera_distance(_camera_distance * 0.08)
+			_last_input_time = Time.get_ticks_msec() / 1000.0
 	
 	elif event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
@@ -408,9 +444,8 @@ func _update_camera_transform() -> void:
 	camera_changed.emit(camera_3d.global_position, _target_position)
 
 func _update_compass() -> void:
-	# TODO: Implementar desenho da bússola com agulha rotacionando
-	# Por enquanto, rotação visual simples
-	pass
+	if _compass_control:
+		_compass_control.set_angle(_camera_angle_y)
 
 func _update_info_label() -> void:
 	if _info_label:
