@@ -15,6 +15,7 @@ Engine: Godot 4.x | Linguagem: GDScript 2.0 | Plataforma: Android (APK/AAB via T
   - Construções: `models/civilizations/<panteao>/cidade/<construcao>/<construcao>_base.glb`
 - **Validador Automático (AgEnFK `verifyCommand`)**: `python3 scripts/pipeline/verify_olympus.py` (valida Autoloads, APIs Godot 4, cenas `.tscn` e 442 pacotes AoM em < 1s)
 - **AgEnFK**: Projeto oficial `6b54828f-77d9-4615-95d4-5e7d7f611697` (**sempre via CLI `agenfk` — nunca via `curl` ou leitura direta de `.agenfk/db.sqlite`**)
+- **Skill especialista AoM**: `.harness/skills/aom-especialista-completo/` (**única cópia** — nunca duplicar na raiz do projeto)
 
 ---
 
