@@ -128,9 +128,8 @@ func _rebuild_panel() -> void:
 	_add_section_header(scroll_content, "💰 CUSTO & TREINO")
 	_add_cost_section(scroll_content)
 	
-	# 6. Modelo 3D - Detalhes Técnicos
-	_add_section_header(scroll_content, "🔧 MODELO 3D - DETALHES TÉCNICOS")
-	_add_model_tech_section(scroll_content)
+	# 6. Modelo 3D - Detalhes Técnicos (aba Dev colapsável)
+_add_dev_tech_section(scroll_content)
 	
 	# 7. Animações
 	_add_section_header(scroll_content, "🎬 ANIMAÇÕES")
@@ -144,9 +143,7 @@ func _rebuild_panel() -> void:
 	_add_section_header(scroll_content, "🗣️ FALA / VOZ")
 	_add_voice_section(scroll_content)
 	
-	# 10. Exportação
-	_add_section_header(scroll_content, "💾 EXPORTAÇÃO")
-	_add_export_section(scroll_content)
+
 
 func _show_placeholder() -> void:
 	if vbox_main == null:
@@ -405,12 +402,63 @@ func _add_cost_cell(parent: GridContainer, icon: String, label: String, value: f
 	val.add_theme_color_override("font_color", _theme_color("accent_color"))
 	vbox.add_child(val)
 
-func _add_model_tech_section(parent: VBoxContainer) -> void:
+func _add_dev_tech_section(parent: VBoxContainer) -> void:
+	# Botão toggle da aba Dev
+	var btn_dev: Button = Button.new()
+	btn_dev.text = "🔧 DEV ▼"
+	btn_dev.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn_dev.custom_minimum_size = Vector2(0, 32)
+	btn_dev.add_theme_font_size_override("font_size", 11)
+	parent.add_child(btn_dev)
+
+	# Container colapsável com stats técnicos
+	var dev_container: VBoxContainer = VBoxContainer.new()
+	dev_container.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dev_container.visible = false
+	parent.add_child(dev_container)
+
+	var sep: HSeparator = HSeparator.new()
+	dev_container.add_child(sep)
+
+	# Detalhes técnicos
+	var lbl_title: Label = Label.new()
+	lbl_title.text = "🔧 MODELO 3D - DETALHES TÉCNICOS"
+	lbl_title.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
+	lbl_title.add_theme_font_size_override("font_size", 12)
+	dev_container.add_child(lbl_title)
+
+	# Chamar o conteúdo original do model_tech_section dentro do dev_container
+	_add_model_tech_section_content(dev_container)
+
+	# Exportação (só em build dev)
+	if OS.is_debug_build():
+		var lbl_export_title: Label = Label.new()
+		lbl_export_title.text = "💾 EXPORTAÇÃO (.glb)"
+		lbl_export_title.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
+		lbl_export_title.add_theme_font_size_override("font_size", 12)
+		dev_container.add_child(lbl_export_title)
+		_add_export_section(dev_container)
+	else:
+		var lbl_nodev: Label = Label.new()
+		lbl_nodev.text = "Opções de exportação disponíveis apenas em builds de desenvolvimento."
+		lbl_nodev.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
+		lbl_nodev.add_theme_font_size_override("font_size", 11)
+		dev_container.add_child(lbl_nodev)
+
+	# Toggle visibility
+	var expanded: bool = false
+	btn_dev.pressed.connect(func() -> void:
+		expanded = !expanded
+		btn_dev.text = "🔧 DEV %s" % ("▲" if expanded else "▼")
+		dev_container.visible = expanded
+	)
+
+func _add_model_tech_section_content(parent: VBoxContainer) -> void:
 	var grid: GridContainer = GridContainer.new()
 	grid.columns = 2
 	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	parent.add_child(grid)
-	
+
 	_add_kv_row(grid, "Arquivo", _current_model_name)
 	_add_kv_row(grid, "Caminho", _current_model_path)
 	_add_kv_row(grid, "Malhas (MeshInstance3D)", "%d" % _model_stats.get("mesh_count", 0))
@@ -451,27 +499,35 @@ func _add_power_section(parent: VBoxContainer) -> void:
 	var unit_kind: String = data.get("id", "")
 	var role: String = data.get("role", data.get("category", ""))
 	var pantheon: String = data.get("pantheon", "neutral")
-	
+
 	var power_name: String = "--"
 	var power_desc: String = ""
 	var power_cost: int = 0
 	var power_cd: float = 0.0
-	
-	# Verificar se é deus maior (T5)
-	if unit_kind.ends_with("_major") or unit_kind.ends_with("_minor"):
-		var dprof: Dictionary = _get_divine_profile(unit_kind)
-		if not dprof.is_empty():
-			power_name = dprof.get("power_name", "Poder Divino")
-			power_desc = dprof.get("power_desc", "Poder divino especial desta divindade.")
-	
-	# Verificar habilidades míticas
+
+	# 1. Tentar DivinePowerSystem (poderes divinos de deuses maiores)
+	if divine_power_system != null and divine_power_system.has_method("get_power_for_god"):
+		var dp: Dictionary = divine_power_system.get_power_for_god(unit_kind)
+		if not dp.is_empty():
+			power_name = dp.get("name", dp.get("power_name", "Poder Divino"))
+			power_desc = dp.get("desc", dp.get("power_desc", ""))
+			power_cost = int(dp.get("cost", dp.get("favor_cost", 0)))
+			power_cd = float(dp.get("cooldown", 0.0))
+
+	# 2. Tentar OlympusUnitCatalog (dados da unidade)
+	if power_name == "--" and olympus_unit_catalog != null and olympus_unit_catalog.has_method("get_unit_data"):
+		var udata: Dictionary = olympus_unit_catalog.get_unit_data(unit_kind)
+		if not udata.is_empty():
+			var power: Dictionary = udata.get("divine_power", udata.get("power", {}))
+			if not power.is_empty():
+				power_name = power.get("name", "Poder Especial")
+				power_desc = power.get("desc", "")
+				power_cost = int(power.get("cost", 0))
+				power_cd = float(power.get("cooldown", 0.0))
+
+	# 3. Fallbacks por role (apenas se nada acima encontrou)
 	if power_name == "--":
-		if role == "mythic":
-			var myth_power: Dictionary = _get_mythic_power(unit_kind)
-			if not myth_power.is_empty():
-				power_name = myth_power.get("name", "Golpe Mítico")
-				power_desc = myth_power.get("desc", "Habilidade especial desta unidade mitológica.")
-		elif role == "divine":
+		if role == "divine":
 			power_name = "Fúria Divina"
 			power_desc = "Poder divino especial desta divindade da Era T5."
 		elif role == "worker":
@@ -673,45 +729,6 @@ func _get_class_display(p_class_name: String) -> String:
 		"worker": "👷 Aldeões"
 	}
 	return map.get(p_class_name, p_class_name.capitalize())
-
-# ─── Poderes (copiado/adaptado de galeria_olympus.gd original) ──────────────
-
-func _get_divine_profile(god_kind: String) -> Dictionary:
-	var profiles: Dictionary = {
-		"zeus_major": {"power_name": "⚡ Raio Fulminante", "power_desc": "Elimina uma unidade-alvo instantaneamente com um raio divino."},
-		"poseidon_major": {"power_name": "🌊 Tremor Oceânico", "power_desc": "Abalo sísmico que desmorona muralhas e torres inimigas."},
-		"hades_major": {"power_name": "👻 Abóboda das Almas", "power_desc": "Invoca guerreiros espectrais das sombras para lutar ao seu lado."},
-		"ra_major": {"power_name": "☀️ Chuva Abençoada", "power_desc": "Aumenta a velocidade de coleta em 200% por 30 segundos."},
-		"isis_major": {"power_name": "🛡️ Escudo de Ísis", "power_desc": "Protege o assentamento contra dano sagrado e poderes inimigos."},
-		"set_major": {"power_name": "🐺 Feras do Deserto", "power_desc": "Invoca uma matilha de hienas e serpentes do caos."},
-		"thor_major": {"power_name": "🔨 Mina de Ouro Anã", "power_desc": "Faz brotar uma rica mina de ouro no local desejado."},
-		"odin_major": {"power_name": "🦅 Corvos Espiões", "power_desc": "Revela partes estratégicas do mapa inimigo através dos corvos Hugin e Munin."},
-		"loki_major": {"power_name": "👁️ Visão Arcana", "power_desc": "Revela a base inimiga e enfraquece sentinelas e torres de vigia."},
-		"freyr_major": {"power_name": "🌾 Bênção da Fartura", "power_desc": "Multiplica a colheita dos aldeões e aumenta a produção de alimentos."},
-		"kronos_major": {"power_name": "⏳ Desconstrução", "power_desc": "Desmonta uma edificação inimiga instantaneamente, revertendo seus custos."},
-		"oranos_major": {"power_name": "🌀 Onda de Choque", "power_desc": "Arremessa todas as tropas inimigas pelos ares com poder celestial."},
-		"gaia_major": {"power_name": "🌳 Floresta de Gaia", "power_desc": "Faz crescer um denso bosque sagrado que cura aliados e bloqueia inimigos."},
-		"fuxi_major": {"power_name": "☯️ Visão dos Trigramas", "power_desc": "Prevê os movimentos do exército rival através dos trigramas do I Ching."},
-		"nuwa_major": {"power_name": "🏺 Barro Sagrado", "power_desc": "Reconverte solo e acelera a criação de aldeões a partir da argila."},
-		"shennong_major": {"power_name": "🌾 Grande Safra", "power_desc": "Preenche instantaneamente os celeiros da cidade com abundância."},
-	}
-	return profiles.get(god_kind, {})
-
-func _get_mythic_power(unit_kind: String) -> Dictionary:
-	var powers: Dictionary = {
-		"centauro_guerreiro": {"name": "🏹 Investida Centúria", "desc": "Carga rápida com arco curto, causando dano à distância antes do combate corpo a corpo."},
-		"talos_clean_hq": {"name": "🔥 Calor do Bronze", "desc": "Emite calor intenso que danifica inimigos próximos e derrete armaduras."},
-		"agape": {"name": "💞 Agape Divino", "desc": "Espalha amor divino que causa confusão entre as fileiras inimigas."},
-		"centaur_with_normals": {"name": "🏹 Galope Sagrado", "desc": "Ataca enquanto se move, dificultando contra-ataques corpo a corpo."},
-		"minotaur": {"name": "🐂 Investida do Minotauro", "desc": "Carga poderosa que derruba inimigos no caminho."},
-		"hydra": {"name": "🐍 Múltiplas Cabeças", "desc": "Ataca múltiplos alvos simultaneamente; cabeças regeneram ao matar."},
-		"colossus": {"name": "🗿 Punho do Colosso", "desc": "Golpe esmagador de área que joga unidades para longe."},
-		"medusa": {"name": "👁️ Olhar Petrificante", "desc": "Transforma unidades inimigas em pedra temporariamente."},
-		"phoenix": {"name": "🔥 Renascimento", "desc": "Ao morrer, renasce das cinzas com HP total."},
-		"scarab": {"name": "🪲 Escaravelho Devorador", "desc": "Destroi construções rapidamente; ignora armadura de esmagamento."},
-		"default": {"name": "Golpe Mítico", "desc": "Habilidade especial desta unidade mitológica."},
-	}
-	return powers.get(unit_kind, powers["default"])
 
 func _get_unidade_fala(unit_kind: String, role: String, pantheon_id: String) -> String:
 	var falas: Dictionary = {
