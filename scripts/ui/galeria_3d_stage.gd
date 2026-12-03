@@ -157,7 +157,7 @@ func _setup_ui_controls() -> void:
 	_info_label = Label.new()
 	_info_label.text = "Dist: %.1f | Az: %.0f° | El: %.0f°" % [_camera_distance, rad_to_deg(_camera_angle_y), rad_to_deg(_camera_angle_x)]
 	_info_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	_info_label.add_theme_color_override("font_color", Color(0.95, 0.95, 0.98, 0.8))
+	_info_label.add_theme_color_override("font_color", _theme_color("font_color"))
 	bottom_hbox.add_child(_info_label)
 
 func _setup_compass() -> void:
@@ -516,3 +516,10 @@ func _find_animation_player(node: Node) -> AnimationPlayer:
 		if found != null:
 			return found
 	return null
+
+	# ─── Helpers de theme ──────────────────────────────────────────────────────
+
+	func _theme_color(p_name: String, p_fallback: Color = Color(1, 1, 1)) -> Color:
+		if has_theme_color(p_name):
+			return get_theme_color(p_name)
+		return p_fallback

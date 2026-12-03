@@ -13,6 +13,8 @@ signal item_selected(unit_data: Dictionary, model_path: String)
 @onready var pantheon_catalog: PantheonCatalog = PantheonCatalog
 @onready var olympus_unit_catalog: OlympusUnitCatalog = OlympusUnitCatalog
 
+# ─── Gerador de thumbnails ───────────────────────────────────────────────────
+
 # ─── UI Nodes (criados dinamicamente) ────────────────────────────────────────
 var _vbox_root: VBoxContainer
 var _option_pantheon: OptionButton
@@ -20,7 +22,8 @@ var _option_god: OptionButton
 var _option_type: OptionButton
 var _option_era: OptionButton
 var _search_box: LineEdit
-var _item_list: OptionButton
+var _item_list: ItemList
+var _option_sort: OptionButton
 var _lbl_count: Label
 
 # ─── Estado ──────────────────────────────────────────────────────────────────
@@ -29,7 +32,11 @@ var _current_god: String = "zeus_major"
 var _current_type: String = "all"
 var _current_era: int = 1
 var _search_text: String = ""
+var _sort_by: String = "name"
+var _sort_reverse: bool = false
 var _available_items: Array[Dictionary] = []
+var _thumbnail_gen: Node = null
+var _thumbnail_pending: Dictionary = {}
 var _unit_type_options: Array[Dictionary] = [
 	{"id": "all", "label": "📋 Todos"},
 	{"id": "aldeao", "label": "👨‍🌾 Aldeões"},
@@ -50,6 +57,20 @@ func _ready() -> void:
 	_build_ui()
 	_populate_pantheons()
 	_on_pantheon_changed(0)
+	_setup_thumbnail_gen()
+
+func _setup_thumbnail_gen() -> void:
+	_thumbnail_gen = GaleriaThumbnailGenerator.new()
+	add_child(_thumbnail_gen)
+	if _thumbnail_gen.has_method("thumbnail_ready"):
+		_thumbnail_gen.thumbnail_ready.connect(_on_thumbnail_ready)
+
+func _on_thumbnail_ready(item_id: String, texture: Texture2D) -> void:
+	var idx: int = _thumbnail_pending.get(item_id, -1)
+	if idx >= 0 and _item_list.get_item_count() > idx:
+		_item_list.set_item_icon(idx, texture)
+	_thumbnail_pending.erase(item_id)
+	_setup_thumbnail_gen()
 
 func _build_ui() -> void:
 	_vbox_root = VBoxContainer.new()
@@ -59,7 +80,7 @@ func _build_ui() -> void:
 	
 	# Estilo do painel
 	var style_bg: StyleBoxFlat = StyleBoxFlat.new()
-	style_bg.bg_color = Color(0.1, 0.1, 0.15, 0.95)
+	style_bg.bg_color = _theme_color("panel_bg_color")
 	style_bg.corner_radius_top_left = 8
 	style_bg.corner_radius_top_right = 8
 	style_bg.corner_radius_bottom_left = 8
@@ -72,14 +93,14 @@ func _build_ui() -> void:
 	
 	var lbl_title: Label = Label.new()
 	lbl_title.text = "🔍 FILTROS DA GALERIA"
-	lbl_title.add_theme_color_override("font_color", Color("#d4af37"))
+	lbl_title.add_theme_color_override("font_color", _theme_color("accent_color"))
 	lbl_title.add_theme_font_size_override("font_size", 16)
 	title_hbox.add_child(lbl_title)
 	
 	# Contador
 	_lbl_count = Label.new()
 	_lbl_count.text = "0 itens"
-	_lbl_count.add_theme_color_override("font_color", Color("#94a3b8"))
+	_lbl_count.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 	_lbl_count.add_theme_font_size_override("font_size", 12)
 	_lbl_count.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_lbl_count.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -133,6 +154,21 @@ func _build_ui() -> void:
 	_option_era.item_selected.connect(_on_era_changed)
 	_update_era_visibility()
 	
+	# Ordenação
+	_add_filter_label(filter_grid, "ORDENAR")
+	_option_sort = _create_option_button()
+	var sort_options: Array[Dictionary] = [
+		{"id": "name", "label": "📛 Nome"},
+		{"id": "era", "label": "🏛️ Era"},
+		{"id": "cost", "label": "💰 Custo"},
+		{"id": "power", "label": "⚔️ Poder"},
+	]
+	for opt in sort_options:
+		_option_sort.add_item(opt["label"])
+	_option_sort.selected = 0
+	filter_grid.add_child(_option_sort)
+	_option_sort.item_selected.connect(_on_sort_changed)
+	
 	# Busca
 	_add_filter_label(filter_grid, "BUSCA")
 	var search_hbox: HBoxContainer = HBoxContainer.new()
@@ -152,22 +188,37 @@ func _build_ui() -> void:
 	search_hbox.add_child(btn_clear)
 	
 	# Separador
-	var sep2: HSeparator = HSeparator.new()
-	_vbox_root.add_child(sep2)
-	
-	# Lista de itens
+		var sep2: HSeparator = HSeparator.new()
+		_vbox_root.add_child(sep2)
+		
+		# Presets de filtro rápido
+		var preset_hbox: HBoxContainer = HBoxContainer.new()
+		preset_hbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var preset_data: Array[Dictionary] = [
+			{"id": "aldeoes", "label": "👨‍🌾 Aldeões", "type": "aldeao"},
+			{"id": "t5", "label": "⚡ T5 (Divinos)", "type": "divine"},
+			{"id": "miticas", "label": "🏛️ Míticas", "type": "mythic"},
+		]
+		for preset in preset_data:
+			var btn: Button = Button.new()
+			btn.text = preset["label"]
+			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			btn.pressed.connect(bind(self._apply_preset, preset))
+			preset_hbox.add_child(btn)
+		_vbox_root.add_child(preset_hbox)
+		
+		# Lista de itens
 	var lbl_items: Label = Label.new()
 	lbl_items.text = "UNIDADES DISPONÍVEIS"
-	lbl_items.add_theme_color_override("font_color", Color("#d4af37"))
+	lbl_items.add_theme_color_override("font_color", _theme_color("accent_color"))
 	lbl_items.add_theme_font_size_override("font_size", 14)
 	_vbox_root.add_child(lbl_items)
 	
-	_item_list = OptionButton.new()
+	_item_list = ItemList.new()
 	_item_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_item_list.custom_minimum_size = Vector2(0, 40)
+	_item_list.custom_minimum_size = Vector2(0, 300)
 	_item_list.add_theme_font_size_override("font_size", 13)
-	_item_list.item_selected.connect(_on_item_selected)
-	_item_list.get_popup().index_pressed.connect(_on_item_selected)
+	_item_list.item_activated.connect(_on_item_selected)
 	_vbox_root.add_child(_item_list)
 
 func _create_option_button() -> OptionButton:
@@ -180,7 +231,7 @@ func _create_option_button() -> OptionButton:
 func _add_filter_label(parent: GridContainer, text: String) -> void:
 	var lbl: Label = Label.new()
 	lbl.text = text
-	lbl.add_theme_color_override("font_color", Color("#d4af37"))
+	lbl.add_theme_color_override("font_color", _theme_color("accent_color"))
 	lbl.add_theme_font_size_override("font_size", 12)
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	parent.add_child(lbl)
@@ -319,7 +370,11 @@ func _get_god_display(god_id: String) -> String:
 
 func _rebuild_item_list() -> void:
 	_item_list.clear()
+	_thumbnail_pending.clear()
 	_available_items = _fetch_filtered_items()
+	
+	# Ordenar
+	_sort_available_items()
 	
 	if _available_items.is_empty():
 		_item_list.add_item("Nenhuma unidade encontrada")
@@ -330,11 +385,23 @@ func _rebuild_item_list() -> void:
 	_item_list.disabled = false
 	_lbl_count.text = "%d itens" % _available_items.size()
 	
-	for item in _available_items:
-		var display: String = _format_item_display(item)
-		_item_list.add_item(display)
+	var placeholder: Texture2D = get_theme_icon("placeholder", "EditorIcons")
 	
-	_item_list.selected = 0
+	for i in range(_available_items.size()):
+		var item: Dictionary = _available_items[i]
+		var display: String = _format_item_display(item)
+		var item_id: String = String(item.unit_data.get("id", "unknown_%d" % i))
+		_item_list.add_item(display, placeholder)
+		_thumbnail_pending[item_id] = i
+		
+		# Solicitar thumbnail se não estiver em cache
+		if _thumbnail_gen != null and _thumbnail_gen.has_method("has_thumbnail"):
+			if not _thumbnail_gen.has_thumbnail(item_id):
+				var model_path: String = item.model_path
+				if not model_path.empty() and _thumbnail_gen.has_method("generate_thumbnail"):
+					_thumbnail_gen.generate_thumbnail(item_id, model_path)
+	
+	_item_list.select(0)
 	_on_item_selected(0)
 
 func _fetch_filtered_items() -> Array[Dictionary]:
@@ -354,6 +421,42 @@ func _fetch_filtered_items() -> Array[Dictionary]:
 			})
 	
 	return result
+
+func _sort_available_items() -> void:
+	var cost_keys: Array[String] = ["food", "wood", "gold", "favor"]
+	
+	_available_items.sort_custom(func(a: Dictionary, b: Dictionary) -> int:
+		var va: Variant
+		var vb: Variant
+		
+		match _sort_by:
+			"name":
+				va = String(a.unit_data.get("display_name", a.unit_data.get("id", ""))).to_lower()
+				vb = String(b.unit_data.get("display_name", b.unit_data.get("id", ""))).to_lower()
+			"era":
+				va = int(a.unit_data.get("age", 1))
+				vb = int(b.unit_data.get("age", 1))
+			"cost":
+				var ca: Dictionary = a.unit_data.get("cost", {})
+				var cb: Dictionary = b.unit_data.get("cost", {})
+				va = ca.get("food", 0) + ca.get("wood", 0) + ca.get("gold", 0) + ca.get("favor", 0)
+				vb = cb.get("food", 0) + cb.get("wood", 0) + cb.get("gold", 0) + cb.get("favor", 0)
+			"power":
+				var pa: Dictionary = a.unit_data.get("combat", {})
+				var pb: Dictionary = b.unit_data.get("combat", {})
+				va = pa.get("hp", 0) + pa.get("attack", 0)
+				vb = pb.get("hp", 0) + pb.get("attack", 0)
+			_:
+				va = String(a.unit_data.get("display_name", a.unit_data.get("id", ""))).to_lower()
+				vb = String(b.unit_data.get("display_name", b.unit_data.get("id", ""))).to_lower()
+		
+		var cmp: int = 0
+		if va > vb:
+			cmp = 1
+		elif va < vb:
+			cmp = -1
+		
+		return cmp * (if _sort_reverse then -1 else 1)
 
 func _matches_filters(unit: Dictionary) -> bool:
 	var category: String = unit.get("category", "")
@@ -387,14 +490,27 @@ func _matches_filters(unit: Dictionary) -> bool:
 		if not type_match:
 			return false
 	
-	# Filtro de era (aplica quando selecionado "Construções")
-	if _current_type == "building":
-		if age != _current_era:
-			return false
-	
-	# Filtro de busca
-	if _search_text != "" and not name.contains(_search_text):
+	# Filtro de era (aplica a todos os tipos, não apenas construções)
+	if age != _current_era:
 		return false
+	
+	# Filtro de busca por nome, role, categoria e tags
+	if _search_text != "":
+		var search_lower: String = _search_text.to_lower()
+		var role_lower: String = role.to_lower()
+		var category_lower: String = category.to_lower()
+		
+		var matches: bool = name.contains(search_lower) or role_lower.contains(search_lower) or category_lower.contains(search_lower)
+		
+		if not matches:
+			var tags: Array = unit.get("tags", [])
+			for tag in tags:
+				if String(tag).to_lower().contains(search_lower):
+					matches = true
+					break
+		
+		if not matches:
+			return false
 	
 	return true
 
@@ -465,6 +581,24 @@ func _on_item_selected(index: int) -> void:
 	var item: Dictionary = _available_items[index]
 	item_selected.emit(item.unit_data, item.model_path)
 
+func _on_sort_changed(index: int) -> void:
+	var sort_options: Array[String] = ["name", "era", "cost", "power"]
+	if index >= 0 and index < sort_options.size():
+		_sort_by = sort_options[index]
+		_rebuild_item_list()
+		_emit_filters_changed()
+
+func _apply_preset(preset: Dictionary) -> void:
+	if preset.has("type"):
+		_current_type = preset["type"]
+		# Atualizar OptionButton de tipo
+		for i in range(_unit_type_options.size()):
+			if _unit_type_options[i]["id"] == _current_type:
+				_option_type.selected = i
+				break
+		_rebuild_item_list()
+		_emit_filters_changed()
+
 # ─── Sinais ──────────────────────────────────────────────────────────────────
 
 func _emit_filters_changed() -> void:
@@ -473,7 +607,9 @@ func _emit_filters_changed() -> void:
 		"god": _current_god,
 		"type": _current_type,
 		"era": _current_era,
-		"search": _search_text
+		"search": _search_text,
+		"sort_by": _sort_by,
+		"sort_reverse": _sort_reverse
 	}
 	filters_changed.emit(filters)
 
@@ -527,3 +663,11 @@ func set_filters(filters: Dictionary) -> void:
 		_sort_reverse = filters["sort_reverse"]
 
 	_rebuild_item_list()
+	}
+
+	# ─── Helpers de theme ──────────────────────────────────────────────────────
+
+	func _theme_color(p_name: String, p_fallback: Color = Color(1, 1, 1)) -> Color:
+		if has_theme_color(p_name):
+			return get_theme_color(p_name)
+		return p_fallback

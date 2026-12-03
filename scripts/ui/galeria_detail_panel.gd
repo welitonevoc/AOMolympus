@@ -22,15 +22,12 @@ var _current_model_name: String = ""
 var _model_stats: Dictionary = {}
 var _anim_buttons: Array[Button] = []
 
-# ─── Cores temáticas ─────────────────────────────────────────────────────────
-const COLOR_GOLD := Color("#d4af37")
-const COLOR_TEXT := Color("#f1f5f9")
-const COLOR_SUBTEXT := Color("#94a3b8")
-const COLOR_PANEL_BG := Color(0.10, 0.10, 0.15, 0.95)
-const COLOR_ACCENT := Color("#2563eb")
-const COLOR_WARN := Color("#f59e0b")
-const COLOR_DANGER := Color("#ef4444")
-const COLOR_GOOD := Color("#22c55e")
+# ─── Helpers de theme ────────────────────────────────────────────────────────
+
+func _theme_color(p_name: String, p_fallback: Color = Color(1, 1, 1)) -> Color:
+	if has_theme_color(p_name):
+		return get_theme_color(p_name)
+	return p_fallback
 
 # ─── Inicialização ───────────────────────────────────────────────────────────
 
@@ -159,7 +156,7 @@ func _show_placeholder() -> void:
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	lbl.custom_minimum_size = Vector2(0, 200)
-	lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+	lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 	vbox_main.add_child(lbl)
 
 # ─── Seções Individuais ──────────────────────────────────────────────────────
@@ -171,19 +168,19 @@ func _add_section_header(parent: VBoxContainer, title: String) -> void:
 	var line_left: Control = Control.new()
 	line_left.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line_left.custom_minimum_size = Vector2(0, 2)
-	line_left.add_theme_stylebox_override("bg", _make_color_stylebox(COLOR_GOLD))
+	line_left.add_theme_stylebox_override("bg", _make_color_stylebox(_theme_color("accent_color")))
 	hbox.add_child(line_left)
 	
 	var lbl: Label = Label.new()
 	lbl.text = title
-	lbl.add_theme_color_override("font_color", COLOR_GOLD)
+	lbl.add_theme_color_override("font_color", _theme_color("accent_color"))
 	lbl.add_theme_font_size_override("font_size", 14)
 	hbox.add_child(lbl)
 	
 	var line_right: Control = Control.new()
 	line_right.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	line_right.custom_minimum_size = Vector2(0, 2)
-	line_right.add_theme_stylebox_override("bg", _make_color_stylebox(COLOR_GOLD))
+	line_right.add_theme_stylebox_override("bg", _make_color_stylebox(_theme_color("accent_color")))
 	hbox.add_child(line_right)
 
 func _make_color_stylebox(color: Color) -> StyleBoxFlat:
@@ -272,7 +269,7 @@ func _add_armor_cell(parent: GridContainer, label: String, value: float) -> void
 	var lbl: Label = Label.new()
 	lbl.text = label
 	lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+	lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 	lbl.add_theme_font_size_override("font_size", 11)
 	vbox.add_child(lbl)
 	
@@ -283,11 +280,11 @@ func _add_armor_cell(parent: GridContainer, label: String, value: float) -> void
 	
 	# Colorir por valor
 	if value >= 70:
-		val.add_theme_color_override("font_color", COLOR_DANGER)
+		val.add_theme_color_override("font_color", _theme_color("error_color"))
 	elif value >= 40:
-		val.add_theme_color_override("font_color", COLOR_WARN)
+		val.add_theme_color_override("font_color", _theme_color("warning_color"))
 	else:
-		val.add_theme_color_override("font_color", COLOR_GOOD)
+		val.add_theme_color_override("font_color", _theme_color("success_color"))
 	vbox.add_child(val)
 
 func _add_triangle_section(parent: VBoxContainer) -> void:
@@ -326,19 +323,19 @@ func _add_triangle_section(parent: VBoxContainer) -> void:
 	hbox.add_child(vbox_counter)
 	var lbl_c: Label = Label.new()
 	lbl_c.text = "✅ CONTA (forte contra)"
-	lbl_c.add_theme_color_override("font_color", COLOR_GOOD)
+	lbl_c.add_theme_color_override("font_color", _theme_color("success_color"))
 	lbl_c.add_theme_font_size_override("font_size", 12)
 	vbox_counter.add_child(lbl_c)
 	if counters.size() > 0:
 		for c in counters:
 			var c_lbl: Label = Label.new()
 			c_lbl.text = "  • %s" % _get_class_display(c)
-			c_lbl.add_theme_color_override("font_color", COLOR_GOOD)
+			c_lbl.add_theme_color_override("font_color", _theme_color("success_color"))
 			vbox_counter.add_child(c_lbl)
 	else:
 		var c_lbl: Label = Label.new()
 		c_lbl.text = "  — Nenhum contador específico"
-		c_lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+		c_lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 		vbox_counter.add_child(c_lbl)
 	
 	# Vulnerável
@@ -346,25 +343,25 @@ func _add_triangle_section(parent: VBoxContainer) -> void:
 	hbox.add_child(vbox_vuln)
 	var lbl_v: Label = Label.new()
 	lbl_v.text = "⚠️ VULNERÁVEL (fraco contra)"
-	lbl_v.add_theme_color_override("font_color", COLOR_DANGER)
+	lbl_v.add_theme_color_override("font_color", _theme_color("error_color"))
 	lbl_v.add_theme_font_size_override("font_size", 12)
 	vbox_vuln.add_child(lbl_v)
 	if vulnerable.size() > 0:
 		for v in vulnerable:
 			var v_lbl: Label = Label.new()
 			v_lbl.text = "  • %s" % _get_class_display(v)
-			v_lbl.add_theme_color_override("font_color", COLOR_DANGER)
+			v_lbl.add_theme_color_override("font_color", _theme_color("error_color"))
 			vbox_vuln.add_child(v_lbl)
 	else:
 		var v_lbl: Label = Label.new()
 		v_lbl.text = "  — Nenhuma fraqueza específica"
-		v_lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+		v_lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 		vbox_vuln.add_child(v_lbl)
 	
 	# Classe atual
 	var class_lbl: Label = Label.new()
 	class_lbl.text = "Classe: %s" % _get_class_display(combat_class)
-	class_lbl.add_theme_color_override("font_color", COLOR_GOLD)
+	class_lbl.add_theme_color_override("font_color", _theme_color("accent_color"))
 	class_lbl.add_theme_font_size_override("font_size", 13)
 	parent.add_child(class_lbl)
 
@@ -397,7 +394,7 @@ func _add_cost_cell(parent: GridContainer, icon: String, label: String, value: f
 	
 	var lbl: Label = Label.new()
 	lbl.text = label
-	lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+	lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 	lbl.add_theme_font_size_override("font_size", 11)
 	hbox.add_child(lbl)
 	
@@ -405,7 +402,7 @@ func _add_cost_cell(parent: GridContainer, icon: String, label: String, value: f
 	val.text = "%d" % value
 	val.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	val.add_theme_font_size_override("font_size", 18)
-	val.add_theme_color_override("font_color", COLOR_GOLD)
+	val.add_theme_color_override("font_color", _theme_color("accent_color"))
 	vbox.add_child(val)
 
 func _add_model_tech_section(parent: VBoxContainer) -> void:
@@ -429,7 +426,7 @@ func _add_animations_section(parent: VBoxContainer) -> void:
 	if animations.size() == 0:
 		var lbl: Label = Label.new()
 		lbl.text = "Nenhuma animação disponível"
-		lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+		lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 		parent.add_child(lbl)
 		return
 	
@@ -489,20 +486,20 @@ func _add_power_section(parent: VBoxContainer) -> void:
 	
 	var name_lbl: Label = Label.new()
 	name_lbl.text = power_name
-	name_lbl.add_theme_color_override("font_color", COLOR_GOLD)
+	name_lbl.add_theme_color_override("font_color", _theme_color("accent_color"))
 	name_lbl.add_theme_font_size_override("font_size", 16)
 	vbox.add_child(name_lbl)
 	
 	var desc_lbl: Label = Label.new()
 	desc_lbl.text = power_desc
-	desc_lbl.add_theme_color_override("font_color", COLOR_TEXT)
+	desc_lbl.add_theme_color_override("font_color", _theme_color("font_color"))
 	desc_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	vbox.add_child(desc_lbl)
 	
 	if power_cost > 0:
 		var cost_lbl: Label = Label.new()
 		cost_lbl.text = "Custo: %d Favor | Cooldown: %.0fs" % [power_cost, power_cd]
-		cost_lbl.add_theme_color_override("font_color", COLOR_WARN)
+		cost_lbl.add_theme_color_override("font_color", _theme_color("warning_color"))
 		vbox.add_child(cost_lbl)
 
 func _add_voice_section(parent: VBoxContainer) -> void:
@@ -520,7 +517,7 @@ func _add_voice_section(parent: VBoxContainer) -> void:
 	
 	var lbl: Label = Label.new()
 	lbl.text = "“%s”" % voice_text
-	lbl.add_theme_color_override("font_color", COLOR_TEXT)
+	lbl.add_theme_color_override("font_color", _theme_color("font_color"))
 	lbl.add_theme_font_size_override("font_size", 14)
 	lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -547,7 +544,7 @@ func _add_export_section(parent: VBoxContainer) -> void:
 	
 	var lbl: Label = Label.new()
 	lbl.text = "Exporta para res://models/units/ para uso no jogo"
-	lbl.add_theme_color_override("font_color", COLOR_SUBTEXT)
+	lbl.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 	lbl.add_theme_font_size_override("font_size", 11)
 	lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	hbox.add_child(lbl)
@@ -574,14 +571,14 @@ func _clear_anim_buttons() -> void:
 func _add_kv_row(grid: GridContainer, key: String, value: String) -> void:
 	var k: Label = Label.new()
 	k.text = key
-	k.add_theme_color_override("font_color", COLOR_SUBTEXT)
+	k.add_theme_color_override("font_color", _theme_color("font_disabled_color"))
 	k.add_theme_font_size_override("font_size", 12)
 	k.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	grid.add_child(k)
 	
 	var v: Label = Label.new()
 	v.text = value
-	v.add_theme_color_override("font_color", COLOR_TEXT)
+	v.add_theme_color_override("font_color", _theme_color("font_color"))
 	v.add_theme_font_size_override("font_size", 12)
 	v.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 	grid.add_child(v)
