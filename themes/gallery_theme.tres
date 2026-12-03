@@ -1,0 +1,278 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://gallery_theme"]
+
+[sub_resource type="Font" uid="uid://gallery_font"]
+data = {
+"font_data": "res://fonts/Manrope-Regular.ttf",
+"size": 14,
+"antialiased": true,
+"multichannel_signed_distance_field": true,
+"msdf_pixel_range": 8,
+"outline_size": 0,
+"fixed_size": 0,
+"keep_rounding_remainders": true,
+"force_autohinter": false,
+"hinting": 1
+}
+
+[sub_resource type="StyleBoxFlat" uid="uid://panel_bg"]
+bg_color = Color(0.08, 0.08, 0.12, 0.95)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.2, 0.18, 0.25, 0.5)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.4)
+shadow_offset = Vector2(0, 2)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" uid="uid://panel_header"]
+bg_color = Color(0.12, 0.1, 0.16, 1)
+border_width_bottom = 2
+border_color = Color(0.83, 0.69, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+
+[sub_resource type="StyleBoxFlat" uid="uid://button_primary"]
+bg_color = Color(0.15, 0.15, 0.2, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.83, 0.69, 0.22, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.3)
+shadow_offset = Vector2(0, 1)
+shadow_size = 4
+content_margin_top = 8
+content_margin_bottom = 8
+content_margin_left = 12
+content_margin_right = 12
+
+[sub_resource type="StyleBoxFlat" uid="uid://button_primary_hover"]
+bg_color = Color(0.2, 0.18, 0.25, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.9, 0.75, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_enabled = true
+shadow_color = Color(0.83, 0.69, 0.22, 0.4)
+shadow_offset = Vector2(0, 2)
+shadow_size = 6
+content_margin_top = 8
+content_margin_bottom = 8
+content_margin_left = 12
+content_margin_right = 12
+
+[sub_resource type="StyleBoxFlat" uid="uid://button_secondary"]
+bg_color = Color(0.1, 0.1, 0.14, 1)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.3, 0.28, 0.35, 0.8)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+content_margin_top = 6
+content_margin_bottom = 6
+content_margin_left = 10
+content_margin_right = 10
+
+[sub_resource type="StyleBoxFlat" uid="uid://slider_groove"]
+bg_color = Color(0.12, 0.12, 0.18, 1)
+border_width_bottom = 0
+border_width_top = 0
+border_width_left = 0
+border_width_right = 0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+content_margin_top = 4
+content_margin_bottom = 4
+
+[sub_resource type="StyleBoxFlat" uid="uid://slider_groove_filled"]
+bg_color = Color(0.83, 0.69, 0.22, 1)
+border_width_bottom = 0
+border_width_top = 0
+border_width_left = 0
+border_width_right = 0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+content_margin_top = 4
+content_margin_bottom = 4
+
+[sub_resource type="StyleBoxFlat" uid="uid://slider_grabber"]
+bg_color = Color(0.95, 0.85, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.83, 0.69, 0.22, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_enabled = true
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 2)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" uid="uid://scroll_bg"]
+bg_color = Color(0.05, 0.05, 0.08, 0.5)
+border_width_bottom = 0
+border_width_top = 0
+border_width_left = 0
+border_width_right = 0
+
+[sub_resource type="StyleBoxFlat" uid="uid://scroll_grabber"]
+bg_color = Color(0.4, 0.35, 0.45, 0.8)
+border_width_bottom = 0
+border_width_top = 0
+border_width_left = 0
+border_width_right = 0
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" uid="uid://separator_gold"]
+bg_color = Color(0.83, 0.69, 0.22, 1)
+border_width_bottom = 0
+border_width_top = 0
+border_width_left = 0
+border_width_right = 0
+content_margin_top = 1
+content_margin_bottom = 1
+
+[resource]
+name = "GalleryTheme"
+# Font
+theme_fonts = {
+"font": SubResource("uid://gallery_font"),
+"font_size": 14,
+"font_outline_size": 0,
+"font_outline_color": Color(0, 0, 0, 1)
+}
+
+# Colors
+theme_colors = {
+"font_color": Color(0.95, 0.95, 0.98, 1),
+"font_disabled_color": Color(0.5, 0.45, 0.55, 0.6),
+"font_hover_color": Color(0.98, 0.92, 0.6, 1),
+"font_focus_color": Color(0.95, 0.95, 0.98, 1),
+"font_outline_color": Color(0, 0, 0, 1),
+"menu_bg_color": Color(0.08, 0.08, 0.12, 1),
+"panel_bg_color": Color(0.08, 0.08, 0.12, 0.95),
+"panel_border_color": Color(0.2, 0.18, 0.25, 0.5),
+"button_font_color": Color(0.95, 0.95, 0.98, 1),
+"button_font_hover_color": Color(1, 0.95, 0.5, 1),
+"button_font_pressed_color": Color(1, 0.9, 0.3, 1),
+"button_font_disabled_color": Color(0.4, 0.35, 0.45, 0.6),
+"slider_grabber_color": Color(0.95, 0.85, 0.3, 1),
+"slider_groove_color": Color(0.12, 0.12, 0.18, 1),
+"slider_filled_color": Color(0.83, 0.69, 0.22, 1),
+"scroll_grabber_color": Color(0.4, 0.35, 0.45, 0.8),
+"scroll_groove_color": Color(0.05, 0.05, 0.08, 0.5),
+"separator_color": Color(0.83, 0.69, 0.22, 0.3),
+"focus_color": Color(0.83, 0.69, 0.22, 0.5),
+"guide_color": Color(0.2, 0.18, 0.25, 0.3),
+"accent_color": Color(0.83, 0.69, 0.22, 1),
+"warning_color": Color(0.96, 0.62, 0.07, 1),
+"error_color": Color(0.94, 0.27, 0.27, 1),
+"success_color": Color(0.34, 0.77, 0.36, 1)
+}
+
+# Constants
+theme_constants = {
+Button: {
+"h_separation": 8,
+"icon_text_spacing": 6,
+"outline_size": 0
+},
+Slider: {
+"grabber_area": 20,
+"slider_min_grabber_thickness": 16,
+"grabber_offset": 0
+},
+ScrollBar: {
+"min_size": 12,
+"scroll_deadzone": 2,
+"scroll_area_width": 10
+},
+ScrollContainer: {
+"scroll_deadzone": 2
+},
+PanelContainer: {
+"offset_top": 0,
+"offset_bottom": 0,
+"offset_left": 0,
+"offset_right": 0
+},
+OptionButton: {
+"icon_max_width": 24
+},
+LineEdit: {
+"min_width": 120,
+"min_height": 32,
+"clear_button_margin": 4,
+"placeholder_alpha": 0.4
+},
+HSlider: {
+"height": 20
+},
+VSlider: {
+"width": 20
+}
+}
+
+# Styles
+theme_styles = {
+"PanelContainer": SubResource("uid://panel_bg"),
+"PanelContainer/panel": SubResource("uid://panel_bg"),
+"PanelContainer/panel_header": SubResource("uid://panel_header"),
+"Button": SubResource("uid://button_primary"),
+"Button/flat": SubResource("uid://button_secondary"),
+"Button/toggle": SubResource("uid://button_primary"),
+"Button/pressed": SubResource("uid://button_primary_hover"),
+"Button/hover": SubResource("uid://button_primary_hover"),
+"Button/disabled": SubResource("uid://button_secondary"),
+"Slider": SubResource("uid://slider_groove"),
+"Slider/groove": SubResource("uid://slider_groove"),
+"Slider/groove_filled": SubResource("uid://slider_groove_filled"),
+"Slider/grabber": SubResource("uid://slider_grabber"),
+"Slider/grabber_highlight": SubResource("uid://slider_grabber"),
+"ScrollBar": SubResource("uid://scroll_bg"),
+"ScrollBar/groove": SubResource("uid://scroll_bg"),
+"ScrollBar/grabber": SubResource("uid://scroll_grabber"),
+"ScrollBar/grabber_highlight": SubResource("uid://scroll_grabber"),
+"ScrollContainer": SubResource("uid://scroll_bg"),
+"HSeparator": SubResource("uid://separator_gold"),
+"VSeparator": SubResource("uid://separator_gold"),
+"TabContainer": SubResource("uid://panel_bg"),
+"TabBar": SubResource("uid://panel_bg"),
+"TabBar/tab": SubResource("uid://button_secondary"),
+"TabBar/tab_hovered": SubResource("uid://button_primary_hover"),
+"TabBar/tab_disabled": SubResource("uid://button_secondary"),
+"OptionButton": SubResource("uid://button_secondary"),
+"OptionButton/button": SubResource("uid://button_secondary"),
+"LineEdit": SubResource("uid://button_secondary"),
+"LineEdit/focus": SubResource("uid://panel_bg")
+}

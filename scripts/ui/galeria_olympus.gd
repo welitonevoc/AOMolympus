@@ -2,7 +2,9 @@ class_name GaleriaOlympus
 extends CanvasLayer
 
 ## ============================================================================
-## Galeria Olympus — Galeria 3D nativa (REFAATORADA - componentes modulares)
+## Galeria Olympus — Galeria 3D nativa (REFACTORADA - componentes modulares)
+## Fase 1&2: Theme responsivo, SubViewport adaptativo, controles de câmera,
+## bússola, gamepad, auto-orbit inteligente.
 ## ============================================================================
 
 signal gallery_closed
@@ -27,7 +29,7 @@ var _current_model_path: String = ""
 var _current_model_name: String = ""
 var _is_loading: bool = false
 
-# Cache do ModelLoader (objeto genérico, verifica métodos dinamicamente)
+# Cache do ModelLoader (objeto genérico, verifica métodos dinamicamentamente)
 var _model_loader: Object = null
 
 # ─── Helpers de acesso a métodos dinâmicos ───────────────────────────────────
@@ -55,6 +57,7 @@ func _get_model_loader() -> Object:
 # ─── Inicialização ───────────────────────────────────────────────────────────
 
 func _ready() -> void:
+	_apply_gallery_theme()
 	_model_loader = _get_model_loader()
 	_connect_signals()
 	if _btn_voltar != null:
@@ -83,6 +86,19 @@ func _ready() -> void:
 		_panel_sem_modelo.visible = false
 	if stage_3d != null:
 		stage_3d.call("set_camera_focus_mode", false)
+
+func _apply_gallery_theme() -> void:
+	var theme = load("res://themes/gallery_theme.tres")
+	if theme:
+		theme.apply(self)
+		for child in get_children():
+			_apply_theme_recursive(child, theme)
+
+func _apply_theme_recursive(node: Node, theme: Theme) -> void:
+	if node is CanvasItem:
+		node.theme = theme
+	for child in node.get_children():
+		_apply_theme_recursive(child, theme)
 
 func _connect_signals() -> void:
 	# FilterBar -> item_selected
