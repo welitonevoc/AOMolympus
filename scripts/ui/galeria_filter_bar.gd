@@ -520,3 +520,10 @@ func set_filters(filters: Dictionary) -> void:
 	if filters.has("search"):
 		_search_box.text = filters["search"]
 		_on_search_changed(filters["search"])
+
+	if filters.has("sort_by"):
+		_sort_by = filters["sort_by"]
+	if filters.has("sort_reverse"):
+		_sort_reverse = filters["sort_reverse"]
+
+	_rebuild_item_list()
