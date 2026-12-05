@@ -21,6 +21,7 @@ var _gold_lbl: Label
 var _favor_lbl: Label
 var _pop_lbl: Label
 var _age_lbl: Label
+var _age_roman_labels: Array[Label] = []
 var _match_time_lbl: Label
 var _match_elapsed_seconds: float = 0.0
 var _match_timer_accum: float = 0.0
@@ -129,6 +130,7 @@ func _ready() -> void:
 	_fog_system = get_node_or_null("../FogOfWarSystem") as Node3D
 	_power_system = get_node_or_null("../DivinePowerSystem") as Node3D
 
+	_build_classic_hud_frame()
 	_build_top_bar()
 	_build_divine_power_bar()
 	_build_campaign_objectives_panel()
@@ -216,6 +218,91 @@ func _process(delta: float) -> void:
 	if _hud_refresh_accum >= 0.35:
 		_hud_refresh_accum = 0.0
 		_refresh_power_buttons_state()
+
+
+var _classic_hud_frame: TextureRect = null
+var _classic_hud_top_frame: TextureRect = null
+
+func _build_classic_hud_frame() -> void:
+	const FRAME_PATH: String = "res://assets/ui/aom/hud_greek_frame.png"
+	var tex: Texture2D = null
+	if ResourceLoader.exists(FRAME_PATH):
+		tex = load(FRAME_PATH) as Texture2D
+	if tex == null:
+		var abs_path: String = ProjectSettings.globalize_path(FRAME_PATH)
+		if FileAccess.file_exists(abs_path):
+			var img: Image = Image.load_from_file(abs_path)
+			if img != null and not img.is_empty():
+				tex = ImageTexture.create_from_image(img)
+	if tex == null:
+		return
+
+	# 1. Faixa Superior (moldura dourada + 4 slots de poderes divinos)
+	var top_atlas := AtlasTexture.new()
+	top_atlas.atlas = tex
+	top_atlas.region = Rect2(0.0, 0.0, 1024.0, 64.0)
+	_classic_hud_top_frame = TextureRect.new()
+	_classic_hud_top_frame.name = "ClassicGreekTopFrame"
+	_classic_hud_top_frame.texture = top_atlas
+	_classic_hud_top_frame.anchor_left = 0.0
+	_classic_hud_top_frame.anchor_right = 1.0
+	_classic_hud_top_frame.anchor_top = 0.0
+	_classic_hud_top_frame.anchor_bottom = 0.0
+	_classic_hud_top_frame.offset_left = 0.0
+	_classic_hud_top_frame.offset_right = 0.0
+	_classic_hud_top_frame.offset_top = 0.0
+	_classic_hud_top_frame.offset_bottom = 86.0
+	_classic_hud_top_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_classic_hud_top_frame.stretch_mode = TextureRect.STRETCH_SCALE
+	_classic_hud_top_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_classic_hud_top_frame)
+
+	# 2. Faixa Inferior (recursos | comandos | colunas+retrato central | minimapa)
+	var bot_atlas := AtlasTexture.new()
+	bot_atlas.atlas = tex
+	bot_atlas.region = Rect2(0.0, 216.0, 1024.0, 168.0)
+	_classic_hud_frame = TextureRect.new()
+	_classic_hud_frame.name = "ClassicGreekBottomFrame"
+	_classic_hud_frame.texture = bot_atlas
+	_classic_hud_frame.anchor_left = 0.0
+	_classic_hud_frame.anchor_right = 1.0
+	_classic_hud_frame.anchor_top = 0.75
+	_classic_hud_frame.anchor_bottom = 1.0
+	_classic_hud_frame.offset_left = 0.0
+	_classic_hud_frame.offset_right = 0.0
+	_classic_hud_frame.offset_top = 0.0
+	_classic_hud_frame.offset_bottom = 0.0
+	_classic_hud_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_classic_hud_frame.stretch_mode = TextureRect.STRETCH_SCALE
+	_classic_hud_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(_classic_hud_frame)
+
+
+const DEBUG_HUD_SLOTS: bool = false
+
+const HUD_SLOTS: Dictionary = {
+	"resources": Rect2(0.0078, 0.1845, 0.0918, 0.7738),
+	"commands":  Rect2(0.1152, 0.1905, 0.2608, 0.7619),
+	"portrait":  Rect2(0.4141, 0.2381, 0.1484, 0.7024),
+	"info":      Rect2(0.5918, 0.1845, 0.1465, 0.7738),
+	"minimap":   Rect2(0.7510, 0.1845, 0.2305, 0.7440),
+	"enemies":   Rect2(0.3477, 0.0238, 0.2910, 0.1190),
+}
+
+func _attach_to_hud_slot(ctrl: Control, slot_name: String, pad: float = 0.0) -> void:
+	var r: Rect2 = HUD_SLOTS.get(slot_name, Rect2(0.0, 0.0, 1.0, 1.0))
+	ctrl.anchor_left = r.position.x
+	ctrl.anchor_top = r.position.y
+	ctrl.anchor_right = r.end.x
+	ctrl.anchor_bottom = r.end.y
+	ctrl.offset_left = pad
+	ctrl.offset_top = pad
+	ctrl.offset_right = -pad
+	ctrl.offset_bottom = -pad
+	if _classic_hud_frame != null:
+		_classic_hud_frame.add_child(ctrl)
+	else:
+		add_child(ctrl)
 
 
 func _build_top_bar() -> void:
@@ -529,7 +616,7 @@ func _make_menu_modal_btn(text: String, accent_color: Color) -> Button:
 
 
 func _build_imperial_resource_tablet() -> void:
-	# Container Principal Centralizado no Topo (Placa de Recursos + Sub-Barra: 2 Poderes | Relógio e Era | 2 Poderes)
+	# Container Principal Centralizado no Topo (Relógio e Era logo abaixo dos 4 Poderes Divinos)
 	var top_vbox := VBoxContainer.new()
 	top_vbox.name = "ImperialTopBarRoot"
 	top_vbox.anchor_left = 0.5
@@ -538,90 +625,75 @@ func _build_imperial_resource_tablet() -> void:
 	top_vbox.anchor_bottom = 0.0
 	top_vbox.offset_left = -275.0
 	top_vbox.offset_right = 275.0
-	top_vbox.offset_top = 4.0
+	top_vbox.offset_top = 86.0
 	top_vbox.grow_horizontal = Control.GROW_DIRECTION_BOTH
 	top_vbox.add_theme_constant_override("separation", 3)
 	top_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(top_vbox)
 
-	# 1. LINHA SUPERIOR: Placa Imperial de Recursos (Compacta, Centralizada, Estilo Templo Clássico)
-	var tablet_h := HBoxContainer.new()
-	tablet_h.alignment = BoxContainer.ALIGNMENT_CENTER
-	tablet_h.add_theme_constant_override("separation", 0)
-	tablet_h.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
-	top_vbox.add_child(tablet_h)
+	# 1. PRATELEIRA DE RECURSOS: filha direta da moldura inferior via HUD_SLOTS["resources"]
+	var res_col := VBoxContainer.new()
+	res_col.name = "ImperialResourcesColumn"
+	res_col.add_theme_constant_override("separation", 3)
+	_attach_to_hud_slot(res_col, "resources", 2.0)
 
-	# Asa Esquerda Dourada Escalada (ornamento estilo templo grego)
-	var wing_left := _make_tablet_wing(true)
-	tablet_h.add_child(wing_left)
+	var make_res_box := func(item_container: Control) -> PanelContainer:
+		var box := PanelContainer.new()
+		box.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		var sb_box := StyleBoxFlat.new()
+		sb_box.bg_color = Color(0.14, 0.11, 0.09, 0.72)
+		sb_box.border_color = Color(0.68, 0.53, 0.31, 0.65)
+		sb_box.set_border_width_all(1)
+		sb_box.set_corner_radius_all(3)
+		sb_box.content_margin_left = 6
+		sb_box.content_margin_right = 6
+		sb_box.content_margin_top = 1
+		sb_box.content_margin_bottom = 1
+		box.add_theme_stylebox_override("panel", sb_box)
+		box.add_child(item_container)
+		return box
 
-	# Painel Central Imperial — Pedra Grega & Bronze Envelhecido (Estilo AoM Clássico)
-	var central_panel := PanelContainer.new()
-	var sb_tablet := StyleBoxFlat.new()
-	sb_tablet.bg_color = Color(0.18, 0.14, 0.11, 0.96)
-	sb_tablet.border_color = Color(0.68, 0.53, 0.31, 1.0)
-	sb_tablet.border_width_top = 3
-	sb_tablet.border_width_bottom = 3
-	sb_tablet.border_width_left = 2
-	sb_tablet.border_width_right = 2
-	sb_tablet.set_corner_radius_all(4)
-	sb_tablet.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
-	sb_tablet.shadow_size = 6
-	sb_tablet.shadow_offset = Vector2(0.0, 3.0)
-	central_panel.add_theme_stylebox_override("panel", sb_tablet)
-	tablet_h.add_child(central_panel)
-
-	# Asa Direita Dourada Escalada (ornamento estilo templo grego)
-	var wing_right := _make_tablet_wing(false)
-	tablet_h.add_child(wing_right)
-
-	# Margem e conteúdo dos recursos
-	var margin := MarginContainer.new()
-	margin.add_theme_constant_override("margin_left", 12)
-	margin.add_theme_constant_override("margin_right", 12)
-	margin.add_theme_constant_override("margin_top", 3)
-	margin.add_theme_constant_override("margin_bottom", 3)
-	central_panel.add_child(margin)
-
-	var res_hbox := HBoxContainer.new()
-	res_hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	res_hbox.add_theme_constant_override("separation", 10)
-	margin.add_child(res_hbox)
+	# 1B. 4 SLOTS DE PODERES DIVINOS encaixados nos pixels exatos dos 4 nichos escuros da moldura superior
+	var powers_dock := HBoxContainer.new()
+	powers_dock.name = "ClassicDivinePowersDock"
+	powers_dock.anchor_left = 0.4258
+	powers_dock.anchor_right = 0.5801
+	powers_dock.anchor_top = 0.0
+	powers_dock.anchor_bottom = 0.0
+	powers_dock.offset_left = 0.0
+	powers_dock.offset_right = 0.0
+	powers_dock.offset_top = 29.0
+	powers_dock.offset_bottom = 83.0
+	powers_dock.add_theme_constant_override("separation", 10)
+	add_child(powers_dock)
+	_power_bar_row = powers_dock
 
 	# 1. Alimento (Carne HD)
 	var food_data := _make_imperial_resource_item("res://assets/ui/icons/resources/olympus_res_resource_food.png", "🥩", "1,420")
 	_food_lbl = food_data["label"]
-	res_hbox.add_child(food_data["container"])
-
-	res_hbox.add_child(_make_imperial_divider())
+	res_col.add_child(make_res_box.call(food_data["container"]))
 
 	# 2. Madeira (Feixe de Madeira HD)
 	var wood_data := _make_imperial_resource_item("res://assets/ui/icons/resources/olympus_res_resource_wood.png", "🪵", "2,150")
 	_wood_lbl = wood_data["label"]
-	res_hbox.add_child(wood_data["container"])
-
-	res_hbox.add_child(_make_imperial_divider())
+	res_col.add_child(make_res_box.call(wood_data["container"]))
 
 	# 3. Ouro (Pilha de Ouro HD)
 	var gold_data := _make_imperial_resource_item("res://assets/ui/icons/resources/olympus_res_resource_gold.png", "🪙", "1,880")
 	_gold_lbl = gold_data["label"]
-	res_hbox.add_child(gold_data["container"])
-
-	res_hbox.add_child(_make_imperial_divider())
+	res_col.add_child(make_res_box.call(gold_data["container"]))
 
 	# 4. Favor Divino (Escudo Grego HD)
 	var favor_data := _make_imperial_resource_item("res://assets/ui/icons/resources/olympus_res_resource_favor.png", "🛡️", "460")
 	_favor_lbl = favor_data["label"]
-	res_hbox.add_child(favor_data["container"])
-
-	res_hbox.add_child(_make_imperial_divider())
+	res_col.add_child(make_res_box.call(favor_data["container"]))
 
 	# 5. População (Guerreiros Espartanos HD)
 	var pop_data := _make_imperial_resource_item("res://assets/ui/icons/resources/olympus_res_resource_population.png", "👥", "85/120")
 	_pop_lbl = pop_data["label"]
-	res_hbox.add_child(pop_data["container"])
+	res_col.add_child(make_res_box.call(pop_data["container"]))
 
-	# 2. SEGUNDA LINHA: 2 Poderes na Esquerda | Relógio e Seletor de Era no Meio | 2 Poderes na Direita
+	# 2. LINHA SUPERIOR CENTRAL: 2 Poderes na Esquerda | Relógio e Seletor de Era no Meio | 2 Poderes na Direita
 	var sub_row := HBoxContainer.new()
 	sub_row.name = "ImperialSubRow"
 	sub_row.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -884,12 +956,15 @@ func _build_divine_power_bar() -> void:
 
 
 func _rebuild_divine_power_bar() -> void:
-	if _power_bar_left == null or _power_bar_right == null:
-		return
-	for child in _power_bar_left.get_children():
-		child.queue_free()
-	for child in _power_bar_right.get_children():
-		child.queue_free()
+	if _power_bar_row != null:
+		for child in _power_bar_row.get_children():
+			child.queue_free()
+	if _power_bar_left != null:
+		for child in _power_bar_left.get_children():
+			child.queue_free()
+	if _power_bar_right != null:
+		for child in _power_bar_right.get_children():
+			child.queue_free()
 	_power_buttons.clear()
 
 	var pids: Array[String] = DivinePowerCatalog.get_canonical_hud_powers(GameState.active_pantheon)
@@ -902,22 +977,42 @@ func _rebuild_divine_power_bar() -> void:
 		if spec.is_empty():
 			continue
 		var btn := _make_divine_power_button(pid, spec)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
 		_power_buttons[pid] = btn
-		if i < 2:
+		if _power_bar_row != null:
+			_power_bar_row.add_child(btn)
+		elif i < 2 and _power_bar_left != null:
 			_power_bar_left.add_child(btn)
-		else:
+		elif _power_bar_right != null:
 			_power_bar_right.add_child(btn)
 
 	_refresh_power_buttons_state()
 
 
+func _get_power_symbol(pid: String) -> String:
+	match pid.to_lower():
+		"bolt", "lightning": return "⚡"
+		"restoration", "heal": return "💚"
+		"bronze", "armor": return "🛡️"
+		"earthquake", "quake": return "🌋"
+		"meteor", "fire": return "☄️"
+		"prosperity", "gold": return "🪙"
+		"plenty": return "🌾"
+		"eclipse": return "🌑"
+		"frost": return "❄️"
+		"flamingweapons": return "🔥"
+		"titangate": return "🏛️"
+		_: return "✨"
+
+
 func _make_divine_power_button(pid: String, _spec: Dictionary) -> Button:
 	var btn := Button.new()
 	btn.name = "PowerBtn_" + pid
-	btn.custom_minimum_size = Vector2(74.0, 36.0)
+	btn.custom_minimum_size = Vector2.ZERO
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	btn.add_theme_font_size_override("font_size", 10)
+	btn.add_theme_font_size_override("font_size", 20)
 	btn.pressed.connect(func() -> void:
 		if _power_system != null:
 			_power_system.request_power(pid)
@@ -941,37 +1036,31 @@ func _refresh_power_buttons_state() -> void:
 		var can_afford: bool = GameState.can_afford({"favor": float(cost)})
 
 		var short_name: String = String(spec.get("short", pid))
+		var sym: String = _get_power_symbol(pid)
+		btn.tooltip_text = "%s (%d Favor)" % [short_name, cost]
 		var sb := StyleBoxFlat.new()
-		sb.set_corner_radius_all(7)
+		sb.set_corner_radius_all(4)
 		sb.border_blend = true
 		sb.anti_aliasing = true
 
 		if GameState.current_age < req_age:
-			btn.text = "%s\n[Era %d]" % [short_name, req_age]
+			btn.text = sym
 			btn.disabled = true
-			sb.bg_color = Color(0.04, 0.06, 0.10, 0.65)
-			sb.border_color = Color(0.28, 0.34, 0.44, 0.35)
+			sb.bg_color = Color(0.05, 0.05, 0.07, 0.45)
+			sb.border_color = Color(0.35, 0.32, 0.28, 0.35)
 			sb.set_border_width_all(1)
-			btn.add_theme_color_override("font_color", Color(0.55, 0.62, 0.72, 0.55))
-			btn.add_theme_color_override("font_disabled_color", Color(0.55, 0.62, 0.72, 0.55))
+			btn.add_theme_color_override("font_color", Color(0.65, 0.65, 0.65, 0.35))
+			btn.add_theme_color_override("font_disabled_color", Color(0.65, 0.65, 0.65, 0.35))
 		elif cd > 0.0:
-			btn.text = "%s\n%.0fs" % [short_name, cd]
+			btn.text = "%.0fs" % cd
 			btn.disabled = true
-			sb.bg_color = Color(0.03, 0.09, 0.17, 0.88)
+			sb.bg_color = Color(0.03, 0.09, 0.17, 0.78)
 			sb.border_color = Color(0.22, 0.74, 0.97, 0.75)
-			sb.border_width_left = 1
-			sb.border_width_right = 1
-			sb.border_width_top = 2
-			sb.border_width_bottom = 2
-			sb.shadow_color = Color(0.15, 0.65, 0.95, 0.25)
-			sb.shadow_size = 5
+			sb.set_border_width_all(1)
 			btn.add_theme_color_override("font_color", Color("#38bdf8"))
 			btn.add_theme_color_override("font_disabled_color", Color("#38bdf8"))
 		else:
-			var label_txt: String = "%s\n%dF" % [short_name, cost]
-			if casts > 0:
-				label_txt = "%s +%d\n%dF" % [short_name, casts, cost]
-			btn.text = label_txt
+			btn.text = sym
 			btn.disabled = not can_afford
 			btn.add_theme_color_override("font_disabled_color", Color(0.65, 0.65, 0.65, 0.55))
 
@@ -1043,65 +1132,81 @@ func _build_campaign_objectives_panel() -> void:
 
 
 func _build_minimap_dock() -> void:
-	# Container do Minimapa Tático em Losango (Diamond) no Canto Inferior Esquerdo
+	# Container do Minimapa Tático quadrado limpo (sem botões por cima) no canto inferior direito
 	var dock := Control.new()
 	dock.name = "MinimapTacticalDock"
-	dock.anchor_left = 0.0
-	dock.anchor_right = 0.0
-	dock.anchor_top = 1.0
-	dock.anchor_bottom = 1.0
-	dock.offset_left = 12.0
-	dock.offset_right = 236.0
-	dock.offset_top = -242.0
-	dock.offset_bottom = -12.0
+	dock.anchor_left = 0.751
+	dock.anchor_right = 0.990
+	dock.anchor_top = 0.70
+	dock.anchor_bottom = 0.988
+	dock.offset_left = 0.0
+	dock.offset_right = 0.0
+	dock.offset_top = 0.0
+	dock.offset_bottom = 0.0
+	dock.clip_contents = true
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(dock)
 
-	# 1. O Minimapa em Losango (Diamond) Isométrico com Frustum e Aro Dourado
+	# 1. O Minimapa Tático Quadrado limpo
 	_minimap = TacticalMinimap.new()
 	_minimap.name = "TacticalMinimap"
-	_minimap.custom_minimum_size = Vector2(210.0, 210.0)
-	_minimap.offset_left = 6.0
-	_minimap.offset_top = 0.0
+	_minimap.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_minimap.custom_minimum_size = Vector2.ZERO
+	_minimap.debug_draw_bounds = DEBUG_HUD_SLOTS
 	dock.add_child(_minimap)
 	if _world != null and _camera_rig != null:
 		_minimap.bind(_world, _camera_rig, _fog_system)
 
-	# 2. Quatro Botões Redondos Dourados Orbitais na Base do Losango (igual à imagem de referência)
-	# Par da Esquerda:
-	# Botão 1: Aldeão Ocioso
+	# 2. Barra superior de atalhos táticos (ao lado do ícone Ômega, canto superior esquerdo)
+	var top_shortcuts := HBoxContainer.new()
+	top_shortcuts.name = "ClassicTopShortcutsBar"
+	top_shortcuts.anchor_left = 0.0
+	top_shortcuts.anchor_right = 0.0
+	top_shortcuts.anchor_top = 0.0
+	top_shortcuts.anchor_bottom = 0.0
+	top_shortcuts.offset_left = 74.0
+	top_shortcuts.offset_top = 18.0
+	top_shortcuts.add_theme_constant_override("separation", 6)
+	add_child(top_shortcuts)
+
 	var idle_btn := _make_orbital_minimap_button("👨‍🌾", "Focar Aldeão Ocioso")
-	idle_btn.position = Vector2(10.0, 184.0)
 	idle_btn.pressed.connect(func() -> void:
 		if _world != null:
 			_world.focus_idle_villager()
 	)
-	dock.add_child(idle_btn)
+	top_shortcuts.add_child(idle_btn)
 
-	# Botão 2: Selecionar Todo o Exército
 	var army_btn := _make_orbital_minimap_button("⚔️", "Selecionar Todo o Exército")
-	army_btn.position = Vector2(48.0, 192.0)
 	army_btn.pressed.connect(func() -> void:
 		if _world != null:
 			_world.select_all_military()
 	)
-	dock.add_child(army_btn)
+	top_shortcuts.add_child(army_btn)
 
-	# Par da Direita:
-	# Botão 3: Centro Urbano / Base Principal
 	var base_btn := _make_orbital_minimap_button("🏛", "Focar Base / Centro Urbano")
-	base_btn.position = Vector2(142.0, 192.0)
 	base_btn.pressed.connect(func() -> void:
 		if _world != null:
 			_world.focus_town_center()
 	)
-	dock.add_child(base_btn)
+	top_shortcuts.add_child(base_btn)
 
-	# Botão 4: Códice Mitológico
+	# 3. Botão do Códice Mitológico posicionado no canto superior direito do painel de informações/descrição
+	var codex_holder := Control.new()
+	codex_holder.name = "ClassicCodexButtonHolder"
+	codex_holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_attach_to_hud_slot(codex_holder, "info", 4.0)
+
 	var codex_btn := _make_orbital_minimap_button("📖", "Códice Mitológico do Olimpo")
-	codex_btn.position = Vector2(180.0, 184.0)
+	codex_btn.anchor_left = 1.0
+	codex_btn.anchor_right = 1.0
+	codex_btn.anchor_top = 0.0
+	codex_btn.anchor_bottom = 0.0
+	codex_btn.offset_left = -32.0
+	codex_btn.offset_right = 0.0
+	codex_btn.offset_top = 2.0
+	codex_btn.offset_bottom = 34.0
 	codex_btn.pressed.connect(_on_codex_quick_inspect_pressed)
-	dock.add_child(codex_btn)
+	codex_holder.add_child(codex_btn)
 
 
 func _make_orbital_minimap_button(icon_text: String, tooltip: String) -> Button:
@@ -1145,102 +1250,98 @@ func _build_bottom_left_zone() -> void:
 
 
 func _build_unit_inspection_card() -> void:
-	# Painel Central Épico Imperial Moderno (Relicário da Unidade — Centro Inferior)
-	_unit_card_panel = PanelContainer.new()
-	_unit_card_panel.anchor_left = 0.5
-	_unit_card_panel.anchor_right = 0.5
-	_unit_card_panel.anchor_top = 1.0
-	_unit_card_panel.anchor_bottom = 1.0
-	_unit_card_panel.offset_left = -215.0
-	_unit_card_panel.offset_right = 215.0
-	_unit_card_panel.offset_top = -170.0
-	_unit_card_panel.offset_bottom = -14.0
-	_unit_card_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.11, 0.93), 12, Color(0.90, 0.76, 0.32, 0.85), true))
-	add_child(_unit_card_panel)
+	# Barra horizontal superior (acima das colunas centrais) filha direta da moldura inferior
+	var enemies_bar := HBoxContainer.new()
+	enemies_bar.name = "ClassicEnemiesBar"
+	enemies_bar.alignment = BoxContainer.ALIGNMENT_CENTER
+	enemies_bar.add_theme_constant_override("separation", 10)
+	enemies_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_attach_to_hud_slot(enemies_bar, "enemies", 0.0)
 
-	var outer_vbox := VBoxContainer.new()
-	outer_vbox.add_theme_constant_override("separation", 0)
-	_unit_card_panel.add_child(outer_vbox)
+	for enemy_icon in ["⚔️ Inimigo", "🛡️ IA", "🏛️ Base"]:
+		var badge := Label.new()
+		badge.text = enemy_icon
+		badge.add_theme_font_size_override("font_size", 11)
+		badge.add_theme_color_override("font_color", Color("#f8d7da"))
+		badge.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
+		badge.add_theme_constant_override("outline_size", 2)
+		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		enemies_bar.add_child(badge)
 
-	# Faixa luminosa dourada superior (accent bar imperial)
-	var top_accent := ColorRect.new()
-	top_accent.custom_minimum_size = Vector2(0.0, 2.0)
-	top_accent.color = Color(0.98, 0.86, 0.44, 0.90)
-	outer_vbox.add_child(top_accent)
-
-	var margin := MarginContainer.new()
-	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_theme_constant_override("margin_left", 12)
-	margin.add_theme_constant_override("margin_right", 12)
-	margin.add_theme_constant_override("margin_top", 10)
-	margin.add_theme_constant_override("margin_bottom", 10)
-	outer_vbox.add_child(margin)
-
-	var main_hbox := HBoxContainer.new()
-	main_hbox.add_theme_constant_override("separation", 12)
-	margin.add_child(main_hbox)
-
-	# Retrato estilo Relicário Dourado com profundidade e brilho
+	# 1. RETRATO/FOTO CENTRAL filho direto da moldura inferior via HUD_SLOTS["portrait"]
 	var portrait_box := PanelContainer.new()
-	portrait_box.custom_minimum_size = Vector2(84.0, 108.0)
-	var portrait_style := StyleBoxFlat.new()
-	portrait_style.bg_color = Color(0.06, 0.11, 0.21, 0.96)
-	portrait_style.border_color = Color("#e8c456")
-	portrait_style.border_width_left = 2
-	portrait_style.border_width_right = 2
-	portrait_style.border_width_top = 2
-	portrait_style.border_width_bottom = 3
-	portrait_style.border_blend = true
-	portrait_style.set_corner_radius_all(9)
-	portrait_style.shadow_color = Color(0.88, 0.72, 0.25, 0.28)
-	portrait_style.shadow_size = 7
-	portrait_style.anti_aliasing = true
-	portrait_box.add_theme_stylebox_override("panel", portrait_style)
-	main_hbox.add_child(portrait_box)
+	portrait_box.name = "ClassicUnitPortraitBox"
+	portrait_box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_attach_to_hud_slot(portrait_box, "portrait", 2.0)
 
 	_unit_card_portrait_icon = Label.new()
 	_unit_card_portrait_icon.text = "🏛️"
 	_unit_card_portrait_icon.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_unit_card_portrait_icon.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	_unit_card_portrait_icon.add_theme_font_size_override("font_size", 38)
+	_unit_card_portrait_icon.add_theme_font_size_override("font_size", 52)
 	portrait_box.add_child(_unit_card_portrait_icon)
+
+	# 2. INFORMAÇÕES DA UNIDADE/EDIFÍCIO filho direto da moldura inferior via HUD_SLOTS["info"]
+	_unit_card_panel = PanelContainer.new()
+	_unit_card_panel.clip_contents = true
+	_unit_card_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_attach_to_hud_slot(_unit_card_panel, "info", 2.0)
+
+	var outer_vbox := VBoxContainer.new()
+	outer_vbox.add_theme_constant_override("separation", 0)
+	_unit_card_panel.add_child(outer_vbox)
+
+	var margin := MarginContainer.new()
+	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	margin.add_theme_constant_override("margin_left", 8)
+	margin.add_theme_constant_override("margin_right", 8)
+	margin.add_theme_constant_override("margin_top", 6)
+	margin.add_theme_constant_override("margin_bottom", 6)
+	outer_vbox.add_child(margin)
+
+	var main_hbox := HBoxContainer.new()
+	main_hbox.add_theme_constant_override("separation", 4)
+	margin.add_child(main_hbox)
 
 	# Informações textuais, barra de HP cristalina e atributos
 	var info_vbox := VBoxContainer.new()
 	info_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	info_vbox.add_theme_constant_override("separation", 6)
+	info_vbox.add_theme_constant_override("separation", 4)
 	main_hbox.add_child(info_vbox)
 
-	# Título e Badge de Nível
-	var title_hbox := HBoxContainer.new()
-	title_hbox.add_theme_constant_override("separation", 6)
-	info_vbox.add_child(title_hbox)
-
+	# Título em linha própria com clip_text e alto contraste sobre o mármore
 	_unit_card_name = Label.new()
 	_unit_card_name.text = "Nenhuma seleção"
-	_unit_card_name.add_theme_color_override("font_color", Color("#fef08a"))
-	_unit_card_name.add_theme_font_size_override("font_size", 15)
-	_unit_card_name.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
-	_unit_card_name.add_theme_constant_override("shadow_offset_y", 1)
+	_unit_card_name.clip_text = true
+	_unit_card_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_unit_card_name.custom_minimum_size = Vector2.ZERO
+	_unit_card_name.add_theme_color_override("font_color", Color("#2b1d10"))
+	_unit_card_name.add_theme_color_override("font_outline_color", Color(1.0, 0.96, 0.86, 0.85))
+	_unit_card_name.add_theme_constant_override("outline_size", 2)
+	_unit_card_name.add_theme_font_size_override("font_size", 14)
 	_unit_card_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	title_hbox.add_child(_unit_card_name)
+	info_vbox.add_child(_unit_card_name)
 
+	# Badge de Nível / Tipo ("Edifício" / "Lvl 1") em linha própria para nunca sobrepor a coluna
 	var lvl_badge := PanelContainer.new()
+	lvl_badge.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 	var lvl_sb := StyleBoxFlat.new()
-	lvl_sb.bg_color = Color(0.85, 0.70, 0.24, 0.18)
-	lvl_sb.border_color = Color(0.90, 0.76, 0.34, 0.65)
+	lvl_sb.bg_color = Color(0.22, 0.15, 0.08, 0.16)
+	lvl_sb.border_color = Color(0.42, 0.30, 0.14, 0.65)
 	lvl_sb.set_border_width_all(1)
-	lvl_sb.set_corner_radius_all(5)
-	lvl_sb.content_margin_left = 7
-	lvl_sb.content_margin_right = 7
+	lvl_sb.set_corner_radius_all(4)
+	lvl_sb.content_margin_left = 6
+	lvl_sb.content_margin_right = 6
 	lvl_sb.content_margin_top = 1
 	lvl_sb.content_margin_bottom = 1
 	lvl_badge.add_theme_stylebox_override("panel", lvl_sb)
-	title_hbox.add_child(lvl_badge)
+	info_vbox.add_child(lvl_badge)
 
 	_unit_card_lvl = Label.new()
 	_unit_card_lvl.text = "Lvl 1"
-	_unit_card_lvl.add_theme_color_override("font_color", Color("#fde047"))
+	_unit_card_lvl.add_theme_color_override("font_color", Color("#2b1d10"))
+	_unit_card_lvl.add_theme_color_override("font_outline_color", Color(1.0, 0.96, 0.86, 0.80))
+	_unit_card_lvl.add_theme_constant_override("outline_size", 1)
 	_unit_card_lvl.add_theme_font_size_override("font_size", 11)
 	lvl_badge.add_child(_unit_card_lvl)
 
@@ -1304,9 +1405,13 @@ func _build_unit_inspection_card() -> void:
 	_unit_card_banner_lbl = Label.new()
 	_unit_card_banner_lbl.text = "PRONTO PARA BATALHA"
 	_unit_card_banner_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	_unit_card_banner_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_unit_card_banner_lbl.add_theme_font_size_override("font_size", 10)
-	_unit_card_banner_lbl.add_theme_color_override("font_color", Color("#f6e08b"))
+	_unit_card_banner_lbl.clip_text = true
+	_unit_card_banner_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	_unit_card_banner_lbl.custom_minimum_size = Vector2.ZERO
+	_unit_card_banner_lbl.add_theme_font_size_override("font_size", 11)
+	_unit_card_banner_lbl.add_theme_color_override("font_color", Color("#2b1d10"))
+	_unit_card_banner_lbl.add_theme_color_override("font_outline_color", Color(1.0, 0.96, 0.86, 0.85))
+	_unit_card_banner_lbl.add_theme_constant_override("outline_size", 2)
 	banner_pill.add_child(_unit_card_banner_lbl)
 
 	# Variáveis legadas mantidas para não quebrar compatibilidade
@@ -1315,54 +1420,27 @@ func _build_unit_inspection_card() -> void:
 
 
 func _build_bottom_right_commands() -> void:
-	# Painel de Comandos e Ordens Épico Imperial (Canto Inferior Direito)
+	# Menu de construção/comandos filho direto da moldura inferior via HUD_SLOTS["commands"]
 	var panel := PanelContainer.new()
-	panel.anchor_left = 1.0
-	panel.anchor_right = 1.0
-	panel.anchor_top = 1.0
-	panel.anchor_bottom = 1.0
-	panel.offset_left = -368.0
-	panel.offset_right = -14.0
-	panel.offset_top = -250.0
-	panel.offset_bottom = -14.0
-	panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.11, 0.93), 12, Color(0.90, 0.76, 0.32, 0.85), true))
-	add_child(panel)
+	panel.clip_contents = true
+	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	_attach_to_hud_slot(panel, "commands", 4.0)
 
 	var outer_vbox := VBoxContainer.new()
 	outer_vbox.add_theme_constant_override("separation", 0)
 	panel.add_child(outer_vbox)
 
-	# Cabeçalho Arquitetônico Imperial com linha dourada
+	# Cabeçalho oculto no modo moldura clássica (apenas ícones sobre o mármore, igual ao AoM original)
 	var header_panel := PanelContainer.new()
-	var h_sb := StyleBoxFlat.new()
-	h_sb.bg_color = Color(0.07, 0.10, 0.18, 0.92)
-	h_sb.border_color = Color(0.88, 0.74, 0.32, 0.55)
-	h_sb.border_width_bottom = 2
-	h_sb.corner_radius_top_left = 10
-	h_sb.corner_radius_top_right = 10
-	h_sb.content_margin_left = 10
-	h_sb.content_margin_right = 10
-	h_sb.content_margin_top = 6
-	h_sb.content_margin_bottom = 6
-	header_panel.add_theme_stylebox_override("panel", h_sb)
+	header_panel.visible = false
 	outer_vbox.add_child(header_panel)
-
-	var header_lbl := Label.new()
-	header_lbl.text = "✦ AÇÕES & ORDENS ✦"
-	header_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	header_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	header_lbl.add_theme_color_override("font_color", Color("#fde68a"))
-	header_lbl.add_theme_font_size_override("font_size", 11)
-	header_lbl.add_theme_color_override("font_shadow_color", Color(0.0, 0.0, 0.0, 0.85))
-	header_lbl.add_theme_constant_override("shadow_offset_y", 1)
-	header_panel.add_child(header_lbl)
 
 	var margin := MarginContainer.new()
 	margin.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	margin.add_theme_constant_override("margin_left", 10)
-	margin.add_theme_constant_override("margin_right", 10)
-	margin.add_theme_constant_override("margin_top", 8)
-	margin.add_theme_constant_override("margin_bottom", 8)
+	margin.add_theme_constant_override("margin_left", 4)
+	margin.add_theme_constant_override("margin_right", 4)
+	margin.add_theme_constant_override("margin_top", 4)
+	margin.add_theme_constant_override("margin_bottom", 4)
 	outer_vbox.add_child(margin)
 
 	var vbox := VBoxContainer.new()
@@ -2455,6 +2533,15 @@ func _on_age_changed(new_age: int) -> void:
 			_age_lbl.text = "🌟 Era da Maravilha"
 		else:
 			_age_lbl.text = "🏛️ %s ⚡" % PantheonCatalog.get_age_name(new_age)
+	for idx in range(_age_roman_labels.size()):
+		var lbl: Label = _age_roman_labels[idx]
+		if lbl != null:
+			if idx == new_age - 1:
+				lbl.add_theme_color_override("font_color", Color("#ffd97d"))
+			elif idx < new_age - 1:
+				lbl.add_theme_color_override("font_color", Color("#d8b96a"))
+			else:
+				lbl.add_theme_color_override("font_color", Color(0.75, 0.72, 0.66, 0.55))
 	_refresh_power_buttons_state()
 	_rebuild_command_grid()
 	if new_age >= 5:

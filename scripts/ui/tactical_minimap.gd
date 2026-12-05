@@ -31,7 +31,7 @@ func bind(p_world: BattleWorld, p_camera: TouchRTSCamera, p_fog: FogOfWarSystem 
 func _ready() -> void:
 	arena_size = GameState.get_active_arena_size()
 	mouse_filter = Control.MOUSE_FILTER_STOP
-	custom_minimum_size = Vector2(210.0, 210.0)
+	custom_minimum_size = Vector2.ZERO
 	_load_tactical_map_texture()
 	GameState.match_started_signal.connect(func(_p: String, _e: String) -> void:
 		arena_size = GameState.get_active_arena_size()
@@ -90,19 +90,27 @@ func _gui_input(event: InputEvent) -> void:
 		accept_event()
 
 
+var debug_draw_bounds: bool = false
+
+func _get_diamond_half_extents() -> Vector2:
+	var pad: float = 6.0
+	var hw: float = maxf(2.0, (size.x * 0.5) - pad)
+	var hh: float = maxf(2.0, (size.y * 0.5) - pad)
+	return Vector2(hw, hh)
+
+
 func _jump_camera_to_local(local_pos: Vector2) -> void:
 	if size.x <= 1.0 or size.y <= 1.0:
 		return
 	var c := size * 0.5
-	var hw: float = (size.x * 0.5) - 10.0
-	var hh: float = (size.y * 0.5) - 10.0
+	var ext := _get_diamond_half_extents()
+	var hw: float = ext.x
+	var hh: float = ext.y
 	if hw <= 0.0 or hh <= 0.0:
 		return
-	var u: float = (local_pos.x - c.x) / (hw * 0.92)
-	var v: float = (local_pos.y - c.y) / (hh * 0.92)
-	# Transforma o ponto isométrico do losango para coordenadas do mundo normalizadas [0..1]
-	var nx: float = clampf((v + u + 1.0) * 0.5, 0.0, 1.0)
-	var nz: float = clampf((v - u + 1.0) * 0.5, 0.0, 1.0)
+	# Mapeamento direto quadrado (sem rotação de 45 graus)
+	var nx: float = clampf(((local_pos.x - c.x) / (hw * 0.96) + 1.0) * 0.5, 0.0, 1.0)
+	var nz: float = clampf(((local_pos.y - c.y) / (hh * 0.96) + 1.0) * 0.5, 0.0, 1.0)
 	var world_pos := Vector3((nx - 0.5) * arena_size, 0.0, (nz - 0.5) * arena_size)
 	_camera_rig.focus_on(world_pos)
 	queue_redraw()
@@ -110,50 +118,48 @@ func _jump_camera_to_local(local_pos: Vector2) -> void:
 
 func _world_to_minimap(world_pos: Vector3) -> Vector2:
 	var c := size * 0.5
-	var hw: float = (size.x * 0.5) - 10.0
-	var hh: float = (size.y * 0.5) - 10.0
+	var ext := _get_diamond_half_extents()
+	var hw: float = ext.x
+	var hh: float = ext.y
 	var nx: float = clampf((world_pos.x + arena_size * 0.5) / arena_size, 0.0, 1.0)
 	var nz: float = clampf((world_pos.z + arena_size * 0.5) / arena_size, 0.0, 1.0)
-	# Mapeamento isométrico rotacionado em 45 graus (estilo losango AoM)
-	var u: float = (nx - nz) # [-1..+1]
-	var v: float = (nx + nz - 1.0) # [-1..+1]
-	return Vector2(c.x + u * hw * 0.92, c.y + v * hh * 0.92)
+	# Mapeamento direto quadrado (sem rotação de 45 graus)
+	return Vector2(c.x + (nx - 0.5) * 2.0 * hw * 0.96, c.y + (nz - 0.5) * 2.0 * hh * 0.96)
 
 
 func _draw() -> void:
 	var c := size * 0.5
-	var pad := 10.0
-	var hw: float = (size.x * 0.5) - pad
-	var hh: float = (size.y * 0.5) - pad
+	var ext := _get_diamond_half_extents()
+	var hw: float = ext.x
+	var hh: float = ext.y
 	if hw <= 4.0 or hh <= 4.0:
 		return
-	var radius: float = minf(hw, hh) + 4.0
 
-	# 1. Medalhão Circular Traseiro de Obsidiana com Aro de Bronze Escuro
-	draw_circle(c, radius, Color(0.04, 0.06, 0.10, 0.96))
-	draw_arc(c, radius - 1.0, 0.0, TAU, 56, Color(0.65, 0.52, 0.22, 0.55), 2.0)
-	draw_arc(c, radius - 3.5, 0.0, TAU, 48, Color(0.15, 0.20, 0.30, 0.40), 1.0)
-
-	# 2. Vértices do Losango Isométrico (Diamond)
-	var top_pt := Vector2(c.x, c.y - hh)
-	var right_pt := Vector2(c.x + hw, c.y)
-	var bot_pt := Vector2(c.x, c.y + hh)
-	var left_pt := Vector2(c.x - hw, c.y)
+	# 1. Vértices do Quadrado Reto encaixado na moldura (sem rotação)
+	var top_pt := Vector2(c.x - hw, c.y - hh)
+	var right_pt := Vector2(c.x + hw, c.y - hh)
+	var bot_pt := Vector2(c.x + hw, c.y + hh)
+	var left_pt := Vector2(c.x - hw, c.y + hh)
 	var diamond_pts := PackedVector2Array([top_pt, right_pt, bot_pt, left_pt])
+	draw_colored_polygon(diamond_pts, Color(0.04, 0.06, 0.10, 0.96))
 
-	# 3. Fundo de Água e Terreno do Bioma no Losango
+	if debug_draw_bounds:
+		draw_rect(Rect2(Vector2.ZERO, size), Color(1.0, 0.15, 0.15, 0.95), false, 2.0)
+		draw_rect(Rect2(c.x - hw, c.y - hh, hw * 2.0, hh * 2.0), Color(0.15, 1.0, 0.25, 0.95), false, 2.0)
+
+	# 3. Fundo de Água e Terreno do Bioma no Quadrado
 	var biome: Dictionary = PantheonCatalog.get_biome(GameState.active_biome)
 	var ground_col: Color = biome.get("minimap_ground", Color(0.18, 0.25, 0.16, 0.96))
 	var water_col: Color = biome.get("minimap_water", Color(0.10, 0.20, 0.35, 0.96))
 	draw_colored_polygon(diamond_pts, water_col)
 
 	# Margem de Terra Interna
-	var inner_hw: float = hw * 0.92
-	var inner_hh: float = hh * 0.92
-	var land_top := Vector2(c.x, c.y - inner_hh)
-	var land_right := Vector2(c.x + inner_hw, c.y)
-	var land_bot := Vector2(c.x, c.y + inner_hh)
-	var land_left := Vector2(c.x - inner_hw, c.y)
+	var inner_hw: float = hw * 0.96
+	var inner_hh: float = hh * 0.96
+	var land_top := Vector2(c.x - inner_hw, c.y - inner_hh)
+	var land_right := Vector2(c.x + inner_hw, c.y - inner_hh)
+	var land_bot := Vector2(c.x + inner_hw, c.y + inner_hh)
+	var land_left := Vector2(c.x - inner_hw, c.y + inner_hh)
 	var land_pts := PackedVector2Array([land_top, land_right, land_bot, land_left])
 	draw_colored_polygon(land_pts, ground_col)
 
