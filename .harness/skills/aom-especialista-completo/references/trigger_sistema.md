@@ -505,3 +505,36 @@ Ver `scripts/validar_trigger.py` — valida XML/XS: IDs únicos, params válidos
 python validar_trigger.py /sdcard/aom/trigger/typetest.xml --check-refs
 python validar_trigger.py meu_cenario.xml --output report.json
 ```
+
+---
+
+## Estrutura de `triggers.xml` em Cenários `.scn` (AOMEd)
+
+> Fonte: documentação do *AOM Data File Converter (AOMEd)* por Ykkrosh (Philip Taylor, 2003), fornecida pelo usuário em 2026-12-05.
+
+Cenários `.scn` extraídos geram `triggers.xml` (UTF-8) com a seguinte estrutura:
+
+```xml
+<?xml version="1.0" encoding="UTF-8"?>
+<Triggers Unknowns="33, 25">
+  <Group Name="Ungrouped">
+    <Trigger Name="_KOT_Intro_1" Priority="High" Loop="No" RunImmediately="Yes" Active="No">
+      <Condition Type="Timer" Value="8"/>
+      <Effect Type="Play Dialog" Sound="default" TriggerName="(none)" IgnoreEventOnAbort="False" Subtitle="$$0$$Texto" Portrait=""/>
+      <Effect Type="Fire Event" TriggerName="_KOT_Intro_2"/>
+    </Trigger>
+  </Group>
+</Triggers>
+```
+
+### Regras e Convenções
+- **`<Triggers Unknowns="...">`**: Não alterar `Unknowns` sem motivo. Adicionar `Uneditable="True"` gera um `.scn` sem nomes de triggers/conditions/effects (irreversível — manter backup).
+- **`<Trigger>`**:
+  - `Name`: apenas letras, dígitos e `_` (deve ser único).
+  - `Priority`: `Low`, `MedLow`, `Medium`, `MedHigh`, `High`.
+  - `Loop`, `RunImmediately`, `Active`: `Yes` ou `No`.
+- **Textos (`$$number$$text`)**: `number` é o ID no `language.dll`; `0` força o uso do texto literal após o segundo `$$`.
+- **Múltiplos valores**: campos como `SourceUnits` usam `;` como separador (ex.: `"1926;1927;1928"`).
+- **Booleanos**: `True` ou `False`.
+- **Operadores (`Operator`)**: `Less`, `LessEqual`, `Equal`, `GreaterEqual`, `Greater` (para evitar `<` e `>` no XML).
+- **Gaia**: definir `PlayerID="0"` permite aplicar triggers de jogador à Gaia (algo bloqueado no editor gráfico, mas aceito pelo jogo).
