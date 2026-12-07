@@ -2,8 +2,8 @@
   "academy": {
     "unit_id": "academy",
     "display_name": "Academy",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\academy_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -412,8 +412,8 @@
   "anubite": {
     "unit_id": "anubite",
     "display_name": "Anubite",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\anubite_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -486,8 +486,8 @@
   "ape_of_set": {
     "unit_id": "ape_of_set",
     "display_name": "Ape Of Set",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\ape of set_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -1402,8 +1402,8 @@
   "atlantis_tile_dead": {
     "unit_id": "atlantis_tile_dead",
     "display_name": "Atlantis Tile Dead",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis tile dead_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -1422,8 +1422,8 @@
   "atlantis_tile": {
     "unit_id": "atlantis_tile",
     "display_name": "Atlantis Tile",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis tile_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -1491,8 +1491,8 @@
   "atlantis_wall_connector": {
     "unit_id": "atlantis_wall_connector",
     "display_name": "Atlantis Wall Connector",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis wall connector_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -1513,8 +1513,8 @@
   "atlantis_wall_long": {
     "unit_id": "atlantis_wall_long",
     "display_name": "Atlantis Wall Long",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis wall long_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -1535,8 +1535,8 @@
   "atlantis_wall_short": {
     "unit_id": "atlantis_wall_short",
     "display_name": "Atlantis Wall Short",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis wall short_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -1555,8 +1555,8 @@
   "atlantis": {
     "unit_id": "atlantis",
     "display_name": "Atlantis",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -1628,8 +1628,8 @@
   "avalanche": {
     "unit_id": "avalanche",
     "display_name": "Avalanche",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\avalanche_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -1873,8 +1873,8 @@
   "baboon": {
     "unit_id": "baboon",
     "display_name": "Baboon",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\baboon_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -2096,8 +2096,8 @@
   "bandit_migdol": {
     "unit_id": "bandit_migdol",
     "display_name": "Bandit Migdol",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\bandit migdol_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -2329,8 +2329,8 @@
   "barracks": {
     "unit_id": "barracks",
     "display_name": "Barracks",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\barracks_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -2556,8 +2556,8 @@
   "bear": {
     "unit_id": "bear",
     "display_name": "Bear",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\bear_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -3083,8 +3083,8 @@
   "bondi": {
     "unit_id": "bondi",
     "display_name": "Bondi",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\bondi_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -3593,8 +3593,8 @@
   "building_e_temple_b_ruins": {
     "unit_id": "building_e_temple_b_ruins",
     "display_name": "Building E Temple B Ruins",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\building e temple b_ruins_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -3751,8 +3751,8 @@
   "camera_motion_arrow": {
     "unit_id": "camera_motion_arrow",
     "display_name": "Camera Motion Arrow",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\camera motion arrow_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -3771,8 +3771,8 @@
   "camera_start": {
     "unit_id": "camera_start",
     "display_name": "Camera Start",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\camera start_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -3791,8 +3791,8 @@
   "camera": {
     "unit_id": "camera",
     "display_name": "Camera",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\camera_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -4089,8 +4089,8 @@
   "caribou": {
     "unit_id": "caribou",
     "display_name": "Caribou",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\caribou_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -4697,8 +4697,8 @@
   "chicken_exploding": {
     "unit_id": "chicken_exploding",
     "display_name": "Chicken Exploding",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\chicken exploding_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -5696,8 +5696,8 @@
   "construction_extra_large": {
     "unit_id": "construction_extra_large",
     "display_name": "Construction Extra Large",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\construction extra large_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -5965,8 +5965,8 @@
   "crab_blood": {
     "unit_id": "crab_blood",
     "display_name": "Crab Blood",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\crab blood_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -5985,8 +5985,8 @@
   "crate_small": {
     "unit_id": "crate_small",
     "display_name": "Crate Small",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\crate small_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -6005,8 +6005,8 @@
   "crate": {
     "unit_id": "crate",
     "display_name": "Crate",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\crate_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -6309,8 +6309,8 @@
   "crowned_crane": {
     "unit_id": "crowned_crane",
     "display_name": "Crowned Crane",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\crowned crane_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -7397,8 +7397,8 @@
   "dig_pile": {
     "unit_id": "dig_pile",
     "display_name": "Dig Pile",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\dig pile_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -8066,8 +8066,8 @@
   "dwarven_forge": {
     "unit_id": "dwarven_forge",
     "display_name": "Dwarven Forge",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\dwarven forge_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -8575,8 +8575,8 @@
   "elk": {
     "unit_id": "elk",
     "display_name": "Elk",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\elk_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -8647,8 +8647,8 @@
   "enrage_area_sfx": {
     "unit_id": "enrage_area_sfx",
     "display_name": "Enrage Area Sfx",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\enrage area sfx_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -8667,8 +8667,8 @@
   "enrage_recover_sfx": {
     "unit_id": "enrage_recover_sfx",
     "display_name": "Enrage Recover Sfx",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\enrage recover sfx_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -8693,8 +8693,8 @@
   "enrage_sfx": {
     "unit_id": "enrage_sfx",
     "display_name": "Enrage Sfx",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\enrage sfx_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -8739,8 +8739,8 @@
   "excavation": {
     "unit_id": "excavation",
     "display_name": "Excavation",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\excavation_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -8830,8 +8830,8 @@
   "fancy_gate": {
     "unit_id": "fancy_gate",
     "display_name": "Fancy Gate",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\fancy gate_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -8852,8 +8852,8 @@
   "fancy_wall": {
     "unit_id": "fancy_wall",
     "display_name": "Fancy Wall",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\fancy wall_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -9082,8 +9082,8 @@
   "ferryman": {
     "unit_id": "ferryman",
     "display_name": "Ferryman",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\ferryman_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -9106,8 +9106,8 @@
   "fertile_terrain_farm": {
     "unit_id": "fertile_terrain_farm",
     "display_name": "Fertile Terrain Farm",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\fertile terrain farm_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -9129,8 +9129,8 @@
   "fertile_terrain_plot": {
     "unit_id": "fertile_terrain_plot",
     "display_name": "Fertile Terrain Plot",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\fertile terrain plot_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -9151,8 +9151,8 @@
   "fimbulwinter_sfx": {
     "unit_id": "fimbulwinter_sfx",
     "display_name": "Fimbulwinter Sfx",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\fimbulwinter sfx_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -9171,8 +9171,8 @@
   "fimbulwinter_wolf": {
     "unit_id": "fimbulwinter_wolf",
     "display_name": "Fimbulwinter Wolf",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\fimbulwinter wolf_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -9873,8 +9873,8 @@
   "floating_ice": {
     "unit_id": "floating_ice",
     "display_name": "Floating Ice",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\floating ice_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -10466,8 +10466,8 @@
   "forage": {
     "unit_id": "forage",
     "display_name": "Forage",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\forage_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -10991,8 +10991,8 @@
   "gargarensis": {
     "unit_id": "gargarensis",
     "display_name": "Gargarensis",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "atlantean",
+    "culture": "Atlantean",
     "anim_file": "extraido\\anim2\\gargarensis_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -11099,8 +11099,8 @@
   "gate_ram_2": {
     "unit_id": "gate_ram_2",
     "display_name": "Gate Ram 2",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\gate ram 2_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -11131,8 +11131,8 @@
   "gate_ram_destroyed": {
     "unit_id": "gate_ram_destroyed",
     "display_name": "Gate Ram Destroyed",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\gate ram destroyed_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -11151,8 +11151,8 @@
   "gate_ram": {
     "unit_id": "gate_ram",
     "display_name": "Gate Ram",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\gate ram_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -11262,8 +11262,8 @@
   "gazelle_of_set": {
     "unit_id": "gazelle_of_set",
     "display_name": "Gazelle Of Set",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\gazelle of set_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -11420,8 +11420,8 @@
   "geyser_spray": {
     "unit_id": "geyser_spray",
     "display_name": "Geyser Spray",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\geyser spray_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -11657,8 +11657,8 @@
   "giraffe_of_set": {
     "unit_id": "giraffe_of_set",
     "display_name": "Giraffe Of Set",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\giraffe of set_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -11726,8 +11726,8 @@
   "giraffe": {
     "unit_id": "giraffe",
     "display_name": "Giraffe",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\giraffe_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -11963,8 +11963,8 @@
   "golden_fleece": {
     "unit_id": "golden_fleece",
     "display_name": "Golden Fleece",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\golden fleece_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -12230,8 +12230,8 @@
   "grass": {
     "unit_id": "grass",
     "display_name": "Grass",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\grass_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -14745,8 +14745,8 @@
   "hippo_of_set": {
     "unit_id": "hippo_of_set",
     "display_name": "Hippo Of Set",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\hippo of set_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -15313,8 +15313,8 @@
   "hyena_of_set": {
     "unit_id": "hyena_of_set",
     "display_name": "Hyena Of Set",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\hyena of set_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -16413,8 +16413,8 @@
   "laser_bear": {
     "unit_id": "laser_bear",
     "display_name": "Laser Bear",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\laser bear_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -16481,8 +16481,8 @@
   "lazer_bear": {
     "unit_id": "lazer_bear",
     "display_name": "Lazer Bear",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\lazer bear_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -16682,8 +16682,8 @@
   "lightning_rain": {
     "unit_id": "lightning_rain",
     "display_name": "Lightning Rain",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\lightning rain_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -17740,8 +17740,8 @@
   "migdol_stronghold": {
     "unit_id": "migdol_stronghold",
     "display_name": "Migdol Stronghold",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\migdol stronghold_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -18619,8 +18619,8 @@
   "monkey_raft": {
     "unit_id": "monkey_raft",
     "display_name": "Monkey Raft",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\monkey raft_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -22244,8 +22244,8 @@
   "polar_bear": {
     "unit_id": "polar_bear",
     "display_name": "Polar Bear",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\polar bear_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -22581,8 +22581,8 @@
   "pregame_object_random_map": {
     "unit_id": "pregame_object_random_map",
     "display_name": "Pregame Object Random Map",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\pregame object random map_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -23528,8 +23528,8 @@
   "regeneration_sfx": {
     "unit_id": "regeneration_sfx",
     "display_name": "Regeneration Sfx",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\regeneration sfx_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -23675,8 +23675,8 @@
   "rhinoceros_of_set": {
     "unit_id": "rhinoceros_of_set",
     "display_name": "Rhinoceros Of Set",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\rhinoceros of set_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -25862,8 +25862,8 @@
   "settlement": {
     "unit_id": "settlement",
     "display_name": "Settlement",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\settlement_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27190,8 +27190,8 @@
   "snow_drift_barracks": {
     "unit_id": "snow_drift_barracks",
     "display_name": "Snow Drift Barracks",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\snow drift barracks_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27298,8 +27298,8 @@
   "snow_drift_settlements": {
     "unit_id": "snow_drift_settlements",
     "display_name": "Snow Drift Settlements",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\snow drift settlements_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27587,8 +27587,8 @@
   "sound_wolf": {
     "unit_id": "sound_wolf",
     "display_name": "Sound Wolf",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\sound wolf_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -29061,8 +29061,8 @@
   "summon_enrage": {
     "unit_id": "summon_enrage",
     "display_name": "Summon Enrage",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\summon enrage_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -29467,8 +29467,8 @@
   "sword_bearers": {
     "unit_id": "sword_bearers",
     "display_name": "Sword Bearers",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\sword bearers_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -29652,8 +29652,8 @@
   "tanrack": {
     "unit_id": "tanrack",
     "display_name": "Tanrack",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\tanrack_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -31457,8 +31457,8 @@
   "trade_ship": {
     "unit_id": "trade_ship",
     "display_name": "Trade Ship",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\trade ship_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -33040,8 +33040,8 @@
   "ui_cloud_boarder": {
     "unit_id": "ui_cloud_boarder",
     "display_name": "Ui Cloud Boarder",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\ui cloud boarder_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -33484,8 +33484,8 @@
   "ui_random_map": {
     "unit_id": "ui_random_map",
     "display_name": "Ui Random Map",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\ui random map_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -33573,8 +33573,8 @@
   "ui_range_indicator_sfx": {
     "unit_id": "ui_range_indicator_sfx",
     "display_name": "Ui Range Indicator Sfx",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\ui range indicator sfx_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -36883,8 +36883,8 @@
   "water_decoration": {
     "unit_id": "water_decoration",
     "display_name": "Water Decoration",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\water decoration_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -37095,8 +37095,8 @@
   "wild_bear": {
     "unit_id": "wild_bear",
     "display_name": "Wild Bear",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\wild bear_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -37143,8 +37143,8 @@
   "wild_boar": {
     "unit_id": "wild_boar",
     "display_name": "Wild Boar",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\wild boar_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -37191,8 +37191,8 @@
   "wild_elk": {
     "unit_id": "wild_elk",
     "display_name": "Wild Elk",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\wild elk_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -37997,8 +37997,8 @@
   "world_e_brazier": {
     "unit_id": "world_e_brazier",
     "display_name": "World E Brazier",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\world e brazier_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38017,8 +38017,8 @@
   "world_g_brazier": {
     "unit_id": "world_g_brazier",
     "display_name": "World G Brazier",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\world g brazier_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38064,8 +38064,8 @@
   "world_n_brazier": {
     "unit_id": "world_n_brazier",
     "display_name": "World N Brazier",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\world n brazier_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38084,8 +38084,8 @@
   "wraith_b": {
     "unit_id": "wraith_b",
     "display_name": "Wraith B",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\wraith b_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38104,8 +38104,8 @@
   "wraith": {
     "unit_id": "wraith",
     "display_name": "Wraith",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\wraith_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38156,8 +38156,8 @@
   "zebra": {
     "unit_id": "zebra",
     "display_name": "Zebra",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\zebra_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -38827,8 +38827,8 @@
   "atlantis_large_shield": {
     "unit_id": "atlantis_large_shield",
     "display_name": "Atlantis Large Shield",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis_large_shield_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38842,8 +38842,8 @@
   "atlantis_mace": {
     "unit_id": "atlantis_mace",
     "display_name": "Atlantis Mace",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis_mace_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38866,8 +38866,8 @@
   "atlantis_small_shield": {
     "unit_id": "atlantis_small_shield",
     "display_name": "Atlantis Small Shield",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis_small_shield_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -38881,8 +38881,8 @@
   "atlantis_sword": {
     "unit_id": "atlantis_sword",
     "display_name": "Atlantis Sword",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\atlantis_sword_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -46520,8 +46520,8 @@
   "traitors_effect": {
     "unit_id": "traitors_effect",
     "display_name": "Traitors Effect",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\traitors effect_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -46790,8 +46790,8 @@
   "tundra_stump": {
     "unit_id": "tundra_stump",
     "display_name": "Tundra Stump",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\tundra stump_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -46810,8 +46810,8 @@
   "tundra_tree_burning": {
     "unit_id": "tundra_tree_burning",
     "display_name": "Tundra Tree Burning",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\tundra tree burning_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -46853,8 +46853,8 @@
   "tundra_tree": {
     "unit_id": "tundra_tree",
     "display_name": "Tundra Tree",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\tundra tree_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -47490,8 +47490,8 @@
   "walking_woods_tundra": {
     "unit_id": "walking_woods_tundra",
     "display_name": "Walking Woods Tundra",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\walking woods tundra_anim.txt",
     "source": "Titans",
     "model_refs": [
