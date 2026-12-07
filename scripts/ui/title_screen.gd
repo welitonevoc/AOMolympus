@@ -276,7 +276,12 @@ func _build_main_menu_hub() -> void:
 	galeria_btn.pressed.connect(_open_galeria_olympus)
 	_main_menu_panel.add_child(galeria_btn)
 
-	# 7. Cinemática de Abertura (OlympusCinematicPlayer)
+	# 7. Arena de Treinamento (abaixo da Galeria Olympus 3D)
+	var arena_btn := _make_menu_button("🎯  ARENA DE TREINO", false)
+	arena_btn.pressed.connect(_open_training_arena)
+	_main_menu_panel.add_child(arena_btn)
+
+	# 8. Cinemática de Abertura (OlympusCinematicPlayer)
 	var cine_btn := _make_menu_button("🎬  VER CINEMÁTICA", false)
 	cine_btn.pressed.connect(_on_watch_cinematic_pressed)
 	_main_menu_panel.add_child(cine_btn)
@@ -1838,15 +1843,29 @@ func _build_galeria_olympus() -> void:
 
 
 func _open_galeria_olympus() -> void:
-	if _galeria_olympus != null and is_instance_valid(_galeria_olympus):
+		if _galeria_olympus != null and is_instance_valid(_galeria_olympus):
+			_main_menu_panel.visible = false
+			_galeria_olympus.visible = true
+			_galeria_olympus.open_gallery()
+		else:
+			push_error("[TitleScreen] GaleriaOlympus não instanciada")
+
+
+	func _open_training_arena() -> void:
+		Engine.set_meta("arena_test_mode", true)
+		Engine.set_meta("arena_unit_data", {})
+		var pantheon: String = String(GameState.active_pantheon) if GameState != null else "greek"
+		if pantheon.is_empty():
+			pantheon = "greek"
+		if GameState != null:
+			GameState.active_pantheon = pantheon
 		_main_menu_panel.visible = false
-		_galeria_olympus.visible = true
-		_galeria_olympus.open_gallery()
-	else:
-		push_error("[TitleScreen] GaleriaOlympus não instanciada")
+		var err: Error = get_tree().change_scene_to_file(MAIN_SCENE_PATH)
+		if err != OK:
+			push_error("Falha ao abrir a arena de treino: %d" % err)
 
 
-func _launch_skirmish() -> void:
+	func _launch_skirmish() -> void:
 	var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""
 	GameState.start_new_match(
 		_selected_pantheon,
