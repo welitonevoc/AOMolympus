@@ -88,15 +88,18 @@ static func create_tsunami_wave(pos: Vector3, col: Color = Color("#22d3ee")) -> 
 	mat.initial_velocity_min = 4.0
 	mat.initial_velocity_max = 9.0
 	mat.gravity = Vector3(0.0, -6.0, 0.0)
-	mat.radial_accel = 2.5
-	mat.tangential_accel = 1.5
+	mat.radial_accel = Vector2(2.5, 2.5)
+	mat.tangential_accel = Vector2(1.5, 1.5)
 	mat.color = col
-	mat.color_ramp_enabled = true
 	# Ramp: azul intenso no centro -> espuma branca na borda
-	mat.color_ramp = [
+	var grad := Gradient.new()
+	grad.colors = PackedColorArray([
 		Color(col.r, col.g, col.b, 1.0),
 		Color(1.0, 1.0, 1.0, 0.35),
-	]
+	])
+	var grad_tex := GradientTexture1D.new()
+	grad_tex.gradient = grad
+	mat.color_ramp = grad_tex
 	p.process_material = mat
 	var mesh := SphereMesh.new()
 	mesh.radius = 0.14

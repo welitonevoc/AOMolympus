@@ -241,9 +241,16 @@ func _physics_process(delta: float) -> void:
 
 	if unit_kind == "avatar_zeus":
 		if is_instance_valid(_visual_holder):
-			_visual_holder.scale = Vector3(2.5, 2.5, 2.5)
-			_visual_holder.position.y = 1.15 + sin(_anim_time * 3.2) * 0.22
+			_visual_holder.scale = Vector3(5.5, 5.5, 5.5)
+			_visual_holder.position.y = 1.8 + sin(_anim_time * 3.2) * 0.25
 			_visual_holder.rotation.z = sin(_anim_time * 2.1) * 0.04
+		if _anim_player != null:
+			if _attack_timer > 0.0 and _anim_player.has_animation("Cast_Lightning"):
+				if _anim_player.current_animation != "Cast_Lightning":
+					_anim_player.play("Cast_Lightning")
+			elif _anim_player.has_animation("Levitate Idle"):
+				if _anim_player.current_animation != "Levitate Idle":
+					_anim_player.play("Levitate Idle")
 		var bolt_cd: float = float(get_meta("zeus_bolt_cd", 0.0)) - delta
 		var storm_cd: float = float(get_meta("zeus_storm_cd", 30.0)) - delta
 		if is_instance_valid(get_parent()):
@@ -1531,7 +1538,8 @@ func _spawn_zeus_bolt_fx(target_pos: Vector3) -> void:
 	mat.emission_enabled = true
 	mat.emission = Color(0.45, 0.88, 1.0)
 	mat.emission_energy_multiplier = 4.0
-	var bolt_tex: Texture2D = load("res://models/civilizations/greek/avatar_zeus/textures/sfx_g_lightning_bolt.png") as Texture2D
+	var bolt_tex_path: String = "res://models/civilizations/greek/avatar_zeus/textures/sfx_g_lightning_bolt.png"
+	var bolt_tex: Texture2D = load(bolt_tex_path) as Texture2D if ResourceLoader.exists(bolt_tex_path) else null
 	if bolt_tex != null:
 		mat.albedo_texture = bolt_tex
 		mat.emission_texture = bolt_tex
