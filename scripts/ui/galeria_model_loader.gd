@@ -34,14 +34,20 @@ func load_model_async(model_path: String, unit_data: Dictionary = {}) -> void:
 	var key: String = _cache_key(model_path, unit_data)
 	if _loaded_models.has(key):
 		var cached: Dictionary = _loaded_models[key]
-		model_loaded.emit(cached.instance, cached.skeleton, cached.anim_player, cached.animations)
-		return
+		var cached_inst = cached.get("instance", null)
+		if cached_inst != null and is_instance_valid(cached_inst):
+			model_loaded.emit(cached_inst, cached.get("skeleton", null), cached.get("anim_player", null), cached.get("animations", []))
+			return
+		_loaded_models.erase(key)
 	call_deferred("_do_load_model", key, model_path, unit_data)
 
 func load_model_sync(model_path: String, unit_data: Dictionary = {}) -> Dictionary:
 	var key: String = _cache_key(model_path, unit_data)
 	if _loaded_models.has(key):
-		return _loaded_models[key]
+		var cached: Dictionary = _loaded_models[key]
+		if is_instance_valid(cached.get("instance", null)):
+			return cached
+		_loaded_models.erase(key)
 	return _build_model(key, model_path, unit_data)
 
 func get_cached(model_path: String) -> Dictionary:
@@ -49,7 +55,7 @@ func get_cached(model_path: String) -> Dictionary:
 
 func clear_cache() -> void:
 	for entry in _loaded_models.values():
-		var inst: Node3D = entry.get("instance", null)
+		var inst = entry.get("instance", null)
 		if inst != null and is_instance_valid(inst):
 			inst.queue_free()
 	_loaded_models.clear()
@@ -93,8 +99,8 @@ func _build_model(key: String, model_path: String, unit_data: Dictionary) -> Dic
 	if anim_player != null:
 		animations = anim_player.get_animation_list()
 
-	# Se for bundle AoM, também obtém ações do manifest.json se o anim_player estiver vazio
-	if animations.is_empty() and instance.has_meta("aom_bundle_dir"):
+	# Se for bundle AoM, mescla todas as ações do manifest.json (walk, attack, gather, death, etc.)
+	if instance.has_meta("aom_bundle_dir"):
 		var bdir: String = String(instance.get_meta("aom_bundle_dir", ""))
 		var manifest_path: String = bdir + "/manifest.json"
 		if FileAccess.file_exists(manifest_path):
@@ -104,11 +110,15 @@ func _build_model(key: String, model_path: String, unit_data: Dictionary) -> Dic
 				fa.close()
 				if mdata is Dictionary and mdata.has("animations"):
 					for act in mdata["animations"].keys():
-						animations.append(String(act))
+						var act_name: String = String(act)
+						if not animations.has(act_name):
+							animations.append(act_name)
 
 	var anim_array: Array[String] = []
 	for a in animations:
-		anim_array.append(String(a))
+		var s: String = String(a)
+		if not anim_array.has(s):
+			anim_array.append(s)
 
 	var entry: Dictionary = {
 		"instance": instance,

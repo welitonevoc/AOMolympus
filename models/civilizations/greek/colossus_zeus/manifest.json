@@ -1,0 +1,11 @@
+{
+  "unit": "colossus_zeus",
+  "civ": "greek",
+  "god": "zeus",
+  "category": "unidades",
+  "base": "colossus_zeus_base.glb",
+  "animations": {
+    "atacar": "animations/atacar.glb"
+  },
+  "textures": []
+}

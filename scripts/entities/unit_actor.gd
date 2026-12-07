@@ -224,6 +224,58 @@ func _physics_process(delta: float) -> void:
 	_anim_time += delta
 	_attack_timer = maxf(0.0, _attack_timer - delta)
 
+	if unit_kind == "colossus_zeus" and is_instance_valid(_visual_holder):
+		_visual_holder.scale = Vector3(6.0, 6.0, 6.0)
+		if not _visual_holder.has_meta("colossus_zeus_sword"):
+			_visual_holder.set_meta("colossus_zeus_sword", true)
+			_attach_colossus_zeus_sword_and_grip(_visual_holder)
+		if _anim_player != null:
+			if _attack_timer > 0.0 and _anim_player.has_animation("Sword_Regular_C"):
+				if _anim_player.current_animation != "Sword_Regular_C":
+					_anim_player.play("Sword_Regular_C")
+			elif velocity.length() > 0.2 and _anim_player.has_animation("Walk"):
+				if _anim_player.current_animation != "Walk":
+					_anim_player.play("Walk")
+			elif _anim_player.is_playing():
+				_anim_player.stop()
+
+	if unit_kind == "avatar_zeus":
+		if is_instance_valid(_visual_holder):
+			_visual_holder.scale = Vector3(2.5, 2.5, 2.5)
+			_visual_holder.position.y = 1.15 + sin(_anim_time * 3.2) * 0.22
+			_visual_holder.rotation.z = sin(_anim_time * 2.1) * 0.04
+		var bolt_cd: float = float(get_meta("zeus_bolt_cd", 0.0)) - delta
+		var storm_cd: float = float(get_meta("zeus_storm_cd", 30.0)) - delta
+		if is_instance_valid(get_parent()):
+			if storm_cd <= 0.0:
+				var storm_hits: bool = false
+				for sib in get_parent().get_children():
+					if sib is UnitActor and sib != self and String((sib as UnitActor).faction) != faction and (sib as UnitActor).current_hp > 0:
+						if global_position.distance_to((sib as Node3D).global_position) <= 11.0:
+							(sib as UnitActor).take_damage(220.0, faction, pantheon_id, "divine")
+							_spawn_zeus_bolt_fx((sib as Node3D).global_position)
+							storm_hits = true
+				if storm_hits:
+					_play_named_anim("attack")
+					storm_cd = 30.0
+					bolt_cd = 4.0
+			elif bolt_cd <= 0.0:
+				var nearest: UnitActor = null
+				var best_d: float = 11.0
+				for sib in get_parent().get_children():
+					if sib is UnitActor and sib != self and String((sib as UnitActor).faction) != faction and (sib as UnitActor).current_hp > 0:
+						var d: float = global_position.distance_to((sib as Node3D).global_position)
+						if d <= best_d:
+							best_d = d
+							nearest = sib as UnitActor
+				if nearest != null:
+					nearest.take_damage(160.0, faction, pantheon_id, "divine")
+					_spawn_zeus_bolt_fx(nearest.global_position)
+					_play_named_anim("attack")
+					bolt_cd = 4.0
+		set_meta("zeus_bolt_cd", maxf(0.0, bolt_cd))
+		set_meta("zeus_storm_cd", maxf(0.0, storm_cd))
+
 	# Regeneração passiva (Meaningful Myth / sinergias míticas)
 	if hp_regen > 0.0 and current_hp < max_hp:
 		_regen_accumulator += hp_regen * delta
@@ -431,6 +483,8 @@ func take_damage(amount: float, attacker_faction: String, attacker_pantheon: Str
 		return
 	var dmg: int = maxi(1, int(round(amount)))
 	current_hp = maxi(0, current_hp - dmg)
+	if has_meta("is_immortal_dummy") and current_hp <= 0:
+		current_hp = max_hp
 	_update_hp_bar()
 
 	if damage_type == "divine" and _visual_holder != null:
@@ -941,11 +995,22 @@ func _set_visual_action(action: String) -> bool:
 	if _visual_holder != null and _visual_holder.get_child_count() > 0:
 		var current: Node = _visual_holder.get_child(0)
 		if current != null and current.has_meta("aom_bundle_dir"):
+			var prev_action: String = String(current.get_meta("aom_action", ""))
 			if ModelLibrary.switch_aom_action(_visual_holder, action):
-				_anim_player = _find_anim_player(_visual_holder)
+				if prev_action != action or _anim_player == null or not is_instance_valid(_anim_player):
+					_anim_player = _find_anim_player(_visual_holder)
+				if _anim_player != null and is_instance_valid(_anim_player):
+					var cur_anim_name: String = _anim_player.current_animation
+					if cur_anim_name != "":
+						var anim_res: Animation = _anim_player.get_animation(cur_anim_name)
+						if anim_res != null and action != "death" and anim_res.loop_mode == Animation.LOOP_NONE:
+							anim_res.loop_mode = Animation.LOOP_LINEAR
 				return true
 	if _anim_player != null and is_instance_valid(_anim_player) and _anim_player.has_animation(action):
 		if _anim_player.current_animation != action:
+			var anim_res2: Animation = _anim_player.get_animation(action)
+			if anim_res2 != null and action != "death" and anim_res2.loop_mode == Animation.LOOP_NONE:
+				anim_res2.loop_mode = Animation.LOOP_LINEAR
 			_anim_player.play(action)
 		return true
 	return false
@@ -981,10 +1046,6 @@ func _animate_work() -> void:
 		else:
 			gather_act = "gather_%s" % r_kind
 	if _set_visual_action(gather_act):
-		if _visual_holder != null and gather_act in ["gather_wood", "gather_gold"]:
-			var rh := _visual_holder.find_child("RIGHTHAND_Socket", true, false) as Node3D
-			if rh != null:
-				rh.rotation_degrees.x = -25.0 + sin(_anim_time * 7.5) * 52.0
 		return
 	if _anim_player != null and is_instance_valid(_anim_player):
 		if carried_kind == "gold" or (target_resource != null and target_resource.resource_kind == "gold"):
@@ -1385,3 +1446,228 @@ func _area_heal_allies(epicenter: Vector3, radius: float, heal_amount: int) -> v
 			if epicenter.distance_squared_to(node.global_position) <= r2:
 				node.current_hp = mini(node.max_hp, node.current_hp + heal_amount)
 				node._update_hp_bar()
+
+
+func _attach_colossus_zeus_sword_and_grip(visual_root: Node3D) -> void:
+	var skel: Skeleton3D = _find_skeleton_recursive(visual_root)
+	if skel == null:
+		return
+	var hand_idx: int = skel.find_bone("hand_r")
+	if hand_idx >= 0:
+		var att := BoneAttachment3D.new()
+		att.name = "ZeusColossusSwordAttach"
+		att.bone_name = "hand_r"
+		skel.add_child(att)
+
+		var sword := Node3D.new()
+		sword.rotation_degrees = Vector3(90.0, 0.0, 0.0)
+		att.add_child(sword)
+
+		var gold := StandardMaterial3D.new()
+		gold.albedo_color = Color(0.95, 0.78, 0.22)
+		gold.metallic = 0.85
+		gold.roughness = 0.25
+		var blade_mat := StandardMaterial3D.new()
+		blade_mat.albedo_color = Color(0.75, 0.92, 1.0)
+		blade_mat.metallic = 0.9
+		blade_mat.emission_enabled = true
+		blade_mat.emission = Color(0.3, 0.75, 1.0)
+		blade_mat.emission_energy_multiplier = 1.2
+
+		var grip := MeshInstance3D.new()
+		var gm := CylinderMesh.new()
+		gm.top_radius = 0.015
+		gm.bottom_radius = 0.015
+		gm.height = 0.14
+		grip.mesh = gm
+		grip.material_override = gold
+		sword.add_child(grip)
+
+		var guard := MeshInstance3D.new()
+		var gdm := BoxMesh.new()
+		gdm.size = Vector3(0.12, 0.02, 0.03)
+		guard.mesh = gdm
+		guard.position = Vector3(0.0, 0.07, 0.0)
+		guard.material_override = gold
+		sword.add_child(guard)
+
+		var blade := MeshInstance3D.new()
+		var bm := BoxMesh.new()
+		bm.size = Vector3(0.045, 0.48, 0.012)
+		blade.mesh = bm
+		blade.position = Vector3(0.0, 0.32, 0.0)
+		blade.material_override = blade_mat
+		sword.add_child(blade)
+
+	# Fechar os dedos das mãos (hand_r e hand_l)
+	for b_idx in range(skel.get_bone_count()):
+		var bname: String = skel.get_bone_name(b_idx).to_lower()
+		if "index" in bname or "middle" in bname or "ring" in bname or "pinky" in bname or "thumb" in bname:
+			var q: Quaternion = Quaternion.from_euler(Vector3(0.95, 0.0, 0.0))
+			skel.set_bone_pose_rotation(b_idx, q)
+
+
+func _find_skeleton_recursive(node: Node) -> Skeleton3D:
+	if node is Skeleton3D:
+		return node as Skeleton3D
+	for c in node.get_children():
+		var found: Skeleton3D = _find_skeleton_recursive(c)
+		if found != null:
+			return found
+	return null
+
+
+func _spawn_zeus_bolt_fx(target_pos: Vector3) -> void:
+	if not is_instance_valid(get_parent()):
+		return
+	var bolt := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.14
+	cm.bottom_radius = 0.05
+	cm.height = 14.0
+	bolt.mesh = cm
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.75, 0.95, 1.0)
+	mat.emission_enabled = true
+	mat.emission = Color(0.45, 0.88, 1.0)
+	mat.emission_energy_multiplier = 4.0
+	var bolt_tex: Texture2D = load("res://models/civilizations/greek/avatar_zeus/textures/sfx_g_lightning_bolt.png") as Texture2D
+	if bolt_tex != null:
+		mat.albedo_texture = bolt_tex
+		mat.emission_texture = bolt_tex
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	bolt.material_override = mat
+	get_parent().add_child(bolt)
+	bolt.global_position = target_pos + Vector3(0.0, 7.0, 0.0)
+	var tw: Tween = create_tween()
+	tw.tween_property(bolt, "scale:x", 0.05, 0.35)
+	tw.parallel().tween_property(bolt, "scale:z", 0.05, 0.35)
+	tw.tween_callback(bolt.queue_free)
+
+
+func _attach_zeus_god_head_and_armor(visual_root: Node3D) -> void:
+	var gear := Node3D.new()
+	gear.name = "ZeusGodGear"
+	visual_root.add_child(gear)
+
+	var skin_mat := StandardMaterial3D.new()
+	skin_mat.albedo_color = Color(0.86, 0.70, 0.56)
+	var beard_mat := StandardMaterial3D.new()
+	beard_mat.albedo_color = Color(0.95, 0.96, 1.0)
+	var gold_mat := StandardMaterial3D.new()
+	gold_mat.albedo_color = Color(0.96, 0.78, 0.22)
+	gold_mat.metallic = 0.85
+	gold_mat.roughness = 0.25
+	var cape_mat := StandardMaterial3D.new()
+	cape_mat.albedo_color = Color(0.10, 0.28, 0.78)
+	var eye_mat := StandardMaterial3D.new()
+	eye_mat.albedo_color = Color(0.4, 0.92, 1.0)
+	eye_mat.emission_enabled = true
+	eye_mat.emission = Color(0.35, 0.88, 1.0)
+	eye_mat.emission_energy_multiplier = 2.2
+
+	# Cabeça humana (substitui o capuz escuro)
+	var head := MeshInstance3D.new()
+	var hm := SphereMesh.new()
+	hm.radius = 0.16
+	hm.height = 0.34
+	head.mesh = hm
+	head.position = Vector3(0.0, 1.56, 0.02)
+	head.material_override = skin_mat
+	gear.add_child(head)
+
+	# Olhos brilhantes em azul elétrico
+	for sx in [-0.055, 0.055]:
+		var eye := MeshInstance3D.new()
+		var em := SphereMesh.new()
+		em.radius = 0.022
+		eye.mesh = em
+		eye.position = Vector3(sx, 1.58, 0.145)
+		eye.material_override = eye_mat
+		gear.add_child(eye)
+
+	# Cabelos brancos e barba longa de Zeus
+	var hair := MeshInstance3D.new()
+	var hrm := SphereMesh.new()
+	hrm.radius = 0.175
+	hair.mesh = hrm
+	hair.position = Vector3(0.0, 1.62, -0.02)
+	hair.material_override = beard_mat
+	gear.add_child(hair)
+
+	var beard := MeshInstance3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 0.11
+	bm.bottom_radius = 0.03
+	bm.height = 0.26
+	beard.mesh = bm
+	beard.position = Vector3(0.0, 1.38, 0.10)
+	beard.material_override = beard_mat
+	gear.add_child(beard)
+
+	# Coroa de louros dourada
+	var crown := MeshInstance3D.new()
+	var cm := TorusMesh.new()
+	cm.inner_radius = 0.14
+	cm.outer_radius = 0.18
+	crown.mesh = cm
+	crown.position = Vector3(0.0, 1.69, 0.01)
+	crown.rotation_degrees = Vector3(-12.0, 0.0, 0.0)
+	crown.material_override = gold_mat
+	gear.add_child(crown)
+
+	# Ombreiras olímpicas douradas
+	for sx in [-0.28, 0.28]:
+		var pauldron := MeshInstance3D.new()
+		var pm := SphereMesh.new()
+		pm.radius = 0.13
+		pauldron.mesh = pm
+		pauldron.scale = Vector3(1.2, 0.75, 1.1)
+		pauldron.position = Vector3(sx, 1.32, 0.0)
+		pauldron.material_override = gold_mat
+		gear.add_child(pauldron)
+
+	# Peitoral dourado + emblema de raio
+	var chest := MeshInstance3D.new()
+	var chm := BoxMesh.new()
+	chm.size = Vector3(0.36, 0.34, 0.22)
+	chest.mesh = chm
+	chest.position = Vector3(0.0, 1.18, 0.02)
+	chest.material_override = gold_mat
+	gear.add_child(chest)
+
+	# Manto azul royal nas costas
+	var cape := MeshInstance3D.new()
+	var cpm := BoxMesh.new()
+	cpm.size = Vector3(0.46, 0.95, 0.05)
+	cape.mesh = cpm
+	cape.position = Vector3(0.0, 0.92, -0.16)
+	cape.rotation_degrees = Vector3(10.0, 0.0, 0.0)
+	cape.material_override = cape_mat
+	gear.add_child(cape)
+
+	# Arma: Raio Mestre de Zeus (Cetro dourado + ponta de raio elétrico)
+	var weapon := Node3D.new()
+	weapon.name = "ZeusMasterBolt"
+	weapon.position = Vector3(0.36, 1.05, 0.22)
+	weapon.rotation_degrees = Vector3(15.0, 0.0, -8.0)
+	gear.add_child(weapon)
+
+	var shaft := MeshInstance3D.new()
+	var shm := CylinderMesh.new()
+	shm.top_radius = 0.025
+	shm.bottom_radius = 0.025
+	shm.height = 1.25
+	shaft.mesh = shm
+	shaft.material_override = gold_mat
+	weapon.add_child(shaft)
+
+	for i in range(3):
+		var seg := MeshInstance3D.new()
+		var sm := BoxMesh.new()
+		sm.size = Vector3(0.06, 0.22, 0.06)
+		seg.mesh = sm
+		seg.position = Vector3(0.04 if i % 2 == 0 else -0.04, 0.70 + i * 0.16, 0.0)
+		seg.rotation_degrees = Vector3(0.0, 0.0, 28.0 if i % 2 == 0 else -28.0)
+		seg.material_override = eye_mat
+		weapon.add_child(seg)

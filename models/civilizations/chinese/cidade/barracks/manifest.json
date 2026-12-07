@@ -1,0 +1,44 @@
+{
+  "unit": "barracks",
+  "civ": "chinese",
+  "category": "cidade",
+  "source_anim_txt": "barracks_anim.txt",
+  "base": "barracks_base.glb",
+  "sockets": [
+    "NECK",
+    "PELVIS",
+    "LEFTFOOT",
+    "RIGHTFOOT",
+    "HITPOINTBAR",
+    "GARRISONFLAG",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4",
+    "FIRE_5",
+    "FIRE_6",
+    "FIRE_7",
+    "FIRE_8",
+    "FIRE_9"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "death": "animations/death.glb"
+  },
+  "accessories": {
+    "NECK": "accessories/building_flag_barracks.glb",
+    "PELVIS": "accessories/building_flag_barracks.glb",
+    "Leftfoot": "accessories/terrain_c_bamboo.glb",
+    "Rightfoot": "accessories/terrain_c_bamboo.glb",
+    "attachpoint": "accessories/building_construction_c_long_brick.glb",
+    "face": "accessories/building_construction_c_long_brick.glb",
+    "chin": "accessories/building_construction_c_medium_brick.glb",
+    "leftfoot": "accessories/building_construction_c_medium_brick.glb",
+    "lefthand": "accessories/building_construction_c_small_brick.glb",
+    "leftleg": "accessories/building_construction_c_small_brick.glb"
+  },
+  "textures": [
+    "building_attachments.png"
+  ]
+}

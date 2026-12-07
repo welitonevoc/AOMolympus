@@ -1,0 +1,17 @@
+{
+  "unit": "shrine",
+  "civ": "chinese",
+  "category": "cidade",
+  "source_anim_txt": "shrine_anim.txt",
+  "base": "shrine_base.glb",
+  "sockets": [
+    "ATTACHPOINT",
+    "FACE",
+    "HITPOINTBAR"
+  ],
+  "animations": {},
+  "accessories": {},
+  "textures": [
+    "building_x_shrine.png"
+  ]
+}

@@ -1087,6 +1087,7 @@ const DIVINE_AVATARS_ROSTER: Dictionary = {
 		"id": "avatar_zeus",
 		"name": "Avatar Divino de Zeus",
 		"civ": "greek",
+		"major_god": "zeus_major",
 		"role": "god",
 		"min_age": 5,
 		"cost": {"food": 1000, "gold": 1000, "favor": 100},

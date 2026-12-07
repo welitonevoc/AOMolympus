@@ -1,0 +1,210 @@
+{
+  "schema_version": 1,
+  "id": "zeus_avatar",
+  "display_name": "Zeus (Avatar)",
+  "pantheon": "greek",
+  "kind": "god",
+  "base": {
+    "unit": "titan_gaia",
+    "path": "models/civilizations/shared/titan_gaia/titan_gaia_base.glb",
+    "copy_only": false,
+    "reason": "Silhueta humanoide gigante e presença imponente; tem morph animations: Idle, Death, Walk, Bored, Attack, Birth."
+  },
+  "scale": 1.0,
+  "texture_patches": [
+    {
+      "region": "hair",
+      "source": {
+        "generate": "solid_with_strands",
+        "color": "#F2F2F2"
+      },
+      "notes": "Cabelo branco. Repintar a região do cabelo/capuz da cabeça transplantada (tint branco)."
+    },
+    {
+      "region": "beard",
+      "source": {
+        "generate": "solid_with_strands",
+        "color": "#F5F5F5"
+      },
+      "notes": "Barba longa branca. Aplicar sobre a cabeça transplantada (tint branco)."
+    },
+    {
+      "region": "torso",
+      "source": {
+        "texture": "models/civilizations/greek/hero_greek_heracles/textures/hero_g_heracles.png",
+        "region": "torso_armor"
+      },
+      "notes": "Armadura olímpica épica baseada na textura de Hércules. Remapear por região UV; manter UV da base."
+    },
+    {
+      "region": "arms_legs",
+      "source": {
+        "texture": "models/civilizations/greek/hero_greek_heracles/textures/hero_g_heracles.png",
+        "region": "limbs_armor"
+      },
+      "notes": "Ombreiras, braceletes e grevas baseadas na textura de Hércules."
+    }
+  ],
+  "emissive": [
+    {
+      "region": "eyes",
+      "color": "#2EC8FF",
+      "intensity": 2.5,
+      "notes": "Olhos azul elétrico brilhantes."
+    }
+  ],
+  "accessories": [
+    {
+      "name": "laurel_crown",
+      "socket": "TOPOFHEAD",
+      "source": {
+        "generate": "laurel_ring",
+        "leaves": 24
+      },
+      "material": {
+        "color": "#D4AF37",
+        "metallic": 0.9,
+        "roughness": 0.35
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Coroa de louros dourada."
+    },
+    {
+      "name": "royal_cape",
+      "socket": "BACKCHEST",
+      "source": {
+        "generate": "cape_mesh",
+        "segments": 6
+      },
+      "material": {
+        "color": "#4169E1",
+        "roughness": 0.8
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Manto azul royal. Malha estática; sem simulação de tecido."
+    },
+    {
+      "name": "lightning_bolt",
+      "socket": "RIGHTHAND",
+      "source": {
+        "generate": "lightning_bolt_mesh"
+      },
+      "material": {
+        "color": "#FFFFFF",
+        "emissive_color": "#2EC8FF",
+        "emissive_intensity": 3.0,
+        "metallic": 0.0,
+        "roughness": 0.1
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Raio seguro na mão direita. Emissivo."
+    }
+  ],
+  "animations": {
+    "skeleton_compat": "morph_targets_only",
+    "roles": {
+      "idle": "Idle",
+      "birth": "Birth",
+      "death": "Death",
+      "walk": "Walk",
+      "bored": "Bored",
+      "cast": "Attack"
+    },
+    "cast_point": 0.35,
+    "notes": "titan_gaia usa morph targets. 'cast' usa Attack. Cast_point estimado em 35% da animação."
+  },
+  "powers": [
+    {
+      "id": "zeus_bolt",
+      "era": "mythic",
+      "trigger": "cast",
+      "cast_point": 0.35,
+      "effects": [
+        "bolt strike",
+        "bolt scorch",
+        "lightning sparks"
+      ],
+      "effects_status": "confirmar em godpowers/ e extrair assets",
+      "sound": "confirmar em sounds_sistema.md"
+    },
+    {
+      "id": "zeus_lightning_storm",
+      "era": "mythic",
+      "trigger": "cast",
+      "cast_point": 0.5,
+      "effects": [
+        "summon lightning storm",
+        "lightning storm",
+        "lightning cloud",
+        "lightning strike",
+        "lightning scorch"
+      ],
+      "effects_status": "confirmar em godpowers/ e extrair assets",
+      "sound": "confirmar"
+    }
+  ],
+  "budget": {
+    "max_tris": 25000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "provenance": "preenchido automaticamente por assemble_avatar.py",
+  "part_swaps": [
+    {
+      "part": "head",
+      "donor": {
+        "unit": "hero_greek_heracles",
+        "mesh": "head_from_hero_g_heracles",
+        "texture": "models/civilizations/greek/hero_greek_heracles/textures/hero_g_heracles_head.png"
+      },
+      "attach_bone": "HEAD",
+      "scale_to": "head_height_of_titan_gaia",
+      "offset": [0, 0, 0],
+      "hide_base_mesh": true,
+      "notes": "Rosto masculino de senhor barbudo (Hércules). Recolorir cabelo/barba para branco via tint."
+    }
+  ],
+  "texture_workflow": {
+    "work_dir": "work/avatars/zeus_avatar/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "titan_gaia",
+        "texture": "models/civilizations/shared/titan_gaia/textures/titan_x_gaia.png",
+        "copy_to": "work/avatars/zeus_avatar/src/base_gaia.png"
+      },
+      {
+        "role": "face_donor",
+        "unit": "hero_greek_heracles",
+        "texture": "models/civilizations/greek/hero_greek_heracles/textures/hero_g_heracles_head.png",
+        "copy_to": "work/avatars/zeus_avatar/src/face_donor.png"
+      },
+      {
+        "role": "armor_donor",
+        "unit": "hero_greek_heracles",
+        "texture": "models/civilizations/greek/hero_greek_heracles/textures/hero_g_heracles.png",
+        "copy_to": "work/avatars/zeus_avatar/src/armor_donor.png"
+      }
+    ],
+    "steps": [
+      "copy_sources",
+      "build_uv_masks",
+      "compose_regions",
+      "recolor_hair_beard_white",
+      "harmonize_skin",
+      "blend_seams",
+      "paint_eyes_emissive",
+      "export"
+    ],
+    "output": "models/civilizations/greek/avatar_zeus/textures/zeus_avatar_albedo_v1.png",
+    "rules": [
+      "nunca editar originais",
+      "mesma UV da base",
+      "nao inverter V",
+      "registrar proveniencia no manifest"
+    ]
+  }
+}

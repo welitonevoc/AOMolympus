@@ -1838,7 +1838,12 @@ func _build_galeria_olympus() -> void:
 
 
 func _open_galeria_olympus() -> void:
-	get_tree().change_scene_to_file("res://scenes/animation_test_gym.tscn")
+	if _galeria_olympus != null and is_instance_valid(_galeria_olympus):
+		_main_menu_panel.visible = false
+		_galeria_olympus.visible = true
+		_galeria_olympus.open_gallery()
+	else:
+		push_error("[TitleScreen] GaleriaOlympus não instanciada")
 
 
 func _launch_skirmish() -> void:

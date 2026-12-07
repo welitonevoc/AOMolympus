@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "id": "archer_zeus_lightning",
+  "display_name": "Archer Zeus (Lightning)",
+  "pantheon": "greek",
+  "kind": "god",
+  "base": {
+    "unit": "toxotes",
+    "path": "models/civilizations/greek/toxotes/toxotes_base.glb",
+    "copy_only": false,
+    "reason": "Base archer modelo com animações completas. Precisa de quiver cheia de raios e animação de atirar raio."
+  },
+  "scale": 1.0,
+  "texture_patches": [
+    {
+      "region": "hair",
+      "source": {
+        "generate": "solid_with_strands",
+        "color": "#F2F2F2"
+      },
+      "notes": "Cabelo branco. Repintar a região do cabelo/capuz da cabeça transplantada (tint branco)."
+    },
+    {
+      "region": "beard",
+      "source": {
+        "generate": "solid_with_strands",
+        "color": "#F5F5F5"
+      },
+      "notes": "Barba longa branca. Aplicar sobre a cabeça transplantada (tint branco)."
+    },
+    {
+      "region": "torso",
+      "source": {
+        "texture": "models/civilizations/greek/amazon_horse_archer/textures/amazon_horse_archer_base.png",
+        "region": "torso_armor"
+      },
+      "notes": "Armadura olímpica épica baseada na textura do arqueiro amazônico. Remapear por região UV; manter UV da base."
+    },
+    {
+      "region": "arms_legs",
+      "source": {
+        "texture": "models/civilizations/greek/amazon_horse_archer/textures/amazon_horse_archer_base.png",
+        "region": "limbs_armor"
+      },
+      "notes": "Ombreiras, braceletes e grevas baseadas na textura do arqueiro amazônico."
+    }
+  ],
+  "emissive": [
+    {
+      "region": "eyes",
+      "color": "#2EC8FF",
+      "intensity": 2.5,
+      "notes": "Olhos azul elétrico brilhantes."
+    }
+  ],
+  "accessories": [
+    {
+      "name": "quiver_full_lights",
+      "socket": "HITPOINTBAR",
+      "source": {
+        "generate": "quiver_full_lights"
+      },
+      "material": {
+        "color": "#FFFFFF",
+        "metallic": 0.0,
+        "roughness": 0.1
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Quiver cheia de raios de luz (bolas de luz)."
+    },
+    {
+      "name": "lightning_bolt",
+      "socket": "RIGHTHAND",
+      "source": {
+        "generate": "lightning_bolt"
+      },
+      "material": {
+        "color": "#FFFFFF",
+        "metallic": 0.0,
+        "roughness": 0.1,
+        "emissive_color": "#2EC8FF",
+        "emissive_intensity": 3.0
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Raio seguro na mão direita. Emissivo."
+    },
+    {
+      "name": "laurel_crown",
+      "socket": "TOPOFHEAD",
+      "source": {
+        "generate": "laurel_ring",
+        "leaves": 24
+      },
+      "material": {
+        "color": "#D4AF37",
+        "metallic": 0.9,
+        "roughness": 0.35
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Coroa de louros dourada."
+    },
+    {
+      "name": "royal_cape",
+      "socket": "BACKCHEST",
+      "source": {
+        "generate": "cape_mesh",
+        "segments": 6
+      },
+      "material": {
+        "color": "#4169E1",
+        "roughness": 0.8
+      },
+      "offset": [0, 0, 0],
+      "scale": 1.0,
+      "notes": "Manto azul royal. Malha estática; sem simulação de tecido."
+    }
+  ],
+  "animations": {
+    "skeleton_compat": "morph_targets_only",
+    "roles": {
+      "idle": "Idle",
+      "attack": "Attack",
+      "death": "Death",
+      "walk": "Walk",
+      "bored": "Bored",
+      "cast": "Attack"
+    },
+    "cast_point": 0.35,
+    "notes": "titan_gaia usa morph targets. 'cast' usa Attack. Cast_point estimado em 35% da animação."
+  },
+  "budget": {
+    "max_tris": 25000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/avatars/archer_zeus_lightning/provenance.json",
+  "part_swaps": [
+    {
+      "part": "quiver_full_lights",
+      "donor": {
+        "unit": "toxotes",
+        "mesh": "toxotes_base",
+        "texture": "models/civilizations/greek/toxotes/textures/archer_g_toxotes_standard.png"
+      },
+      "attach_bone": "HITPOINTBAR",
+      "scale_to": "toxotes_base",
+      "offset": [0, 0, 0],
+      "hide_base_mesh": true,
+      "notes": "Quiver cheia de raios de luz. Precisa ser gerado por script."
+    }
+  ],
+  "texture_workflow": {
+    "work_dir": "work/avatars/archer_zeus_lightning",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "toxotes",
+        "texture": "models/civilizations/greek/toxotes/textures/archer_g_toxotes_standard.png",
+        "copy_to": "work/avatars/archer_zeus_lightning/src/base_gaia.png"
+      }
+    ],
+    "steps": [
+      "copy_sources",
+      "build_uv_masks",
+      "compose_regions",
+      "recolor_hair_beard_white",
+      "harmonize_skin",
+      "blend_seams",
+      "paint_eyes_emissive",
+      "export"
+    ],
+    "output": "models/civilizations/greek/avatar_zeus_lightning/textures/archer_zeus_lightning_albedo_v1.png",
+    "rules": [
+      "nunca editar originais",
+      "mesma UV da base",
+      "nao inverter V",
+      "registrar proveniencia no manifest"
+    ]
+  }
+}

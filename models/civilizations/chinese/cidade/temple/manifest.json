@@ -1,0 +1,47 @@
+{
+  "unit": "temple",
+  "civ": "chinese",
+  "category": "cidade",
+  "source_anim_txt": "temple_anim.txt",
+  "base": "temple_base.glb",
+  "sockets": [
+    "RIGHTHAND",
+    "FACE",
+    "HITPOINTBAR",
+    "GARRISONFLAG",
+    "GATHERPOINT",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4",
+    "FIRE_5",
+    "FIRE_6",
+    "FIRE_7",
+    "FIRE_8",
+    "FIRE_9"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "death": "animations/death.glb"
+  },
+  "accessories": {
+    "Righthand": "accessories/world_c_statue_guanyin.glb",
+    "FACE": "accessories/world_c_bush_short.glb",
+    "attachpoint": "accessories/building_construction_c_long_brick.glb",
+    "face": "accessories/building_construction_c_long_brick.glb",
+    "chin": "accessories/building_construction_c_medium_brick.glb",
+    "leftfoot": "accessories/building_construction_c_medium_brick.glb",
+    "lefthand": "accessories/building_construction_c_small_brick.glb",
+    "leftleg": "accessories/building_construction_c_small_brick.glb",
+    "Leftleg": "accessories/terrain_c_bamboo.glb",
+    "Rightfoot": "accessories/terrain_c_bamboo.glb",
+    "Lefthand": "accessories/terrain_c_bamboo.glb",
+    "Leftfoot": "accessories/terrain_c_bamboo.glb",
+    "Rightleg": "accessories/terrain_c_bamboo.glb",
+    "Neck": "accessories/world_c_statue_guanyin.glb",
+    "NECK": "accessories/world_c_statue_guanyin.glb",
+    "leftthigh": "accessories/building_vineb.glb"
+  },
+  "textures": []
+}

@@ -1,0 +1,25 @@
+{
+  "unit": "divine_altar",
+  "civ": "chinese",
+  "category": "cidade",
+  "source_anim_txt": "monument_anim.txt",
+  "base": "divine_altar_base.glb",
+  "sockets": [
+    "HITPOINTBAR",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4"
+  ],
+  "animations": {
+    "gather": "animations/gather.glb",
+    "idle": "animations/idle.glb",
+    "death": "animations/death.glb"
+  },
+  "accessories": {
+    "hotspot": "accessories/building_c_monument1_stand.glb",
+    "CHIN": "accessories/building_construction_c_small_brick.glb"
+  },
+  "textures": []
+}

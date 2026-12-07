@@ -19,6 +19,6 @@
 === [7] BUILDING:town_center | path=res://models/civilizations/greek/cidade/town_center/town_center_age1.glb | root=Node3D pos=(0.0, 0.0, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
   MI: MeshRoot vis=true layers=1 sc=4 aabb=[P: (-5.125, -3.375, -5.40625), S: (10.5, 6.6875, 10.625)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
   total_mesh_instances=1
-=== [8] UNIT:villager_greek:idle | path=res://models/civilizations/greek/villager_greek/greek_consolidated.glb | root=Node3D pos=(0.0, 1.398438, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
-  MI: MeshRoot vis=true layers=1 sc=3 aabb=[P: (-0.466797, -1.398438, -0.145508), S: (0.859375, 2.113281, 0.436523)] mat0=StandardMaterial3D(tex=true,col=(1.0, 1.0, 1.0, 1.0),tr=0,cull=2)
+=== [8] UNIT:villager_greek:idle | path=res://models/civilizations/greek/villager_greek/animations/idle.glb | root=Node3D pos=(0.0, 1.398438, 0.0) scale=(1.0, 1.0, 1.0) vis=true ===
+  MI: MeshRoot vis=true layers=1 sc=3 aabb=[P: (-0.466797, -1.398438, -0.145508), S: (0.875, 2.113281, 0.436523)] mat0=StandardMaterial3D(tex=true,col=(1.06, 1.02, 0.98, 1.0),tr=0,cull=2)
   total_mesh_instances=1

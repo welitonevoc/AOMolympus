@@ -1,0 +1,38 @@
+{
+  "unit": "colossus_zeus",
+  "display_name": "Colossus de Zeus",
+  "civ": "greek",
+  "category": "unidades",
+  "source_anim_txt": "colossus_anim.txt",
+  "base": "colossus_base.glb",
+  "sockets": [
+    "LEFTHAND",
+    "RIGHTHAND",
+    "TOPOFHEAD",
+    "FRONTCHEST",
+    "BACKCHEST",
+    "FRONTABDOMEN",
+    "LEFTFOOT",
+    "RIGHTFOOT",
+    "LEFTFOREARM",
+    "RIGHTFOREARM",
+    "HITPOINTBAR"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "death": "animations/death.glb",
+    "walk": "animations/walk.glb",
+    "attack": "animations/attack.glb"
+  },
+  "accessories": {
+    "righthand": "accessories/colossus_sword.glb"
+  },
+  "textures": [
+    "special_g_colossus_map.png",
+    "special_g_colossus_sword.png"
+  ],
+  "provenance": {
+    "base": "colossus",
+    "note": "Variante do Colossus com espada, dedicada a Zeus"
+  }
+}

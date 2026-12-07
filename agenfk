@@ -1,24 +1,20 @@
 #!/bin/bash
 # ============================================================================
-# agenfk — Wrapper para rodar o AgEnFK (instalado em com.agy)
+# agenfk — Wrapper para rodar o AgEnFK (build local em /data/user/0/com.androidharness.app/files/linux/agenfk-src)
 # ============================================================================
-# O AgEnFK está instalado na pasta privada do app com.agy (u0_a290).
+# Build local do AgEnFK clonado de https://github.com/cglab-public/agenfk
 # Este wrapper no sdcard permite versionar a configuração no GitHub e
-# executar o AgEnFK a partir de qualquer shell que tenha acesso ao com.agy.
+# executar o AgEnFK a partir de qualquer shell.
 # ============================================================================
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
-# Aponta para a instalação real no com.agy
-export HOME="/data/user/0/com.agy/files/.agenfk"
-export AGENFK_HOME="/data/user/0/com.agy/files/.local/share/agenfk"
-export AGENFK_CONFIG_DIR="/data/user/0/com.agy/files/.agenfk"
+# Aponta para o build local
+export AGENFK_HOME="/data/user/0/com.androidharness.app/files/linux/agenfk-src"
+export AGENFK_CONFIG_DIR="$SCRIPT_DIR/.agenfk-install/.agenfk"
 
-# Copia de segurança da config no sdcard (para versionar no Git)
-# Se o com.agy não estiver acessível, usa a cópia local
-if [ ! -f "/data/user/0/com.agy/files/.agenfk/config.json" ] && [ -f "$SCRIPT_DIR/.agenfk-install/.agenfk/config.json" ]; then
-    export HOME="$SCRIPT_DIR/.agenfk-install/.agenfk"
-    export AGENFK_CONFIG_DIR="$SCRIPT_DIR/.agenfk-install/.agenfk"
-fi
+# Configuração do projeto AgEnFK
+export AGENFK_PROJECT_ID="6b54828f-77d9-4615-95d4-5e7d7f611697"
 
-exec node "$AGENFK_HOME/packages/cli/bin/agenfk.js" "$@"
+# Executa o CLI buildado
+exec node "$AGENFK_HOME/packages/cli/dist/index.js" "$@"

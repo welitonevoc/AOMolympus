@@ -1,0 +1,57 @@
+{
+  "unit": "archer_zeus_lightning",
+  "civ": "greek",
+  "category": "gods",
+  "source_anim_txt": "toxotes_anim.txt",
+  "base": "archer_zeus_lightning_base.glb",
+  "sockets": [
+    "LEFTHAND",
+    "RIGHTHAND",
+    "TOPOFHEAD",
+    "FRONTCHEST",
+    "BACKCHEST",
+    "FRONTABDOMEN",
+    "LEFTFOOT",
+    "RIGHTFOOT",
+    "LEFTFOREARM",
+    "RIGHTFOREARM",
+    "HITPOINTBAR"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "walk": "animations/walk.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb",
+    "cast": "animations/attack.glb"
+  },
+  "accessories": {
+    "Righthand": "accessories/attachments_a_bow.glb",
+    "TopOfHead": "accessories/archer_g_toxotes_head_standard.glb",
+    "leftforearm": "accessories/attachments_g_shield_small_copper.glb",
+    "righthand": "accessories/attachments_a_bow.glb",
+    "quiver": "accessories/quiver_lightning.glb",
+    "lightning_bolt": "accessories/lightning_bolt.glb"
+  },
+  "textures": [
+    "archer_zeus_lightning_albedo_v1.png",
+    "attachments_a_bow_map.png",
+    "attachments_a_arrow_map.png"
+  ],
+  "god": "zeus",
+  "provenance": {
+    "base": "toxotes",
+    "face_donor": "agamemnon",
+    "armor_donor": "arkantos",
+    "recipe": "recipes/archer_zeus_lightning.recipe.json"
+  },
+  "budget": {
+    "max_tris": 25000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "animation_roles": {
+    "cast": "attack",
+    "cast_point": 0.35,
+    "cast_anim_name": "pick_lightning_from_quiver_and_shoot"
+  }
+}

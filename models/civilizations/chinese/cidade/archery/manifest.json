@@ -1,0 +1,46 @@
+{
+  "unit": "archery",
+  "civ": "chinese",
+  "category": "cidade",
+  "source_anim_txt": "archery range_anim.txt",
+  "base": "archery_base.glb",
+  "sockets": [
+    "FACE",
+    "PELVIS",
+    "RIGHTLEG",
+    "LEFTFOOT",
+    "HITPOINTBAR",
+    "GARRISONFLAG",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4",
+    "FIRE_5",
+    "FIRE_6",
+    "FIRE_7",
+    "FIRE_8",
+    "FIRE_9"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "death": "animations/death.glb"
+  },
+  "accessories": {
+    "Face": "accessories/building_c_arfence.glb",
+    "PELVIS": "accessories/building_flag_archery.glb",
+    "Leftfoot": "accessories/terrain_c_bamboo.glb",
+    "Rightleg": "accessories/terrain_c_bamboo.glb",
+    "attachpoint": "accessories/building_construction_c_long_brick.glb",
+    "face": "accessories/building_construction_c_long_brick.glb",
+    "chin": "accessories/building_construction_c_medium_brick.glb",
+    "leftfoot": "accessories/building_construction_c_medium_brick.glb",
+    "lefthand": "accessories/building_construction_c_small_brick.glb",
+    "leftleg": "accessories/building_construction_c_small_brick.glb",
+    "Rightfoot": "accessories/terrain_c_bamboo.glb",
+    "Rightear": "accessories/terrain_c_bamboo.glb"
+  },
+  "textures": [
+    "building_attachments.png"
+  ]
+}

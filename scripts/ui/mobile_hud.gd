@@ -1132,20 +1132,12 @@ func _build_campaign_objectives_panel() -> void:
 
 
 func _build_minimap_dock() -> void:
-	# Container do Minimapa Tático quadrado limpo (sem botões por cima) no canto inferior direito
+	# Container do Minimapa Tático quadrado encaixado 100% dentro da moldura direita via HUD_SLOTS["minimap"]
 	var dock := Control.new()
 	dock.name = "MinimapTacticalDock"
-	dock.anchor_left = 0.751
-	dock.anchor_right = 0.990
-	dock.anchor_top = 0.70
-	dock.anchor_bottom = 0.988
-	dock.offset_left = 0.0
-	dock.offset_right = 0.0
-	dock.offset_top = 0.0
-	dock.offset_bottom = 0.0
 	dock.clip_contents = true
 	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(dock)
+	_attach_to_hud_slot(dock, "minimap", 0.0)
 
 	# 1. O Minimapa Tático Quadrado limpo
 	_minimap = TacticalMinimap.new()
@@ -1421,12 +1413,14 @@ func _build_unit_inspection_card() -> void:
 
 func _build_bottom_right_commands() -> void:
 	# Menu de construção/comandos filho direto da moldura inferior via HUD_SLOTS["commands"]
-	var panel := PanelContainer.new()
+	# Usa Control (não PanelContainer) para nunca expandir além dos limites do slot sobre o Pilar 1
+	var panel := Control.new()
+	panel.name = "ClassicCommandsSlot"
 	panel.clip_contents = true
-	panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_attach_to_hud_slot(panel, "commands", 4.0)
 
 	var outer_vbox := VBoxContainer.new()
+	outer_vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	outer_vbox.add_theme_constant_override("separation", 0)
 	panel.add_child(outer_vbox)
 

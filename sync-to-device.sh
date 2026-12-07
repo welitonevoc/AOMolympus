@@ -1,28 +1,34 @@
 #!/bin/bash
 # ============================================================================
-# sync-to-device.sh — Sincronização TOTAL (/sdcard Godot -> interno com.agy)
+# sync-to-sdcard.sh — Sincronização Workspace → /sdcard
 # ============================================================================
-# Copia TUDO do /sdcard para a pasta privada do app com.agy (u0_a290),
-# exceto o .git (repositorio separado).
-# Use quando modifica algo no /sdcard e quer espelhar para o com.agy.
+# Copia TUDO do workspace para /sdcard/Documents/age of mythology olympus
+# exceto .git, node_modules, .agenfk-install, .freellmapi-install, debug_model_diag.txt
+# Execute após qualquer commit/procedimento para manter o device atualizado.
 # ============================================================================
-SRC="/storage/emulated/0/Documents/age of mythology olympus"
-DST="/data/user/0/com.agy/files/projects/age_of_mythology_olympus"
+SRC="/root/Documents/deepseek-harness/default-workspace/age of mythology olympus"
+DST="/sdcard/Documents/age of mythology olympus"
 
 mkdir -p "$DST"
 
-# Copia TUDO (arquivos e diretorios) exceto .git
-for item in "$SRC"/* "$SRC"/.*; do
-    nome=$(basename "$item")
-    [ "$nome" = "." ]  && continue
-    [ "$nome" = ".." ] && continue
-    [ "$nome" = ".git" ] && continue
+# Excluir arquivos/diretórios que não devem ir pro device
+EXCLUDES=(
+    ".git"
+    "node_modules"
+    ".agenfk-install"
+    ".freellmapi-install"
+    "debug_model_diag.txt"
+    "*.log"
+    "*.tmp"
+)
 
-    if [ -d "$item" ]; then
-        cp -rf "$item" "$DST/" 2>/dev/null
-    elif [ -f "$item" ]; then
-        cp -f "$item" "$DST/" 2>/dev/null
-    fi
+# Build rsync exclude args
+EXCLUDE_ARGS=()
+for pattern in "${EXCLUDES[@]}"; do
+    EXCLUDE_ARGS+=("--exclude=$pattern")
 done
 
-echo "✅ [Sync Total] Sincronizado de /sdcard/Documents para /data/user/0/com.agy/files/projects/age_of_mythology_olympus (exceto .git)"
+# Sincronizar com rsync (mais rápido e confiável que cp)
+rsync -av --delete "${EXCLUDE_ARGS[@]}" "$SRC/" "$DST/"
+
+echo "✅ [Sync Workspace → SDCard] Sincronizado de $SRC para $DST (excluídos: ${EXCLUDES[*]})"

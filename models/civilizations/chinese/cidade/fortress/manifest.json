@@ -1,0 +1,54 @@
+{
+  "unit": "fortress",
+  "civ": "chinese",
+  "category": "cidade",
+  "source_anim_txt": "fortress_anim.txt",
+  "base": "fortress_base.glb",
+  "sockets": [
+    "FACE",
+    "CHIN",
+    "LEFTEAR",
+    "RIGHTEAR",
+    "NECK",
+    "RIGHTSHOULDER",
+    "PELVIS",
+    "LEFTTHIGH",
+    "RIGHTTHIGH",
+    "LEFTFOOT",
+    "RIGHTFOOT",
+    "LEFTFOREARM",
+    "RIGHTFOREARM",
+    "HITPOINTBAR",
+    "GARRISONFLAG",
+    "GATHERPOINT",
+    "FIRE_0",
+    "FIRE_1",
+    "FIRE_2",
+    "FIRE_3",
+    "FIRE_4",
+    "FIRE_5",
+    "FIRE_6",
+    "FIRE_7",
+    "FIRE_8",
+    "FIRE_9",
+    "LAUNCHPOINT"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb"
+  },
+  "accessories": {
+    "Leftfoot": "accessories/terrain_c_bamboo.glb",
+    "Rightfoot": "accessories/terrain_c_bamboo.glb",
+    "attachpoint": "accessories/building_construction_c_long_brick.glb",
+    "face": "accessories/building_construction_c_long_brick.glb",
+    "chin": "accessories/building_construction_c_medium_brick.glb",
+    "leftfoot": "accessories/building_construction_c_medium_brick.glb",
+    "lefthand": "accessories/building_construction_c_small_brick.glb",
+    "leftleg": "accessories/building_construction_c_small_brick.glb"
+  },
+  "textures": [
+    "building_attachments.png"
+  ]
+}

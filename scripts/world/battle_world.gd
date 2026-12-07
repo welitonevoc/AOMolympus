@@ -130,6 +130,207 @@ func _setup_match_initialization() -> void:
 			"",
 			GameState.enemy_pantheon
 		)
+	if Engine.get_meta("arena_test_mode", false):
+		call_deferred("_setup_arena_test_dummy")
+
+
+var _is_arena_mode: bool = false
+var _arena_center_pos: Vector3 = Vector3.ZERO
+
+func _setup_arena_test_dummy() -> void:
+	Engine.set_meta("arena_test_mode", false)
+	_is_arena_mode = true
+	if is_instance_valid(_victory_rules):
+		_victory_rules.queue_free()
+		_victory_rules = null
+	var udata: Dictionary = Engine.get_meta("arena_unit_data", {})
+	var pantheon: String = String(udata.get("pantheon", GameState.active_pantheon))
+	var uid: String = String(udata.get("id", "villager")).replace("olympus_", "")
+	var center_pos: Vector3 = Vector3(0.0, 0.0, 0.0)
+	for child in _entities_root.get_children():
+		if child is UnitActor and String((child as UnitActor).faction) == "player":
+			center_pos = (child as Node3D).position
+			break
+	_arena_center_pos = center_pos
+	# Limpar centro urbano, aldeões, animais e inimigos da partida normal (Arena limpa)
+	for child in _entities_root.get_children():
+		child.queue_free()
+	# Spawna apenas o Espantalho de Treino em Pose T (sem aldeão inicial)
+	_spawn_arena_dummy(center_pos + Vector3(2.5, 0.0, 0.0))
+	_build_arena_spawner_ui()
+
+
+func _spawn_arena_dummy(pos: Vector3) -> void:
+	var dummy: UnitActor = spawn_unit("villager", pos, "enemy", "greek")
+	if dummy != null:
+		dummy.set_meta("is_immortal_dummy", true)
+		dummy.max_hp = 999999
+		dummy.current_hp = 999999
+		dummy.base_attack = 0.0
+		dummy.base_speed = 0.0
+		dummy.display_name = "Espantalho de Treino"
+		for c in dummy.get_children():
+			if c.name == "VisualHolder" or c is Node3D:
+				for sub in c.get_children():
+					sub.queue_free()
+				var tpose := _build_arena_tpose_dummy()
+				c.add_child(tpose)
+				break
+
+
+func _build_arena_spawner_ui() -> void:
+	var layer := CanvasLayer.new()
+	layer.name = "ArenaSpawnerLayer"
+	layer.layer = 30
+	add_child(layer)
+
+	var panel := PanelContainer.new()
+	panel.set_anchors_preset(Control.PRESET_CENTER_RIGHT)
+	panel.offset_left = -210
+	panel.offset_right = -10
+	panel.offset_top = -170
+	panel.offset_bottom = 170
+	layer.add_child(panel)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 6)
+	panel.add_child(vbox)
+
+	var title := Label.new()
+	title.text = "🎯 ARENA — SPAWNER"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	vbox.add_child(title)
+
+	var opt_unit := OptionButton.new()
+	var unit_list: Array = [
+		["⚡ Deus Zeus", "avatar_zeus"],
+		["Aldeão", "villager"],
+		["Hoplita", "hoplite"],
+		["Arqueiro", "toxotes"],
+		["Cavalaria", "hippikon"],
+		["Herói Ajax", "hero_greek_ajax"],
+		["Minotauro", "minotaur"],
+		["Colosso", "colossus"],
+		["⚡ Colosso de Zeus", "colossus_zeus"],
+		["Centauro", "centaur"],
+		["Ciclope", "cyclops"],
+		["Espantalho (Pose T)", "dummy"],
+	]
+	for u in unit_list:
+		opt_unit.add_item(String(u[0]))
+	vbox.add_child(opt_unit)
+
+	var opt_side := OptionButton.new()
+	opt_side.add_item("Aliado (Player)")
+	opt_side.add_item("Inimigo (Enemy)")
+	vbox.add_child(opt_side)
+
+	var opt_qty := OptionButton.new()
+	opt_qty.add_item("1x")
+	opt_qty.add_item("3x")
+	opt_qty.add_item("5x")
+	vbox.add_child(opt_qty)
+
+	var btn_spawn := Button.new()
+	btn_spawn.text = "+ Adicionar na Arena"
+	btn_spawn.pressed.connect(func() -> void:
+		var idx: int = opt_unit.selected
+		var slug: String = String(unit_list[idx][1])
+		var fac: String = "player" if opt_side.selected == 0 else "enemy"
+		var qty_map: Array[int] = [1, 3, 5]
+		var qty: int = qty_map[opt_qty.selected]
+		for i in range(qty):
+			var off_x: float = (-3.0 if fac == "player" else 3.0) + randf_range(-1.5, 1.5)
+			var off_z: float = randf_range(-2.5, 2.5)
+			var pos: Vector3 = _arena_center_pos + Vector3(off_x, 0.0, off_z)
+			if slug == "dummy":
+				_spawn_arena_dummy(pos)
+			else:
+				var sp_pantheon: String = "greek" if slug == "avatar_zeus" else GameState.active_pantheon
+				var u: UnitActor = spawn_unit(slug, pos, fac, sp_pantheon)
+				if u != null and fac == "enemy":
+					u.set_stance("aggressive")
+					for child in _entities_root.get_children():
+						if child is UnitActor and String((child as UnitActor).faction) == "player" and (child as UnitActor).hp > 0.0:
+							u.command_attack(child as Node3D)
+							break
+	)
+	vbox.add_child(btn_spawn)
+
+	var btn_clear := Button.new()
+	btn_clear.text = "🗑 Limpar Arena"
+	btn_clear.pressed.connect(func() -> void:
+		for child in _entities_root.get_children():
+			child.queue_free()
+	)
+	vbox.add_child(btn_clear)
+
+	var btn_back := Button.new()
+	btn_back.text = "← Voltar Menu"
+	btn_back.pressed.connect(func() -> void:
+		get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+	)
+	vbox.add_child(btn_back)
+
+
+func _build_arena_tpose_dummy() -> Node3D:
+	var root := Node3D.new()
+	root.name = "TPoseDummy"
+	var wood := StandardMaterial3D.new()
+	wood.albedo_color = Color(0.42, 0.27, 0.15)
+	var straw := StandardMaterial3D.new()
+	straw.albedo_color = Color(0.76, 0.64, 0.36)
+	var target_mat := StandardMaterial3D.new()
+	target_mat.albedo_color = Color(0.85, 0.18, 0.18)
+
+	var post := MeshInstance3D.new()
+	var pm := CylinderMesh.new()
+	pm.top_radius = 0.08
+	pm.bottom_radius = 0.10
+	pm.height = 2.2
+	post.mesh = pm
+	post.position = Vector3(0.0, 1.1, 0.0)
+	post.material_override = wood
+	root.add_child(post)
+
+	var arms := MeshInstance3D.new()
+	var am := BoxMesh.new()
+	am.size = Vector3(1.6, 0.14, 0.14)
+	arms.mesh = am
+	arms.position = Vector3(0.0, 1.55, 0.0)
+	arms.material_override = wood
+	root.add_child(arms)
+
+	var torso := MeshInstance3D.new()
+	var tm := CylinderMesh.new()
+	tm.top_radius = 0.30
+	tm.bottom_radius = 0.24
+	tm.height = 0.85
+	torso.mesh = tm
+	torso.position = Vector3(0.0, 1.35, 0.0)
+	torso.material_override = straw
+	root.add_child(torso)
+
+	var bullseye := MeshInstance3D.new()
+	var bm := CylinderMesh.new()
+	bm.top_radius = 0.20
+	bm.bottom_radius = 0.20
+	bm.height = 0.06
+	bullseye.mesh = bm
+	bullseye.rotation_degrees = Vector3(0.0, 0.0, 90.0)
+	bullseye.position = Vector3(-0.28, 1.38, 0.0)
+	bullseye.material_override = target_mat
+	root.add_child(bullseye)
+
+	var head := MeshInstance3D.new()
+	var hm := SphereMesh.new()
+	hm.radius = 0.22
+	head.mesh = hm
+	head.position = Vector3(0.0, 1.98, 0.0)
+	head.material_override = straw
+	root.add_child(head)
+
+	return root
 
 
 func get_fog_system() -> FogOfWarSystem:
@@ -593,6 +794,8 @@ func _on_building_destroyed(building: BuildingActor) -> void:
 		GameState.record_wonder_destroyed(building.faction)
 		return
 	if building.building_kind != "town_center":
+		return
+	if _is_arena_mode:
 		return
 	if not is_instance_valid(_victory_rules):
 		if building.faction == "enemy":

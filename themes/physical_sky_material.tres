@@ -1,0 +1,17 @@
+[gd_resource type="PhysicalSkyMaterial" load_steps=1 format=3 uid="uid://physical_sky_mat"]
+
+[resource]
+sun_latitude = 0.6
+sun_longitude = 0.8
+sun_angular_distance = 0.53
+sun_size = 0.04
+sun_color = Color(1.0, 0.9, 0.8, 1.0)
+sun_energy = 4.0
+mie_coefficient = 0.003
+rayleigh_coefficient = 0.006
+mie_distribution = 0.7
+ground_color = Color(0.15, 0.12, 0.1, 1.0)
+horizon_color = Color(0.6, 0.45, 0.3, 1.0)
+zenith_color = Color(0.2, 0.3, 0.5, 1.0)
+max_luminance = 25000.0
+exposure_normalization = true

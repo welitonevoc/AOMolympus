@@ -10,7 +10,7 @@ static var _manifest_cache: Dictionary = {}
 ## Mapeamento oficial (panteao -> classe -> pasta autocontida AoM: The Titans)
 const AOM_UNIT_BUNDLES: Dictionary = {
 	"greek": {
-		"villager": ["villager_greek"],
+		"villager": ["villager_greek", "villager_greek_zeus", "villager_greek_hades", "villager_greek_poseidon"],
 		"infantry": ["hoplite", "swordman", "spartan_hoplite", "theban_sacred_band"],
 		"archer": ["toxotes", "agrianian"],
 		"cavalry": ["hippikon", "amazon_horse_archer"],
@@ -21,7 +21,7 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 			"ajax", "hector", "kos", "phocus", "pollux", "teleon", "idas", "tarkus",
 			"helle", "acheus", "libon", "philon", "zethos", "charon", "hero_physician"
 		],
-		"myth": ["minotaur", "colossus", "centaur", "cyclops", "chimera", "hippocampus"],
+		"myth": ["minotaur", "colossus", "colossus_zeus", "centaur", "cyclops", "chimera", "hippocampus"],
 		"god": ["avatar_zeus", "avatar_poseidon", "avatar_hades"],
 	},
 	"egyptian": {
@@ -35,7 +35,7 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 			"general_imothep", "ahhotep", "neheb", "amnu", "sethos", "tiye",
 			"djoser", "amnus_guard", "corrupted_son_of_osiris"
 		],
-		"myth": ["apep_colossal", "petsuchos", "avenger", "anubite", "sphinx", "armored_elephant"],
+		"myth": ["apep_colossal", "petsuchos", "avenger", "sphinx", "armored_elephant"],
 		"god": ["avatar_ra", "avatar_isis", "avatar_set"],
 	},
 	"norse": {
@@ -45,7 +45,7 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 		"cavalry": ["raiding_cavalry", "jarl"],
 		"hero": [
 			"hero_valkyrie_em", "hero_brun",
-			"hersir",
+			"hero_norse",
 			"vibald", "angrim", "niordsir", "ulf", "harald", "skarde", "bjorn"
 		],
 		"myth": [
@@ -57,9 +57,9 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 	},
 	"atlantean": {
 		"villager": ["villager_atlantean"],
-		"infantry": ["murmillo", "destroyer", "fanatic"],
+		"infantry": ["murmillo", "fanatic"],
 		"archer": ["archer_atlantean"],
-		"cavalry": ["turma", "contarius"],
+		"cavalry": ["javelin_cavalry", "contarius"],
 		"siege": ["siege_onager"],
 		"hero": [
 			"villager_atlantean_hero", "archer_atlantean_hero", "ajax_frost",
@@ -166,19 +166,33 @@ const AOM_BUILDING_BUNDLES: Dictionary = {
 		"titan_gate": ["egyptian/titan_gate"],
 	},
 	"aztec": {
-		"town_center": ["aztec/town_center"],
-		"house": ["aztec/house"],
-		"temple": ["aztec/temple", "aztec/tzompantli"],
-		"barracks": ["aztec/barracks"],
-		"archery": ["aztec/calmecac"],
-		"stable": ["aztec/calmecac"],
-		"tower": ["aztec/tower"],
-		"fortress": ["aztec/calmecac"],
-		"divine_altar": ["aztec/tzompantli", "aztec/temple"],
-		"wonder": ["aztec/wonder_quetzalcoatl", "aztec/wonder_huitzilopochtli", "aztec/wonder_tezcatlipoca"],
-		"titan_gate": ["aztec/titan_gate"],
-	},
-	"roman": {
+			"town_center": ["aztec/town_center"],
+			"house": ["aztec/house"],
+			"temple": ["aztec/temple", "aztec/tzompantli"],
+			"barracks": ["aztec/barracks"],
+			"archery": ["aztec/calmecac"],
+			"stable": ["aztec/calmecac"],
+			"tower": ["aztec/tower"],
+			"fortress": ["aztec/calmecac"],
+			"divine_altar": ["aztec/tzompantli", "aztec/temple"],
+			"wonder": ["aztec/wonder_quetzalcoatl", "aztec/wonder_huitzilopochtli", "aztec/wonder_tezcatlipoca"],
+			"titan_gate": ["aztec/titan_gate"],
+		},
+		"chinese": {
+			"town_center": ["greek/town_center", "egyptian/settlement_level_1"],
+			"house": ["greek/storehouse", "egyptian/house"],
+			"temple": ["greek/temple_underworld", "egyptian/temple"],
+			"barracks": ["greek/academy"],
+			"archery": ["greek/archery_range"],
+			"stable": ["greek/stable"],
+			"tower": ["shared/tower", "egyptian/starting_tower"],
+			"fortress": ["greek/fortress"],
+			"divine_altar": ["greek/santuario_grego", "egyptian/monument", "greek/temple_underworld"],
+			"shrine": ["greek/santuario_grego"],
+			"wonder": ["egyptian/wonder"],
+			"titan_gate": ["egyptian/titan_gate"],
+		},
+		"roman": {
 		"town_center": ["greek/town_center"],
 		"house": ["greek/storehouse"],
 		"temple": ["roman/temple_of_jupiter", "greek/temple_underworld"],
@@ -188,9 +202,60 @@ const AOM_BUILDING_BUNDLES: Dictionary = {
 		"tower": ["shared/tower"],
 		"fortress": ["greek/fortress"],
 		"divine_altar": ["roman/temple_of_jupiter"],
+		"shrine": ["greek/santuario_grego", "egyptian/santuario_egipcio"],
 		"wonder": ["roman/temple_of_jupiter"],
 		"titan_gate": ["egyptian/titan_gate"],
 	},
+}
+
+## Fallbacks INTENCIONAIS (design/histórico) — NÃO corrigir, não alertar no validador.
+## Chave = "panteao/building_kind" que aponta propositalmente para outro panteao.
+## Valor = slug(s) de destino (string ou array).
+const INTENTIONAL_FALLBACKS: Dictionary = {
+	"aztec/stable": "greek/stable",                               # Astecas não tinham cavalaria no AoM original
+	"greek/house": ["greek/storehouse", "greek/granary"],         # Gregos usam drop-offs (storehouse/granary) como "house" populacional
+	"egyptian/stable": "greek/stable",                            # Egípcios: cavalaria só via Migdol Stronghold (fortress)
+	"norse/tower": "shared/tower",                                # Torre genérica de upgrade compartilhado (Watch Tower)
+	"atlantean/tower": "shared/tower",                            # Idem: torre de upgrade genérica além da Tower Mirror própria
+	"greek/tower": "shared/tower",                                # Grego usa shared/tower como fallback de torre genérica
+	"greek/wonder": "egyptian/wonder",                            # Wonder grego não modelado ainda; usa egípcio temporariamente
+	"greek/titan_gate": "egyptian/titan_gate",                    # Titan gate grego não modelado ainda
+	"norse/wonder": "egyptian/wonder",                            # Wonder nórdico só tem destruição; vivo usa egípcio
+	"norse/titan_gate": "egyptian/titan_gate",                    # Titan gate nórdico não modelado
+	"atlantean/wonder": "egyptian/wonder",                        # Wonder atlanteano só tem destruição; vivo usa egípcio
+	"atlantean/titan_gate": "egyptian/titan_gate",                # Titan gate atlanteano não modelado (exceto sky_passage)
+	"chinese/*": "greek/*",                                       # Chinês: pasta cidade/ inexistente; todo fallback para grego/egípcio
+	"roman/*": "greek/*",                                         # Romano: quase vazio; fallback majoritário grego
+}
+
+## Fallbacks por FALTA DE MODELO (precisam criar) — validador deve avisar (WARN/ERROR).
+## Chave = "panteao/building_kind" que cai em fallback por ausência de manifest.json próprio.
+## Valor = null (indica que modelo próprio deveria existir).
+const MISSING_MODELS: Dictionary = {
+	"egyptian/town_center": null,                                 # Settlement próprio não extraído
+	"egyptian/granary": null,                                     # Granary egípcio não existe
+	"norse/town_center": null,                                    # Longhouse TC próprio não extraído
+	"norse/temple": null,                                         # Temple nórdico não extraído
+	"norse/barracks": null,                                       # Barracks nórdico não extraído
+	"norse/archery": null,                                        # Archery nórdico não extraído
+	"norse/stable": null,                                         # Stable nórdico não extraído
+	"norse/titan_gate": null,                                     # Titan gate nórdico não extraído
+	"atlantean/town_center": null,                                # Settlement/TC atlanteano não extraído
+	"atlantean/barracks": null,                                   # Barracks atlanteano não extraído
+	"atlantean/archery": null,                                    # Archery atlanteano não extraído
+	"atlantean/stable": null,                                     # Stable atlanteano não extraído
+	"aztec/fortress": null,                                       # Fortress asteca não extraído
+	"chinese/town_center": null, "chinese/house": null,
+	"chinese/temple": null, "chinese/barracks": null,
+	"chinese/archery": null, "chinese/stable": null,
+	"chinese/tower": null, "chinese/fortress": null,
+	"chinese/divine_altar": null, "chinese/shrine": null,
+	"chinese/wonder": null, "chinese/titan_gate": null,
+	"roman/town_center": null, "roman/house": null,
+	"roman/barracks": null, "roman/archery": null,
+	"roman/stable": null, "roman/tower": null,
+	"roman/fortress": null, "roman/shrine": null,
+	"roman/wonder": null, "roman/titan_gate": null,
 }
 
 ## Mapeamento oficial de pacotes de colapso de edifícios (Magnified Destruction)
@@ -308,7 +373,11 @@ static func create_unit_visual(
 	var civ_key: String = pantheon_id if AOM_UNIT_BUNDLES.has(pantheon_id) else "greek"
 	var civ_map: Dictionary = AOM_UNIT_BUNDLES.get(civ_key, {})
 
-	var slug_candidates: Array[String] = [unit_kind]
+	var slug_candidates: Array[String] = []
+	var god_clean: String = major_god_id.to_lower().replace("_major", "").strip_edges()
+	if civ_key == "greek" and unit_kind == "villager" and god_clean in ["zeus", "hades", "poseidon"]:
+		slug_candidates.append("villager_greek_%s" % god_clean)
+	slug_candidates.append(unit_kind)
 	if civ_map.has(unit_kind):
 		for s in civ_map[unit_kind]:
 			slug_candidates.append(String(s))
