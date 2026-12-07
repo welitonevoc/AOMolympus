@@ -261,10 +261,16 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			var yy_msg: String = "☯️ Barreira do Yin-Yang ativada! Tropas aliadas revigoradas e protegidas." if is_player else "⚠️ Inimigo ativou a Barreira do Yin-Yang!"
 			GameState.notify(yy_msg, not is_player)
 		"deluge":
-			_pull_and_damage_enemies(world_pos, radius, 200.0, 240.0, enemy_grp, caster_faction, acting_pantheon)
-			_spawn_sky_particles(world_pos, radius, Color("#0284c7"), 40)
-			_spawn_ring_burst(world_pos, radius, vfx_col)
-		"pestilence", "plague":
+				_pull_and_damage_enemies(world_pos, radius, 200.0, 240.0, enemy_grp, caster_faction, acting_pantheon)
+				_spawn_sky_particles(world_pos, radius, Color("#0284c7"), 40)
+				_spawn_ring_burst(world_pos, radius, vfx_col)
+			"tsunami":
+				_damage_enemies_in_area(world_pos, radius, 280.0, 340.0, enemy_grp, caster_faction, acting_pantheon)
+				var wave := OlympusMythicVFX.create_tsunami_wave(world_pos, Color("#22d3ee"))
+				add_child(wave)
+				var t_msg: String = "🌊 Tsunami de Poseidon! Uma onda gigante varre a area!" if is_player else "⚠️ O Inimigo conjurou o Tsunami de Poseidon!"
+				GameState.notify(t_msg, not is_player)
+			"pestilence", "plague":
 			_damage_and_freeze_enemies(world_pos, radius, 80.0, 6.0, enemy_grp, caster_faction, acting_pantheon)
 			_spawn_sky_particles(world_pos, radius, Color("#84cc16"), 36)
 			var p_msg: String = "A Praga da Corrupção enfraqueceu as linhas inimigas!" if is_player else "⚠️ Suas tropas foram atingidas pela Praga!"

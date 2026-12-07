@@ -69,3 +69,43 @@ static func create_mummy_flies_breath() -> GPUParticles3D:
 	mesh.height = 0.10
 	p.draw_pass_1 = mesh
 	return p
+
+
+static func create_tsunami_wave(pos: Vector3, col: Color = Color("#22d3ee")) -> GPUParticles3D:
+	## Onda de tsunami de Poseidon: anel de particulas que se expande horizontalmente,
+	## subindo e caindo para simular agua, com emissao azul/ciano otimizada para mobile.
+	var p := GPUParticles3D.new()
+	p.name = "TsunamiWaveVFX"
+	p.amount = 40
+	p.lifetime = 2.6
+	p.one_shot = true
+	p.explosiveness = 1.0
+	var mat := ParticleProcessMaterial.new()
+	mat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_SPHERE
+	mat.emission_sphere_radius = 1.0
+	mat.direction = Vector3(0.0, 0.0, 0.0)
+	mat.spread = 180.0
+	mat.initial_velocity_min = 4.0
+	mat.initial_velocity_max = 9.0
+	mat.gravity = Vector3(0.0, -6.0, 0.0)
+	mat.radial_accel = 2.5
+	mat.tangential_accel = 1.5
+	mat.color = col
+	mat.color_ramp_enabled = true
+	# Ramp: azul intenso no centro -> espuma branca na borda
+	mat.color_ramp = [
+		Color(col.r, col.g, col.b, 1.0),
+		Color(1.0, 1.0, 1.0, 0.35),
+	]
+	p.process_material = mat
+	var mesh := SphereMesh.new()
+	mesh.radius = 0.14
+	mesh.height = 0.28
+	p.draw_pass_1 = mesh
+
+	# Anima a escala da onda para simular expansao (anel crescendo)
+	var tw := p.create_tween()
+	tw.tween_property(p, "scale", Vector3(7.0, 1.2, 7.0), 1.6).set_ease(Tween.EASE_OUT)
+	tw.chain().tween_property(p, "scale", Vector3(0.05, 0.05, 0.05), 0.6)
+	tw.tween_callback(p.queue_free)
+	return p

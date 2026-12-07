@@ -529,9 +529,26 @@ const POWERS: Dictionary = {
 		"placement": "point",
 		"soundset": "GodPowerStart",
 		"effect": "deluge",
-		"color": Color("#0284c7")
-	},
-	"great_hunt": {
+			"color": Color("#0284c7")
+		},
+		"tsunami": {
+			"id": "tsunami",
+			"name": "Tsunami de Poseidon",
+			"short": "Tsunami",
+			"pantheon": "greek",
+			"category": "Ofensivo",
+			"description": "Poder Divino Tsunami de Poseidon (Ofensivo). Panteão: Greek, Era 3.",
+			"min_age": 3,
+			"favor_cost": 45,
+			"cooldown": 100.0,
+			"radius": 20.0,
+			"targeted": true,
+			"placement": "point",
+			"soundset": "GodPowerStart",
+			"effect": "tsunami",
+			"color": Color("#22d3ee")
+		},
+		"great_hunt": {
 		"id": "great_hunt",
 		"name": "Caçada Rúnica da Floresta",
 		"short": "Caçada",
