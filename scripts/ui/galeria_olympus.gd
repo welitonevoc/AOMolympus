@@ -509,12 +509,7 @@ func _build_battle_sim_bar() -> void:
 	_sim_btn_start.pressed.connect(_on_sim_toggle_battle)
 	hbox.add_child(_sim_btn_start)
 
-	var btn_arena := Button.new()
-	btn_arena.text = "🎯 Arena"
-	btn_arena.pressed.connect(_on_toggle_training_arena)
-	hbox.add_child(btn_arena)
-
-	var btn_clear := Button.new()
+		var btn_clear := Button.new()
 	btn_clear.text = "🗑"
 	btn_clear.pressed.connect(func() -> void:
 		_sim_team_a.clear()
@@ -527,56 +522,10 @@ func _build_battle_sim_bar() -> void:
 	hbox.add_child(btn_clear)
 
 	add_child(bar)
-	_build_arena_action_bar()
-	if stage_3d != null and stage_3d.has_signal("battle_status_changed"):
+		if stage_3d != null and stage_3d.has_signal("battle_status_changed"):
 		stage_3d.connect("battle_status_changed", _on_battle_status_changed)
 
-var _arena_bar: PanelContainer = null
 
-func _build_arena_action_bar() -> void:
-	_arena_bar = PanelContainer.new()
-	_arena_bar.name = "ArenaActionBar"
-	_arena_bar.visible = false
-	_arena_bar.set_anchors_preset(Control.PRESET_BOTTOM_WIDE)
-	_arena_bar.anchor_left = 0.0
-	_arena_bar.anchor_right = 1.0
-	_arena_bar.offset_left = 204
-	_arena_bar.offset_right = -254
-	_arena_bar.offset_top = -102
-	_arena_bar.offset_bottom = -58
-
-	var hbox := HBoxContainer.new()
-	hbox.alignment = BoxContainer.ALIGNMENT_CENTER
-	hbox.add_theme_constant_override("separation", 6)
-	_arena_bar.add_child(hbox)
-
-	var actions: Array = [
-		["🚶 Andar", "walk"],
-		["⚔️ Atacar", "attack"],
-		["⚡ Poder", "pray"],
-		["⛏️ Colher", "gather_wood"],
-		["💀 Morrer", "death"],
-		["🧍 Idle", "idle"],
-	]
-	for pair in actions:
-		var b := Button.new()
-		b.text = String(pair[0])
-		var act_id: String = String(pair[1])
-		b.pressed.connect(func() -> void:
-			if stage_3d != null and stage_3d.has_method("trigger_arena_action"):
-				stage_3d.call("trigger_arena_action", act_id)
-		)
-		hbox.add_child(b)
-
-	add_child(_arena_bar)
-
-func _on_toggle_training_arena() -> void:
-	Engine.set_meta("arena_test_mode", true)
-	Engine.set_meta("arena_unit_data", _current_unit_data.duplicate())
-	var pantheon: String = String(_current_unit_data.get("pantheon", "greek"))
-	if not pantheon.is_empty():
-		GameState.active_pantheon = pantheon
-	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_sim_toggle_battle() -> void:
 	if stage_3d == null:
