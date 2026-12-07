@@ -1851,39 +1851,39 @@ func _open_galeria_olympus() -> void:
 			push_error("[TitleScreen] GaleriaOlympus não instanciada")
 
 
-	func _open_training_arena() -> void:
-		Engine.set_meta("arena_test_mode", true)
-		Engine.set_meta("arena_unit_data", {})
-		var pantheon: String = String(GameState.active_pantheon) if GameState != null else "greek"
-		if pantheon.is_empty():
-			pantheon = "greek"
-		if GameState != null:
-			GameState.active_pantheon = pantheon
-		_main_menu_panel.visible = false
-		var err: Error = get_tree().change_scene_to_file(MAIN_SCENE_PATH)
-		if err != OK:
-			push_error("Falha ao abrir a arena de treino: %d" % err)
-
-
-	func _launch_skirmish() -> void:
-	var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""
-	GameState.start_new_match(
-		_selected_pantheon,
-		_selected_biome,
-		_selected_difficulty,
-		-1,
-		"",
-		chosen_rival,
-		_selected_major_god,
-		_selected_victory,
-		_selected_resources,
-		_selected_starting_age,
-		_selected_map_size,
-		_selected_random_map
-	)
+func _open_training_arena() -> void:
+	Engine.set_meta("arena_test_mode", true)
+	Engine.set_meta("arena_unit_data", {})
+	var pantheon: String = String(GameState.active_pantheon) if GameState != null else "greek"
+	if pantheon.is_empty():
+		pantheon = "greek"
+	if GameState != null:
+		GameState.active_pantheon = pantheon
+	_main_menu_panel.visible = false
 	var err: Error = get_tree().change_scene_to_file(MAIN_SCENE_PATH)
 	if err != OK:
-		push_error("Falha ao abrir a cena principal %s: %d" % [MAIN_SCENE_PATH, err])
+		push_error("Falha ao abrir a arena de treino: %d" % err)
+
+
+func _launch_skirmish() -> void:
+		var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""
+		GameState.start_new_match(
+			_selected_pantheon,
+			_selected_biome,
+			_selected_difficulty,
+			-1,
+			"",
+			chosen_rival,
+			_selected_major_god,
+			_selected_victory,
+			_selected_resources,
+			_selected_starting_age,
+			_selected_map_size,
+			_selected_random_map
+		)
+		var err: Error = get_tree().change_scene_to_file(MAIN_SCENE_PATH)
+		if err != OK:
+			push_error("Falha ao abrir a cena principal %s: %d" % [MAIN_SCENE_PATH, err])
 
 
 func _launch_campaign() -> void:

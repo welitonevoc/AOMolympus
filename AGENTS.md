@@ -1,7 +1,12 @@
 # Age of Mythology: Olympus — Governança CEO + AgEnFK
 
-> **Versão:** 2.1 | **Atualizado:** 2026-12-06
+> **Versão:** 2.2 | **Atualizado:** 2026-12-06
 > Se sua cópia não tem essa versão, releia o arquivo antes de agir.
+
+> **MODO DO AGENFK: `desativado`** (troque para `ativo` aqui se o dono decidir voltar a usar o AgEnFK)
+> - `ativo`: valem R3 e R4, cards e gatekeeper.
+> - `desativado`: **ignore** cards, `agenfk` e gatekeeper (R3, R4, passos de card). Continuam valendo todas as outras regras (branch `develop`, commit no formato, `verify_olympus.py`, nada de `--force`). No commit, escreva `Card: nenhum (AgEnFK desativado)`.
+> - Atenção: esta chave só muda o que as IAs fazem. Se o AgEnFK continuar instalado com hook/bloqueio, ele precisa ser desligado **nele mesmo** (seção 2.1).
 
 RTS mitológico 3D nativo em Godot 4 para celulares e tablets Android.
 Engine: Godot 4.x (Mobile Renderer) | Linguagem: GDScript 2.0 tipado | Plataforma: Android (APK/AAB via Termux/AGY)
@@ -14,7 +19,7 @@ Engine: Godot 4.x (Mobile Renderer) | Linguagem: GDScript 2.0 tipado | Plataform
 2. **SELECIONE A SKILL** certa para o pedido e carregue com `skill_view` (seção 3). **Nada de plano ou edição antes disso.**
 3. **DECLARE** a seleção no formato obrigatório (seção 3).
 4. **PLANEJE** usando as instruções da skill carregada.
-5. Garanta um card AgEnFK e rode `agenfk gatekeeper --intent "<resumo>" --item-id <id>` **antes de editar**.
+5. (Modo `ativo`) Garanta um card AgEnFK e rode `agenfk gatekeeper --intent "<resumo>" --item-id <id>` **antes de editar**.
 6. **EXECUTE** seguindo a skill. Edite só os arquivos do card (máx. 3).
 7. Rode `python3 scripts/pipeline/verify_olympus.py`. Precisa dar **0 erros**.
 8. Se mexeu em `scripts/`, `scenes/` ou `models/civilizations/`: `bash sync-to-device.sh`.
@@ -27,7 +32,7 @@ Engine: Godot 4.x (Mobile Renderer) | Linguagem: GDScript 2.0 tipado | Plataform
 
 - **R1.** Nunca commitar, fazer push ou merge na `main`. Só `develop`. Confira com `git branch --show-current`.
 - **R2.** Nunca usar `git add -A`, `git add .`, `--force` ou reescrever histórico enviado.
-- **R3.** Nunca editar sem `agenfk gatekeeper` aprovado para o card.
+- **R3.** (modo `ativo`) Nunca editar **código do jogo** sem `agenfk gatekeeper` aprovado para o card. Se o gatekeeper bloquear, siga a seção 2.1; **não** contorne editando por outro caminho. Arquivos de documentação, skills (`.harness/skills/`), receitas (`recipes/`) e `work/` podem ser editados sem gatekeeper **apenas se o dono autorizar** nesta frase: _autorizado: não_ (troque para _sim_ para liberar).
 - **R4.** AgEnFK **somente via CLI `agenfk`**. Nunca `curl`, nunca ler `.agenfk/db.sqlite`.
 - **R5.** `/sdcard/age of mythology olympus/Extraido/` e `/sdcard/aom/` são **somente leitura**.
 - **R6.** Nunca inventar valores do AoM original. Consulte a seção 10.
@@ -60,6 +65,22 @@ Skill: <skill em uso ou "nenhuma">
 Tentado: <o que você fez>
 Preciso de: <decisão ou informação>
 ```
+
+### 2.1 O gatekeeper bloqueou a edição
+
+1. **Leia a mensagem de erro inteira** e copie para o dono. Não tente adivinhar.
+2. Confira o básico, nesta ordem:
+   - `agenfk list --project 6b54828f-77d9-4615-95d4-5e7d7f611697` mostra o card? Sem card, crie um mínimo (seção 3).
+   - O gatekeeper foi rodado **por esta IA, nesta sessão**, com o `--item-id` do card? A aprovação de outra IA ou de outra sessão pode não valer. Rode: `agenfk gatekeeper --intent "<resumo>" --item-id <id>`.
+   - O arquivo que você quer editar está nos **arquivos alvo** do card? Se não, o bloqueio é esperado: peça ao CEO para ajustar o card.
+   - O comando `agenfk` roda nesta IA/terminal? Teste `agenfk --help`. Se der "comando não encontrado", o ambiente da IA não enxerga o CLI: avise o dono.
+3. Se continuar bloqueado, **pare** (seção 2) com o formato de BLOQUEIO. Não use `curl`, não leia o `db.sqlite` e não edite por script para escapar do bloqueio.
+
+**Para o dono (não é para as IAs):** se o AgEnFK atrapalha mais do que ajuda, em vez de apagar a pasta `.agenfk` (perde os cards):
+1. Faça backup: `cp -r .agenfk .agenfk.bak`.
+2. Veja `agenfk --help` e a documentação dele para **desativar o gatekeeper/hook** (não sei o comando exato da sua instalação).
+3. Troque o `MODO DO AGENFK` no topo para `desativado`.
+4. Se algum hook do git ou da IA (OpenCode, Kilo etc.) chamar o `agenfk`, remova só essa chamada.
 
 ---
 
@@ -478,6 +499,7 @@ Instale uma vez: `bash scripts/hooks/install_hooks.sh`. Os hooks bloqueiam commi
 
 ## Changelog
 
+- **2.2 (2026-12-06):** chave `MODO DO AGENFK` (ativo/desativado), R3 com exceção autorizável para docs/skills/receitas, seção 2.1 "gatekeeper bloqueou" com diagnóstico e como desligar sem perder cards.
 - **2.1 (2026-12-06):** protocolo obrigatório Entender → Selecionar Skill → Planejar → Executar (seção 3, regra R10); tabela de decisão por intenção; catálogo completo de skills; matriz de quem pode usar cada skill; re-seleção durante o trabalho; `Skill usada` no commit; uso de `skill_view`.
 - **2.0 (2026-12-06):** checklist rápido, regras absolutas, "quando parar", classificação estruturada, card mínimo, política de falha do verificador, conflitos/rollback, performance mobile, testes, direitos autorais, fallback de modelos, hooks.
 - **1.0:** versão inicial.
