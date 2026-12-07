@@ -1,16 +1,16 @@
 6d3b77f294a95ad2bb592a87da89201d
-::res://::1796573080
+::res://::1796600982
 _zz_diag_probe.gd::GDScript::1742026968341532981::1796044115::0::1::::ZzDiagProbe<>Node<><>0<>0<><>::
-AGENTS.md::TextFile::-1::1796577347::0::1::::<><><>0<>0<><>::
+AGENTS.md::TextFile::-1::1796600189::0::1::::<><><>0<>0<><>::
 ANALISE_GERAL_UPGRADE.md::TextFile::-1::1796044115::0::1::::<><><>0<>0<><>::
 catalogo_db.json::JSON::-1::1796044129::0::1::::<><><>0<>0<><>::
-debug_model_diag.txt::TextFile::-1::1796590881::0::1::::<><><>0<>0<><>::
+debug_model_diag.txt::TextFile::-1::1796608788::0::1::::<><><>0<>0<><>::
 export_presets.cfg::TextFile::-1::1796044129::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::1838794579965128469::1796044173::1796131833::1::::<><><>0<>0<>2e548944aabc4eecdc9c7c74466db0af<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 INTEGRACAO_AOM_ESPECIALISTA.md::TextFile::-1::1796131865::0::1::::<><><>0<>0<><>::
 opencode.json::JSON::-1::1796044184::0::1::::<><><>0<>0<><>::
 PROCEDIMENTO_AGENFK.md::TextFile::-1::1796044115::0::1::::<><><>0<>0<><>::
-protox_decompressed_extracted.xml::TextFile::-1::1796571708::0::1::::<><><>0<>0<><>::
+protox_decompressed_extracted.xml::TextFile::-1::1796598951::0::1::::<><><>0<>0<><>::
 README.md::TextFile::-1::1796044115::0::1::::<><><>0<>0<><>::
 ::res://addons/::1796008315
 ::res://addons/Claude-Code-Game-Studios/::1796008315
@@ -3450,7 +3450,7 @@ olympus_button_pressed.png::CompressedTexture2D::7653079360735318020::1796044120
 title_bg.png::CompressedTexture2D::2138816199121070726::1796131829::1796131829::1::::<><><>0<>0<>027b5e9ff935efe6d805a85c980f9ae5<>res://.godot/imported/title_bg.png-beea2349ce4bd3b2d33b2582e42b6b53.ctex::
 title_bg_zeus.png::CompressedTexture2D::6044355935398322140::1796131829::1796131829::1::::<><><>0<>0<>a9536dbd942caf8e95e8bb71ebea16ec<>res://.godot/imported/title_bg_zeus.png-f741fb78e49c7ba5cd73ac324097e1ab.ctex::
 ::res://assets/ui/aom/::1796582709
-hud_greek_frame.png::CompressedTexture2D::4390232856855986021::1796472768::1796582709::1::::<><><>0<>0<>b73eb0f10b0aa4edf2625985dede6596<>res://.godot/imported/hud_greek_frame.png-98468094f1c13ce9e57144d8f3118b55.ctex::
+hud_greek_frame.png::CompressedTexture2D::4390232856855986021::1796472768::1796598946::1::::<><><>0<>0<>b73eb0f10b0aa4edf2625985dede6596<>res://.godot/imported/hud_greek_frame.png-98468094f1c13ce9e57144d8f3118b55.ctex::
 ui_e_menuicon.png::CompressedTexture2D::4553398395242477295::1796215829::1796215829::1::::<><><>0<>0<>564fd28e42d8f9b4140ed19e5fd040ce<>res://.godot/imported/ui_e_menuicon.png-fd8ad3b55cad7c627ac237a7d42c1cf1.ctex::
 ui_texture_map.json::JSON::-1::1796215829::0::1::::<><><>0<>0<><>::
 ::res://assets/ui/backgrounds/::1796146261
@@ -5473,6 +5473,9 @@ villager.glb::PackedScene::2844558875305174496::1796044173::1796215829::1::::<><
 ::res://fix-galeria-3d-temp/scripts/::1796074289
 ::res://fix-galeria-3d-temp/scripts/__pycache__/::1796008349
 ::res://libs/::1796008349
+::res://recipes/::1796604800
+archer_zeus_lightning.recipe.json::JSON::-1::1796604800::0::1::::<><><>0<>0<><>::
+zeus_avatar.recipe.json::JSON::-1::1796602880::0::1::::<><><>0<>0<><>::
 ::res://scenes/::1796264689
 animation_test_gym.tscn::PackedScene::-1::1796472771::0::1::::<><><>0<>0<><>::res://scripts/world/animation_test_gym.gd
 battle_screen.tscn::PackedScene::-1::1796215830::0::1::::<><><>0<>0<><>::res://scripts/ui/battle_hud.gd
@@ -5485,7 +5488,7 @@ mp_lobby.tscn::PackedScene::-1::1796131858::0::1::::<><><>0<>0<><>::res://script
 pre_game_menu.tscn::PackedScene::-1::1796215830::0::1::::<><><>0<>0<><>::res://scripts/ui/pre_game_menu.gd
 test_minimal.tscn::PackedScene::-1::1796131858::0::1::::<><><>0<>0<><>::
 title_screen.tscn::PackedScene::3139738399415653238::1796215830::0::1::::<><><>0<>0<><>::res://scripts/ui/title_screen.gd<>res://themes/rts_fantasy_theme.tres
-::res://scripts/::1796573257
+::res://scripts/::1796596271
 ::res://scripts/ai/::1796146471
 ai_economy_manager.gd::GDScript::7815874835747659901::1796215831::0::1::::AIEconomyManager<>RefCounted<><>0<>0<><>::
 ai_god_power_evaluator.gd::GDScript::3310988961014820435::1796215831::0::1::::AIGodPowerEvaluator<>RefCounted<><>0<>0<><>::
@@ -5502,12 +5505,12 @@ GameStateNew.gd::GDScript::2475579208821965281::1796131858::0::1::::<>Node<><>0<
 game_state.gd::GDScript::6261917413666633453::1796215830::0::1::::<>Node<><>0<>0<><>::
 game_state_final.gd::GDScript::3019436891557019152::1796131858::0::1::::<>Node<><>0<>0<><>::
 game_state_new.gd::GDScript::531697704124023760::1796131858::0::1::::<>Node<><>0<>0<><>::
-model_library.gd::GDScript::3519200031082740608::1796581199::0::1::::<>Node<><>0<>0<><>::
+model_library.gd::GDScript::3519200031082740608::1796606782::0::1::::<>Node<><>0<>0<><>::
 olympus_codex.gd::GDScript::3691452443029069039::1796215830::0::1::::<>Node<><>0<>0<><>::
 olympus_locale_catalog.gd::GDScript::4870080336792710265::1796215830::0::1::::OlympusLocaleCatalog<>RefCounted<><>0<>0<><>::
 olympus_profile_manager.gd::GDScript::7574335285081277679::1796215831::0::1::::<>Node<><>0<>0<><>::
 olympus_unit_catalog.gd::GDScript::1874798571260757682::1796215830::0::1::::<>Node<><>0<>0<><>::
-pantheon_catalog.gd::GDScript::8059001754167374122::1796589985::0::1::::<>Node<><>0<>0<><>::
+pantheon_catalog.gd::GDScript::8059001754167374122::1796598950::0::1::::<>Node<><>0<>0<><>::
 save_load_system.gd::GDScript::4091719133263634465::1796215831::0::1::::<>Node<><>0<>0<><>::
 ::res://scripts/campaign/::1796146821
 campaign_manager.gd::GDScript::714722744140322181::1796215831::0::1::::CampaignManager<>Node<><>0<>0<><>::
@@ -5533,20 +5536,21 @@ divine_power_system.gd::GDScript::5337715656547221411::1796215831::0::1::::Divin
 olympus_relic_catalog.gd::GDScript::9067927711245669531::1796215831::0::1::::<>Node<><>0<>0<><>::
 ::res://scripts/economy/::1796146471
 economy_manager.gd::GDScript::803419115077836692::1796215830::0::1::::<>Node<><>0<>0<><>::
-::res://scripts/entities/::1796590808
+::res://scripts/entities/::1796591291
 biome_map_generator.gd::GDScript::5601740610676873758::1796215831::0::1::::<>RefCounted<><>0<>0<><>::
 building_actor.gd::GDScript::8874433877010218493::1796215831::0::1::::BuildingActor<>StaticBody3D<><>0<>0<><>::
 olympus_combat_matrix.gd::GDScript::4455275747477736899::1796215831::0::1::::OlympusCombatMatrix<>RefCounted<><>0<>0<><>::
 projectile_actor.gd::GDScript::5291192746108807099::1796215831::0::1::::ProjectileActor<>Node3D<><>0<>0<><>::
 resource_node.gd::GDScript::1272738359117210077::1796472771::0::1::::ResourceNode<>StaticBody3D<><>0<>0<><>::
-unit_actor.gd::GDScript::5536581258730129117::1796590808::0::1::::UnitActor<>CharacterBody3D<><>0<>0<><>::
+unit_actor.gd::GDScript::5536581258730129117::1796607369::0::1::::UnitActor<>CharacterBody3D<><>0<>0<><>::
 wild_predator.gd::GDScript::8245432307938873069::1796215831::0::1::::<>Node3D<><>0<>0<><>::
 ::res://scripts/hooks/::1796573257
+::res://scripts/modelagem/::1796605988
 ::res://scripts/network/::1796146471
 multiplayer_manager.gd::GDScript::3779038874927115871::1796215831::0::1::::<>Node<><>0<>0<><>::
 ::res://scripts/optimization/::1796146471
 lod_controller.gd::GDScript::5317443346341456124::1796215831::0::1::::LODController<>RefCounted<><>0<>0<><>::
-::res://scripts/pipeline/::1796266528
+::res://scripts/pipeline/::1796608591
 ::res://scripts/rms/::1796146472
 rms_bridge.gd::GDScript::1524007005221541426::1796215831::0::1::::RmsBridge<>RefCounted<><>0<>0<><>::
 rms_runtime.gd::GDScript::2314638353873444717::1796215831::0::1::::RmsRuntime<>RefCounted<><>0<>0<><>::
@@ -5557,18 +5561,18 @@ olympus_victory_rules.gd::GDScript::4221017714302777932::1796215831::0::1::::Oly
 TechTreeLoader.gd::GDScript::5561334378360512551::1796131858::0::1::::TechTreeLoader<>RefCounted<><>0<>0<><>::
 TechTreeResource.gd::GDScript::5244152432017293484::1796131858::0::1::::TechTreeResource<>Resource<><>0<>0<><>::
 tech_tree.gd::GDScript::4181693447245098458::1796131858::0::1::::<>Node<><>0<>0<><>::
-::res://scripts/ui/::1796399483
+::res://scripts/ui/::1796609537
 aom_ui_theme_loader.gd::GDScript::2829155721281184970::1796215831::0::1::::AomUiThemeLoader<>RefCounted<><>0<>0<><>::
 battle_hud.gd::GDScript::7242261724315812096::1796215831::0::1::::<>Control<><>0<>0<><>::
 civilization_select.gd::GDScript::54387305146616649::1796215831::0::1::::<>Control<><>0<>0<><>::
 command_panel.gd::GDScript::5322397318181159952::1796215831::0::1::::<>Control<><>0<>0<><>::
 cursor_manager.gd::GDScript::9018091106975309983::1796215831::0::1::::<>Node<><>0<>0<><>::
-galeria_3d_stage.gd::GDScript::1551871815625850182::1796586393::0::1::::Galeria3DStage<>SubViewportContainer<><>0<>0<><>::
+galeria_3d_stage.gd::GDScript::1551871815625850182::1796598950::0::1::::Galeria3DStage<>SubViewportContainer<><>0<>0<><>::
 galeria_biome_preview.gd::GDScript::5094907409842082076::1796472771::0::1::::GaleriaBiomePreview<>Control<><>0<>0<><>::
-galeria_detail_panel.gd::GDScript::3283861897953781052::1796583081::0::1::::GaleriaDetailPanel<>Control<><>0<>0<><>::
-galeria_filter_bar.gd::GDScript::9007523516711788557::1796590254::0::1::::GaleriaFilterBar<>Control<><>0<>0<><>::
-galeria_model_loader.gd::GDScript::4737015720281905397::1796584216::0::1::::GaleriaModelLoader<>Node<><>0<>0<><>::
-galeria_olympus.gd::GDScript::573797063818798871::1796587164::0::1::::GaleriaOlympus<>CanvasLayer<><>0<>0<><>::
+galeria_detail_panel.gd::GDScript::3283861897953781052::1796598950::0::1::::GaleriaDetailPanel<>Control<><>0<>0<><>::
+galeria_filter_bar.gd::GDScript::9007523516711788557::1796606782::0::1::::GaleriaFilterBar<>Control<><>0<>0<><>::
+galeria_model_loader.gd::GDScript::4737015720281905397::1796598950::0::1::::GaleriaModelLoader<>Node<><>0<>0<><>::
+galeria_olympus.gd::GDScript::573797063818798871::1796609255::0::1::::GaleriaOlympus<>CanvasLayer<><>0<>0<><>::
 galeria_thumbnail_generator.gd::GDScript::293909756870487853::1796472771::0::1::::GaleriaThumbnailGenerator<>Node<><>0<>0<><>::
 game_ui_panel.gd::GDScript::1980549558972010023::1796215831::0::1::::<>Control<><>0<>0<><>::
 main_menu.gd::GDScript::3397999597252707678::1796215831::0::1::::<>Control<><>0<>0<><>::
@@ -5582,13 +5586,13 @@ post_game_menu.gd::GDScript::8669223385121632300::1796215831::0::1::::<>Control<
 pre_game_menu.gd::GDScript::8540181436439979452::1796215831::0::1::::<>Control<><>0<>0<><>::
 tactical_minimap.gd::GDScript::4031204611578590563::1796472771::0::1::::TacticalMinimap<>Control<><>0<>0<><>::
 tech_tree_menu.gd::GDScript::2765900972534058699::1796215831::0::1::::<>Control<><>0<>0<><>::
-title_screen.gd::GDScript::5473354449089649475::1796472771::0::1::::TitleScreen<>Control<><>0<>0<><>::
+title_screen.gd::GDScript::5473354449089649475::1796609537::0::1::::TitleScreen<>Control<><>0<>0<><>::
 ::res://scripts/vfx/::1796146472
 olympus_mythic_vfx.gd::GDScript::7720180764277572281::1796215831::0::1::::OlympusMythicVFX<>RefCounted<><>0<>0<><>::
 ::res://scripts/world/::1796591029
 animation_test_gym.gd::GDScript::6856729214036005175::1796472771::0::1::::AnimationTestGym<>Node3D<><>0<>0<><>::
 aom_official_tables.gd::GDScript::6049704179213649072::1796215831::0::1::::AomOfficialTables<>RefCounted<><>0<>0<><>::
-battle_world.gd::GDScript::3461330298854364106::1796591029::0::1::::BattleWorld<>Node3D<><>0<>0<><>::
+battle_world.gd::GDScript::3461330298854364106::1796606782::0::1::::BattleWorld<>Node3D<><>0<>0<><>::
 biome_map_generator.gd::GDScript::6854900436422711805::1796215831::0::1::::BiomeMapGenerator<>RefCounted<><>0<>0<><>::
 fog_of_war.gd::GDScript::4624132048054361242::1796215831::0::1::::FogOfWarSystem<>Node3D<><>0<>0<><>::
 native_aom_map_generator.gd::GDScript::2109553461550027916::1796472771::0::1::::NativeAomMapGenerator<>RefCounted<><>0<>0<><>::
@@ -5608,3 +5612,42 @@ rts_fantasy_theme.tres::Theme::5444640884167187229::1796044184::0::1::::<><><>0<
 readme.txt::TextFile::-1::1796157841::0::1::::<><><>0<>0<><>::
 ::res://ui/::1796008374
 campaign_objectives_panel.tscn::PackedScene::7675340666710804631::1796044184::0::1::::<><><>0<>0<><>::
+::res://work/::1796603068
+::res://work/avatars/::1796604859
+::res://work/avatars/archer_zeus_lightning/::1796604859
+::res://work/avatars/archer_zeus_lightning/src/::1796604859
+::res://work/avatars/archer_zeus_lightning/src/toxotes/::1796604859
+manifest.json::JSON::-1::1796604859::0::1::::<><><>0<>0<><>::
+toxotes_base.glb::PackedScene::5600923636757807420::1796604859::1796609593::1::::<><><>0<>0<>99c796ba6cd4ded3d15dbada749a49df<>res://.godot/imported/toxotes_base.glb-58c6f2cff9657b89d7b31ae6e3112961.scn::uid://cpac1kyfctkf4::::res://work/avatars/archer_zeus_lightning/src/toxotes/toxotes_base_Archer G Toxotes Standard.png
+toxotes_base_Archer G Toxotes Standard.png::CompressedTexture2D::5825842449123163847::1796604859::1796609593::1::::<><><>0<>0<>bdaf1c69c3a1f07bb5086a7ff07e401e<>res://.godot/imported/toxotes_base_Archer G Toxotes Standard.png-b6b8a171ad7270dd9ee08c55f5ad4208.etc2.ctex::
+::res://work/avatars/archer_zeus_lightning/src/toxotes/accessories/::1796604859
+archer_g_toxotes_head_standard.glb::PackedScene::6245783589384165343::1796604859::1796609596::1::::<><><>0<>0<>5bbf0000bae7161a60954e1c7667ed72<>res://.godot/imported/archer_g_toxotes_head_standard.glb-56541e11828eff504a09db39413e2465.scn::uid://3n0xf0apauce::::res://work/avatars/archer_zeus_lightning/src/toxotes/accessories/archer_g_toxotes_head_standard_Archer G Toxotes Head Standard.png
+archer_g_toxotes_head_standard_Archer G Toxotes Head Standard.png::CompressedTexture2D::1993683832003587400::1796604859::1796609597::1::::<><><>0<>0<>2b7d7754eab47afb8864201948d612eb<>res://.godot/imported/archer_g_toxotes_head_standard_Archer G Toxotes Head Standard.png-a621bc570acae2dc4ca1ea4dda023530.etc2.ctex::
+attachments_a_bow.glb::PackedScene::5489432883417586953::1796604859::1796609596::1::::<><><>0<>0<>ad110824d3f6121ae81ac0134151db9d<>res://.godot/imported/attachments_a_bow.glb-5b52122dfeee97f53ebfcdd9883a269f.scn::uid://dpyuyofbm5di1::::res://work/avatars/archer_zeus_lightning/src/toxotes/accessories/attachments_a_bow_Attachments A Bow map.png
+attachments_a_bow_Attachments A Bow map.png::CompressedTexture2D::8262897713769848774::1796604859::1796609597::1::::<><><>0<>0<>1aa3dd756a2a2f57407d7a78eba420bc<>res://.godot/imported/attachments_a_bow_Attachments A Bow map.png-3378b4a0c04e12ddcc04547e9fd7bb2e.etc2.ctex::
+attachments_g_shield_small_copper.glb::PackedScene::7255529929754776865::1796604859::1796609595::1::::<><><>0<>0<>47ec172ffb2963b958db04a5893799af<>res://.godot/imported/attachments_g_shield_small_copper.glb-33e8e88684f9eb9552ba66962a53f697.scn::uid://c2q03ryr8t5sy::::res://work/avatars/archer_zeus_lightning/src/toxotes/accessories/attachments_g_shield_small_copper_Attachments G Shield Copper.png
+attachments_g_shield_small_copper_Attachments G Shield Copper.png::CompressedTexture2D::6702539047516073404::1796604859::1796609597::1::::<><><>0<>0<>873204639c343cae3012002313585f7d<>res://.godot/imported/attachments_g_shield_small_copper_Attachments G Shield Copper.png-ca5c4889fdb78c7ecdfa52495f15bd3c.etc2.ctex::
+::res://work/avatars/archer_zeus_lightning/src/toxotes/animations/::1796604859
+attack.glb::PackedScene::2436254564319853250::1796604859::1796609595::1::::<><><>0<>0<>20d8225fd06d7df18c5dd2145efe2d57<>res://.godot/imported/attack.glb-26577cf0b9d07c51493b9a0590e8f81f.scn::uid://dukdoy6fnacet::::res://work/avatars/archer_zeus_lightning/src/toxotes/animations/attack_Attachments A Arrow map.png<>uid://bunncab67ju28::::res://work/avatars/archer_zeus_lightning/src/toxotes/animations/attack_Archer G Toxotes Standard.png
+attack_Archer G Toxotes Standard.png::CompressedTexture2D::3817827362746742767::1796604859::1796609597::1::::<><><>0<>0<>9ab3788d002f860aa34e61d5ca1b7802<>res://.godot/imported/attack_Archer G Toxotes Standard.png-3477ba10332053e662befeed0fd491a0.etc2.ctex::
+attack_Attachments A Arrow map.png::CompressedTexture2D::8583891162167408851::1796604859::1796609597::1::::<><><>0<>0<>b262089e8263886458bf7a3a5d76051f<>res://.godot/imported/attack_Attachments A Arrow map.png-99d8f6dd109411c3ff826c35d1f9d759.etc2.ctex::
+death.glb::PackedScene::891001068079505583::1796604859::1796609594::1::::<><><>0<>0<>ca1a4e44b5360469bcc6a4ca3f8b398e<>res://.godot/imported/death.glb-b51384de6eb73b6d577df3fa82e646f4.scn::uid://bhsrcfkdg3hhm::::res://work/avatars/archer_zeus_lightning/src/toxotes/animations/death_Archer G Toxotes Standard.png
+death_Archer G Toxotes Standard.png::CompressedTexture2D::2915937427407471414::1796604859::1796609597::1::::<><><>0<>0<>fa3da3d5ea818a05b47cd95b4dfedea6<>res://.godot/imported/death_Archer G Toxotes Standard.png-131ecec0c60d548d70065c109857db74.etc2.ctex::
+idle.glb::PackedScene::5188295839792206987::1796604859::1796609594::1::::<><><>0<>0<>4cf75946ba3947bf531aaa4ee84046f5<>res://.godot/imported/idle.glb-989266327ce72c3e7b45a891c6291935.scn::uid://qn41wchh3lmw::::res://work/avatars/archer_zeus_lightning/src/toxotes/animations/idle_Archer G Toxotes Standard.png
+idle_Archer G Toxotes Standard.png::CompressedTexture2D::1151666791374877962::1796604859::1796609597::1::::<><><>0<>0<>c975b2b674d93cfdc42da2819152c9b3<>res://.godot/imported/idle_Archer G Toxotes Standard.png-f5671b0b13cc937436bc2da5ba97cb90.etc2.ctex::
+walk.glb::PackedScene::5811914802208561622::1796604859::1796609594::1::::<><><>0<>0<>a2bc25ba0bc73869bcc466f7245ab121<>res://.godot/imported/walk.glb-083c721a287fa7f509d19cf9a23e2b7d.scn::uid://wit55popmjwk::::res://work/avatars/archer_zeus_lightning/src/toxotes/animations/walk_Archer G Toxotes Standard.png
+walk_Archer G Toxotes Standard.png::CompressedTexture2D::1561878378278094698::1796604859::1796609597::1::::<><><>0<>0<>034ef7b4a879c307cf4f21b613a5d22c<>res://.godot/imported/walk_Archer G Toxotes Standard.png-e621f37f863953d969d3d16ad36d6e49.etc2.ctex::
+::res://work/avatars/archer_zeus_lightning/src/toxotes/textures/::1796604859
+archer_g_toxotes_head_standard.png::CompressedTexture2D::339083153220034655::1796604859::1796609593::1::::<><><>0<>0<>5bb9fdc3349ea20f4b020c4fb97301eb<>res://.godot/imported/archer_g_toxotes_head_standard.png-3f1c05b775608b0df67f9d8c86122cb1.ctex::
+archer_g_toxotes_standard.png::CompressedTexture2D::8936884184655703265::1796604859::1796609593::1::::<><><>0<>0<>eb534e0f09c54380de8f1e096436f4f7<>res://.godot/imported/archer_g_toxotes_standard.png-93b4fad744458150b80fa36ada79c005.ctex::
+attachments_a_arrow_map.png::CompressedTexture2D::6407307337537457949::1796604859::1796609593::1::::<><><>0<>0<>951a5228c505d511b1de7669a9b976d5<>res://.godot/imported/attachments_a_arrow_map.png-fb69d92e4862eda1291950ec7d7a430f.ctex::
+attachments_a_bow_map.png::CompressedTexture2D::5303281267360602583::1796604859::1796609593::1::::<><><>0<>0<>ee6a00bc42821226696b7ca762d114b5<>res://.godot/imported/attachments_a_bow_map.png-d3cbfd7712888c13800e18b9e67205c9.ctex::
+attachments_g_shield_copper.png::CompressedTexture2D::1037745734409380714::1796604859::1796609593::1::::<><><>0<>0<>eec80d2278a716ca1bed2f92e9d28a2f<>res://.godot/imported/attachments_g_shield_copper.png-29b9daf3c4fb548b0e69106565d3e907.ctex::
+::res://work/avatars/avatar_zeus/::1796600982
+::res://work/avatars/zeus_avatar/::1796603317
+provenance.json::JSON::-1::1796603596::0::1::::<><><>0<>0<><>::
+::res://work/avatars/zeus_avatar/out/::1796603068
+::res://work/avatars/zeus_avatar/src/::1796603068
+armor_donor.png::CompressedTexture2D::776612012637679138::1796603596::1796609593::1::::<><><>0<>0<>abd1667ad9baf1c7bcc4d4703dbc1143<>res://.godot/imported/armor_donor.png-5dce2019a81795d23298124fd4191ffc.ctex::
+base_gaia.png::CompressedTexture2D::568335495612262474::1796603596::1796609593::1::::<><><>0<>0<>f12619c511b960859b5bc5dca39298cb<>res://.godot/imported/base_gaia.png-8e7bfc77ba752714993197eae376aebf.ctex::
+face_donor.png::CompressedTexture2D::6158201101035652468::1796603596::1796609593::1::::<><><>0<>0<>cfd54fc3b5a29c324bfc8520adba582e<>res://.godot/imported/face_donor.png-94659685f676e1f0ffcc1b15964876c7.ctex::

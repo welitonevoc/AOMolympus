@@ -509,7 +509,7 @@ func _build_battle_sim_bar() -> void:
 	_sim_btn_start.pressed.connect(_on_sim_toggle_battle)
 	hbox.add_child(_sim_btn_start)
 
-		var btn_clear := Button.new()
+	var btn_clear := Button.new()
 	btn_clear.text = "🗑"
 	btn_clear.pressed.connect(func() -> void:
 		_sim_team_a.clear()
@@ -522,7 +522,7 @@ func _build_battle_sim_bar() -> void:
 	hbox.add_child(btn_clear)
 
 	add_child(bar)
-		if stage_3d != null and stage_3d.has_signal("battle_status_changed"):
+	if stage_3d != null and stage_3d.has_signal("battle_status_changed"):
 		stage_3d.connect("battle_status_changed", _on_battle_status_changed)
 
 
