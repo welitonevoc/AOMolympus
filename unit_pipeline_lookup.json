@@ -4305,8 +4305,8 @@
   "cattle": {
     "unit_id": "cattle",
     "display_name": "Cattle",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\cattle_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -4731,8 +4731,8 @@
   "chicken": {
     "unit_id": "chicken",
     "display_name": "Chicken",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\chicken_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -5911,8 +5911,8 @@
   "cow": {
     "unit_id": "cow",
     "display_name": "Cow",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\cow_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -6520,8 +6520,8 @@
   "deer": {
     "unit_id": "deer",
     "display_name": "Deer",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\deer_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -8874,8 +8874,8 @@
   "farm": {
     "unit_id": "farm",
     "display_name": "Farm",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\farm_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -9967,8 +9967,8 @@
   "flying_purple_hippo": {
     "unit_id": "flying_purple_hippo",
     "display_name": "Flying Purple Hippo",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\flying purple hippo_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -10616,8 +10616,8 @@
   "fortress": {
     "unit_id": "fortress",
     "display_name": "Fortress",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\fortress_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -11331,8 +11331,8 @@
   "gazelle": {
     "unit_id": "gazelle",
     "display_name": "Gazelle",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\gazelle_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -11785,8 +11785,8 @@
   "goat": {
     "unit_id": "goat",
     "display_name": "Goat",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\goat_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -12468,8 +12468,8 @@
   "griffon": {
     "unit_id": "griffon",
     "display_name": "Griffon",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\griffon_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -14498,8 +14498,8 @@
   "hill_fort": {
     "unit_id": "hill_fort",
     "display_name": "Hill Fort",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\hill fort_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -15380,8 +15380,8 @@
   "hyena": {
     "unit_id": "hyena",
     "display_name": "Hyena",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\hyena_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -16571,8 +16571,8 @@
   "lighthouse": {
     "unit_id": "lighthouse",
     "display_name": "Lighthouse",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\lighthouse_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -17037,8 +17037,8 @@
   "lumber_camp": {
     "unit_id": "lumber_camp",
     "display_name": "Lumber Camp",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\lumber camp_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -17181,8 +17181,8 @@
   "market_stall": {
     "unit_id": "market_stall",
     "display_name": "Market Stall",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\market stall_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -18124,8 +18124,8 @@
   "mining_camp": {
     "unit_id": "mining_camp",
     "display_name": "Mining Camp",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\mining camp_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -18696,8 +18696,8 @@
   "monkey": {
     "unit_id": "monkey",
     "display_name": "Monkey",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "egyptian",
+    "culture": "Egyptian",
     "anim_file": "extraido\\anim2\\monkey_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -27226,8 +27226,8 @@
   "snow_drift_major_temple": {
     "unit_id": "snow_drift_major_temple",
     "display_name": "Snow Drift Major Temple",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow drift major temple_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27262,8 +27262,8 @@
   "snow_drift_minor_temple": {
     "unit_id": "snow_drift_minor_temple",
     "display_name": "Snow Drift Minor Temple",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow drift minor temple_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27334,8 +27334,8 @@
   "snow_drift_siege": {
     "unit_id": "snow_drift_siege",
     "display_name": "Snow Drift Siege",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow drift siege_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27370,8 +27370,8 @@
   "snow_drift_stable": {
     "unit_id": "snow_drift_stable",
     "display_name": "Snow Drift Stable",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow drift stable_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27406,8 +27406,8 @@
   "snow_drift_tower": {
     "unit_id": "snow_drift_tower",
     "display_name": "Snow Drift Tower",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow drift tower_anim.txt",
     "source": "Titans",
     "model_refs": [
@@ -27442,8 +27442,8 @@
   "snow_drift": {
     "unit_id": "snow_drift",
     "display_name": "Snow Drift",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow drift_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -27467,8 +27467,8 @@
   "snow_storm": {
     "unit_id": "snow_storm",
     "display_name": "Snow Storm",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\snow storm_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -27527,8 +27527,8 @@
   "sound_snow_wind": {
     "unit_id": "sound_snow_wind",
     "display_name": "Sound Snow Wind",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\sound snow wind_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -29090,8 +29090,8 @@
   "summon_frost": {
     "unit_id": "summon_frost",
     "display_name": "Summon Frost",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "norse",
+    "culture": "Norse",
     "anim_file": "extraido\\anim2\\summon frost_anim.txt",
     "source": "Titans",
     "model_refs": [],
@@ -42794,8 +42794,8 @@
   "mist_olympus": {
     "unit_id": "mist_olympus",
     "display_name": "Mist Olympus",
-    "pantheon": "unknown",
-    "culture": "Unknown",
+    "pantheon": "greek",
+    "culture": "Greek",
     "anim_file": "extraido\\anim2\\mist olympus_anim.txt",
     "source": "Titans",
     "model_refs": [],
