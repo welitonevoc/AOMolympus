@@ -15,6 +15,8 @@ static func build_map(
 ) -> Dictionary:
 	if map_id == "acropolis":
 		return _build_acropolis(terrain_root, biome_id, arena_size, map_seed)
+	if map_id == "tundra":
+		return _build_tundra(terrain_root, arena_size, map_seed)
 	return {}
 
 
@@ -345,3 +347,578 @@ static func _tile_color(ttype: String) -> Color:
 		"dirt": return Color(0.74, 0.66, 0.48)
 		"forest": return Color(0.32, 0.46, 0.24)
 		_: return Color(0.54, 0.72, 0.36)
+
+
+# =====================================================================================
+# TUNDRA — porte 1:1 de /sdcard/aom/rm2/tundra.xs (AoM: The Titans)
+# Ordem idêntica ao script: TundraRockA -> áreas de jogador -> "wrinkles" (colinas
+# TundraGrassA 8-10m) -> poças congeladas "Tundra Pool" -> manchas TundraGrassA/B ->
+# objetos (perto/médio/longe) -> florestas "tundra forest" -> pilhas de pedra -> neve.
+# Todas as distâncias do .xs estão em metros AoM e são escaladas por k = arena/size_aom.
+# =====================================================================================
+
+const TUNDRA_HILL_SCALE: float = 0.32  # converte BaseHeight AoM (8-10m) para o relevo do projeto
+
+
+static func _build_tundra(terrain_root: Node3D, arena_size: float, map_seed: int) -> Dictionary:
+	for child in terrain_root.get_children():
+		child.queue_free()
+
+	var rng := RandomNumberGenerator.new()
+	rng.seed = map_seed
+	var n_players: int = 2
+	# size = 2*sqrt(players*playerTiles/0.9), playerTiles=7500 (9750 no Large)
+	var player_tiles: float = 9750.0 if GameState.active_map_size == "large" else 7500.0
+	var aom_size: float = 2.0 * sqrt(float(n_players) * player_tiles / 0.9)
+	var k: float = arena_size / aom_size  # metros AoM -> unidades do mundo
+	var half: float = arena_size * 0.5
+	var step: float = arena_size / float(GRID_RES)
+	var row: int = GRID_RES + 1
+	var total: int = row * row
+	var tiles_r := func(tiles: float) -> float: return sqrt(tiles / PI) * 2.0 * k  # área em tiles -> raio
+
+	var heights := PackedFloat32Array()
+	heights.resize(total)
+	heights.fill(0.0)
+	var tile_types := PackedStringArray()
+	tile_types.resize(total)
+	tile_types.fill("rock")  # rmTerrainInitialize("TundraRockA")
+
+	# rmPlacePlayersCircular(0.3, 0.4) — 2 jogadores em lados opostos
+	var p_ang: float = PI * 0.75 + rng.randf_range(-0.15, 0.15)
+	var p_rad: float = arena_size * rng.randf_range(0.30, 0.36)
+	var p1_base := Vector3(cos(p_ang) * p_rad, 0.0, sin(p_ang) * p_rad)
+	var p2_base := Vector3(-p1_base.x, 0.0, -p1_base.z)
+	var bases: Array[Vector3] = [p1_base, p2_base]
+	var player_area_r: float = tiles_r.call(4000.0)
+	var tc_flat_r: float = 15.0 * k  # avoidBuildings 15m: TC sempre em chão plano
+
+	var noise := FastNoiseLite.new()
+	noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	noise.frequency = 0.03
+	noise.seed = map_seed + 7
+	var blob := FastNoiseLite.new()
+	blob.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	blob.frequency = 0.09
+	blob.seed = map_seed + 29
+
+	for i in range(total):
+		var gx: int = i % row
+		var gz: int = i / row
+		heights[i] = noise.get_noise_2d(-half + gx * step, -half + gz * step) * 0.35
+
+	# --- Wrinkles: 40*players tentativas, 60-120 tiles, BaseHeight 8-10, HeightBlend 4
+	var hills: Array[Dictionary] = []
+	var fail: int = 0
+	for _t in range(40 * n_players):
+		var hr: float = tiles_r.call(rng.randf_range(60.0, 120.0))
+		var hp := Vector2(rng.randf_range(-half, half), rng.randf_range(-half, half))
+		var ok := true
+		for b in bases:
+			if hp.distance_to(Vector2(b.x, b.z)) < hr + tc_flat_r:
+				ok = false
+		if not ok:
+			fail += 1
+			if fail == 3:
+				break
+			continue
+		fail = 0
+		hills.append({"c": hp, "r": hr, "h": rng.randf_range(8.0, 10.0) * TUNDRA_HILL_SCALE})
+	for hill in hills:
+		_stamp_area(heights, tile_types, row, half, step, hill["c"], hill["r"], blob, "grass_a", float(hill["h"]), 4.0 * 2.0 * k)
+
+	# --- Poças: 30*players tentativas, 400 tiles, evita jogadores 15m, poça-poça 20m
+	var ponds: Array[Dictionary] = []
+	var pond_r: float = tiles_r.call(400.0)
+	for _t in range(30 * n_players):
+		var pp := Vector2(rng.randf_range(-0.4, 0.4) * arena_size, rng.randf_range(-0.4, 0.4) * arena_size)
+		var ok := true
+		for b in bases:
+			if pp.distance_to(Vector2(b.x, b.z)) < player_area_r + 15.0 * k + pond_r:
+				ok = false
+		for other in ponds:
+			if pp.distance_to(other["c"]) < pond_r * 2.0 + 20.0 * k:
+				ok = false
+		if ok:
+			ponds.append({"c": pp, "r": pond_r})
+	for pond in ponds:
+		_dig_pond(heights, tile_types, row, half, step, pond["c"], pond["r"], blob)
+
+	# --- Manchas de beleza: 100*players TundraGrassB (20-40 tiles), 30*players TundraGrassA (30-70)
+	for _t in range(100 * n_players):
+		_paint_patch(tile_types, heights, row, half, step, Vector2(rng.randf_range(-half, half), rng.randf_range(-half, half)), tiles_r.call(rng.randf_range(20.0, 40.0)), "grass_b")
+	for _t in range(30 * n_players):
+		_paint_patch(tile_types, heights, row, half, step, Vector2(rng.randf_range(-half, half), rng.randf_range(-half, half)), tiles_r.call(rng.randf_range(30.0, 70.0)), "grass_a")
+
+	# Área do TC sempre plana (TC é colocado antes dos objetos no .xs)
+	for b in bases:
+		_flatten(heights, row, half, step, Vector2(b.x, b.z), tc_flat_r, 0.0)
+
+	BiomeMapGenerator._height_grid = GRID_RES
+	BiomeMapGenerator._height_half = half
+	BiomeMapGenerator._height_step = step
+	BiomeMapGenerator._height_data = heights
+
+	# ================= OBJETOS =================
+	var placed: Array[Dictionary] = []  # {"p": Vector2, "t": String}
+	var resources: Array[Dictionary] = []
+	var edge_m: float = 8.0 * 2.0 * k  # edgeConstraint: 8 tiles
+	var ctx := {"placed": placed, "bases": bases, "half": half, "k": k, "edge": edge_m}
+
+	for b in bases:
+		placed.append({"p": Vector2(b.x, b.z), "t": "settlement"})
+
+	# Florestas antes da colocação final de árvores avulsas não importam no .xs (vêm depois),
+	# mas reservamos o lugar dos objetos para que florestas os evitem (allObjConstraint 6m).
+	for b in bases:
+		var c := Vector2(b.x, b.z)
+		# Ouro inicial "Gold mine small" 20-25m
+		_place_group(rng, ctx, resources, c, 20, 25, "gold", "gold", "", 1, 0.0, 1000.0, {"water": 5.0})
+		# Caribou x6 a 25-30m (closeGoats)
+		_place_group(rng, ctx, resources, c, 25, 30, "food", "food", "caribou", 6, 2.0, 300.0, {"water": 5.0, "avoid": [["food", 6.0], ["gold", 10.0]]})
+		# 80%: cabras 6-8 / 20%: frutas 6-8 a 20-25m (closeChickens)
+		if rng.randf() < 0.8:
+			_place_group(rng, ctx, resources, c, 20, 25, "food", "food", "goat", rng.randi_range(6, 8), 5.0, 100.0, {"water": 5.0, "avoid": [["food", 6.0]]})
+		else:
+			_place_group(rng, ctx, resources, c, 20, 25, "food", "food", "berry", rng.randi_range(6, 8), 4.0, 200.0, {"water": 5.0, "avoid": [["food", 6.0]]})
+		# Caça próxima 30-50m (tabela de probabilidade do .xs)
+		var hn: float = rng.randf()
+		var close_rules := {"water": 5.0, "edge": true, "avoid": [["aurochs", 20.0], ["settlement", 10.0], ["hunt", 20.0]]}
+		if hn < 0.1:
+			var cpos := _place_group(rng, ctx, resources, c, 30, 50, "hunt", "food", "deer", rng.randi_range(5, 6), 3.0, 300.0, close_rules)
+			if cpos != Vector2.INF:
+				_scatter(rng, ctx, resources, cpos, "hunt", "food", "caribou", rng.randi_range(5, 6), 8.0, 300.0)
+		elif hn < 0.3:
+			_place_group(rng, ctx, resources, c, 30, 50, "hunt", "food", "deer", rng.randi_range(5, 6), 2.0, 300.0, close_rules)
+		else:
+			var na: int = 2 if hn < 0.6 else (3 if hn < 0.9 else 4)
+			_place_group(rng, ctx, resources, c, 30, 50, "aurochs", "food", "aurochs", na, 2.0, 700.0, close_rules)
+		# Árvores avulsas "Tundra Tree" 1-7 a 12-15m
+		for _i in range(rng.randi_range(1, 7)):
+			_place_group(rng, ctx, resources, c, 12, 15, "tree", "wood", "pine_snow", 1, 0.0, 350.0, {"water": 5.0})
+
+	var far_tc := 70.0  # farStartingSettleConstraint
+	for b in bases:
+		var c := Vector2(b.x, b.z)
+		# Médio: ouro 1-2 (40-60m), Elk 4-9 (60-80m), Caribou 4-5 x2 (50-70m)
+		for _i in range(rng.randi_range(1, 2)):
+			_place_group(rng, ctx, resources, c, 40, 60, "gold", "gold", "", 1, 0.0, 1000.0, {"water": 5.0, "edge": true, "far_tc": far_tc, "avoid": [["gold", 30.0], ["settlement", 10.0]]})
+		_place_group(rng, ctx, resources, c, 60, 80, "hunt", "food", "deer", rng.randi_range(4, 9), 4.0, 300.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0], ["hunt", 20.0]]})
+		for _i in range(2):
+			_place_group(rng, ctx, resources, c, 50, 70, "food", "food", "caribou", rng.randi_range(4, 5), 4.0, 300.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0]]})
+		# Longe: ouro 2-4 (80-150m), relíquia (60-150m) cuidada pelo battle_world, predadores x2 (50-100m)
+		for _i in range(rng.randi_range(2, 4)):
+			_place_group(rng, ctx, resources, c, 80, 150, "gold", "gold", "", 1, 0.0, 1000.0, {"water": 5.0, "edge": true, "far_tc": far_tc, "avoid": [["gold", 50.0], ["settlement", 10.0]]})
+		for _i in range(2):
+			if rng.randf() < 0.5:
+				_place_group(rng, ctx, resources, c, 50, 100, "predator", "predator", "bear", 1, 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["predator", 20.0], ["settlement", 10.0]]})
+			else:
+				_place_group(rng, ctx, resources, c, 50, 100, "predator", "predator", "wolf", 2, 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["predator", 20.0], ["settlement", 10.0]]})
+		# "far monkeys" = Wolf Arctic 2 (1-2) x3, 50% de chance
+		if rng.randf() < 0.5:
+			for _i in range(3):
+				_place_group(rng, ctx, resources, c, 0, aom_size * 0.5, "predator", "predator", "wolf", rng.randi_range(1, 2), 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0]]})
+
+	var center := Vector2.ZERO
+	var map_half_m: float = aom_size * 0.5
+	var mid_rules := {"water": 5.0, "edge": true, "far_tc": far_tc, "avoid": [["aurochs", 20.0], ["settlement", 10.0]]}
+	# Aurochs 2-3 (uma vez por jogador, a partir do centro)
+	for _i in range(n_players):
+		_place_group(rng, ctx, resources, center, 80, 150, "aurochs", "food", "aurochs", rng.randi_range(2, 3), 4.0, 700.0, mid_rules)
+	# 60%: frutas x10 (uma por jogador)
+	if rng.randf() < 0.6:
+		for _i in range(n_players):
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "food", "food", "berry", 10, 4.0, 200.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0]]})
+	# Caça bônus 1 e 2
+	var bonus_rules := {"water": 5.0, "edge": true, "far_tc": far_tc, "avoid": [["bonus", 40.0], ["hunt", 20.0], ["aurochs", 20.0], ["settlement", 10.0]]}
+	var bc: float = rng.randf()
+	for _i in range(n_players):
+		if bc < 0.2:
+			var bp := _place_group(rng, ctx, resources, center, 0, map_half_m, "bonus", "food", "caribou", rng.randi_range(4, 5), 3.0, 300.0, bonus_rules)
+			if bp != Vector2.INF:
+				_scatter(rng, ctx, resources, bp, "aurochs", "food", "aurochs", rng.randi_range(0, 2), 3.0, 700.0)
+		elif bc < 0.5:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "bonus", "food", "deer", rng.randi_range(4, 6), 2.0, 300.0, bonus_rules)
+		elif bc < 0.9:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "bonus", "food", "aurochs", rng.randi_range(2, 3), 2.0, 700.0, bonus_rules)
+		else:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "bonus", "food", "caribou", rng.randi_range(4, 7), 3.0, 300.0, bonus_rules)
+	var bc2: float = rng.randf()
+	for _i in range(n_players):
+		var n2: int = 3 if (bc2 < 0.1 or bc2 >= 0.9) else 2
+		_place_group(rng, ctx, resources, center, 0, map_half_m, "bonus", "food", "aurochs", n2, 4.0 if bc2 >= 0.9 else 2.0, 700.0, bonus_rules)
+	# Árvores aleatórias: 20*players
+	for _i in range(20 * n_players):
+		_place_group(rng, ctx, resources, center, 0, map_half_m, "tree", "wood", "pine_snow", 1, 0.0, 350.0, {"water": 5.0, "avoid": [["any", 4.0], ["settlement", 10.0]]})
+
+	# --- Florestas "tundra forest": 15*players tentativas, 50-100 tiles, 3-7 blobs
+	var forests: Array[Vector2] = []
+	fail = 0
+	for _t in range(15 * n_players):
+		var fr: float = tiles_r.call(rng.randf_range(50.0, 100.0))
+		var fp := Vector2(rng.randf_range(-half, half) * 0.92, rng.randf_range(-half, half) * 0.92)
+		var ok := _height_at(heights, row, half, step, fp) > WATER_LEVEL + 0.6
+		for b in bases:
+			if fp.distance_to(Vector2(b.x, b.z)) < fr + 20.0 * k:
+				ok = false
+		for f in forests:
+			if fp.distance_to(f) < fr * 2.0 + 25.0 * k * 0.4:
+				ok = false
+		for o in placed:
+			if o["t"] != "tree" and fp.distance_to(o["p"]) < fr + 6.0 * k:
+				ok = false
+		if not ok:
+			fail += 1
+			if fail == 3:
+				break
+			continue
+		fail = 0
+		forests.append(fp)
+		var blobs: int = rng.randi_range(3, 7)
+		for _b in range(blobs):
+			var bc_pos := fp + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(0.0, fr * 0.6)
+			var br: float = fr * rng.randf_range(0.45, 0.7)
+			_paint_patch(tile_types, heights, row, half, step, bc_pos, br, "forest")
+			var trees: int = maxi(3, int(br * br / (2.4 * 2.4)))
+			for _i in range(trees):
+				var tp := bc_pos + Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * br
+				if _height_at(heights, row, half, step, tp) > WATER_LEVEL + 0.4:
+					resources.append({"kind": "wood", "pos": Vector3(tp.x, 0.0, tp.y), "amount": 350.0, "variant": "pine_snow"})
+					placed.append({"p": tp, "t": "tree"})
+
+	# ================= MALHA / COLISÃO / ÁGUA =================
+	_commit_tundra_terrain(terrain_root, heights, tile_types, half, step, arena_size, map_seed)
+
+	# Pilhas de pedra decorativas (Rock Sandstone/Granite Big, 10*players) + pedras pequenas
+	var deco := Node3D.new()
+	deco.name = "TundraRocks"
+	terrain_root.add_child(deco)
+	var rock_mat := StandardMaterial3D.new()
+	rock_mat.albedo_color = Color(0.50, 0.49, 0.47)
+	rock_mat.roughness = 0.95
+	for _i in range(10 * n_players):
+		var rp := _find_spot(rng, ctx, center, 0, map_half_m, {"water": 5.0, "avoid": [["rockpile", 30.0], ["settlement", 15.0], ["any", 6.0]]})
+		if rp == Vector2.INF:
+			continue
+		placed.append({"p": rp, "t": "rockpile"})
+		for _j in range(6):
+			_add_rock(deco, rock_mat, heights, row, half, step, rp + Vector2.from_angle(rng.randf() * TAU) * rng.randf() * 4.0 * k, rng.randf_range(0.5, 1.2), rng)
+	for _i in range(40 * n_players):
+		var sp := _find_spot(rng, ctx, center, 0, map_half_m, {"water": 2.0, "avoid": [["any", 6.0]]})
+		if sp != Vector2.INF:
+			_add_rock(deco, rock_mat, heights, row, half, step, sp, rng.randf_range(0.15, 0.35), rng)
+
+	# Caça solitária (lonely deer / deer2)
+	for _i in range(n_players):
+		if rng.randf() < 0.5:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "hunt", "food", "deer", rng.randi_range(3, 4), 1.0, 300.0, {"water": 10.0, "edge": true, "avoid": [["any", 6.0], ["settlement", 15.0], ["hunt", 20.0]]})
+		else:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "hunt", "food", "caribou", 3, 1.0, 300.0, {"water": 10.0, "edge": true, "avoid": [["any", 6.0], ["settlement", 15.0], ["hunt", 20.0]]})
+		if rng.randf() < 0.5:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "aurochs", "food", "aurochs", 1, 1.0, 700.0, {"water": 10.0, "edge": true, "avoid": [["any", 6.0], ["aurochs", 20.0], ["hunt", 20.0]]})
+		else:
+			_place_group(rng, ctx, resources, center, 0, map_half_m, "hunt", "food", "deer", 1, 0.0, 300.0, {"water": 10.0, "edge": true, "avoid": [["any", 6.0], ["hunt", 20.0]]})
+
+	# Trigger "Snow_A": Render Snow 10% (repete a cada 60s no original -> neve contínua leve)
+	_add_light_snow(terrain_root, arena_size)
+
+	var preset: Dictionary = OlympusRandomMapPresets.get_preset("tundra").duplicate()
+	preset["relic_count"] = n_players  # rmPlaceObjectDefPerPlayer(relicID)
+	return {
+		"arena_size": arena_size,
+		"player_base": p1_base,
+		"enemy_base": p2_base,
+		"resources": resources,
+		"preset": preset,
+	}
+
+
+# ---------- Utilitários de colocação (equivalentes às constraints do RMS) ----------
+
+static func _find_spot(rng: RandomNumberGenerator, ctx: Dictionary, center: Vector2, dmin: float, dmax: float, rules: Dictionary) -> Vector2:
+	var k: float = ctx["k"]
+	var half: float = ctx["half"]
+	var placed: Array = ctx["placed"]
+	for _try in range(60):
+		var p := center + Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(dmin * k, dmax * k)
+		var lim: float = half - (float(ctx["edge"]) if rules.get("edge", false) else 2.0)
+		if absf(p.x) > lim or absf(p.y) > lim:
+			continue
+		if rules.has("water") and _near_water(p, float(rules["water"]) * k):
+			continue
+		var ok := true
+		if rules.has("far_tc"):
+			for b in ctx["bases"]:
+				if p.distance_to(Vector2(b.x, b.z)) < float(rules["far_tc"]) * k:
+					ok = false
+		if ok:
+			for rule in rules.get("avoid", []):
+				var t: String = rule[0]
+				var d: float = float(rule[1]) * k
+				for o in placed:
+					if (t == "any" or o["t"] == t or (t == "food" and o["t"] in ["food", "hunt", "aurochs", "bonus"]) or (t == "hunt" and o["t"] in ["hunt", "aurochs", "bonus"])) and p.distance_to(o["p"]) < d:
+						ok = false
+						break
+				if not ok:
+					break
+		if ok:
+			return p
+	return Vector2.INF
+
+
+static func _place_group(rng: RandomNumberGenerator, ctx: Dictionary, resources: Array[Dictionary], center: Vector2, dmin: float, dmax: float, tag: String, kind: String, variant: String, count: int, spread: float, amount: float, rules: Dictionary) -> Vector2:
+	if count <= 0:
+		return Vector2.INF
+	var p := _find_spot(rng, ctx, center, dmin, dmax, rules)
+	if p == Vector2.INF:
+		return p
+	_scatter(rng, ctx, resources, p, tag, kind, variant, count, spread, amount)
+	return p
+
+
+static func _scatter(rng: RandomNumberGenerator, ctx: Dictionary, resources: Array[Dictionary], p: Vector2, tag: String, kind: String, variant: String, count: int, spread: float, amount: float) -> void:
+	var k: float = ctx["k"]
+	for i in range(count):
+		var q := p
+		if i > 0 or spread > 0.0:
+			q = p + Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * maxf(spread, 1.0) * k
+		if _near_water(q, 1.0):
+			q = p
+		resources.append({"kind": kind, "pos": Vector3(q.x, 0.0, q.y), "amount": amount, "variant": variant})
+		ctx["placed"].append({"p": q, "t": tag})
+
+
+static func _near_water(p: Vector2, margin: float) -> bool:
+	if BiomeMapGenerator.get_height(p.x, p.y) < WATER_LEVEL + 0.25:
+		return true
+	if margin <= 0.0:
+		return false
+	for a in range(8):
+		var q := p + Vector2.from_angle(float(a) * TAU / 8.0) * margin
+		if BiomeMapGenerator.get_height(q.x, q.y) < WATER_LEVEL + 0.25:
+			return true
+	return false
+
+
+static func _height_at(heights: PackedFloat32Array, row: int, half: float, step: float, p: Vector2) -> float:
+	var gx: int = clampi(int(round((p.x + half) / step)), 0, row - 1)
+	var gz: int = clampi(int(round((p.y + half) / step)), 0, row - 1)
+	return heights[gz * row + gx]
+
+
+static func _stamp_area(heights: PackedFloat32Array, types: PackedStringArray, row: int, half: float, step: float, c: Vector2, r: float, blob: FastNoiseLite, ttype: String, h: float, blend: float) -> void:
+	var reach: int = int((r + blend) / step) + 2
+	var gcx: int = int((c.x + half) / step)
+	var gcz: int = int((c.y + half) / step)
+	for dz in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var gx := gcx + dx
+			var gz := gcz + dz
+			if gx < 0 or gz < 0 or gx >= row or gz >= row:
+				continue
+			var w := Vector2(-half + gx * step, -half + gz * step)
+			var d: float = w.distance_to(c) + blob.get_noise_2d(w.x, w.y) * r * 0.35
+			if d > r + blend:
+				continue
+			var t: float = clampf(1.0 - (d - r) / maxf(blend, 0.01), 0.0, 1.0) if d > r else 1.0
+			t = t * t * (3.0 - 2.0 * t)
+			var idx := gz * row + gx
+			heights[idx] = maxf(heights[idx], h * t)
+			if d < r:
+				types[idx] = ttype
+
+
+static func _dig_pond(heights: PackedFloat32Array, types: PackedStringArray, row: int, half: float, step: float, c: Vector2, r: float, blob: FastNoiseLite) -> void:
+	var reach: int = int((r + 6.0) / step) + 2
+	var gcx: int = int((c.x + half) / step)
+	var gcz: int = int((c.y + half) / step)
+	for dz in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var gx := gcx + dx
+			var gz := gcz + dz
+			if gx < 0 or gz < 0 or gx >= row or gz >= row:
+				continue
+			var w := Vector2(-half + gx * step, -half + gz * step)
+			var d: float = w.distance_to(c) + blob.get_noise_2d(w.x * 1.3, w.y * 1.3) * r * 0.45
+			if d > r + 6.0:
+				continue
+			var t: float = clampf(1.0 - (d - (r - 3.0)) / 9.0, 0.0, 1.0)
+			t = t * t * (3.0 - 2.0 * t)
+			var idx := gz * row + gx
+			heights[idx] = lerpf(heights[idx], -1.6, t)
+			if d < r:
+				types[idx] = "water"
+			elif types[idx] == "rock":
+				types[idx] = "shore"
+
+
+static func _paint_patch(types: PackedStringArray, heights: PackedFloat32Array, row: int, half: float, step: float, c: Vector2, r: float, ttype: String) -> void:
+	var reach: int = int(r / step) + 1
+	var gcx: int = int((c.x + half) / step)
+	var gcz: int = int((c.y + half) / step)
+	for dz in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var gx := gcx + dx
+			var gz := gcz + dz
+			if gx < 0 or gz < 0 or gx >= row or gz >= row:
+				continue
+			var idx := gz * row + gx
+			if types[idx] == "water" or heights[idx] < WATER_LEVEL + 0.2:
+				continue
+			if Vector2(-half + gx * step, -half + gz * step).distance_to(c) <= r:
+				types[idx] = ttype
+
+
+static func _flatten(heights: PackedFloat32Array, row: int, half: float, step: float, c: Vector2, r: float, h: float) -> void:
+	var reach: int = int((r * 1.6) / step) + 1
+	var gcx: int = int((c.x + half) / step)
+	var gcz: int = int((c.y + half) / step)
+	for dz in range(-reach, reach + 1):
+		for dx in range(-reach, reach + 1):
+			var gx := gcx + dx
+			var gz := gcz + dz
+			if gx < 0 or gz < 0 or gx >= row or gz >= row:
+				continue
+			var d: float = Vector2(-half + gx * step, -half + gz * step).distance_to(c)
+			var t: float = clampf(1.0 - (d - r) / (r * 0.6), 0.0, 1.0)
+			var idx := gz * row + gx
+			heights[idx] = lerpf(heights[idx], h, t * t * (3.0 - 2.0 * t))
+
+
+static func _add_rock(parent: Node3D, mat: StandardMaterial3D, heights: PackedFloat32Array, row: int, half: float, step: float, p: Vector2, size: float, rng: RandomNumberGenerator) -> void:
+	var mi := MeshInstance3D.new()
+	var sm := SphereMesh.new()
+	sm.radius = size
+	sm.height = size * 1.3
+	sm.radial_segments = 6
+	sm.rings = 3
+	mi.mesh = sm
+	mi.material_override = mat
+	mi.position = Vector3(p.x, _height_at(heights, row, half, step, p) + size * 0.25, p.y)
+	mi.rotation = Vector3(rng.randf() * 0.4, rng.randf() * TAU, rng.randf() * 0.4)
+	mi.scale = Vector3(rng.randf_range(0.8, 1.4), rng.randf_range(0.6, 1.0), rng.randf_range(0.8, 1.3))
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	parent.add_child(mi)
+
+
+static func _add_light_snow(root: Node3D, arena_size: float) -> void:
+	var snow := CPUParticles3D.new()
+	snow.name = "TundraSnow"
+	snow.amount = 600  # Render Snow 10%: neve leve, barata para mobile
+	snow.lifetime = 9.0
+	snow.preprocess = 9.0
+	snow.emission_shape = CPUParticles3D.EMISSION_SHAPE_BOX
+	snow.emission_box_extents = Vector3(arena_size * 0.5, 1.0, arena_size * 0.5)
+	snow.position = Vector3(0.0, 28.0, 0.0)
+	snow.direction = Vector3(0.25, -1.0, 0.1)
+	snow.spread = 12.0
+	snow.gravity = Vector3(0.0, -0.6, 0.0)
+	snow.initial_velocity_min = 2.0
+	snow.initial_velocity_max = 3.2
+	var qm := QuadMesh.new()
+	qm.size = Vector2(0.14, 0.14)
+	var sm := StandardMaterial3D.new()
+	sm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	sm.billboard_mode = BaseMaterial3D.BILLBOARD_ENABLED
+	sm.albedo_color = Color(1, 1, 1, 0.85)
+	sm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	qm.material = sm
+	snow.mesh = qm
+	root.add_child(snow)
+
+
+static func _tundra_color(h: float, ttype: String) -> Color:
+	var base: Color
+	match ttype:
+		"grass_a": base = Color(0.66, 0.66, 0.56)   # TundraGrassA: capim seco com neve
+		"grass_b": base = Color(0.58, 0.55, 0.45)   # TundraGrassB: terra/capim marrom
+		"forest": base = Color(0.48, 0.50, 0.44)    # chão de floresta de tundra
+		_: base = Color(0.80, 0.81, 0.82)           # TundraRockA: rocha coberta de neve
+	var shore := Color(0.62, 0.62, 0.60)
+	var ice_bed := Color(0.32, 0.40, 0.46)
+	if h > WATER_LEVEL + 1.2:
+		return base
+	if h > WATER_LEVEL:
+		return shore.lerp(base, smoothstep(WATER_LEVEL, WATER_LEVEL + 1.2, h))
+	return ice_bed.lerp(shore, smoothstep(WATER_LEVEL - 1.0, WATER_LEVEL, h))
+
+
+static func _commit_tundra_terrain(terrain_root: Node3D, heights: PackedFloat32Array, types: PackedStringArray, half: float, step: float, arena_size: float, map_seed: int) -> void:
+	var row: int = GRID_RES + 1
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for gz in range(GRID_RES):
+		for gx in range(GRID_RES):
+			var ids: Array[int] = [gz * row + gx, gz * row + gx + 1, (gz + 1) * row + gx + 1, gz * row + gx, (gz + 1) * row + gx + 1, (gz + 1) * row + gx]
+			var cells: Array[Vector2i] = [Vector2i(gx, gz), Vector2i(gx + 1, gz), Vector2i(gx + 1, gz + 1), Vector2i(gx, gz), Vector2i(gx + 1, gz + 1), Vector2i(gx, gz + 1)]
+			for n in range(6):
+				var id: int = ids[n]
+				var cl: Vector2i = cells[n]
+				st.set_color(_tundra_color(heights[id], types[id]))
+				st.set_uv(Vector2(float(cl.x) / float(GRID_RES), float(cl.y) / float(GRID_RES)))
+				st.add_vertex(Vector3(-half + cl.x * step, heights[id], -half + cl.y * step))
+	st.generate_normals()
+	st.generate_tangents()
+
+	var biome: Dictionary = PantheonCatalog.get_biome("nordic_tundra")
+	var ground_mat: StandardMaterial3D = BiomeMapGenerator._make_terrain_material(biome, "nordic_tundra", map_seed)
+	var sh := Shader.new()
+	sh.code = """
+shader_type spatial;
+render_mode diffuse_burley, specular_schlick_ggx;
+uniform sampler2D ground_tex : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool has_tex = false;
+uniform vec2 uv_scale = vec2(26.0, 26.0);
+varying vec3 v_world_normal;
+varying vec3 v_world_pos;
+void vertex() {
+	v_world_pos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
+	v_world_normal = normalize((MODEL_MATRIX * vec4(NORMAL, 0.0)).xyz);
+}
+void fragment() {
+	vec3 tex = has_tex ? texture(ground_tex, UV * uv_scale).rgb : vec3(1.0);
+	float lum = dot(tex, vec3(0.333));
+	vec3 ground = COLOR.rgb * mix(0.82, 1.12, lum);
+	float slope = 1.0 - clamp(v_world_normal.y, 0.0, 1.0);
+	vec3 rock = vec3(0.42, 0.41, 0.40) * mix(0.85, 1.1, lum);
+	float cliff = smoothstep(0.22, 0.45, slope);
+	ALBEDO = mix(ground, rock, cliff);
+	ROUGHNESS = 0.9;
+}
+"""
+	var mat := ShaderMaterial.new()
+	mat.shader = sh
+	if ground_mat.albedo_texture != null:
+		mat.set_shader_parameter("ground_tex", ground_mat.albedo_texture)
+		mat.set_shader_parameter("has_tex", true)
+	mat.set_shader_parameter("uv_scale", Vector2(ground_mat.uv1_scale.x, ground_mat.uv1_scale.y))
+
+	var ground := MeshInstance3D.new()
+	ground.name = "TerrainMesh"
+	ground.mesh = st.commit()
+	ground.material_override = mat
+	terrain_root.add_child(ground)
+
+	var body := StaticBody3D.new()
+	body.name = "TerrainStaticBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var col := CollisionShape3D.new()
+	var hs := HeightMapShape3D.new()
+	hs.map_width = row
+	hs.map_depth = row
+	hs.map_data = heights
+	col.shape = hs
+	col.scale = Vector3(step, 1.0, step)
+	body.add_child(col)
+	terrain_root.add_child(body)
+
+	# "Tundra Pool": plano único de água gelada no nível do mar
+	var water := MeshInstance3D.new()
+	water.name = "TundraPools"
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(arena_size * 1.2, arena_size * 1.2)
+	water.mesh = plane
+	water.position = Vector3(0.0, WATER_LEVEL, 0.0)
+	water.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, "tundra pool")
+	terrain_root.add_child(water)
