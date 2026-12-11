@@ -43,6 +43,8 @@ func _ready() -> void:
 	_visual_root = ModelLibrary.create_fauna_placeholder(species)
 	_visual_root.scale = Vector3.ONE * sc
 	add_child(_visual_root)
+	_anim_player = _find_anim_player(_visual_root)
+	_play_anim("idle")
 
 	# Colisão clicável para seleção e ataque
 	var col_body := StaticBody3D.new()
@@ -92,15 +94,22 @@ func _physics_process(delta: float) -> void:
 	to.y = 0.0
 	var dist: float = to.length()
 	if is_instance_valid(_target) and dist <= ATTACK_RANGE:
+		if dist > 0.05:
+			rotation.y = lerp_angle(rotation.y, atan2(to.x, to.z), 0.2)
+		_play_anim("attack")
 		if _attack_cd <= 0.0:
 			_attack_cd = 1.2
 			_target.take_damage(float(_stats["dmg"]), "wild")
+		global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
 		return
 	if dist > 0.6:
 		var step: Vector3 = to.normalized() * move_speed * delta
 		global_position.x += step.x
 		global_position.z += step.z
-		rotation.y = lerp_angle(rotation.y, atan2(-to.z, to.x), 0.14)
+		rotation.y = lerp_angle(rotation.y, atan2(to.x, to.z), 0.14)
+		_play_anim("walk")
+	else:
+		_play_anim("idle")
 	global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
 
 
