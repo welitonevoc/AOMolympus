@@ -4,7 +4,7 @@
   "civilization": "norse",
   "category": "unit",
   "role": "god",
-  "base": "avatar_thor_base.glb",
+  "base": "avatar_freyr_base-animated.glb",
   "source_model": "infantry n hero_idlea",
   "source_type": "vanilla",
   "frames": 3,
@@ -74,6 +74,6 @@
   },
   "accessories": [],
   "animations": {
-    "idle": "avatar_thor_base.glb"
+    "idle": "avatar_freyr_base-animated.glb"
   }
 }
