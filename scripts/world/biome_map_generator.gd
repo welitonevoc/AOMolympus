@@ -9,6 +9,7 @@ extends RefCounted
 ## Deterministico por semente (map_seed), gera terreno, decoracao cenario e plano balanceado de recursos.
 
 const MapEcology = preload("res://scripts/world/olympus_map_ecology.gd")
+const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 
 static var _height_grid: int = 0
 static var _height_half: float = 0.0
@@ -70,11 +71,12 @@ static func build_biome_environment(
 	var topo_type: String = String(preset.get("topography_type", "open_plains"))
 
 	# 1. Malha 3D esculpida de terreno com relevo real (colinas, vales e bacias)
-	var ground_mat: StandardMaterial3D = _make_terrain_material(biome, biome_id, map_seed)
+	var use_aom_tex: bool = AomTerrain.has_biome_textures(biome_id)
+	var ground_mat: Material = AomTerrain.make_splat_material(biome_id, map_seed) if use_aom_tex else _make_terrain_material(biome, biome_id, map_seed)
 
 	var ground_inst := MeshInstance3D.new()
 	ground_inst.name = "TerrainMesh"
-	var sculpt_mesh: ArrayMesh = _build_sculpted_terrain_mesh(arena_size, player_base, enemy_base, preset, map_seed)
+	var sculpt_mesh: ArrayMesh = _build_sculpted_terrain_mesh(arena_size, player_base, enemy_base, preset, map_seed, use_aom_tex)
 	ground_inst.mesh = sculpt_mesh
 	ground_inst.material_override = ground_mat
 	terrain_root.add_child(ground_inst)
@@ -236,7 +238,8 @@ static func _build_sculpted_terrain_mesh(
 	player_base: Vector3,
 	enemy_base: Vector3,
 	preset: Dictionary,
-	map_seed: int
+	map_seed: int,
+	use_aom_tex: bool = false
 ) -> ArrayMesh:
 	var grid: int = 64
 	var half: float = arena_size * 0.5
@@ -253,6 +256,9 @@ static func _build_sculpted_terrain_mesh(
 
 	var heights := PackedFloat32Array()
 	heights.resize((grid + 1) * (grid + 1))
+	var v_colors := PackedColorArray()
+	if use_aom_tex:
+		v_colors.resize((grid + 1) * (grid + 1))
 
 	for gz in range(grid + 1):
 		for gx in range(grid + 1):
@@ -310,7 +316,17 @@ static func _build_sculpted_terrain_mesh(
 			flat_mask = minf(flat_mask, clampf((road_d - 6.0) / 10.0, 0.0, 1.0))
 
 			# Area jogavel interna suave, colinas nos flancos e bordas
-			heights[gz * (grid + 1) + gx] = raw_h * flat_mask
+			var final_h: float = raw_h * flat_mask
+			var idx: int = gz * (grid + 1) + gx
+			heights[idx] = final_h
+
+			if use_aom_tex:
+				var ttype: String = "grass"
+				if road_d < 7.0 or minf(d_p1, d_p2) < 16.0:
+					ttype = "dirt"
+				elif edge_dist > 0.68 or h_noise.get_noise_2d(wx * 1.4, wz * 1.4) > 0.22:
+					ttype = "forest"
+				v_colors[idx] = AomTerrain.vertex_weights(ttype, final_h, -0.45)
 
 	_height_grid = grid
 	_height_half = half
@@ -336,13 +352,22 @@ static func _build_sculpted_terrain_mesh(
 			var uv01 := Vector2(float(gx) / float(grid), float(gz + 1) / float(grid))
 			var uv11 := Vector2(float(gx + 1) / float(grid), float(gz + 1) / float(grid))
 
-			st.set_uv(uv00); st.add_vertex(v00)
-			st.set_uv(uv10); st.add_vertex(v10)
-			st.set_uv(uv11); st.add_vertex(v11)
+			if use_aom_tex:
+				st.set_color(v_colors[i00]); st.set_uv(uv00); st.add_vertex(v00)
+				st.set_color(v_colors[i10]); st.set_uv(uv10); st.add_vertex(v10)
+				st.set_color(v_colors[i11]); st.set_uv(uv11); st.add_vertex(v11)
 
-			st.set_uv(uv00); st.add_vertex(v00)
-			st.set_uv(uv11); st.add_vertex(v11)
-			st.set_uv(uv01); st.add_vertex(v01)
+				st.set_color(v_colors[i00]); st.set_uv(uv00); st.add_vertex(v00)
+				st.set_color(v_colors[i11]); st.set_uv(uv11); st.add_vertex(v11)
+				st.set_color(v_colors[i01]); st.set_uv(uv01); st.add_vertex(v01)
+			else:
+				st.set_uv(uv00); st.add_vertex(v00)
+				st.set_uv(uv10); st.add_vertex(v10)
+				st.set_uv(uv11); st.add_vertex(v11)
+
+				st.set_uv(uv00); st.add_vertex(v00)
+				st.set_uv(uv11); st.add_vertex(v11)
+				st.set_uv(uv01); st.add_vertex(v01)
 
 	st.generate_normals()
 	st.generate_tangents()

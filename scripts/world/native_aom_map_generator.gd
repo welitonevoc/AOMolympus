@@ -5,6 +5,7 @@ extends RefCounted
 ## lago central circular, florestas densas e recursos nos anéis oficiais.
 
 const GRID_RES: int = 140
+const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 
 static func build_map(
 	map_id: String,
@@ -149,6 +150,7 @@ static func _build_acropolis(
 	BiomeMapGenerator._height_data = heights
 
 	# 3. Constrói malha 3D com paredes de pedra automáticas nos penhascos
+	var use_aom_tex: bool = AomTerrain.has_biome_textures(biome_id)
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 
@@ -170,10 +172,10 @@ static func _build_acropolis(
 			var uv10 := Vector2(float(gx + 1) / float(GRID_RES), float(gz) / float(GRID_RES))
 			var uv01 := Vector2(float(gx) / float(GRID_RES), float(gz + 1) / float(GRID_RES))
 			var uv11 := Vector2(float(gx + 1) / float(GRID_RES), float(gz + 1) / float(GRID_RES))
-			var c00 := _shore_color(h00, tile_types[i00])
-			var c10 := _shore_color(h10, tile_types[i10])
-			var c01 := _shore_color(h01, tile_types[i01])
-			var c11 := _shore_color(h11, tile_types[i11])
+			var c00 := _acro_vcolor(h00, tile_types[i00], use_aom_tex)
+			var c10 := _acro_vcolor(h10, tile_types[i10], use_aom_tex)
+			var c01 := _acro_vcolor(h01, tile_types[i01], use_aom_tex)
+			var c11 := _acro_vcolor(h11, tile_types[i11], use_aom_tex)
 			st.set_color(c00); st.set_uv(uv00); st.add_vertex(v00)
 			st.set_color(c10); st.set_uv(uv10); st.add_vertex(v10)
 			st.set_color(c11); st.set_uv(uv11); st.add_vertex(v11)
@@ -248,7 +250,7 @@ void fragment() {
 	var ground_inst := MeshInstance3D.new()
 	ground_inst.name = "TerrainMesh"
 	ground_inst.mesh = st.commit()
-	ground_inst.material_override = terrain_shader_mat
+	ground_inst.material_override = AomTerrain.make_splat_material(biome_id, map_seed) if use_aom_tex else terrain_shader_mat
 	terrain_root.add_child(ground_inst)
 
 	# Colisor físico escalado corretamente
@@ -320,6 +322,13 @@ void fragment() {
 
 
 const WATER_LEVEL: float = -0.5
+
+
+## Cor de vértice: pesos de splat AoM (texturas reais) ou cor procedural (fallback).
+static func _acro_vcolor(h: float, ttype: String, use_aom_tex: bool) -> Color:
+	if use_aom_tex:
+		return AomTerrain.vertex_weights(ttype, h, WATER_LEVEL)
+	return _shore_color(h, ttype)
 
 
 ## Faixas de costa por altura (equivalente às texturas ShorelineMediterranean A/B/coral do AoM)
@@ -845,6 +854,7 @@ static func _tundra_color(h: float, ttype: String) -> Color:
 
 static func _commit_tundra_terrain(terrain_root: Node3D, heights: PackedFloat32Array, types: PackedStringArray, half: float, step: float, arena_size: float, map_seed: int) -> void:
 	var row: int = GRID_RES + 1
+	var use_aom_tex: bool = AomTerrain.has_biome_textures("nordic_tundra")
 	var st := SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	for gz in range(GRID_RES):
@@ -854,7 +864,10 @@ static func _commit_tundra_terrain(terrain_root: Node3D, heights: PackedFloat32A
 			for n in range(6):
 				var id: int = ids[n]
 				var cl: Vector2i = cells[n]
-				st.set_color(_tundra_color(heights[id], types[id]))
+				if use_aom_tex:
+					st.set_color(AomTerrain.vertex_weights(types[id], heights[id], WATER_LEVEL))
+				else:
+					st.set_color(_tundra_color(heights[id], types[id]))
 				st.set_uv(Vector2(float(cl.x) / float(GRID_RES), float(cl.y) / float(GRID_RES)))
 				st.add_vertex(Vector3(-half + cl.x * step, heights[id], -half + cl.y * step))
 	st.generate_normals()
@@ -896,7 +909,7 @@ void fragment() {
 	var ground := MeshInstance3D.new()
 	ground.name = "TerrainMesh"
 	ground.mesh = st.commit()
-	ground.material_override = mat
+	ground.material_override = AomTerrain.make_splat_material("nordic_tundra", map_seed) if use_aom_tex else mat
 	terrain_root.add_child(ground)
 
 	var body := StaticBody3D.new()

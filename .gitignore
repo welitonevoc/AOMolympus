@@ -44,3 +44,6 @@ n8n-orquestrador-aom.json
 # Sons extraidos de /sdcard/aom (gerados via scripts/pipeline/aom_sound_extractor.py)
 audio/aom/
 work/
+
+# Texturas de terreno extraidas de /sdcard/aom (scripts/pipeline/extract_aom_terrain_textures.py) - R9
+assets/textures/terrain/aom/
