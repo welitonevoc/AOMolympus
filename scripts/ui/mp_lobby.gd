@@ -425,7 +425,7 @@ func _on_start_pressed() -> void:
 			return
 	var shared_seed: int = randi() % 900000 + 100000
 	var size_keys: Array[String] = ["compact", "standard", "epic"]
-	var size_id: String = size_keys[clampi(selected_size, 0, size_keys.size() - 1)]
+	var size_id: String = size_keys[clampi(selected_size_idx, 0, size_keys.size() - 1)]
 	_rpc_start_match.rpc(selected_biome, shared_seed, size_id, GameState.active_random_map_preset, players)
 
 @rpc("authority", "call_local", "reliable")

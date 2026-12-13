@@ -577,6 +577,8 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 			for v in builders:
 				v.command_build(building)
 			GameState.set_selection([building])
+		if kind == "town_center" and claimed_settlement != null and OlympusProfileManager != null:
+			OlympusProfileManager.record_settlement_founded()
 		CursorManager.spawn_tactical_ping(world, pos, CursorManager.CursorType.BUILD, Color("#3b82f6"), Color("#93c5fd"))
 	GameState.cancel_build_mode()
 	CursorManager.reset_cursor()
@@ -616,6 +618,8 @@ func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array[UnitActor]
 			settlement.queue_free()
 			for v in villagers:
 				v.command_build(building)
+		if OlympusProfileManager != null:
+			OlympusProfileManager.record_settlement_founded()
 		_spawn_ring_marker(pos, Color("#3b82f6"), Color("#93c5fd"), CursorManager.CursorType.BUILD)
 		AudioDirector.play_sfx_3d("voice_order", pos, GameState.active_pantheon)
 		GameState.notify("Aldeoes fundando novo Centro Urbano no Assentamento!", false)

@@ -14,10 +14,16 @@ const OlympusCinematicPlayer = preload("res://scripts/ui/olympus_cinematic_playe
 const OlympusLocalizationManager = preload("res://scripts/core/olympus_localization_manager.gd")
 const OlympusTypography = preload("res://scripts/ui/olympus_typography.gd")
 const GaleriaOlympusScript = preload("res://scripts/ui/galeria_olympus.gd")
+const RewardsModalScript = preload("res://scripts/ui/olympus_rewards_modal.gd")
 
 # ── Painéis Principais ───────────────────────────────────────────────────────
 var _main_menu_panel: VBoxContainer
 var _continue_btn: Button
+var _rewards_btn: Button
+var _top_rewards_btn: Button
+var _commander_lbl: Label
+var _ambrosia_pill_lbl: Label
+var _oracle_card_lbl: Label
 var _skirmish_modal: PanelContainer
 var _campaign_modal: PanelContainer
 var _multiplayer_modal: PanelContainer
@@ -25,6 +31,7 @@ var _compendium_modal: PanelContainer
 var _settings_modal: PanelContainer
 var _quit_modal: PanelContainer
 var _galeria_olympus: CanvasLayer
+var _rewards_modal: CanvasLayer
 
 # ── Seleções de Skirmish ────────────────────────────────────────────────────
 var _selected_pantheon: String = "greek"
@@ -124,6 +131,11 @@ func _ready() -> void:
 	_build_settings_modal()
 	_build_quit_dialog()
 	_build_galeria_olympus()
+	_build_rewards_modal()
+	if OlympusProfileManager != null:
+		OlympusProfileManager.rewards_updated.connect(_refresh_rewards_badge)
+		OlympusProfileManager.profile_changed.connect(_refresh_rewards_badge)
+		_refresh_rewards_badge()
 	_build_version_footer()
 
 	if MultiplayerManager != null:
@@ -158,10 +170,10 @@ func _build_background_backdrop() -> void:
 		t.tween_property(hero_rect, "scale", Vector2(1.0, 1.0), 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	add_child(hero_rect)
 
-	# Vinheta de Gradiente Celestial e Obsidiana (contraste límpido para os menus)
+	# Vinheta de Gradiente Celestial e Obsidiana (deixa a Cidadela do Olimpo brilhar)
 	var vignette := ColorRect.new()
 	vignette.set_anchors_preset(Control.PRESET_FULL_RECT)
-	vignette.color = Color(0.03, 0.05, 0.09, 0.70)
+	vignette.color = Color(0.03, 0.05, 0.09, 0.44)
 	add_child(vignette)
 
 	# Partículas Míticas: Poeira de Ouro e Chispas Divinas Flutuantes
@@ -197,53 +209,111 @@ func _build_background_backdrop() -> void:
 	add_child(bot_accent)
 
 
-# ── Hub Principal do Menu ───────────────────────────────────────────────────
+# ── Hub Principal do Menu (Layout Widescreen Épico estilo AAA RTS) ───────────
 func _build_main_menu_hub() -> void:
-	var center := CenterContainer.new()
-	center.set_anchors_preset(Control.PRESET_FULL_RECT)
-	add_child(center)
-
-	var glass_panel := PanelContainer.new()
-	glass_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.11, 0.88), 14))
-	center.add_child(glass_panel)
+	var root_margin := MarginContainer.new()
+	root_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root_margin.add_theme_constant_override("margin_left", 36)
+	root_margin.add_theme_constant_override("margin_right", 36)
+	root_margin.add_theme_constant_override("margin_top", 22)
+	root_margin.add_theme_constant_override("margin_bottom", 34)
+	add_child(root_margin)
 
 	_main_menu_panel = VBoxContainer.new()
-	_main_menu_panel.alignment = BoxContainer.ALIGNMENT_CENTER
-	_main_menu_panel.add_theme_constant_override("separation", 10)
-	glass_panel.add_child(_main_menu_panel)
+	_main_menu_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_main_menu_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_main_menu_panel.add_theme_constant_override("separation", 14)
+	root_margin.add_child(_main_menu_panel)
 
-	# Título do Jogo com Tipografia Hierárquica Dourada
+	# ── 1. BARRA SUPERIOR (Logo + Cartão do Comandante + Favor do Olimpo) ───
+	var top_bar := HBoxContainer.new()
+	top_bar.add_theme_constant_override("separation", 16)
+	_main_menu_panel.add_child(top_bar)
+
+	var brand_col := VBoxContainer.new()
+	brand_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	brand_col.add_theme_constant_override("separation", 2)
+	top_bar.add_child(brand_col)
+
 	var title_lbl := Label.new()
 	title_lbl.text = "⚡ AGE OF MYTHOLOGY"
-	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_size_override("font_size", 34)
+	title_lbl.add_theme_font_size_override("font_size", 32)
 	title_lbl.add_theme_color_override("font_color", Color("#f6e08b"))
-	title_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.85))
+	title_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	title_lbl.add_theme_constant_override("shadow_offset_y", 2)
-	title_lbl.add_theme_color_override("font_outline_color", Color(0.2, 0.15, 0.05, 0.9))
+	title_lbl.add_theme_color_override("font_outline_color", Color(0.22, 0.14, 0.04, 0.95))
 	title_lbl.add_theme_constant_override("outline_size", 3)
-	_main_menu_panel.add_child(title_lbl)
+	brand_col.add_child(title_lbl)
 
 	var sub_lbl := Label.new()
-	sub_lbl.text = "🏛️ OLYMPUS — EDIÇÃO MOBILE (GODOT 4)"
-	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub_lbl.add_theme_font_size_override("font_size", 14)
+	sub_lbl.text = "🏛️  OLYMPUS — EDIÇÃO MITOLÓGICA MOBILE"
+	sub_lbl.add_theme_font_size_override("font_size", 13)
 	sub_lbl.add_theme_color_override("font_color", Color("#cbd5e1"))
-	_main_menu_panel.add_child(sub_lbl)
+	brand_col.add_child(sub_lbl)
 
-	var divider := ColorRect.new()
-	divider.custom_minimum_size = Vector2(360, 2)
-	divider.color = Color(0.83, 0.69, 0.22, 0.4)
-	_main_menu_panel.add_child(divider)
+	# Cartão do Comandante (Perfil + Ambrósia + Botão Destaque Favor do Olimpo)
+	var cmd_panel := PanelContainer.new()
+	cmd_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.05, 0.08, 0.14, 0.88), 12))
+	top_bar.add_child(cmd_panel)
 
-	var spacer := Control.new()
-	spacer.custom_minimum_size = Vector2(0, 4)
-	_main_menu_panel.add_child(spacer)
+	var cmd_row := HBoxContainer.new()
+	cmd_row.add_theme_constant_override("separation", 12)
+	cmd_panel.add_child(cmd_row)
 
-	# 1. Continuar Partida
-	_continue_btn = _make_menu_button("💾  CONTINUAR PARTIDA", true)
+	var cmd_info := VBoxContainer.new()
+	cmd_info.alignment = BoxContainer.ALIGNMENT_CENTER
+	cmd_row.add_child(cmd_info)
+
+	_commander_lbl = Label.new()
+	_commander_lbl.text = "Comandante do Olimpo  •  Nv. 1"
+	_commander_lbl.add_theme_font_size_override("font_size", 13)
+	_commander_lbl.add_theme_color_override("font_color", Color("#f8fafc"))
+	cmd_info.add_child(_commander_lbl)
+
+	_ambrosia_pill_lbl = Label.new()
+	_ambrosia_pill_lbl.text = "🍯 100 Ambrósia  |  ELO 1000"
+	_ambrosia_pill_lbl.add_theme_font_size_override("font_size", 12)
+	_ambrosia_pill_lbl.add_theme_color_override("font_color", Color("#fde68a"))
+	cmd_info.add_child(_ambrosia_pill_lbl)
+
+	_top_rewards_btn = _make_action_button("🏆 FAVOR DO OLIMPO", true, 195, 44)
+	_top_rewards_btn.pressed.connect(_open_rewards_modal)
+	cmd_row.add_child(_top_rewards_btn)
+
+	# ── 2. CORPO WIDESCREEN (Deck de Comando à Esq. + Oráculo Vivo à Dir.) ──
+	var body_row := HBoxContainer.new()
+	body_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	body_row.add_theme_constant_override("separation", 24)
+	_main_menu_panel.add_child(body_row)
+
+	# Coluna Esquerda: Painel de Vidro com Ações Principais + Grade 2x2
+	var left_glass := PanelContainer.new()
+	left_glass.custom_minimum_size = Vector2(410, 0)
+	left_glass.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	left_glass.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.11, 0.86), 14))
+	body_row.add_child(left_glass)
+
+	var left_vbox := VBoxContainer.new()
+	left_vbox.add_theme_constant_override("separation", 9)
+	left_glass.add_child(left_vbox)
+
+	var play_hdr := Label.new()
+	play_hdr.text = "COMANDO DE BATALHA"
+	play_hdr.add_theme_font_size_override("font_size", 11)
+	play_hdr.add_theme_color_override("font_color", Color("#d4af37"))
+	left_vbox.add_child(play_hdr)
+
+	# 1. Batalha Rápida (Ação Principal em Destaque Dourado)
+	var skirmish_btn := _make_menu_button("⚔️  BATALHA RÁPIDA (SKIRMISH)", true)
+	skirmish_btn.custom_minimum_size = Vector2(370, 50)
+	skirmish_btn.pressed.connect(_open_skirmish_modal)
+	left_vbox.add_child(skirmish_btn)
+
+	# 2. Continuar Partida
+	_continue_btn = _make_menu_button("💾  CONTINUAR PARTIDA", false)
+	_continue_btn.custom_minimum_size = Vector2(370, 44)
 	_continue_btn.pressed.connect(_on_continue_pressed)
-	_main_menu_panel.add_child(_continue_btn)
+	left_vbox.add_child(_continue_btn)
 	_update_continue_button()
 
 	if SaveLoadSystem != null:
@@ -251,50 +321,108 @@ func _build_main_menu_hub() -> void:
 			_update_continue_button()
 		)
 
-	# 2. Batalha Rápida (Skirmish)
-	var skirmish_btn := _make_menu_button("⚔️  BATALHA RÁPIDA (SKIRMISH)", false)
-	skirmish_btn.pressed.connect(_open_skirmish_modal)
-	_main_menu_panel.add_child(skirmish_btn)
-
 	# 3. Campanha Mitológica
 	var campaign_btn := _make_menu_button("📜  CAMPANHA MITOLÓGICA", false)
+	campaign_btn.custom_minimum_size = Vector2(370, 44)
 	campaign_btn.pressed.connect(_open_campaign_modal)
-	_main_menu_panel.add_child(campaign_btn)
+	left_vbox.add_child(campaign_btn)
 
-	# 4. Multiplayer Local LAN
-	var mp_btn := _make_menu_button("🌐  MULTIPLAYER LOCAL (LAN)", false)
+	# 4. Multiplayer LAN / Relay
+	var mp_btn := _make_menu_button("🌐  MULTIPLAYER (LAN / RELAY)", false)
+	mp_btn.custom_minimum_size = Vector2(370, 44)
 	mp_btn.pressed.connect(_open_multiplayer_modal)
-	_main_menu_panel.add_child(mp_btn)
+	left_vbox.add_child(mp_btn)
 
-	# 5. Compêndio Mitológico (Enciclopédia)
-	var compendium_btn := _make_menu_button("🏛️  COMPÊNDIO MITOLÓGICO", false)
-	compendium_btn.pressed.connect(_open_compendium_modal)
-	_main_menu_panel.add_child(compendium_btn)
+	var sep := ColorRect.new()
+	sep.custom_minimum_size = Vector2(0, 1)
+	sep.color = Color(0.83, 0.69, 0.22, 0.35)
+	left_vbox.add_child(sep)
 
-	# 6. Galeria Olympus 3D (Modelos e Animações)
-	var galeria_btn := _make_menu_button("🏛️  GALERIA OLYMPUS 3D", false)
+	var explore_hdr := Label.new()
+	explore_hdr.text = "OLIMPO & PROGRESSÃO"
+	explore_hdr.add_theme_font_size_override("font_size", 11)
+	explore_hdr.add_theme_color_override("font_color", Color("#d4af37"))
+	left_vbox.add_child(explore_hdr)
+
+	# Grade 2x2 moderna (zero aperto vertical!)
+	var explore_grid := GridContainer.new()
+	explore_grid.columns = 2
+	explore_grid.add_theme_constant_override("h_separation", 8)
+	explore_grid.add_theme_constant_override("v_separation", 8)
+	left_vbox.add_child(explore_grid)
+
+	_rewards_btn = _make_action_button("🏆 RECOMPENSAS", true, 180, 44)
+	_rewards_btn.pressed.connect(_open_rewards_modal)
+	explore_grid.add_child(_rewards_btn)
+
+	var galeria_btn := _make_action_button("🏛️ GALERIA 3D", false, 180, 44)
 	galeria_btn.pressed.connect(_open_galeria_olympus)
-	_main_menu_panel.add_child(galeria_btn)
+	explore_grid.add_child(galeria_btn)
 
-	# 7. Arena de Treinamento (abaixo da Galeria Olympus 3D)
-	var arena_btn := _make_menu_button("🎯  ARENA DE TREINO", false)
+	var compendium_btn := _make_action_button("📖 COMPÊNDIO", false, 180, 44)
+	compendium_btn.pressed.connect(_open_compendium_modal)
+	explore_grid.add_child(compendium_btn)
+
+	var arena_btn := _make_action_button("🎯 ARENA DE TREINO", false, 180, 44)
 	arena_btn.pressed.connect(_open_training_arena)
-	_main_menu_panel.add_child(arena_btn)
+	explore_grid.add_child(arena_btn)
 
-	# 8. Cinemática de Abertura (OlympusCinematicPlayer)
-	var cine_btn := _make_menu_button("🎬  VER CINEMÁTICA", false)
+	# Espaçador central para deixar a arte heroica da Cidadela livre
+	var center_spacer := Control.new()
+	center_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body_row.add_child(center_spacer)
+
+	# Coluna Direita (Inferior): Cartão Vivo "Favor do Olimpo & Oráculo do Dia"
+	var right_col := VBoxContainer.new()
+	right_col.alignment = BoxContainer.ALIGNMENT_END
+	right_col.custom_minimum_size = Vector2(330, 0)
+	body_row.add_child(right_col)
+
+	var oracle_panel := PanelContainer.new()
+	oracle_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.05, 0.08, 0.14, 0.88), 14))
+	right_col.add_child(oracle_panel)
+
+	var oracle_vbox := VBoxContainer.new()
+	oracle_vbox.add_theme_constant_override("separation", 8)
+	oracle_panel.add_child(oracle_vbox)
+
+	var oracle_hdr := Label.new()
+	oracle_hdr.text = "✨ FAVOR DO OLIMPO — HOJE"
+	oracle_hdr.add_theme_font_size_override("font_size", 14)
+	oracle_hdr.add_theme_color_override("font_color", Color("#f6e08b"))
+	oracle_vbox.add_child(oracle_hdr)
+
+	_oracle_card_lbl = Label.new()
+	_oracle_card_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_oracle_card_lbl.add_theme_font_size_override("font_size", 12)
+	_oracle_card_lbl.add_theme_color_override("font_color", Color("#e2e8f0"))
+	_oracle_card_lbl.text = "🌅 Tributo Diário pronto para resgate!\n📜 3 Oráculos Diários ativos.\n👑 Desbloqueie Títulos e Maestria dos Panteões."
+	oracle_vbox.add_child(_oracle_card_lbl)
+
+	var open_favor_btn := _make_action_button("🎁 ABRIR RECOMPENSAS", true, 290, 42)
+	open_favor_btn.pressed.connect(_open_rewards_modal)
+	oracle_vbox.add_child(open_favor_btn)
+
+	# ── 3. DOCK INFERIOR (Cinemática, Configurações, Sair) ──────────────────
+	var dock_row := HBoxContainer.new()
+	dock_row.add_theme_constant_override("separation", 10)
+	_main_menu_panel.add_child(dock_row)
+
+	var cine_btn := _make_action_button("🎬 CINEMÁTICA", false, 150, 40)
 	cine_btn.pressed.connect(_on_watch_cinematic_pressed)
-	_main_menu_panel.add_child(cine_btn)
+	dock_row.add_child(cine_btn)
 
-	# 7. Configurações & Gráficos
-	var settings_btn := _make_menu_button("⚙️  CONFIGURAÇÕES & VÍDEO", false)
+	var settings_btn := _make_action_button("⚙️ CONFIGURAÇÕES", false, 175, 40)
 	settings_btn.pressed.connect(_open_settings_modal)
-	_main_menu_panel.add_child(settings_btn)
+	dock_row.add_child(settings_btn)
 
-	# 8. Sair do Jogo
-	var quit_btn := _make_menu_button("🚪  SAIR DO JOGO", false)
+	var dock_spacer := Control.new()
+	dock_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	dock_row.add_child(dock_spacer)
+
+	var quit_btn := _make_action_button("🚪 SAIR", false, 120, 40)
 	quit_btn.pressed.connect(_open_quit_dialog)
-	_main_menu_panel.add_child(quit_btn)
+	dock_row.add_child(quit_btn)
 
 
 func _on_watch_cinematic_pressed() -> void:
@@ -1849,6 +1977,54 @@ func _open_galeria_olympus() -> void:
 			_galeria_olympus.open_gallery()
 		else:
 			push_error("[TitleScreen] GaleriaOlympus não instanciada")
+
+
+func _build_rewards_modal() -> void:
+	_rewards_modal = RewardsModalScript.new()
+	_rewards_modal.name = "OlympusRewardsModal"
+	_rewards_modal.closed.connect(func() -> void:
+		_main_menu_panel.visible = true
+		_refresh_rewards_badge()
+	)
+	add_child(_rewards_modal)
+
+
+func _open_rewards_modal() -> void:
+	if _rewards_modal != null and is_instance_valid(_rewards_modal):
+		_main_menu_panel.visible = false
+		_rewards_modal.open_modal()
+
+
+func _refresh_rewards_badge() -> void:
+	if OlympusProfileManager == null:
+		return
+	var prof: Dictionary = OlympusProfileManager.get_profile_summary()
+	var pending: int = int(prof.get("pending_rewards", 0))
+	if _commander_lbl != null and is_instance_valid(_commander_lbl):
+		_commander_lbl.text = "%s (%s)  •  Nv. %d" % [
+			String(prof.get("name", "Comandante")),
+			String(prof.get("title", "")),
+			int(prof.get("level", 1)),
+		]
+	if _ambrosia_pill_lbl != null and is_instance_valid(_ambrosia_pill_lbl):
+		_ambrosia_pill_lbl.text = "🍯 %d Ambrósia  |  ELO %d  |  %d dia(s)" % [
+			int(prof.get("ambrosia", 0)),
+			int(prof.get("elo", 1000)),
+			int(prof.get("daily_streak", 0)),
+		]
+	if _top_rewards_btn != null and is_instance_valid(_top_rewards_btn):
+		_top_rewards_btn.text = "🏆 FAVOR DO OLIMPO (%d)" % pending if pending > 0 else "🏆 FAVOR DO OLIMPO"
+	if _rewards_btn != null and is_instance_valid(_rewards_btn):
+		_rewards_btn.text = "🏆 RECOMPENSAS (%d)" % pending if pending > 0 else "🏆 RECOMPENSAS"
+	if _oracle_card_lbl != null and is_instance_valid(_oracle_card_lbl):
+		var trib_line: String = "🌅 Tributo do Dia %d PRONTO para resgatar!" % OlympusProfileManager.get_next_tribute_day() if OlympusProfileManager.can_claim_daily_tribute() else "✅ Tributo de hoje já resgatado (Sequência: %d)." % int(prof.get("daily_streak", 0))
+		var q_done: int = 0
+		for q in OlympusProfileManager.daily_quests:
+			if q is Dictionary and int(q.get("progress", 0)) >= int(q.get("target", 1)):
+				q_done += 1
+		_oracle_card_lbl.text = "%s\n📜 Oráculos Diários: %d/%d prontos.\n🏆 Recompensas pendentes: %d" % [
+			trib_line, q_done, OlympusProfileManager.daily_quests.size(), pending
+		]
 
 
 func _open_training_arena() -> void:

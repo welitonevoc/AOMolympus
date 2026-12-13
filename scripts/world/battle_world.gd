@@ -1296,5 +1296,4 @@ func _on_mp_player_reconnected(peer_id: int, _info: Dictionary) -> void:
 
 func _on_mp_full_state_reconnect(state_data: Dictionary) -> void:
 	if not state_data.is_empty():
-		restore_world_state(state_data)
-
+		restore_entities(state_data)
