@@ -67,9 +67,47 @@ static func make_splat_material(biome_id: String, map_seed: int, tile_meters: fl
 		mat.set_shader_parameter("tex_%s1" % names[i], load_texture(String(layers[i][0])))
 		mat.set_shader_parameter("tex_%s2" % names[i], load_texture(String(layers[i][1])))
 	mat.set_shader_parameter("tex_cliff", load_texture(String(layers[4])))
+	var blend_tex: Texture2D = load_texture("blendedgebh")
+	if blend_tex != null:
+		mat.set_shader_parameter("tex_blend", blend_tex)
+		mat.set_shader_parameter("has_blend_mask", true)
 	mat.set_shader_parameter("tile_meters", tile_meters)
 	mat.set_shader_parameter("seed_offset", Vector2(float(map_seed % 997), float(map_seed % 389)))
 	return mat
+
+
+static var _water_array_cache: Dictionary = {}
+
+
+## Carrega sequencia de agua animada do AoM como Texture2DArray (blackwater0001..0008 ou water0000..0029).
+static func load_water_sequence_array(sea_type: String = "", biome_id: String = "") -> Texture2DArray:
+	var k: String = sea_type.strip_edges().to_lower()
+	var is_black: bool = (k == "styx river" or biome_id == "erebus_volcanic")
+	var cache_key: String = "blackwater" if is_black else "water"
+	if _water_array_cache.has(cache_key):
+		return _water_array_cache[cache_key]
+
+	var images: Array[Image] = []
+	var start_idx: int = 1 if is_black else 0
+	var count: int = 8 if is_black else 30
+	var prefix: String = "blackwater" if is_black else "water"
+	for i in range(start_idx, start_idx + count):
+		var stem: String = "%s%04d" % [prefix, i]
+		var path: String = TEX_DIR + stem + ".png"
+		var img: Image = Image.load_from_file(ProjectSettings.globalize_path(path))
+		if img == null or img.is_empty():
+			continue
+		if img.get_format() != Image.FORMAT_RGBA8:
+			img.convert(Image.FORMAT_RGBA8)
+		img.generate_mipmaps()
+		images.append(img)
+
+	var arr: Texture2DArray = null
+	if not images.is_empty():
+		arr = Texture2DArray.new()
+		arr.create_from_images(images)
+	_water_array_cache[cache_key] = arr
+	return arr
 
 
 static var _shader_cache: Shader = null
@@ -91,6 +129,8 @@ uniform sampler2D tex_b2 : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_a1 : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_a2 : source_color, filter_linear_mipmap, repeat_enable;
 uniform sampler2D tex_cliff : source_color, filter_linear_mipmap, repeat_enable;
+uniform sampler2D tex_blend : filter_linear_mipmap, repeat_enable;
+uniform bool has_blend_mask = false;
 uniform float tile_meters = 6.0;
 uniform vec2 seed_offset = vec2(0.0);
 varying vec3 v_pos;
@@ -112,7 +152,14 @@ void fragment() {
 	vec2 q = v_pos.xz * 0.035 + seed_offset;
 	float m = smoothstep(0.35, 0.65, noise2(q) * 0.7 + noise2(q * 3.1) * 0.3);
 	vec4 w = COLOR;
-	w = max(w + (vec4(noise2(q * 5.0), noise2(q * 5.0 + 7.0), noise2(q * 5.0 + 13.0), 0.0) - 0.5) * 0.25 * step(0.05, w), vec4(0.0));
+	if (has_blend_mask) {
+		float b1 = texture(tex_blend, uv * 0.5 + seed_offset * 0.01).r;
+		float b2 = texture(tex_blend, uv.yx * 0.65 - seed_offset * 0.013).r;
+		float b3 = texture(tex_blend, uv * 0.38 + vec2(0.37, 0.71)).r;
+		w = max(w + (vec4(b1, b2, b3, b1) - 0.5) * 0.32 * step(0.05, w), vec4(0.0));
+	} else {
+		w = max(w + (vec4(noise2(q * 5.0), noise2(q * 5.0 + 7.0), noise2(q * 5.0 + 13.0), 0.0) - 0.5) * 0.25 * step(0.05, w), vec4(0.0));
+	}
 	w /= max(w.r + w.g + w.b + w.a, 0.001);
 	vec3 col = layer(tex_r1, tex_r2, uv, m) * w.r + layer(tex_g1, tex_g2, uv, m) * w.g
 		+ layer(tex_b1, tex_b2, uv, m) * w.b + layer(tex_a1, tex_a2, uv, m) * w.a;

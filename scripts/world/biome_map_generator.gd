@@ -10,6 +10,7 @@ extends RefCounted
 
 const MapEcology = preload("res://scripts/world/olympus_map_ecology.gd")
 const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
+const TerrainDirector = preload("res://scripts/world/olympus_terrain_director.gd")
 
 static var _height_grid: int = 0
 static var _height_half: float = 0.0
@@ -76,7 +77,7 @@ static func build_biome_environment(
 
 	var ground_inst := MeshInstance3D.new()
 	ground_inst.name = "TerrainMesh"
-	var sculpt_mesh: ArrayMesh = _build_sculpted_terrain_mesh(arena_size, player_base, enemy_base, preset, map_seed, use_aom_tex)
+	var sculpt_mesh: ArrayMesh = _build_sculpted_terrain_mesh(arena_size, player_base, enemy_base, preset, biome_id, map_seed, use_aom_tex)
 	ground_inst.mesh = sculpt_mesh
 	ground_inst.material_override = ground_mat
 	terrain_root.add_child(ground_inst)
@@ -238,140 +239,18 @@ static func _build_sculpted_terrain_mesh(
 	player_base: Vector3,
 	enemy_base: Vector3,
 	preset: Dictionary,
+	biome_id: String,
 	map_seed: int,
 	use_aom_tex: bool = false
 ) -> ArrayMesh:
-	var grid: int = 64
-	var half: float = arena_size * 0.5
-	var step: float = arena_size / float(grid)
-	var topo: String = String(preset.get("topography_type", "plains"))
-	var water_ratio: float = float(preset.get("water_radius_ratio", 0.0))
-
-	var h_noise := FastNoiseLite.new()
-	h_noise.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
-	h_noise.fractal_type = FastNoiseLite.FRACTAL_FBM
-	h_noise.fractal_octaves = 4
-	h_noise.frequency = 0.018
-	h_noise.seed = map_seed + 7
-
-	var heights := PackedFloat32Array()
-	heights.resize((grid + 1) * (grid + 1))
-	var v_colors := PackedColorArray()
-	if use_aom_tex:
-		v_colors.resize((grid + 1) * (grid + 1))
-
-	for gz in range(grid + 1):
-		for gx in range(grid + 1):
-			var wx: float = -half + float(gx) * step
-			var wz: float = -half + float(gz) * step
-			var p2 := Vector2(wx, wz)
-
-			# Relevo organico base de colinas e vales (inclinacao suave jogavel padrao AoM)
-			var raw_h: float = h_noise.get_noise_2d(wx, wz) * 2.4 + 0.3
-
-			# Elevacao natural nas bordas externas (moldura montanhosa)
-			var edge_dist: float = maxf(absf(wx), absf(wz)) / half
-			if edge_dist > 0.78:
-				var rim_t: float = clampf((edge_dist - 0.78) / 0.22, 0.0, 1.0)
-				raw_h += rim_t * rim_t * 7.5
-
-			# Depressao para mares/oasis/rios ou colina central
-			if topo in ["central_sea", "worm_sea", "midgard_ring", "oasis", "watering_hole"] and water_ratio > 0.0:
-				var wr: float = arena_size * water_ratio
-				if p2.length() < wr:
-					raw_h = -1.6
-			elif topo in ["river_divide", "highlands"]:
-				# Calha do rio (largura 10m: absf(wx) < 5.0) com vau navegavel (absf(wz) < 13.0)
-				if absf(wx) < 5.0:
-					if absf(wz) > 13.0:
-						raw_h = -1.5
-					else:
-						# Vau central raso navegavel em Y=0.0
-						raw_h = 0.0
-			elif topo in ["dual_coast", "archipelago", "islands", "team_migration_sea"]:
-				# Costas norte e sul (absf(wz) > arena_size * 0.33)
-				if absf(wz) > arena_size * 0.33:
-					raw_h = -1.6
-			elif topo == "marshland":
-				# Piscinas de pantano espalhadas
-				if p2.length() > 14.0 and absf(h_noise.get_noise_2d(wx * 2.5, wz * 2.5)) > 0.42:
-					raw_h = -1.2
-			elif topo == "altar_hill":
-				var hr: float = 20.0
-				if p2.length() < hr:
-					var ht: float = 1.0 - (p2.length() / hr)
-					raw_h = maxf(raw_h, ht * 2.2)
-
-			# Suaviza para Y=0.0 nas bases, assentamentos e estrada central
-			var flat_mask: float = 1.0
-			var d_p1: float = p2.distance_to(Vector2(player_base.x, player_base.z))
-			var d_p2: float = p2.distance_to(Vector2(enemy_base.x, enemy_base.z))
-			flat_mask = minf(flat_mask, clampf((minf(d_p1, d_p2) - 20.0) / 14.0, 0.0, 1.0))
-
-			# Corredor da estrada entre as bases
-			var ab := Vector2(enemy_base.x - player_base.x, enemy_base.z - player_base.z)
-			var ap := p2 - Vector2(player_base.x, player_base.z)
-			var t_proj: float = clampf(ap.dot(ab) / maxf(1.0, ab.length_squared()), 0.0, 1.0)
-			var road_d: float = (Vector2(player_base.x, player_base.z) + ab * t_proj).distance_to(p2)
-			flat_mask = minf(flat_mask, clampf((road_d - 6.0) / 10.0, 0.0, 1.0))
-
-			# Area jogavel interna suave, colinas nos flancos e bordas
-			var final_h: float = raw_h * flat_mask
-			var idx: int = gz * (grid + 1) + gx
-			heights[idx] = final_h
-
-			if use_aom_tex:
-				var ttype: String = "grass"
-				if road_d < 7.0 or minf(d_p1, d_p2) < 16.0:
-					ttype = "dirt"
-				elif edge_dist > 0.68 or h_noise.get_noise_2d(wx * 1.4, wz * 1.4) > 0.22:
-					ttype = "forest"
-				v_colors[idx] = AomTerrain.vertex_weights(ttype, final_h, -0.45)
-
-	_height_grid = grid
-	_height_half = half
-	_height_step = step
-	_height_data = heights
-
-	var st := SurfaceTool.new()
-	st.begin(Mesh.PRIMITIVE_TRIANGLES)
-	for gz in range(grid):
-		for gx in range(grid):
-			var i00: int = gz * (grid + 1) + gx
-			var i10: int = i00 + 1
-			var i01: int = (gz + 1) * (grid + 1) + gx
-			var i11: int = i01 + 1
-
-			var v00 := Vector3(-half + float(gx) * step, heights[i00], -half + float(gz) * step)
-			var v10 := Vector3(-half + float(gx + 1) * step, heights[i10], -half + float(gz) * step)
-			var v01 := Vector3(-half + float(gx) * step, heights[i01], -half + float(gz + 1) * step)
-			var v11 := Vector3(-half + float(gx + 1) * step, heights[i11], -half + float(gz + 1) * step)
-
-			var uv00 := Vector2(float(gx) / float(grid), float(gz) / float(grid))
-			var uv10 := Vector2(float(gx + 1) / float(grid), float(gz) / float(grid))
-			var uv01 := Vector2(float(gx) / float(grid), float(gz + 1) / float(grid))
-			var uv11 := Vector2(float(gx + 1) / float(grid), float(gz + 1) / float(grid))
-
-			if use_aom_tex:
-				st.set_color(v_colors[i00]); st.set_uv(uv00); st.add_vertex(v00)
-				st.set_color(v_colors[i10]); st.set_uv(uv10); st.add_vertex(v10)
-				st.set_color(v_colors[i11]); st.set_uv(uv11); st.add_vertex(v11)
-
-				st.set_color(v_colors[i00]); st.set_uv(uv00); st.add_vertex(v00)
-				st.set_color(v_colors[i11]); st.set_uv(uv11); st.add_vertex(v11)
-				st.set_color(v_colors[i01]); st.set_uv(uv01); st.add_vertex(v01)
-			else:
-				st.set_uv(uv00); st.add_vertex(v00)
-				st.set_uv(uv10); st.add_vertex(v10)
-				st.set_uv(uv11); st.add_vertex(v11)
-
-				st.set_uv(uv00); st.add_vertex(v00)
-				st.set_uv(uv11); st.add_vertex(v11)
-				st.set_uv(uv01); st.add_vertex(v01)
-
-	st.generate_normals()
-	st.generate_tangents()
-	return st.commit()
+	var geo: Dictionary = TerrainDirector.build_geographic_terrain(
+		arena_size, player_base, enemy_base, preset, biome_id, map_seed, use_aom_tex
+	)
+	_height_grid = int(geo["grid"])
+	_height_half = float(geo["half"])
+	_height_step = float(geo["step"])
+	_height_data = geo["heights"]
+	return geo["mesh"] as ArrayMesh
 
 
 static func _build_ancient_ruins(root: Node3D, arena_size: float, biome_id: String, rng: RandomNumberGenerator) -> void:
@@ -488,6 +367,10 @@ uniform float emissive_strength = 0.0;
 
 uniform sampler2D crest_tex : repeat_enable, filter_linear_mipmap;
 uniform sampler2D depth_tex : hint_depth_texture, repeat_disable, filter_nearest;
+uniform sampler2DArray water_frames : source_color, filter_linear_mipmap, repeat_enable;
+uniform bool has_water_frames = false;
+uniform float water_frame_count = 30.0;
+uniform float water_fps = 12.0;
 uniform vec4 shallow_color : source_color = vec4(0.25, 0.65, 0.75, 1.0);
 uniform vec4 foam_color : source_color = vec4(0.94, 0.97, 1.0, 1.0);
 uniform float lake_radius = 0.0;
@@ -518,6 +401,17 @@ void fragment() {
 	// Gradiente oficial: raso (margem) -> cor da água -> fundo escuro
 	vec3 col = mix(shallow_color.rgb, water_color.rgb, smoothstep(0.0, 1.6, depth));
 	col = mix(col, deep_color.rgb, smoothstep(1.6, 6.0, depth) * 0.6);
+	if (has_water_frames && water_frame_count > 1.0) {
+		float f_raw = mod(TIME * water_fps, water_frame_count);
+		float f0 = floor(f_raw);
+		float f1 = mod(f0 + 1.0, water_frame_count);
+		float frac = fract(f_raw);
+		vec2 wuv = UV * uv_scale * 0.85 + vec2(TIME * 0.012, TIME * 0.008);
+		vec3 wf0 = texture(water_frames, vec3(wuv, f0)).rgb;
+		vec3 wf1 = texture(water_frames, vec3(wuv, f1)).rgb;
+		vec3 aom_tex = mix(wf0, wf1, frac);
+		col = mix(col, col * mix(vec3(0.65), aom_tex * 1.45, 0.72), 0.75);
+	}
 	col += vec3(0.06, 0.12, 0.16) * fresnel;
 
 	// Espuma de arrebentação: usa distância exata da borda se lake_radius > 0
@@ -552,6 +446,11 @@ void fragment() {
 	sea_mat.set_shader_parameter("deep_color", w_col.darkened(0.45))
 	sea_mat.set_shader_parameter("shallow_color", w_col.lerp(Color(0.55, 0.85, 0.80), 0.55))
 	sea_mat.set_shader_parameter("normal_tex", w_norm)
+	var water_arr: Texture2DArray = AomTerrain.load_water_sequence_array(sea_type, String(biome.get("id", "")))
+	if water_arr != null:
+		sea_mat.set_shader_parameter("water_frames", water_arr)
+		sea_mat.set_shader_parameter("has_water_frames", true)
+		sea_mat.set_shader_parameter("water_frame_count", float(water_arr.get_layers()))
 	var crest_res := "res://assets/textures/water/wave_crest.png"
 	if ResourceLoader.exists(crest_res):
 		sea_mat.set_shader_parameter("crest_tex", load(crest_res))
