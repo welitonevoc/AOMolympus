@@ -11,6 +11,7 @@ var _active_workers: int = 6
 var _farming_active: bool = false
 var _reserve_for_age_up: bool = false
 var _train_timer: float = 5.0
+var _escrow_pct: Dictionary = {"economy": 0.40, "military": 0.40, "age_up": 0.20}
 
 
 func init_economy(profile: Dictionary, pantheon: String) -> void:
@@ -117,6 +118,20 @@ func _calculate_favor_income(delta: float, current_age: int, favor_weight: float
 			return base * 1.20 * delta
 		_:
 			return base * delta
+
+
+func get_escrow_budget(bucket: String, ai_res: Dictionary) -> Dictionary:
+	var pct: float = float(_escrow_pct.get(bucket, 0.33))
+	if _reserve_for_age_up and bucket == "age_up":
+		pct = maxf(pct, 0.65)
+	elif _reserve_for_age_up and bucket == "military":
+		pct = minf(pct, 0.20)
+	return {
+		"food": float(ai_res.get("food", 0.0)) * pct,
+		"wood": float(ai_res.get("wood", 0.0)) * pct,
+		"gold": float(ai_res.get("gold", 0.0)) * pct,
+		"favor": float(ai_res.get("favor", 0.0)) * pct,
+	}
 
 
 func get_active_workers() -> int:

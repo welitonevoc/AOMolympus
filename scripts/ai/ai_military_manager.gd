@@ -115,12 +115,41 @@ func pick_strategic_target(tree: SceneTree, tc_pos: Vector3) -> Node3D:
 	return null
 
 
+func get_recommended_counter_role(tree: SceneTree) -> String:
+	if tree == null:
+		return "infantry"
+	var counts: Dictionary = {"infantry": 0, "cavalry": 0, "archer": 0, "myth": 0}
+	var scanned: int = 0
+	for node in tree.get_nodes_in_group("faction_player"):
+		if scanned >= 24:
+			break
+		if is_instance_valid(node) and node is UnitActor and not node.is_dead():
+			scanned += 1
+			var r: String = String(node.role)
+			if counts.has(r):
+				counts[r] = int(counts[r]) + 1
+	var dominant: String = "infantry"
+	var best_n: int = 0
+	for k in counts.keys():
+		if int(counts[k]) > best_n:
+			best_n = int(counts[k])
+			dominant = String(k)
+	if best_n == 0:
+		return "infantry"
+	match dominant:
+		"infantry": return "archer"
+		"cavalry": return "infantry"
+		"archer": return "cavalry"
+		"myth": return "hero"
+		_: return "infantry"
+
+
 func _pick_wave_formation() -> String:
 	match _pantheon:
-		"greek": return "box"
+		"greek": return "phalanx"
 		"norse": return "wedge"
 		"egyptian": return "line"
-		"atlantean": return "flank"
+		"atlantean": return "staggered"
 		"chinese": return "line"
 		_: return "box"
 

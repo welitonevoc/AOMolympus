@@ -5,7 +5,17 @@ extends Node
 ## AIEconomyManager (alocação de trabalhadores, fazendas e avanço de Era)
 ## e AIGodPowerEvaluator (auto-cast reativo de Poderes Divinos inspirado em aomdefaultai.xs).
 
+enum AIState {
+	OPENING = 0,
+	BOOM = 1,
+	HARASS = 2,
+	ATTACK = 3,
+	DEFEND = 4,
+	WONDER_PUSH = 5
+}
+
 var world: Node3D
+var current_state: AIState = AIState.OPENING
 var _power_system: Node3D = null
 var _profile: Dictionary = {}
 var _economy_mgr := AIEconomyManager.new()
@@ -55,9 +65,10 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 
 	var diff: Dictionary = PantheonCatalog.get_ai_difficulty(GameState.ai_difficulty)
 	var wave_mult: float = float(_profile.get("wave_interval_mult", 1.0))
-	_think_timer = float(diff["think_interval"])
-	_wave_timer = float(diff["wave_interval"]) * wave_mult
-	_power_timer = 4.5
+	current_state = AIState.OPENING
+	_think_timer = float(diff["think_interval"]) + _rng.randf_range(0.05, 0.35)
+	_wave_timer = float(diff["wave_interval"]) * wave_mult + _rng.randf_range(0.2, 0.8)
+	_power_timer = 4.5 + _rng.randf_range(0.1, 0.5)
 
 	print("[EnemyAI] Partida iniciada contra %s (%s). Doutrina Tática: %s." % [
 		pantheon_spec.get("name", "Inimigo"),
@@ -111,12 +122,35 @@ func _evaluate_divine_powers() -> void:
 	)
 
 
+func _update_ai_state(tc_pos: Vector3) -> void:
+	var tree: SceneTree = get_tree()
+	if tree == null:
+		return
+	var threat: Node3D = _military_mgr._find_active_threat_near_base(tree, tc_pos, 26.0)
+	if threat != null:
+		current_state = AIState.DEFEND
+		return
+	if GameState.enemy_age >= 5:
+		current_state = AIState.WONDER_PUSH
+		return
+	var profile_id: String = String(_profile.get("id", "balanced"))
+	if GameState.enemy_age <= 1:
+		current_state = AIState.OPENING
+	elif profile_id == "boom" and GameState.enemy_age < 3:
+		current_state = AIState.BOOM
+	elif profile_id == "rush":
+		current_state = AIState.HARASS
+	else:
+		current_state = AIState.ATTACK
+
+
 func _run_strategic_tick(diff: Dictionary) -> void:
 	var tc: Node = _get_enemy_town_center()
 	if tc == null:
 		return
 
 	var tc_pos: Vector3 = (tc as Node3D).global_position
+	_update_ai_state(tc_pos)
 
 	# 1. Defesa imediata: se a cidadela for ameaçada, prioriza repelir invasores
 	if _defend_citadel_if_threatened(tc_pos):
