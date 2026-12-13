@@ -254,7 +254,7 @@ func _build_classic_hud_frame() -> void:
 	_classic_hud_top_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_classic_hud_top_frame)
 
-	# 2. Faixa Inferior Moderna (estilo AoM: Retold / AoE IV — vidro obsidiana translúcido + filete dourado fino)
+	# 2. Container transparente raiz para os cards flutuantes inferiores (mapa 3D visível entre os cards)
 	_classic_hud_frame = TextureRect.new()
 	_classic_hud_frame.name = "ClassicGreekBottomFrame"
 	_classic_hud_frame.texture = null
@@ -269,34 +269,14 @@ func _build_classic_hud_frame() -> void:
 	_classic_hud_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_classic_hud_frame)
 
-	var modern_dock_bg := Panel.new()
-	modern_dock_bg.name = "ModernRetoldDockBg"
-	modern_dock_bg.anchor_left = 0.0
-	modern_dock_bg.anchor_right = 0.745
-	modern_dock_bg.anchor_top = 0.0
-	modern_dock_bg.anchor_bottom = 1.0
-	modern_dock_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var dock_sb := StyleBoxFlat.new()
-	dock_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
-	dock_sb.border_color = Color(0.83, 0.69, 0.25, 0.92)
-	dock_sb.border_width_top = 2
-	dock_sb.border_width_left = 1
-	dock_sb.border_width_right = 1
-	dock_sb.border_width_bottom = 1
-	dock_sb.set_corner_radius_all(10)
-	dock_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
-	dock_sb.shadow_size = 10
-	modern_dock_bg.add_theme_stylebox_override("panel", dock_sb)
-	_classic_hud_frame.add_child(modern_dock_bg)
-
 
 const DEBUG_HUD_SLOTS: bool = false
 
 const HUD_SLOTS: Dictionary = {
-	"resources": Rect2(0.0120, 0.0800, 0.0950, 0.8400),
-	"commands":  Rect2(0.1180, 0.0800, 0.2850, 0.8400),
-	"portrait":  Rect2(0.4150, 0.1000, 0.1400, 0.8000),
-	"info":      Rect2(0.5650, 0.0800, 0.1700, 0.8400),
+	"resources": Rect2(0.0000, 0.0000, 0.0000, 0.0000),
+	"commands":  Rect2(0.0000, 0.0000, 0.3650, 1.0000),
+	"portrait":  Rect2(0.3850, 0.0400, 0.1150, 0.9200),
+	"info":      Rect2(0.5050, 0.0400, 0.2450, 0.9200),
 	"minimap":   Rect2(0.7650, 0.0800, 0.2200, 0.8400),
 	"enemies":   Rect2(0.3477, 0.0238, 0.2910, 0.1190),
 }
@@ -643,11 +623,33 @@ func _build_imperial_resource_tablet() -> void:
 	top_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(top_vbox)
 
-	# 1. PRATELEIRA DE RECURSOS: filha direta da moldura inferior via HUD_SLOTS["resources"]
-	var res_col := VBoxContainer.new()
+	# 1. BARRA HORIZONTAL FLUTUANTE DE RECURSOS (Topo Esquerdo — estilo AoE IV / AoM Retold)
+	var res_panel := PanelContainer.new()
+	res_panel.name = "FloatingResourcesBar"
+	res_panel.anchor_left = 0.0
+	res_panel.anchor_right = 0.0
+	res_panel.anchor_top = 0.0
+	res_panel.anchor_bottom = 0.0
+	res_panel.offset_left = 14.0
+	res_panel.offset_top = 66.0
+	var res_sb := StyleBoxFlat.new()
+	res_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
+	res_sb.border_color = Color(0.83, 0.69, 0.25, 0.90)
+	res_sb.set_border_width_all(1)
+	res_sb.set_corner_radius_all(8)
+	res_sb.content_margin_left = 8
+	res_sb.content_margin_right = 8
+	res_sb.content_margin_top = 4
+	res_sb.content_margin_bottom = 4
+	res_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.55)
+	res_sb.shadow_size = 6
+	res_panel.add_theme_stylebox_override("panel", res_sb)
+	add_child(res_panel)
+
+	var res_col := HBoxContainer.new()
 	res_col.name = "ImperialResourcesColumn"
-	res_col.add_theme_constant_override("separation", 3)
-	_attach_to_hud_slot(res_col, "resources", 2.0)
+	res_col.add_theme_constant_override("separation", 6)
+	res_panel.add_child(res_col)
 
 	var make_res_box := func(item_container: Control) -> PanelContainer:
 		var box := PanelContainer.new()
@@ -1297,10 +1299,18 @@ func _build_unit_inspection_card() -> void:
 	_unit_card_portrait_icon.add_theme_font_size_override("font_size", 52)
 	portrait_box.add_child(_unit_card_portrait_icon)
 
-	# 2. INFORMAÇÕES DA UNIDADE/EDIFÍCIO filho direto da moldura inferior via HUD_SLOTS["info"]
+	# 2. INFORMAÇÕES DA UNIDADE/EDIFÍCIO em card flutuante independente
 	_unit_card_panel = PanelContainer.new()
 	_unit_card_panel.clip_contents = true
-	_unit_card_panel.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var info_sb := StyleBoxFlat.new()
+	info_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
+	info_sb.border_color = Color(0.83, 0.69, 0.25, 0.92)
+	info_sb.set_border_width_all(1)
+	info_sb.border_width_top = 2
+	info_sb.set_corner_radius_all(10)
+	info_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	info_sb.shadow_size = 8
+	_unit_card_panel.add_theme_stylebox_override("panel", info_sb)
 	_attach_to_hud_slot(_unit_card_panel, "info", 2.0)
 
 	var outer_vbox := VBoxContainer.new()
@@ -1441,7 +1451,20 @@ func _build_bottom_right_commands() -> void:
 	var panel := Control.new()
 	panel.name = "ClassicCommandsSlot"
 	panel.clip_contents = true
-	_attach_to_hud_slot(panel, "commands", 4.0)
+	var cmd_sb := StyleBoxFlat.new()
+	cmd_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
+	cmd_sb.border_color = Color(0.83, 0.69, 0.25, 0.92)
+	cmd_sb.set_border_width_all(1)
+	cmd_sb.border_width_top = 2
+	cmd_sb.set_corner_radius_all(10)
+	cmd_sb.content_margin_left = 8
+	cmd_sb.content_margin_right = 8
+	cmd_sb.content_margin_top = 8
+	cmd_sb.content_margin_bottom = 8
+	cmd_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	cmd_sb.shadow_size = 8
+	panel.add_theme_stylebox_override("panel", cmd_sb)
+	_attach_to_hud_slot(panel, "commands", 2.0)
 
 	var outer_vbox := VBoxContainer.new()
 	outer_vbox.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -2247,14 +2270,14 @@ func _rebuild_command_grid() -> void:
 		child.queue_free()
 
 	if not GameState.pending_power_id.is_empty():
-		_command_grid.columns = 2
+		_command_grid.columns = 3
 		var cancel_p := _make_action_button("Cancelar Poder", true, 174.0, 52.0)
 		cancel_p.pressed.connect(func() -> void: GameState.cancel_power_target_mode())
 		_command_grid.add_child(cancel_p)
 		return
 
 	if not GameState.pending_build_kind.is_empty():
-		_command_grid.columns = 2
+		_command_grid.columns = 3
 		var cancel_btn := _make_action_button("Cancelar Obra", true, 174.0, 52.0)
 		cancel_btn.pressed.connect(func() -> void: GameState.cancel_build_mode())
 		_command_grid.add_child(cancel_btn)
@@ -2262,7 +2285,7 @@ func _rebuild_command_grid() -> void:
 
 	var sel: Array = GameState.selected_entities
 	if sel.is_empty():
-		_command_grid.columns = 2
+		_command_grid.columns = 3
 		var tc_btn := _make_action_button("Ir ao Centro", false, 174.0, 52.0)
 		tc_btn.pressed.connect(func() -> void:
 			if _world != null:
@@ -2283,7 +2306,7 @@ func _rebuild_command_grid() -> void:
 		return
 
 	if ("faction" in first) and first.faction == "enemy":
-		_command_grid.columns = 2
+		_command_grid.columns = 3
 		var info_btn := _make_action_button("Alvo Inimigo\n(Toque c/ tropas p/ atacar)", false, 174.0, 52.0)
 		info_btn.disabled = true
 		_command_grid.add_child(info_btn)
@@ -2297,7 +2320,7 @@ func _rebuild_command_grid() -> void:
 		return
 
 	if first is BuildingActor:
-		_command_grid.columns = 2
+		_command_grid.columns = 3
 		if not first.is_constructed:
 			var wip_btn := _make_action_button("Construcao em Obra", false, 174.0, 52.0)
 			wip_btn.disabled = true
@@ -2356,7 +2379,7 @@ func _rebuild_command_grid() -> void:
 					has_myth = true
 
 		if not has_military:
-			_command_grid.columns = 2
+			_command_grid.columns = 3
 			if has_promotable:
 				var promo_v := _make_action_button(
 					"Promover Heroi\n(%s)" % PantheonCatalog.format_cost(PantheonCatalog.HERO_PROMOTION_COST),
