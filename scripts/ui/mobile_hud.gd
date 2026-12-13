@@ -2392,6 +2392,45 @@ func _rebuild_command_grid() -> void:
 				var max_btn := _make_action_button("Era Maxima (V)", false, 174.0, 52.0)
 				max_btn.disabled = true
 				_command_grid.add_child(max_btn)
+			# Tecnologias oficiais do Centro Urbano (AoM): Alvenaria -> Arquitetos e Vigília Urbana
+			var mason_tier: int = int(GameState.get_meta("tc_masonry_tier", 0))
+			if mason_tier < 2:
+				var m_names: Array[String] = ["Alvenaria", "Arquitetos"]
+				var m_ages: Array[int] = [2, 3]
+				var m_costs: Array[Dictionary] = [{"wood": 150, "gold": 150}, {"wood": 250, "gold": 200}]
+				var m_locked: bool = GameState.current_age < m_ages[mason_tier]
+				var m_cost: Dictionary = m_costs[mason_tier]
+				var m_txt: String = "%s\n[Era %d]" % [m_names[mason_tier], m_ages[mason_tier]] if m_locked else "%s\n(%s)" % [m_names[mason_tier], PantheonCatalog.format_cost(m_cost)]
+				var m_btn := _make_action_button(m_txt, false, 174.0, 52.0)
+				m_btn.disabled = m_locked
+				m_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(m_cost):
+						GameState.set_meta("tc_masonry_tier", mason_tier + 1)
+						for b in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(b) and b is BuildingActor:
+								var ba: BuildingActor = b as BuildingActor
+								ba.max_hp = int(round(float(ba.max_hp) * 1.20))
+								ba.current_hp = mini(ba.max_hp, int(round(float(ba.current_hp) * 1.20)))
+						GameState.notify("%s pesquisada! (+20%% HP em edificios)" % m_names[mason_tier], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(m_btn)
+			if not bool(GameState.get_meta("tc_town_watch_done", false)):
+				var tw_locked: bool = GameState.current_age < 2
+				var tw_cost: Dictionary = {"food": 100, "gold": 50}
+				var tw_txt: String = "Vigilia Urbana\n[Era 2]" if tw_locked else "Vigilia Urbana\n(%s)" % PantheonCatalog.format_cost(tw_cost)
+				var tw_btn := _make_action_button(tw_txt, false, 174.0, 52.0)
+				tw_btn.disabled = tw_locked
+				tw_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(tw_cost):
+						GameState.set_meta("tc_town_watch_done", true)
+						for b in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(b) and b is BuildingActor:
+								(b as BuildingActor).vision_radius += 4.0
+						GameState.notify("Vigilia Urbana pesquisada! (+4m visao nos edificios)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(tw_btn)
 		elif first.building_kind in ["barracks", "archery", "stable"]:
 			var line_role: String = "infantry" if first.building_kind == "barracks" else ("archer" if first.building_kind == "archery" else "cavalry")
 			var meta_key: String = "%s_line_tier" % line_role
