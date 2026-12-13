@@ -21,7 +21,14 @@ var current_hp: int = 85
 var hp_regen: float = 0.0
 var _regen_accumulator: float = 0.0
 var base_attack: float = 6.0
+var attack_hack: float = 6.0
+var attack_pierce: float = 0.0
+var attack_crush: float = 0.0
+var attack_divine: float = 0.0
 var armor: float = 0.05
+var hack_armor: float = 0.05
+var pierce_armor: float = 0.05
+var crush_armor: float = 0.99
 var attack_range: float = 1.8
 var attack_cooldown: float = 1.2
 var base_speed: float = 5.6
@@ -130,6 +137,43 @@ func setup(p_pantheon: String, p_kind: String = "villager", p_faction: String = 
 	attack_cooldown = float(spec["cooldown"])
 	base_speed = float(spec["speed"])
 	is_ranged = bool(spec["ranged"])
+
+	# Canais multi-dano e armaduras independentes (Hack / Pierce / Crush / Divine — AoM original)
+	var has_explicit_atk: bool = spec.has("attack_hack") or spec.has("attack_pierce") or spec.has("attack_crush") or spec.has("attack_divine")
+	if has_explicit_atk:
+		attack_hack = float(spec.get("attack_hack", 0.0))
+		attack_pierce = float(spec.get("attack_pierce", 0.0))
+		attack_crush = float(spec.get("attack_crush", 0.0))
+		attack_divine = float(spec.get("attack_divine", 0.0))
+	elif is_divine:
+		attack_hack = 0.0
+		attack_pierce = 0.0
+		attack_crush = 0.0
+		attack_divine = base_attack
+	elif role == "siege":
+		attack_hack = 0.0
+		attack_pierce = 0.0
+		attack_crush = base_attack
+		attack_divine = 0.0
+	elif is_ranged or role == "archer":
+		attack_hack = 0.0
+		attack_pierce = base_attack
+		attack_crush = 0.0
+		attack_divine = 0.0
+	elif role in ["myth", "titan"]:
+		attack_hack = base_attack * 0.70
+		attack_pierce = 0.0
+		attack_crush = base_attack * 0.30
+		attack_divine = 0.0
+	else:
+		attack_hack = base_attack
+		attack_pierce = 0.0
+		attack_crush = 0.0
+		attack_divine = 0.0
+
+	hack_armor = float(spec.get("hack_armor", spec.get("armor_h", armor)))
+	pierce_armor = float(spec.get("pierce_armor", spec.get("armor_p", armor)))
+	crush_armor = float(spec.get("crush_armor", spec.get("armor_c", 0.99)))
 	projectile_kind = String(spec.get("projectile", "arrow"))
 	pop_cost = int(spec.get("pop", 1))
 	vision_radius = float(spec.get("vision_radius", 13.0))
@@ -604,19 +648,27 @@ func _process_attacking(delta: float) -> void:
 		_attack_timer = attack_cooldown
 		var def_role: String = "building" if target_is_building else String(combat_target.role)
 		var def_armor: float = float(combat_target.armor)
+		var def_h_armor: float = float(combat_target.hack_armor) if "hack_armor" in combat_target else def_armor
+		var def_p_armor: float = float(combat_target.pierce_armor) if "pierce_armor" in combat_target else (0.80 if target_is_building else def_armor)
+		var def_c_armor: float = float(combat_target.crush_armor) if "crush_armor" in combat_target else (0.05 if target_is_building else 0.99)
 		var def_form: String = "box" if target_is_building else String(combat_target.formation_id)
-		var effective_atk: float = base_attack
+		var atk_buff: float = 1.0
 		if faction == "player":
 			if GameState.flaming_weapons_timer > 0.0 and role != "worker":
-				effective_atk *= 1.60
+				atk_buff *= 1.60
 			if GameState.eclipse_timer > 0.0 and role == "myth":
-				effective_atk *= 1.35
-		var dmg: float = CombatResolver.compute_damage(
-			effective_atk,
+				atk_buff *= 1.35
+		var dmg: float = CombatResolver.compute_aom_damage(
+			attack_hack * atk_buff,
+			attack_pierce * atk_buff,
+			attack_crush * atk_buff,
+			attack_divine * atk_buff,
 			role,
 			formation_id,
 			def_role,
-			def_armor,
+			def_h_armor,
+			def_p_armor,
+			def_c_armor,
 			def_form,
 			target_is_building
 		)
