@@ -2425,6 +2425,51 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(upg_btn)
+		elif first.building_kind == "armory":
+			var metal_names: Array[String] = ["Cobre", "Bronze", "Ferro"]
+			var metal_ages: Array[int] = [2, 3, 4]
+			var metal_costs: Array[Dictionary] = [{"food": 100, "gold": 100}, {"food": 200, "gold": 200}, {"food": 300, "gold": 300}]
+			var w_tier: int = int(GameState.get_meta("armory_weapons_tier", 0))
+			if w_tier < 3:
+				var w_req: int = metal_ages[w_tier]
+				var w_locked: bool = GameState.current_age < w_req
+				var w_cost: Dictionary = metal_costs[w_tier]
+				var w_txt: String = "Armas de %s\n[Era %d]" % [metal_names[w_tier], w_req] if w_locked else "Armas de %s\n(%s)" % [metal_names[w_tier], PantheonCatalog.format_cost(w_cost)]
+				var w_btn := _make_action_button(w_txt, false, 174.0, 52.0)
+				w_btn.disabled = w_locked
+				w_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(w_cost):
+						GameState.set_meta("armory_weapons_tier", w_tier + 1)
+						for u in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(u) and u is UnitActor and String((u as UnitActor).role) in ["infantry", "archer", "cavalry"]:
+								var ua: UnitActor = u as UnitActor
+								ua.base_attack *= 1.10
+								ua.attack_hack *= 1.10
+								ua.attack_pierce *= 1.10
+						GameState.notify("Armas de %s pesquisadas! (+10%% Ataque humano)" % metal_names[w_tier], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(w_btn)
+			var a_tier: int = int(GameState.get_meta("armory_armor_tier", 0))
+			if a_tier < 3:
+				var a_req: int = metal_ages[a_tier]
+				var a_locked: bool = GameState.current_age < a_req
+				var a_cost: Dictionary = metal_costs[a_tier]
+				var a_txt: String = "Armadura %s\n[Era %d]" % [metal_names[a_tier], a_req] if a_locked else "Armadura %s\n(%s)" % [metal_names[a_tier], PantheonCatalog.format_cost(a_cost)]
+				var a_btn := _make_action_button(a_txt, false, 174.0, 52.0)
+				a_btn.disabled = a_locked
+				a_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(a_cost):
+						GameState.set_meta("armory_armor_tier", a_tier + 1)
+						for u in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(u) and u is UnitActor and String((u as UnitActor).role) in ["infantry", "archer", "cavalry"]:
+								var ua: UnitActor = u as UnitActor
+								ua.hack_armor = minf(0.85, ua.hack_armor + 0.08)
+								ua.pierce_armor = minf(0.85, ua.pierce_armor + 0.08)
+						GameState.notify("Armadura de %s pesquisada! (+8%% Armadura humana)" % metal_names[a_tier], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(a_btn)
 		elif trainable.is_empty():
 			var back_btn := _make_action_button("Centro Urbano", false, 174.0, 52.0)
 			back_btn.pressed.connect(func() -> void:

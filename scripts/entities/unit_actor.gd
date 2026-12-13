@@ -29,6 +29,9 @@ var armor: float = 0.05
 var hack_armor: float = 0.05
 var pierce_armor: float = 0.05
 var crush_armor: float = 0.99
+var bonus_vs_infantry: float = 1.0
+var bonus_vs_archer: float = 1.0
+var bonus_vs_cavalry: float = 1.0
 var attack_range: float = 1.8
 var attack_cooldown: float = 1.2
 var base_speed: float = 5.6
@@ -174,6 +177,28 @@ func setup(p_pantheon: String, p_kind: String = "villager", p_faction: String = 
 	hack_armor = float(spec.get("hack_armor", spec.get("armor_h", armor)))
 	pierce_armor = float(spec.get("pierce_armor", spec.get("armor_p", armor)))
 	crush_armor = float(spec.get("crush_armor", spec.get("armor_c", 0.99)))
+	bonus_vs_infantry = float(spec.get("bonus_vs_infantry", 1.0))
+	bonus_vs_archer = float(spec.get("bonus_vs_archer", 1.0))
+	bonus_vs_cavalry = float(spec.get("bonus_vs_cavalry", 1.0))
+
+	# Aplica automaticamente evoluções já pesquisadas (Linha Médio/Pesado/Campeão + Arsenal Cobre/Bronze/Ferro)
+	if faction == "player" and role in ["infantry", "archer", "cavalry"]:
+		var line_t: int = int(GameState.get_meta("%s_line_tier" % role, 0))
+		var line_mult: float = 1.0
+		if line_t >= 1: line_mult *= 1.10
+		if line_t >= 2: line_mult *= 1.15
+		if line_t >= 3: line_mult *= 1.20
+		var weap_t: int = int(GameState.get_meta("armory_weapons_tier", 0))
+		var arm_t: int = int(GameState.get_meta("armory_armor_tier", 0))
+		var atk_total_mult: float = line_mult * (1.0 + 0.10 * float(weap_t))
+		max_hp = int(round(float(max_hp) * line_mult))
+		current_hp = max_hp
+		base_attack *= atk_total_mult
+		attack_hack *= atk_total_mult
+		attack_pierce *= atk_total_mult
+		if arm_t > 0:
+			hack_armor = minf(0.85, hack_armor + 0.08 * float(arm_t))
+			pierce_armor = minf(0.85, pierce_armor + 0.08 * float(arm_t))
 	projectile_kind = String(spec.get("projectile", "arrow"))
 	pop_cost = int(spec.get("pop", 1))
 	vision_radius = float(spec.get("vision_radius", 13.0))
@@ -658,6 +683,13 @@ func _process_attacking(delta: float) -> void:
 				atk_buff *= 1.60
 			if GameState.eclipse_timer > 0.0 and role == "myth":
 				atk_buff *= 1.35
+		if not target_is_building:
+			if def_role == "infantry" and bonus_vs_infantry > 1.0:
+				atk_buff *= bonus_vs_infantry
+			elif def_role == "archer" and bonus_vs_archer > 1.0:
+				atk_buff *= bonus_vs_archer
+			elif def_role == "cavalry" and bonus_vs_cavalry > 1.0:
+				atk_buff *= bonus_vs_cavalry
 		var dmg: float = CombatResolver.compute_aom_damage(
 			attack_hack * atk_buff,
 			attack_pierce * atk_buff,
