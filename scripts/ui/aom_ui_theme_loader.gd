@@ -26,20 +26,40 @@ static func get_olympus_font() -> Font:
 		return _olympus_font
 	if ResourceLoader.exists(OLYMPUS_FONT_PATH):
 		_olympus_font = load(OLYMPUS_FONT_PATH) as Font
+	if _olympus_font == null and FileAccess.file_exists(OLYMPUS_FONT_PATH):
+		var ff := FontFile.new()
+		if ff.load_dynamic_font(ProjectSettings.globalize_path(OLYMPUS_FONT_PATH)) == OK:
+			_olympus_font = ff
 	return _olympus_font
 
 
+static var _art_cache: Dictionary = {}
+
+
 static func get_menu_artwork(key: String) -> Texture2D:
+	if _art_cache.has(key):
+		return _art_cache[key] as Texture2D
 	var path: String = String(OLYMPUS_MENU_ART.get(key, ""))
 	if path.is_empty():
 		return null
+	var tex: Texture2D = null
 	if ResourceLoader.exists(path):
-		return load(path) as Texture2D
-	if FileAccess.file_exists(path):
-		var img := Image.load_from_file(ProjectSettings.globalize_path(path))
+		tex = load(path) as Texture2D
+	elif FileAccess.file_exists(path):
+		var raw_img := Image.load_from_file(ProjectSettings.globalize_path(path))
+		if raw_img != null and not raw_img.is_empty():
+			tex = ImageTexture.create_from_image(raw_img)
+	if tex != null and key in ["panel_frame", "btn_primary", "btn_secondary"]:
+		var img: Image = tex.get_image()
 		if img != null and not img.is_empty():
-			return ImageTexture.create_from_image(img)
-	return null
+			if key == "panel_frame":
+				img.resize(256, 256, Image.INTERPOLATE_LANCZOS)
+			else:
+				img.resize(384, 96, Image.INTERPOLATE_LANCZOS)
+			tex = ImageTexture.create_from_image(img)
+	if tex != null:
+		_art_cache[key] = tex
+	return tex
 
 
 static func apply_olympus_menu_backdrop(parent: Control, key: String, dim_alpha: float = 0.30) -> TextureRect:
@@ -68,14 +88,14 @@ static func make_olympus_panel_style() -> StyleBox:
 	if tex != null:
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = tex
-		sbt.texture_margin_left = 128.0
-		sbt.texture_margin_right = 128.0
-		sbt.texture_margin_top = 128.0
-		sbt.texture_margin_bottom = 128.0
-		sbt.content_margin_left = 44.0
-		sbt.content_margin_right = 44.0
-		sbt.content_margin_top = 40.0
-		sbt.content_margin_bottom = 40.0
+		sbt.texture_margin_left = 34.0
+		sbt.texture_margin_right = 34.0
+		sbt.texture_margin_top = 34.0
+		sbt.texture_margin_bottom = 34.0
+		sbt.content_margin_left = 40.0
+		sbt.content_margin_right = 40.0
+		sbt.content_margin_top = 38.0
+		sbt.content_margin_bottom = 38.0
 		sbt.modulate_color = Color(1.0, 1.0, 1.0, 0.96)
 		return sbt
 	var sb := StyleBoxFlat.new()
@@ -93,12 +113,12 @@ static func make_olympus_button_style(is_primary: bool = false, is_hover: bool =
 	if tex != null:
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = tex
-		sbt.texture_margin_left = 56.0
-		sbt.texture_margin_right = 56.0
-		sbt.texture_margin_top = 26.0
-		sbt.texture_margin_bottom = 26.0
-		sbt.content_margin_left = 26.0
-		sbt.content_margin_right = 26.0
+		sbt.texture_margin_left = 26.0
+		sbt.texture_margin_right = 26.0
+		sbt.texture_margin_top = 14.0
+		sbt.texture_margin_bottom = 14.0
+		sbt.content_margin_left = 22.0
+		sbt.content_margin_right = 22.0
 		sbt.content_margin_top = 12.0
 		sbt.content_margin_bottom = 12.0
 		sbt.modulate_color = Color(1.15, 1.12, 1.04, 1.0) if is_hover else Color(1.0, 1.0, 1.0, 0.98)

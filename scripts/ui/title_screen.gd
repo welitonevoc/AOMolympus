@@ -241,7 +241,7 @@ func _build_main_menu_hub() -> void:
 	top_bar.add_child(brand_col)
 
 	var title_lbl := Label.new()
-	title_lbl.text = "⚡ AGE OF MYTHOLOGY"
+	title_lbl.text = "AGE OF MYTHOLOGY"
 	title_lbl.add_theme_font_size_override("font_size", 32)
 	title_lbl.add_theme_color_override("font_color", Color("#f6e08b"))
 	title_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
@@ -251,7 +251,7 @@ func _build_main_menu_hub() -> void:
 	brand_col.add_child(title_lbl)
 
 	var sub_lbl := Label.new()
-	sub_lbl.text = "🏛️  OLYMPUS — EDIÇÃO MITOLÓGICA MOBILE"
+	sub_lbl.text = "OLYMPUS — EDIÇÃO MITOLÓGICA MOBILE"
 	sub_lbl.add_theme_font_size_override("font_size", 13)
 	sub_lbl.add_theme_color_override("font_color", Color("#cbd5e1"))
 	brand_col.add_child(sub_lbl)
@@ -276,12 +276,12 @@ func _build_main_menu_hub() -> void:
 	cmd_info.add_child(_commander_lbl)
 
 	_ambrosia_pill_lbl = Label.new()
-	_ambrosia_pill_lbl.text = "🍯 100 Ambrósia  |  ELO 1000"
+	_ambrosia_pill_lbl.text = "100 Ambrósia  |  ELO 1000"
 	_ambrosia_pill_lbl.add_theme_font_size_override("font_size", 12)
 	_ambrosia_pill_lbl.add_theme_color_override("font_color", Color("#fde68a"))
 	cmd_info.add_child(_ambrosia_pill_lbl)
 
-	_top_rewards_btn = _make_action_button("🏆 FAVOR DO OLIMPO", true, 195, 44)
+	_top_rewards_btn = _make_action_button("FAVOR DO OLIMPO", true, 195, 44)
 	_top_rewards_btn.pressed.connect(_open_rewards_modal)
 	cmd_row.add_child(_top_rewards_btn)
 
@@ -309,13 +309,13 @@ func _build_main_menu_hub() -> void:
 	left_vbox.add_child(play_hdr)
 
 	# 1. Batalha Rápida (Ação Principal em Destaque Dourado)
-	var skirmish_btn := _make_menu_button("⚔️  BATALHA RÁPIDA (SKIRMISH)", true)
+	var skirmish_btn := _make_menu_button("BATALHA RÁPIDA (SKIRMISH)", true)
 	skirmish_btn.custom_minimum_size = Vector2(370, 50)
 	skirmish_btn.pressed.connect(_open_skirmish_modal)
 	left_vbox.add_child(skirmish_btn)
 
 	# 2. Continuar Partida
-	_continue_btn = _make_menu_button("💾  CONTINUAR PARTIDA", false)
+	_continue_btn = _make_menu_button("CONTINUAR PARTIDA", false)
 	_continue_btn.custom_minimum_size = Vector2(370, 44)
 	_continue_btn.pressed.connect(_on_continue_pressed)
 	left_vbox.add_child(_continue_btn)
@@ -327,13 +327,13 @@ func _build_main_menu_hub() -> void:
 		)
 
 	# 3. Campanha Mitológica
-	var campaign_btn := _make_menu_button("📜  CAMPANHA MITOLÓGICA", false)
+	var campaign_btn := _make_menu_button("CAMPANHA MITOLÓGICA", false)
 	campaign_btn.custom_minimum_size = Vector2(370, 44)
 	campaign_btn.pressed.connect(_open_campaign_modal)
 	left_vbox.add_child(campaign_btn)
 
 	# 4. Multiplayer LAN / Relay
-	var mp_btn := _make_menu_button("🌐  MULTIPLAYER (LAN / RELAY)", false)
+	var mp_btn := _make_menu_button("MULTIPLAYER (LAN / RELAY)", false)
 	mp_btn.custom_minimum_size = Vector2(370, 44)
 	mp_btn.pressed.connect(_open_multiplayer_modal)
 	left_vbox.add_child(mp_btn)
@@ -356,19 +356,19 @@ func _build_main_menu_hub() -> void:
 	explore_grid.add_theme_constant_override("v_separation", 8)
 	left_vbox.add_child(explore_grid)
 
-	_rewards_btn = _make_action_button("🏆 RECOMPENSAS", true, 180, 44)
+	_rewards_btn = _make_action_button("RECOMPENSAS", true, 180, 44)
 	_rewards_btn.pressed.connect(_open_rewards_modal)
 	explore_grid.add_child(_rewards_btn)
 
-	var galeria_btn := _make_action_button("🏛️ GALERIA 3D", false, 180, 44)
+	var galeria_btn := _make_action_button("GALERIA 3D", false, 180, 44)
 	galeria_btn.pressed.connect(_open_galeria_olympus)
 	explore_grid.add_child(galeria_btn)
 
-	var compendium_btn := _make_action_button("📖 COMPÊNDIO", false, 180, 44)
+	var compendium_btn := _make_action_button("COMPÊNDIO", false, 180, 44)
 	compendium_btn.pressed.connect(_open_compendium_modal)
 	explore_grid.add_child(compendium_btn)
 
-	var arena_btn := _make_action_button("🎯 ARENA DE TREINO", false, 180, 44)
+	var arena_btn := _make_action_button("ARENA DE TREINO", false, 180, 44)
 	arena_btn.pressed.connect(_open_training_arena)
 	explore_grid.add_child(arena_btn)
 
@@ -392,7 +392,7 @@ func _build_main_menu_hub() -> void:
 	oracle_panel.add_child(oracle_vbox)
 
 	var oracle_hdr := Label.new()
-	oracle_hdr.text = "✨ FAVOR DO OLIMPO — HOJE"
+	oracle_hdr.text = "FAVOR DO OLIMPO — HOJE"
 	oracle_hdr.add_theme_font_size_override("font_size", 14)
 	oracle_hdr.add_theme_color_override("font_color", Color("#f6e08b"))
 	oracle_vbox.add_child(oracle_hdr)
@@ -401,10 +401,10 @@ func _build_main_menu_hub() -> void:
 	_oracle_card_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_oracle_card_lbl.add_theme_font_size_override("font_size", 12)
 	_oracle_card_lbl.add_theme_color_override("font_color", Color("#e2e8f0"))
-	_oracle_card_lbl.text = "🌅 Tributo Diário pronto para resgate!\n📜 3 Oráculos Diários ativos.\n👑 Desbloqueie Títulos e Maestria dos Panteões."
+	_oracle_card_lbl.text = "Tributo Diário pronto para resgate!\n 3 Oráculos Diários ativos.\n Desbloqueie Títulos e Maestria dos Panteões."
 	oracle_vbox.add_child(_oracle_card_lbl)
 
-	var open_favor_btn := _make_action_button("🎁 ABRIR RECOMPENSAS", true, 290, 42)
+	var open_favor_btn := _make_action_button("ABRIR RECOMPENSAS", true, 290, 42)
 	open_favor_btn.pressed.connect(_open_rewards_modal)
 	oracle_vbox.add_child(open_favor_btn)
 
@@ -413,11 +413,11 @@ func _build_main_menu_hub() -> void:
 	dock_row.add_theme_constant_override("separation", 10)
 	_main_menu_panel.add_child(dock_row)
 
-	var cine_btn := _make_action_button("🎬 CINEMÁTICA", false, 150, 40)
+	var cine_btn := _make_action_button("CINEMÁTICA", false, 150, 40)
 	cine_btn.pressed.connect(_on_watch_cinematic_pressed)
 	dock_row.add_child(cine_btn)
 
-	var settings_btn := _make_action_button("⚙️ CONFIGURAÇÕES", false, 175, 40)
+	var settings_btn := _make_action_button("CONFIGURAÇÕES", false, 175, 40)
 	settings_btn.pressed.connect(_open_settings_modal)
 	dock_row.add_child(settings_btn)
 
@@ -425,7 +425,7 @@ func _build_main_menu_hub() -> void:
 	dock_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	dock_row.add_child(dock_spacer)
 
-	var quit_btn := _make_action_button("🚪 SAIR", false, 120, 40)
+	var quit_btn := _make_action_button("SAIR", false, 120, 40)
 	quit_btn.pressed.connect(_open_quit_dialog)
 	dock_row.add_child(quit_btn)
 
@@ -440,17 +440,17 @@ func _update_continue_button() -> void:
 	if SaveLoadSystem != null and SaveLoadSystem.has_save():
 		var meta: Dictionary = SaveLoadSystem.get_save_metadata()
 		if meta.is_empty():
-			_continue_btn.text = "💾  CONTINUAR (SAVE CORROMPIDO)"
+			_continue_btn.text = "CONTINUAR (SAVE CORROMPIDO)"
 			_continue_btn.disabled = true
 			return
 		var summary: String = String(meta.get("summary", ""))
 		if summary.is_empty():
-			_continue_btn.text = "💾  CONTINUAR PARTIDA SALVA"
+			_continue_btn.text = "CONTINUAR PARTIDA SALVA"
 		else:
-			_continue_btn.text = "💾  CONTINUAR: %s" % summary
+			_continue_btn.text = "CONTINUAR: %s" % summary
 		_continue_btn.disabled = false
 	else:
-		_continue_btn.text = "💾  CONTINUAR (SEM SAVE)"
+		_continue_btn.text = "CONTINUAR (SEM SAVE)"
 		_continue_btn.disabled = true
 
 
@@ -464,7 +464,7 @@ func _on_continue_pressed() -> void:
 # Perfis Detalhados dos Deuses Maiores para o Card de Visualização (Coluna Direita do Skirmish)
 const MAJOR_GOD_PROFILES: Dictionary = {
 	"zeus_major": {
-		"name": "⚡ Zeus (Rei dos Deuses)",
+		"name": "Zeus (Rei dos Deuses)",
 		"title": "Senhor do Monte Olimpo & Mestre dos Céus",
 		"lore": "Soberano dos deuses olímpicos. Despeja a fúria dos relâmpagos sobre as fileiras inimigas e fortalece a infantaria de hoplitas com poder sagrado.",
 		"bonuses": [
@@ -472,10 +472,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Hoplitas causam +25% de dano a criaturas míticas",
 			"Santuários geram favor divino mais rapidamente"
 		],
-		"power": "⚡ Raio Fulminante (Elimina uma unidade-alvo instantaneamente)"
+		"power": "Raio Fulminante (Elimina uma unidade-alvo instantaneamente)"
 	},
 	"poseidon_major": {
-		"name": "🔱 Posídon (Deus dos Mares)",
+		"name": "Posídon (Deus dos Mares)",
 		"title": "Abalador da Terra & Senhor dos Oceanos",
 		"lore": "Mestre das marés profundas e dos terremotos. Fornece aos generais uma cavalaria veloz e a força dos abalos sísmicos contra fortalezas.",
 		"bonuses": [
@@ -483,10 +483,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Cavalos de guerra geram recursos adicionais",
 			"Portos e pesca produzem 25% a mais"
 		],
-		"power": "🌊 Tremor Oceânico (Abalo sísmico que desmorona muralhas e torres)"
+		"power": "Tremor Oceânico (Abalo sísmico que desmorona muralhas e torres)"
 	},
 	"hades_major": {
-		"name": "💀 Hades (Mestre do Submundo)",
+		"name": "Hades (Mestre do Submundo)",
 		"title": "Senhor do Tártaro & Guardião das Almas",
 		"lore": "Guardião das riquezas subterrâneas e do submundo. Concede arqueiros de longo alcance e faz com que guerreiros mortos retornem como sombras vingativas.",
 		"bonuses": [
@@ -494,10 +494,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Minas de ouro contêm +20% de reserva mineral",
 			"Guerreiros caídos têm chance de virar Sombra Defensora"
 		],
-		"power": "👻 Abóbada das Almas (Invoca guerreiros espectrais das sombras)"
+		"power": "Abóbada das Almas (Invoca guerreiros espectrais das sombras)"
 	},
 	"ra_major": {
-		"name": "☀️ Rá (Deus do Sol)",
+		"name": "Rá (Deus do Sol)",
 		"title": "Soberano de Heliópolis & Luz da Criação",
 		"lore": "O grande deus sol egípcio. Seus sacerdotes e faraós abençoam a terra fértil do Nilo, gerando colheitas abundantes e crescimento célere.",
 		"bonuses": [
@@ -505,10 +505,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Fazendas e celeiros produzem 20% mais rápido",
 			"Carros de guerra com velocidade ampliada"
 		],
-		"power": "☀️ Chuva Abençoada (Aumenta a velocidade de coleta em 200% por 30s)"
+		"power": "Chuva Abençoada (Aumenta a velocidade de coleta em 200% por 30s)"
 	},
 	"isis_major": {
-		"name": "🪽 Ísis (Rainha da Magia)",
+		"name": "Ísis (Rainha da Magia)",
 		"title": "Protetora Universal & Senhora dos Feitiços",
 		"lore": "Deusa da maternidade, da cura e da proteção sagrada. Seus monumentos criam auras sagradas que bloqueiam poderes divinos rivais.",
 		"bonuses": [
@@ -516,10 +516,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Melhorias econômicas 20% mais baratas",
 			"Sacerdotes curam soldados à distância"
 		],
-		"power": "🛡️ Escudo de Ísis (Protege o assentamento contra dano sagrado)"
+		"power": "Escudo de Ísis (Protege o assentamento contra dano sagrado)"
 	},
 	"set_major": {
-		"name": "🌪️ Set (Senhor do Caos)",
+		"name": "Set (Senhor do Caos)",
 		"title": "Deus das Tempestades de Areia & Feras do Deserto",
 		"lore": "O soberano do deserto vermelho e das tempestades causticantes. Seus sacerdotes conseguem converter animais selvagens em ferozes bestas de combate.",
 		"bonuses": [
@@ -527,10 +527,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Arqueiros e infantaria no deserto têm bônus de velocidade",
 			"Unidades míticas custam 15% menos favor"
 		],
-		"power": "🐺 Feras do Deserto (Invoca uma matilha de hienas e serpentes)"
+		"power": "Feras do Deserto (Invoca uma matilha de hienas e serpentes)"
 	},
 	"thor_major": {
-		"name": "⚡ Thor (Campeão do Trovão)",
+		"name": "Thor (Campeão do Trovão)",
 		"title": "Portador de Mjolnir & Protetor de Midgard",
 		"lore": "O mais valente dos guerreiros divinos. Seus armeiros anões forjam as armas e proteções mais resistentes de toda a mitologia nórdica.",
 		"bonuses": [
@@ -538,10 +538,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Forja de Thor tem melhorias de ataque e defesa exclusivas",
 			"Armeiros custam metade da madeira"
 		],
-		"power": "🔨 Mina de Ouro Anã (Faz brotar uma rica mina de ouro no local)"
+		"power": "Mina de Ouro Anã (Faz brotar uma rica mina de ouro no local)"
 	},
 	"odin_major": {
-		"name": "👁️ Odin (Pai de Todos)",
+		"name": "Odin (Pai de Todos)",
 		"title": "Mestre de Asgard & Soberano das Runas",
 		"lore": "O rei de Asgard que tudo enxerga através dos corvos Hugin e Munin. Concede regeneração passiva de vida e fervor marcial a seus exércitos.",
 		"bonuses": [
@@ -549,10 +549,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Hersirs e guerreiros causam +20% de dano quando agrupados",
 			"Cavalaria Jarl com +15% de vida máxima"
 		],
-		"power": "🦅 Corvos Espiões (Revelam partes estratégicas do mapa)"
+		"power": "Corvos Espiões (Revelam partes estratégicas do mapa)"
 	},
 	"loki_major": {
-		"name": "🔥 Loki (O Trapaceiro)",
+		"name": "Loki (O Trapaceiro)",
 		"title": "Mestre das Chamas & Deus da Astúcia",
 		"lore": "O ardiloso metamorfo nórdico. Concede aos guerreiros em fúria a capacidade de invocar monstros míticos diretamente no campo de batalha.",
 		"bonuses": [
@@ -560,10 +560,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Hersirs em combate invocam criaturas míticas aleatórias",
 			"Carroças de bois movem-se 25% mais rápido"
 		],
-		"power": "👁️ Visão Arcana (Revela a base inimiga e enfraquece sentinelas)"
+		"power": "Visão Arcana (Revela a base inimiga e enfraquece sentinelas)"
 	},
 	"freyr_major": {
-		"name": "🌾 Freyr (Senhor da Fartura)",
+		"name": "Freyr (Senhor da Fartura)",
 		"title": "Deus da Primavera & da Paz Fértil",
 		"lore": "Deus Vanir da fertilidade, da colheita e do sol poente. Garante estruturas vigorosas e estoques abundantes de comida para o exército nórdico.",
 		"bonuses": [
@@ -571,7 +571,7 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Todas as edificações têm +15% de pontos de vida",
 			"Colheita e caça com velocidade ampliada"
 		],
-		"power": "🌾 Bênção da Fartura (Multiplica a colheita dos aldeões)"
+		"power": "Bênção da Fartura (Multiplica a colheita dos aldeões)"
 	},
 	"kronos_major": {
 		"name": "⏳ Cronos (Senhor do Tempo)",
@@ -585,7 +585,7 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 		"power": "⏳ Desconstrução (Desmonta uma edificação inimiga instantaneamente)"
 	},
 	"oranos_major": {
-		"name": "🌌 Urano (O Firmamento)",
+		"name": "Urano (O Firmamento)",
 		"title": "Titã do Céu Primordial & das Alturas",
 		"lore": "A personificação do cosmos. Concede aos atlantes portais celestiais para mover exércitos inteiros através do mapa num piscar de olhos.",
 		"bonuses": [
@@ -593,10 +593,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Linha de visão de todas as unidades ampliada em +30%",
 			"Infantaria Murmillo e Arqueiros Contarii mais velozes"
 		],
-		"power": "🌀 Onda de Choque (Arremessa todas as tropas inimigas pelos ares)"
+		"power": "Onda de Choque (Arremessa todas as tropas inimigas pelos ares)"
 	},
 	"gaia_major": {
-		"name": "🌿 Gaia (Mãe Terra)",
+		"name": "Gaia (Mãe Terra)",
 		"title": "Criadora Primordial & Protetora da Vida",
 		"lore": "A deusa criadora de toda a terra. Espalha florestas sagradas e uma vegetação vivificante que cura aliados e impede os inimigos de construírem perto.",
 		"bonuses": [
@@ -604,10 +604,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Inimigos não podem construir sobre a vegetação de Gaia",
 			"Melhorias econômicas custam 25% menos recursos"
 		],
-		"power": "🌳 Floresta de Gaia (Faz crescer um denso bosque de madeira e proteção)"
+		"power": "Floresta de Gaia (Faz crescer um denso bosque de madeira e proteção)"
 	},
 	"fuxi_major": {
-		"name": "☯️ Fu Xi (Mestre dos Trigramas)",
+		"name": "Fu Xi (Mestre dos Trigramas)",
 		"title": "Patrono da Filosofia & Primeiro Imperador",
 		"lore": "Criador do I Ching e dos métodos de engenharia chineses. Concede edificações rápidas, baratas e uma infantaria imperial disciplinada.",
 		"bonuses": [
@@ -615,10 +615,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Construção de prédios 25% mais veloz",
 			"Alabardeiros e Chu-Ko-Nu com bônus de formação"
 		],
-		"power": "☯️ Visão dos Trigramas (Prevê os movimentos do exército rival)"
+		"power": "Visão dos Trigramas (Prevê os movimentos do exército rival)"
 	},
 	"nuwa_major": {
-		"name": "🏺 Nü Wa (Criadora da Humanidade)",
+		"name": "Nü Wa (Criadora da Humanidade)",
 		"title": "Senhora da Argila & Restauradora dos Céus",
 		"lore": "A deusa benevolente que moldou os seres humanos a partir da argila amarela. Garante aldeões incansáveis e grande bônus de população.",
 		"bonuses": [
@@ -626,10 +626,10 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Cada Centro da Cidade suporta +5 de população extra",
 			"Gera favor adicional ao construir casas e muralhas"
 		],
-		"power": "🏺 Barro Sagrado (Reconverte solo e acelera a criação de aldeões)"
+		"power": "Barro Sagrado (Reconverte solo e acelera a criação de aldeões)"
 	},
 	"shennong_major": {
-		"name": "🌱 Shennong (Imperador dos Grãos)",
+		"name": "Shennong (Imperador dos Grãos)",
 		"title": "Pai da Agricultura & Mestre das Ervas",
 		"lore": "O imperador agricultor que catalogou centenas de plantas medicinais e ensinou o arado à humanidade. Suas fazendas são as mais produtivas do mundo.",
 		"bonuses": [
@@ -637,14 +637,14 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 			"Melhorias agrícolas disponíveis uma Era mais cedo",
 			"Soldados curam ferimentos leves ao consumir rações"
 		],
-		"power": "🌾 Grande Safra (Preenche instantaneamente os celeiros da cidade)"
+		"power": "Grande Safra (Preenche instantaneamente os celeiros da cidade)"
 	}
 }
 
 
 # ── Submenu 1: Batalha Rápida (Skirmish) — Layout em 2 Colunas RTS ──────────
 func _build_skirmish_modal() -> void:
-	_skirmish_modal = _create_base_modal("✦ CONFIGURAR BATALHA RÁPIDA", 1080, 620)
+	_skirmish_modal = _create_base_modal("CONFIGURAR BATALHA RÁPIDA", 1080, 620)
 	var content: VBoxContainer = _skirmish_modal.get_node("VBox/Content") as VBoxContainer
 
 	# ══════════════════════════════════════════════════════════════════════════
@@ -744,7 +744,7 @@ func _build_skirmish_modal() -> void:
 	right_vbox.add_child(_preview_god_lore_lbl)
 
 	var bonus_title := Label.new()
-	bonus_title.text = "✦ Bênçãos & Vantagens Divinas:"
+	bonus_title.text = "Bênçãos & Vantagens Divinas:"
 	bonus_title.add_theme_font_size_override("font_size", 12)
 	bonus_title.add_theme_color_override("font_color", Color("#e5c158"))
 	right_vbox.add_child(bonus_title)
@@ -754,7 +754,7 @@ func _build_skirmish_modal() -> void:
 	right_vbox.add_child(_preview_god_bonus_vbox)
 
 	var power_title := Label.new()
-	power_title.text = "⚡ Poder Divino Primordial:"
+	power_title.text = "Poder Divino Primordial:"
 	power_title.add_theme_font_size_override("font_size", 12)
 	power_title.add_theme_color_override("font_color", Color("#38bdf8"))
 	right_vbox.add_child(power_title)
@@ -803,7 +803,7 @@ func _build_skirmish_modal() -> void:
 	var rival_opt := OptionButton.new()
 	rival_opt.custom_minimum_size = Vector2(250, 40)
 	var rival_ids: Array[String] = ["random", "greek", "egyptian", "norse", "atlantean", "chinese"]
-	var rival_labels: Array[String] = ["🎲 Aleatório", "⚡ Grego", "☀️ Egípcio", "❄️ Nórdico", "🌊 Atlante", "☯️ Chinês"]
+	var rival_labels: Array[String] = ["Aleatório", "Grego", "Egípcio", "Nórdico", "Atlante", "Chinês"]
 	for i in range(rival_ids.size()):
 		rival_opt.add_item(rival_labels[i])
 	rival_opt.item_selected.connect(func(idx: int) -> void: _select_rival_pantheon(rival_ids[idx]))
@@ -843,7 +843,7 @@ func _build_skirmish_modal() -> void:
 	for mid in OlympusRandomMapPresets.PRESET_ORDER:
 		map_ids.append(mid)
 		var m_data: Dictionary = OlympusRandomMapPresets.get_preset(mid)
-		map_opt.add_item("%s %s" % [m_data.get("icon", "🗺️"), m_data.get("name", mid)])
+		map_opt.add_item("%s %s" % [m_data.get("icon", ""), m_data.get("name", mid)])
 	map_opt.item_selected.connect(func(idx: int) -> void: _select_random_map(map_ids[idx]))
 	map_box.add_child(map_opt)
 	cfg_grid.add_child(map_box)
@@ -862,7 +862,7 @@ func _build_skirmish_modal() -> void:
 	for ms_id in PantheonCatalog.MAP_SIZE_ORDER:
 		size_ids.append(ms_id)
 		var ms_data: Dictionary = PantheonCatalog.get_map_size(ms_id)
-		size_opt.add_item("📐 %s" % ms_data.get("name", ms_id))
+		size_opt.add_item(" %s" % ms_data.get("name", ms_id))
 	size_opt.select(1)
 	size_opt.item_selected.connect(func(idx: int) -> void: _select_map_size(size_ids[idx]))
 	size_box.add_child(size_opt)
@@ -879,7 +879,7 @@ func _build_skirmish_modal() -> void:
 	var res_opt := OptionButton.new()
 	res_opt.custom_minimum_size = Vector2(250, 40)
 	var res_ids: Array[String] = ["standard", "abundant", "deathmatch"]
-	for lbl in ["🌾 Padrão", "💰 Abundante (+800)", "⚡ Deathmatch (10.000)"]:
+	for lbl in ["Padrão", "Abundante (+800)", "Deathmatch (10.000)"]:
 		res_opt.add_item(lbl)
 	res_opt.item_selected.connect(func(idx: int) -> void: _select_resources(res_ids[idx]))
 	res_box.add_child(res_opt)
@@ -907,7 +907,7 @@ func _build_skirmish_modal() -> void:
 	var vic_opt := OptionButton.new()
 	vic_opt.custom_minimum_size = Vector2(121, 40)
 	var vic_ids: Array[String] = ["conquest", "wonder", "regicide"]
-	for vlbl in ["⚔️ Conquista", "🏛️ Maravilha", "👑 Regicídio"]:
+	for vlbl in ["Conquista", "Maravilha", "Regicídio"]:
 		vic_opt.add_item(vlbl)
 	vic_opt.item_selected.connect(func(idx: int) -> void: _select_victory(vic_ids[idx]))
 	av_row.add_child(vic_opt)
@@ -926,7 +926,7 @@ func _build_skirmish_modal() -> void:
 	p2_right.add_child(map_info_vbox)
 
 	var biome_box_title := Label.new()
-	biome_box_title.text = "🗺️ CENÁRIO DE BATALHA ESCOLHIDO"
+	biome_box_title.text = "CENÁRIO DE BATALHA ESCOLHIDO"
 	biome_box_title.add_theme_font_size_override("font_size", 14)
 	biome_box_title.add_theme_color_override("font_color", Color("#4ade80"))
 	map_info_vbox.add_child(biome_box_title)
@@ -965,8 +965,8 @@ func _build_skirmish_modal() -> void:
 	var back_menu_btn := _make_action_button("VOLTAR AO MENU", false, 180, 46)
 	var prev_page_btn := _make_action_button("⬅ VOLTAR (DEUSES)", false, 200, 46)
 	prev_page_btn.visible = false
-	var next_page_btn := _make_action_button("PRÓXIMO: REGRAS E MAPA ➔", true, 260, 46)
-	var start_btn := _make_action_button("⚔️ INICIAR BATALHA", true, 240, 46)
+	var next_page_btn := _make_action_button("PRÓXIMO: REGRAS E MAPA ", true, 260, 46)
+	var start_btn := _make_action_button("INICIAR BATALHA", true, 240, 46)
 	start_btn.visible = false
 
 	back_menu_btn.pressed.connect(func() -> void:
@@ -1020,7 +1020,7 @@ func _rebuild_major_god_buttons() -> void:
 	for god_id in majors:
 		var god_name: String = god_id.replace("_major", "").capitalize()
 		var btn := Button.new()
-		btn.text = "⚡ %s" % god_name
+		btn.text = " %s" % god_name
 		btn.custom_minimum_size = Vector2(god_btn_width, 40)
 		btn.add_theme_font_size_override("font_size", 12)
 		btn.pivot_offset = Vector2(god_btn_width * 0.5, 20.0)
@@ -1058,7 +1058,7 @@ func _select_random_map(mid: String) -> void:
 		_selected_biome = String(spec.get("default_biome", "mediterranean"))
 		if _preview_biome_desc_lbl != null:
 			_preview_biome_desc_lbl.text = "%s %s [%s] — %s\n%s" % [
-				spec.get("icon", "🗺️"),
+				spec.get("icon", ""),
 				spec.get("name", mid),
 				spec.get("patron_deity", "Panteão Livre"),
 				spec.get("tagline", ""),
@@ -1154,7 +1154,7 @@ func _refresh_skirmish_highlights() -> void:
 	var god_profile: Dictionary = MAJOR_GOD_PROFILES.get(_selected_major_god, {})
 	if god_profile.is_empty():
 		var god_display: String = _selected_major_god.replace("_major", "").capitalize()
-		_preview_god_name_lbl.text = "⚡ %s" % god_display
+		_preview_god_name_lbl.text = " %s" % god_display
 		_preview_god_title_lbl.text = "Divindade Patrona"
 		_preview_god_lore_lbl.text = "Deus maior consagrado a guiar sua civilização rumo à glória."
 		_preview_god_power_lbl.text = "Poder Divino Primordial"
@@ -1191,7 +1191,7 @@ func _refresh_skirmish_highlights() -> void:
 	var m_spec: Dictionary = OlympusRandomMapPresets.get_preset(_selected_random_map)
 	if not m_spec.is_empty():
 		_preview_biome_desc_lbl.text = "%s %s [%s] — %s\n%s" % [
-			m_spec.get("icon", "🗺️"),
+			m_spec.get("icon", ""),
 			m_spec.get("name", _selected_random_map),
 			m_spec.get("patron_deity", "Panteão Livre"),
 			m_spec.get("tagline", ""),
@@ -1238,7 +1238,7 @@ func _refresh_skirmish_highlights() -> void:
 	var ms_data: Dictionary = PantheonCatalog.get_map_size(_selected_map_size)
 	var map_str: String = String(ms_data.get("short_name", _selected_map_size))
 
-	_preview_summary_lbl.text = "🎯 IA: %s | Rival: %s | Mapa: %s | Recursos: %s | Era: T%d | Vitória: %s" % [
+	_preview_summary_lbl.text = "IA: %s | Rival: %s | Mapa: %s | Recursos: %s | Era: T%d | Vitória: %s" % [
 		_selected_difficulty.capitalize(),
 		rival_str,
 		map_str,
@@ -1251,7 +1251,7 @@ func _refresh_skirmish_highlights() -> void:
 
 # ── Submenu 2: Campanha Mitológica ──────────────────────────────────────────
 func _build_campaign_modal() -> void:
-	_campaign_modal = _create_base_modal("📜 MODO CAMPANHA MITOLÓGICA", 880, 580)
+	_campaign_modal = _create_base_modal("MODO CAMPANHA MITOLÓGICA", 880, 580)
 	var content: VBoxContainer = _campaign_modal.get_node("VBox/Content") as VBoxContainer
 
 	# Linha de Capítulos
@@ -1312,9 +1312,9 @@ func _build_campaign_modal() -> void:
 	content.add_child(diff_row)
 
 	var c_diffs: Dictionary = {
-		"easy": "📖 Modo História",
-		"normal": "⚔️ Moderado",
-		"hard": "👑 Heroico"
+		"easy": "Modo História",
+		"normal": "Moderado",
+		"hard": "Heroico"
 	}
 	for diff_id in c_diffs:
 		var diff_btn := Button.new()
@@ -1335,7 +1335,7 @@ func _build_campaign_modal() -> void:
 	action_row.add_theme_constant_override("separation", 18)
 	content.add_child(action_row)
 
-	var play_cap_btn := _make_action_button("📜 INICIAR CAPÍTULO", true, 240, 50)
+	var play_cap_btn := _make_action_button("INICIAR CAPÍTULO", true, 240, 50)
 	play_cap_btn.pressed.connect(_launch_campaign)
 	action_row.add_child(play_cap_btn)
 
@@ -1372,7 +1372,7 @@ func _select_chapter(cid: String) -> void:
 
 # ── Submenu 3: Multiplayer Local LAN ────────────────────────────────────────
 func _build_multiplayer_modal() -> void:
-	_multiplayer_modal = _create_base_modal("🌐 MULTIPLAYER LOCAL (WI-FI / LAN)", 800, 560)
+	_multiplayer_modal = _create_base_modal("MULTIPLAYER LOCAL (WI-FI / LAN)", 800, 560)
 	var content: VBoxContainer = _multiplayer_modal.get_node("VBox/Content") as VBoxContainer
 
 	var name_box := HBoxContainer.new()
@@ -1395,11 +1395,11 @@ func _build_multiplayer_modal() -> void:
 	host_join_row.add_theme_constant_override("separation", 14)
 	content.add_child(host_join_row)
 
-	var host_btn := _make_action_button("🏛️ CRIAR SALA (HOST)", true, 220, 46)
+	var host_btn := _make_action_button("CRIAR SALA (HOST)", true, 220, 46)
 	host_btn.pressed.connect(_host_lan_match)
 	host_join_row.add_child(host_btn)
 
-	var scan_btn := _make_action_button("🔍 BUSCAR SALAS NA LAN", false, 220, 46)
+	var scan_btn := _make_action_button("BUSCAR SALAS NA LAN", false, 220, 46)
 	scan_btn.pressed.connect(_scan_lan_matches)
 	host_join_row.add_child(scan_btn)
 
@@ -1451,7 +1451,7 @@ func _build_multiplayer_modal() -> void:
 
 # ── Submenu 4: Compêndio Mitológico (Códice do Olimpo) ────────────────────────
 func _build_compendium_modal() -> void:
-	_compendium_modal = _create_base_modal("🏛️ CÓDICE DO OLIMPO & ENCICLOPÉDIA MITOLÓGICA", 980, 640)
+	_compendium_modal = _create_base_modal("CÓDICE DO OLIMPO & ENCICLOPÉDIA MITOLÓGICA", 980, 640)
 	var content: VBoxContainer = _compendium_modal.get_node("VBox/Content") as VBoxContainer
 
 	# Abas do Códice (8 Categorias)
@@ -1467,14 +1467,14 @@ func _build_compendium_modal() -> void:
 	tab_scroll.add_child(tab_row)
 
 	var tabs: Dictionary = {
-		"gods": "⚡ Deuses",
-		"myth_units": "🦄 Míticas",
-		"heroes": "👑 Heróis",
-		"military": "🛡️ Exércitos",
-		"civilizations": "🏛️ Civilizações",
-		"buildings": "🏛️ Edificações",
-		"techs": "📜 Tecnologias",
-		"mechanics": "⚙️ Regras & Eras"
+		"gods": "Deuses",
+		"myth_units": "Míticas",
+		"heroes": "Heróis",
+		"military": "Exércitos",
+		"civilizations": "Civilizações",
+		"buildings": "Edificações",
+		"techs": "Tecnologias",
+		"mechanics": "Regras & Eras"
 	}
 
 	for tab_id in tabs:
@@ -1488,7 +1488,7 @@ func _build_compendium_modal() -> void:
 
 	# Barra de Pesquisa Rápida em Tempo Real
 	_compendium_search_edit = LineEdit.new()
-	_compendium_search_edit.placeholder_text = "🔍 Pesquisar em mais de 800 verbetes por nome, criatura, bênção divina ou poder..."
+	_compendium_search_edit.placeholder_text = "Pesquisar em mais de 800 verbetes por nome, criatura, bênção divina ou poder..."
 	_compendium_search_edit.custom_minimum_size = Vector2(940, 36)
 	_compendium_search_edit.add_theme_font_size_override("font_size", 12)
 	_compendium_search_edit.text_changed.connect(_on_compendium_search_changed)
@@ -1650,7 +1650,7 @@ func _show_compendium_item(data: Dictionary) -> void:
 		_compendium_stats_vbox.add_child(lbl)
 
 	var spec: String = data.get("special", "")
-	_compendium_special_lbl.text = "⚡ Habilidade / Poder Especial: %s" % spec if not spec.is_empty() else ""
+	_compendium_special_lbl.text = "Habilidade / Poder Especial: %s" % spec if not spec.is_empty() else ""
 
 
 func _get_compendium_items_for_tab(tab_id: String) -> Array:
@@ -1672,13 +1672,13 @@ func _get_compendium_items_for_tab(tab_id: String) -> Array:
 			stats_list.append("%s: %s" % [String(k).capitalize(), meta[k]])
 
 		var pantheon_name: String = String(entry.get("pantheon", "geral")).capitalize()
-		var p_icon := "🏛️"
+		var p_icon := ""
 		match entry.get("pantheon", ""):
-			"greek": p_icon = "⚡"
-			"egyptian": p_icon = "☀️"
-			"norse": p_icon = "🐺"
-			"atlantean": p_icon = "🌊"
-			"chinese": p_icon = "🐉"
+			"greek": p_icon = ""
+			"egyptian": p_icon = ""
+			"norse": p_icon = ""
+			"atlantean": p_icon = ""
+			"chinese": p_icon = ""
 
 		var item: Dictionary = {
 			"id": entry.get("id", ""),
@@ -1695,7 +1695,7 @@ func _get_compendium_items_for_tab(tab_id: String) -> Array:
 
 # ── Submenu 5: Configurações & Gráficos ──────────────────────────────────────
 func _build_settings_modal() -> void:
-	_settings_modal = _create_base_modal("⚙️ CONFIGURAÇÕES & PERFORMANCE MOBILE", 800, 620)
+	_settings_modal = _create_base_modal("CONFIGURAÇÕES & PERFORMANCE MOBILE", 800, 620)
 	var content: VBoxContainer = _settings_modal.get_node("VBox/Content") as VBoxContainer
 
 	# Áudio - Sliders Independentes
@@ -1797,25 +1797,25 @@ func _build_settings_modal() -> void:
 	preset_row.add_theme_constant_override("separation", 10)
 	content.add_child(preset_row)
 
-	var p_eco := _make_action_button("🔋 Econômico", false, 170, 40)
+	var p_eco := _make_action_button("Econômico", false, 170, 40)
 	p_eco.pressed.connect(func() -> void:
 		OlympusGfxManager.set_preset(OlympusGfxManager.QualityTier.BATTERY_SAVER)
 	)
 	preset_row.add_child(p_eco)
 
-	var p_bal := _make_action_button("⚖️ Equilibrado", true, 170, 40)
+	var p_bal := _make_action_button("Equilibrado", true, 170, 40)
 	p_bal.pressed.connect(func() -> void:
 		OlympusGfxManager.set_preset(OlympusGfxManager.QualityTier.BALANCED)
 	)
 	preset_row.add_child(p_bal)
 
-	var p_high := _make_action_button("🏛️ Olímpico", false, 170, 40)
+	var p_high := _make_action_button("Olímpico", false, 170, 40)
 	p_high.pressed.connect(func() -> void:
 		OlympusGfxManager.set_preset(OlympusGfxManager.QualityTier.OLYMPUS_HIGH)
 	)
 	preset_row.add_child(p_high)
 
-	var p_ultra := _make_action_button("⚡ Divino Ultra", false, 170, 40)
+	var p_ultra := _make_action_button("Divino Ultra", false, 170, 40)
 	p_ultra.pressed.connect(func() -> void:
 		OlympusGfxManager.set_preset(OlympusGfxManager.QualityTier.DIVINE_ULTRA)
 	)
@@ -1855,7 +1855,7 @@ func _build_settings_modal() -> void:
 	var curr_loc: String = OlympusLocalizationManager.instance.get_current_locale() if OlympusLocalizationManager.instance != null else "pt_BR"
 	for loc_info: Dictionary in OlympusLocalizationManager.SUPPORTED_LOCALES:
 		var code: String = String(loc_info.get("code", "pt_BR"))
-		var flag: String = String(loc_info.get("flag", "🌐"))
+		var flag: String = String(loc_info.get("flag", ""))
 		var name_str: String = String(loc_info.get("name", code))
 		var is_selected: bool = (code == curr_loc)
 		var btn := _make_action_button("%s %s" % [flag, name_str], is_selected, 130, 36)
@@ -1887,7 +1887,7 @@ func _set_resolution_scale(scale_val: float) -> void:
 
 # ── Submenu 6: Diálogo de Saída do Jogo ─────────────────────────────────────
 func _build_quit_dialog() -> void:
-	_quit_modal = _create_base_modal("🚪 SAIR DO JOGO", 520, 240)
+	_quit_modal = _create_base_modal("SAIR DO JOGO", 520, 240)
 	var content: VBoxContainer = _quit_modal.get_node("VBox/Content") as VBoxContainer
 
 	var msg_lbl := Label.new()
@@ -2012,22 +2012,22 @@ func _refresh_rewards_badge() -> void:
 			int(prof.get("level", 1)),
 		]
 	if _ambrosia_pill_lbl != null and is_instance_valid(_ambrosia_pill_lbl):
-		_ambrosia_pill_lbl.text = "🍯 %d Ambrósia  |  ELO %d  |  %d dia(s)" % [
+		_ambrosia_pill_lbl.text = " %d Ambrósia  |  ELO %d  |  %d dia(s)" % [
 			int(prof.get("ambrosia", 0)),
 			int(prof.get("elo", 1000)),
 			int(prof.get("daily_streak", 0)),
 		]
 	if _top_rewards_btn != null and is_instance_valid(_top_rewards_btn):
-		_top_rewards_btn.text = "🏆 FAVOR DO OLIMPO (%d)" % pending if pending > 0 else "🏆 FAVOR DO OLIMPO"
+		_top_rewards_btn.text = "FAVOR DO OLIMPO (%d)" % pending if pending > 0 else "FAVOR DO OLIMPO"
 	if _rewards_btn != null and is_instance_valid(_rewards_btn):
-		_rewards_btn.text = "🏆 RECOMPENSAS (%d)" % pending if pending > 0 else "🏆 RECOMPENSAS"
+		_rewards_btn.text = "RECOMPENSAS (%d)" % pending if pending > 0 else "RECOMPENSAS"
 	if _oracle_card_lbl != null and is_instance_valid(_oracle_card_lbl):
-		var trib_line: String = "🌅 Tributo do Dia %d PRONTO para resgatar!" % OlympusProfileManager.get_next_tribute_day() if OlympusProfileManager.can_claim_daily_tribute() else "✅ Tributo de hoje já resgatado (Sequência: %d)." % int(prof.get("daily_streak", 0))
+		var trib_line: String = "Tributo do Dia %d PRONTO para resgatar!" % OlympusProfileManager.get_next_tribute_day() if OlympusProfileManager.can_claim_daily_tribute() else "Tributo de hoje já resgatado (Sequência: %d)." % int(prof.get("daily_streak", 0))
 		var q_done: int = 0
 		for q in OlympusProfileManager.daily_quests:
 			if q is Dictionary and int(q.get("progress", 0)) >= int(q.get("target", 1)):
 				q_done += 1
-		_oracle_card_lbl.text = "%s\n📜 Oráculos Diários: %d/%d prontos.\n🏆 Recompensas pendentes: %d" % [
+		_oracle_card_lbl.text = "%s\n Oráculos Diários: %d/%d prontos.\n Recompensas pendentes: %d" % [
 			trib_line, q_done, OlympusProfileManager.daily_quests.size(), pending
 		]
 
@@ -2047,8 +2047,7 @@ func _open_training_arena() -> void:
 
 
 func _launch_skirmish() -> void:
-		var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""
-		GameState.start_new_match(
+		var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""GameState.start_new_match(
 			_selected_pantheon,
 			_selected_biome,
 			_selected_difficulty,
@@ -2077,8 +2076,7 @@ func _launch_campaign() -> void:
 func _host_lan_match() -> void:
 	if MultiplayerManager != null:
 		var p_name: String = _mp_player_name_edit.text.strip_edges()
-		if p_name.is_empty(): p_name = "Comandante Olimpo"
-		MultiplayerManager.local_player_info["name"] = p_name
+		if p_name.is_empty(): p_name = "Comandante Olimpo"MultiplayerManager.local_player_info["name"] = p_name
 		MultiplayerManager.local_player_info["pantheon"] = _selected_pantheon
 		var ok: bool = MultiplayerManager.host_game()
 		if ok:
@@ -2091,8 +2089,7 @@ func _host_lan_match() -> void:
 
 func _scan_lan_matches() -> void:
 	if MultiplayerManager != null:
-		_mp_status_lbl.text = "Buscando salas locais via broadcast UDP (porta 7778)..."
-		MultiplayerManager.start_lan_discovery()
+		_mp_status_lbl.text = "Buscando salas locais via broadcast UDP (porta 7778)..."MultiplayerManager.start_lan_discovery()
 
 
 func _on_lan_server_found(server_info: Dictionary) -> void:
@@ -2179,7 +2176,7 @@ func _create_base_modal(title_text: String, w: float, h: float) -> PanelContaine
 	top.add_child(title_lbl)
 
 	var close_btn := Button.new()
-	close_btn.text = "✖"
+	close_btn.text = ""
 	close_btn.custom_minimum_size = Vector2(36, 30)
 	close_btn.add_theme_font_size_override("font_size", 12)
 	close_btn.add_theme_color_override("font_color", Color("#ef4444"))
