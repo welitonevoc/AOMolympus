@@ -274,9 +274,9 @@ const DEBUG_HUD_SLOTS: bool = false
 
 const HUD_SLOTS: Dictionary = {
 	"resources": Rect2(0.0000, 0.0000, 0.0000, 0.0000),
-	"commands":  Rect2(0.0000, 0.0000, 0.3650, 1.0000),
-	"portrait":  Rect2(0.3850, 0.0400, 0.1150, 0.9200),
-	"info":      Rect2(0.5050, 0.0400, 0.2450, 0.9200),
+	"commands":  Rect2(0.0000, 0.0000, 0.4400, 1.0000),
+	"portrait":  Rect2(0.4550, 0.0800, 0.1000, 0.8600),
+	"info":      Rect2(0.5620, 0.0800, 0.2150, 0.8600),
 	"minimap":   Rect2(0.7650, 0.0800, 0.2200, 0.8400),
 	"enemies":   Rect2(0.3477, 0.0238, 0.2910, 0.1190),
 }
@@ -623,15 +623,17 @@ func _build_imperial_resource_tablet() -> void:
 	top_vbox.alignment = BoxContainer.ALIGNMENT_CENTER
 	add_child(top_vbox)
 
-	# 1. BARRA HORIZONTAL FLUTUANTE DE RECURSOS (Topo Esquerdo — estilo AoE IV / AoM Retold)
+	# 1. BARRA HORIZONTAL FLUTUANTE DE RECURSOS (Topo Direito)
 	var res_panel := PanelContainer.new()
 	res_panel.name = "FloatingResourcesBar"
-	res_panel.anchor_left = 0.0
-	res_panel.anchor_right = 0.0
+	res_panel.anchor_left = 1.0
+	res_panel.anchor_right = 1.0
 	res_panel.anchor_top = 0.0
 	res_panel.anchor_bottom = 0.0
-	res_panel.offset_left = 14.0
-	res_panel.offset_top = 66.0
+	res_panel.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	res_panel.offset_left = -360.0
+	res_panel.offset_right = -14.0
+	res_panel.offset_top = 16.0
 	var res_sb := StyleBoxFlat.new()
 	res_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
 	res_sb.border_color = Color(0.83, 0.69, 0.25, 0.90)
