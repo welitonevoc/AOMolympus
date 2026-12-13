@@ -1,5 +1,7 @@
 extends Node
 
+signal tech_researched(dbid: int, tech_name: String)
+
 var loader: TechTreeLoader
 
 func _ready() -> void:
@@ -15,7 +17,16 @@ func _ready() -> void:
 		loader._is_loaded = true
 
 func research_tech(dbid: int, player_culture: int, player_god: int, current_age: int, game_state_ref: Object = null) -> bool:
-	return loader.research_tech(dbid, player_culture, player_god, current_age, game_state_ref)
+	var ok: bool = loader.research_tech(dbid, player_culture, player_god, current_age, game_state_ref)
+	if ok:
+		var t: TechTreeResource = loader.get_tech(dbid)
+		var t_name: String = String(t.name) if t != null else str(dbid)
+		tech_researched.emit(dbid, t_name)
+	return ok
+
+
+func get_age_tech_count(culture_id: int, age: int) -> int:
+	return loader.get_techs_by_culture_and_age(culture_id, age).size()
 
 func get_tech(dbid: int) -> TechTreeResource:
 	return loader.get_tech(dbid)

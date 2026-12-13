@@ -9,6 +9,7 @@ var _cooldowns_player: Dictionary = {}
 var _cooldowns_enemy: Dictionary = {}
 var _cast_counts_player: Dictionary = {}
 var _cast_counts_enemy: Dictionary = {}
+var _exclusion_zones: Array[Dictionary] = []
 
 
 func bind(p_world: Node3D) -> void:
@@ -24,6 +25,27 @@ func _on_match_started(_p: String, _e: String) -> void:
 	_cooldowns_enemy.clear()
 	_cast_counts_player.clear()
 	_cast_counts_enemy.clear()
+	_exclusion_zones.clear()
+
+
+func register_exclusion_zone(center: Vector3, radius: float, owner_faction: String, source_id: String = "monument") -> void:
+	_exclusion_zones.append({
+		"center": center,
+		"radius": maxf(4.0, radius),
+		"owner_faction": owner_faction,
+		"source_id": source_id,
+	})
+
+
+func is_blocked_by_exclusion(world_pos: Vector3, caster_faction: String) -> bool:
+	for zone in _exclusion_zones:
+		if String(zone.get("owner_faction", "")) == caster_faction:
+			continue
+		var center: Vector3 = zone.get("center", Vector3.ZERO)
+		var radius: float = float(zone.get("radius", 12.0))
+		if Vector2(world_pos.x - center.x, world_pos.z - center.z).length() <= radius:
+			return true
+	return false
 
 
 func _process(delta: float) -> void:
@@ -106,6 +128,11 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 		return false
 	if get_cooldown_remaining(power_id, caster_faction) > 0.0:
 		return false
+	if bool(spec.get("targeted", true)) and is_blocked_by_exclusion(world_pos, caster_faction):
+		if is_player:
+			GameState.notify("Área protegida contra Poderes Divinos inimigos!", true)
+			GameState.cancel_power_target_mode()
+		return false
 
 	if is_player:
 		var effective_cost: float = get_effective_favor_cost(power_id, "player")
@@ -118,6 +145,7 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 		_cast_counts_player[power_id] = _cast_counts_player.get(power_id, 0) + 1
 	else:
 		_cooldowns_enemy[power_id] = float(spec["cooldown"])
+		_cast_counts_enemy[power_id] = int(_cast_counts_enemy.get(power_id, 0)) + 1
 		_cast_counts_enemy[power_id] = _cast_counts_enemy.get(power_id, 0) + 1
 
 	var effect: String = String(spec["effect"])
