@@ -218,6 +218,10 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 			selected_villagers = _get_selected_villagers()
 			# Ergonomia Mobile: se aldeões estiverem selecionados e o toque estiver próximo de um recurso, colhe o recurso!
 			if selected_villagers.size() > 0:
+				var nearby_settlement: Node3D = _find_neutral_settlement_near(ground_pos, 7.5)
+				if nearby_settlement != null:
+					_try_build_tc_on_settlement(nearby_settlement, selected_villagers)
+					return
 				var nearby_res: ResourceNode = _find_resource_near(ground_pos, 5.0)
 				if nearby_res != null:
 					nearby_res.flash_target()
@@ -504,6 +508,10 @@ func _update_build_ghost(screen_pos: Vector2) -> void:
 		return
 	# Usa a altura real do relevo (plateaus elevados na Acropolis, etc.)
 	var snapped := Vector3(snappedf(ground_pos.x, 1.0), ground_pos.y, snappedf(ground_pos.z, 1.0))
+	if GameState.pending_build_kind == "town_center":
+		var snap_s: Node3D = _find_neutral_settlement_near(snapped, 14.0)
+		if snap_s != null:
+			snapped = snap_s.global_position
 	_build_ghost.global_position = snapped
 	var valid: bool = _can_place_at(Vector3(snapped.x, snapped.y, snapped.z), GameState.pending_build_kind)
 	_build_ghost.material_override = _ghost_valid_mat if valid else _ghost_invalid_mat
@@ -515,8 +523,16 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 	if not (ground_pos is Vector3):
 		return
 	var pos := Vector3(snappedf(ground_pos.x, 1.0), ground_pos.y, snappedf(ground_pos.z, 1.0))
+	var claimed_settlement: Node3D = null
+	if kind == "town_center":
+		claimed_settlement = _find_neutral_settlement_near(pos, 14.0)
+		if claimed_settlement != null:
+			pos = claimed_settlement.global_position
 	if not _can_place_at(pos, kind):
-		GameState.notify("Local obstruido ou fora do terreno jogavel.", true)
+		if kind == "town_center":
+			GameState.notify("Centro Urbano deve ser fundado sobre um Assentamento Neutro livre.", true)
+		else:
+			GameState.notify("Local obstruido ou fora do terreno jogavel.", true)
 		return
 	if BUILDING_LIMITS.has(kind):
 		var max_lim: int = int(BUILDING_LIMITS[kind])
@@ -534,6 +550,8 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		return
 	if world != null and world.has_method("spawn_building"):
 		var building: BuildingActor = world.spawn_building(kind, pos, false, "player", GameState.active_pantheon)
+		if claimed_settlement != null and is_instance_valid(claimed_settlement):
+			claimed_settlement.queue_free()
 		var builders := _get_selected_villagers()
 		if builders.is_empty():
 			var idle := _find_any_villager()
@@ -547,10 +565,49 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 	CursorManager.reset_cursor()
 
 
+func _find_neutral_settlement_near(pos: Vector3, max_radius: float) -> Node3D:
+	var best: Node3D = null
+	var best_d: float = max_radius
+	for node in get_tree().get_nodes_in_group("neutral_settlements"):
+		if not is_instance_valid(node) or not (node is Node3D):
+			continue
+		var s_node: Node3D = node as Node3D
+		var d: float = Vector2(s_node.global_position.x - pos.x, s_node.global_position.z - pos.z).length()
+		if d < best_d:
+			var occupied: bool = false
+			for b in get_tree().get_nodes_in_group("buildings"):
+				if b is BuildingActor and (b as BuildingActor).building_kind == "town_center":
+					if (b as BuildingActor).global_position.distance_to(s_node.global_position) < 10.0:
+						occupied = true
+						break
+			if not occupied:
+				best_d = d
+				best = s_node
+	return best
+
+
+func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array[UnitActor]) -> void:
+	var spec: Dictionary = PantheonCatalog.get_building_spec("town_center")
+	if not GameState.spend_resources(spec["cost"]):
+		return
+	if world != null and world.has_method("spawn_building"):
+		var pos: Vector3 = settlement.global_position
+		var building: BuildingActor = world.spawn_building("town_center", pos, false, "player", GameState.active_pantheon)
+		settlement.queue_free()
+		for v in villagers:
+			v.command_build(building)
+		_spawn_ring_marker(pos, Color("#3b82f6"), Color("#93c5fd"), CursorManager.CursorType.BUILD)
+		AudioDirector.play_sfx_3d("voice_order", pos, GameState.active_pantheon)
+		GameState.notify("Aldeoes fundando novo Centro Urbano no Assentamento!", false)
+
+
 func _can_place_at(pos: Vector3, kind: String) -> bool:
 	var half_limit: float = GameState.get_active_arena_size() * 0.46
 	if absf(pos.x) > half_limit or absf(pos.z) > half_limit:
 		return false
+	if kind == "town_center" and not get_tree().get_nodes_in_group("neutral_settlements").is_empty():
+		if _find_neutral_settlement_near(pos, 8.0) == null:
+			return false
 	var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
 	var fp_new: float = float(spec.get("footprint", 2.2))
 	var preset: Dictionary = OlympusRandomMapPresets.get_preset(GameState.active_random_map_preset)

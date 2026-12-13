@@ -312,11 +312,16 @@ void fragment() {
 		for i in range(2):
 			resources.append({"kind": "food", "pos": mgpos + Vector3(float(i) * 2.2, 0.0, 0.0), "amount": 100.0, "variant": "goat"})
 
+	var settlements: Array[Vector3] = BiomeMapGenerator._build_neutral_settlements(
+		terrain_root, arena_size, biome.get("rock_color", Color(0.55, 0.52, 0.44)), p1_base, p2_base
+	)
+
 	return {
 		"arena_size": arena_size,
 		"player_base": p1_base,
 		"enemy_base": p2_base,
 		"resources": resources,
+		"settlements": settlements,
 		"preset": OlympusRandomMapPresets.get_preset("acropolis"),
 	}
 
@@ -631,6 +636,10 @@ static func _build_tundra(terrain_root: Node3D, arena_size: float, map_seed: int
 	# Trigger "Snow_A": Render Snow 10% (repete a cada 60s no original -> neve contínua leve)
 	_add_light_snow(terrain_root, arena_size)
 
+	var settlements: Array[Vector3] = BiomeMapGenerator._build_neutral_settlements(
+		terrain_root, arena_size, Color(0.65, 0.68, 0.72), p1_base, p2_base
+	)
+
 	var preset: Dictionary = OlympusRandomMapPresets.get_preset("tundra").duplicate()
 	preset["relic_count"] = n_players  # rmPlaceObjectDefPerPlayer(relicID)
 	return {
@@ -638,6 +647,7 @@ static func _build_tundra(terrain_root: Node3D, arena_size: float, map_seed: int
 		"player_base": p1_base,
 		"enemy_base": p2_base,
 		"resources": resources,
+		"settlements": settlements,
 		"preset": preset,
 	}
 

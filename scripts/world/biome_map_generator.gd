@@ -691,19 +691,32 @@ static func _build_neutral_settlements(
 	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
 	var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene if ResourceLoader.exists(glb_path) else null
 
-	# Dinâmica oficial de expansão do AoM:
-	# 2 Assentamentos naturais de expansão (próximos de cada jogador) + 2 disputados nos flancos neutros
+	# Dinâmica oficial de expansão do AoM (rm2/*.xs):
+	# Em 1v1: 2 TCs iniciais + 4 Assentamentos Neutros (2 naturais de expansão + 2 disputados nos flancos) = 6 no mapa
 	var planned_positions: Array[Vector3] = [
 		player_base + Vector3(ext * 0.45, 0.0, -ext * 0.15),
 		enemy_base + Vector3(-ext * 0.45, 0.0, ext * 0.15),
 		Vector3(-ext * 0.70, 0.0, -ext * 0.35),
 		Vector3(ext * 0.70, 0.0, ext * 0.35),
 	]
+	var max_coord: float = arena_size * 0.42
 
 	for idx in range(planned_positions.size()):
 		var spos: Vector3 = planned_positions[idx]
-		# Ajusta para a altura do terreno se disponível
+		spos.x = clampf(spos.x, -max_coord, max_coord)
+		spos.z = clampf(spos.z, -max_coord, max_coord)
 		spos.y = get_height(spos.x, spos.z)
+		# Se caiu na agua (rio/lago/oasis), desloca em espiral ate achar terra firme
+		if spos.y < -0.15:
+			for step_i in range(1, 13):
+				var ang: float = float(step_i) * 0.95
+				var rad: float = 5.0 * float(step_i)
+				var cx: float = clampf(spos.x + cos(ang) * rad, -max_coord, max_coord)
+				var cz: float = clampf(spos.z + sin(ang) * rad, -max_coord, max_coord)
+				var ch: float = get_height(cx, cz)
+				if ch >= -0.10:
+					spos = Vector3(cx, ch, cz)
+					break
 		result_positions.append(spos)
 
 		if ps != null:
@@ -711,6 +724,7 @@ static func _build_neutral_settlements(
 			if inst != null:
 				inst.name = "NeutralSettlement_%d" % idx
 				inst.position = spos
+				inst.add_to_group("neutral_settlements")
 				root.add_child(inst)
 				continue
 
@@ -725,6 +739,7 @@ static func _build_neutral_settlements(
 		mi.mesh = ring
 		mi.material_override = mat
 		mi.position = spos + Vector3(0.0, 0.03, 0.0)
+		mi.add_to_group("neutral_settlements")
 		root.add_child(mi)
 
 	return result_positions
