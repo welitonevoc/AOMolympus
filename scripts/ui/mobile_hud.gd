@@ -124,6 +124,7 @@ var _hud_refresh_accum: float = 0.0
 
 
 func _ready() -> void:
+	theme = AomUiThemeLoader.build_olympus_theme()
 	layer = 10
 	_world = get_node_or_null("../BattleWorld") as Node3D
 	_camera_rig = get_node_or_null("../TouchRTSCamera") as Node3D
@@ -237,13 +238,14 @@ func _build_classic_hud_frame() -> void:
 	if tex == null:
 		return
 
-	# 1. Faixa Superior (moldura dourada + 4 slots de poderes divinos)
+	# 1. Faixa Superior (moldura dourada/obsidiana padrão Olympus)
+	var olympus_top_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("hud_top")
 	var top_atlas := AtlasTexture.new()
 	top_atlas.atlas = tex
 	top_atlas.region = Rect2(0.0, 0.0, 1024.0, 64.0)
 	_classic_hud_top_frame = TextureRect.new()
 	_classic_hud_top_frame.name = "ClassicGreekTopFrame"
-	_classic_hud_top_frame.texture = top_atlas
+	_classic_hud_top_frame.texture = olympus_top_tex if olympus_top_tex != null else top_atlas
 	_classic_hud_top_frame.anchor_left = 0.0
 	_classic_hud_top_frame.anchor_right = 1.0
 	_classic_hud_top_frame.anchor_top = 0.0
@@ -257,13 +259,14 @@ func _build_classic_hud_frame() -> void:
 	_classic_hud_top_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_classic_hud_top_frame)
 
-	# 2. Faixa Inferior (recursos | comandos | colunas+retrato central | minimapa)
+	# 2. Faixa Inferior (dock de comando obsidiana/ouro padrão Olympus)
+	var olympus_bot_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("hud_bottom")
 	var bot_atlas := AtlasTexture.new()
 	bot_atlas.atlas = tex
 	bot_atlas.region = Rect2(0.0, 216.0, 1024.0, 168.0)
 	_classic_hud_frame = TextureRect.new()
 	_classic_hud_frame.name = "ClassicGreekBottomFrame"
-	_classic_hud_frame.texture = bot_atlas
+	_classic_hud_frame.texture = olympus_bot_tex if olympus_bot_tex != null else bot_atlas
 	_classic_hud_frame.anchor_left = 0.0
 	_classic_hud_frame.anchor_right = 1.0
 	_classic_hud_frame.anchor_top = 0.75

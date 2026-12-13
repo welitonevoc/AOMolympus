@@ -15,6 +15,9 @@ const OLYMPUS_MENU_ART: Dictionary = {
 	"panel_frame": "res://assets/ui/menus/ui_panel_frame_olympus.jpg",
 	"btn_primary": "res://assets/ui/menus/ui_button_primary_olympus.jpg",
 	"btn_secondary": "res://assets/ui/menus/ui_button_secondary_olympus.jpg",
+	"hud_bottom": "res://assets/ui/menus/hud_bar_bottom_olympus.jpg",
+	"hud_top": "res://assets/ui/menus/hud_topbar_olympus.jpg",
+	"hud_portrait": "res://assets/ui/menus/hud_portrait_frame_olympus.jpg",
 }
 
 const OLYMPUS_FONT_PATH: String = "res://assets/fonts/olympus_ancient.ttf"
