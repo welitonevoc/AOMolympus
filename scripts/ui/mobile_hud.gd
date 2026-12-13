@@ -2594,6 +2594,54 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(cn_btn)
+		elif first.building_kind == "temple":
+			if not bool(GameState.get_meta("temple_myth_devotion_done", false)):
+				var md_lck: bool = GameState.current_age < 2
+				var md_cost: Dictionary = {"gold": 100, "favor": 15}
+				var md_btn := _make_action_button("Fervor Mitologico\n[Era 2]" if md_lck else "Fervor Mitologico\n(%s)" % PantheonCatalog.format_cost(md_cost), false, 174.0, 52.0)
+				md_btn.disabled = md_lck
+				md_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(md_cost):
+						GameState.set_meta("temple_myth_devotion_done", true)
+						for u in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(u) and u is UnitActor and String((u as UnitActor).role) == "myth":
+								var ua: UnitActor = u as UnitActor
+								ua.max_hp = int(round(float(ua.max_hp) * 1.20))
+								ua.current_hp = mini(ua.max_hp, int(round(float(ua.current_hp) * 1.20)))
+								ua.base_attack *= 1.20
+								ua.attack_hack *= 1.20
+								ua.attack_crush *= 1.20
+						GameState.notify("Fervor Mitologico pesquisado! (+20%% HP/Ataque Mitico)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(md_btn)
+			if not bool(GameState.get_meta("temple_secrets_titans_done", false)):
+				var st_lck: bool = GameState.current_age < 4
+				var st_cost: Dictionary = {"food": 800, "wood": 800, "gold": 800, "favor": 50}
+				var st_btn := _make_action_button("Segredos Titas\n[Era 4]" if st_lck else "Segredos Titas\n(%s)" % PantheonCatalog.format_cost(st_cost), false, 174.0, 52.0)
+				st_btn.disabled = st_lck
+				st_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(st_cost):
+						GameState.set_meta("temple_secrets_titans_done", true)
+						GameState.notify("Segredos dos Titas pesquisado! Portao do Tita liberado!", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(st_btn)
+			if not bool(GameState.get_meta("temple_omniscience_done", false)):
+				var om_lck: bool = GameState.current_age < 4
+				var om_cost: Dictionary = {"gold": 500, "favor": 50}
+				var om_btn := _make_action_button("Onisciencia\n[Era 4]" if om_lck else "Onisciencia\n(%s)" % PantheonCatalog.format_cost(om_cost), false, 174.0, 52.0)
+				om_btn.disabled = om_lck
+				om_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(om_cost):
+						GameState.set_meta("temple_omniscience_done", true)
+						for n in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(n) and "vision_radius" in n:
+								n.vision_radius += 8.0
+						GameState.notify("Onisciencia pesquisada! (+8m visao global)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(om_btn)
 		elif first.building_kind == "fortress":
 			if not bool(GameState.get_meta("siege_engineers_done", false)):
 				var se_locked: bool = GameState.current_age < 3
