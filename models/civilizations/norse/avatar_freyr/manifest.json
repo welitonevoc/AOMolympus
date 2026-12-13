@@ -11,9 +11,7 @@
   "vertices": 217,
   "faces": 193,
   "materials": 4,
-  "textures": [
-    "thor.png"
-  ],
+  "textures": [],
   "has_icon": false,
   "sockets": {
     "LEFTHAND_Socket": [

@@ -2885,7 +2885,7 @@ func _on_codex_quick_inspect_pressed() -> void:
 	elif "building_kind" in ent:
 		key = String(ent.building_kind)
 	else:
-		key = ent.name.to_lower()
+		key = String(ent.name).to_lower()
 
 	_open_codex_quick_inspect(key)
 

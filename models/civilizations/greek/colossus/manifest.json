@@ -27,7 +27,6 @@
     "righthand": "accessories/colossus_sword.glb"
   },
   "textures": [
-    "special_g_colossus_map.png",
-    "special_g_colossus_sword.png"
+    "special_g_colossus_map.png"
   ]
 }
