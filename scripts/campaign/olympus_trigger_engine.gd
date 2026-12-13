@@ -36,8 +36,8 @@ func reset_engine() -> void:
 	_check_accumulator = 0.0
 
 
-## Registra um novo gatilho programaticamente
-func register_trigger(t_name: String, conditions: Array[Dictionary], effects: Array[Dictionary], is_looping: bool = false, starts_active: bool = true) -> TriggerDefinition:
+## Registra um novo gatilho programaticamente (suporta run_immediately como no AoM original)
+func register_trigger(t_name: String, conditions: Array[Dictionary], effects: Array[Dictionary], is_looping: bool = false, starts_active: bool = true, run_immediately: bool = false) -> TriggerDefinition:
 	var trig := TriggerDefinition.new()
 	trig.name = t_name
 	trig.conditions = conditions
@@ -53,7 +53,19 @@ func register_trigger(t_name: String, conditions: Array[Dictionary], effects: Ar
 
 	_triggers.append(trig)
 	_named_triggers[t_name] = trig
+	if run_immediately and starts_active and _check_conditions(trig):
+		_execute_trigger(trig)
 	return trig
+
+
+func has_trigger(t_name: String) -> bool:
+	return _named_triggers.has(t_name)
+
+
+func get_trigger_fire_count(t_name: String) -> int:
+	if _named_triggers.has(t_name):
+		return (_named_triggers[t_name] as TriggerDefinition).fire_count
+	return 0
 
 
 ## Ativa ou desativa um gatilho por nome

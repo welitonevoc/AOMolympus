@@ -54,3 +54,23 @@ static func _set_node_shadows(node: Node, shadow_mode: GeometryInstance3D.Shadow
 		node.cast_shadow = shadow_mode
 	for child in node.get_children():
 		_set_node_shadows(child, shadow_mode)
+
+
+## Pausa ou reduz custo de skinning/AnimationPlayer em entidades distantes ou na Névoa de Guerra
+static func apply_animation_culling(anim_player: AnimationPlayer, level: LODLevel) -> void:
+	if anim_player == null or not is_instance_valid(anim_player):
+		return
+	match level:
+		LODLevel.HIGH, LODLevel.MEDIUM:
+			anim_player.active = true
+		LODLevel.LOW, LODLevel.CULLED:
+			anim_player.active = false
+
+
+## Escala adaptativa das distâncias de LOD para proteger a meta mobile (30 FPS estáveis)
+static func get_recommended_budget_scale(current_fps: float) -> float:
+	if current_fps < 25.0:
+		return 0.65
+	if current_fps < 30.0:
+		return 0.85
+	return 1.0
