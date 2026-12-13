@@ -150,15 +150,19 @@ func _build_background_backdrop() -> void:
 	# Fundo base de obsidiana profunda
 	var bg_base := ColorRect.new()
 	bg_base.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_base.color = Color(0.02, 0.03, 0.06, 1.0)
 	add_child(bg_base)
 
-	# Arte Heroica Ilustrada: Cidadela do Monte Olimpo em Alta Resolução
+	# Arte Heroica Ilustrada: Cidadela do Monte Olimpo em Alta Resolução (Padrão Olympus)
 	var hero_rect := TextureRect.new()
 	hero_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hero_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hero_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	var hero_tex: Texture2D = _load_ui_texture("res://assets/ui/backgrounds/olympus_citadel_hero.jpg")
+	hero_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var hero_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("title")
+	if hero_tex == null:
+		hero_tex = _load_ui_texture("res://assets/ui/backgrounds/olympus_citadel_hero.jpg")
 	if hero_tex == null:
 		hero_tex = _load_ui_texture("res://assets/ui/backgrounds/olympus_loading_screen.png")
 	if hero_tex != null:
