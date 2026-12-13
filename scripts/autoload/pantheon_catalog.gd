@@ -843,6 +843,47 @@ const UNITS: Dictionary = {
 		"ranged": true,
 		"projectile": "bolt",
 	},
+	"fishing_ship": {
+		"kind": "fishing_ship",
+		"role": "worker",
+		"min_age": 1,
+		"cost": {"wood": 50},
+		"train_time": 6.0,
+		"pop": 1,
+		"hp": 110,
+		"attack": 0.0,
+		"armor": 0.15,
+		"hack_armor": 0.10,
+		"pierce_armor": 0.25,
+		"crush_armor": 0.99,
+		"range": 1.5,
+		"vision_radius": 13.0,
+		"cooldown": 1.5,
+		"speed": 4.8,
+		"ranged": false,
+		"projectile": "",
+	},
+	"trireme": {
+		"kind": "trireme",
+		"role": "archer",
+		"min_age": 2,
+		"cost": {"wood": 100, "gold": 50},
+		"train_time": 8.0,
+		"pop": 2,
+		"hp": 280,
+		"attack": 18.0,
+		"attack_pierce": 18.0,
+		"armor": 0.30,
+		"hack_armor": 0.20,
+		"pierce_armor": 0.45,
+		"crush_armor": 0.35,
+		"range": 11.0,
+		"vision_radius": 16.0,
+		"cooldown": 1.4,
+		"speed": 5.5,
+		"ranged": true,
+		"projectile": "arrow",
+	},
 	"myrmidon": {
 		"kind": "myrmidon",
 		"role": "infantry",
@@ -997,6 +1038,8 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"prodromos": "Prodromo",
 		"hetairoi": "Hetairoi",
 		"helepolis": "Helepolis",
+		"fishing_ship": "Barco de Pesca",
+		"trireme": "Trirreme",
 		"hero": "Heroi Grego",
 		"myth": "Minotauro",
 		"siege": "Helepolis",
@@ -2889,6 +2932,8 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 			return ["myth"]
 		"fortress":
 			return ["hero", "siege", "myrmidon", "hetairoi", "helepolis"]
+		"dock":
+			return ["fishing_ship", "trireme"]
 		_:
 			return []
 

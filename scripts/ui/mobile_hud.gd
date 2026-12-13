@@ -2509,6 +2509,50 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(a_btn)
+			var s_tier: int = int(GameState.get_meta("armory_shields_tier", 0))
+			if s_tier < 3:
+				var s_req: int = metal_ages[s_tier]
+				var s_locked: bool = GameState.current_age < s_req
+				var s_cost: Dictionary = metal_costs[s_tier]
+				var s_txt: String = "Escudos %s\n[Era %d]" % [metal_names[s_tier], s_req] if s_locked else "Escudos %s\n(%s)" % [metal_names[s_tier], PantheonCatalog.format_cost(s_cost)]
+				var s_btn := _make_action_button(s_txt, false, 174.0, 52.0)
+				s_btn.disabled = s_locked
+				s_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(s_cost):
+						GameState.set_meta("armory_shields_tier", s_tier + 1)
+						for u in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(u) and u is UnitActor and String((u as UnitActor).role) in ["infantry", "archer", "cavalry"]:
+								var ua: UnitActor = u as UnitActor
+								ua.pierce_armor = minf(0.90, ua.pierce_armor + 0.10)
+						GameState.notify("Escudos de %s pesquisados! (+10%% Armadura Pierce)" % metal_names[s_tier], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(s_btn)
+		elif first.building_kind == "dock":
+			if not bool(GameState.get_meta("dock_purse_seine_done", false)):
+				var ps_lck: bool = GameState.current_age < 2
+				var ps_cost: Dictionary = {"food": 100, "gold": 100}
+				var ps_btn := _make_action_button("Redes de Pesca\n[Era 2]" if ps_lck else "Redes de Pesca\n(%s)" % PantheonCatalog.format_cost(ps_cost), false, 174.0, 52.0)
+				ps_btn.disabled = ps_lck
+				ps_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(ps_cost):
+						GameState.set_meta("dock_purse_seine_done", true)
+						GameState.notify("Redes de Pesca pesquisadas! (+25%% coleta naval)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(ps_btn)
+			if not bool(GameState.get_meta("dock_reinforced_hull_done", false)):
+				var rh_lck: bool = GameState.current_age < 3
+				var rh_cost: Dictionary = {"wood": 150, "gold": 150}
+				var rh_btn := _make_action_button("Casco Reforcado\n[Era 3]" if rh_lck else "Casco Reforcado\n(%s)" % PantheonCatalog.format_cost(rh_cost), false, 174.0, 52.0)
+				rh_btn.disabled = rh_lck
+				rh_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(rh_cost):
+						GameState.set_meta("dock_reinforced_hull_done", true)
+						GameState.notify("Casco Reforcado pesquisado! (+20%% HP naval)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(rh_btn)
 		elif first.building_kind == "fortress":
 			if not bool(GameState.get_meta("siege_engineers_done", false)):
 				var se_locked: bool = GameState.current_age < 3
