@@ -800,6 +800,49 @@ const UNITS: Dictionary = {
 		"ranged": false,
 		"projectile": "",
 	},
+	"hetairoi": {
+		"kind": "hetairoi",
+		"role": "cavalry",
+		"min_age": 3,
+		"cost": {"food": 70, "gold": 70},
+		"train_time": 8.0,
+		"pop": 3,
+		"hp": 155,
+		"attack": 16.0,
+		"attack_hack": 16.0,
+		"armor": 0.35,
+		"hack_armor": 0.35,
+		"pierce_armor": 0.25,
+		"crush_armor": 0.99,
+		"range": 2.1,
+		"vision_radius": 15.0,
+		"cooldown": 1.0,
+		"speed": 6.0,
+		"ranged": false,
+		"projectile": "",
+	},
+	"helepolis": {
+		"kind": "helepolis",
+		"role": "siege",
+		"min_age": 4,
+		"cost": {"wood": 250, "gold": 200},
+		"train_time": 12.0,
+		"pop": 5,
+		"hp": 480,
+		"attack": 50.0,
+		"attack_crush": 38.0,
+		"attack_pierce": 12.0,
+		"armor": 0.40,
+		"hack_armor": 0.30,
+		"pierce_armor": 0.99,
+		"crush_armor": 0.15,
+		"range": 10.0,
+		"vision_radius": 14.0,
+		"cooldown": 1.8,
+		"speed": 3.4,
+		"ranged": true,
+		"projectile": "bolt",
+	},
 	"myrmidon": {
 		"kind": "myrmidon",
 		"role": "infantry",
@@ -952,6 +995,8 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"peltast": "Peltasta",
 		"cavalry": "Hippeus",
 		"prodromos": "Prodromo",
+		"hetairoi": "Hetairoi",
+		"helepolis": "Helepolis",
 		"hero": "Heroi Grego",
 		"myth": "Minotauro",
 		"siege": "Helepolis",
@@ -2843,7 +2888,7 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 		"temple":
 			return ["myth"]
 		"fortress":
-			return ["hero", "siege", "myrmidon"]
+			return ["hero", "siege", "myrmidon", "hetairoi", "helepolis"]
 		_:
 			return []
 

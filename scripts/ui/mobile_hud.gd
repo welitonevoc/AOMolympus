@@ -2470,6 +2470,25 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(a_btn)
+		elif first.building_kind == "fortress":
+			if not bool(GameState.get_meta("siege_engineers_done", false)):
+				var se_locked: bool = GameState.current_age < 3
+				var se_cost: Dictionary = {"wood": 200, "gold": 150}
+				var se_txt: String = "Engenharia Cerco\n[Era 3]" if se_locked else "Engenharia Cerco\n(%s)" % PantheonCatalog.format_cost(se_cost)
+				var se_btn := _make_action_button(se_txt, false, 174.0, 52.0)
+				se_btn.disabled = se_locked
+				se_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(se_cost):
+						GameState.set_meta("siege_engineers_done", true)
+						for u in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(u) and u is UnitActor and String((u as UnitActor).role) == "siege":
+								var ua: UnitActor = u as UnitActor
+								ua.base_attack *= 1.20
+								ua.attack_crush *= 1.20
+						GameState.notify("Engenharia de Cerco pesquisada! (+20%% dano de Cerco)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(se_btn)
 		elif trainable.is_empty():
 			var back_btn := _make_action_button("Centro Urbano", false, 174.0, 52.0)
 			back_btn.pressed.connect(func() -> void:
