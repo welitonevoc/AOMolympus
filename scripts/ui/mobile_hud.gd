@@ -1153,16 +1153,16 @@ func _build_minimap_dock() -> void:
 	dock.anchor_right = 1.0
 	dock.anchor_top = 1.0
 	dock.anchor_bottom = 1.0
-	dock.offset_left = -190.0
-	dock.offset_right = -14.0
-	dock.offset_top = -190.0
-	dock.offset_bottom = -14.0
-	dock.custom_minimum_size = Vector2(176.0, 176.0)
+	dock.offset_left = -248.0
+	dock.offset_right = -28.0
+	dock.offset_top = -232.0
+	dock.offset_bottom = -12.0
+	dock.custom_minimum_size = Vector2(220.0, 220.0)
 	var mm_sb := StyleBoxFlat.new()
 	mm_sb.bg_color = Color(0.03, 0.05, 0.09, 0.94)
 	mm_sb.border_color = Color(0.88, 0.74, 0.30, 0.98)
 	mm_sb.set_border_width_all(3)
-	mm_sb.set_corner_radius_all(88)
+	mm_sb.set_corner_radius_all(110)
 	mm_sb.set_content_margin_all(4)
 	mm_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.72)
 	mm_sb.shadow_size = 10

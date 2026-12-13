@@ -60,6 +60,9 @@ func _ready() -> void:
 	_visual_root = ModelLibrary.create_resource_visual(resource_kind, variant)
 	add_child(_visual_root)
 	_base_visual_y = _visual_root.position.y
+	if is_animal:
+		_anim_player = _find_anim_player(_visual_root)
+		_play_animal_anim("idle")
 
 	_highlight_ring = _create_ring(cyl.radius * 1.35, _color_for_kind())
 	_highlight_ring.visible = false
@@ -79,6 +82,32 @@ var owner_faction: String = "gaia"
 var _move_target: Vector3 = Vector3.ZERO
 var _has_move_target: bool = false
 var _convert_check_timer: float = 0.5
+var _anim_player: AnimationPlayer = null
+var _current_anim_state: String = ""
+
+
+func _find_anim_player(node: Node) -> AnimationPlayer:
+	if node == null:
+		return null
+	if node is AnimationPlayer:
+		return node as AnimationPlayer
+	for child in node.get_children():
+		var found: AnimationPlayer = _find_anim_player(child)
+		if found != null:
+			return found
+	return null
+
+
+func _play_animal_anim(state: String) -> void:
+	if _current_anim_state == state:
+		return
+	_current_anim_state = state
+	if _anim_player == null or not is_instance_valid(_anim_player):
+		return
+	for anim_name in _anim_player.get_animation_list():
+		if String(anim_name).to_lower().contains(state):
+			_anim_player.play(anim_name)
+			return
 
 
 func is_herdable() -> bool:
@@ -142,11 +171,13 @@ func _process(delta: float) -> void:
 		var dist: float = to_target.length()
 		if dist <= 0.85:
 			_has_move_target = false
+			_play_animal_anim("idle")
 			if _visual_root != null:
 				_visual_root.position.y = _base_visual_y
 				_visual_root.rotation.x = 0.0
 				_visual_root.rotation.z = 0.0
 			return
+		_play_animal_anim("walk")
 		var dir: Vector3 = to_target / dist
 		var next_pos: Vector3 = global_position + dir * (3.4 * delta)
 		if not MapEcology.is_water(next_pos.x, next_pos.z):
