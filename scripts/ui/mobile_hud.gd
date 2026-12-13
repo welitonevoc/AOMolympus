@@ -271,7 +271,10 @@ func _build_classic_hud_frame() -> void:
 
 	var modern_dock_bg := Panel.new()
 	modern_dock_bg.name = "ModernRetoldDockBg"
-	modern_dock_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	modern_dock_bg.anchor_left = 0.0
+	modern_dock_bg.anchor_right = 0.745
+	modern_dock_bg.anchor_top = 0.0
+	modern_dock_bg.anchor_bottom = 1.0
 	modern_dock_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var dock_sb := StyleBoxFlat.new()
 	dock_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
@@ -1141,12 +1144,28 @@ func _build_campaign_objectives_panel() -> void:
 
 
 func _build_minimap_dock() -> void:
-	# Container do Minimapa Tático quadrado encaixado 100% dentro da moldura direita via HUD_SLOTS["minimap"]
-	var dock := Control.new()
+	# Card flutuante independente para o Minimapa Tático (canto inferior direito, solto da dock principal)
+	var dock := PanelContainer.new()
 	dock.name = "MinimapTacticalDock"
 	dock.clip_contents = true
-	dock.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_attach_to_hud_slot(dock, "minimap", 0.0)
+	dock.anchor_left = 0.765
+	dock.anchor_right = 1.0
+	dock.anchor_top = 0.755
+	dock.anchor_bottom = 1.0
+	dock.offset_left = 0.0
+	dock.offset_right = -10.0
+	dock.offset_top = 0.0
+	dock.offset_bottom = -8.0
+	var mm_sb := StyleBoxFlat.new()
+	mm_sb.bg_color = Color(0.03, 0.05, 0.09, 0.92)
+	mm_sb.border_color = Color(0.85, 0.71, 0.28, 0.96)
+	mm_sb.set_border_width_all(2)
+	mm_sb.set_corner_radius_all(10)
+	mm_sb.set_content_margin_all(5)
+	mm_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.70)
+	mm_sb.shadow_size = 10
+	dock.add_theme_stylebox_override("panel", mm_sb)
+	add_child(dock)
 
 	# 1. O Minimapa Tático Quadrado limpo
 	_minimap = TacticalMinimap.new()
