@@ -168,12 +168,8 @@ func _build_background_backdrop() -> void:
 		hero_tex = _load_ui_texture("res://assets/ui/backgrounds/olympus_loading_screen.png")
 	if hero_tex != null:
 		hero_rect.texture = hero_tex
-		hero_rect.pivot_offset = Vector2(960, 540)
-		# Efeito sutil de respiração cósmica (Ken Burns lento)
-		var t := create_tween().set_loops()
-		t.tween_property(hero_rect, "scale", Vector2(1.03, 1.03), 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		t.tween_property(hero_rect, "scale", Vector2(1.0, 1.0), 18.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	add_child(hero_rect)
+	AomUiThemeLoader.attach_olympus_live_fx(self, hero_rect)
 
 	# Vinheta de Gradiente Celestial e Obsidiana (deixa a Cidadela do Olimpo brilhar)
 	var vignette := ColorRect.new()

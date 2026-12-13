@@ -153,6 +153,73 @@ static func build_olympus_theme() -> Theme:
 	return t
 
 
+## Efeitos animados em tempo real (60 FPS, leve p/ mobile) para o fundo do Menu Principal:
+## câmera viva (Ken Burns), brasas douradas subindo e relâmpagos periódicos de Zeus.
+static func attach_olympus_live_fx(parent: Control, hero_rect: TextureRect) -> void:
+	if parent == null or hero_rect == null:
+		return
+
+	# 1. Câmera viva cinematográfica (zoom + pan lento contínuo)
+	hero_rect.pivot_offset = Vector2(640.0, 360.0)
+	hero_rect.scale = Vector2(1.04, 1.04)
+	var cam_tween: Tween = parent.create_tween().set_loops()
+	cam_tween.tween_property(hero_rect, "scale", Vector2(1.10, 1.10), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	cam_tween.parallel().tween_property(hero_rect, "position", Vector2(-18.0, -8.0), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	cam_tween.tween_property(hero_rect, "scale", Vector2(1.04, 1.04), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	cam_tween.parallel().tween_property(hero_rect, "position", Vector2(0.0, 0.0), 14.0).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+
+	# 2. Brasas douradas subindo (CPUParticles2D leve, sem bloquear toque)
+	var embers := CPUParticles2D.new()
+	embers.name = "OlympusGoldenEmbers"
+	embers.amount = 36
+	embers.lifetime = 6.5
+	embers.preprocess = 3.0
+	embers.emission_shape = CPUParticles2D.EMISSION_SHAPE_RECTANGLE
+	embers.emission_rect_extents = Vector2(720.0, 40.0)
+	embers.position = Vector2(640.0, 760.0)
+	embers.direction = Vector2(0.12, -1.0)
+	embers.spread = 22.0
+	embers.gravity = Vector2(4.0, -14.0)
+	embers.initial_velocity_min = 24.0
+	embers.initial_velocity_max = 62.0
+	embers.scale_amount_min = 2.0
+	embers.scale_amount_max = 5.0
+	var grad := Gradient.new()
+	grad.set_color(0, Color(1.0, 0.85, 0.35, 0.0))
+	grad.add_point(0.25, Color(1.0, 0.82, 0.30, 0.75))
+	grad.add_point(0.75, Color(1.0, 0.65, 0.20, 0.45))
+	grad.set_color(1, Color(1.0, 0.55, 0.15, 0.0))
+	embers.color_ramp = grad
+	parent.add_child(embers)
+
+	# 3. Relâmpagos periódicos de Zeus iluminando as nuvens do Olimpo
+	var flash := ColorRect.new()
+	flash.name = "OlympusLightningFlash"
+	flash.set_anchors_preset(Control.PRESET_FULL_RECT)
+	flash.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	flash.color = Color(0.84, 0.92, 1.0, 0.0)
+	parent.add_child(flash)
+
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var bolt_timer := Timer.new()
+	bolt_timer.name = "OlympusLightningTimer"
+	bolt_timer.one_shot = false
+	bolt_timer.wait_time = rng.randf_range(4.5, 8.5)
+	bolt_timer.autostart = true
+	bolt_timer.timeout.connect(func() -> void:
+		if not is_instance_valid(flash) or not is_instance_valid(parent):
+			return
+		var ft: Tween = parent.create_tween()
+		ft.tween_property(flash, "color:a", 0.22, 0.05)
+		ft.tween_property(flash, "color:a", 0.03, 0.09)
+		ft.tween_property(flash, "color:a", 0.14, 0.04)
+		ft.tween_property(flash, "color:a", 0.0, 0.32)
+		bolt_timer.wait_time = rng.randf_range(4.5, 9.0)
+	)
+	parent.add_child(bolt_timer)
+
+
 static func _ensure_loaded() -> void:
 	if _loaded:
 		return
