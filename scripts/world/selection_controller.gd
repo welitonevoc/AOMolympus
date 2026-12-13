@@ -237,6 +237,18 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 			_spawn_ring_marker(ground_pos, Color("#d4af37"), Color("#f6e08b"), CursorManager.CursorType.MOVE)
 			AudioDirector.play_sfx_3d("voice_order", ground_pos, GameState.active_pantheon)
 	else:
+		var selected_herdables: Array = []
+		for e in GameState.selected_entities:
+			if is_instance_valid(e) and e is ResourceNode and (e as ResourceNode).is_herdable() and (e as ResourceNode).owner_faction == "player":
+				selected_herdables.append(e)
+		if selected_herdables.size() > 0:
+			var ground_pos_h: Variant = _project_to_ground(screen_pos)
+			if ground_pos_h is Vector3:
+				for h in selected_herdables:
+					(h as ResourceNode).command_move(ground_pos_h)
+				_spawn_ring_marker(ground_pos_h, Color("#22c55e"), Color("#86efac"), CursorManager.CursorType.MOVE)
+				AudioDirector.play_sfx_3d("voice_order", ground_pos_h, GameState.active_pantheon)
+				return
 		var selected_buildings: Array = []
 		for e in GameState.selected_entities:
 			if is_instance_valid(e) and e is BuildingActor and (e as BuildingActor).faction == "player":

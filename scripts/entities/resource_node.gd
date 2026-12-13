@@ -74,6 +74,33 @@ var _death_tween: Tween = null
 var _graze_timer: float = 0.0
 var _graze_direction: Vector3 = Vector3.ZERO
 
+# Mecânica oficial AoM de Herdables (cabras, ovelhas, porcos, vacas): conversão, engorda e movimento controlado
+var owner_faction: String = "gaia"
+var _move_target: Vector3 = Vector3.ZERO
+var _has_move_target: bool = false
+var _convert_check_timer: float = 0.5
+
+
+func is_herdable() -> bool:
+	if resource_kind != "food":
+		return false
+	var sp_info: Dictionary = MapEcology.SPECIES.get(variant, {})
+	return String(sp_info.get("kind", "")) == "herd"
+
+
+func set_selected(selected: bool) -> void:
+	if _highlight_ring != null:
+		_highlight_ring.visible = selected
+
+
+func command_move(target_pos: Vector3) -> void:
+	if not is_herdable() or _is_carcass:
+		return
+	_move_target = target_pos
+	_has_move_target = true
+	_graze_direction = Vector3.ZERO
+	_flee_timer = 0.0
+
 
 func is_fauna_animal() -> bool:
 	if resource_kind != "food":
@@ -87,6 +114,51 @@ func is_fauna_animal() -> bool:
 
 func _process(delta: float) -> void:
 	if not is_fauna_animal() or _is_carcass:
+		return
+
+	# 1. Conversão automática (Gaia -> Jogador) e engorda (Fatten) de Herdables (AoM original)
+	if is_herdable():
+		if owner_faction == "gaia":
+			_convert_check_timer -= delta
+			if _convert_check_timer <= 0.0:
+				_convert_check_timer = 0.65
+				var tree: SceneTree = get_tree()
+				if tree != null:
+					for u in tree.get_nodes_in_group("faction_player"):
+						if is_instance_valid(u) and u is Node3D:
+							if (u as Node3D).global_position.distance_squared_to(global_position) <= 121.0:
+								owner_faction = "player"
+								flash_target()
+								GameState.notify("%s convertido! Selecione para guiar até a base." % get_display_name(), false)
+								break
+		else:
+			var fatten_cap: float = max_amount * 1.5
+			if remaining > 0.0 and remaining < fatten_cap:
+				remaining = minf(fatten_cap, remaining + 0.55 * delta)
+
+	# 2. Movimento comandado pelo jogador (Herdables convertidos)
+	if _has_move_target and is_herdable():
+		var to_target := Vector3(_move_target.x - global_position.x, 0.0, _move_target.z - global_position.z)
+		var dist: float = to_target.length()
+		if dist <= 0.85:
+			_has_move_target = false
+			if _visual_root != null:
+				_visual_root.position.y = _base_visual_y
+				_visual_root.rotation.x = 0.0
+				_visual_root.rotation.z = 0.0
+			return
+		var dir: Vector3 = to_target / dist
+		var next_pos: Vector3 = global_position + dir * (3.4 * delta)
+		if not MapEcology.is_water(next_pos.x, next_pos.z):
+			global_position = next_pos
+			global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+		else:
+			_has_move_target = false
+		if _visual_root != null:
+			_visual_root.look_at(global_position - dir, Vector3.UP)
+			var t_walk: float = Time.get_ticks_msec() * 0.012
+			_visual_root.position.y = _base_visual_y + absf(sin(t_walk)) * 0.08
+			_visual_root.rotation.x = sin(t_walk) * 0.06
 		return
 
 	if _flee_timer > 0.0:
