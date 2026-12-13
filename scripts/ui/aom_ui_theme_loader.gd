@@ -68,15 +68,15 @@ static func make_olympus_panel_style() -> StyleBox:
 	if tex != null:
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = tex
-		sbt.texture_margin_left = 26.0
-		sbt.texture_margin_right = 26.0
-		sbt.texture_margin_top = 26.0
-		sbt.texture_margin_bottom = 26.0
-		sbt.content_margin_left = 22.0
-		sbt.content_margin_right = 22.0
-		sbt.content_margin_top = 18.0
-		sbt.content_margin_bottom = 18.0
-		sbt.modulate_color = Color(1.0, 1.0, 1.0, 0.94)
+		sbt.texture_margin_left = 128.0
+		sbt.texture_margin_right = 128.0
+		sbt.texture_margin_top = 128.0
+		sbt.texture_margin_bottom = 128.0
+		sbt.content_margin_left = 44.0
+		sbt.content_margin_right = 44.0
+		sbt.content_margin_top = 40.0
+		sbt.content_margin_bottom = 40.0
+		sbt.modulate_color = Color(1.0, 1.0, 1.0, 0.96)
 		return sbt
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.05, 0.07, 0.11, 0.90)
@@ -93,15 +93,15 @@ static func make_olympus_button_style(is_primary: bool = false, is_hover: bool =
 	if tex != null:
 		var sbt := StyleBoxTexture.new()
 		sbt.texture = tex
-		sbt.texture_margin_left = 24.0
-		sbt.texture_margin_right = 24.0
-		sbt.texture_margin_top = 14.0
-		sbt.texture_margin_bottom = 14.0
-		sbt.content_margin_left = 20.0
-		sbt.content_margin_right = 20.0
+		sbt.texture_margin_left = 56.0
+		sbt.texture_margin_right = 56.0
+		sbt.texture_margin_top = 26.0
+		sbt.texture_margin_bottom = 26.0
+		sbt.content_margin_left = 26.0
+		sbt.content_margin_right = 26.0
 		sbt.content_margin_top = 12.0
 		sbt.content_margin_bottom = 12.0
-		sbt.modulate_color = Color(1.15, 1.12, 1.04, 1.0) if is_hover else Color(1.0, 1.0, 1.0, 0.96)
+		sbt.modulate_color = Color(1.15, 1.12, 1.04, 1.0) if is_hover else Color(1.0, 1.0, 1.0, 0.98)
 		return sbt
 	var sb := StyleBoxFlat.new()
 	sb.bg_color = Color(0.55, 0.39, 0.12, 0.95) if is_primary else Color(0.09, 0.12, 0.19, 0.92)
