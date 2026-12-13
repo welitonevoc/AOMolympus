@@ -28,6 +28,47 @@ static func get_counter_multiplier(attacker_role: String, defender_role: String,
 	return 1.0
 
 
+static func compute_aom_damage(
+	hack_attack: float,
+	pierce_attack: float,
+	crush_attack: float,
+	divine_attack: float,
+	attacker_role: String,
+	attacker_formation: String,
+	defender_role: String,
+	defender_hack_armor: float,
+	defender_pierce_armor: float,
+	defender_crush_armor: float,
+	defender_formation: String,
+	target_is_building: bool = false
+) -> float:
+	var atk_form: Dictionary = PantheonCatalog.get_formation(attacker_formation)
+	var def_form: Dictionary = PantheonCatalog.get_formation(defender_formation)
+
+	var atk_mult: float = float(atk_form.get("attack_mult", 1.0))
+	if GameState.is_wonder_age and (attacker_role == "myth" or attacker_role == "titan"):
+		atk_mult *= 1.50
+
+	var counter_mult: float = get_counter_multiplier(attacker_role, defender_role, target_is_building)
+	var form_armor: float = 0.0 if target_is_building else float(def_form.get("armor_bonus", 0.0))
+
+	var atk_c: OlympusCombatMatrix.UnitClass = OlympusCombatMatrix.parse_unit_class(attacker_role)
+	var def_c: OlympusCombatMatrix.UnitClass = OlympusCombatMatrix.UnitClass.BUILDING if target_is_building else OlympusCombatMatrix.parse_unit_class(defender_role)
+
+	return OlympusCombatMatrix.compute_multichannel_damage(
+		atk_c,
+		def_c,
+		hack_attack * atk_mult,
+		pierce_attack * atk_mult,
+		crush_attack * atk_mult,
+		divine_attack * atk_mult,
+		defender_hack_armor + form_armor,
+		defender_pierce_armor + form_armor,
+		defender_crush_armor,
+		counter_mult
+	)
+
+
 static func compute_damage(
 	base_attack: float,
 	attacker_role: String,
@@ -37,22 +78,20 @@ static func compute_damage(
 	defender_formation: String,
 	target_is_building: bool = false
 ) -> float:
-	var atk_form: Dictionary = PantheonCatalog.get_formation(attacker_formation)
-	var def_form: Dictionary = PantheonCatalog.get_formation(defender_formation)
-
-	var counter_mult: float = get_counter_multiplier(attacker_role, defender_role, target_is_building)
-	var raw_damage: float = base_attack * float(atk_form.get("attack_mult", 1.0)) * counter_mult
-
-	# Bônus massivo da Era da Maravilha (Wonder Age) para Unidades Míticas e Titãs
-	if GameState.is_wonder_age and (attacker_role == "myth" or attacker_role == "titan"):
-		raw_damage *= 1.50
-
-	var total_armor: float = clampf(
-		defender_armor + (0.0 if target_is_building else float(def_form.get("armor_bonus", 0.0))),
+	return compute_aom_damage(
+		base_attack,
 		0.0,
-		0.75
+		0.0,
+		0.0,
+		attacker_role,
+		attacker_formation,
+		defender_role,
+		defender_armor,
+		defender_armor,
+		0.0,
+		defender_formation,
+		target_is_building
 	)
-	return maxf(2.0, raw_damage * (1.0 - total_armor))
 
 
 static func compute_formation_offsets(

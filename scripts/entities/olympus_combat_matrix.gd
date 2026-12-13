@@ -95,6 +95,39 @@ const CLASS_MULTIPLIERS: Dictionary = {
 }
 
 
+## Teto oficial de redução de armadura do Age of Mythology: The Titans (99%, ex.: Cerco vs Pierce)
+const MAX_ARMOR_REDUCTION: float = 0.99
+
+
+## Calcula o dano final multi-canal (Hack + Pierce + Crush + Divine) fiel ao motor AoM original
+static func compute_multichannel_damage(
+	attacker_class: UnitClass,
+	defender_class: UnitClass,
+	hack_damage: float,
+	pierce_damage: float,
+	crush_damage: float,
+	divine_damage: float,
+	hack_armor: float,
+	pierce_armor: float,
+	crush_armor: float,
+	bonus_override: float = -1.0
+) -> float:
+	var class_mult: float = bonus_override
+	if class_mult < 0.0:
+		class_mult = 1.0
+		if CLASS_MULTIPLIERS.has(attacker_class):
+			var inner: Dictionary = CLASS_MULTIPLIERS[attacker_class]
+			class_mult = float(inner.get(defender_class, 1.0))
+
+	var eff_hack: float = maxf(0.0, hack_damage) * (1.0 - clampf(hack_armor, 0.0, MAX_ARMOR_REDUCTION))
+	var eff_pierce: float = maxf(0.0, pierce_damage) * (1.0 - clampf(pierce_armor, 0.0, MAX_ARMOR_REDUCTION))
+	var eff_crush: float = maxf(0.0, crush_damage) * (1.0 - clampf(crush_armor, 0.0, MAX_ARMOR_REDUCTION))
+	var eff_divine: float = maxf(0.0, divine_damage)
+
+	var total: float = (eff_hack + eff_pierce + eff_crush + eff_divine) * class_mult
+	return maxf(0.5, total)
+
+
 ## Calcula o dano final aplicado com base na classe do atacante, defensor, tipo de dano e armadura
 static func compute_final_damage(
 	attacker_class: UnitClass,
@@ -103,24 +136,15 @@ static func compute_final_damage(
 	damage_type: DamageType,
 	armor_percent: float = 0.0
 ) -> float:
-	# 1. Multiplicador de classe
-	var class_mult := 1.0
-	if CLASS_MULTIPLIERS.has(attacker_class):
-		var inner: Dictionary = CLASS_MULTIPLIERS[attacker_class]
-		class_mult = float(inner.get(defender_class, 1.0))
-
-	var damage_after_mult := raw_damage * class_mult
-
-	# 2. Dano Divino ignora armadura convencional
-	if damage_type == DamageType.DIVINE:
-		return maxf(1.0, damage_after_mult)
-
-	# 3. Redução de dano pela armadura (limite de 85% de redução)
-	var effective_armor := clampf(armor_percent, 0.0, 0.85)
-	var final_damage := damage_after_mult * (1.0 - effective_armor)
-
-	# Dano mínimo garantido de 1.0 por golpe
-	return maxf(1.0, final_damage)
+	match damage_type:
+		DamageType.HACK:
+			return compute_multichannel_damage(attacker_class, defender_class, raw_damage, 0.0, 0.0, 0.0, armor_percent, 0.0, 0.0)
+		DamageType.PIERCE:
+			return compute_multichannel_damage(attacker_class, defender_class, 0.0, raw_damage, 0.0, 0.0, 0.0, armor_percent, 0.0)
+		DamageType.CRUSH:
+			return compute_multichannel_damage(attacker_class, defender_class, 0.0, 0.0, raw_damage, 0.0, 0.0, 0.0, armor_percent)
+		_:
+			return compute_multichannel_damage(attacker_class, defender_class, 0.0, 0.0, 0.0, raw_damage, 0.0, 0.0, 0.0)
 
 
 ## Mapeia nomes ou tags de unidades para UnitClass
