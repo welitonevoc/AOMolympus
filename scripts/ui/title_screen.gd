@@ -2077,7 +2077,8 @@ func _launch_campaign() -> void:
 func _host_lan_match() -> void:
 	if MultiplayerManager != null:
 		var p_name: String = _mp_player_name_edit.text.strip_edges()
-		if p_name.is_empty(): p_name = "Comandante Olimpo"MultiplayerManager.local_player_info["name"] = p_name
+		if p_name.is_empty(): p_name = "Comandante Olimpo"
+		MultiplayerManager.local_player_info["name"] = p_name
 		MultiplayerManager.local_player_info["pantheon"] = _selected_pantheon
 		var ok: bool = MultiplayerManager.host_game()
 		if ok:
@@ -2090,7 +2091,8 @@ func _host_lan_match() -> void:
 
 func _scan_lan_matches() -> void:
 	if MultiplayerManager != null:
-		_mp_status_lbl.text = "Buscando salas locais via broadcast UDP (porta 7778)..."MultiplayerManager.start_lan_discovery()
+		_mp_status_lbl.text = "Buscando salas locais via broadcast UDP (porta 7778)..."
+		MultiplayerManager.start_lan_discovery()
 
 
 func _on_lan_server_found(server_info: Dictionary) -> void:
