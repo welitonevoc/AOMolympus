@@ -124,7 +124,8 @@ var _hud_refresh_accum: float = 0.0
 
 
 func _ready() -> void:
-	theme = AomUiThemeLoader.build_olympus_theme()
+	var _olympus_theme: Theme = AomUiThemeLoader.build_olympus_theme()
+	call_deferred("_apply_olympus_theme_to_controls", _olympus_theme)
 	layer = 10
 	_world = get_node_or_null("../BattleWorld") as Node3D
 	_camera_rig = get_node_or_null("../TouchRTSCamera") as Node3D
@@ -223,6 +224,14 @@ func _process(delta: float) -> void:
 
 var _classic_hud_frame: TextureRect = null
 var _classic_hud_top_frame: TextureRect = null
+
+func _apply_olympus_theme_to_controls(t: Theme) -> void:
+	if t == null:
+		return
+	for child in get_children():
+		if child is Control:
+			(child as Control).theme = t
+
 
 func _build_classic_hud_frame() -> void:
 	const FRAME_PATH: String = "res://assets/ui/aom/hud_greek_frame.png"
