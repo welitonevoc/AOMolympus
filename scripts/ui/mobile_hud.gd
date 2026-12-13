@@ -262,7 +262,8 @@ func _build_classic_hud_frame() -> void:
 	_classic_hud_top_frame.offset_left = 0.0
 	_classic_hud_top_frame.offset_right = 0.0
 	_classic_hud_top_frame.offset_top = 0.0
-	_classic_hud_top_frame.offset_bottom = 86.0
+	_classic_hud_top_frame.offset_bottom = 48.0
+	_classic_hud_top_frame.modulate = Color(1.0, 1.0, 1.0, 0.88)
 	_classic_hud_top_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_classic_hud_top_frame.stretch_mode = TextureRect.STRETCH_SCALE
 	_classic_hud_top_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -1254,28 +1255,27 @@ func _build_bottom_left_zone() -> void:
 
 
 func _build_unit_inspection_card() -> void:
-	# Barra horizontal superior (acima das colunas centrais) filha direta da moldura inferior
+	# Barra decorativa oculta para não sobrepor a borda grega superior da dock
 	var enemies_bar := HBoxContainer.new()
 	enemies_bar.name = "ClassicEnemiesBar"
-	enemies_bar.alignment = BoxContainer.ALIGNMENT_CENTER
-	enemies_bar.add_theme_constant_override("separation", 10)
+	enemies_bar.visible = false
 	enemies_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_attach_to_hud_slot(enemies_bar, "enemies", 0.0)
 
-	for enemy_icon in ["⚔️ Inimigo", "🛡️ IA", "🏛️ Base"]:
-		var badge := Label.new()
-		badge.text = enemy_icon
-		badge.add_theme_font_size_override("font_size", 11)
-		badge.add_theme_color_override("font_color", Color("#f8d7da"))
-		badge.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.85))
-		badge.add_theme_constant_override("outline_size", 2)
-		badge.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		enemies_bar.add_child(badge)
-
-	# 1. RETRATO/FOTO CENTRAL filho direto da moldura inferior via HUD_SLOTS["portrait"]
+	# 1. RETRATO/FOTO CENTRAL emoldurado com hud_portrait_frame_olympus.jpg
 	var portrait_box := PanelContainer.new()
 	portrait_box.name = "ClassicUnitPortraitBox"
-	portrait_box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
+	var p_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("hud_portrait")
+	if p_tex != null:
+		var p_sb := StyleBoxTexture.new()
+		p_sb.texture = p_tex
+		p_sb.texture_margin_left = 18.0
+		p_sb.texture_margin_right = 18.0
+		p_sb.texture_margin_top = 18.0
+		p_sb.texture_margin_bottom = 18.0
+		portrait_box.add_theme_stylebox_override("panel", p_sb)
+	else:
+		portrait_box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
 	_attach_to_hud_slot(portrait_box, "portrait", 2.0)
 
 	_unit_card_portrait_icon = Label.new()
@@ -1319,10 +1319,10 @@ func _build_unit_inspection_card() -> void:
 	_unit_card_name.clip_text = true
 	_unit_card_name.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	_unit_card_name.custom_minimum_size = Vector2.ZERO
-	_unit_card_name.add_theme_color_override("font_color", Color("#2b1d10"))
-	_unit_card_name.add_theme_color_override("font_outline_color", Color(1.0, 0.96, 0.86, 0.85))
+	_unit_card_name.add_theme_color_override("font_color", Color("#fde68a"))
+	_unit_card_name.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.90))
 	_unit_card_name.add_theme_constant_override("outline_size", 2)
-	_unit_card_name.add_theme_font_size_override("font_size", 14)
+	_unit_card_name.add_theme_font_size_override("font_size", 15)
 	_unit_card_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	info_vbox.add_child(_unit_card_name)
 
