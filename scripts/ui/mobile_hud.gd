@@ -247,25 +247,10 @@ func _build_classic_hud_frame() -> void:
 	if tex == null:
 		return
 
-	# 1. Faixa Superior (moldura dourada/obsidiana padrão Olympus)
-	var olympus_top_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("hud_top")
-	var top_atlas := AtlasTexture.new()
-	top_atlas.atlas = tex
-	top_atlas.region = Rect2(0.0, 0.0, 1024.0, 64.0)
+	# 1. No AoM original (uimain.xmb) o topo é aberto: oculta a faixa preta gigante de ponta a ponta
 	_classic_hud_top_frame = TextureRect.new()
 	_classic_hud_top_frame.name = "ClassicGreekTopFrame"
-	_classic_hud_top_frame.texture = olympus_top_tex if olympus_top_tex != null else top_atlas
-	_classic_hud_top_frame.anchor_left = 0.0
-	_classic_hud_top_frame.anchor_right = 1.0
-	_classic_hud_top_frame.anchor_top = 0.0
-	_classic_hud_top_frame.anchor_bottom = 0.0
-	_classic_hud_top_frame.offset_left = 0.0
-	_classic_hud_top_frame.offset_right = 0.0
-	_classic_hud_top_frame.offset_top = 0.0
-	_classic_hud_top_frame.offset_bottom = 48.0
-	_classic_hud_top_frame.modulate = Color(1.0, 1.0, 1.0, 0.88)
-	_classic_hud_top_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_classic_hud_top_frame.stretch_mode = TextureRect.STRETCH_SCALE
+	_classic_hud_top_frame.visible = false
 	_classic_hud_top_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_classic_hud_top_frame)
 
@@ -279,7 +264,7 @@ func _build_classic_hud_frame() -> void:
 	_classic_hud_frame.texture = olympus_bot_tex if olympus_bot_tex != null else bot_atlas
 	_classic_hud_frame.anchor_left = 0.0
 	_classic_hud_frame.anchor_right = 1.0
-	_classic_hud_frame.anchor_top = 0.75
+	_classic_hud_frame.anchor_top = 0.79
 	_classic_hud_frame.anchor_bottom = 1.0
 	_classic_hud_frame.offset_left = 0.0
 	_classic_hud_frame.offset_right = 0.0
