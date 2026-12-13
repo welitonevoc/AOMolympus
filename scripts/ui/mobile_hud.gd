@@ -2817,52 +2817,14 @@ func _make_resource_pill(icon_str: String, initial_val: String, text_color: Colo
 	return {"container": pill, "label": val_lbl}
 
 
-func _resolve_command_icon(label_text: String) -> Texture2D:
-	var low: String = label_text.to_lower()
-	var key: String = ""
-	if low.contains("casa"): key = "house"
-	elif low.contains("templo"): key = "temple"
-	elif low.contains("quartel"): key = "barracks"
-	elif low.contains("arquearia"): key = "archery_range"
-	elif low.contains("estábulo") or low.contains("estabulo"): key = "stable"
-	elif low.contains("torre"): key = "guard_tower"
-	elif low.contains("fortaleza"): key = "fortress"
-	elif low.contains("maravilha"): key = "wonder"
-	elif low.contains("mercado"): key = "market"
-	elif low.contains("fazenda"): key = "farm"
-	elif low.contains("santuário") or low.contains("santuario"): key = "shrine"
-	if key.is_empty():
-		return null
-	var custom_path: String = "res://assets/ui/icons/olympus_cmd/%s.jpg" % key
-	if ResourceLoader.exists(custom_path):
-		return load(custom_path) as Texture2D
-	if FileAccess.file_exists(custom_path):
-		var img := Image.load_from_file(ProjectSettings.globalize_path(custom_path))
-		if img != null and not img.is_empty():
-			return ImageTexture.create_from_image(img)
-	var fallback_path: String = "res://assets/ui/icons/buildings/olympus_struct_building_%s.png" % key
-	if ResourceLoader.exists(fallback_path):
-		return load(fallback_path) as Texture2D
-	return null
-
-
 func _make_action_button(label_text: String, primary: bool, min_w: float, min_h: float) -> Button:
 	var btn := Button.new()
-	var icon_tex: Texture2D = _resolve_command_icon(label_text)
-	if icon_tex != null:
-		btn.icon = icon_tex
-		btn.expand_icon = true
-		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		btn.tooltip_text = label_text
-		btn.text = ""
-		btn.custom_minimum_size = Vector2(60.0, 60.0)
-	else:
-		btn.text = label_text
-		var compact_w: float = minf(min_w, 96.0) if min_w >= 120.0 else min_w
-		btn.custom_minimum_size = Vector2(compact_w, maxf(min_h, 48.0))
-		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-		btn.clip_text = true
+	btn.text = label_text
+	var compact_w: float = minf(min_w, 96.0) if min_w >= 120.0 else min_w
+	btn.custom_minimum_size = Vector2(compact_w, maxf(min_h, 48.0))
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	btn.clip_text = true
 	var text_col: Color = Color("#fef3c7") if primary else Color("#f1e6cf")
 	OlympusTypography.apply_to_button(btn, OlympusTypography.Style.TACTICAL, 10, text_col)
 	btn.add_theme_stylebox_override("normal", _make_btn_style(primary, false, false))

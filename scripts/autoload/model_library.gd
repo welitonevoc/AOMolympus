@@ -111,7 +111,7 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 const AOM_BUILDING_BUNDLES: Dictionary = {
 	"greek": {
 		"town_center": ["greek/town_center"],
-		"house": ["greek/storehouse", "greek/granary", "egyptian/house"],
+		"house": ["atlantean/manor", "egyptian/house"],
 		"temple": ["greek/temple_underworld", "egyptian/temple"],
 		"barracks": ["greek/academy"],
 		"archery": ["greek/archery_range"],
@@ -213,7 +213,7 @@ const AOM_BUILDING_BUNDLES: Dictionary = {
 ## Valor = slug(s) de destino (string ou array).
 const INTENTIONAL_FALLBACKS: Dictionary = {
 	"aztec/stable": "greek/stable",                               # Astecas não tinham cavalaria no AoM original
-	"greek/house": ["greek/storehouse", "greek/granary"],         # Gregos usam drop-offs (storehouse/granary) como "house" populacional
+	"greek/house": ["atlantean/manor", "egyptian/house"],         # Casa mediterrânea (mármore/terracota), separada do Storehouse de madeira/ouro
 	"egyptian/stable": "greek/stable",                            # Egípcios: cavalaria só via Migdol Stronghold (fortress)
 	"norse/tower": "shared/tower",                                # Torre genérica de upgrade compartilhado (Watch Tower)
 	"atlantean/tower": "shared/tower",                            # Idem: torre de upgrade genérica além da Tower Mirror própria
