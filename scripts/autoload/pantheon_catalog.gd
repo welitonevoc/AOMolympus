@@ -902,6 +902,8 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 	"greek": {
 		"villager": "Aldeao Grego",
 		"infantry": "Hoplita",
+		"hypaspist": "Hipaspista",
+		"myrmidon": "Mirmidao",
 		"archer": "Toxotes",
 		"cavalry": "Hippeus",
 		"hero": "Heroi Grego",
@@ -2787,7 +2789,7 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 		"town_center":
 			return ["villager", "hero"]
 		"barracks":
-			return ["infantry"]
+			return ["infantry", "hypaspist"]
 		"archery":
 			return ["archer"]
 		"stable":
@@ -2795,7 +2797,7 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 		"temple":
 			return ["myth"]
 		"fortress":
-			return ["hero", "siege", "infantry"]
+			return ["hero", "siege", "myrmidon"]
 		_:
 			return []
 

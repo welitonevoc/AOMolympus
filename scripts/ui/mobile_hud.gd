@@ -2392,6 +2392,34 @@ func _rebuild_command_grid() -> void:
 				var max_btn := _make_action_button("Era Maxima (V)", false, 174.0, 52.0)
 				max_btn.disabled = true
 				_command_grid.add_child(max_btn)
+		elif first.building_kind == "barracks":
+			var inf_tier: int = int(GameState.get_meta("infantry_line_tier", 0))
+			if inf_tier < 3:
+				var tier_names: Array[String] = ["Infantaria Media", "Infantaria Pesada", "Infantaria Campea"]
+				var tier_ages: Array[int] = [2, 3, 4]
+				var tier_costs: Array[Dictionary] = [{"wood": 100, "gold": 100}, {"wood": 200, "gold": 200}, {"wood": 300, "gold": 300}]
+				var tier_mults: Array[float] = [1.10, 1.15, 1.20]
+				var req_a: int = tier_ages[inf_tier]
+				var t_locked: bool = GameState.current_age < req_a
+				var t_cost: Dictionary = tier_costs[inf_tier]
+				var upg_txt: String = "%s\n[Era %d]" % [tier_names[inf_tier], req_a] if t_locked else "%s\n(%s)" % [tier_names[inf_tier], PantheonCatalog.format_cost(t_cost)]
+				var upg_btn := _make_action_button(upg_txt, false, 174.0, 52.0)
+				upg_btn.disabled = t_locked
+				upg_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(t_cost):
+						var mult: float = tier_mults[inf_tier]
+						GameState.set_meta("infantry_line_tier", inf_tier + 1)
+						for u in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(u) and u is UnitActor and String((u as UnitActor).role) == "infantry":
+								var ua: UnitActor = u as UnitActor
+								ua.max_hp = int(round(float(ua.max_hp) * mult))
+								ua.current_hp = mini(ua.max_hp, int(round(float(ua.current_hp) * mult)))
+								ua.base_attack *= mult
+								ua.attack_hack *= mult
+						GameState.notify("%s pesquisada! (+%d%% HP/Ataque)" % [tier_names[inf_tier], int(round((mult - 1.0) * 100.0))], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(upg_btn)
 		elif trainable.is_empty():
 			var back_btn := _make_action_button("Centro Urbano", false, 174.0, 52.0)
 			back_btn.pressed.connect(func() -> void:
