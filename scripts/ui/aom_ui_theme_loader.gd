@@ -27,12 +27,7 @@ static var _olympus_font: Font = null
 static func get_olympus_font() -> Font:
 	if _olympus_font != null:
 		return _olympus_font
-	if ResourceLoader.exists(OLYMPUS_FONT_PATH):
-		_olympus_font = load(OLYMPUS_FONT_PATH) as Font
-	if _olympus_font == null and FileAccess.file_exists(OLYMPUS_FONT_PATH):
-		var ff := FontFile.new()
-		if ff.load_dynamic_font(ProjectSettings.globalize_path(OLYMPUS_FONT_PATH)) == OK:
-			_olympus_font = ff
+	_olympus_font = OlympusTypography.get_ancient_font()
 	return _olympus_font
 
 
