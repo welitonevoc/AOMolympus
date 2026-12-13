@@ -2047,7 +2047,8 @@ func _open_training_arena() -> void:
 
 
 func _launch_skirmish() -> void:
-		var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""GameState.start_new_match(
+		var chosen_rival: String = _selected_rival_pantheon if _selected_rival_pantheon != "random" else ""
+		GameState.start_new_match(
 			_selected_pantheon,
 			_selected_biome,
 			_selected_difficulty,
