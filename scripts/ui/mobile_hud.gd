@@ -254,26 +254,37 @@ func _build_classic_hud_frame() -> void:
 	_classic_hud_top_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_classic_hud_top_frame)
 
-	# 2. Faixa Inferior (dock de comando obsidiana/ouro padrão Olympus)
-	var olympus_bot_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("hud_bottom")
-	var bot_atlas := AtlasTexture.new()
-	bot_atlas.atlas = tex
-	bot_atlas.region = Rect2(0.0, 216.0, 1024.0, 168.0)
+	# 2. Faixa Inferior Moderna (estilo AoM: Retold / AoE IV — vidro obsidiana translúcido + filete dourado fino)
 	_classic_hud_frame = TextureRect.new()
 	_classic_hud_frame.name = "ClassicGreekBottomFrame"
-	_classic_hud_frame.texture = olympus_bot_tex if olympus_bot_tex != null else bot_atlas
+	_classic_hud_frame.texture = null
 	_classic_hud_frame.anchor_left = 0.0
 	_classic_hud_frame.anchor_right = 1.0
-	_classic_hud_frame.anchor_top = 0.79
+	_classic_hud_frame.anchor_top = 0.78
 	_classic_hud_frame.anchor_bottom = 1.0
-	_classic_hud_frame.offset_left = 0.0
-	_classic_hud_frame.offset_right = 0.0
+	_classic_hud_frame.offset_left = 10.0
+	_classic_hud_frame.offset_right = -10.0
 	_classic_hud_frame.offset_top = 0.0
-	_classic_hud_frame.offset_bottom = 0.0
-	_classic_hud_frame.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	_classic_hud_frame.stretch_mode = TextureRect.STRETCH_SCALE
+	_classic_hud_frame.offset_bottom = -8.0
 	_classic_hud_frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_classic_hud_frame)
+
+	var modern_dock_bg := Panel.new()
+	modern_dock_bg.name = "ModernRetoldDockBg"
+	modern_dock_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	modern_dock_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var dock_sb := StyleBoxFlat.new()
+	dock_sb.bg_color = Color(0.04, 0.06, 0.10, 0.88)
+	dock_sb.border_color = Color(0.83, 0.69, 0.25, 0.92)
+	dock_sb.border_width_top = 2
+	dock_sb.border_width_left = 1
+	dock_sb.border_width_right = 1
+	dock_sb.border_width_bottom = 1
+	dock_sb.set_corner_radius_all(10)
+	dock_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.65)
+	dock_sb.shadow_size = 10
+	modern_dock_bg.add_theme_stylebox_override("panel", dock_sb)
+	_classic_hud_frame.add_child(modern_dock_bg)
 
 
 const DEBUG_HUD_SLOTS: bool = false
@@ -1247,21 +1258,16 @@ func _build_unit_inspection_card() -> void:
 	enemies_bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_attach_to_hud_slot(enemies_bar, "enemies", 0.0)
 
-	# 1. RETRATO/FOTO CENTRAL emoldurado com hud_portrait_frame_olympus.jpg
+	# 1. RETRATO/FOTO CENTRAL moderno (medalhão obsidiana + filete dourado)
 	var portrait_box := PanelContainer.new()
 	portrait_box.name = "ClassicUnitPortraitBox"
-	var p_tex: Texture2D = AomUiThemeLoader.get_menu_artwork("hud_portrait")
-	if p_tex != null:
-		var p_sb := StyleBoxTexture.new()
-		p_sb.texture = p_tex
-		p_sb.texture_margin_left = 18.0
-		p_sb.texture_margin_right = 18.0
-		p_sb.texture_margin_top = 18.0
-		p_sb.texture_margin_bottom = 18.0
-		portrait_box.add_theme_stylebox_override("panel", p_sb)
-	else:
-		portrait_box.add_theme_stylebox_override("panel", StyleBoxEmpty.new())
-	_attach_to_hud_slot(portrait_box, "portrait", 2.0)
+	var p_sb := StyleBoxFlat.new()
+	p_sb.bg_color = Color(0.07, 0.10, 0.16, 0.94)
+	p_sb.border_color = Color(0.85, 0.70, 0.28, 0.95)
+	p_sb.set_border_width_all(2)
+	p_sb.set_corner_radius_all(8)
+	portrait_box.add_theme_stylebox_override("panel", p_sb)
+	_attach_to_hud_slot(portrait_box, "portrait", 6.0)
 
 	_unit_card_portrait_icon = Label.new()
 	_unit_card_portrait_icon.text = "🏛️"
