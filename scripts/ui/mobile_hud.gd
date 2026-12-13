@@ -1022,12 +1022,43 @@ func _get_power_symbol(pid: String) -> String:
 		_: return "✨"
 
 
-func _make_divine_power_button(pid: String, _spec: Dictionary) -> Button:
+func _resolve_god_power_icon(pid: String) -> Texture2D:
+	var low: String = pid.to_lower()
+	var slug: String = low
+	match low:
+		"restoration", "heal", "healingspring": slug = "healing_spring"
+		"flamingweapons", "flaming_weapons": slug = "flaming_weapons"
+		"meteor", "fire": slug = "firestorm"
+		"ceasefire": slug = "cease_fire"
+		"locust", "locustswarm": slug = "locust_swarm"
+		"greathunt": slug = "great_hunt"
+		"walkingwoods": slug = "walking_woods"
+		"underworld", "underworldpassage": slug = "underworld_passage"
+		"gold", "creategold": slug = "create_gold"
+		"quake": slug = "earthquake"
+		"plenty": slug = "prosperity"
+		"titangate": slug = "citadel"
+	var p1: String = "res://assets/ui/icons/gods/olympus_deity_god_power_%s_icon.png" % slug
+	if ResourceLoader.exists(p1):
+		return load(p1) as Texture2D
+	var p2: String = "res://assets/ui/icons/gods/olympus_deity_god_power_%s_icons.png" % slug
+	if ResourceLoader.exists(p2):
+		return load(p2) as Texture2D
+	return null
+
+
+func _make_divine_power_button(pid: String, spec: Dictionary) -> Button:
 	var btn := Button.new()
 	btn.name = "PowerBtn_" + pid
-	btn.custom_minimum_size = Vector2.ZERO
+	btn.custom_minimum_size = Vector2(46.0, 46.0)
 	btn.focus_mode = Control.FOCUS_NONE
 	btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	btn.tooltip_text = String(spec.get("name", pid))
+	var gp_tex: Texture2D = _resolve_god_power_icon(pid)
+	if gp_tex != null:
+		btn.icon = gp_tex
+		btn.expand_icon = true
+		btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	btn.add_theme_font_size_override("font_size", 20)
 	btn.pressed.connect(func() -> void:
 		if _power_system != null:
