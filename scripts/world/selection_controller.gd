@@ -605,7 +605,7 @@ func _find_neutral_settlement_near(pos: Vector3, max_radius: float) -> Node3D:
 	return best
 
 
-func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array[UnitActor]) -> void:
+func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array) -> void:
 	var spec: Dictionary = PantheonCatalog.get_building_spec("town_center")
 	if not GameState.spend_resources(spec["cost"]):
 		return
