@@ -60,7 +60,7 @@ func select_group(group_idx: int, add_to_selection: bool = false) -> int:
 	_control_groups[group_idx] = active_units
 
 	if not add_to_selection:
-		GameState.set_selected_entities(active_units)
+		GameState.set_selection(active_units)
 	else:
 		for u in active_units:
 			if not GameState.selected_entities.has(u):
@@ -93,7 +93,7 @@ func find_idle_villager() -> Node:
 	_last_idle_villager_idx = (_last_idle_villager_idx + 1) % idle_villagers.size()
 	var target_v: UnitActor = idle_villagers[_last_idle_villager_idx]
 
-	GameState.set_selected_entities([target_v])
+	GameState.set_selection([target_v])
 	if is_instance_valid(_camera) and _camera.has_method("pan_to_position"):
 		_camera.pan_to_position(target_v.global_position)
 
@@ -117,7 +117,7 @@ func find_town_center() -> Node:
 	_last_town_center_idx = (_last_town_center_idx + 1) % valid_tcs.size()
 	var target_tc: Node = valid_tcs[_last_town_center_idx]
 
-	GameState.set_selected_entities([target_tc])
+	GameState.set_selection([target_tc])
 	if is_instance_valid(_camera) and _camera.has_method("pan_to_position"):
 		_camera.pan_to_position(target_tc.global_position)
 
@@ -140,7 +140,7 @@ func find_hero() -> Node:
 	_last_hero_idx = (_last_hero_idx + 1) % heroes.size()
 	var hero: Node = heroes[_last_hero_idx]
 
-	GameState.set_selected_entities([hero])
+	GameState.set_selection([hero])
 	if is_instance_valid(_camera) and _camera.has_method("pan_to_position"):
 		_camera.pan_to_position(hero.global_position)
 
@@ -155,7 +155,7 @@ func select_all_military() -> int:
 		if is_instance_valid(node) and node is UnitActor and node.faction == "player" and not node.is_dead():
 			military_units.append(node)
 
-	GameState.set_selected_entities(military_units)
+	GameState.set_selection(military_units)
 	GameState.notify("%d guerreiros mobilizados." % military_units.size(), false)
 	return military_units.size()
 
