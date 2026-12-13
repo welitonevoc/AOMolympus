@@ -756,6 +756,50 @@ const UNITS: Dictionary = {
 		"ranged": false,
 		"projectile": "",
 	},
+	"peltast": {
+		"kind": "peltast",
+		"role": "archer",
+		"min_age": 2,
+		"cost": {"wood": 60, "gold": 20},
+		"train_time": 6.5,
+		"pop": 2,
+		"hp": 90,
+		"attack": 8.0,
+		"attack_pierce": 8.0,
+		"armor": 0.30,
+		"hack_armor": 0.05,
+		"pierce_armor": 0.35,
+		"crush_armor": 0.99,
+		"bonus_vs_archer": 3.0,
+		"range": 10.5,
+		"vision_radius": 15.0,
+		"cooldown": 1.2,
+		"speed": 5.2,
+		"ranged": true,
+		"projectile": "javelin",
+	},
+	"prodromos": {
+		"kind": "prodromos",
+		"role": "cavalry",
+		"min_age": 3,
+		"cost": {"food": 70, "gold": 40},
+		"train_time": 7.5,
+		"pop": 3,
+		"hp": 140,
+		"attack": 13.0,
+		"attack_hack": 13.0,
+		"armor": 0.25,
+		"hack_armor": 0.25,
+		"pierce_armor": 0.15,
+		"crush_armor": 0.99,
+		"bonus_vs_cavalry": 2.5,
+		"range": 2.1,
+		"vision_radius": 15.0,
+		"cooldown": 1.0,
+		"speed": 6.4,
+		"ranged": false,
+		"projectile": "",
+	},
 	"myrmidon": {
 		"kind": "myrmidon",
 		"role": "infantry",
@@ -905,7 +949,9 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"hypaspist": "Hipaspista",
 		"myrmidon": "Mirmidao",
 		"archer": "Toxotes",
+		"peltast": "Peltasta",
 		"cavalry": "Hippeus",
+		"prodromos": "Prodromo",
 		"hero": "Heroi Grego",
 		"myth": "Minotauro",
 		"siege": "Helepolis",
@@ -2791,9 +2837,9 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 		"barracks":
 			return ["infantry", "hypaspist"]
 		"archery":
-			return ["archer"]
+			return ["archer", "peltast"]
 		"stable":
-			return ["cavalry"]
+			return ["cavalry", "prodromos"]
 		"temple":
 			return ["myth"]
 		"fortress":
