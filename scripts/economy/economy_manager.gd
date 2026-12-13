@@ -10,6 +10,21 @@ signal build_efficiency_changed(civilization: String, efficiency: float)
 @onready var game_config: GameConfig = get_node("/root/GameConfig")
 @onready var game_state: GameState = get_node("/root/GameState")
 
+## Taxas oficiais de coleta (unidades/s) e capacidade de carga base por panteão (AoM: The Titans protox)
+const AOM_GATHER_RATES: Dictionary = {
+	"greek": {"food": 0.70, "wood": 1.00, "gold": 0.75, "favor": 0.08},
+	"egyptian": {"food": 0.63, "wood": 0.88, "gold": 0.68, "favor": 0.10},
+	"norse": {"food": 0.68, "wood": 0.96, "gold": 0.85, "favor": 0.05},
+	"atlantean": {"food": 1.65, "wood": 2.30, "gold": 1.75, "favor": 0.12},
+}
+
+const AOM_CARRY_CAPACITY: Dictionary = {
+	"greek": {"food": 10.0, "wood": 10.0, "gold": 10.0},
+	"egyptian": {"food": 10.0, "wood": 10.0, "gold": 10.0},
+	"norse": {"food": 10.0, "wood": 10.0, "gold": 10.0},
+	"atlantean": {"food": 0.0, "wood": 0.0, "gold": 0.0}, # Cidadão Atlante não precisa de dropoff
+}
+
 var economy_timer: float = 0.0
 var economy_interval: float = 2.5
 
@@ -89,14 +104,25 @@ func _process_economy_tick() -> void:
 	game_state.add_resources(food_income, wood_income, gold_income, favor_income)
 	resource_income_changed.emit(income_per_second.duplicate())
 
+func get_aom_gather_rate(pantheon: String, resource_type: String) -> float:
+	var civ_rates: Dictionary = AOM_GATHER_RATES.get(pantheon.to_lower(), AOM_GATHER_RATES["greek"])
+	return float(civ_rates.get(resource_type.to_lower(), 0.70))
+
+
+func get_aom_carry_capacity(pantheon: String, resource_type: String) -> float:
+	var civ_cap: Dictionary = AOM_CARRY_CAPACITY.get(pantheon.to_lower(), AOM_CARRY_CAPACITY["greek"])
+	return float(civ_cap.get(resource_type.to_lower(), 10.0))
+
+
 func register_gatherer(unit_id: String, resource_type: String, rate: float, dropoff_building: Node = null) -> void:
+	var effective_rate: float = rate if rate > 0.0 else get_aom_gather_rate(game_state.active_pantheon, resource_type)
 	gatherers[unit_id] = {
 		"resource_type": resource_type,
-		"rate": rate,
+		"rate": effective_rate,
 		"building_dropoff": dropoff_building,
 		"last_tick": Time.get_ticks_msec(),
 	}
-	print("[EconomyManager] Gatherer registrado: %s (%s, rate=%f)" % [unit_id, resource_type, rate])
+	print("[EconomyManager] Gatherer registrado: %s (%s, rate=%f)" % [unit_id, resource_type, effective_rate])
 
 func unregister_gatherer(unit_id: String) -> void:
 	gatherers.erase(unit_id)
