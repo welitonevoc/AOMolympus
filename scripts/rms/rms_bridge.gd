@@ -108,6 +108,9 @@ static func build_from_xs(
 	terrain_body.add_child(terrain_col)
 	terrain_root.add_child(terrain_body)
 
+	# Sincroniza o nível do mar global (fonte única de verdade para ecologia e spawns)
+	AomOfficialTables.set_active_sea_level(rt.sea_level)
+
 	# Plano de água apenas se o mapa realmente tiver água no water_grid
 	if rt.water_grid.find(1) != -1:
 		var water_mesh := MeshInstance3D.new()
@@ -115,7 +118,7 @@ static func build_from_xs(
 		var plane := PlaneMesh.new()
 		plane.size = Vector2(arena_size * 1.4, arena_size * 1.4)
 		water_mesh.mesh = plane
-		water_mesh.position = Vector3(0.0, rt.sea_level - 0.15, 0.0)
+		water_mesh.position = Vector3(0.0, rt.sea_level, 0.0)
 		water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, rt.sea_type)
 		terrain_root.add_child(water_mesh)
 
@@ -124,10 +127,11 @@ static func build_from_xs(
 	for obj in rt._placed_objects:
 		var otype := String(obj["type"]).to_lower()
 		var pos: Vector3 = obj["pos"]
-		if BiomeMapGenerator.get_height(pos.x, pos.z) < rt.sea_level - 0.15:
+		if BiomeMapGenerator.get_height(pos.x, pos.z) < rt.sea_level + 0.05:
 			continue
 		if otype.contains("gold"):
-			resources.append({"kind": "gold", "pos": pos, "amount": 800.0, "variant": ""})
+			var gold_amt: float = float(AomOfficialTables.MAP_STANDARD_1V1.get("starting_gold_amount", 3000.0)) if otype.contains("large") else 1500.0
+			resources.append({"kind": "gold", "pos": pos, "amount": gold_amt, "variant": ""})
 		elif otype.contains("tree") or otype.contains("pine") or otype.contains("palm") or otype.contains("oak"):
 			var tstyle := "oak"
 			if otype.contains("snow"): tstyle = "pine_snow"
