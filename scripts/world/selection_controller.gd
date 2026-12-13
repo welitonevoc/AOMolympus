@@ -584,6 +584,8 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 			MultiplayerManager.send_build_command(_unit_net_ids(builders), kind, pos, MultiplayerManager.get_local_faction(), GameState.active_pantheon)
 		else:
 			var building: BuildingActor = world.spawn_building(kind, pos, false, "player", GameState.active_pantheon)
+			if building != null:
+				building.rotation_degrees.y = GameState.pending_build_rotation_deg
 			if claimed_settlement != null and is_instance_valid(claimed_settlement):
 				claimed_settlement.queue_free()
 			for v in builders:

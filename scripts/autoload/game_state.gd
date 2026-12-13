@@ -68,6 +68,7 @@ var active_stance: String = "aggressive"
 
 var selected_entities: Array = []
 var pending_build_kind: String = ""
+var pending_build_rotation_deg: float = 0.0
 var pending_power_id: String = ""
 var box_select_mode: bool = false
 var villager_priority_preset: String = "balanced"
@@ -178,6 +179,7 @@ func start_new_match(
 	active_stance = "aggressive"
 	selected_entities.clear()
 	pending_build_kind = ""
+	pending_build_rotation_deg = 0.0
 	pending_power_id = ""
 	box_select_mode = false
 	flaming_weapons_timer = 0.0
@@ -590,6 +592,13 @@ func enter_build_mode(building_kind: String) -> void:
 			spec["name"],
 			PantheonCatalog.format_cost(spec["cost"]),
 		], false)
+
+
+func rotate_pending_build(step_deg: float = 45.0) -> void:
+	pending_build_rotation_deg = fmod(pending_build_rotation_deg + step_deg, 360.0)
+	if pending_build_rotation_deg < 0.0:
+		pending_build_rotation_deg += 360.0
+	notify("Rotação da obra: %d°" % int(round(pending_build_rotation_deg)), false)
 
 
 func cancel_build_mode() -> void:

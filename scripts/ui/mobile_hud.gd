@@ -2310,8 +2310,14 @@ func _rebuild_command_grid() -> void:
 		return
 
 	if not GameState.pending_build_kind.is_empty():
-		_command_grid.columns = 3
-		var cancel_btn := _make_action_button("Cancelar Obra", true, 174.0, 52.0)
+		_command_grid.columns = 2
+		var rot_btn := _make_action_button("Girar 45°\n(%d°)" % int(round(GameState.pending_build_rotation_deg)), false, 110.0, 52.0)
+		rot_btn.pressed.connect(func() -> void:
+			GameState.rotate_pending_build(45.0)
+			_rebuild_command_grid()
+		)
+		_command_grid.add_child(rot_btn)
+		var cancel_btn := _make_action_button("Cancelar Obra", true, 110.0, 52.0)
 		cancel_btn.pressed.connect(func() -> void: GameState.cancel_build_mode())
 		_command_grid.add_child(cancel_btn)
 		return
