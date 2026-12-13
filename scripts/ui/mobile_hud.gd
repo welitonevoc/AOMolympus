@@ -293,11 +293,11 @@ func _build_classic_hud_frame() -> void:
 const DEBUG_HUD_SLOTS: bool = false
 
 const HUD_SLOTS: Dictionary = {
-	"resources": Rect2(0.0078, 0.1845, 0.0918, 0.7738),
-	"commands":  Rect2(0.1152, 0.1905, 0.2608, 0.7619),
-	"portrait":  Rect2(0.4141, 0.2381, 0.1484, 0.7024),
-	"info":      Rect2(0.5918, 0.1845, 0.1465, 0.7738),
-	"minimap":   Rect2(0.7510, 0.1845, 0.2305, 0.7440),
+	"resources": Rect2(0.0120, 0.0800, 0.0950, 0.8400),
+	"commands":  Rect2(0.1180, 0.0800, 0.2850, 0.8400),
+	"portrait":  Rect2(0.4150, 0.1000, 0.1400, 0.8000),
+	"info":      Rect2(0.5650, 0.0800, 0.1700, 0.8400),
+	"minimap":   Rect2(0.7650, 0.0800, 0.2200, 0.8400),
 	"enemies":   Rect2(0.3477, 0.0238, 0.2910, 0.1190),
 }
 
@@ -1144,25 +1144,27 @@ func _build_campaign_objectives_panel() -> void:
 
 
 func _build_minimap_dock() -> void:
-	# Card flutuante independente para o Minimapa Tático (canto inferior direito, solto da dock principal)
+	# Minimapa Tático REDONDO flutuante no canto inferior direito (medalhão circular com borda dourada)
 	var dock := PanelContainer.new()
 	dock.name = "MinimapTacticalDock"
 	dock.clip_contents = true
-	dock.anchor_left = 0.765
+	dock.clip_children = CanvasItem.CLIP_CHILDREN_AND_DRAW
+	dock.anchor_left = 1.0
 	dock.anchor_right = 1.0
-	dock.anchor_top = 0.755
+	dock.anchor_top = 1.0
 	dock.anchor_bottom = 1.0
-	dock.offset_left = 0.0
-	dock.offset_right = -10.0
-	dock.offset_top = 0.0
-	dock.offset_bottom = -8.0
+	dock.offset_left = -190.0
+	dock.offset_right = -14.0
+	dock.offset_top = -190.0
+	dock.offset_bottom = -14.0
+	dock.custom_minimum_size = Vector2(176.0, 176.0)
 	var mm_sb := StyleBoxFlat.new()
-	mm_sb.bg_color = Color(0.03, 0.05, 0.09, 0.92)
-	mm_sb.border_color = Color(0.85, 0.71, 0.28, 0.96)
-	mm_sb.set_border_width_all(2)
-	mm_sb.set_corner_radius_all(10)
-	mm_sb.set_content_margin_all(5)
-	mm_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.70)
+	mm_sb.bg_color = Color(0.03, 0.05, 0.09, 0.94)
+	mm_sb.border_color = Color(0.88, 0.74, 0.30, 0.98)
+	mm_sb.set_border_width_all(3)
+	mm_sb.set_corner_radius_all(88)
+	mm_sb.set_content_margin_all(4)
+	mm_sb.shadow_color = Color(0.0, 0.0, 0.0, 0.72)
 	mm_sb.shadow_size = 10
 	dock.add_theme_stylebox_override("panel", mm_sb)
 	add_child(dock)
