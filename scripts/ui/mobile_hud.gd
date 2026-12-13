@@ -2770,6 +2770,16 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(f_btn)
+			if not bool(GameState.get_meta("granary_husbandry_done", false)):
+				var hb_cost: Dictionary = {"wood": 75, "gold": 75}
+				var hb_btn := _make_action_button("Pecuaria\n(%s)" % PantheonCatalog.format_cost(hb_cost), false, 174.0, 52.0)
+				hb_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(hb_cost):
+						GameState.set_meta("granary_husbandry_done", true)
+						GameState.notify("Pecuaria pesquisada! (+20%% coleta de rebanho/alimento)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(hb_btn)
 		elif trainable.is_empty():
 			var back_btn := _make_action_button("Centro Urbano", false, 174.0, 52.0)
 			back_btn.pressed.connect(func() -> void:

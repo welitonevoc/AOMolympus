@@ -106,7 +106,19 @@ func _process_economy_tick() -> void:
 
 func get_aom_gather_rate(pantheon: String, resource_type: String) -> float:
 	var civ_rates: Dictionary = AOM_GATHER_RATES.get(pantheon.to_lower(), AOM_GATHER_RATES["greek"])
-	return float(civ_rates.get(resource_type.to_lower(), 0.70))
+	var base: float = float(civ_rates.get(resource_type.to_lower(), 0.70))
+	var res_key: String = resource_type.to_lower()
+	if res_key == "food":
+		var ft: int = int(GameState.get_meta("eco_food_tier", 0))
+		var husb: float = 0.20 if bool(GameState.get_meta("granary_husbandry_done", false)) else 0.0
+		base *= (1.0 + 0.15 * float(ft) + husb)
+	elif res_key == "wood":
+		var wt: int = int(GameState.get_meta("eco_wood_tier", 0))
+		base *= (1.0 + 0.15 * float(wt))
+	elif res_key == "gold":
+		var gt: int = int(GameState.get_meta("eco_gold_tier", 0))
+		base *= (1.0 + 0.15 * float(gt))
+	return base
 
 
 func get_aom_carry_capacity(pantheon: String, resource_type: String) -> float:
