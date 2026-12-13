@@ -884,6 +884,26 @@ const UNITS: Dictionary = {
 		"ranged": true,
 		"projectile": "arrow",
 	},
+	"caravan": {
+		"kind": "caravan",
+		"role": "worker",
+		"min_age": 2,
+		"cost": {"food": 50, "wood": 50},
+		"train_time": 7.0,
+		"pop": 1,
+		"hp": 120,
+		"attack": 0.0,
+		"armor": 0.25,
+		"hack_armor": 0.15,
+		"pierce_armor": 0.40,
+		"crush_armor": 0.99,
+		"range": 1.5,
+		"vision_radius": 12.0,
+		"cooldown": 1.5,
+		"speed": 5.0,
+		"ranged": false,
+		"projectile": "",
+	},
 	"myrmidon": {
 		"kind": "myrmidon",
 		"role": "infantry",
@@ -1040,6 +1060,7 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"helepolis": "Helepolis",
 		"fishing_ship": "Barco de Pesca",
 		"trireme": "Trirreme",
+		"caravan": "Caravana",
 		"hero": "Heroi Grego",
 		"myth": "Minotauro",
 		"siege": "Helepolis",
@@ -2934,6 +2955,8 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 			return ["hero", "siege", "myrmidon", "hetairoi", "helepolis"]
 		"dock":
 			return ["fishing_ship", "trireme"]
+		"market":
+			return ["caravan"]
 		_:
 			return []
 

@@ -2553,6 +2553,47 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(rh_btn)
+		elif first.building_kind == "market":
+			var sell_f := _make_action_button("Vender Alim\n(-100 -> +75 Ouro)", false, 174.0, 52.0)
+			sell_f.pressed.connect(func() -> void:
+				if GameState.spend_resources({"food": 100}):
+					GameState.add_resources(0.0, 0.0, 75.0, 0.0)
+					GameState.notify("Vendeu 100 Alimento por +75 Ouro.", false)
+			)
+			_command_grid.add_child(sell_f)
+			var sell_w := _make_action_button("Vender Mad\n(-100 -> +75 Ouro)", false, 174.0, 52.0)
+			sell_w.pressed.connect(func() -> void:
+				if GameState.spend_resources({"wood": 100}):
+					GameState.add_resources(0.0, 0.0, 75.0, 0.0)
+					GameState.notify("Vendeu 100 Madeira por +75 Ouro.", false)
+			)
+			_command_grid.add_child(sell_w)
+			var buy_f := _make_action_button("Comprar Alim\n(-130 Ouro -> +100)", false, 174.0, 52.0)
+			buy_f.pressed.connect(func() -> void:
+				if GameState.spend_resources({"gold": 130}):
+					GameState.add_resources(100.0, 0.0, 0.0, 0.0)
+					GameState.notify("Comprou +100 Alimento por 130 Ouro.", false)
+			)
+			_command_grid.add_child(buy_f)
+			var buy_w := _make_action_button("Comprar Mad\n(-130 Ouro -> +100)", false, 174.0, 52.0)
+			buy_w.pressed.connect(func() -> void:
+				if GameState.spend_resources({"gold": 130}):
+					GameState.add_resources(0.0, 100.0, 0.0, 0.0)
+					GameState.notify("Comprou +100 Madeira por 130 Ouro.", false)
+			)
+			_command_grid.add_child(buy_w)
+			if not bool(GameState.get_meta("market_coinage_done", false)):
+				var cn_lck: bool = GameState.current_age < 3
+				var cn_cost: Dictionary = {"food": 150, "wood": 150}
+				var cn_btn := _make_action_button("Cunhagem\n[Era 3]" if cn_lck else "Cunhagem\n(%s)" % PantheonCatalog.format_cost(cn_cost), false, 174.0, 52.0)
+				cn_btn.disabled = cn_lck
+				cn_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(cn_cost):
+						GameState.set_meta("market_coinage_done", true)
+						GameState.notify("Cunhagem pesquisada! (+20%% ouro das Caravanas)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(cn_btn)
 		elif first.building_kind == "fortress":
 			if not bool(GameState.get_meta("siege_engineers_done", false)):
 				var se_locked: bool = GameState.current_age < 3
