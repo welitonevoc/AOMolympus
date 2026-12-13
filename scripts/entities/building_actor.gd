@@ -353,11 +353,32 @@ func _rebuild_visual(animate_pop: bool) -> void:
 		child.queue_free()
 	var mesh_root: Node3D = ModelLibrary.create_building_visual(pantheon_id, building_kind, age_tier, faction)
 	_visual_holder.add_child(mesh_root)
+	_ground_building_mesh(mesh_root)
 	if animate_pop and is_constructed:
 		_visual_holder.scale = Vector3(1.0, 0.72, 1.0)
 		var tw := create_tween()
 		tw.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		tw.tween_property(_visual_holder, "scale", Vector3.ONE, 0.45)
+
+
+func _ground_building_mesh(root_node: Node3D) -> void:
+	if root_node == null:
+		return
+	var min_y: float = 9999.0
+	var stack: Array[Node] = [root_node]
+	while not stack.is_empty():
+		var cur: Node = stack.pop_back()
+		if cur is MeshInstance3D:
+			var mi: MeshInstance3D = cur as MeshInstance3D
+			var aabb: AABB = mi.get_aabb()
+			if aabb.size.length_squared() > 0.0001:
+				var local_bottom: float = aabb.position.y * mi.scale.y + mi.position.y
+				if local_bottom < min_y:
+					min_y = local_bottom
+		for ch in cur.get_children():
+			stack.append(ch)
+	if min_y < 9000.0:
+		root_node.position.y -= (min_y + 0.12)
 
 
 func _apply_construction_visual() -> void:
