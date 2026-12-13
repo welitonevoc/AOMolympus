@@ -67,6 +67,7 @@ Use como **consulta de referência** (sob TASK do CEO) quando o pedido envolver 
 | `cenarios.md` | Cenários | Objetivos, cinemáticas, branching, victory, multiplayer triggers |
 | `modelos_animacoes.md` | Modelos | .bar/.gr2/.grn, .lng, skeletons, sockets, LODs, particles, attachments |
 | `data_modding.md` | Modding | Extração .bar, edição binária, ferramentas, workflow, testing, versionamento |
+| `engine_re_craft_anything.md` | Engenharia Reversa | Análise `aomxnocd.exe` + `granny.dll` (Ghidra 12.1.4) + 17.801 strings `language.dll`/`xpacklanguage.dll` + catálogo XS/C++ |
 | `convencoes.md` | Convenções | Tiles (4m), escalas, naming, IDs, enums, versionamento de mods |
 
 ## Scripts (Python 3, stdlib only — Termux ready)
