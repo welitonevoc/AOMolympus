@@ -1083,7 +1083,7 @@ func _refresh_power_buttons_state() -> void:
 		var can_afford: bool = GameState.can_afford({"favor": float(cost)})
 
 		var short_name: String = String(spec.get("short", pid))
-		var sym: String = _get_power_symbol(pid)
+		var sym: String = "" if btn.icon != null else _get_power_symbol(pid)
 		btn.tooltip_text = "%s (%d Favor)" % [short_name, cost]
 		var sb := StyleBoxFlat.new()
 		sb.set_corner_radius_all(4)
