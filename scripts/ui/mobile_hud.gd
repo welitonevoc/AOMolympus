@@ -2528,6 +2528,93 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(se_btn)
+		elif first.building_kind == "tower":
+			var tw_tier: int = int(GameState.get_meta("tower_line_tier", 0))
+			if tw_tier < 3:
+				var tn: Array[String] = ["Torre de Vigia", "Torre de Guarda", "Torre Balista"]
+				var ta: Array[int] = [2, 3, 4]
+				var tc: Array[Dictionary] = [{"wood": 100, "gold": 100}, {"wood": 200, "gold": 200}, {"wood": 300, "gold": 300}]
+				var tm: Array[float] = [1.25, 1.25, 1.30]
+				var t_lck: bool = GameState.current_age < ta[tw_tier]
+				var t_txt: String = "%s\n[Era %d]" % [tn[tw_tier], ta[tw_tier]] if t_lck else "%s\n(%s)" % [tn[tw_tier], PantheonCatalog.format_cost(tc[tw_tier])]
+				var tb := _make_action_button(t_txt, false, 174.0, 52.0)
+				tb.disabled = t_lck
+				tb.pressed.connect(func() -> void:
+					if GameState.spend_resources(tc[tw_tier]):
+						GameState.set_meta("tower_line_tier", tw_tier + 1)
+						for b in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(b) and b is BuildingActor and String((b as BuildingActor).building_kind) == "tower":
+								var ba: BuildingActor = b as BuildingActor
+								ba.max_hp = int(round(float(ba.max_hp) * tm[tw_tier]))
+								ba.current_hp = mini(ba.max_hp, int(round(float(ba.current_hp) * tm[tw_tier])))
+								ba.attack_damage *= tm[tw_tier]
+						GameState.notify("%s pesquisada! (+%d%% HP/Ataque)" % [tn[tw_tier], int(round((tm[tw_tier] - 1.0) * 100.0))], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(tb)
+			if not bool(GameState.get_meta("tower_crenellations_done", false)):
+				var cr_lck: bool = GameState.current_age < 3
+				var cr_cost: Dictionary = {"wood": 150, "gold": 100}
+				var cr_txt: String = "Seteiras\n[Era 3]" if cr_lck else "Seteiras\n(%s)" % PantheonCatalog.format_cost(cr_cost)
+				var cr_btn := _make_action_button(cr_txt, false, 174.0, 52.0)
+				cr_btn.disabled = cr_lck
+				cr_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(cr_cost):
+						GameState.set_meta("tower_crenellations_done", true)
+						for b in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(b) and b is BuildingActor and String((b as BuildingActor).building_kind) == "tower":
+								(b as BuildingActor).attack_range += 3.0
+						GameState.notify("Seteiras pesquisadas! (+3m alcance nas Torres)", false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(cr_btn)
+		elif first.building_kind == "storehouse":
+			var wood_t: int = int(GameState.get_meta("eco_wood_tier", 0))
+			if wood_t < 3:
+				var wn: Array[String] = ["Machado Manual", "Serra de Arco", "Carpinteiros"]
+				var wa: Array[int] = [1, 2, 3]
+				var wc: Array[Dictionary] = [{"food": 75, "gold": 50}, {"food": 150, "gold": 100}, {"food": 250, "gold": 150}]
+				var w_lck: bool = GameState.current_age < wa[wood_t]
+				var w_btn := _make_action_button("%s\n[Era %d]" % [wn[wood_t], wa[wood_t]] if w_lck else "%s\n(%s)" % [wn[wood_t], PantheonCatalog.format_cost(wc[wood_t])], false, 174.0, 52.0)
+				w_btn.disabled = w_lck
+				w_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(wc[wood_t]):
+						GameState.set_meta("eco_wood_tier", wood_t + 1)
+						GameState.notify("%s pesquisado! (+15%% coleta de Madeira)" % wn[wood_t], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(w_btn)
+			var gold_t: int = int(GameState.get_meta("eco_gold_tier", 0))
+			if gold_t < 3:
+				var gn: Array[String] = ["Picareta", "Poco de Mina", "Pedreira"]
+				var ga: Array[int] = [1, 2, 3]
+				var gc: Array[Dictionary] = [{"food": 75, "wood": 50}, {"food": 150, "wood": 100}, {"food": 250, "wood": 150}]
+				var g_lck: bool = GameState.current_age < ga[gold_t]
+				var g_btn := _make_action_button("%s\n[Era %d]" % [gn[gold_t], ga[gold_t]] if g_lck else "%s\n(%s)" % [gn[gold_t], PantheonCatalog.format_cost(gc[gold_t])], false, 174.0, 52.0)
+				g_btn.disabled = g_lck
+				g_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(gc[gold_t]):
+						GameState.set_meta("eco_gold_tier", gold_t + 1)
+						GameState.notify("%s pesquisada! (+15%% coleta de Ouro)" % gn[gold_t], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(g_btn)
+		elif first.building_kind == "granary":
+			var food_t: int = int(GameState.get_meta("eco_food_tier", 0))
+			if food_t < 3:
+				var fn: Array[String] = ["Caes de Caca", "Arado", "Irrigacao"]
+				var fa: Array[int] = [1, 2, 3]
+				var fc: Array[Dictionary] = [{"wood": 50, "gold": 50}, {"wood": 120, "gold": 100}, {"wood": 220, "gold": 150}]
+				var f_lck: bool = GameState.current_age < fa[food_t]
+				var f_btn := _make_action_button("%s\n[Era %d]" % [fn[food_t], fa[food_t]] if f_lck else "%s\n(%s)" % [fn[food_t], PantheonCatalog.format_cost(fc[food_t])], false, 174.0, 52.0)
+				f_btn.disabled = f_lck
+				f_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(fc[food_t]):
+						GameState.set_meta("eco_food_tier", food_t + 1)
+						GameState.notify("%s pesquisado! (+15%% coleta de Alimento)" % fn[food_t], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(f_btn)
 		elif trainable.is_empty():
 			var back_btn := _make_action_button("Centro Urbano", false, 174.0, 52.0)
 			back_btn.pressed.connect(func() -> void:
