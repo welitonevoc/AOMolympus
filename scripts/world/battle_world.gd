@@ -435,26 +435,36 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		if r_pos.distance_to(player_base_pos) > 22.0 and r_pos.distance_to(enemy_base_pos) > 22.0:
 			_spawn_relic_altar(r_data, r_pos)
 
-	# 4. === BASE DO JOGADOR (Padrão AoM Original: 1 TC + 3 Aldeões + 1 Batedor) ===
+	# 4. === BASE DO JOGADOR (Roster inicial oficial por panteão — AomOfficialTables) ===
 	var tc: BuildingActor = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
 
 	var starting_villagers: Array = []
-	for offset in [Vector3(-5.0, 0.0, 7.5), Vector3(0.0, 0.0, 8.2), Vector3(5.0, 0.0, 7.5)]:
-		var v: UnitActor = spawn_unit("villager", player_base_pos + offset, "player", pantheon_id)
-		starting_villagers.append(v)
+	var player_roster: Array = AomOfficialTables.get_starting_units(pantheon_id)
+	var first_scout: UnitActor = null
+	for i in range(player_roster.size()):
+		var u_kind: String = String(player_roster[i])
+		var angle: float = -0.9 + (float(i) / maxf(1.0, float(player_roster.size() - 1))) * 1.8
+		var offset := Vector3(sin(angle) * 8.0, 0.0, cos(angle) * 8.0)
+		var u_actor: UnitActor = spawn_unit(u_kind, player_base_pos + offset, "player", pantheon_id)
+		if u_actor != null:
+			if u_kind == "villager":
+				starting_villagers.append(u_actor)
+			elif u_kind == "scout" and first_scout == null:
+				first_scout = u_actor
 
 	if not starting_villagers.is_empty():
 		call_deferred("_start_villager_demo_action", starting_villagers[0])
+	if first_scout != null:
+		first_scout.set_auto_scout(true)
 
-	var scout: UnitActor = spawn_unit("scout", player_base_pos + Vector3(8.0, 0.0, -4.0), "player", pantheon_id)
-	if scout != null:
-		scout.set_auto_scout(true)
-
-	# 5. === CIDADELA INIMIGA (Padrão AoM Original: 1 TC + 3 Aldeões + 1 Batedor) ===
+	# 5. === CIDADELA INIMIGA (Roster inicial oficial por panteão — AomOfficialTables) ===
 	spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
-	for e_offset in [Vector3(-5.0, 0.0, 7.5), Vector3(0.0, 0.0, 8.2), Vector3(5.0, 0.0, 7.5)]:
-		spawn_unit("villager", enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
-	spawn_unit("scout", enemy_base_pos + Vector3(-8.0, 0.0, 4.0), "enemy", enemy_pantheon_id)
+	var enemy_roster: Array = AomOfficialTables.get_starting_units(enemy_pantheon_id)
+	for i in range(enemy_roster.size()):
+		var e_kind: String = String(enemy_roster[i])
+		var e_angle: float = -0.9 + (float(i) / maxf(1.0, float(enemy_roster.size() - 1))) * 1.8
+		var e_offset := Vector3(sin(e_angle) * 8.0, 0.0, -cos(e_angle) * 8.0)
+		spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
 
 	# 6. Sincroniza Fog of War e limites da câmera com o tamanho da arena
 	if _fog_system != null:

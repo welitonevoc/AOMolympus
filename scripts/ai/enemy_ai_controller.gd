@@ -55,11 +55,12 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 	var pantheon_spec: Dictionary = PantheonCatalog.get_pantheon(GameState.enemy_pantheon)
 	var start_bonus: Dictionary = pantheon_spec.get("starting_bonus", {})
 
+	var base_res: Dictionary = AomOfficialTables.STARTING_RESOURCES_1V1
 	_ai_resources = {
-		"food": 320.0 + float(start_bonus.get("food", 0.0)),
-		"wood": 260.0 + float(start_bonus.get("wood", 0.0)),
-		"gold": 220.0 + float(start_bonus.get("gold", 0.0)),
-		"favor": 25.0 + float(start_bonus.get("favor", 0.0))
+		"food": float(base_res.get("food", 300.0)) + float(start_bonus.get("food", 0.0)),
+		"wood": float(base_res.get("wood", 200.0)) + float(start_bonus.get("wood", 0.0)),
+		"gold": float(base_res.get("gold", 100.0)) + float(start_bonus.get("gold", 0.0)),
+		"favor": float(base_res.get("favor", 0.0)) + float(start_bonus.get("favor", 0.0))
 	}
 	_built_kinds = {"town_center": true, "barracks": true, "tower": true}
 
