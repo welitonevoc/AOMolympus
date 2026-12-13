@@ -434,6 +434,46 @@ const BUILDINGS: Dictionary = {
 		"attack_range": 0.0,
 		"attack_cooldown": 0.0,
 	},
+	"storehouse": {
+		"kind": "storehouse",
+		"name": "Armazém",
+		"min_age": 1,
+		"cost": {"wood": 50},
+		"base_hp": 350,
+		"hp_per_age": 70,
+		"hack_armor": 0.40,
+		"pierce_armor": 0.90,
+		"crush_armor": 0.05,
+		"pop_bonus": 0,
+		"dropoff_resources": ["wood", "gold"],
+		"build_time": 7.0,
+		"footprint": 1.6,
+		"vision_radius": 10.0,
+		"favor_rate": 0.0,
+		"attack_damage": 0.0,
+		"attack_range": 0.0,
+		"attack_cooldown": 0.0,
+	},
+	"granary": {
+		"kind": "granary",
+		"name": "Celeiro",
+		"min_age": 1,
+		"cost": {"wood": 50},
+		"base_hp": 350,
+		"hp_per_age": 70,
+		"hack_armor": 0.40,
+		"pierce_armor": 0.90,
+		"crush_armor": 0.05,
+		"pop_bonus": 0,
+		"dropoff_resources": ["food"],
+		"build_time": 7.0,
+		"footprint": 1.6,
+		"vision_radius": 10.0,
+		"favor_rate": 0.0,
+		"attack_damage": 0.0,
+		"attack_range": 0.0,
+		"attack_cooldown": 0.0,
+	},
 	"temple": {
 				"kind": "temple",
 				"name": "Templo",
@@ -596,7 +636,7 @@ const BUILDINGS: Dictionary = {
 	},
 }
 
-const VILLAGER_BUILD_ORDER: Array[String] = ["house", "temple", "barracks", "archery", "stable", "tower", "fortress", "shrine", "wonder", "titan_gate"]
+const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "temple", "barracks", "archery", "stable", "tower", "fortress", "shrine", "wonder", "titan_gate"]
 
 const UNITS: Dictionary = {
 	"villager": {
