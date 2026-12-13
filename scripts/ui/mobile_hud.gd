@@ -2642,6 +2642,28 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(om_btn)
+		elif first.building_kind == "wall":
+			var w_tier: int = int(GameState.get_meta("wall_line_tier", 0))
+			if w_tier < 3:
+				var wn: Array[String] = ["Muro de Pedra", "Muralha Fortificada", "Muralha Cidadela"]
+				var wa: Array[int] = [2, 3, 4]
+				var wc: Array[Dictionary] = [{"wood": 150, "gold": 100}, {"wood": 250, "gold": 200}, {"wood": 350, "gold": 300}]
+				var wm: Array[float] = [1.65, 1.50, 1.50]
+				var w_lck: bool = GameState.current_age < wa[w_tier]
+				var w_btn := _make_action_button("%s\n[Era %d]" % [wn[w_tier], wa[w_tier]] if w_lck else "%s\n(%s)" % [wn[w_tier], PantheonCatalog.format_cost(wc[w_tier])], false, 174.0, 52.0)
+				w_btn.disabled = w_lck
+				w_btn.pressed.connect(func() -> void:
+					if GameState.spend_resources(wc[w_tier]):
+						GameState.set_meta("wall_line_tier", w_tier + 1)
+						for b in get_tree().get_nodes_in_group("faction_player"):
+							if is_instance_valid(b) and b is BuildingActor and String((b as BuildingActor).building_kind) == "wall":
+								var ba: BuildingActor = b as BuildingActor
+								ba.max_hp = int(round(float(ba.max_hp) * wm[w_tier]))
+								ba.current_hp = mini(ba.max_hp, int(round(float(ba.current_hp) * wm[w_tier])))
+						GameState.notify("%s pesquisada! (+%d%% HP nas Muralhas)" % [wn[w_tier], int(round((wm[w_tier] - 1.0) * 100.0))], false)
+						_rebuild_command_grid()
+				)
+				_command_grid.add_child(w_btn)
 		elif first.building_kind == "fortress":
 			if not bool(GameState.get_meta("siege_engineers_done", false)):
 				var se_locked: bool = GameState.current_age < 3
