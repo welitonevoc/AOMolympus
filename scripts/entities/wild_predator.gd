@@ -8,6 +8,7 @@ const STATS: Dictionary = {
 	"hyena": {"hp": 100.0, "dmg": 8.0, "speed": 4.8, "aggro": 9.0, "color": "#a8845a", "scale": 0.9},
 	"bear": {"hp": 220.0, "dmg": 16.0, "speed": 3.8, "aggro": 8.0, "color": "#4a3427", "scale": 1.4},
 	"crocodile": {"hp": 200.0, "dmg": 14.0, "speed": 3.2, "aggro": 7.0, "color": "#3f6b3a", "scale": 1.3},
+	"hippo": {"hp": 240.0, "dmg": 14.0, "speed": 4.0, "aggro": 6.5, "color": "#6b5f66", "scale": 1.35},
 }
 const LEASH: float = 28.0
 const ATTACK_RANGE: float = 1.6

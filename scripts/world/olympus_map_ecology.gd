@@ -23,6 +23,8 @@ const SPECIES: Dictionary = {
 	"elephant": {"food": 800.0, "kind": "hunt", "color": "#6b7280", "scale": 1.9},
 	"caribou": {"food": 300.0, "kind": "hunt", "color": "#8a7a68", "scale": 1.0},
 	"walrus": {"food": 400.0, "kind": "hunt", "color": "#7c6a5a", "scale": 1.2},
+	"hippo": {"food": 400.0, "kind": "hunt", "color": "#6b5f66", "scale": 1.35},
+	"monkey": {"food": 100.0, "kind": "hunt", "color": "#8c6239", "scale": 0.65},
 	"fish": {"food": 250.0, "kind": "fish", "color": "#38bdf8", "scale": 0.7},
 	"whale": {"food": 1400.0, "kind": "fish", "color": "#1e3a8a", "scale": 2.6},
 }
@@ -74,8 +76,8 @@ const PROFILES: Dictionary = {
 		"tree_clusters": 14, "tree_style": "palm",
 		"herd": "chicken", "berry": true,
 		"near": [{"s": "gazelle", "n": [3, 5], "g": 3}],
-		"mid": [{"s": "zebra", "n": [2, 4], "g": 3}],
-		"far": [{"s": "elephant", "n": [1, 2], "g": 1}],
+		"mid": [{"s": "zebra", "n": [2, 4], "g": 3}, {"s": "hippo", "n": [1, 2], "g": 2}],
+		"far": [{"s": "elephant", "n": [1, 2], "g": 1}, {"s": "monkey", "n": [2, 3], "g": 3}],
 		"fish": 16,
 	},
 	"savannah_hunt": {
