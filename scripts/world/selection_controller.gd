@@ -300,12 +300,23 @@ func _issue_context_order(screen_pos: Vector2) -> void:
 		AudioDirector.play_sfx_3d("voice_order", ground_pos, GameState.active_pantheon)
 
 
-func _command_units_attack(units: Array, target: Node3D) -> void:
+func _unit_net_ids(units: Array) -> Array:
+	var ids: Array = []
 	for u in units:
-		u.command_attack(target)
+		if u is UnitActor and (u as UnitActor).net_id > 0:
+			ids.append((u as UnitActor).net_id)
+	return ids
+
+
+func _command_units_attack(units: Array, target: Node3D) -> void:
+	if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active and ("net_id" in target) and int(target.net_id) > 0:
+		MultiplayerManager.send_attack_command(_unit_net_ids(units), int(target.net_id))
+	else:
+		for u in units:
+			u.command_attack(target)
 	_spawn_ring_marker(target.global_position, Color("#ef4444"), Color("#fca5a5"), CursorManager.CursorType.ATTACK)
 	AudioDirector.play_sfx_3d("voice_order", target.global_position, GameState.active_pantheon)
-	var target_name: String = target.get_display_name() if target.has_method("get_display_name") else target.name
+	var target_name: String = target.get_display_name() if target.has_method("get_display_name") else String(target.name)
 	GameState.notify("Atacando %s!" % target_name, false)
 
 
@@ -363,6 +374,9 @@ func _move_units_in_formation(units: Array, center: Vector3) -> void:
 	centroid /= float(units.size())
 
 	var valid_center := _clamp_to_walkable_terrain(center, centroid)
+	if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active:
+		MultiplayerManager.send_move_command(_unit_net_ids(units), valid_center, GameState.active_formation)
+		return
 
 	var facing_dir := Vector3(valid_center.x - centroid.x, 0.0, valid_center.z - centroid.z)
 	if facing_dir.length_squared() < 0.01:
@@ -549,18 +563,21 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		CursorManager.reset_cursor()
 		return
 	if world != null and world.has_method("spawn_building"):
-		var building: BuildingActor = world.spawn_building(kind, pos, false, "player", GameState.active_pantheon)
-		if claimed_settlement != null and is_instance_valid(claimed_settlement):
-			claimed_settlement.queue_free()
 		var builders := _get_selected_villagers()
 		if builders.is_empty():
 			var idle := _find_any_villager()
 			if idle != null:
 				builders.append(idle)
-		for v in builders:
-			v.command_build(building)
+		if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active:
+			MultiplayerManager.send_build_command(_unit_net_ids(builders), kind, pos, MultiplayerManager.get_local_faction(), GameState.active_pantheon)
+		else:
+			var building: BuildingActor = world.spawn_building(kind, pos, false, "player", GameState.active_pantheon)
+			if claimed_settlement != null and is_instance_valid(claimed_settlement):
+				claimed_settlement.queue_free()
+			for v in builders:
+				v.command_build(building)
+			GameState.set_selection([building])
 		CursorManager.spawn_tactical_ping(world, pos, CursorManager.CursorType.BUILD, Color("#3b82f6"), Color("#93c5fd"))
-		GameState.set_selection([building])
 	GameState.cancel_build_mode()
 	CursorManager.reset_cursor()
 
@@ -592,10 +609,13 @@ func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array[UnitActor]
 		return
 	if world != null and world.has_method("spawn_building"):
 		var pos: Vector3 = settlement.global_position
-		var building: BuildingActor = world.spawn_building("town_center", pos, false, "player", GameState.active_pantheon)
-		settlement.queue_free()
-		for v in villagers:
-			v.command_build(building)
+		if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active:
+			MultiplayerManager.send_build_command(_unit_net_ids(villagers), "town_center", pos, MultiplayerManager.get_local_faction(), GameState.active_pantheon)
+		else:
+			var building: BuildingActor = world.spawn_building("town_center", pos, false, "player", GameState.active_pantheon)
+			settlement.queue_free()
+			for v in villagers:
+				v.command_build(building)
 		_spawn_ring_marker(pos, Color("#3b82f6"), Color("#93c5fd"), CursorManager.CursorType.BUILD)
 		AudioDirector.play_sfx_3d("voice_order", pos, GameState.active_pantheon)
 		GameState.notify("Aldeoes fundando novo Centro Urbano no Assentamento!", false)

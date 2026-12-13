@@ -282,13 +282,20 @@ func _on_host_pressed() -> void:
 	my_ready = true
 	players.clear()
 	players[1] = {"name": "Host", "god_idx": my_god_idx, "team": my_team, "ready": true}
+	if MultiplayerManager != null:
+		MultiplayerManager.is_multiplayer_active = true
+		MultiplayerManager.is_host = true
+		MultiplayerManager.local_player_info["faction"] = "player"
+		MultiplayerManager.room_code = "OLYM-%04d" % (randi() % 9000 + 1000)
+		MultiplayerManager.connected_players = players.duplicate(true)
 	_refresh_players_ui()
 	start_btn.disabled = false
 	ready_btn.disabled = false
 	ready_btn.button_pressed = true
 	host_btn.disabled = true
 	join_btn.disabled = true
-	status_label.text = "Sala criada na porta %d. Aguardando jogadores..." % port
+	var rcode: String = MultiplayerManager.room_code if MultiplayerManager != null else ""
+	status_label.text = "Sala %s criada na porta %d. Aguardando jogadores..." % [rcode, port]
 	signal_host_started.emit(MAJOR_GODS[my_god_idx]["pantheon"], "norse")
 
 func _on_join_pressed() -> void:
@@ -301,6 +308,10 @@ func _on_join_pressed() -> void:
 		return
 	multiplayer.multiplayer_peer = multiplayer_peer
 	is_host = false
+	if MultiplayerManager != null:
+		MultiplayerManager.is_multiplayer_active = true
+		MultiplayerManager.is_host = false
+		MultiplayerManager.local_player_info["faction"] = "enemy"
 	biome_opt.disabled = true
 	mode_opt.disabled = true
 	size_opt.disabled = true
@@ -406,20 +417,36 @@ func _refresh_players_ui() -> void:
 		players_vbox.add_child(lbl)
 
 func _on_start_pressed() -> void:
-	if is_host:
-		_rpc_start_match.rpc(selected_biome)
+	if not is_host:
+		return
+	for pid in players:
+		if not bool(players[pid].get("ready", false)):
+			status_label.text = "Aguardando todos os jogadores marcarem PRONTO."
+			return
+	var shared_seed: int = randi() % 900000 + 100000
+	var size_keys: Array[String] = ["compact", "standard", "epic"]
+	var size_id: String = size_keys[clampi(selected_size, 0, size_keys.size() - 1)]
+	_rpc_start_match.rpc(selected_biome, shared_seed, size_id, GameState.active_random_map_preset, players)
 
 @rpc("authority", "call_local", "reliable")
-func _rpc_start_match(biome: String) -> void:
+func _rpc_start_match(biome: String, shared_seed: int, size_id: String, map_preset: String, synced_players: Dictionary) -> void:
 	signal_game_starting.emit()
 	var god_info: Dictionary = MAJOR_GODS[my_god_idx]
 	GameState.active_campaign_id = ""
 	GameState.active_pantheon = god_info["pantheon"]
 	GameState.active_major_god = god_info["id"]
 	GameState.active_biome = biome
+	GameState.active_map_size = size_id
+	GameState.active_random_map_preset = map_preset
+	GameState.map_seed = shared_seed
+	if MultiplayerManager != null:
+		MultiplayerManager.connected_players = synced_players.duplicate(true)
+		MultiplayerManager.reset_net_ids()
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_back_pressed() -> void:
-	if multiplayer.multiplayer_peer != null:
+	if MultiplayerManager != null:
+		MultiplayerManager.cleanup_network()
+	elif multiplayer.multiplayer_peer != null:
 		multiplayer.multiplayer_peer = null
 	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")

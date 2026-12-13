@@ -30,6 +30,7 @@ var _startup_config: OlympusStartupConfig = null
 var _command_bindings: OlympusCommandBindings = null
 var _last_idle_villager_idx: int = -1
 var _auto_economy_timer: float = 0.0
+var _mp_snapshot_timer: float = 0.0
 
 
 func _process(delta: float) -> void:
@@ -39,6 +40,11 @@ func _process(delta: float) -> void:
 	if _auto_economy_timer >= 2.5:
 		_auto_economy_timer = 0.0
 		_auto_assign_idle_villagers()
+	if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active and MultiplayerManager.is_host:
+		_mp_snapshot_timer += delta
+		if _mp_snapshot_timer >= 0.20:
+			_mp_snapshot_timer = 0.0
+			_send_mp_state_snapshot()
 
 
 func _ready() -> void:
@@ -106,6 +112,11 @@ func _ready() -> void:
 	GameState.match_started_signal.connect(_on_match_started)
 	GameState.lighting_changed.connect(_apply_day_night_lighting)
 	GameState.divine_summoned_signal.connect(_on_divine_summoned)
+	if MultiplayerManager != null:
+		MultiplayerManager.rts_command_received.connect(_on_mp_command_received)
+		MultiplayerManager.state_snapshot_received.connect(_on_mp_state_snapshot_received)
+		MultiplayerManager.player_connected.connect(_on_mp_player_reconnected)
+		MultiplayerManager.full_state_reconnect_received.connect(_on_mp_full_state_reconnect)
 	_apply_day_night_lighting(GameState.is_night)
 
 	call_deferred("_setup_match_initialization")
@@ -350,6 +361,13 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	for proj in _projectiles_root.get_children():
 		proj.queue_free()
 
+	if MultiplayerManager != null:
+		MultiplayerManager.reset_net_ids()
+		if _ai_controller != null:
+			var is_pvp: bool = MultiplayerManager.has_human_opponent()
+			_ai_controller.set_process(not is_pvp)
+			_ai_controller.set_physics_process(not is_pvp)
+
 	# 1. Obtem tamanho dinamico da arena conforme o tamanho do mapa configurado
 	arena_size = GameState.get_active_arena_size()
 	_setup_navigation_mesh()
@@ -502,6 +520,8 @@ func spawn_building(
 	var pid: String = GameState.active_pantheon if p_pantheon.is_empty() else p_pantheon
 	var age: int = (GameState.current_age if p_faction == "player" else GameState.enemy_age) if p_age < 1 else p_age
 	var b := BuildingActor.new()
+	if MultiplayerManager != null:
+		b.net_id = MultiplayerManager.allocate_net_id()
 	b.setup(pid, kind, age, starts_complete, p_faction)
 	b.position = Vector3(world_pos.x, BiomeMapGenerator.get_height(world_pos.x, world_pos.z), world_pos.z)
 	b.training_completed.connect(_on_building_training_completed)
@@ -525,6 +545,8 @@ func spawn_unit(
 ) -> UnitActor:
 	var pid: String = GameState.active_pantheon if p_pantheon.is_empty() else p_pantheon
 	var u := UnitActor.new()
+	if MultiplayerManager != null:
+		u.net_id = MultiplayerManager.allocate_net_id()
 	u.setup(pid, unit_kind, p_faction)
 	u.position = Vector3(world_pos.x, BiomeMapGenerator.get_height(world_pos.x, world_pos.z), world_pos.z)
 	u.projectile_requested.connect(_on_projectile_requested)
@@ -1143,3 +1165,136 @@ func _parse_pos_safe(raw_pos: Variant) -> Vector3:
 	if raw_pos is Array and raw_pos.size() >= 3:
 		return Vector3(float(raw_pos[0]), float(raw_pos[1]), float(raw_pos[2]))
 	return Vector3.ZERO
+
+
+# ==============================================================================
+# Sincronizacao Multiplayer (Host-Autoritativo + Snapshots Delta + Reconexao)
+# ==============================================================================
+
+func _find_unit_by_net_id(nid: int) -> UnitActor:
+	for n in get_tree().get_nodes_in_group("units"):
+		if n is UnitActor and (n as UnitActor).net_id == nid:
+			return n as UnitActor
+	return null
+
+
+func _find_entity_by_net_id(nid: int) -> Node3D:
+	var u: UnitActor = _find_unit_by_net_id(nid)
+	if u != null:
+		return u
+	for b in get_tree().get_nodes_in_group("buildings"):
+		if b is BuildingActor and (b as BuildingActor).net_id == nid:
+			return b as BuildingActor
+	return null
+
+
+func _send_mp_state_snapshot() -> void:
+	var units_snap: Array = []
+	for n in get_tree().get_nodes_in_group("units"):
+		if n is UnitActor and is_instance_valid(n):
+			var u: UnitActor = n as UnitActor
+			if u.net_id > 0:
+				units_snap.append([u.net_id, snappedf(u.global_position.x, 0.05), snappedf(u.global_position.z, 0.05), u.current_hp])
+	var bld_snap: Array = []
+	for n in get_tree().get_nodes_in_group("buildings"):
+		if n is BuildingActor and is_instance_valid(n):
+			var b: BuildingActor = n as BuildingActor
+			if b.net_id > 0:
+				bld_snap.append([b.net_id, b.current_hp, int(b.build_progress * 100.0)])
+	MultiplayerManager.send_state_snapshot({"u": units_snap, "b": bld_snap})
+
+
+func _on_mp_state_snapshot_received(snapshot: Dictionary) -> void:
+	if MultiplayerManager != null and MultiplayerManager.is_host:
+		return
+	var units_snap: Array = snapshot.get("u", [])
+	for item in units_snap:
+		if item is Array and item.size() >= 4:
+			var u: UnitActor = _find_unit_by_net_id(int(item[0]))
+			if u != null:
+				var target_x: float = float(item[1])
+				var target_z: float = float(item[2])
+				var target_pos := Vector3(target_x, BiomeMapGenerator.get_height(target_x, target_z), target_z)
+				if u.global_position.distance_to(target_pos) > 0.35:
+					u.global_position = u.global_position.lerp(target_pos, 0.45)
+				u.current_hp = int(item[3])
+				u._update_hp_bar()
+	var bld_snap: Array = snapshot.get("b", [])
+	for item in bld_snap:
+		if item is Array and item.size() >= 3:
+			var ent: Node3D = _find_entity_by_net_id(int(item[0]))
+			if ent is BuildingActor:
+				var b: BuildingActor = ent as BuildingActor
+				b.current_hp = int(item[1])
+				b.build_progress = clampf(float(item[2]) / 100.0, 0.0, 1.0)
+
+
+func _on_mp_command_received(command_name: String, data: Dictionary) -> void:
+	match command_name:
+		"move_units":
+			var pos: Vector3 = _parse_pos_safe(data.get("position", []))
+			var ids: Array = data.get("unit_ids", [])
+			for i in range(ids.size()):
+				var u: UnitActor = _find_unit_by_net_id(int(ids[i]))
+				if u != null:
+					var offset := Vector3(float(i % 4 - 1) * 1.8, 0.0, float(int(i / 4)) * 1.8)
+					u.command_move(pos + offset)
+		"attack_target":
+			var target: Node3D = _find_entity_by_net_id(int(data.get("target_id", 0)))
+			if target == null:
+				return
+			for raw_id in data.get("unit_ids", []):
+				var u: UnitActor = _find_unit_by_net_id(int(raw_id))
+				if u != null:
+					u.command_attack(target)
+		"gather_resource":
+			var rpos: Vector3 = _parse_pos_safe(data.get("pos", []))
+			var nearest_res: ResourceNode = null
+			var best_d: float = 8.0
+			for r in get_tree().get_nodes_in_group("resources"):
+				if r is ResourceNode and not (r as ResourceNode).is_depleted():
+					var d: float = (r as ResourceNode).global_position.distance_to(rpos)
+					if d < best_d:
+						best_d = d
+						nearest_res = r as ResourceNode
+			if nearest_res != null:
+				for raw_id in data.get("unit_ids", []):
+					var u: UnitActor = _find_unit_by_net_id(int(raw_id))
+					if u != null:
+						u.command_gather(nearest_res)
+		"build_structure":
+			var bpos: Vector3 = _parse_pos_safe(data.get("pos", []))
+			var kind: String = String(data.get("kind", "house"))
+			var fac: String = String(data.get("faction", "player"))
+			var pan: String = String(data.get("pantheon", GameState.active_pantheon))
+			var b: BuildingActor = spawn_building(kind, bpos, false, fac, pan)
+			if kind == "town_center":
+				for s in get_tree().get_nodes_in_group("neutral_settlements"):
+					if s is Node3D and (s as Node3D).global_position.distance_to(bpos) < 8.0:
+						s.queue_free()
+						break
+			for raw_id in data.get("unit_ids", []):
+				var u: UnitActor = _find_unit_by_net_id(int(raw_id))
+				if u != null:
+					u.command_build(b)
+		"spawn_unit":
+			var spos: Vector3 = _parse_pos_safe(data.get("pos", []))
+			spawn_unit(String(data.get("kind", "villager")), spos, String(data.get("faction", "player")), String(data.get("pantheon", GameState.active_pantheon)))
+		"cast_divine_power":
+			var ppos: Vector3 = _parse_pos_safe(data.get("pos", []))
+			if _power_system != null and _power_system.has_method("cast_power"):
+				_power_system.cast_power(String(data.get("power_id", "")), ppos, String(data.get("faction", "player")))
+
+
+func _on_mp_player_reconnected(peer_id: int, _info: Dictionary) -> void:
+	if not GameState.match_started or not MultiplayerManager.is_host:
+		return
+	if SaveLoadSystem != null and SaveLoadSystem.has_method("build_snapshot_dict"):
+		var snap: Dictionary = SaveLoadSystem.build_snapshot_dict(self, _camera_rig)
+		MultiplayerManager.send_reconnect_snapshot(peer_id, snap)
+
+
+func _on_mp_full_state_reconnect(state_data: Dictionary) -> void:
+	if not state_data.is_empty():
+		restore_world_state(state_data)
+

@@ -12,6 +12,7 @@ var faction: String = "player"
 var pantheon_id: String = "greek"
 var unit_kind: String = "villager"
 var major_god: String = ""
+var net_id: int = 0
 var role: String = "worker"
 var display_name: String = "Aldeao"
 

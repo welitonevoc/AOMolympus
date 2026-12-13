@@ -12,6 +12,7 @@ signal building_destroyed(building: Node)
 var faction: String = "player"
 var pantheon_id: String = "greek"
 var building_kind: String = "town_center"
+var net_id: int = 0
 var age_tier: int = 1
 var is_constructed: bool = true
 var build_progress: float = 1.0

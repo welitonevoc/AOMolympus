@@ -1,10 +1,9 @@
 extends Node
-## Gerenciador de Multiplayer em Tempo Real para Age of Mythology: Olympus no Godot 4 (Fase 5).
-## Suporta:
-## - ENetMultiplayerPeer nativo para partidas em LAN e IP Direto no Android / Desktop.
-## - Sincronização de comandos RTS por RPC determinísticos (Spawn de Unidades, Movimento, Ataque, Poderes Divinos).
-## - Descoberta de servidores locais (LAN Broadcast via PacketPeerUDP).
-## - Sincronização do estado de vitória/derrota e panteões selecionados.
+## Gerenciador de Multiplayer em Tempo Real para Age of Mythology: Olympus no Godot 4.
+## Arquitetura Hibrida Host-Autoritativa para Mobile/Desktop:
+## - Etapa 1: ENet LAN/IP Direto, net_id deterministico, comandos RTS autoritativos + snapshots delta (5-10Hz).
+## - Etapa 2: Validacao de versao (anti-desync estilo Voobly), Ready check, chat, ping (ms), pausa sincronizada e reconexao por token.
+## - Etapa 3: Codigo de sala (OLYM-XXXX) e conexao via servidor Relay para atravessar CGNAT em 4G/5G.
 
 signal server_created
 signal connection_succeeded
@@ -15,29 +14,59 @@ signal player_disconnected(peer_id: int)
 signal lobby_updated(players: Dictionary)
 signal lan_server_found(server_info: Dictionary)
 signal rts_command_received(command_name: String, data: Dictionary)
+signal state_snapshot_received(snapshot: Dictionary)
+signal chat_message_received(sender_name: String, message: String)
+signal ping_updated(ms: int)
+signal match_pause_changed(is_paused: bool, by_player: String)
+signal full_state_reconnect_received(state_data: Dictionary)
+signal version_mismatch(expected_version: String, received_version: String)
 
+const PROTOCOL_VERSION: String = "olympus-mp-1.0"
 const DEFAULT_PORT: int = 7777
 const MAX_PLAYERS: int = 4
 const BROADCAST_PORT: int = 7778
 const BROADCAST_INTERVAL: float = 1.5
+const PING_INTERVAL: float = 2.0
+const RECONNECT_GRACE_SECONDS: float = 35.0
 
 var is_multiplayer_active: bool = false
 var is_host: bool = false
+var is_match_paused: bool = false
+var ping_ms: int = 0
+var room_code: String = ""
+var relay_address: String = ""
+var relay_port: int = 0
+var session_token: String = ""
+
 var local_player_info: Dictionary = {
 	"name": "Jogador",
 	"pantheon": "greek",
 	"faction": "player",
-	"color": "#3b82f6"
+	"color": "#3b82f6",
+	"ready": false,
+	"version": PROTOCOL_VERSION,
+	"token": "",
+}
+var match_config: Dictionary = {
+	"biome_id": "mediterranean",
+	"map_preset": "acropolis",
+	"map_size": "standard",
+	"map_seed": 1337,
 }
 var connected_players: Dictionary = {}
+var disconnected_slots: Dictionary = {} # token -> {info, expire_msec}
 
 var _peer: ENetMultiplayerPeer = null
 var _udp_broadcast_peer: PacketPeerUDP = null
 var _udp_listen_peer: PacketPeerUDP = null
 var _broadcast_timer: float = 0.0
+var _ping_timer: float = 0.0
+var _next_net_id: int = 1
 
 
 func _ready() -> void:
+	session_token = _generate_session_token()
+	local_player_info["token"] = session_token
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
@@ -46,28 +75,67 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	# Clientes podem escutar broadcasts LAN mesmo antes de conectar
+	if not is_host and _udp_listen_peer != null:
+		_check_lan_broadcasts()
+
 	if not is_multiplayer_active:
 		return
 
-	# Host envia broadcast LAN periódico para descoberta na rede local
 	if is_host and _udp_broadcast_peer != null:
 		_broadcast_timer += delta
 		if _broadcast_timer >= BROADCAST_INTERVAL:
 			_broadcast_timer = 0.0
 			_send_lan_broadcast()
 
-	# Clientes escutam transmissões UDP para listar salas disponíveis
-	if not is_host and _udp_listen_peer != null:
-		_check_lan_broadcasts()
+	# Limpeza de slots de reconexao expirados no Host
+	if is_host and not disconnected_slots.is_empty():
+		var now_ms: int = Time.get_ticks_msec()
+		var expired: Array[String] = []
+		for tok in disconnected_slots.keys():
+			if now_ms > int(disconnected_slots[tok].get("expire_msec", 0)):
+				expired.append(String(tok))
+		for tok in expired:
+			disconnected_slots.erase(tok)
+
+	# Medicao periodica de ping (Cliente -> Host)
+	if not is_host:
+		_ping_timer += delta
+		if _ping_timer >= PING_INTERVAL:
+			_ping_timer = 0.0
+			rpc_id(1, "rpc_ping", Time.get_ticks_msec())
 
 
-## Cria um servidor Host na porta especificada
+func get_local_faction() -> String:
+	if not is_multiplayer_active:
+		return "player"
+	return String(local_player_info.get("faction", "player" if is_host else "enemy"))
+
+
+func has_human_opponent() -> bool:
+	return is_multiplayer_active and connected_players.size() >= 2
+
+
+func reset_net_ids() -> void:
+	_next_net_id = 1
+
+
+func allocate_net_id() -> int:
+	var id: int = _next_net_id
+	_next_net_id += 1
+	return id
+
+
+## Cria um servidor Host na porta especificada (LAN / IP Direto)
 func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon: String = "greek") -> Error:
 	cleanup_network()
-	
+
 	local_player_info["name"] = player_name
 	local_player_info["pantheon"] = pantheon
 	local_player_info["faction"] = "player"
+	local_player_info["ready"] = true
+	local_player_info["version"] = PROTOCOL_VERSION
+	local_player_info["token"] = session_token
 
 	_peer = ENetMultiplayerPeer.new()
 	var err: Error = _peer.create_server(port, MAX_PLAYERS)
@@ -78,26 +146,29 @@ func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon:
 	multiplayer.multiplayer_peer = _peer
 	is_multiplayer_active = true
 	is_host = true
+	room_code = _generate_room_code()
 
 	connected_players.clear()
-	connected_players[1] = local_player_info
+	connected_players[1] = local_player_info.duplicate(true)
 
-	# Inicia broadcast LAN
 	_setup_lan_broadcast()
 
-	print_rich("[color=green]⚡ MultiplayerManager: Servidor criado na porta %d![/color]" % port)
+	print_rich("[color=green]⚡ MultiplayerManager: Servidor criado na porta %d (Sala %s)![/color]" % [port, room_code])
 	server_created.emit()
 	lobby_updated.emit(connected_players)
 	return OK
 
 
-## Conecta como cliente a um servidor via IP
+## Conecta como cliente a um servidor via IP (LAN / IP Direto)
 func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_name: String = "Cliente", pantheon: String = "egyptian") -> Error:
 	cleanup_network()
 
 	local_player_info["name"] = player_name
 	local_player_info["pantheon"] = pantheon
-	local_player_info["faction"] = "enemy" # No 1v1 local, o cliente assume o papel de adversário
+	local_player_info["faction"] = "enemy"
+	local_player_info["ready"] = false
+	local_player_info["version"] = PROTOCOL_VERSION
+	local_player_info["token"] = session_token
 
 	_peer = ENetMultiplayerPeer.new()
 	var err: Error = _peer.create_client(address, port)
@@ -111,6 +182,15 @@ func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_n
 
 	print_rich("[color=cyan]⚡ MultiplayerManager: Conectando em %s:%d...[/color]" % [address, port])
 	return OK
+
+
+## Etapa 3: Conecta via Servidor Relay (4G/5G CGNAT) usando codigo de sala (ex.: OLYM-4821)
+func join_via_relay(p_relay_host: String, p_relay_port: int, p_room_code: String, player_name: String = "Cliente", pantheon: String = "egyptian") -> Error:
+	relay_address = p_relay_host.strip_edges()
+	relay_port = p_relay_port
+	room_code = p_room_code.strip_edges().to_upper()
+	local_player_info["room_code"] = room_code
+	return join_game(relay_address, relay_port, player_name, pantheon)
 
 
 ## Inicia escuta passiva por salas na mesma rede Wi-Fi/LAN
@@ -141,103 +221,295 @@ func cleanup_network() -> void:
 	multiplayer.multiplayer_peer = null
 	is_multiplayer_active = false
 	is_host = false
+	is_match_paused = false
+	ping_ms = 0
 	connected_players.clear()
+	disconnected_slots.clear()
+	reset_net_ids()
 
 
 # ==============================================================================
-# Sincronização de Comandos RTS em Tempo Real (RPC)
+# Etapa 1: Sincronizacao de Comandos RTS (Host Autoritativo) + Snapshots Delta
 # ==============================================================================
 
-## Envia ordem de movimento de unidades
-func send_move_command(unit_ids: Array, target_position: Vector3, formation: String = "box") -> void:
+func _dispatch_command(command_name: String, payload: Dictionary) -> void:
 	if not is_multiplayer_active:
 		return
-	rpc("rpc_receive_command", "move_units", {
+	payload["sender_faction"] = get_local_faction()
+	if is_host:
+		rpc("rpc_receive_command", command_name, payload)
+	else:
+		rpc_id(1, "rpc_submit_command", command_name, payload)
+
+
+func send_move_command(unit_ids: Array, target_position: Vector3, formation: String = "box") -> void:
+	_dispatch_command("move_units", {
 		"unit_ids": unit_ids,
 		"position": [target_position.x, target_position.y, target_position.z],
-		"formation": formation
+		"formation": formation,
 	})
 
 
-## Envia ordem de ataque
-func send_attack_command(unit_ids: Array, target_entity_id: String) -> void:
-	if not is_multiplayer_active:
-		return
-	rpc("rpc_receive_command", "attack_target", {
+func send_attack_command(unit_ids: Array, target_entity_id: int) -> void:
+	_dispatch_command("attack_target", {
 		"unit_ids": unit_ids,
-		"target_id": target_entity_id
+		"target_id": target_entity_id,
 	})
 
 
-## Envia criação de unidade (treinamento)
+func send_gather_command(unit_ids: Array, resource_pos: Vector3) -> void:
+	_dispatch_command("gather_resource", {
+		"unit_ids": unit_ids,
+		"pos": [resource_pos.x, resource_pos.y, resource_pos.z],
+	})
+
+
+func send_build_command(unit_ids: Array, building_kind: String, pos: Vector3, faction_name: String, pantheon_name: String) -> void:
+	_dispatch_command("build_structure", {
+		"unit_ids": unit_ids,
+		"kind": building_kind,
+		"pos": [pos.x, pos.y, pos.z],
+		"faction": faction_name,
+		"pantheon": pantheon_name,
+	})
+
+
 func send_spawn_unit_command(unit_kind: String, spawn_pos: Vector3, faction_name: String, pantheon_name: String) -> void:
-	if not is_multiplayer_active:
-		return
-	rpc("rpc_receive_command", "spawn_unit", {
+	_dispatch_command("spawn_unit", {
 		"kind": unit_kind,
 		"pos": [spawn_pos.x, spawn_pos.y, spawn_pos.z],
 		"faction": faction_name,
-		"pantheon": pantheon_name
+		"pantheon": pantheon_name,
 	})
 
 
-## Envia invocação de Poder Divino sincronizado
 func send_divine_power_command(power_id: String, target_position: Vector3, caster_faction: String) -> void:
-	if not is_multiplayer_active:
-		return
-	rpc("rpc_receive_command", "cast_divine_power", {
+	_dispatch_command("cast_divine_power", {
 		"power_id": power_id,
 		"pos": [target_position.x, target_position.y, target_position.z],
-		"faction": caster_faction
+		"faction": caster_faction,
 	})
 
 
-## Inicia partida sincronizada para todos os peers
-func start_multiplayer_match(biome_id: String, map_seed: int) -> void:
+func send_age_advance_command(faction_name: String, next_age: int) -> void:
+	_dispatch_command("advance_age", {
+		"faction": faction_name,
+		"age": next_age,
+	})
+
+
+## Host envia snapshot compacto de posicoes/HP (5-10 Hz) para corrigir qualquer drift no Cliente
+func send_state_snapshot(snapshot: Dictionary) -> void:
+	if not is_multiplayer_active or not is_host:
+		return
+	rpc("rpc_receive_state_snapshot", snapshot)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_submit_command(command_name: String, data: Dictionary) -> void:
 	if not is_host:
 		return
-	rpc("rpc_start_match", biome_id, map_seed, connected_players)
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if connected_players.has(sender_id):
+		data["sender_faction"] = String(connected_players[sender_id].get("faction", "enemy"))
+	# Host autoritativo retransmite o comando validado para todos (incluindo ele mesmo)
+	rpc("rpc_receive_command", command_name, data)
 
 
-@rpc("any_peer", "call_local", "reliable")
+@rpc("authority", "call_local", "reliable")
 func rpc_receive_command(command_name: String, data: Dictionary) -> void:
 	rts_command_received.emit(command_name, data)
 
 
+@rpc("authority", "call_remote", "unreliable_ordered")
+func rpc_receive_state_snapshot(snapshot: Dictionary) -> void:
+	state_snapshot_received.emit(snapshot)
+
+
+# ==============================================================================
+# Etapa 2: Lobby Completo (Config, Ready Check, Chat, Ping, Pausa, Reconexao)
+# ==============================================================================
+
+func set_local_ready(is_ready: bool) -> void:
+	local_player_info["ready"] = is_ready
+	if not is_multiplayer_active:
+		return
+	if is_host:
+		if connected_players.has(1):
+			connected_players[1]["ready"] = is_ready
+		rpc("rpc_sync_lobby", connected_players, match_config)
+		lobby_updated.emit(connected_players)
+	else:
+		rpc_id(1, "rpc_set_player_ready", is_ready)
+
+
+func are_all_players_ready() -> bool:
+	if connected_players.is_empty():
+		return false
+	for pid in connected_players:
+		if not bool(connected_players[pid].get("ready", false)):
+			return false
+	return true
+
+
+func update_match_config(biome_id: String, map_preset: String, map_size: String, map_seed: int) -> void:
+	match_config = {
+		"biome_id": biome_id,
+		"map_preset": map_preset,
+		"map_size": map_size,
+		"map_seed": map_seed,
+	}
+	if is_multiplayer_active and is_host:
+		rpc("rpc_sync_lobby", connected_players, match_config)
+
+
+func start_multiplayer_match(biome_id: String, map_seed: int, map_preset: String = "", map_size: String = "") -> void:
+	if not is_host:
+		return
+	var preset: String = map_preset if not map_preset.is_empty() else GameState.active_random_map_preset
+	var msize: String = map_size if not map_size.is_empty() else GameState.active_map_size
+	update_match_config(biome_id, preset, msize, map_seed)
+	reset_net_ids()
+	rpc("rpc_start_match", match_config, connected_players)
+
+
+func send_chat_message(text: String) -> void:
+	var clean: String = text.strip_edges()
+	if clean.is_empty() or not is_multiplayer_active:
+		return
+	var sender_name: String = String(local_player_info.get("name", "Jogador"))
+	rpc("rpc_receive_chat", sender_name, clean)
+
+
+func set_match_paused(paused: bool) -> void:
+	if not is_multiplayer_active:
+		return
+	var who: String = String(local_player_info.get("name", "Jogador"))
+	if is_host:
+		rpc("rpc_set_match_paused", paused, who)
+	else:
+		rpc_id(1, "rpc_request_pause", paused, who)
+
+
+## Host envia snapshot completo (via SaveLoadSystem) para um cliente que reconectou
+func send_reconnect_snapshot(peer_id: int, full_state: Dictionary) -> void:
+	if is_multiplayer_active and is_host:
+		rpc_id(peer_id, "rpc_receive_reconnect_snapshot", full_state)
+
+
 @rpc("authority", "call_local", "reliable")
-func rpc_start_match(biome_id: String, map_seed: int, players_data: Dictionary) -> void:
+func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
+	match_config = config
 	connected_players = players_data
+	reset_net_ids()
+
+	var biome_id: String = String(config.get("biome_id", "mediterranean"))
+	var map_seed: int = int(config.get("map_seed", 1337))
+	var map_preset: String = String(config.get("map_preset", "acropolis"))
+	var map_size: String = String(config.get("map_size", "standard"))
+
 	GameState.active_biome = biome_id
+	GameState.active_random_map_preset = map_preset
+	GameState.active_map_size = map_size
 	GameState.map_seed = map_seed
-	
-	# Configura panteão do adversário
+
 	var opponent_pantheon: String = "egyptian"
 	for pid in connected_players:
 		if int(pid) != multiplayer.get_unique_id():
-			opponent_pantheon = connected_players[pid].get("pantheon", "egyptian")
+			opponent_pantheon = String(connected_players[pid].get("pantheon", "egyptian"))
 			break
-	
-	GameState.start_new_match(local_player_info["pantheon"], biome_id, "normal", map_seed)
-	print_rich("[color=yellow]⚔️ MultiplayerManager: Partida iniciada contra panteão %s (Bioma: %s)![/color]" % [opponent_pantheon, biome_id])
+
+	GameState.start_new_match(String(local_player_info.get("pantheon", "greek")), biome_id, "normal", map_seed)
+	print_rich("[color=yellow]⚔️ MultiplayerManager: Partida iniciada (%s / %s / seed %d) contra %s![/color]" % [map_preset, biome_id, map_seed, opponent_pantheon])
 
 
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_register_player(info: Dictionary) -> void:
+	if not is_host:
+		return
 	var sender_id: int = multiplayer.get_remote_sender_id()
-	connected_players[sender_id] = info
-	player_connected.emit(sender_id, info)
-	lobby_updated.emit(connected_players)
+	var client_ver: String = String(info.get("version", ""))
+	if client_ver != PROTOCOL_VERSION:
+		rpc_id(sender_id, "rpc_reject_version", PROTOCOL_VERSION, client_ver)
+		version_mismatch.emit(PROTOCOL_VERSION, client_ver)
+		return
 
-	# Se for host, envia a lista atualizada para todos
-	if is_host:
-		rpc("rpc_sync_lobby", connected_players)
+	# Reconexao por session_token se a vaga ainda estiver aberta
+	var tok: String = String(info.get("token", ""))
+	if not tok.is_empty() and disconnected_slots.has(tok):
+		var saved_info: Dictionary = disconnected_slots[tok].get("info", info)
+		disconnected_slots.erase(tok)
+		connected_players[sender_id] = saved_info
+		print("MultiplayerManager: Jogador reconectado com token %s (peer %d)." % [tok, sender_id])
+	else:
+		connected_players[sender_id] = info
+
+	player_connected.emit(sender_id, connected_players[sender_id])
+	lobby_updated.emit(connected_players)
+	rpc("rpc_sync_lobby", connected_players, match_config)
 
 
 @rpc("authority", "call_remote", "reliable")
-func rpc_sync_lobby(all_players: Dictionary) -> void:
+func rpc_reject_version(expected_ver: String, received_ver: String) -> void:
+	version_mismatch.emit(expected_ver, received_ver)
+	push_warning("MultiplayerManager: Versao incompativel (Host=%s, Local=%s)." % [expected_ver, received_ver])
+	cleanup_network()
+	connection_failed.emit()
 
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_set_player_ready(is_ready: bool) -> void:
+	if not is_host:
+		return
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if connected_players.has(sender_id):
+		connected_players[sender_id]["ready"] = is_ready
+		lobby_updated.emit(connected_players)
+		rpc("rpc_sync_lobby", connected_players, match_config)
+
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_sync_lobby(all_players: Dictionary, config: Dictionary) -> void:
 	connected_players = all_players
+	if not config.is_empty():
+		match_config = config
 	lobby_updated.emit(connected_players)
+
+
+@rpc("any_peer", "call_local", "reliable")
+func rpc_receive_chat(sender_name: String, message: String) -> void:
+	chat_message_received.emit(sender_name, message)
+
+
+@rpc("any_peer", "call_remote", "unreliable")
+func rpc_ping(sent_msec: int) -> void:
+	if is_host:
+		var sender_id: int = multiplayer.get_remote_sender_id()
+		rpc_id(sender_id, "rpc_pong", sent_msec)
+
+
+@rpc("authority", "call_remote", "unreliable")
+func rpc_pong(sent_msec: int) -> void:
+	ping_ms = maxi(1, Time.get_ticks_msec() - sent_msec)
+	ping_updated.emit(ping_ms)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_request_pause(paused: bool, who: String) -> void:
+	if is_host:
+		rpc("rpc_set_match_paused", paused, who)
+
+
+@rpc("authority", "call_local", "reliable")
+func rpc_set_match_paused(paused: bool, who: String) -> void:
+	is_match_paused = paused
+	get_tree().paused = paused
+	match_pause_changed.emit(paused, who)
+
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_receive_reconnect_snapshot(full_state: Dictionary) -> void:
+	full_state_reconnect_received.emit(full_state)
 
 
 # ==============================================================================
@@ -252,6 +524,14 @@ func _on_peer_connected(id: int) -> void:
 
 func _on_peer_disconnected(id: int) -> void:
 	print("MultiplayerManager: Peer desconectado com ID: ", id)
+	if is_host and connected_players.has(id):
+		var info: Dictionary = connected_players[id]
+		var tok: String = String(info.get("token", ""))
+		if not tok.is_empty():
+			disconnected_slots[tok] = {
+				"info": info,
+				"expire_msec": Time.get_ticks_msec() + int(RECONNECT_GRACE_SECONDS * 1000.0),
+			}
 	connected_players.erase(id)
 	player_disconnected.emit(id)
 	lobby_updated.emit(connected_players)
@@ -276,8 +556,20 @@ func _on_server_disconnected() -> void:
 
 
 # ==============================================================================
-# Descoberta LAN UDP
+# Descoberta LAN UDP & Utilitarios de Sala
 # ==============================================================================
+
+func _generate_room_code() -> String:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	return "OLYM-%04d" % rng.randi_range(1000, 9999)
+
+
+func _generate_session_token() -> String:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	return "%08x%08x" % [rng.randi(), Time.get_ticks_msec()]
+
 
 func _setup_lan_broadcast() -> void:
 	if _udp_broadcast_peer != null:
@@ -291,11 +583,14 @@ func _send_lan_broadcast() -> void:
 		return
 	var packet_data: Dictionary = {
 		"game": "aom_olympus",
+		"version": PROTOCOL_VERSION,
+		"room_code": room_code,
 		"host_name": local_player_info.get("name", "Host"),
 		"pantheon": local_player_info.get("pantheon", "greek"),
+		"map_preset": match_config.get("map_preset", "acropolis"),
 		"port": DEFAULT_PORT,
 		"players": connected_players.size(),
-		"max": MAX_PLAYERS
+		"max": MAX_PLAYERS,
 	}
 	var msg: String = JSON.stringify(packet_data)
 	_udp_broadcast_peer.set_dest_address("255.255.255.255", BROADCAST_PORT)
