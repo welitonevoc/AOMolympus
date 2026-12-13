@@ -1508,10 +1508,10 @@ func _build_bottom_right_commands() -> void:
 	vbox.add_child(scroll)
 
 	_command_grid = GridContainer.new()
-	_command_grid.columns = 3
+	_command_grid.columns = 4
 	_command_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_command_grid.add_theme_constant_override("h_separation", 7)
-	_command_grid.add_theme_constant_override("v_separation", 7)
+	_command_grid.add_theme_constant_override("h_separation", 5)
+	_command_grid.add_theme_constant_override("v_separation", 5)
 	scroll.add_child(_command_grid)
 
 
@@ -2820,9 +2820,14 @@ func _make_resource_pill(icon_str: String, initial_val: String, text_color: Colo
 func _make_action_button(label_text: String, primary: bool, min_w: float, min_h: float) -> Button:
 	var btn := Button.new()
 	btn.text = label_text
-	btn.custom_minimum_size = Vector2(min_w, min_h)
-	var text_col: Color = Color("#f7ebd4") if primary else Color("#e6d8be")
-	OlympusTypography.apply_to_button(btn, OlympusTypography.Style.TACTICAL, 11, text_col)
+	# Padrão compacto AoM (uimain.xmb commandPanel): botões bevel compactos para caber 4 colunas com rolagem suave
+	var compact_w: float = minf(min_w, 96.0) if min_w >= 120.0 else min_w
+	btn.custom_minimum_size = Vector2(compact_w, maxf(min_h, 48.0))
+	btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	btn.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	btn.clip_text = true
+	var text_col: Color = Color("#fef3c7") if primary else Color("#f1e6cf")
+	OlympusTypography.apply_to_button(btn, OlympusTypography.Style.TACTICAL, 10, text_col)
 	btn.add_theme_stylebox_override("normal", _make_btn_style(primary, false, false))
 	btn.add_theme_stylebox_override("hover", _make_btn_style(primary, true, false))
 	btn.add_theme_stylebox_override("pressed", _make_btn_style(primary, false, true))
