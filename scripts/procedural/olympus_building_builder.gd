@@ -54,7 +54,7 @@ static func _generate_greek_zeus_house_mesh(age_tier: int, faction: String) -> A
 	_add_box(st_marble, Vector3(0.0, 0.28 + wall_h + 0.09, 0.08), Vector3(3.16, 0.18, 2.66))
 
 	# Colunas doricas do portico frontal
-	var col_xs: Array[float] = [-1.18, 1.18] if age_tier == 1 else [-1.22, -0.52, 0.52, 1.22]
+	var col_xs: Array = [-1.18, 1.18] if age_tier == 1 else [-1.22, -0.52, 0.52, 1.22]
 	var col_h: float = wall_h - 0.14
 	for cx in col_xs:
 		# Base da coluna
