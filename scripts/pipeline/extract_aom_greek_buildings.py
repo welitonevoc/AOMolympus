@@ -210,7 +210,7 @@ def parse_brg_mesh(data: bytes):
 def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
     v_bytes = b"".join(struct.pack("<fff", *v) for v in verts)
     n_bytes = b"".join(struct.pack("<fff", *n) for n in norms)
-    uv_bytes = b"".join(struct.pack("<ff", u, 1.0 - v) for u, v in uvs)
+    uv_bytes = b"".join(struct.pack("<ff", u, v) for u, v in uvs)
     i_bytes = b"".join(struct.pack("<H", idx) for idx in indices)
     while len(i_bytes) % 4 != 0:
         i_bytes += b"\x00"
