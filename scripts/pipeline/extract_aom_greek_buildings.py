@@ -235,7 +235,13 @@ def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
     while len(bin_blob) % 4 != 0:
         bin_blob += b"\x00"
 
-    png_path = OUT_ROOT / "storehouse" / "textures" / "building_g_age0.png"
+    # Selecionar textura por Era (Age0 para base/age1; WallsAge1 para age2..4)
+    if any(tag in out_path.stem for tag in ("_age2", "_age3", "_age4")):
+        png_path = OUT_ROOT / "academy" / "textures" / "building_g_wallsage1.png"
+    else:
+        png_path = OUT_ROOT / "storehouse" / "textures" / "building_g_age0.png"
+    if not png_path.exists():
+        png_path = OUT_ROOT / "storehouse" / "textures" / "building_g_age0.png"
     png_bytes = png_path.read_bytes() if png_path.exists() else b""
     img_offset = len(bin_blob)
     if png_bytes:
