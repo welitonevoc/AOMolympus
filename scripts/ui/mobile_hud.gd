@@ -166,6 +166,9 @@ func _ready() -> void:
 	GameState.formation_changed.connect(_on_tactics_changed)
 	GameState.stance_changed.connect(_on_tactics_changed)
 	GameState.notification_emitted.connect(_on_notification)
+	if GameState.has_signal("player_under_attack"):
+		GameState.player_under_attack.connect(_on_player_under_attack)
+	_build_under_attack_vignette()
 	GameState.divine_summoned_signal.connect(_on_divine_summoned)
 	GameState.divine_summon_blocked.connect(_on_divine_summon_blocked)
 	GameState.villager_priority_changed.connect(_on_villager_priority_changed)
@@ -3904,3 +3907,73 @@ func _load_portrait_texture(path: String) -> Texture2D:
 			_portrait_cache[path] = tex
 			return tex
 	return null
+
+
+# ==============================================================================
+# ALERTA DE ATAQUE ESTILO RISE OF KINGDOMS (Borda Vermelha Pulsante)
+# ==============================================================================
+var _under_attack_vignette: Control = null
+var _under_attack_tween: Tween = null
+
+
+func _build_under_attack_vignette() -> void:
+	if _under_attack_vignette != null:
+		return
+	var root := Control.new()
+	root.name = "UnderAttackVignette"
+	root.set_anchors_preset(Control.PRESET_FULL_RECT)
+	root.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	root.z_index = 90
+	root.modulate.a = 0.0
+	add_child(root)
+	_under_attack_vignette = root
+
+	var edge_size: float = 46.0
+	var red_solid := Color(0.88, 0.04, 0.04, 0.72)
+	var red_clear := Color(0.88, 0.04, 0.04, 0.0)
+
+	# 4 bordas com gradiente (top, bottom, left, right)
+	var specs: Array = [
+		[Vector2(0.0, 0.0), Vector2(0.0, 1.0), 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, edge_size],
+		[Vector2(0.0, 1.0), Vector2(0.0, 0.0), 0.0, 1.0, 1.0, 1.0, 0.0, -edge_size, 0.0, 0.0],
+		[Vector2(0.0, 0.0), Vector2(1.0, 0.0), 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, edge_size, 0.0],
+		[Vector2(1.0, 0.0), Vector2(0.0, 0.0), 1.0, 0.0, 1.0, 1.0, -edge_size, 0.0, 0.0, 0.0],
+	]
+	for sp in specs:
+		var g := Gradient.new()
+		g.colors = PackedColorArray([red_solid, red_clear])
+		var gtex := GradientTexture2D.new()
+		gtex.gradient = g
+		gtex.fill_from = sp[0]
+		gtex.fill_to = sp[1]
+		gtex.width = 64
+		gtex.height = 64
+		var tr := TextureRect.new()
+		tr.texture = gtex
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.anchor_left = sp[2]
+		tr.anchor_top = sp[3]
+		tr.anchor_right = sp[4]
+		tr.anchor_bottom = sp[5]
+		tr.offset_left = sp[6]
+		tr.offset_top = sp[7]
+		tr.offset_right = sp[8]
+		tr.offset_bottom = sp[9]
+		root.add_child(tr)
+
+
+func _on_player_under_attack(_world_pos: Vector3, _victim_name: String) -> void:
+	if _under_attack_vignette == null:
+		_build_under_attack_vignette()
+	if _under_attack_vignette == null:
+		return
+	if _under_attack_tween != null and _under_attack_tween.is_valid():
+		_under_attack_tween.kill()
+	_under_attack_tween = create_tween()
+	# 3 pulsos vermelhos intensos seguidos de fade-out suave (estilo Rise of Kingdoms)
+	for _i in range(3):
+		_under_attack_tween.tween_property(_under_attack_vignette, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
+		_under_attack_tween.tween_property(_under_attack_vignette, "modulate:a", 0.28, 0.45).set_trans(Tween.TRANS_SINE)
+	_under_attack_tween.tween_property(_under_attack_vignette, "modulate:a", 0.0, 0.80).set_trans(Tween.TRANS_SINE)
