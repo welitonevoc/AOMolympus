@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""Extrai construcoes gregas originais (.brg) de /sdcard/aom/models/models.bar e converte para .glb."""
+
+import json
+import os
+import struct
+from pathlib import Path
+
+BAR_PATH = Path("/sdcard/aom/models/models.bar")
+OUT_ROOT = Path("/storage/emulated/0/Documents/age of mythology olympus/models/civilizations/greek/cidade")
+
+# Mapeamento: slug -> { "base": brg_name, "ages": {1: brg, 2: brg, ...} }
+GREEK_TARGETS = {
+    "house": {
+        "base": "building g housea age0.brg",
+        "ages": {
+            1: "building g housea age0.brg",
+            2: "building g housea age1.brg",
+            3: "building g housea age2.brg",
+            4: "building g housea age3.brg",
+        },
+    },
+    "market": {
+        "base": "building g market age1.brg",
+        "ages": {
+            1: "building g market age1.brg",
+            2: "building g market age2.brg",
+            3: "building g market age3.brg",
+            4: "building g market age4.brg",
+        },
+    },
+    "armory": {
+        "base": "building g armoryage1.brg",
+        "ages": {
+            1: "building g armoryage1.brg",
+            2: "building g armoryage2.brg",
+            3: "building g armoryage3.brg",
+        },
+    },
+    "dock": {
+        "base": "building g dockage1.brg",
+        "ages": {
+            1: "building g dockage1.brg",
+            2: "building g dockage2.brg",
+            3: "building g dockage3.brg",
+        },
+    },
+    "temple": {
+        "base": "building g temple age1.brg",
+        "ages": {
+            1: "building g temple age1.brg",
+            2: "building g temple age2.brg",
+            3: "building g temple age3.brg",
+            4: "building g temple age4.brg",
+        },
+    },
+    "wonder": {
+        "base": "building g wonder.brg",
+        "ages": {},
+    },
+    "tower": {
+        "base": "building g watchtower.brg",
+        "ages": {
+            1: "building g watchtower.brg",
+            2: "building g guardtower.brg",
+            3: "building g guardtower age3.brg",
+        },
+    },
+    "wall": {
+        "base": "building g wall short.brg",
+        "ages": {
+            1: "building g wall short.brg",
+            2: "building g fortifiedwall short.brg",
+        },
+    },
+}
+
+
+def read_bar_index(bar_path: Path) -> dict[str, tuple[int, int]]:
+    index: dict[str, tuple[int, int]] = {}
+    with bar_path.open("rb") as f:
+        f.seek(8)
+        _, count = struct.unpack("<II", f.read(8))
+        _, table_off = struct.unpack("<II", f.read(8))
+        f.seek(table_off)
+        offsets = struct.unpack("<" + "I" * count, f.read(count * 4))
+        base = table_off + count * 4
+        for o in offsets:
+            f.seek(base + o)
+            entry_off, entry_sz, _ = struct.unpack("<III", f.read(12))
+            f.seek(base + o + 20)
+            name = f.read(160).split(b"\x00", 1)[0].decode("ascii", "ignore").lower()
+            if name:
+                index[name] = (entry_off, entry_sz)
+    return index
+
+
+def parse_brg_mesh(data: bytes):
+    """Le o primeiro bloco MESI de um arquivo .brg do AoM (Bang! Engine)."""
+    if len(data) < 64 or data[:4] != b"BANG":
+        return None
+    mesh_pos = data.find(b"MESI")
+    if mesh_pos == -1:
+        return None
+
+    # No formato AoM BRG MESI:
+    # +4: version(H), +6: format(H), +8: num_verts(H), +10: num_faces(H)
+    pos = mesh_pos + 4
+    if pos + 16 > len(data):
+        return None
+    version, _fmt, num_verts, num_faces = struct.unpack_from("<HHHH", data, pos)
+    if num_verts == 0 or num_faces == 0 or num_verts > 65535 or num_faces > 65535:
+        return None
+
+    # Cabecalho MESI v22 tem 96 bytes a partir de 'MESI' (24 floats/ints)
+    v_off = mesh_pos + 96
+    n_off = v_off + num_verts * 12
+    uv_off = n_off + num_verts * 12
+    f_off = uv_off + num_verts * 8
+    if f_off + num_faces * 6 > len(data):
+        return None
+
+    verts = [struct.unpack_from("<fff", data, v_off + i * 12) for i in range(num_verts)]
+    norms = [struct.unpack_from("<fff", data, n_off + i * 12) for i in range(num_verts)]
+    uvs = [struct.unpack_from("<ff", data, uv_off + i * 8) for i in range(num_verts)]
+    faces = []
+    for i in range(num_faces):
+        a, b, c = struct.unpack_from("<HHH", data, f_off + i * 6)
+        if a < num_verts and b < num_verts and c < num_verts:
+            faces.extend([a, c, b])  # Inverter winding para glTF/Godot
+    if not faces:
+        return None
+    return verts, norms, uvs, faces
+
+
+def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
+    v_bytes = b"".join(struct.pack("<fff", *v) for v in verts)
+    n_bytes = b"".join(struct.pack("<fff", *n) for n in norms)
+    uv_bytes = b"".join(struct.pack("<ff", u, 1.0 - v) for u, v in uvs)
+    i_bytes = b"".join(struct.pack("<H", idx) for idx in indices)
+    while len(i_bytes) % 4 != 0:
+        i_bytes += b"\x00"
+
+    bin_blob = v_bytes + n_bytes + uv_bytes + i_bytes
+    while len(bin_blob) % 4 != 0:
+        bin_blob += b"\x00"
+
+    xs = [v[0] for v in verts]
+    ys = [v[1] for v in verts]
+    zs = [v[2] for v in verts]
+
+    gltf = {
+        "asset": {"version": "2.0", "generator": "Olympus AoM BRG->GLB Extractor"},
+        "scene": 0,
+        "scenes": [{"nodes": [0]}],
+        "nodes": [{"mesh": 0, "name": out_path.stem}],
+        "meshes": [
+            {
+                "primitives": [
+                    {
+                        "attributes": {"POSITION": 0, "NORMAL": 1, "TEXCOORD_0": 2},
+                        "indices": 3,
+                        "material": 0,
+                    }
+                ]
+            }
+        ],
+        "materials": [
+            {
+                "pbrMetallicRoughness": {
+                    "baseColorFactor": [0.92, 0.89, 0.82, 1.0],
+                    "metallicFactor": 0.05,
+                    "roughnessFactor": 0.82,
+                }
+            }
+        ],
+        "buffers": [{"byteLength": len(bin_blob)}],
+        "bufferViews": [
+            {"buffer": 0, "byteOffset": 0, "byteLength": len(v_bytes), "target": 34962},
+            {"buffer": 0, "byteOffset": len(v_bytes), "byteLength": len(n_bytes), "target": 34962},
+            {"buffer": 0, "byteOffset": len(v_bytes) + len(n_bytes), "byteLength": len(uv_bytes), "target": 34962},
+            {"buffer": 0, "byteOffset": len(v_bytes) + len(n_bytes) + len(uv_bytes), "byteLength": len(i_bytes), "target": 34963},
+        ],
+        "accessors": [
+            {
+                "bufferView": 0,
+                "componentType": 5126,
+                "count": len(verts),
+                "type": "VEC3",
+                "min": [min(xs), min(ys), min(zs)],
+                "max": [max(xs), max(ys), max(zs)],
+            },
+            {"bufferView": 1, "componentType": 5126, "count": len(norms), "type": "VEC3"},
+            {"bufferView": 2, "componentType": 5126, "count": len(uvs), "type": "VEC2"},
+            {"bufferView": 3, "componentType": 5123, "count": len(indices), "type": "SCALAR"},
+        ],
+    }
+
+    json_bytes = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
+    while len(json_bytes) % 4 != 0:
+        json_bytes += b" "
+
+    total_len = 12 + 8 + len(json_bytes) + 8 + len(bin_blob)
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with out_path.open("wb") as out:
+        out.write(struct.pack("<III", 0x46546C67, 2, total_len))
+        out.write(struct.pack("<II", len(json_bytes), 0x4E4F534A))
+        out.write(json_bytes)
+        out.write(struct.pack("<II", len(bin_blob), 0x004E4942))
+        out.write(bin_blob)
+
+
+def main() -> None:
+    index = read_bar_index(BAR_PATH)
+    print(f"Indexados {len(index)} arquivos em {BAR_PATH.name}")
+    extracted = 0
+    with BAR_PATH.open("rb") as f:
+        for slug, spec in GREEK_TARGETS.items():
+            bundle_dir = OUT_ROOT / slug
+            jobs = [(f"{slug}_base.glb", spec["base"])]
+            for age, brg_name in spec["ages"].items():
+                jobs.append((f"{slug}_age{age}.glb", brg_name))
+            for out_name, brg_name in jobs:
+                entry = index.get(brg_name.lower())
+                if not entry:
+                    print(f"[AVISO] Nao encontrado no .bar: {brg_name}")
+                    continue
+                off, sz = entry
+                f.seek(off)
+                raw = f.read(sz)
+                parsed = parse_brg_mesh(raw)
+                if not parsed:
+                    print(f"[AVISO] Falha ao ler malha BRG: {brg_name}")
+                    continue
+                verts, norms, uvs, indices = parsed
+                write_glb(bundle_dir / out_name, verts, norms, uvs, indices)
+                extracted += 1
+                print(f"[OK] {slug}/{out_name} <- {brg_name} ({len(verts)} verts)")
+    print(f"Concluido: {extracted} arquivos .glb gerados.")
+
+
+if __name__ == "__main__":
+    main()
