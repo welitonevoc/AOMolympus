@@ -153,9 +153,36 @@ def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
     while len(bin_blob) % 4 != 0:
         bin_blob += b"\x00"
 
+    png_path = OUT_ROOT / "storehouse" / "textures" / "building_g_age0.png"
+    png_bytes = png_path.read_bytes() if png_path.exists() else b""
+    img_offset = len(bin_blob)
+    if png_bytes:
+        bin_blob += png_bytes
+        while len(bin_blob) % 4 != 0:
+            bin_blob += b"\x00"
+
     xs = [v[0] for v in verts]
     ys = [v[1] for v in verts]
     zs = [v[2] for v in verts]
+
+    mat_pbr: dict = {
+        "metallicFactor": 0.05,
+        "roughnessFactor": 0.82,
+    }
+    if png_bytes:
+        mat_pbr["baseColorTexture"] = {"index": 0}
+        mat_pbr["baseColorFactor"] = [1.0, 1.0, 1.0, 1.0]
+    else:
+        mat_pbr["baseColorFactor"] = [0.92, 0.89, 0.82, 1.0]
+
+    buffer_views = [
+        {"buffer": 0, "byteOffset": 0, "byteLength": len(v_bytes), "target": 34962},
+        {"buffer": 0, "byteOffset": len(v_bytes), "byteLength": len(n_bytes), "target": 34962},
+        {"buffer": 0, "byteOffset": len(v_bytes) + len(n_bytes), "byteLength": len(uv_bytes), "target": 34962},
+        {"buffer": 0, "byteOffset": len(v_bytes) + len(n_bytes) + len(uv_bytes), "byteLength": len(i_bytes), "target": 34963},
+    ]
+    if png_bytes:
+        buffer_views.append({"buffer": 0, "byteOffset": img_offset, "byteLength": len(png_bytes)})
 
     gltf = {
         "asset": {"version": "2.0", "generator": "Olympus AoM BRG->GLB Extractor"},
@@ -173,22 +200,9 @@ def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
                 ]
             }
         ],
-        "materials": [
-            {
-                "pbrMetallicRoughness": {
-                    "baseColorFactor": [0.92, 0.89, 0.82, 1.0],
-                    "metallicFactor": 0.05,
-                    "roughnessFactor": 0.82,
-                }
-            }
-        ],
+        "materials": [{"pbrMetallicRoughness": mat_pbr}],
         "buffers": [{"byteLength": len(bin_blob)}],
-        "bufferViews": [
-            {"buffer": 0, "byteOffset": 0, "byteLength": len(v_bytes), "target": 34962},
-            {"buffer": 0, "byteOffset": len(v_bytes), "byteLength": len(n_bytes), "target": 34962},
-            {"buffer": 0, "byteOffset": len(v_bytes) + len(n_bytes), "byteLength": len(uv_bytes), "target": 34962},
-            {"buffer": 0, "byteOffset": len(v_bytes) + len(n_bytes) + len(uv_bytes), "byteLength": len(i_bytes), "target": 34963},
-        ],
+        "bufferViews": buffer_views,
         "accessors": [
             {
                 "bufferView": 0,
@@ -203,6 +217,10 @@ def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
             {"bufferView": 3, "componentType": 5123, "count": len(indices), "type": "SCALAR"},
         ],
     }
+    if png_bytes:
+        gltf["images"] = [{"bufferView": 4, "mimeType": "image/png"}]
+        gltf["samplers"] = [{"magFilter": 9729, "minFilter": 9987, "wrapS": 10497, "wrapT": 10497}]
+        gltf["textures"] = [{"sampler": 0, "source": 0}]
 
     json_bytes = json.dumps(gltf, separators=(",", ":")).encode("utf-8")
     while len(json_bytes) % 4 != 0:
