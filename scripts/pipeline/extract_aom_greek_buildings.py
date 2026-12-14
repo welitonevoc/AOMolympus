@@ -162,10 +162,32 @@ def parse_brg_mesh(data: bytes):
             continue
         a, b, c = struct.unpack_from("<HHH", data, f_off + i * 6)
         if a < num_verts and b < num_verts and c < num_verts:
-            faces.extend([a, b, c])
+            faces.extend([a, c, b])
     if not faces:
         return None
-    return verts, norms, uvs, faces
+
+    # Recalcular normais suavizadas a partir dos triangulos (garante iluminacao correta no Godot)
+    acc = [[0.0, 0.0, 0.0] for _ in range(num_verts)]
+    for i in range(0, len(faces), 3):
+        ia, ib, ic = faces[i], faces[i + 1], faces[i + 2]
+        va, vb, vc = verts[ia], verts[ib], verts[ic]
+        ux, uy, uz = vb[0] - va[0], vb[1] - va[1], vb[2] - va[2]
+        vx, vy, vz = vc[0] - va[0], vc[1] - va[1], vc[2] - va[2]
+        nx = uy * vz - uz * vy
+        ny = uz * vx - ux * vz
+        nz = ux * vy - uy * vx
+        for idx_v in (ia, ib, ic):
+            acc[idx_v][0] += nx
+            acc[idx_v][1] += ny
+            acc[idx_v][2] += nz
+    clean_norms = []
+    for nx, ny, nz in acc:
+        length = (nx * nx + ny * ny + nz * nz) ** 0.5
+        if length > 1e-6:
+            clean_norms.append((nx / length, ny / length, nz / length))
+        else:
+            clean_norms.append((0.0, 1.0, 0.0))
+    return verts, clean_norms, uvs, faces
 
 
 def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
@@ -227,7 +249,7 @@ def write_glb(out_path: Path, verts, norms, uvs, indices) -> None:
                 ]
             }
         ],
-        "materials": [{"pbrMetallicRoughness": mat_pbr}],
+        "materials": [{"pbrMetallicRoughness": mat_pbr, "doubleSided": True}],
         "buffers": [{"byteLength": len(bin_blob)}],
         "bufferViews": buffer_views,
         "accessors": [
