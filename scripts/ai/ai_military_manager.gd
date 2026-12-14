@@ -5,11 +5,19 @@ extends RefCounted
 ## Controla pontos de reunião (Gather Points), escalonamento progressivo de ondas (Attack Size Multiplier),
 ## stances dinâmicas e seleção tática de alvos (estrangulamento econômico vs destruição de cidadela).
 
+enum AttackPlan {
+	ECONOMIC_RAID = 0,
+	SIEGE_PUSH = 1,
+	COUNTER_ATTACK = 2,
+	CITADEL_ASSAULT = 3
+}
+
 var _profile: Dictionary = {}
 var _pantheon: String = "greek"
 var _wave_count: int = 0
 var _gather_point: Vector3 = Vector3.ZERO
 var _attack_size_mult: float = 1.0
+var current_attack_plan: AttackPlan = AttackPlan.ECONOMIC_RAID
 var _rng := RandomNumberGenerator.new()
 
 
@@ -82,26 +90,75 @@ func command_wave_march(wave_units: Array, target: Node3D) -> int:
 	return sent
 
 
-func pick_strategic_target(tree: SceneTree, tc_pos: Vector3) -> Node3D:
-	# Modelo de seleção de alvos táticos (aomxaimilitarymanager.xs):
-	# 1º Ameaça ativa próxima à base (defesa/alívio)
-	# 2º Aldeões e nós econômicos desprotegidos (estrangulamento econômico)
-	# 3º Edifícios militares (quartel, estábulo, arquearia)
-	# 4º Cidadela do jogador (Town Center)
+func pick_attack_plan(enemy_age: int, army: Array, under_threat: bool) -> AttackPlan:
+	if under_threat:
+		current_attack_plan = AttackPlan.COUNTER_ATTACK
+		return current_attack_plan
 
+	var has_heavy: bool = false
+	for u in army:
+		if is_instance_valid(u) and u is UnitActor:
+			var r: String = String((u as UnitActor).role)
+			if r == "siege" or r == "myth" or r == "titan":
+				has_heavy = true
+				break
+
+	if enemy_age >= 3 and has_heavy and _rng.randf() < 0.60:
+		current_attack_plan = AttackPlan.SIEGE_PUSH
+	elif _wave_count == 0 or _rng.randf() < 0.42:
+		current_attack_plan = AttackPlan.ECONOMIC_RAID
+	else:
+		current_attack_plan = AttackPlan.CITADEL_ASSAULT
+	return current_attack_plan
+
+
+func get_attack_plan_name(plan: AttackPlan) -> String:
+	match plan:
+		AttackPlan.ECONOMIC_RAID: return "Raide Econômico"
+		AttackPlan.SIEGE_PUSH: return "Cerco Tático"
+		AttackPlan.COUNTER_ATTACK: return "Contra-ataque"
+		AttackPlan.CITADEL_ASSAULT: return "Assalto à Cidadela"
+		_: return "Marcha Tática"
+
+
+func find_threat_near_any_settlement(tree: SceneTree, settlement_positions: Array[Vector3], radius: float) -> Dictionary:
+	if tree == null or settlement_positions.is_empty():
+		return {}
+	var best_threat: Node3D = null
+	var best_base: Vector3 = Vector3.ZERO
+	var best_dist: float = radius + 0.01
+	for base_pos in settlement_positions:
+		for node in tree.get_nodes_in_group("faction_player"):
+			if is_instance_valid(node) and node is Node3D and not bool(node.call("is_dead") if node.has_method("is_dead") else false):
+				var d: float = (node as Node3D).global_position.distance_to(base_pos)
+				if d < best_dist:
+					best_dist = d
+					best_threat = node as Node3D
+					best_base = base_pos
+	if best_threat != null:
+		return {"threat": best_threat, "base_pos": best_base, "distance": best_dist}
+	return {}
+
+
+func pick_strategic_target(tree: SceneTree, tc_pos: Vector3, plan: int = -1) -> Node3D:
+	# Modelo de planos de ataque específicos (AoModAIMil.xs):
 	var threat: Node3D = _find_active_threat_near_base(tree, tc_pos, 28.0)
-	if threat != null:
-		return threat
+	if threat != null or plan == int(AttackPlan.COUNTER_ATTACK):
+		if threat != null:
+			return threat
 
-	var prefer_eco_strangle: bool = (_rng.randf() < 0.45)
-	if prefer_eco_strangle:
+	var active_plan: int = plan if plan >= 0 else int(current_attack_plan)
+	if active_plan == int(AttackPlan.ECONOMIC_RAID):
 		var eco_target: Node3D = _find_exposed_player_worker(tree)
 		if eco_target != null:
 			return eco_target
-
-	var mil_building: Node3D = _find_player_military_building(tree)
-	if mil_building != null and _rng.randf() < 0.50:
-		return mil_building
+		var eco_bldg: Node3D = _find_player_economic_building(tree)
+		if eco_bldg != null:
+			return eco_bldg
+	elif active_plan == int(AttackPlan.SIEGE_PUSH):
+		var mil_bldg: Node3D = _find_player_military_building(tree)
+		if mil_bldg != null:
+			return mil_bldg
 
 	var player_tc: Node3D = _find_player_town_center(tree)
 	if player_tc != null:
@@ -170,10 +227,18 @@ func _find_exposed_player_worker(tree: SceneTree) -> Node3D:
 	return null
 
 
+func _find_player_economic_building(tree: SceneTree) -> Node3D:
+	for node in tree.get_nodes_in_group("faction_player"):
+		if is_instance_valid(node) and node is BuildingActor and not node.is_dead():
+			if node.building_kind in ["farm", "storehouse", "granary", "market", "house"]:
+				return node as Node3D
+	return null
+
+
 func _find_player_military_building(tree: SceneTree) -> Node3D:
 	for node in tree.get_nodes_in_group("faction_player"):
 		if is_instance_valid(node) and node is BuildingActor and not node.is_dead():
-			if node.building_kind in ["barracks", "archery", "stable", "fortress"]:
+			if node.building_kind in ["fortress", "tower", "mirror_tower", "barracks", "archery", "stable"]:
 				return node as Node3D
 	return null
 

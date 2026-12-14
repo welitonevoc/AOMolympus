@@ -8,7 +8,9 @@ enum ProfileType {
 	BALANCED = 0,
 	RUSH = 1,
 	BOOM = 2,
-	DEFENSE = 3
+	DEFENSE = 3,
+	MYTHIC = 4,
+	TITANIC = 5
 }
 
 const PROFILES: Dictionary = {
@@ -136,6 +138,66 @@ const PROFILES: Dictionary = {
 		"power_cast_threshold": 0.70,
 		"prefer_offensive_powers": false,
 		"prefer_economic_powers": false
+	},
+	ProfileType.MYTHIC: {
+		"id": "mythic",
+		"name": "Devoto Mítico (AoModAI)",
+		"description": "Prioriza alta geração de Favor, unidades míticas e heróis com uso intenso de Poderes Divinos.",
+		"resource_weights": {
+			"food": 0.30,
+			"wood": 0.23,
+			"gold": 0.25,
+			"favor": 0.22
+		},
+		"age_up_urgency": 0.72,
+		"min_army_before_age_up": 4,
+		"max_workers": 26,
+		"wave_size_mult": 1.15,
+		"wave_interval_mult": 0.95,
+		"min_guard_defenders": 3,
+		"aggression": 0.75,
+		"prefer_counter_units": true,
+		"unit_preferences": {
+			"infantry": 0.7,
+			"archer": 0.8,
+			"cavalry": 0.8,
+			"myth": 1.7,
+			"siege": 0.7,
+			"hero": 1.4
+		},
+		"power_cast_threshold": 0.45,
+		"prefer_offensive_powers": true,
+		"prefer_economic_powers": true
+	},
+	ProfileType.TITANIC: {
+		"id": "titanic",
+		"name": "Ascensão Titânica (AoModAI)",
+		"description": "Defende-se no início, acelera comércio e avanço até Era IV/V para erguer Portal do Titã e Altar Divino.",
+		"resource_weights": {
+			"food": 0.33,
+			"wood": 0.30,
+			"gold": 0.25,
+			"favor": 0.12
+		},
+		"age_up_urgency": 0.88,
+		"min_army_before_age_up": 5,
+		"max_workers": 32,
+		"wave_size_mult": 1.35,
+		"wave_interval_mult": 1.15,
+		"min_guard_defenders": 4,
+		"aggression": 0.55,
+		"prefer_counter_units": true,
+		"unit_preferences": {
+			"infantry": 0.9,
+			"archer": 1.0,
+			"cavalry": 0.9,
+			"myth": 1.4,
+			"siege": 1.3,
+			"hero": 1.2
+		},
+		"power_cast_threshold": 0.60,
+		"prefer_offensive_powers": true,
+		"prefer_economic_powers": true
 	}
 }
 
@@ -150,45 +212,50 @@ static func pick_profile_for_pantheon(pantheon_id: String, difficulty: String, r
 
 	match pantheon_id:
 		"norse":
-			# Nórdicos têm forte afinidade com Rush agressivo e invasões rápidas
-			if roll < 0.55:
+			if roll < 0.45:
 				chosen_type = ProfileType.RUSH
-			elif roll < 0.80:
+			elif roll < 0.70:
 				chosen_type = ProfileType.BALANCED
+			elif roll < 0.85:
+				chosen_type = ProfileType.MYTHIC
 			else:
 				chosen_type = ProfileType.DEFENSE
 		"egyptian":
-			# Egípcios focam em monumentos, templos, sacerdotes e expansão de fazendas
-			if roll < 0.50:
+			if roll < 0.38:
 				chosen_type = ProfileType.BOOM
-			elif roll < 0.80:
+			elif roll < 0.65:
 				chosen_type = ProfileType.DEFENSE
+			elif roll < 0.85:
+				chosen_type = ProfileType.MYTHIC
 			else:
-				chosen_type = ProfileType.BALANCED
+				chosen_type = ProfileType.TITANIC
 		"atlantean":
-			# Atlantes têm economia autônoma forte e unidades versáteis
-			if roll < 0.45:
+			if roll < 0.35:
+				chosen_type = ProfileType.TITANIC
+			elif roll < 0.65:
 				chosen_type = ProfileType.BOOM
-			elif roll < 0.75:
+			elif roll < 0.85:
 				chosen_type = ProfileType.BALANCED
 			else:
 				chosen_type = ProfileType.RUSH
 		"greek":
-			# Gregos são equilibrados com heróis clássicos e hoplitas
-			if roll < 0.45:
+			if roll < 0.35:
 				chosen_type = ProfileType.BALANCED
-			elif roll < 0.75:
+			elif roll < 0.60:
 				chosen_type = ProfileType.RUSH
+			elif roll < 0.82:
+				chosen_type = ProfileType.MYTHIC
 			else:
-				chosen_type = ProfileType.BOOM
+				chosen_type = ProfileType.TITANIC
 		"chinese":
-			# Chineses têm forte componente defensivo e expansão com monges
-			if roll < 0.45:
+			if roll < 0.38:
 				chosen_type = ProfileType.DEFENSE
-			elif roll < 0.75:
+			elif roll < 0.68:
 				chosen_type = ProfileType.BALANCED
-			else:
+			elif roll < 0.85:
 				chosen_type = ProfileType.BOOM
+			else:
+				chosen_type = ProfileType.TITANIC
 		_:
 			chosen_type = ProfileType.BALANCED
 

@@ -27,6 +27,12 @@ func evaluate_and_cast(
 	if available_powers.is_empty():
 		return false
 
+	# Prioridade defensiva (AoModAIGPs.xs): se a cidadela estiver sob cerco pesado, tenta poder defensivo primeiro
+	if _is_citadel_under_heavy_siege(tree):
+		var besieged_tc: Node3D = _find_enemy_town_center(tree)
+		if besieged_tc != null and evaluate_defensive_cast(power_system, ai_resources, current_age, pantheon, tree, besieged_tc.global_position):
+			return true
+
 	# Sorteia a ordem de avaliação para variedade tática
 	available_powers.shuffle()
 
@@ -137,6 +143,87 @@ func evaluate_and_cast(
 					return true
 
 	return false
+
+
+func evaluate_defensive_cast(
+	power_system: Node3D,
+	ai_resources: Dictionary,
+	current_age: int,
+	pantheon: String,
+	tree: SceneTree,
+	threatened_base_pos: Vector3
+) -> bool:
+	if power_system == null or tree == null:
+		return false
+	var available_powers: Array[Dictionary] = DivinePowerCatalog.get_powers_for_pantheon_and_age(pantheon, current_age)
+	if available_powers.is_empty():
+		return false
+
+	var defensive_priority: Array[String] = [
+		"cease_fire", "freeze", "restoration", "heal",
+		"buff_bronze", "buff_flaming", "buff_eclipse",
+		"curse", "sandstorm", "summon_guard", "summon_myth", "walking_woods",
+		"bolt", "storm_bolt"
+	]
+
+	for want_effect in defensive_priority:
+		for spec in available_powers:
+			var effect: String = String(spec.get("effect", ""))
+			if effect != want_effect:
+				continue
+			var pid: String = String(spec.get("id", ""))
+			var base_cost: float = float(spec.get("favor_cost", 20.0))
+			var cd: float = 0.0
+			if power_system.has_method("get_cooldown_remaining"):
+				cd = float(power_system.call("get_cooldown_remaining", pid))
+			if cd > 0.0:
+				continue
+			var current_favor: float = float(ai_resources.get("favor", 0.0))
+			if current_favor < base_cost:
+				continue
+
+			var target_pos: Vector3 = threatened_base_pos
+			if effect in ["bolt", "storm_bolt", "freeze", "curse", "sandstorm"]:
+				var attacker: Node3D = _find_strongest_attacker_near(tree, threatened_base_pos, 26.0)
+				if attacker != null:
+					target_pos = attacker.global_position
+
+			if power_system.has_method("cast_power"):
+				var ok: bool = bool(power_system.call("cast_power", pid, target_pos, "enemy", pantheon))
+				if ok:
+					var cost: float = base_cost
+					if power_system.has_method("get_effective_favor_cost"):
+						cost = float(power_system.call("get_effective_favor_cost", pid, "enemy"))
+					ai_resources["favor"] = maxf(0.0, current_favor - cost)
+					print("[EnemyAI] Poder Divino defensivo conjurado sob ataque: %s" % pid)
+					return true
+
+	return false
+
+
+func _find_strongest_attacker_near(tree: SceneTree, base_pos: Vector3, radius: float) -> Node3D:
+	var best: Node3D = null
+	var best_score: float = -1.0
+	for node in tree.get_nodes_in_group("faction_player"):
+		if not is_instance_valid(node) or not (node is Node3D):
+			continue
+		if bool(node.call("is_dead") if node.has_method("is_dead") else false):
+			continue
+		if (node as Node3D).global_position.distance_to(base_pos) > radius:
+			continue
+		var score: float = 2.0
+		if node is UnitActor:
+			match (node as UnitActor).role:
+				"titan": score = 12.0
+				"myth": score = 8.0
+				"siege": score = 7.0
+				"hero": score = 6.0
+				"cavalry": score = 4.0
+				_: score = 2.5
+		if score > best_score:
+			best_score = score
+			best = node as Node3D
+	return best
 
 
 func _find_high_value_player_target(tree: SceneTree, max_range: float) -> Node3D:

@@ -27,6 +27,7 @@ var _wave_timer: float = 0.0
 var _power_timer: float = 4.0
 var _ai_resources: Dictionary = {"food": 320.0, "wood": 260.0, "gold": 220.0, "favor": 25.0}
 var _built_kinds: Dictionary = {}
+var _main_base_node: Node3D = null
 var _rng := RandomNumberGenerator.new()
 
 
@@ -48,8 +49,8 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 	_economy_mgr.init_economy(_profile, GameState.enemy_pantheon)
 	_god_power_evaluator.init_evaluator(GameState.map_seed + 888)
 
-	var tc: Node = _get_enemy_town_center()
-	var base_pos: Vector3 = (tc as Node3D).global_position if tc != null and tc is Node3D else Vector3(0.0, 0.0, 35.0)
+	var tc: Node3D = _resolve_main_base()
+	var base_pos: Vector3 = tc.global_position if tc != null else Vector3(0.0, 0.0, 35.0)
 	_military_mgr.init_military_manager(_profile, GameState.enemy_pantheon, base_pos, GameState.map_seed + 999)
 
 	var pantheon_spec: Dictionary = PantheonCatalog.get_pantheon(GameState.enemy_pantheon)
@@ -146,19 +147,34 @@ func _update_ai_state(tc_pos: Vector3) -> void:
 
 
 func _run_strategic_tick(diff: Dictionary) -> void:
-	var tc: Node = _get_enemy_town_center()
+	var tc: Node3D = _resolve_main_base()
 	if tc == null:
 		return
 
-	var tc_pos: Vector3 = (tc as Node3D).global_position
+	_sync_built_kinds_from_scene()
+	var tc_pos: Vector3 = tc.global_position
 	_update_ai_state(tc_pos)
-
-	# 1. Defesa imediata: se a cidadela for ameaçada, prioriza repelir invasores
-	if _defend_citadel_if_threatened(tc_pos):
-		return
 
 	var max_age: int = int(diff["max_age"])
 	var army: Array = _get_enemy_military()
+	var army_cap: int = int(float(diff["max_army"]) * float(_profile.get("wave_size_mult", 1.0)))
+
+	# 1. Defesa multi-base (AoModAI): protege qualquer assentamento sob ataque + poder defensivo + treino emergencial
+	var base_positions: Array[Vector3] = _get_enemy_base_positions()
+	var threat_info: Dictionary = _military_mgr.find_threat_near_any_settlement(get_tree(), base_positions, 24.0)
+	if not threat_info.is_empty():
+		var threat_node: Node3D = threat_info["threat"] as Node3D
+		var threatened_pos: Vector3 = threat_info["base_pos"] as Vector3
+		_defend_threatened_base(threat_node, threatened_pos)
+		if _power_system == null and world != null:
+			_power_system = world.get_node_or_null("../DivinePowerSystem") as Node3D
+		if _power_system != null:
+			_god_power_evaluator.evaluate_defensive_cast(
+				_power_system, _ai_resources, GameState.enemy_age, GameState.enemy_pantheon, get_tree(), threatened_pos
+			)
+		if army.size() < army_cap:
+			_recruit_tactical_unit(threatened_pos, float(diff["counter_smartness"]), true)
+		return
 
 	# 2. Avanço de Era da IA (T1 -> T5 com evolução visual de edificações)
 	if GameState.enemy_age < max_age:
@@ -175,24 +191,34 @@ func _run_strategic_tick(diff: Dictionary) -> void:
 		GameState.enemy_age, _ai_resources, army.size(), max_age
 	)
 
-	# 4. Expansão de construções militares e Altar Divino na Era T5
+	# 4. Expansão e reconstrução de construções destruídas (AoModAIBuild)
 	if _try_expand_base(tc_pos):
 		return
 
+	# 4b. Promoção de unidades Atlantes a Herói (AoModAI 1.6.0.4)
+	if GameState.enemy_pantheon == "atlantean" and GameState.enemy_age >= 2:
+		if _try_promote_atlantean_hero(army):
+			return
+
 	# 5. Recrutamento counter-adaptativo e doutrinário
-	var army_cap: int = int(float(diff["max_army"]) * float(_profile.get("wave_size_mult", 1.0)))
 	if army.size() < army_cap and not saving_for_age:
-		_recruit_tactical_unit(tc_pos, float(diff["counter_smartness"]))
+		_recruit_tactical_unit(tc_pos, float(diff["counter_smartness"]), false)
 
 
 func _try_expand_base(tc_pos: Vector3) -> bool:
 	var expansion_plan: Array[Dictionary] = [
+		{"kind": "barracks", "min_age": 1, "offset": Vector3(-5.5, 0.0, 5.0)},
 		{"kind": "temple", "min_age": 1, "offset": Vector3(6.5, 0.0, -4.5)},
+		{"kind": "tower", "min_age": 2, "offset": Vector3(0.0, 0.0, 9.5)},
 		{"kind": "archery", "min_age": 2, "offset": Vector3(-2.0, 0.0, 8.2)},
 		{"kind": "stable", "min_age": 2, "offset": Vector3(7.5, 0.0, 4.5)},
 		{"kind": "fortress", "min_age": 3, "offset": Vector3(-8.5, 0.0, 0.0)},
+		{"kind": "mirror_tower", "min_age": 3, "offset": Vector3(5.5, 0.0, 9.0)},
+		{"kind": "titan_gate", "min_age": 4, "offset": Vector3(-9.0, 0.0, -7.5)},
 		{"kind": "divine_altar", "min_age": 5, "offset": Vector3(0.0, 0.0, -9.0)},
 	]
+	if GameState.enemy_pantheon == "atlantean":
+		expansion_plan.insert(3, {"kind": "sky_passage", "min_age": 2, "offset": Vector3(-7.0, 0.0, -5.5)})
 
 	for item in expansion_plan:
 		var kind: String = str(item.get("kind", ""))
@@ -207,15 +233,42 @@ func _try_expand_base(tc_pos: Vector3) -> bool:
 			_spend_ai_resources(cost)
 			_built_kinds[kind] = true
 			if world.has_method("spawn_building"):
-				var pos: Vector3 = tc_pos + (item["offset"] as Vector3)
+				var jitter := Vector3(_rng.randf_range(-1.2, 1.2), 0.0, _rng.randf_range(-1.2, 1.2))
+				var pos: Vector3 = tc_pos + (item["offset"] as Vector3) + jitter
 				world.spawn_building(kind, pos, true, "enemy", GameState.enemy_pantheon, GameState.enemy_age)
-				print("[EnemyAI] Construiu %s." % kind)
+				print("[EnemyAI] Construiu/Reconstruiu %s." % kind)
 			return true
 
 	return false
 
 
-func _recruit_tactical_unit(tc_pos: Vector3, smartness: float) -> void:
+func _try_promote_atlantean_hero(army: Array) -> bool:
+	var promo_cost: Dictionary = PantheonCatalog.HERO_PROMOTION_COST
+	if not _can_ai_afford(promo_cost):
+		return false
+	var hero_count: int = 0
+	var candidate: UnitActor = null
+	for u in army:
+		if not is_instance_valid(u) or not (u is UnitActor):
+			continue
+		var ua := u as UnitActor
+		if ua.is_dead():
+			continue
+		if ua.is_hero_unit():
+			hero_count += 1
+		elif candidate == null and ua.unit_kind in ["infantry", "archer", "cavalry"]:
+			candidate = ua
+	var max_heroes: int = 2 + GameState.enemy_age
+	if hero_count >= max_heroes or candidate == null:
+		return false
+	if candidate.promote_to_hero():
+		_spend_ai_resources(promo_cost)
+		print("[EnemyAI] Unidade Atlante promovida a Herói (%s)." % candidate.unit_kind)
+		return true
+	return false
+
+
+func _recruit_tactical_unit(origin_pos: Vector3, smartness: float, emergency_local: bool = false) -> void:
 	var chosen_kind: String = _choose_tactical_unit_kind(smartness)
 	var u_spec: Dictionary = PantheonCatalog.get_unit_spec(GameState.enemy_pantheon, chosen_kind)
 	var cost: Dictionary = u_spec.get("cost", {})
@@ -229,7 +282,8 @@ func _recruit_tactical_unit(tc_pos: Vector3, smartness: float) -> void:
 			return
 
 	_spend_ai_resources(cost)
-	var spawn_pos: Vector3 = _military_mgr.get_gather_point() + Vector3(_rng.randf_range(-2.5, 2.5), 0.0, _rng.randf_range(-2.5, 2.5))
+	var base_spawn: Vector3 = origin_pos if emergency_local else _military_mgr.get_gather_point()
+	var spawn_pos: Vector3 = base_spawn + Vector3(_rng.randf_range(-2.5, 2.5), 0.0, _rng.randf_range(-2.5, 2.5))
 	if world.has_method("spawn_unit"):
 		world.spawn_unit(chosen_kind, spawn_pos, "enemy", GameState.enemy_pantheon)
 
@@ -280,21 +334,12 @@ func _choose_tactical_unit_kind(smartness: float) -> String:
 	return candidates[_rng.randi_range(0, candidates.size() - 1)]
 
 
-func _defend_citadel_if_threatened(tc_pos: Vector3) -> bool:
-	var threat: Node = null
-	for node in get_tree().get_nodes_in_group("faction_player"):
-		if is_instance_valid(node) and not bool(node.call("is_dead") if node.has_method("is_dead") else false):
-			if (node as Node3D).global_position.distance_to(tc_pos) <= 20.0:
-				threat = node
-				break
-
-	if threat == null:
-		return false
-
+func _defend_threatened_base(threat: Node3D, _base_pos: Vector3) -> void:
+	if threat == null or not is_instance_valid(threat):
+		return
 	for defender in _get_enemy_military():
 		if int(defender.get("state")) != 5: # 5 == ATTACKING
 			defender.command_attack(threat)
-	return true
 
 
 func _launch_attack_wave(diff: Dictionary) -> void:
@@ -304,9 +349,12 @@ func _launch_attack_wave(diff: Dictionary) -> void:
 	if not _military_mgr.should_launch_wave(army.size(), base_needed):
 		return
 
-	var tc: Node = _get_enemy_town_center()
-	var tc_pos: Vector3 = (tc as Node3D).global_position if tc != null and tc is Node3D else Vector3.ZERO
-	var target: Node3D = _military_mgr.pick_strategic_target(get_tree(), tc_pos)
+	var tc: Node3D = _resolve_main_base()
+	var tc_pos: Vector3 = tc.global_position if tc != null else Vector3.ZERO
+	var plan: AIMilitaryManager.AttackPlan = _military_mgr.pick_attack_plan(
+		GameState.enemy_age, army, current_state == AIState.DEFEND
+	)
+	var target: Node3D = _military_mgr.pick_strategic_target(get_tree(), tc_pos, int(plan))
 	if target == null:
 		return
 
@@ -316,7 +364,64 @@ func _launch_attack_wave(diff: Dictionary) -> void:
 	if sent >= 3:
 		_military_mgr.register_wave_launched()
 		var ep: Dictionary = PantheonCatalog.get_pantheon(GameState.enemy_pantheon)
-		GameState.notify("Incursao de %s detectada! (%d guerreiros em marcha tática)" % [ep.get("name", "Inimigo"), sent], true)
+		var plan_lbl: String = _military_mgr.get_attack_plan_name(plan)
+		GameState.notify("%s de %s detectado! (%d guerreiros)" % [plan_lbl, ep.get("name", "Inimigo"), sent], true)
+
+
+func _sync_built_kinds_from_scene() -> void:
+	_built_kinds.clear()
+	for node in get_tree().get_nodes_in_group("faction_enemy"):
+		if is_instance_valid(node) and node is BuildingActor and not (node as BuildingActor).is_dead():
+			_built_kinds[(node as BuildingActor).building_kind] = true
+
+
+func _get_enemy_base_positions() -> Array[Vector3]:
+	var positions: Array[Vector3] = []
+	for tc in get_tree().get_nodes_in_group("enemy_town_centers"):
+		if is_instance_valid(tc) and tc is Node3D and not bool(tc.call("is_dead") if tc.has_method("is_dead") else false):
+			positions.append((tc as Node3D).global_position)
+	if positions.is_empty():
+		var fallback_base: Node3D = _resolve_main_base()
+		if fallback_base != null:
+			positions.append(fallback_base.global_position)
+	return positions
+
+
+func _resolve_main_base() -> Node3D:
+	if _main_base_node != null and is_instance_valid(_main_base_node):
+		if not bool(_main_base_node.call("is_dead") if _main_base_node.has_method("is_dead") else false):
+			return _main_base_node
+
+	var previous: Node3D = _main_base_node
+	_main_base_node = null
+
+	# 1. Prioriza Centros Urbanos inimigos vivos
+	var tc: Node = _get_enemy_town_center()
+	if tc != null and tc is Node3D:
+		_main_base_node = tc as Node3D
+	else:
+		# 2. Troca de base principal (AoModAI): promove outro edifício sobrevivente
+		var priority_kinds: Array[String] = ["fortress", "barracks", "temple", "archery", "stable"]
+		for p_kind in priority_kinds:
+			for node in get_tree().get_nodes_in_group("faction_enemy"):
+				if is_instance_valid(node) and node is BuildingActor and not (node as BuildingActor).is_dead():
+					if (node as BuildingActor).building_kind == p_kind:
+						_main_base_node = node as Node3D
+						break
+			if _main_base_node != null:
+				break
+		if _main_base_node == null:
+			for node in get_tree().get_nodes_in_group("faction_enemy"):
+				if is_instance_valid(node) and node is BuildingActor and not (node as BuildingActor).is_dead():
+					_main_base_node = node as Node3D
+					break
+
+	if _main_base_node != null and _main_base_node != previous:
+		_military_mgr.update_gather_point(_main_base_node.global_position)
+		if previous != null:
+			print("[EnemyAI] Base principal destruída — transferida para nova posição %s." % str(_main_base_node.global_position))
+
+	return _main_base_node
 
 
 func _pick_player_target() -> Node3D:
