@@ -112,25 +112,23 @@ def parse_brg_mesh(data: bytes):
     if num_verts == 0 or num_faces == 0 or num_verts > 65535 or num_faces > 65535:
         return None
 
-    # Cabecalho MESI v22 tem 84 bytes a partir de 'MESI'
+    # Layout exato MESI v22 (validado ao byte em building g housea age0.brg):
+    # +84              : verts          (nv * 6 bytes, float16 <eee)
+    # +84 + nv*6       : norms          (nv * 6 bytes, float16 <eee)
+    # +84 + nv*12      : uvs            (nv * 4 bytes, float16 <ee)
+    # +84 + nv*16      : face_materials (nf * 2 bytes, uint16 <H)
+    # +84 + nv*16+nf*2 : faces          (nf * 6 bytes, uint16 <HHH)
     v_off = mesh_pos + 84
-    # Se couber float32 completo (12+12+8 = 32 bytes/vert), usa float32; senao tenta float16 (6+6+8 = 20 bytes/vert)
-    if v_off + num_verts * 32 + num_faces * 6 <= len(data):
-        n_off = v_off + num_verts * 12
-        uv_off = n_off + num_verts * 12
-        f_off = uv_off + num_verts * 8
-        verts = [struct.unpack_from("<fff", data, v_off + i * 12) for i in range(num_verts)]
-        norms = [struct.unpack_from("<fff", data, n_off + i * 12) for i in range(num_verts)]
-        uvs = [struct.unpack_from("<ff", data, uv_off + i * 8) for i in range(num_verts)]
-    elif v_off + num_verts * 20 + num_faces * 6 <= len(data):
-        n_off = v_off + num_verts * 6
-        uv_off = n_off + num_verts * 6
-        f_off = uv_off + num_verts * 8
-        verts = [struct.unpack_from("<eee", data, v_off + i * 6) for i in range(num_verts)]
-        norms = [struct.unpack_from("<eee", data, n_off + i * 6) for i in range(num_verts)]
-        uvs = [struct.unpack_from("<ff", data, uv_off + i * 8) for i in range(num_verts)]
-    else:
+    n_off = v_off + num_verts * 6
+    uv_off = n_off + num_verts * 6
+    fm_off = uv_off + num_verts * 4
+    f_off = fm_off + num_faces * 2
+    if f_off + num_faces * 6 > len(data):
         return None
+
+    verts = [struct.unpack_from("<eee", data, v_off + i * 6) for i in range(num_verts)]
+    norms = [struct.unpack_from("<eee", data, n_off + i * 6) for i in range(num_verts)]
+    uvs = [struct.unpack_from("<ee", data, uv_off + i * 4) for i in range(num_verts)]
     faces = []
     for i in range(num_faces):
         a, b, c = struct.unpack_from("<HHH", data, f_off + i * 6)
