@@ -170,6 +170,117 @@ const RELICS: Dictionary = {
 		"effect_type": "hero_shield",
 		"effect_value": 40.0,
 		"lore": "Um pedaço do escudo de Atena que refrata os golpes mortais desferidos contra campeões."
+	},
+	# --- 11 Novas Reliquias (Supplements Patch Modpack) ---
+	"pandora_box_fragment": {
+		"id": "pandora_box_fragment",
+		"name": "Fragmento da Caixa de Pandora",
+		"pantheon": "Grego",
+		"icon": "",
+		"effect_desc": "+15% de dano para todas as unidades míticas treinadas no Templo.",
+		"effect_type": "damage_myth",
+		"effect_value": 0.15,
+		"lore": "Sussurros antigos escapam das fendas do cofre proibido, fortalecendo criaturas lendárias."
+	},
+	"crown_of_kronos": {
+		"id": "crown_of_kronos",
+		"name": "Coroa Temporal de Cronos",
+		"pantheon": "Atlante",
+		"icon": "",
+		"effect_desc": "Reduz em 15% o tempo de treinamento de todas as unidades militares.",
+		"effect_type": "train_speed",
+		"effect_value": 0.15,
+		"lore": "O tempo corre mais depressa dentro dos quartéis abençoados pelo Senhor dos Titãs."
+	},
+	"trident_shard": {
+		"id": "trident_shard",
+		"name": "Lasca do Tridente de Poseidon",
+		"pantheon": "Grego",
+		"icon": "",
+		"effect_desc": "+20% de velocidade e ataque para navios e cavalaria.",
+		"effect_type": "cavalry_naval_boost",
+		"effect_value": 0.20,
+		"lore": "A fúria das marés impulsiona tanto os cascos dos navios quanto os corcéis de guerra."
+	},
+	"phoenix_feather": {
+		"id": "phoenix_feather",
+		"name": "Pena Eterna da Fênix",
+		"pantheon": "Egípcio",
+		"icon": "",
+		"effect_desc": "Regenera passivamente 2.5 HP/s em todos os Heróis aliados.",
+		"effect_type": "hero_regen",
+		"effect_value": 2.5,
+		"lore": "Chamas douradas fecham feridas em batalha como se jamais tivessem existido."
+	},
+	"typhon_scale": {
+		"id": "typhon_scale",
+		"name": "Escama de Tifão",
+		"pantheon": "Grego",
+		"icon": "",
+		"effect_desc": "+20% de HP máximo para armas de cerco e fortalezas.",
+		"effect_type": "siege_fort_hp",
+		"effect_value": 0.20,
+		"lore": "Forjada na pele do pai dos monstros, resiste até aos impactos de catapultas."
+	},
+	"anvil_of_hephaestus": {
+		"id": "anvil_of_hephaestus",
+		"name": "Bigorna de Hefesto",
+		"pantheon": "Grego",
+		"icon": "",
+		"effect_desc": "Reduz em 20% o custo de todas as melhorias do Arsenal.",
+		"effect_type": "armory_discount",
+		"effect_value": 0.20,
+		"lore": "O fogo divino do Olimpo tempera lâminas perfeitas com menos metal."
+	},
+	"hermes_sandals": {
+		"id": "hermes_sandals",
+		"name": "Sandálias Aladas de Hermes",
+		"pantheon": "Grego",
+		"icon": "",
+		"effect_desc": "+12% na velocidade de movimento de aldeões e caravanas de comércio.",
+		"effect_type": "eco_move_speed",
+		"effect_value": 0.12,
+		"lore": "Passos leves como o vento aceleram a coleta e as rotas de ouro."
+	},
+	"orichalcum_ingot": {
+		"id": "orichalcum_ingot",
+		"name": "Lingote de Oricalco",
+		"pantheon": "Atlante",
+		"icon": "",
+		"effect_desc": "Gera passivamente +1.2 de ouro por segundo para a civilização.",
+		"effect_type": "passive_gold",
+		"effect_value": 1.2,
+		"lore": "Metal lendário da Atlântida que brilha com riqueza inesgotável."
+	},
+	"ambrosia_amphora": {
+		"id": "ambrosia_amphora",
+		"name": "Ânfora de Ambrósia",
+		"pantheon": "Grego",
+		"icon": "",
+		"effect_desc": "Gera passivamente +1.5 de alimento por segundo e +10% HP em infantaria.",
+		"effect_type": "passive_food",
+		"effect_value": 1.5,
+		"lore": "O néctar dos deuses sustenta exércitos inteiros em campanhas longas."
+	},
+	"valkyrie_banner": {
+		"id": "valkyrie_banner",
+		"name": "Estandarte das Valquírias",
+		"pantheon": "Nórdico",
+		"icon": "",
+		"effect_desc": "+15% de ataque para infantaria e gera +10% mais favor em combate.",
+		"effect_type": "infantry_attack",
+		"effect_value": 0.15,
+		"lore": "Sob a sombra das asas de Valhalla, nenhum guerreiro recua."
+	},
+	"titan_heart_core": {
+		"id": "titan_heart_core",
+		"name": "Núcleo do Coração Titânico",
+		"pantheon": "Atlante",
+		"icon": "",
+		"effect_desc": "+15% de HP para todos os edifícios e +0.4 de favor/s.",
+		"effect_type": "building_hp",
+		"effect_value": 0.15,
+		"lore": "Pulsa com a energia primordial que ergueu as montanhas do mundo antigo."
 	}
 }
 
