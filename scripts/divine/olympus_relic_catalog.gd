@@ -222,9 +222,9 @@ const RELICS: Dictionary = {
 		"effect_value": 0.20,
 		"lore": "Forjada na pele do pai dos monstros, resiste até aos impactos de catapultas."
 	},
-	"anvil_of_hephaestus": {
-		"id": "anvil_of_hephaestus",
-		"name": "Bigorna de Hefesto",
+	"forge_of_hephaestus": {
+		"id": "forge_of_hephaestus",
+		"name": "Forja Divina de Hefesto",
 		"pantheon": "Grego",
 		"icon": "",
 		"effect_desc": "Reduz em 20% o custo de todas as melhorias do Arsenal.",
