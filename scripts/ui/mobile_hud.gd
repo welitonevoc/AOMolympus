@@ -2437,7 +2437,7 @@ func _rebuild_command_grid() -> void:
 			var line_tier: int = int(GameState.get_meta(meta_key, 0))
 			if line_tier < 3:
 				var line_label: String = "Infantaria" if line_role == "infantry" else ("Arqueiro" if line_role == "archer" else "Cavalaria")
-				var tier_suffix: Array[String] = ["Media", "Pesada", "Campea"] if line_role != "archer" else ["Medio", "Pesado", "Campeao"]
+				var tier_suffix: Array = ["Media", "Pesada", "Campea"] if line_role != "archer" else ["Medio", "Pesado", "Campeao"]
 				var tier_ages: Array[int] = [2, 3, 4]
 				var tier_costs: Array[Dictionary] = [{"wood": 100, "gold": 100}, {"wood": 200, "gold": 200}, {"wood": 300, "gold": 300}]
 				var tier_mults: Array[float] = [1.10, 1.15, 1.20]
