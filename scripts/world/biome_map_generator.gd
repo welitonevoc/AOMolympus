@@ -29,10 +29,11 @@ static func get_height(x: float, z: float) -> float:
 	var tx: float = fx - float(gx)
 	var tz: float = fz - float(gz)
 	var w: int = _height_grid + 1
-	var h00: float = _height_data[gz * w + gx]
-	var h10: float = _height_data[gz * w + gx + 1]
-	var h01: float = _height_data[(gz + 1) * w + gx]
-	var h11: float = _height_data[(gz + 1) * w + gx + 1]
+	var max_idx: int = _height_data.size() - 1
+	var h00: float = _height_data[clampi(gz * w + gx, 0, max_idx)]
+	var h10: float = _height_data[clampi(gz * w + gx + 1, 0, max_idx)]
+	var h01: float = _height_data[clampi((gz + 1) * w + gx, 0, max_idx)]
+	var h11: float = _height_data[clampi((gz + 1) * w + gx + 1, 0, max_idx)]
 	# Mesma diagonal da malha: triangulos (00,10,11) e (00,11,01)
 	if tx >= tz:
 		return h00 + (h10 - h00) * tx + (h11 - h10) * tz
