@@ -126,14 +126,43 @@ def parse_brg_mesh(data: bytes):
     if f_off + num_faces * 6 > len(data):
         return None
 
-    verts = [struct.unpack_from("<eee", data, v_off + i * 6) for i in range(num_verts)]
-    norms = [struct.unpack_from("<eee", data, n_off + i * 6) for i in range(num_verts)]
+    verts = [(x, y, -z) for (x, y, z) in (struct.unpack_from("<eee", data, v_off + i * 6) for i in range(num_verts))]
+    norms = [(nx, ny, -nz) for (nx, ny, nz) in (struct.unpack_from("<eee", data, n_off + i * 6) for i in range(num_verts))]
     uvs = [struct.unpack_from("<ee", data, uv_off + i * 4) for i in range(num_verts)]
+    face_mats = struct.unpack_from("<" + "H" * num_faces, data, fm_off)
+
+    # Identificar blocos MTRL para filtrar "Building Attachments" (ancoras invisiveis do AoM)
+    mtrl_names: list[str] = []
+    pos_m = f_off + num_faces * 6
+    while True:
+        mp_m = data.find(b"MTRL", pos_m)
+        if mp_m == -1:
+            break
+        chunk = data[mp_m + 4 : mp_m + 96]
+        # Extrair primeiro nome ASCII legivel do material
+        name_chars = []
+        for b in chunk:
+            if 32 <= b <= 126:
+                name_chars.append(chr(b))
+            elif len(name_chars) >= 4:
+                break
+            else:
+                name_chars.clear()
+        mtrl_names.append("".join(name_chars).lower())
+        pos_m = mp_m + 4
+
+    skip_mat_indices = {
+        idx for idx, mname in enumerate(mtrl_names)
+        if "attachment" in mname or "shadow" in mname
+    }
+
     faces = []
     for i in range(num_faces):
+        if face_mats[i] in skip_mat_indices:
+            continue
         a, b, c = struct.unpack_from("<HHH", data, f_off + i * 6)
         if a < num_verts and b < num_verts and c < num_verts:
-            faces.extend([a, c, b])  # Inverter winding para glTF/Godot
+            faces.extend([a, b, c])
     if not faces:
         return None
     return verts, norms, uvs, faces
