@@ -550,6 +550,26 @@ const BUILDINGS: Dictionary = {
 		"attack_range": 0.0,
 		"attack_cooldown": 0.0,
 	},
+	"monument": {
+		"kind": "monument",
+		"name": "Monumento",
+		"min_age": 1,
+		"cost": {"food": 50, "gold": 50},
+		"base_hp": 800,
+		"hp_per_age": 180,
+		"hack_armor": 0.40,
+		"pierce_armor": 0.90,
+		"crush_armor": 0.05,
+		"pop_bonus": 0,
+		"build_limit": 5,
+		"build_time": 9.0,
+		"footprint": 1.8,
+		"vision_radius": 11.0,
+		"favor_rate": 0.12,
+		"attack_damage": 0.0,
+		"attack_range": 0.0,
+		"attack_cooldown": 0.0,
+	},
 	"temple": {
 				"kind": "temple",
 				"name": "Templo",
@@ -712,7 +732,7 @@ const BUILDINGS: Dictionary = {
 	},
 }
 
-const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "fortress", "shrine", "wonder", "titan_gate"]
+const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "fortress", "shrine", "wonder", "titan_gate"]
 
 const UNITS: Dictionary = {
 	"villager": {
