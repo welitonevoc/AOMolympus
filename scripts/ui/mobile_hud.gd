@@ -2664,6 +2664,34 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 				)
 				_command_grid.add_child(w_btn)
+		elif first.building_kind == "sky_passage":
+			var tp_btn := _make_action_button("Teleportar Tropas\n(Passagem Celeste)", true, 174.0, 52.0)
+			tp_btn.pressed.connect(func() -> void:
+				var dest: BuildingActor = null
+				for b in get_tree().get_nodes_in_group("faction_player"):
+					if is_instance_valid(b) and b is BuildingActor and b != first and String((b as BuildingActor).building_kind) == "sky_passage" and (b as BuildingActor).is_constructed:
+						dest = b as BuildingActor
+						break
+				if dest == null:
+					GameState.notify("Construa outra Passagem Celeste para teleportar tropas!", true)
+					return
+				var moved: int = 0
+				for u in get_tree().get_nodes_in_group("faction_player"):
+					if is_instance_valid(u) and u is UnitActor and not (u as UnitActor).is_dead():
+						var ua: UnitActor = u as UnitActor
+						if ua.global_position.distance_to(first.global_position) <= 14.0:
+							var angle: float = float(moved) * 0.9
+							var off := Vector3(cos(angle) * 4.5, 0.0, sin(angle) * 4.5)
+							ua.global_position = dest.global_position + off
+							ua.global_position.y = BiomeMapGenerator.get_height(ua.global_position.x, ua.global_position.z)
+							moved += 1
+				if moved > 0:
+					AudioDirector.play_sfx_3d("god_power", dest.global_position, GameState.active_pantheon)
+					GameState.notify("%d unidade(s) teleportada(s) pela Passagem Celeste!" % moved, false)
+				else:
+					GameState.notify("Aproxime suas tropas (ate 14m) da Passagem Celeste!", true)
+			)
+			_command_grid.add_child(tp_btn)
 		elif first.building_kind == "fortress":
 			if not bool(GameState.get_meta("siege_engineers_done", false)):
 				var se_locked: bool = GameState.current_age < 3
