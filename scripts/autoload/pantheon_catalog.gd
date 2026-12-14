@@ -570,6 +570,46 @@ const BUILDINGS: Dictionary = {
 		"attack_range": 0.0,
 		"attack_cooldown": 0.0,
 	},
+	"mirror_tower": {
+		"kind": "mirror_tower",
+		"name": "Torre Espelho",
+		"min_age": 4,
+		"cost": {"wood": 150, "gold": 150, "favor": 10},
+		"base_hp": 1400,
+		"hp_per_age": 220,
+		"hack_armor": 0.40,
+		"pierce_armor": 0.92,
+		"crush_armor": 0.10,
+		"pop_bonus": 0,
+		"build_limit": 5,
+		"build_time": 12.0,
+		"footprint": 1.8,
+		"vision_radius": 18.0,
+		"favor_rate": 0.0,
+		"attack_damage": 45.0,
+		"attack_range": 18.0,
+		"attack_cooldown": 1.6,
+	},
+	"sky_passage": {
+		"kind": "sky_passage",
+		"name": "Passagem Celeste",
+		"min_age": 3,
+		"cost": {"wood": 150, "gold": 100, "favor": 10},
+		"base_hp": 1200,
+		"hp_per_age": 200,
+		"hack_armor": 0.40,
+		"pierce_armor": 0.90,
+		"crush_armor": 0.05,
+		"pop_bonus": 0,
+		"build_limit": 4,
+		"build_time": 11.0,
+		"footprint": 2.0,
+		"vision_radius": 14.0,
+		"favor_rate": 0.0,
+		"attack_damage": 14.0,
+		"attack_range": 12.0,
+		"attack_cooldown": 1.4,
+	},
 	"temple": {
 				"kind": "temple",
 				"name": "Templo",
@@ -732,7 +772,7 @@ const BUILDINGS: Dictionary = {
 	},
 }
 
-const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "fortress", "shrine", "wonder", "titan_gate"]
+const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "mirror_tower", "sky_passage", "fortress", "shrine", "wonder", "titan_gate"]
 
 const UNITS: Dictionary = {
 	"villager": {
