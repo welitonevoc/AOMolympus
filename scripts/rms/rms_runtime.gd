@@ -31,7 +31,8 @@ var _area_names: Dictionary = {} # name -> id
 var _object_defs: Array[Dictionary] = []
 var _placed_objects: Array[Dictionary] = [] # { "type": String, "pos": Vector3, "owner": int, "class_ids": Array }
 var _fair_locs: Array[Dictionary] = []
-var _placed_fair_locs: Array[Vector2] = []
+var _placed_fair_locs: Dictionary = {} # pid -> Array[Vector2]
+var _connections: Array[Dictionary] = []
 
 func setup(p_seed: int, p_num_players: int = 2) -> void:
 	rng.seed = p_seed
@@ -163,8 +164,11 @@ func rmCreateTerrainMaxDistanceConstraint(_name: String, ttype: String, passable
 	_constraints.append({"kind": "terrain_max", "type": ttype.to_lower(), "passable": passable, "dist": dist})
 	return _constraints.size() - 1
 
-func rmCreateEdgeDistanceConstraint(_name: String, dist: float) -> int:
-	_constraints.append({"kind": "edge_dist", "dist": dist})
+func rmCreateEdgeDistanceConstraint(_name: String, area_or_dist: Variant, dist_opt: Variant = null) -> int:
+	if dist_opt != null:
+		_constraints.append({"kind": "area_edge_dist", "aid": int(area_or_dist), "dist": float(dist_opt)})
+	else:
+		_constraints.append({"kind": "edge_dist", "dist": float(area_or_dist)})
 	return _constraints.size() - 1
 
 func rmCreateAreaDistanceConstraint(_name: String, aid: int, dist: float) -> int:
@@ -185,7 +189,8 @@ func rmCreateArea(aname: String, _parent: int = -1) -> int:
 		"loc": Vector2(0.5, 0.5), "has_loc": false,
 		"terrain": "", "forest": "", "water": "",
 		"base_height": 0.0, "has_height": false,
-		"cliff_height": 0.0, "classes": [], "constraints": [], "built": false
+		"cliff_height": 0.0, "classes": [], "constraints": [], "built": false,
+		"radius_m": 12.0, "segments": [], "points": []
 	})
 	return aid
 
@@ -248,7 +253,9 @@ func rmSetAreaTerrainLayerVariance(_aid: int, _v: bool) -> void: pass
 func rmSetAreaCliffType(_aid: int, _t: String) -> void: pass
 func rmSetAreaCliffPainting(_aid: int, _a: bool, _b: bool, _c: bool, _d: float = 0.0, _e: bool = false) -> void: pass
 func rmSetAreaCliffEdge(_aid: int, _a: int, _b: float, _c: float, _d: float, _e: int) -> void: pass
-func rmAddAreaInfluenceSegment(_aid: int, _x1: float, _z1: float, _x2: float, _z2: float) -> void: pass
+func rmAddAreaInfluenceSegment(aid: int, x1: float, z1: float, x2: float, z2: float) -> void:
+	if aid >= 0 and aid < _areas.size():
+		_areas[aid]["segments"].append([Vector2(x1, z1), Vector2(x2, z2)])
 func rmSetPlayerArea(_pid: int, _aid: int) -> void: pass
 func rmSetTeamArea(_tid: int, _aid: int) -> void: pass
 
@@ -258,25 +265,74 @@ func rmBuildArea(aid: int) -> bool:
 	var area: Dictionary = _areas[aid]
 	area["built"] = true
 
-	var center_frac: Vector2 = area["loc"] if area["has_loc"] else Vector2(rng.randf_range(0.14, 0.86), rng.randf_range(0.14, 0.86))
+	var center_frac: Vector2 = area["loc"]
+	if not area["has_loc"]:
+		var segs: Array = area.get("segments", [])
+		var pts: Array = area.get("points", [])
+		if not segs.is_empty():
+			var s0: Array = segs[0]
+			center_frac = (s0[0] + s0[1]) * 0.5
+		elif not pts.is_empty():
+			center_frac = pts[0]
+		else:
+			center_frac = Vector2(rng.randf_range(0.14, 0.86), rng.randf_range(0.14, 0.86))
+			for _try in range(28):
+				var cand_f := Vector2(rng.randf_range(0.10, 0.90), rng.randf_range(0.10, 0.90))
+				var cand_w := _frac_to_world(cand_f.x, cand_f.y)
+				if _check_constraints(cand_w, area["constraints"]):
+					center_frac = cand_f
+					break
+		area["loc"] = center_frac
+		area["has_loc"] = true
+
 	var center_w := _frac_to_world(center_frac.x, center_frac.y)
 	var area_frac := rng.randf_range(float(area["size_min"]), float(area["size_max"]))
 	var radius_m := sqrt(maxf(0.0001, area_frac) * map_size_x * map_size_z / PI)
+	area["radius_m"] = radius_m
 
 	for cid in area["classes"]:
 		_record_class_pos(cid, center_w)
 
-	var gx_c := int((center_w.x + map_size_x * 0.5) / TILE_METERS)
-	var gz_c := int((center_w.y + map_size_z * 0.5) / TILE_METERS)
-	var r_tiles := maxi(2, int(radius_m / TILE_METERS))
 	var coherence: float = float(area.get("coherence", 0.5))
-	var blend_tiles: float = float(maxi(2, int(area.get("height_blend", 2)) + int(area.get("smooth_dist", 2))))
+	var blend_tiles: float = clampf(float(area.get("height_blend", 2)) + float(area.get("smooth_dist", 2)) * 0.15, 2.0, 8.0)
 	var p1 := rng.randf_range(0.0, TAU)
 	var p2 := rng.randf_range(0.0, TAU)
 	var amp := (1.0 - coherence) * 0.28
 	var is_water_area := String(area["water"]) != ""
 	var is_forest_area := String(area["forest"]) != ""
+	var segs_arr: Array = area.get("segments", [])
 
+	if not segs_arr.is_empty():
+		var strip_r := clampf(radius_m * 0.35, 6.0, 26.0)
+		var r_tiles_s := maxi(2, int(strip_r / TILE_METERS))
+		for seg in segs_arr:
+			var a_w := _frac_to_world(seg[0].x, seg[0].y)
+			var b_w := _frac_to_world(seg[1].x, seg[1].y)
+			var seg_len := maxf(1.0, a_w.distance_to(b_w))
+			var steps := maxi(6, int(seg_len / (TILE_METERS * 2.0)))
+			for s_i in range(steps + 1):
+				var sp := a_w.lerp(b_w, float(s_i) / float(steps))
+				_paint_disk_area(area, sp, r_tiles_s, blend_tiles, amp, p1, p2, is_water_area, is_forest_area)
+	else:
+		var r_tiles := maxi(2, int(radius_m / TILE_METERS))
+		_paint_disk_area(area, center_w, r_tiles, blend_tiles, amp, p1, p2, is_water_area, is_forest_area)
+
+	if is_forest_area:
+		var ftype := String(area["forest"])
+		var tree_count := clampi(int(PI * radius_m * radius_m / 18.0), 14, 65)
+		for _t in range(tree_count):
+			var ang := rng.randf_range(0.0, TAU)
+			var dist := sqrt(rng.randf()) * radius_m * 0.90
+			var tx := center_w.x + cos(ang) * dist
+			var tz := center_w.y + sin(ang) * dist
+			_placed_objects.append({
+				"type": "Tree:" + ftype, "pos": Vector3(tx, 0.0, tz), "owner": 0, "class_ids": area["classes"]
+			})
+	return true
+
+func _paint_disk_area(area: Dictionary, center_w: Vector2, r_tiles: int, blend_tiles: float, amp: float, p1: float, p2: float, is_water_area: bool, is_forest_area: bool) -> void:
+	var gx_c := int((center_w.x + map_size_x * 0.5) / TILE_METERS)
+	var gz_c := int((center_w.y + map_size_z * 0.5) / TILE_METERS)
 	var r_outer := r_tiles + int(ceil(blend_tiles))
 	for dz in range(-r_outer, r_outer + 1):
 		for dx in range(-r_outer, r_outer + 1):
@@ -310,19 +366,6 @@ func rmBuildArea(aid: int) -> bool:
 						terrain_grid[idx] = String(area["terrain"])
 					elif is_forest_area:
 						terrain_grid[idx] = "ForestFloor"
-
-	if is_forest_area:
-		var ftype := String(area["forest"])
-		var tree_count := clampi(int(PI * radius_m * radius_m / 18.0), 14, 65)
-		for _t in range(tree_count):
-			var ang := rng.randf_range(0.0, TAU)
-			var dist := sqrt(rng.randf()) * radius_m * 0.90
-			var tx := center_w.x + cos(ang) * dist
-			var tz := center_w.y + sin(ang) * dist
-			_placed_objects.append({
-				"type": "Tree:" + ftype, "pos": Vector3(tx, 0.0, tz), "owner": 0, "class_ids": area["classes"]
-			})
-	return true
 
 func rmBuildAllAreas() -> void:
 	for i in range(_areas.size()):
@@ -400,8 +443,16 @@ func rmPlaceObjectDefInArea(oid: int, owner: int, aid: int, count: int = 1) -> v
 func rmPlaceObjectDefAtAreaLoc(oid: int, owner: int, aid: int, count: int = 1) -> void:
 	rmPlaceObjectDefInArea(oid, owner, aid, count)
 
-func rmPlaceObjectDefInRandomAreaOfClass(oid: int, owner: int, _cid: int, count: int = 1) -> void:
-	rmPlaceObjectDefAtLoc(oid, owner, rng.randf_range(0.2, 0.8), rng.randf_range(0.2, 0.8), count)
+func rmPlaceObjectDefInRandomAreaOfClass(oid: int, owner: int, cid: int, count: int = 1) -> void:
+	var matching: Array[int] = []
+	for i in range(_areas.size()):
+		if cid in _areas[i]["classes"]:
+			matching.append(i)
+	if not matching.is_empty():
+		var pick := matching[rng.randi_range(0, matching.size() - 1)]
+		rmPlaceObjectDefInArea(oid, owner, pick, count)
+	else:
+		rmPlaceObjectDefAtLoc(oid, owner, rng.randf_range(0.2, 0.8), rng.randf_range(0.2, 0.8), count)
 
 func rmGetNumberUnitsPlaced(_oid: int) -> int: return 1
 
@@ -424,42 +475,151 @@ func _check_constraints(pos: Vector2, cids: Array) -> bool:
 				var m := float(c["dist"])
 				if absf(pos.x) > map_size_x * 0.5 - m or absf(pos.y) > map_size_z * 0.5 - m:
 					return false
+			"area_edge_dist":
+				var aid_e: int = int(c["aid"])
+				if aid_e >= 0 and aid_e < _areas.size():
+					var ac := _frac_to_world(_areas[aid_e]["loc"].x, _areas[aid_e]["loc"].y)
+					var max_r: float = maxf(2.0, float(_areas[aid_e].get("radius_m", 12.0)) - float(c["dist"]))
+					if pos.distance_to(ac) > max_r:
+						return false
+			"area_dist":
+				var aid_d: int = int(c["aid"])
+				if aid_d >= 0 and aid_d < _areas.size():
+					var ac2 := _frac_to_world(_areas[aid_d]["loc"].x, _areas[aid_d]["loc"].y)
+					if pos.distance_to(ac2) < float(c["dist"]):
+						return false
+			"terrain_dist":
+				var gx := clampi(int((pos.x + map_size_x * 0.5) / TILE_METERS), 0, grid_w)
+				var gz := clampi(int((pos.y + map_size_z * 0.5) / TILE_METERS), 0, grid_h)
+				var idx := gz * (grid_w + 1) + gx
+				var tt := String(c["type"])
+				if tt.contains("water") and water_grid[idx] == 1:
+					return false
 	return true
 
-# ── FairLocs, Conexões & Triggers (stubs compatíveis) ────────────────────────
+# ── FairLocs, Conexões & Triggers ────────────────────────────────────────────
 
-func rmAddFairLoc(name: String, forward: bool, inside: bool, min_d: float, max_d: float, _d2: float = 0.0, _d3: float = 0.0) -> int:
-	_fair_locs.append({"name": name, "forward": forward, "inside": inside, "min": min_d, "max": max_d})
+func rmAddFairLoc(name: String, forward: bool, inside: bool, min_d: float, max_d: float, dist_between: float = 0.0, edge_dist: float = 0.0, _player_area: bool = false, _team_area: bool = false) -> int:
+	_fair_locs.append({
+		"name": name, "forward": forward, "inside": inside,
+		"min": min_d, "max": max_d, "between": dist_between, "edge": edge_dist,
+		"constraints": []
+	})
 	return _fair_locs.size() - 1
-func rmAddFairLocConstraint(_fid: int, _cid: int) -> void: pass
+
+func rmAddFairLocConstraint(fid: int, cid: int) -> void:
+	if fid >= 0 and fid < _fair_locs.size():
+		_fair_locs[fid]["constraints"].append(cid)
+
 func rmPlaceFairLocs() -> void:
 	_placed_fair_locs.clear()
 	for pid in range(1, num_players + 1):
+		var list: Array[Vector2] = []
+		var p_w := _frac_to_world(player_locs[pid].x, player_locs[pid].y)
+		var to_center := (Vector2.ZERO - p_w)
+		var base_ang := to_center.angle() if to_center.length() > 1.0 else 0.0
 		for fl in _fair_locs:
-			var ang := rng.randf_range(0.0, TAU)
-			var dist := rng.randf_range(float(fl["min"]), float(fl["max"]))
-			var p := _frac_to_world(player_locs[pid].x, player_locs[pid].y) + Vector2(cos(ang) * dist, sin(ang) * dist)
-			_placed_fair_locs.append(Vector2((p.x + map_size_x * 0.5) / map_size_x, (p.y + map_size_z * 0.5) / map_size_z))
-func rmGetNumberFairLocs() -> int: return _placed_fair_locs.size()
-func rmFairLocXFraction(idx: int) -> float: return _placed_fair_locs[clampi(idx, 0, _placed_fair_locs.size() - 1)].x if not _placed_fair_locs.is_empty() else 0.5
-func rmFairLocZFraction(idx: int) -> float: return _placed_fair_locs[clampi(idx, 0, _placed_fair_locs.size() - 1)].y if not _placed_fair_locs.is_empty() else 0.5
-func rmResetFairLocs() -> void: _fair_locs.clear(); _placed_fair_locs.clear()
+			var chosen := p_w + Vector2(cos(base_ang), sin(base_ang)) * ((float(fl["min"]) + float(fl["max"])) * 0.5)
+			for _try in range(30):
+				var spread := PI * 0.45 if bool(fl["forward"]) else PI
+				var ang := base_ang + rng.randf_range(-spread, spread)
+				if not bool(fl["forward"]):
+					ang += PI
+				var dist := rng.randf_range(float(fl["min"]), float(fl["max"]))
+				var cand := p_w + Vector2(cos(ang) * dist, sin(ang) * dist)
+				var edge_m := maxf(10.0, float(fl["edge"]))
+				if absf(cand.x) > map_size_x * 0.5 - edge_m or absf(cand.y) > map_size_z * 0.5 - edge_m:
+					continue
+				if _check_constraints(cand, fl["constraints"]):
+					chosen = cand
+					break
+			var fx := clampf((chosen.x + map_size_x * 0.5) / map_size_x, 0.06, 0.94)
+			var fz := clampf((chosen.y + map_size_z * 0.5) / map_size_z, 0.06, 0.94)
+			list.append(Vector2(fx, fz))
+		_placed_fair_locs[pid] = list
 
-func rmCreateConnection(_n: String) -> int: return 0
-func rmSetConnectionType(_id: int, _t: int, _a: bool = true, _b: float = 0.0) -> void: pass
-func rmSetConnectionWidth(_id: int, _w: float, _v: float = 0.0) -> void: pass
-func rmSetConnectionBaseHeight(_id: int, _h: float) -> void: pass
+func rmGetNumberFairLocs(pid: int = 1) -> int:
+	var list: Array = _placed_fair_locs.get(pid, [])
+	return list.size()
+
+func rmFairLocXFraction(pid: int, idx: int = 0) -> float:
+	var list: Array = _placed_fair_locs.get(pid, [])
+	if list.is_empty():
+		return 0.5
+	return list[clampi(idx, 0, list.size() - 1)].x
+
+func rmFairLocZFraction(pid: int, idx: int = 0) -> float:
+	var list: Array = _placed_fair_locs.get(pid, [])
+	if list.is_empty():
+		return 0.5
+	return list[clampi(idx, 0, list.size() - 1)].y
+
+func rmResetFairLocs() -> void:
+	_fair_locs.clear()
+	_placed_fair_locs.clear()
+
+func rmCreateConnection(cname: String) -> int:
+	_connections.append({"name": cname, "type": 0, "width": 8.0, "base_height": 0.0, "has_height": false, "areas": [], "terrain": ""})
+	return _connections.size() - 1
+func rmSetConnectionType(id: int, t: int, _a: bool = true, _b: float = 0.0) -> void:
+	if id >= 0 and id < _connections.size(): _connections[id]["type"] = t
+func rmSetConnectionWidth(id: int, w: float, _v: float = 0.0) -> void:
+	if id >= 0 and id < _connections.size(): _connections[id]["width"] = maxf(4.0, w)
+func rmSetConnectionBaseHeight(id: int, h: float) -> void:
+	if id >= 0 and id < _connections.size():
+		_connections[id]["base_height"] = h
+		_connections[id]["has_height"] = true
 func rmSetConnectionHeightBlend(_id: int, _b: int) -> void: pass
 func rmSetConnectionSmoothDistance(_id: int, _d: int) -> void: pass
 func rmSetConnectionWarnFailure(_id: int, _w: bool) -> void: pass
 func rmSetConnectionTerrainCost(_id: int, _t: String, _c: float) -> void: pass
 func rmSetConnectionPositionVariance(_id: int, _v: float) -> void: pass
-func rmAddConnectionArea(_id: int, _aid: int) -> void: pass
+func rmAddConnectionArea(id: int, aid: int) -> void:
+	if id >= 0 and id < _connections.size(): _connections[id]["areas"].append(aid)
 func rmAddConnectionToClass(_id: int, _cid: int) -> void: pass
 func rmAddConnectionStartConstraint(_id: int, _cid: int) -> void: pass
 func rmAddConnectionEndConstraint(_id: int, _cid: int) -> void: pass
-func rmAddConnectionTerrainReplacement(_id: int, _a: String, _b: String) -> void: pass
-func rmBuildConnection(_id: int) -> void: pass
+func rmAddConnectionTerrainReplacement(id: int, _a: String, b: String) -> void:
+	if id >= 0 and id < _connections.size() and b != "": _connections[id]["terrain"] = b
+func rmBuildConnection(id: int) -> void:
+	if id < 0 or id >= _connections.size():
+		return
+	var conn: Dictionary = _connections[id]
+	var pts: Array[Vector2] = []
+	for aid in conn["areas"]:
+		if aid >= 0 and aid < _areas.size():
+			pts.append(_frac_to_world(_areas[aid]["loc"].x, _areas[aid]["loc"].y))
+	if pts.size() < 2 and int(conn["type"]) >= 1:
+		for pid in range(1, num_players + 1):
+			pts.append(_frac_to_world(player_locs[pid].x, player_locs[pid].y))
+	if pts.size() < 2:
+		return
+	var r_tiles := maxi(2, int((float(conn["width"]) * 0.5) / TILE_METERS))
+	var tname := String(conn["terrain"])
+	for i in range(pts.size() - 1):
+		var a := pts[i]
+		var b := pts[i + 1]
+		var steps := maxi(8, int(a.distance_to(b) / TILE_METERS))
+		for s in range(steps + 1):
+			var p := a.lerp(b, float(s) / float(steps))
+			var gx_c := int((p.x + map_size_x * 0.5) / TILE_METERS)
+			var gz_c := int((p.y + map_size_z * 0.5) / TILE_METERS)
+			for dz in range(-r_tiles, r_tiles + 1):
+				for dx in range(-r_tiles, r_tiles + 1):
+					if dx * dx + dz * dz > r_tiles * r_tiles:
+						continue
+					var gx := gx_c + dx
+					var gz := gz_c + dz
+					if gx < 0 or gx > grid_w or gz < 0 or gz > grid_h:
+						continue
+					var idx := gz * (grid_w + 1) + gx
+					water_grid[idx] = 0
+					if conn["has_height"]:
+						heights[idx] = float(conn["base_height"])
+					elif heights[idx] < sea_level + 0.4:
+						heights[idx] = sea_level + 0.6
+					if tname != "":
+						terrain_grid[idx] = tname
 
 func rmCreateTrigger(_n: String) -> int: return 0
 func rmTriggerID(_n: String) -> int: return 0
@@ -486,8 +646,10 @@ func rmAddAreaCliffEdgeAvoidClass(_aid: Variant, _cid: Variant, _dist: Variant =
 	pass
 
 
-func rmAddAreaInfluencePoint(_aid: Variant, _x: Variant, _z: Variant) -> void:
-	pass
+func rmAddAreaInfluencePoint(aid: Variant, x: Variant, z: Variant) -> void:
+	var a := int(aid)
+	if a >= 0 and a < _areas.size():
+		_areas[a]["points"].append(Vector2(float(x), float(z)))
 
 
 func rmGetPlayerName(player_id: Variant) -> String:

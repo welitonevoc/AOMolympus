@@ -140,27 +140,27 @@ static func build_from_xs(
 		elif otype.contains("gold"):
 			var gold_amt: float = float(AomOfficialTables.MAP_STANDARD_1V1.get("starting_gold_amount", 3000.0)) if otype.contains("large") else 1500.0
 			resources.append({"kind": "gold", "pos": pos, "amount": gold_amt, "variant": ""})
-		elif otype.contains("tree") or otype.contains("pine") or otype.contains("palm") or otype.contains("oak"):
+		elif otype.contains("tree") or otype.contains("pine") or otype.contains("palm") or otype.contains("oak") or otype.contains("gaia forest"):
 			var tstyle := "oak"
-			if otype.contains("snow"): tstyle = "pine_snow"
+			if otype.contains("snow") or otype.contains("tundra"): tstyle = "pine_snow"
 			elif otype.contains("pine"): tstyle = "pine"
 			elif otype.contains("palm"): tstyle = "palm"
 			elif otype.contains("savannah"): tstyle = "savannah"
 			elif otype.contains("jungle") or otype.contains("marsh"): tstyle = "jungle"
 			elif otype.contains("dead") or otype.contains("hades"): tstyle = "dead"
 			resources.append({"kind": "wood", "pos": pos, "amount": 350.0, "variant": tstyle})
-		elif otype.contains("berry"):
+		elif otype.contains("berry") or otype.contains("bush"):
 			resources.append({"kind": "food", "pos": pos, "amount": 250.0, "variant": "berry"})
-		elif otype.contains("pig") or otype.contains("cow") or otype.contains("goat"):
+		elif otype.contains("pig") or otype.contains("cow") or otype.contains("goat") or otype.contains("water buffalo") or otype.contains("yak"):
 			var herd_v := "pig"
-			if otype.contains("cow"): herd_v = "cow"
+			if otype.contains("cow") or otype.contains("buffalo") or otype.contains("yak"): herd_v = "cow"
 			elif otype.contains("goat"): herd_v = "goat"
 			resources.append({"kind": "food", "pos": pos, "amount": 300.0, "variant": herd_v})
-		elif otype.contains("chicken"):
+		elif otype.contains("chicken") or otype.contains("crane"):
 			resources.append({"kind": "food", "pos": pos, "amount": 100.0, "variant": "chicken"})
-		elif otype.contains("deer") or otype.contains("elk") or otype.contains("gazelle") or otype.contains("boar") or otype.contains("aurochs") or otype.contains("zebra") or otype.contains("giraffe") or otype.contains("caribou") or otype.contains("elephant") or otype.contains("hippo") or otype.contains("rhino") or otype.contains("monkey") or otype.contains("baboon"):
+		elif otype.contains("deer") or otype.contains("elk") or otype.contains("gazelle") or otype.contains("boar") or otype.contains("aurochs") or otype.contains("zebra") or otype.contains("giraffe") or otype.contains("caribou") or otype.contains("elephant") or otype.contains("hippo") or otype.contains("rhino") or otype.contains("monkey") or otype.contains("baboon") or otype.contains("walrus"):
 			var v := "deer"
-			if otype.contains("boar"): v = "boar"
+			if otype.contains("boar") or otype.contains("walrus"): v = "boar"
 			elif otype.contains("gazelle"): v = "gazelle"
 			elif otype.contains("aurochs"): v = "aurochs"
 			elif otype.contains("zebra"): v = "zebra"
@@ -181,6 +181,9 @@ static func build_from_xs(
 
 	var p1_w := rt._frac_to_world(rt.rmPlayerLocXFraction(1), rt.rmPlayerLocZFraction(1))
 	var p2_w := rt._frac_to_world(rt.rmPlayerLocXFraction(2), rt.rmPlayerLocZFraction(2))
+	if p1_w.distance_to(p2_w) < 12.0:
+		p1_w = Vector2(-arena_size * 0.28, -arena_size * 0.28)
+		p2_w = Vector2(arena_size * 0.28, arena_size * 0.28)
 	var p1_y: float = maxf(rt.sea_level + 0.15, BiomeMapGenerator.get_height(p1_w.x, p1_w.y))
 	var p2_y: float = maxf(rt.sea_level + 0.15, BiomeMapGenerator.get_height(p2_w.x, p2_w.y))
 

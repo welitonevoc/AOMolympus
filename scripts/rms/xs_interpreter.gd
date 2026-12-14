@@ -350,10 +350,15 @@ func _exec_for() -> void:
 	_advance() # for
 	_expect(TokType.LPAREN)
 	_push_scope()
+	var loop_var: String = ""
 	if _peek().type != TokType.SEMI:
 		if _peek().type == TokType.IDENT and String(_peek().value) in ["int", "float", "bool", "string"]:
+			if _pos + 1 < _tokens.size() and _tokens[_pos + 1].type == TokType.IDENT:
+				loop_var = String(_tokens[_pos + 1].value)
 			_exec_var_decl()
 		else:
+			if _peek().type == TokType.IDENT:
+				loop_var = String(_peek().value)
 			_eval_expr()
 			if _peek().type == TokType.SEMI:
 				_advance()
@@ -361,11 +366,21 @@ func _exec_for() -> void:
 		_advance()
 
 	var cond_pos := _pos
+	var xs_shorthand := _peek().type in [TokType.LT, TokType.LTE, TokType.GT, TokType.GTE, TokType.EQ, TokType.NEQ]
+	var xs_op := _peek().type if xs_shorthand else TokType.EOF
 	var cond_ok := true
-	if _peek().type != TokType.SEMI:
+	if xs_shorthand:
+		cond_ok = _eval_xs_for_cond(loop_var)
+	elif _peek().type != TokType.SEMI:
 		cond_ok = _to_bool(_eval_expr())
-	_expect(TokType.SEMI)
+
+	var has_step := false
 	var step_pos := _pos
+	if _peek().type == TokType.SEMI:
+		_advance()
+		has_step = true
+		step_pos = _pos
+
 	# Avança até RPAREN para achar o início do corpo
 	var depth := 1
 	while _peek().type != TokType.EOF and depth > 0:
@@ -388,17 +403,40 @@ func _exec_for() -> void:
 			break
 		if _return_flag:
 			break
-		_pos = step_pos
-		if _peek().type != TokType.RPAREN:
-			_eval_expr()
+		if has_step:
+			_pos = step_pos
+			if _peek().type != TokType.RPAREN:
+				_eval_expr()
+		elif xs_shorthand and loop_var != "":
+			var cur: Variant = _get_var(loop_var)
+			if xs_op == TokType.GT or xs_op == TokType.GTE:
+				_set_var(loop_var, cur - 1)
+			else:
+				_set_var(loop_var, cur + 1)
 		_pos = cond_pos
 		cond_ok = true
-		if _peek().type != TokType.SEMI:
+		if xs_shorthand:
+			cond_ok = _eval_xs_for_cond(loop_var)
+		elif _peek().type != TokType.SEMI:
 			cond_ok = _to_bool(_eval_expr())
 
 	_pos = body_pos
 	_skip_stmt()
 	_pop_scope()
+
+func _eval_xs_for_cond(loop_var: String) -> bool:
+	var op := _peek().type
+	_advance()
+	var rhs: Variant = _eval_expr()
+	var lhs: Variant = _get_var(loop_var)
+	match op:
+		TokType.LT: return float(lhs) < float(rhs)
+		TokType.LTE: return float(lhs) <= float(rhs)
+		TokType.GT: return float(lhs) > float(rhs)
+		TokType.GTE: return float(lhs) >= float(rhs)
+		TokType.EQ: return lhs == rhs
+		TokType.NEQ: return lhs != rhs
+	return false
 
 func _exec_while() -> void:
 	_advance() # while
