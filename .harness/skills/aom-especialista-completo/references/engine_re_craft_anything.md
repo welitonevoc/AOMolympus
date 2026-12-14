@@ -147,3 +147,31 @@ Projeto Ghidra persistente em `/data/user/0/com.agy/files/usr/tmp/ghidra-project
 - `granny_3d.c`: 4 funções
 - `core_misc.c`: 28.663 funções (núcleo C++ completo da engine)
 - Índice: `functions_index.json` + `summary.md`
+
+
+---
+
+## Especificacao Verificada: Extracao de Modelos `.bar` / `.brg` (`MESI v22`) e Texturas `.ddt`
+
+Documentado via engenharia reversa (`aomxnocd.exe` / Craft Anything) + verificacao binaria em `/sdcard/aom/models/models.bar` + referencias da comunidade (*AoM-Blender-Addon*, *AoM Model Editor*):
+
+### 1. Formato `.bar` (`models.bar`, `textures.bar`)
+- Header em `0x08`: `dir_off (uint32)`, `count (uint32)` (8.658 arquivos em `models.bar`).
+- Em `0x14`: `table_off (uint32)` — tabela de `count` offsets `uint32` apontando para registros a partir de `table_off + count * 4`.
+- Cada registro: `entry_off (uint32)`, `entry_sz (uint32)`, `entry_sz2 (uint32)`, `meta (8 bytes)`, `filename (ASCII null-terminated)`.
+
+### 2. Formato `.brg` (`BANG` + `MESI v22` + `MTRL`)
+- Magic `BANG` em `0x00` (28 bytes), seguido do bloco `MESI` em `0x1C` (`version=22`, `format=4`, `num_verts (uint16)`, `num_faces (uint16)`).
+- Layout binario exato de `MESI v22` (validado em `building g housea age0.brg`, 293 verts, 139 faces):
+  - `MESI + 84`: posicoes dos vertices (`nv * 6` bytes, `float16 <eee`, sistema *Left-Handed*).
+  - `+ nv * 6`: normais (`nv * 6` bytes, `float16 <eee`).
+  - `+ nv * 12`: coordenadas UV (`nv * 4` bytes, `float16 <ee`, inverter `1.0 - v` para glTF/Godot).
+  - `+ nv * 16`: `face_materials` (`nf * 2` bytes, `uint16 <H` indicando qual bloco `MTRL` pertence a cada face).
+  - `+ nf * 2`: indices das faces (`nf * 6` bytes, `uint16 <HHH`).
+- Blocos `MTRL` no final do arquivo definem os nomes das texturas (ex.: `Building G Age0`, `Building Attachments`).
+
+### 3. O que e obrigatorio para uma extracao 100% fiel (sem artefatos)
+1. **Filtrar `Building Attachments`:** faces cujo `face_material` aponta para `Building Attachments` sao planos/ancoras invisiveis de anexos do motor — devem ser descartados ou separados, nunca renderizados como geometria solida.
+2. **Separar submalhas por `MTRL`:** cada `MTRL` usa sua propria textura `.ddt` de `textures.bar`.
+3. **Player Color no canal Alpha das `.ddt`:** no AoM, o canal Alpha das texturas de construcoes/unidades representa a **mascara de cor do jogador** (nao transparencia). Ao converter `.ddt -> .png`, o alpha deve ser composto com a cor da faccao ou separado em mascara.
+4. **Ferramentas de referencia:** *MrTheRich/AoM-Blender-Addon* (GitHub) e *Petar's AoM Model Editor* (conversor completo `.brg`/`.grn` -> `glTF/glb`).
