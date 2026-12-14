@@ -46,6 +46,11 @@ func _ready() -> void:
 	GameState.power_target_mode_changed.connect(_on_power_target_mode_changed)
 
 
+func _process(_delta: float) -> void:
+	if _build_ghost != null and _build_ghost.visible:
+		_build_ghost.rotation_degrees.y = GameState.pending_build_rotation_deg
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not GameState.match_started or not GameState.match_result.is_empty():
 		return
@@ -522,6 +527,7 @@ func _on_build_mode_changed(kind: String) -> void:
 	var mesh := BoxMesh.new()
 	mesh.size = Vector3(fp * 1.45, 2.0, fp * 1.45)
 	_build_ghost.mesh = mesh
+	_build_ghost.rotation_degrees.y = GameState.pending_build_rotation_deg
 	_build_ghost.visible = true
 
 
@@ -539,6 +545,7 @@ func _update_build_ghost(screen_pos: Vector2) -> void:
 		if snap_s != null:
 			snapped = snap_s.global_position
 	_build_ghost.global_position = snapped
+	_build_ghost.rotation_degrees.y = GameState.pending_build_rotation_deg
 	var valid: bool = _can_place_at(Vector3(snapped.x, snapped.y, snapped.z), GameState.pending_build_kind)
 	_build_ghost.material_override = _ghost_valid_mat if valid else _ghost_invalid_mat
 

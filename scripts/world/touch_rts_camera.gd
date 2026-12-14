@@ -3,12 +3,12 @@ extends Node3D
 ## Camera RTS nativa para Android (toque 1 dedo = pan, pinca 2 dedos = zoom,
 ## giro 2 dedos = rotacao orbital) com fallback de mouse/WASD para testes no PC.
 
-@export var min_distance: float = 14.0
-@export var max_distance: float = 78.0
+@export var min_distance: float = 10.0
+@export var max_distance: float = 100.0
 @export var map_limit: float = 42.0
 @export var pitch_degrees: float = 48.0
-@export var min_pitch_degrees: float = 20.0
-@export var max_pitch_degrees: float = 74.0
+@export var min_pitch_degrees: float = 18.0
+@export var max_pitch_degrees: float = 75.0
 @export var damping: float = 10.0
 
 var camera: Camera3D
@@ -48,21 +48,23 @@ func _process(delta: float) -> void:
 		return
 
 	# Fallback de teclado para testes no editor desktop
+	var shift_held: bool = Input.is_key_pressed(KEY_SHIFT)
 	var key_pan := Vector2.ZERO
-	if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
-		key_pan.y -= 1.0
-	if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
-		key_pan.y += 1.0
-	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
-		key_pan.x -= 1.0
-	if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
-		key_pan.x += 1.0
-	if key_pan.length_squared() > 0.0:
-		_pan_by_local(key_pan.normalized() * 20.0 * delta)
-	# Unlock Pitch (Supplements Patch): R/F inclina a camera livremente
-	if Input.is_key_pressed(KEY_R):
+	if not shift_held:
+		if Input.is_key_pressed(KEY_W) or Input.is_key_pressed(KEY_UP):
+			key_pan.y -= 1.0
+		if Input.is_key_pressed(KEY_S) or Input.is_key_pressed(KEY_DOWN):
+			key_pan.y += 1.0
+		if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
+			key_pan.x -= 1.0
+		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
+			key_pan.x += 1.0
+		if key_pan.length_squared() > 0.0:
+			_pan_by_local(key_pan.normalized() * 20.0 * delta)
+	# Unlock Pitch (CheeZy/Supplements Patch): R/F ou Shift+A/Z inclina a camera livremente
+	if Input.is_key_pressed(KEY_R) or (shift_held and Input.is_key_pressed(KEY_A)):
 		adjust_pitch(-32.0 * delta)
-	if Input.is_key_pressed(KEY_F):
+	if Input.is_key_pressed(KEY_F) or (shift_held and Input.is_key_pressed(KEY_Z)):
 		adjust_pitch(32.0 * delta)
 
 	var alpha: float = 1.0 - exp(-damping * delta)
@@ -102,9 +104,15 @@ func _unhandled_input(event: InputEvent) -> void:
 	# Fallback mouse para testes no PC
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_WHEEL_UP and event.pressed:
-			_target_distance = clampf(_target_distance * 0.88, min_distance, max_distance)
+			if event.shift_pressed and not GameState.pending_build_kind.is_empty():
+				GameState.rotate_pending_build(45.0)
+			else:
+				_target_distance = clampf(_target_distance * 0.88, min_distance, max_distance)
 		elif event.button_index == MOUSE_BUTTON_WHEEL_DOWN and event.pressed:
-			_target_distance = clampf(_target_distance * 1.12, min_distance, max_distance)
+			if event.shift_pressed and not GameState.pending_build_kind.is_empty():
+				GameState.rotate_pending_build(-45.0)
+			else:
+				_target_distance = clampf(_target_distance * 1.12, min_distance, max_distance)
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			_mouse_dragging = event.pressed
 	elif event is InputEventMouseMotion and _mouse_dragging:
@@ -171,6 +179,18 @@ func adjust_pitch(delta_deg: float) -> void:
 
 func reset_pitch() -> void:
 	_target_pitch = 48.0
+
+
+func cycle_pitch_preset() -> String:
+	if _target_pitch < 36.0:
+		_target_pitch = 48.0
+		return "Clássica (48°)"
+	elif _target_pitch < 58.0:
+		_target_pitch = 68.0
+		return "Tática (68°)"
+	else:
+		_target_pitch = 26.0
+		return "Baixa (26°)"
 
 
 func _apply_camera_transform() -> void:

@@ -21,6 +21,7 @@ var _gold_lbl: Label
 var _favor_lbl: Label
 var _pop_lbl: Label
 var _age_lbl: Label
+var _age_badge_icon: TextureRect = null
 var _age_roman_labels: Array[Label] = []
 var _match_time_lbl: Label
 var _match_elapsed_seconds: float = 0.0
@@ -31,6 +32,7 @@ var _age_modal_cards_container: HBoxContainer = null
 var _age_modal_title_lbl: Label = null
 var _age_modal_subtitle_lbl: Label = null
 var _age_modal_emblem_lbl: Label = null
+var _age_modal_emblem_icon: TextureRect = null
 var _age_modal_age_name_lbl: Label = null
 var _age_modal_cost_lbl: Label = null
 var _age_modal_time_lbl: Label = null
@@ -553,6 +555,15 @@ func _build_game_menu_modal() -> void:
 	)
 	opt_grid.add_child(priority_btn)
 
+	var cam_pitch_btn := _make_menu_modal_btn("🎥 Câmera: Clássica (48°)", Color("#f59e0b"))
+	cam_pitch_btn.custom_minimum_size = Vector2(188.0, 34.0)
+	cam_pitch_btn.pressed.connect(func() -> void:
+		if _camera_rig != null and _camera_rig.has_method("cycle_pitch_preset"):
+			var preset_lbl: String = String(_camera_rig.call("cycle_pitch_preset"))
+			cam_pitch_btn.text = "🎥 Câmera: %s" % preset_lbl
+	)
+	opt_grid.add_child(cam_pitch_btn)
+
 	var sep2 := HSeparator.new()
 	vbox.add_child(sep2)
 
@@ -775,25 +786,43 @@ func _build_center_era_and_clock_badge() -> PanelContainer:
 	hbox.add_theme_constant_override("separation", 8)
 	vbox.add_child(hbox)
 
-	# Botão de Era (interativo)
+	# Botão de Era (interativo — medalhão da Era I-V + nome)
 	var age_btn := Button.new()
 	age_btn.name = "ImperialAgeBtn"
 	age_btn.focus_mode = Control.FOCUS_NONE
 	age_btn.flat = true
 	age_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-	age_btn.custom_minimum_size = Vector2(116.0, 30.0)
+	age_btn.custom_minimum_size = Vector2(142.0, 30.0)
 	age_btn.pressed.connect(_on_age_badge_pressed)
+
+	var age_btn_row := HBoxContainer.new()
+	age_btn_row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	age_btn_row.set_anchors_preset(Control.PRESET_FULL_RECT)
+	age_btn_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	age_btn_row.add_theme_constant_override("separation", 5)
+	age_btn.add_child(age_btn_row)
+
+	_age_badge_icon = TextureRect.new()
+	_age_badge_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_age_badge_icon.custom_minimum_size = Vector2(24.0, 24.0)
+	_age_badge_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_age_badge_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_age_badge_icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var init_age_tex: Texture2D = _resolve_age_icon(GameState.current_age)
+	_age_badge_icon.texture = init_age_tex
+	_age_badge_icon.visible = init_age_tex != null
+	age_btn_row.add_child(_age_badge_icon)
 
 	var cur_age_name: String = PantheonCatalog.get_age_name(GameState.current_age)
 	_age_lbl = Label.new()
 	_age_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_age_lbl.text = "🏛️ %s ⚡" % cur_age_name
+	_age_lbl.text = cur_age_name if init_age_tex != null else ("🏛️ %s ⚡" % cur_age_name)
 	_age_lbl.label_settings = OlympusTypography.get_label_settings(OlympusTypography.Style.HEADING, 11, Color("#fef3c7"), 1)
-	_age_lbl.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_age_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_age_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_age_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	_age_lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	age_btn.add_child(_age_lbl)
+	age_btn_row.add_child(_age_lbl)
 	hbox.add_child(age_btn)
 
 	# Divisor vertical dourado
@@ -842,7 +871,7 @@ func _on_age_badge_pressed() -> void:
 		GameState.notify("Já avançando para a próxima Era...", false)
 		return
 	if GameState.current_age >= 5:
-		GameState.notify("Era Máxima (Titânica) já alcançada!", false)
+		GameState.notify("Era Máxima (%s) já alcançada!" % PantheonCatalog.get_age_name(5), false)
 		return
 	var target_age: int = GameState.current_age + 1
 	_open_age_advancement_modal(target_age)
@@ -1040,7 +1069,7 @@ func _resolve_god_power_icon(pid: String) -> Texture2D:
 		"gold", "creategold": slug = "create_gold"
 		"quake": slug = "earthquake"
 		"plenty": slug = "prosperity"
-		"titangate": slug = "citadel"
+		"titangate": slug = "titangate"
 	var p1: String = "res://assets/ui/icons/gods/olympus_deity_god_power_%s_icon.png" % slug
 	if ResourceLoader.exists(p1):
 		return load(p1) as Texture2D
@@ -1327,6 +1356,14 @@ func _build_unit_inspection_card() -> void:
 	p_sb.set_corner_radius_all(8)
 	portrait_box.add_theme_stylebox_override("panel", p_sb)
 	_attach_to_hud_slot(portrait_box, "portrait", 6.0)
+
+	_unit_card_portrait = TextureRect.new()
+	_unit_card_portrait.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_unit_card_portrait.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_unit_card_portrait.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_unit_card_portrait.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_unit_card_portrait.visible = false
+	portrait_box.add_child(_unit_card_portrait)
 
 	_unit_card_portrait_icon = Label.new()
 	_unit_card_portrait_icon.text = "🏛️"
@@ -2313,14 +2350,20 @@ func _rebuild_command_grid() -> void:
 		return
 
 	if not GameState.pending_build_kind.is_empty():
-		_command_grid.columns = 2
-		var rot_btn := _make_action_button("Girar 45°\n(%d°)" % int(round(GameState.pending_build_rotation_deg)), false, 110.0, 52.0)
-		rot_btn.pressed.connect(func() -> void:
+		_command_grid.columns = 3
+		var rot_left_btn := _make_action_button("↺ -45°\n(%d°)" % int(round(GameState.pending_build_rotation_deg)), false, 96.0, 52.0)
+		rot_left_btn.pressed.connect(func() -> void:
+			GameState.rotate_pending_build(-45.0)
+			_rebuild_command_grid()
+		)
+		_command_grid.add_child(rot_left_btn)
+		var rot_right_btn := _make_action_button("↻ +45°\n(%d°)" % int(round(GameState.pending_build_rotation_deg)), false, 96.0, 52.0)
+		rot_right_btn.pressed.connect(func() -> void:
 			GameState.rotate_pending_build(45.0)
 			_rebuild_command_grid()
 		)
-		_command_grid.add_child(rot_btn)
-		var cancel_btn := _make_action_button("Cancelar Obra", true, 110.0, 52.0)
+		_command_grid.add_child(rot_right_btn)
+		var cancel_btn := _make_action_button("Cancelar Obra", true, 96.0, 52.0)
 		cancel_btn.pressed.connect(func() -> void: GameState.cancel_build_mode())
 		_command_grid.add_child(cancel_btn)
 		return
@@ -2387,12 +2430,20 @@ func _rebuild_command_grid() -> void:
 			if GameState.current_age < 5:
 				var next_age: int = GameState.current_age + 1
 				var cost_txt: String = PantheonCatalog.format_cost(PantheonCatalog.get_age_cost(next_age))
-				var age_btn := _make_action_button("Avancar Era %d\n(%s)" % [next_age, cost_txt], false, 174.0, 52.0)
+				var age_btn := _make_action_button("Avancar %s\n(%s)" % [PantheonCatalog.get_age_name(next_age), cost_txt], false, 174.0, 52.0)
+				var next_age_tex: Texture2D = _resolve_age_icon(next_age)
+				if next_age_tex != null:
+					age_btn.icon = next_age_tex
+					age_btn.expand_icon = true
 				age_btn.disabled = GameState.is_advancing_age
 				age_btn.pressed.connect(func() -> void: _open_age_advancement_modal(next_age))
 				_command_grid.add_child(age_btn)
 			else:
-				var max_btn := _make_action_button("Era Maxima (V)", false, 174.0, 52.0)
+				var max_btn := _make_action_button(PantheonCatalog.get_age_name(5), false, 174.0, 52.0)
+				var max_age_tex: Texture2D = _resolve_age_icon(5)
+				if max_age_tex != null:
+					max_btn.icon = max_age_tex
+					max_btn.expand_icon = true
 				max_btn.disabled = true
 				_command_grid.add_child(max_btn)
 			# Tecnologias oficiais do Centro Urbano (AoM): Alvenaria -> Arquitetos e Vigília Urbana
@@ -2857,6 +2908,11 @@ func _rebuild_command_grid() -> void:
 					PantheonCatalog.format_cost(spec["cost"]),
 				]
 				var btn := _make_action_button(btn_txt, false, 174.0, 48.0)
+				if b_kind == "titan_gate":
+					var tg_path: String = "res://assets/ui/icons/buildings/olympus_struct_building_titan_gate.png"
+					if ResourceLoader.exists(tg_path):
+						btn.icon = load(tg_path) as Texture2D
+						btn.expand_icon = true
 				btn.disabled = b_locked
 				btn.pressed.connect(func() -> void: GameState.enter_build_mode(b_kind))
 				_command_grid.add_child(btn)
@@ -3026,12 +3082,33 @@ func _on_population_changed(used: int, cap: int) -> void:
 		_pop_lbl.text = "%d/%d" % [used, cap]
 
 
-func _on_age_changed(new_age: int) -> void:
+func _resolve_age_icon(age: int) -> Texture2D:
+	var clamped_age: int = clampi(age, 1, 5)
+	var path: String = "res://assets/ui/icons/ages/olympus_age_%d.png" % clamped_age
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
+
+
+func _update_top_age_badge(age: int, custom_text: String = "") -> void:
+	var tex: Texture2D = _resolve_age_icon(age)
+	if _age_badge_icon != null:
+		_age_badge_icon.texture = tex
+		_age_badge_icon.visible = tex != null
 	if _age_lbl != null:
-		if GameState.is_wonder_age:
-			_age_lbl.text = "🌟 Era da Maravilha"
+		if not custom_text.is_empty():
+			_age_lbl.text = custom_text
+		elif tex != null:
+			_age_lbl.text = PantheonCatalog.get_age_name(age)
 		else:
-			_age_lbl.text = "🏛️ %s ⚡" % PantheonCatalog.get_age_name(new_age)
+			_age_lbl.text = "🏛️ %s ⚡" % PantheonCatalog.get_age_name(age)
+
+
+func _on_age_changed(new_age: int) -> void:
+	if GameState.is_wonder_age:
+		_update_top_age_badge(new_age, "🌟 Era da Maravilha")
+	else:
+		_update_top_age_badge(new_age)
 	for idx in range(_age_roman_labels.size()):
 		var lbl: Label = _age_roman_labels[idx]
 		if lbl != null:
@@ -3067,11 +3144,13 @@ func _on_age_advance_progress(active: bool, target_age: int, ratio: float) -> vo
 	if _top_age_progress_bar != null:
 		_top_age_progress_bar.visible = active
 		_top_age_progress_bar.value = ratio * 100.0
-	if _age_lbl != null:
-		if active:
-			_age_lbl.text = "🏛️ %s (%.0f%%)" % [PantheonCatalog.get_age_name(target_age), ratio * 100.0]
+	if active:
+		_update_top_age_badge(target_age, "%s (%.0f%%)" % [PantheonCatalog.get_age_name(target_age), ratio * 100.0])
+	else:
+		if GameState.is_wonder_age:
+			_update_top_age_badge(GameState.current_age, "🌟 Era da Maravilha")
 		else:
-			_age_lbl.text = "🏛️ %s ⚡" % PantheonCatalog.get_age_name(GameState.current_age)
+			_update_top_age_badge(GameState.current_age)
 	if not active:
 		_rebuild_command_grid()
 
@@ -3119,16 +3198,17 @@ func _on_selection_changed(selected_nodes: Array) -> void:
 		_unit_card_lvl.text = ""
 		_unit_card_hp_bar.value = 0.0
 		_unit_card_hp_lbl.text = "-- / --"
-		_unit_card_portrait_icon.text = "🏛️"
+		_set_unit_card_portrait_texture(null, "🏛️")
 		_unit_card_banner_lbl.text = "TOQUE EM UMA UNIDADE OU CONSTRUÇÃO"
 	elif selected_nodes.size() == 1 and is_instance_valid(selected_nodes[0]):
 		var ent: Node = selected_nodes[0]
-		var display_n: String = ent.get_display_name() if ent.has_method("get_display_name") else ent.name
+		var display_n: String = ent.get_display_name() if ent.has_method("get_display_name") else String(ent.name)
 		_unit_card_name.text = display_n
 		
 		# Ícone de retrato temático
+		var portrait_tex: Texture2D = _resolve_entity_portrait_texture(ent)
 		if ent is BuildingActor:
-			_unit_card_portrait_icon.text = "🏛️"
+			_set_unit_card_portrait_texture(portrait_tex, "🏛️")
 			_unit_card_lvl.text = "Edifício"
 		elif ent is UnitActor:
 			var icon_map: Dictionary = {
@@ -3141,10 +3221,10 @@ func _on_selection_changed(selected_nodes: Array) -> void:
 				"hero": "⭐",
 				"titan": "💥"
 			}
-			_unit_card_portrait_icon.text = icon_map.get(ent.unit_kind, "⚔️")
+			_set_unit_card_portrait_texture(portrait_tex, String(icon_map.get(ent.unit_kind, "⚔️")))
 			_unit_card_lvl.text = "Lvl %d" % int(ent.veterancy_level if "veterancy_level" in ent else 1)
 		else:
-			_unit_card_portrait_icon.text = "⚔️"
+			_set_unit_card_portrait_texture(portrait_tex, "⚔️")
 			_unit_card_lvl.text = "1"
 
 		# HP
@@ -3186,12 +3266,50 @@ func _on_selection_changed(selected_nodes: Array) -> void:
 		var stance_name: String = String(PantheonCatalog.get_stance(GameState.active_stance)["name"])
 		_unit_card_name.text = "%d Unidades" % selected_nodes.size()
 		_unit_card_lvl.text = "Exército"
-		_unit_card_portrait_icon.text = "⚔️"
+		_set_unit_card_portrait_texture(null, "⚔️")
 		_unit_card_hp_bar.value = 100.0
 		_unit_card_hp_lbl.text = "MÚLTIPLOS"
 		_unit_card_banner_lbl.text = "FORMAÇÃO: %s · POSTURA: %s" % [form_name.to_upper(), stance_name.to_upper()]
 
 	_rebuild_command_grid()
+
+
+func _set_unit_card_portrait_texture(tex: Texture2D, fallback_emoji: String) -> void:
+	if _unit_card_portrait != null and tex != null:
+		_unit_card_portrait.texture = tex
+		_unit_card_portrait.visible = true
+		if _unit_card_portrait_icon != null:
+			_unit_card_portrait_icon.visible = false
+	else:
+		if _unit_card_portrait != null:
+			_unit_card_portrait.texture = null
+			_unit_card_portrait.visible = false
+		if _unit_card_portrait_icon != null:
+			_unit_card_portrait_icon.text = fallback_emoji
+			_unit_card_portrait_icon.visible = true
+
+
+func _resolve_entity_portrait_texture(ent: Node) -> Texture2D:
+	var icon_path: String = ""
+	if ent is BuildingActor:
+		var b_actor := ent as BuildingActor
+		if b_actor.building_kind == "titan_gate":
+			icon_path = "res://assets/ui/icons/buildings/olympus_struct_building_titan_gate.png"
+	elif ent is UnitActor:
+		var u_actor := ent as UnitActor
+		if u_actor.unit_kind == "titan":
+			match u_actor.pantheon_id:
+				"greek":
+					icon_path = "res://assets/ui/icons/skills/olympus_ability_special_x_titan_greek.png"
+				"egyptian":
+					icon_path = "res://assets/ui/icons/skills/olympus_ability_special_x_titan_egyptian.png"
+				"norse":
+					icon_path = "res://assets/ui/icons/skills/olympus_ability_special_x_titan_norse.png"
+				"atlantean":
+					icon_path = "res://assets/ui/icons/skills/olympus_ability_special_x_atlantean_titan_icons.png"
+	if not icon_path.is_empty() and ResourceLoader.exists(icon_path):
+		return load(icon_path) as Texture2D
+	return null
 
 
 func _on_build_mode_changed(_kind: String) -> void:
@@ -3600,6 +3718,14 @@ func _build_age_advancement_modal() -> void:
 	emblem_box.add_theme_stylebox_override("panel", sb_emblem)
 	left_col.add_child(emblem_box)
 
+	_age_modal_emblem_icon = TextureRect.new()
+	_age_modal_emblem_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_age_modal_emblem_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_age_modal_emblem_icon.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_age_modal_emblem_icon.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_age_modal_emblem_icon.visible = false
+	emblem_box.add_child(_age_modal_emblem_icon)
+
 	_age_modal_emblem_lbl = Label.new()
 	_age_modal_emblem_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_age_modal_emblem_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -3665,6 +3791,15 @@ func _open_age_advancement_modal(target_age: int = 0) -> void:
 	_age_modal_title_lbl.text = "🏛️ PANTEÃO %s · AVANÇO DE ERA 🏛️" % panteao_name
 	_age_modal_subtitle_lbl.text = "Escolha o Deus Protetor que abençoará sua civilização na %s (%s)" % [age_name, roman]
 	_age_modal_emblem_lbl.text = roman
+	var modal_age_tex: Texture2D = _resolve_age_icon(target_age)
+	if _age_modal_emblem_icon != null and modal_age_tex != null:
+		_age_modal_emblem_icon.texture = modal_age_tex
+		_age_modal_emblem_icon.visible = true
+		_age_modal_emblem_lbl.visible = false
+	else:
+		if _age_modal_emblem_icon != null:
+			_age_modal_emblem_icon.visible = false
+		_age_modal_emblem_lbl.visible = true
 	_age_modal_age_name_lbl.text = age_name.to_upper()
 	_age_modal_cost_lbl.text = "Custo:\n%s" % PantheonCatalog.format_cost(cost)
 	_age_modal_time_lbl.text = "⏱️ Tempo: %ds" % int(adv_time)
