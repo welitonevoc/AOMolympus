@@ -17,7 +17,10 @@ enum AtmospherePreset {
 	ALFHEIM_ENCHANTED = 7,   ## Bosque Sagrado dos Elfos (alfheim.lgt) — Luz esmeralda filtrada e partículas de esporos
 	ANATOLIA_DESERT = 8,     ## Areias Flamejantes de Rá (anatolia.lgt) — Sol intenso do meio-dia no deserto
 	GHOST_LAKE_MIST = 9,     ## Lago Espectral de Cócito (ghost lake.lgt) — Luz pálida invernal com densa bruma
-	DEFAULT_DAY = 10         ## Luz Plena Balanceada (default.lgt) — Luz branca neutra com visual RTS clássico
+	DEFAULT_DAY = 10,        ## Luz Plena Balanceada (default.lgt) — Luz branca neutra com visual RTS clássico
+	SKY_MORDOR_VOLCANIC = 11, ## Sky Modpack: Céu Vulcânico / Cinzas (SkyboxMordor)
+	SKY_ORANGE_SOLSTICE = 12, ## Sky Modpack: Solstício Dourado Intenso (SkyboxOrange)
+	SKY_BLOOD_MOON = 13       ## Sky Modpack: Lua de Sangue (SkyboxRed)
 }
 
 static var instance: OlympusAtmosphereDirector = null
@@ -268,6 +271,23 @@ func apply_preset(preset: AtmospherePreset, transition_time: float = 1.2) -> voi
 
 	print("[OlympusAtmosphereDirector] Clima alterado para: %s" % data["name"])
 	atmosphere_changed.emit(preset, data["name"])
+
+
+## Ativa ou desativa o perfil ENB Cinematografico (Supplements Patch: bloom + contraste + saturacao)
+func apply_enb_cinematic(enabled: bool) -> void:
+	if _world_env == null or _world_env.environment == null:
+		return
+	var env: Environment = _world_env.environment
+	env.glow_enabled = enabled
+	if enabled:
+		env.glow_intensity = 0.55
+		env.glow_strength = 0.85
+		env.glow_bloom = 0.18
+		env.adjustment_enabled = true
+		env.adjustment_contrast = 1.08
+		env.adjustment_saturation = 1.14
+	else:
+		env.adjustment_enabled = false
 
 
 ## Alterna ciclicamente para a próxima atmosfera disponível

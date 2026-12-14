@@ -3,10 +3,12 @@ extends Node3D
 ## Camera RTS nativa para Android (toque 1 dedo = pan, pinca 2 dedos = zoom,
 ## giro 2 dedos = rotacao orbital) com fallback de mouse/WASD para testes no PC.
 
-@export var min_distance: float = 18.0
-@export var max_distance: float = 72.0
+@export var min_distance: float = 14.0
+@export var max_distance: float = 78.0
 @export var map_limit: float = 42.0
 @export var pitch_degrees: float = 48.0
+@export var min_pitch_degrees: float = 20.0
+@export var max_pitch_degrees: float = 74.0
 @export var damping: float = 10.0
 
 var camera: Camera3D
@@ -14,9 +16,11 @@ var camera: Camera3D
 var _target_focus: Vector3 = Vector3(-18.0, 0.0, 16.0)
 var _target_distance: float = 44.0
 var _target_yaw: float = 0.0
+var _target_pitch: float = 48.0
 
 var _current_distance: float = 44.0
 var _current_yaw: float = 0.0
+var _current_pitch: float = 48.0
 
 var _touches: Dictionary = {}
 var _prev_pinch_dist: float = 0.0
@@ -55,11 +59,18 @@ func _process(delta: float) -> void:
 		key_pan.x += 1.0
 	if key_pan.length_squared() > 0.0:
 		_pan_by_local(key_pan.normalized() * 20.0 * delta)
+	# Unlock Pitch (Supplements Patch): R/F inclina a camera livremente
+	if Input.is_key_pressed(KEY_R):
+		adjust_pitch(-32.0 * delta)
+	if Input.is_key_pressed(KEY_F):
+		adjust_pitch(32.0 * delta)
 
 	var alpha: float = 1.0 - exp(-damping * delta)
 	global_position = global_position.lerp(_target_focus, alpha)
 	_current_distance = lerpf(_current_distance, _target_distance, alpha)
 	_current_yaw = lerp_angle(_current_yaw, _target_yaw, alpha)
+	_current_pitch = lerpf(_current_pitch, _target_pitch, alpha)
+	pitch_degrees = _current_pitch
 	_apply_camera_transform()
 
 
@@ -152,6 +163,14 @@ func _pan_by_local(delta_xz: Vector2) -> void:
 	var move := right * delta_xz.x + forward * (-delta_xz.y)
 	_target_focus.x = clampf(_target_focus.x + move.x, -map_limit, map_limit)
 	_target_focus.z = clampf(_target_focus.z + move.z, -map_limit, map_limit)
+
+
+func adjust_pitch(delta_deg: float) -> void:
+	_target_pitch = clampf(_target_pitch + delta_deg, min_pitch_degrees, max_pitch_degrees)
+
+
+func reset_pitch() -> void:
+	_target_pitch = 48.0
 
 
 func _apply_camera_transform() -> void:
