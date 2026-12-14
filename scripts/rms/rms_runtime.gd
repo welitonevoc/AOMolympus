@@ -143,7 +143,7 @@ func _record_class_pos(cid: int, world_pos: Vector2) -> void:
 		_class_areas[cid] = []
 	_class_areas[cid].append(world_pos)
 
-func rmCreateBoxConstraint(_name: String, x1: float, z1: float, x2: float, z2: float) -> int:
+func rmCreateBoxConstraint(_name: String, x1: float, z1: float, x2: float, z2: float, _fail_inside: Variant = null) -> int:
 	_constraints.append({"kind": "box", "x1": x1, "z1": z1, "x2": x2, "z2": z2})
 	return _constraints.size() - 1
 
@@ -351,7 +351,9 @@ func rmSetObjectDefMinDistance(oid: int, d: float) -> void:
 func rmSetObjectDefMaxDistance(oid: int, d: float) -> void:
 	if oid >= 0 and oid < _object_defs.size(): _object_defs[oid]["max_dist"] = d
 
-func rmAddObjectDefConstraint(oid: int, cid: int) -> void:
+func rmAddObjectDefConstraint(oid: Variant, cid: Variant) -> void:
+	if oid == null or cid == null:
+		return
 	if oid >= 0 and oid < _object_defs.size(): _object_defs[oid]["constraints"].append(cid)
 
 func rmPlaceObjectDefPerPlayer(oid: int, use_player_owner: bool, count: int = 1) -> void:
