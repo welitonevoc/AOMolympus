@@ -95,9 +95,14 @@ def read_bar_index(bar_path: Path) -> dict[str, tuple[int, int]]:
     return index
 
 
+def _read_bfloat16(data: bytes, offset: int) -> float:
+    """AoM BRG usa bfloat16 (16 bits superiores de um IEEE float32), nao float16."""
+    return struct.unpack("<f", b"\x00\x00" + data[offset : offset + 2])[0]
+
+
 def parse_brg_mesh(data: bytes):
     """Le o primeiro bloco MESI de um arquivo .brg do AoM (Bang! Engine)."""
-    if len(data) < 64 or data[:4] != b"BANG":
+    if len(data) < 96 or data[:4] != b"BANG":
         return None
     mesh_pos = data.find(b"MESI")
     if mesh_pos == -1:
@@ -112,10 +117,10 @@ def parse_brg_mesh(data: bytes):
     if num_verts == 0 or num_faces == 0 or num_verts > 65535 or num_faces > 65535:
         return None
 
-    # Layout exato MESI v22 (validado ao byte em building g housea age0.brg):
-    # +84              : verts          (nv * 6 bytes, float16 <eee)
-    # +84 + nv*6       : norms          (nv * 6 bytes, float16 <eee)
-    # +84 + nv*12      : uvs            (nv * 4 bytes, float16 <ee)
+    # Layout exato MESI v22 (confirmado pelo AoM-Blender-Addon):
+    # +84              : verts          (nv * 6 bytes, bfloat16 x3)
+    # +84 + nv*6       : norms          (nv * 6 bytes, bfloat16 x3)
+    # +84 + nv*12      : uvs            (nv * 4 bytes, bfloat16 x2)
     # +84 + nv*16      : face_materials (nf * 2 bytes, uint16 <H)
     # +84 + nv*16+nf*2 : faces          (nf * 6 bytes, uint16 <HHH)
     v_off = mesh_pos + 84
@@ -126,9 +131,21 @@ def parse_brg_mesh(data: bytes):
     if f_off + num_faces * 6 > len(data):
         return None
 
-    verts = [(x, y, -z) for (x, y, z) in (struct.unpack_from("<eee", data, v_off + i * 6) for i in range(num_verts))]
-    norms = [(nx, ny, -nz) for (nx, ny, nz) in (struct.unpack_from("<eee", data, n_off + i * 6) for i in range(num_verts))]
-    uvs = [struct.unpack_from("<ee", data, uv_off + i * 4) for i in range(num_verts)]
+    verts = [
+        (
+            _read_bfloat16(data, v_off + i * 6),
+            _read_bfloat16(data, v_off + i * 6 + 2),
+            -_read_bfloat16(data, v_off + i * 6 + 4),
+        )
+        for i in range(num_verts)
+    ]
+    uvs = [
+        (
+            _read_bfloat16(data, uv_off + i * 4),
+            _read_bfloat16(data, uv_off + i * 4 + 2),
+        )
+        for i in range(num_verts)
+    ]
     face_mats = struct.unpack_from("<" + "H" * num_faces, data, fm_off)
 
     # Identificar blocos MTRL para filtrar "Building Attachments" (ancoras invisiveis do AoM)
