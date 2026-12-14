@@ -112,17 +112,25 @@ def parse_brg_mesh(data: bytes):
     if num_verts == 0 or num_faces == 0 or num_verts > 65535 or num_faces > 65535:
         return None
 
-    # Cabecalho MESI v22 tem 96 bytes a partir de 'MESI' (24 floats/ints)
+    # Cabecalho MESI v22 tem 96 bytes a partir de 'MESI'
     v_off = mesh_pos + 96
-    n_off = v_off + num_verts * 12
-    uv_off = n_off + num_verts * 12
-    f_off = uv_off + num_verts * 8
-    if f_off + num_faces * 6 > len(data):
+    # Se couber float32 completo (12+12+8 = 32 bytes/vert), usa float32; senao tenta float16 (6+6+8 = 20 bytes/vert)
+    if v_off + num_verts * 32 + num_faces * 6 <= len(data):
+        n_off = v_off + num_verts * 12
+        uv_off = n_off + num_verts * 12
+        f_off = uv_off + num_verts * 8
+        verts = [struct.unpack_from("<fff", data, v_off + i * 12) for i in range(num_verts)]
+        norms = [struct.unpack_from("<fff", data, n_off + i * 12) for i in range(num_verts)]
+        uvs = [struct.unpack_from("<ff", data, uv_off + i * 8) for i in range(num_verts)]
+    elif v_off + num_verts * 20 + num_faces * 6 <= len(data):
+        n_off = v_off + num_verts * 6
+        uv_off = n_off + num_verts * 6
+        f_off = uv_off + num_verts * 8
+        verts = [struct.unpack_from("<eee", data, v_off + i * 6) for i in range(num_verts)]
+        norms = [struct.unpack_from("<eee", data, n_off + i * 6) for i in range(num_verts)]
+        uvs = [struct.unpack_from("<ff", data, uv_off + i * 8) for i in range(num_verts)]
+    else:
         return None
-
-    verts = [struct.unpack_from("<fff", data, v_off + i * 12) for i in range(num_verts)]
-    norms = [struct.unpack_from("<fff", data, n_off + i * 12) for i in range(num_verts)]
-    uvs = [struct.unpack_from("<ff", data, uv_off + i * 8) for i in range(num_verts)]
     faces = []
     for i in range(num_faces):
         a, b, c = struct.unpack_from("<HHH", data, f_off + i * 6)
