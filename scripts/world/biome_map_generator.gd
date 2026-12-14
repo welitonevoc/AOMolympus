@@ -90,13 +90,8 @@ static func build_biome_environment(
 	terrain_body.collision_mask = 0
 	var terrain_col := CollisionShape3D.new()
 	terrain_col.name = "TerrainCollisionShape"
-	# Utiliza HeightMapShape3D para compatibilidade canônica com a engine e fallback trimesh
-	var height_map_shape := HeightMapShape3D.new()
-	height_map_shape.map_width = _height_grid + 1
-	height_map_shape.map_depth = _height_grid + 1
-	height_map_shape.map_data = _height_data
-	terrain_col.shape = height_map_shape
-	terrain_col.scale = Vector3(_height_step, 1.0, _height_step)
+	# Trimesh gerado diretamente da malha visual garante alinhamento 1:1 sem escala não-uniforme
+	terrain_col.shape = sculpt_mesh.create_trimesh_shape()
 	terrain_body.add_child(terrain_col)
 	terrain_root.add_child(terrain_body)
 
@@ -989,14 +984,14 @@ static func _generate_resource_plan(
 	var gold2_dist_p: float = rng.randf_range(16.0, 22.0)
 	var gold2_p := player_base + Vector3(cos(gold2_ang_p), 0.0, sin(gold2_ang_p)) * gold2_dist_p
 
-	plan.append({"kind": "gold", "pos": gold1_p, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
-	plan.append({"kind": "gold", "pos": gold2_p, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold1_p, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_p, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
 
 	# Espelho exato para o oponente (garantia de fair-play competitivo do AoM)
 	var gold1_e := enemy_base - (gold1_p - player_base)
 	var gold2_e := enemy_base - (gold2_p - player_base)
-	plan.append({"kind": "gold", "pos": gold1_e, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
-	plan.append({"kind": "gold", "pos": gold2_e, "amount": 1500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold1_e, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_e, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
 
 	# Bosques iniciais com 3 clusters de 6 arvores ao redor das bases (flanco e retaguarda)
 	for cluster_idx in range(3):
@@ -1005,14 +1000,14 @@ static func _generate_resource_plan(
 		var w_center_p := player_base + Vector3(cos(w_ang_p), 0.0, sin(w_ang_p)) * w_dist_p
 		var w_center_e := enemy_base - (w_center_p - player_base)
 
-		for t_i in range(6):
-			var j := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
+		for t_i in range(10):
+			var j := Vector3(rng.randf_range(-3.8, 3.8), 0.0, rng.randf_range(-3.8, 3.8))
 			plan.append({"kind": "wood", "pos": w_center_p + j, "amount": 550.0 * mult * wood_mult})
 			plan.append({"kind": "wood", "pos": w_center_e - j, "amount": 550.0 * mult * wood_mult})
 
-	# Arbustos de bagas iniciais (retaguarda segura)
-	for b_i in range(3):
-		var berry_ang_p: float = base_angle_p + PI * 0.85 + float(b_i) * 0.25
+	# Arbustos de bagas iniciais (6 arbustos por base, padrão AoM)
+	for b_i in range(6):
+		var berry_ang_p: float = base_angle_p + PI * 0.80 + float(b_i) * 0.16
 		var b_pos_p := player_base + Vector3(cos(berry_ang_p), 0.0, sin(berry_ang_p)) * rng.randf_range(11.0, 14.0)
 		var b_pos_e := enemy_base - (b_pos_p - player_base)
 		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_p, "amount": 550.0 * mult * food_mult})
@@ -1025,10 +1020,10 @@ static func _generate_resource_plan(
 	var flank1_e: Vector3 = enemy_base - (flank1_p - player_base)
 	var flank2_e: Vector3 = enemy_base - (flank2_p - player_base)
 
-	plan.append({"kind": "gold", "pos": flank1_p, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
-	plan.append({"kind": "gold", "pos": flank2_p, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
-	plan.append({"kind": "gold", "pos": flank1_e, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
-	plan.append({"kind": "gold", "pos": flank2_e, "amount": 2500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank1_p, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank2_p, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank1_e, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	plan.append({"kind": "gold", "pos": flank2_e, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
 
 	# ── ANEL 3: Recursos Neutros Disputados no Centro e Zonas Abertas ────────
 	var topography: String = String(preset.get("topography_type", "plains"))
@@ -1066,31 +1061,31 @@ static func _generate_resource_plan(
 
 	for base_gold in center_golds:
 		var jitter := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
-		plan.append({"kind": "gold", "pos": base_gold + jitter, "amount": 1000.0 * mult * gold_mult})
+		plan.append({"kind": "gold", "pos": base_gold + jitter, "amount": 4000.0 * mult * gold_mult})
 
 	# Bosques em clusters densos (6-7 arvores por bosque) + agrupamentos de alimento
 	var spawn_extent: float = arena_size * 0.42
 	var eco: Dictionary = MapEcology.get_profile(topography)
 	var tree_style: String = String(eco.get("tree_style", "oak"))
-	var forest_clusters: int = int(eco.get("tree_clusters", 18))
+	var forest_clusters: int = maxi(int(eco.get("tree_clusters", 18)), 26)
 	for _fc in range(forest_clusters):
 		var cx: float = rng.randf_range(-spawn_extent, spawn_extent)
 		var cz: float = rng.randf_range(-spawn_extent, spawn_extent)
 		var c_pos := Vector3(cx, 0.0, cz)
 		if c_pos.distance_to(player_base) < 24.0 or c_pos.distance_to(enemy_base) < 24.0 or c_pos.length() < central_exclusion_radius:
 			continue
-		for _t in range(rng.randi_range(6, 7)):
-			var off := Vector3(rng.randf_range(-4.5, 4.5), 0.0, rng.randf_range(-4.5, 4.5))
+		for _t in range(rng.randi_range(10, 14)):
+			var off := Vector3(rng.randf_range(-5.5, 5.5), 0.0, rng.randf_range(-5.5, 5.5))
 			plan.append({"kind": "wood", "variant": tree_style, "pos": c_pos + off, "amount": 540.0 * mult * wood_mult})
 
-	for _fa in range(8):
+	for _fa in range(10):
 		var fx: float = rng.randf_range(-spawn_extent, spawn_extent)
 		var fz: float = rng.randf_range(-spawn_extent, spawn_extent)
 		var f_pos := Vector3(fx, 0.0, fz)
 		if f_pos.distance_to(player_base) < 22.0 or f_pos.distance_to(enemy_base) < 22.0 or f_pos.length() < central_exclusion_radius:
 			continue
-		for _b in range(2):
-			var off := Vector3(rng.randf_range(-2.2, 2.2), 0.0, rng.randf_range(-2.2, 2.2))
+		for _b in range(4):
+			var off := Vector3(rng.randf_range(-2.6, 2.6), 0.0, rng.randf_range(-2.6, 2.6))
 			plan.append({"kind": "food", "variant": "berry", "pos": f_pos + off, "amount": 520.0 * mult * food_mult})
 
 	# Fauna, rebanhos e peixes por mapa (OlympusMapEcology) + filtro: nada de arvore/ouro/comida em agua.

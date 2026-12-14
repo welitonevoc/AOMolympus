@@ -394,8 +394,7 @@ static func create_building_visual(
 			var loaded: Node3D = _try_instantiate_glb(path)
 			if loaded != null:
 				_force_opaque_materials(loaded)
-				if building_kind != "town_center":
-					_align_model_to_ground(loaded)
+				_align_model_to_ground(loaded)
 				_log_model_diag("BUILDING:" + building_kind, path, loaded)
 				return loaded
 

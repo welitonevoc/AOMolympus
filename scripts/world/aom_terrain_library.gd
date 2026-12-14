@@ -150,22 +150,22 @@ void vertex() {
 void fragment() {
 	vec2 uv = v_pos.xz / tile_meters;
 	vec2 q = v_pos.xz * 0.035 + seed_offset;
-	float m = smoothstep(0.35, 0.65, noise2(q) * 0.7 + noise2(q * 3.1) * 0.3);
+	float m = smoothstep(0.32, 0.68, noise2(q) * 0.65 + noise2(q * 2.7 + 11.3) * 0.25 + noise2(q * 6.1 + 23.7) * 0.10);
 	vec4 w = COLOR;
-	if (has_blend_mask) {
-		float b1 = texture(tex_blend, uv * 0.5 + seed_offset * 0.01).r;
-		float b2 = texture(tex_blend, uv.yx * 0.65 - seed_offset * 0.013).r;
-		float b3 = texture(tex_blend, uv * 0.38 + vec2(0.37, 0.71)).r;
-		w = max(w + (vec4(b1, b2, b3, b1) - 0.5) * 0.32 * step(0.05, w), vec4(0.0));
-	} else {
-		w = max(w + (vec4(noise2(q * 5.0), noise2(q * 5.0 + 7.0), noise2(q * 5.0 + 13.0), 0.0) - 0.5) * 0.25 * step(0.05, w), vec4(0.0));
-	}
+	// Perturbação orgânica nas bordas entre biomas/camadas (sem repetir máscara de borda única como listras)
+	vec4 edge_noise = vec4(
+		noise2(q * 4.5 + vec2(1.7, 3.1)),
+		noise2(q * 4.5 + vec2(7.3, 2.9)),
+		noise2(q * 4.5 + vec2(13.1, 5.7)),
+		noise2(q * 4.5 + vec2(19.3, 11.1))
+	);
+	w = max(w + (edge_noise - 0.5) * 0.35 * step(0.02, w) * step(w, vec4(0.98)), vec4(0.0));
 	w /= max(w.r + w.g + w.b + w.a, 0.001);
 	vec3 col = layer(tex_r1, tex_r2, uv, m) * w.r + layer(tex_g1, tex_g2, uv, m) * w.g
 		+ layer(tex_b1, tex_b2, uv, m) * w.b + layer(tex_a1, tex_a2, uv, m) * w.a;
 	vec3 cliff = texture(tex_cliff, vec2(v_pos.x + v_pos.z, v_pos.y * 1.6) / tile_meters).rgb;
 	float slope = 1.0 - clamp(v_nrm.y, 0.0, 1.0);
-	float cm = smoothstep(0.16, 0.36, slope + (m - 0.5) * 0.06);
+	float cm = smoothstep(0.18, 0.40, slope + (m - 0.5) * 0.08);
 	ALBEDO = mix(col, cliff, cm);
 	ROUGHNESS = 0.92;
 }

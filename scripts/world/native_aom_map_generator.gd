@@ -30,6 +30,8 @@ static func _build_acropolis(
 	for child in terrain_root.get_children():
 		child.queue_free()
 
+	# Tamanho oficial do acropolis.xs para 1v1: 2.0 * sqrt(2 * 8500 / 0.9) ≈ 274m
+	arena_size = maxf(arena_size, 274.0)
 	var rng := RandomNumberGenerator.new()
 	rng.seed = map_seed
 	var half: float = arena_size * 0.5
@@ -102,14 +104,14 @@ static func _build_acropolis(
 			heights[idx] = h
 			tile_types[idx] = ttype
 
-	# 2. Florestas densas nas baixadas (evitando lago e platôs)
+	# 2. Florestas densas nas baixadas (acropolis.xs: até 10*players = 20 florestas)
 	var resources: Array[Dictionary] = []
 	var forest_centers: Array[Vector2] = []
 	var attempts: int = 0
-	while forest_centers.size() < 12 and attempts < 200:
+	while forest_centers.size() < 20 and attempts < 360:
 		attempts += 1
-		var fx := rng.randf_range(-half * 0.82, half * 0.82)
-		var fz := rng.randf_range(-half * 0.82, half * 0.82)
+		var fx := rng.randf_range(-half * 0.85, half * 0.85)
+		var fz := rng.randf_range(-half * 0.85, half * 0.85)
 		var fp := Vector2(fx, fz)
 		if fp.length() < lake_r + 14.0:
 			continue
@@ -119,13 +121,13 @@ static func _build_acropolis(
 			continue
 		var too_close := false
 		for other in forest_centers:
-			if fp.distance_to(other) < 22.0:
+			if fp.distance_to(other) < 26.0:
 				too_close = true
 				break
 		if too_close:
 			continue
 		forest_centers.append(fp)
-		var f_rad := rng.randf_range(9.0, 13.0)
+		var f_rad := rng.randf_range(10.0, 15.0)
 		# Pinta chão de floresta
 		var gx_c := int((fx + half) / step)
 		var gz_c := int((fz + half) / step)
@@ -136,12 +138,23 @@ static func _build_acropolis(
 				var gz := gz_c + dz
 				if gx >= 0 and gx <= GRID_RES and gz >= 0 and gz <= GRID_RES and dx * dx + dz * dz <= r_t * r_t:
 					tile_types[gz * (GRID_RES + 1) + gx] = "forest"
-		# Árvores densas
-		var t_count := rng.randi_range(14, 22)
+		# Árvores densas (16–24 árvores por floresta)
+		var t_count := rng.randi_range(16, 24)
 		for _i in range(t_count):
 			var a := rng.randf_range(0.0, TAU)
 			var r := sqrt(rng.randf()) * (f_rad * 0.9)
 			resources.append({"kind": "wood", "pos": Vector3(fx + cos(a) * r, 0.0, fz + sin(a) * r), "amount": 350.0, "variant": "oak"})
+
+	# 2.1 Árvores aleatórias espalhadas (acropolis.xs: randomTreeID = 20*players = 40)
+	for _rt in range(40):
+		var rx := rng.randf_range(-half * 0.86, half * 0.86)
+		var rz := rng.randf_range(-half * 0.86, half * 0.86)
+		var rp := Vector2(rx, rz)
+		if rp.length() < lake_r + 10.0:
+			continue
+		if rp.distance_to(Vector2(p1_base.x, p1_base.z)) < 16.0 or rp.distance_to(Vector2(p2_base.x, p2_base.z)) < 16.0:
+			continue
+		resources.append({"kind": "wood", "pos": Vector3(rx, 0.0, rz), "amount": 350.0, "variant": "oak"})
 
 	# Atualiza cache global de altura
 	BiomeMapGenerator._height_grid = GRID_RES
@@ -259,12 +272,7 @@ void fragment() {
 	terrain_body.collision_layer = 1
 	terrain_body.collision_mask = 0
 	var terrain_col := CollisionShape3D.new()
-	var hshape := HeightMapShape3D.new()
-	hshape.map_width = GRID_RES + 1
-	hshape.map_depth = GRID_RES + 1
-	hshape.map_data = heights
-	terrain_col.shape = hshape
-	terrain_col.scale = Vector3(step, 1.0, step)
+	terrain_col.shape = ground_inst.mesh.create_trimesh_shape()
 	terrain_body.add_child(terrain_col)
 	terrain_root.add_child(terrain_body)
 
@@ -281,36 +289,72 @@ void fragment() {
 	# 4. Recursos e fauna iniciais nos platôs (fiel 1:1 ao acropolis.xs oficial)
 	for base in [p1_base, p2_base]:
 		var b2 := Vector2(base.x, base.z)
-		# Mina de ouro inicial (closeGoldID)
-		resources.append({"kind": "gold", "pos": Vector3(b2.x + 15.0, 0.0, b2.y - 8.0), "amount": 1000.0, "variant": ""})
+		var sign_dir: float = -1.0 if b2.x < 0.0 else 1.0
+		# Mina de ouro inicial (closeGoldID: 15-26m, 3000 ouro no AoM)
+		resources.append({"kind": "gold", "pos": Vector3(b2.x - sign_dir * 18.0, 0.0, b2.y - sign_dir * 9.0), "amount": 3000.0, "variant": ""})
+		# Bosque inicial EM CIMA do platô (playerForestID: 60 tiles -> ~16 árvores)
+		var pf_center := Vector2(b2.x + sign_dir * 19.0, b2.y + sign_dir * 14.0)
+		for i in range(16):
+			var a := rng.randf_range(0.0, TAU)
+			var r := sqrt(rng.randf()) * 7.5
+			resources.append({"kind": "wood", "pos": Vector3(pf_center.x + cos(a) * r, 0.0, pf_center.y + sin(a) * r), "amount": 350.0, "variant": "oak"})
 		# Galinhas (closeChickensID: 5-10 perto do TC)
-		for i in range(7):
-			var a := float(i) * TAU / 7.0
-			resources.append({"kind": "food", "pos": Vector3(b2.x - 13.0 + cos(a) * 2.8, 0.0, b2.y + 8.0 + sin(a) * 2.8), "amount": 50.0, "variant": "chicken"})
-		# Cabras (closeGoatsID: 4 cabras no platô)
-		for i in range(4):
-			var a := float(i) * TAU / 4.0
-			resources.append({"kind": "food", "pos": Vector3(b2.x + 12.0 + cos(a) * 2.4, 0.0, b2.y + 11.0 + sin(a) * 2.4), "amount": 100.0, "variant": "goat"})
+		for i in range(8):
+			var a := float(i) * TAU / 8.0
+			resources.append({"kind": "food", "pos": Vector3(b2.x - sign_dir * 14.0 + cos(a) * 3.0, 0.0, b2.y + sign_dir * 9.0 + sin(a) * 3.0), "amount": 50.0, "variant": "chicken"})
+		# Cabras iniciais (closeGoatsID: 2-3 grupos de 2 = 6 cabras no platô)
+		for g_grp in range(3):
+			var ga := float(g_grp) * 1.15 + 0.4
+			var gc := b2 + Vector2(cos(ga) * 19.0, sin(ga) * 19.0)
+			for i in range(2):
+				resources.append({"kind": "food", "pos": Vector3(gc.x + float(i) * 2.2, 0.0, gc.y), "amount": 100.0, "variant": "goat"})
 		# Árvores isoladas no platô (stragglerTreeID: 2-5 carvalhos)
 		for i in range(5):
 			var a := float(i) * TAU / 5.0
-			resources.append({"kind": "wood", "pos": Vector3(b2.x + cos(a) * 19.0, 0.0, b2.y + sin(a) * 19.0), "amount": 350.0, "variant": "oak"})
+			resources.append({"kind": "wood", "pos": Vector3(b2.x + cos(a) * 14.0, 0.0, b2.y + sin(a) * 14.0), "amount": 350.0, "variant": "oak"})
 
-	# Baixadas: minas de ouro distantes (farGoldID), frutas (farBerriesID: 10 arbustos), cervos (bonusHuntableID: 6-8) e cabras extras
-	for gpos in [Vector3(-34.0, 0.0, -38.0), Vector3(34.0, 0.0, 38.0), Vector3(-52.0, 0.0, -14.0), Vector3(52.0, 0.0, 14.0)]:
-		resources.append({"kind": "gold", "pos": gpos, "amount": 1000.0, "variant": ""})
-	for bpos in [Vector3(-24.0, 0.0, 18.0), Vector3(24.0, 0.0, -18.0)]:
+	# Baixadas proporcionais ao arena_size (acropolis.xs):
+	# - farGoldID: 3-4 minas por jogador (6 minas de 3000 ouro nas baixadas)
+	var ext: float = arena_size * 0.24
+	for gpos in [
+		Vector3(-ext * 0.85, 0.0, -ext * 0.90), Vector3(ext * 0.85, 0.0, ext * 0.90),
+		Vector3(-ext * 1.35, 0.0, -ext * 0.25), Vector3(ext * 1.35, 0.0, ext * 0.25),
+		Vector3(-ext * 0.30, 0.0, -ext * 1.35), Vector3(ext * 0.30, 0.0, ext * 1.35),
+	]:
+		resources.append({"kind": "gold", "pos": gpos, "amount": 3000.0, "variant": ""})
+
+	# - farBerriesID: 2 grupos de 10 arbustos por jogador (40 arbustos no total)
+	for bpos in [
+		Vector3(-ext * 0.65, 0.0, ext * 0.45), Vector3(ext * 0.65, 0.0, -ext * 0.45),
+		Vector3(-ext * 1.15, 0.0, -ext * 0.70), Vector3(ext * 1.15, 0.0, ext * 0.70),
+	]:
 		for i in range(10):
 			var a := float(i) * TAU / 10.0
-			var rad := 2.2 if (i % 2 == 0) else 3.8
+			var rad := 2.4 if (i % 2 == 0) else 4.2
 			resources.append({"kind": "food", "pos": bpos + Vector3(cos(a) * rad, 0.0, sin(a) * rad), "amount": 200.0, "variant": "berry"})
-	for dpos in [Vector3(-22.0, 0.0, -28.0), Vector3(22.0, 0.0, 28.0)]:
+
+	# - bonusHuntableID: bandos de 7-8 cervos nas baixadas
+	for dpos in [
+		Vector3(-ext * 0.60, 0.0, -ext * 0.75), Vector3(ext * 0.60, 0.0, ext * 0.75),
+		Vector3(-ext * 1.10, 0.0, ext * 0.15), Vector3(ext * 1.10, 0.0, -ext * 0.15),
+	]:
 		for i in range(7):
 			var a := float(i) * TAU / 7.0
-			resources.append({"kind": "food", "pos": dpos + Vector3(cos(a) * 3.4, 0.0, sin(a) * 3.4), "amount": 300.0, "variant": "deer"})
-	for mgpos in [Vector3(-14.0, 0.0, 34.0), Vector3(14.0, 0.0, -34.0)]:
+			resources.append({"kind": "food", "pos": dpos + Vector3(cos(a) * 3.6, 0.0, sin(a) * 3.6), "amount": 300.0, "variant": "deer"})
+
+	# - mediumGoatsID + farGoatsID: cabras médias e distantes
+	for mgpos in [
+		Vector3(-ext * 0.45, 0.0, ext * 0.95), Vector3(ext * 0.45, 0.0, -ext * 0.95),
+		Vector3(-ext * 0.95, 0.0, -ext * 0.40), Vector3(ext * 0.95, 0.0, ext * 0.40),
+	]:
 		for i in range(2):
-			resources.append({"kind": "food", "pos": mgpos + Vector3(float(i) * 2.2, 0.0, 0.0), "amount": 100.0, "variant": "goat"})
+			resources.append({"kind": "food", "pos": mgpos + Vector3(float(i) * 2.4, 0.0, 0.0), "amount": 100.0, "variant": "goat"})
+
+	# - fishID: 4 cardumes no lago central
+	for i in range(4):
+		var fa := float(i) * TAU / 4.0 + 0.3
+		var fr := lake_r * 0.45
+		resources.append({"kind": "food", "pos": Vector3(cos(fa) * fr, WATER_LEVEL, sin(fa) * fr), "amount": 400.0, "variant": "fish"})
 
 	var settlements: Array[Vector3] = BiomeMapGenerator._build_neutral_settlements(
 		terrain_root, arena_size, biome.get("rock_color", Color(0.55, 0.52, 0.44)), p1_base, p2_base

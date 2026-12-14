@@ -932,9 +932,18 @@ func _process_praying(delta: float) -> void:
 		GameState.add_resource("favor", 0.35 * delta)
 
 
-## Mantem a unidade sobre o relevo: sobe instantaneo se estiver abaixo do chao, desce suavemente se acima (permite arcos de knockback).
+## Mantem a unidade sobre o relevo: usa raycast fisico no terreno (camada 1) com fallback para BiomeMapGenerator.
 func _snap_to_terrain(delta: float) -> void:
 	var ground_y: float = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+	var space_state := get_world_3d().direct_space_state
+	if space_state != null:
+		var ray_from := Vector3(global_position.x, global_position.y + 40.0, global_position.z)
+		var ray_to := Vector3(global_position.x, global_position.y - 40.0, global_position.z)
+		var query := PhysicsRayQueryParameters3D.create(ray_from, ray_to, 1)
+		query.exclude = [get_rid()]
+		var hit: Dictionary = space_state.intersect_ray(query)
+		if not hit.is_empty():
+			ground_y = float(hit["position"].y)
 	if global_position.y < ground_y:
 		global_position.y = ground_y
 	elif global_position.y > ground_y + 0.02:

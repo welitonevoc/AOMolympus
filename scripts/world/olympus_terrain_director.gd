@@ -167,7 +167,7 @@ static func build_geographic_terrain(
 				var ttype: String = "grass"
 				if topo in ["frozen_lake", "vinland_ice"] and p.length() < arena_size * maxf(water_ratio, 0.20):
 					ttype = "sand" # camada A = gelo/costa na tundra
-				elif road_d < 6.5 or d_base < 15.5:
+				elif d_base < 14.0 + humid * 3.0:
 					ttype = "dirt"
 				elif edge_d > 0.66 or humid > 0.18 or (biome_id == "erebus_volcanic" and h > 1.8):
 					ttype = "forest"
