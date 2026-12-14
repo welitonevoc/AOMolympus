@@ -20,13 +20,22 @@ GREEK_TARGETS = {
             4: "building g housea age3.brg",
         },
     },
-    "market": {
-        "base": "building g market age1.brg",
+    "granary": {
+        "base": "building g storehouseage1.brg",
         "ages": {
-            1: "building g market age1.brg",
-            2: "building g market age2.brg",
-            3: "building g market age3.brg",
-            4: "building g market age4.brg",
+            1: "building g storehouseage1.brg",
+            2: "building g storehouseage2.brg",
+            3: "building g storehouseage3.brg",
+            4: "building g storehouseage3.brg",
+        },
+    },
+    "market": {
+        "base": "building g marketage2.brg",
+        "ages": {
+            1: "building g marketage2.brg",
+            2: "building g marketage2.brg",
+            3: "building g marketage3.brg",
+            4: "building g marketage3.brg",
         },
     },
     "armory": {
@@ -46,12 +55,12 @@ GREEK_TARGETS = {
         },
     },
     "temple": {
-        "base": "building g temple age1.brg",
+        "base": "building g templeage0.brg",
         "ages": {
-            1: "building g temple age1.brg",
-            2: "building g temple age2.brg",
-            3: "building g temple age3.brg",
-            4: "building g temple age4.brg",
+            1: "building g templeage0.brg",
+            2: "building g templeage1.brg",
+            3: "building g templeage2.brg",
+            4: "building g templeage3.brg",
         },
     },
     "wonder": {
