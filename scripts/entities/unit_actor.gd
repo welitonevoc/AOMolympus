@@ -563,6 +563,8 @@ func take_damage(amount: float, attacker_faction: String, attacker_pantheon: Str
 	if has_meta("is_immortal_dummy") and current_hp <= 0:
 		current_hp = max_hp
 	_update_hp_bar()
+	if faction == "player":
+		GameState.notify_player_under_attack(global_position, unit_kind)
 
 	if damage_type == "divine" and _visual_holder != null:
 		var tw := create_tween()

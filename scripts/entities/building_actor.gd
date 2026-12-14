@@ -261,6 +261,8 @@ func take_damage(amount: float, attacker_faction: String, attacker_pantheon: Str
 	var final_dmg: int = maxi(1, int(round(amount)))
 	current_hp = maxi(0, current_hp - final_dmg)
 	_update_hp_bar()
+	if faction == "player":
+		GameState.notify_player_under_attack(global_position, building_kind)
 	if attacker_faction == "player" and attacker_pantheon == "norse":
 		GameState.add_resource("favor", 0.25)
 	if current_hp <= 0:

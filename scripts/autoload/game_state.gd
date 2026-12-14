@@ -27,6 +27,10 @@ signal divine_summon_blocked(reason: String)
 signal villager_priority_changed(preset: String)
 signal wonder_age_activated(faction: String)
 signal titan_summoned(faction: String, pantheon_id: String, titan_name: String)
+signal player_under_attack(world_pos: Vector3, victim_name: String)
+
+var last_attack_pos: Vector3 = Vector3.ZERO
+var _last_attack_alert_msec: int = 0
 
 var active_pantheon: String = "greek"
 var enemy_pantheon: String = "norse"
@@ -671,3 +675,13 @@ func add_resources(wood_or_dict, food: float = 0.0, gold: float = 0.0, favor: fl
 		add_resource("food", food)
 		add_resource("gold", gold)
 		add_resource("favor", favor)
+
+
+## Alerta global estilo Rise of Kingdoms quando unidade/edificio aliado sofre ataque
+func notify_player_under_attack(world_pos: Vector3, victim_name: String = "") -> void:
+	var now: int = Time.get_ticks_msec()
+	last_attack_pos = world_pos
+	if now - _last_attack_alert_msec < 1200:
+		return
+	_last_attack_alert_msec = now
+	player_under_attack.emit(world_pos, victim_name)
