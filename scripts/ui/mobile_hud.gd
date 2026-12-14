@@ -3965,6 +3965,8 @@ func _build_under_attack_vignette() -> void:
 
 
 func _on_player_under_attack(_world_pos: Vector3, _victim_name: String) -> void:
+	if not GameState.under_attack_border_enabled:
+		return
 	if _under_attack_vignette == null:
 		_build_under_attack_vignette()
 	if _under_attack_vignette == null:

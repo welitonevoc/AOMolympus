@@ -1767,6 +1767,24 @@ func _build_settings_modal() -> void:
 	_audio_toggle_btn.pressed.connect(_toggle_audio)
 	mudo_row.add_child(_audio_toggle_btn)
 
+	# Alerta Visual de Ataque (Borda Vermelha estilo Rise of Kingdoms)
+	var alert_row := HBoxContainer.new()
+	alert_row.add_theme_constant_override("separation", 12)
+	content.add_child(alert_row)
+	var alert_lbl := Label.new()
+	alert_lbl.text = "Alerta de Ataque (Borda Vermelha): Ativo" if GameState.under_attack_border_enabled else "Alerta de Ataque (Borda Vermelha): Desativado"
+	alert_lbl.add_theme_font_size_override("font_size", 14)
+	alert_lbl.add_theme_color_override("font_color", Color("#4ade80") if GameState.under_attack_border_enabled else Color("#f87171"))
+	alert_lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	alert_row.add_child(alert_lbl)
+	var alert_btn := _make_action_button("Alternar", false, 140, 36)
+	alert_btn.pressed.connect(func() -> void:
+		GameState.under_attack_border_enabled = not GameState.under_attack_border_enabled
+		alert_lbl.text = "Alerta de Ataque (Borda Vermelha): Ativo" if GameState.under_attack_border_enabled else "Alerta de Ataque (Borda Vermelha): Desativado"
+		alert_lbl.add_theme_color_override("font_color", Color("#4ade80") if GameState.under_attack_border_enabled else Color("#f87171"))
+	)
+	alert_row.add_child(alert_btn)
+
 	# Taxa de Quadros (FPS)
 	content.add_child(_make_section_title("TAXA DE QUADROS / ECONOMIA DE BATERIA:"))
 	var fps_row := HBoxContainer.new()

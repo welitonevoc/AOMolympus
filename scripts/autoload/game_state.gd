@@ -30,6 +30,7 @@ signal titan_summoned(faction: String, pantheon_id: String, titan_name: String)
 signal player_under_attack(world_pos: Vector3, victim_name: String)
 
 var last_attack_pos: Vector3 = Vector3.ZERO
+var under_attack_border_enabled: bool = true
 var _last_attack_alert_msec: int = 0
 
 var active_pantheon: String = "greek"
