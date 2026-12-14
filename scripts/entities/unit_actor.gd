@@ -1301,6 +1301,31 @@ func _update_carry_visual(visible_flag: bool) -> void:
 func _find_nearest_town_center() -> BuildingActor:
 	var best: BuildingActor = null
 	var best_d: float = INF
+	var group_name: String = "faction_player" if faction == "player" else "faction_enemy"
+	for node in get_tree().get_nodes_in_group(group_name):
+		if not (node is BuildingActor):
+			continue
+		var bld := node as BuildingActor
+		if not bld.is_constructed:
+			continue
+		var accepts: bool = (bld.building_kind == "town_center")
+		if not accepts:
+			var spec: Dictionary = PantheonCatalog.get_building_spec(bld.building_kind)
+			var dropoffs: Array = spec.get("dropoff_resources", [])
+			if not carried_kind.is_empty() and dropoffs.has(carried_kind):
+				accepts = true
+			elif carried_kind == "food" and bld.building_kind == "granary":
+				accepts = true
+			elif (carried_kind == "wood" or carried_kind == "gold") and bld.building_kind == "storehouse":
+				accepts = true
+		if accepts:
+			var d: float = global_position.distance_squared_to(bld.global_position)
+			if d < best_d:
+				best_d = d
+				best = bld
+	if best != null:
+		return best
+	# Fallback para player_town_centers
 	for node in get_tree().get_nodes_in_group("player_town_centers"):
 		if node is BuildingActor and (node as BuildingActor).is_constructed:
 			var bld := node as BuildingActor

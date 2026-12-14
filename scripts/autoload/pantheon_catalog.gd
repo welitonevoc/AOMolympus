@@ -587,6 +587,27 @@ const BUILDINGS: Dictionary = {
 		"attack_range": 0.0,
 		"attack_cooldown": 0.0,
 	},
+	"farm": {
+		"kind": "farm",
+		"name": "Fazenda",
+		"min_age": 1,
+		"cost": {"wood": 75},
+		"base_hp": 350,
+		"hp_per_age": 50,
+		"hack_armor": 0.25,
+		"pierce_armor": 0.80,
+		"crush_armor": 0.05,
+		"pop_bonus": 0,
+		"dropoff_resources": [],
+		"build_time": 9.0,
+		"footprint": 2.4,
+		"vision_radius": 8.0,
+		"favor_rate": 0.0,
+		"food_rate": 0.72,
+		"attack_damage": 0.0,
+		"attack_range": 0.0,
+		"attack_cooldown": 0.0,
+	},
 	"market": {
 		"kind": "market",
 		"name": "Mercado",
@@ -885,7 +906,7 @@ const BUILDINGS: Dictionary = {
 	},
 }
 
-const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "mirror_tower", "sky_passage", "fortress", "shrine", "wonder", "titan_gate"]
+const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "farm", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "mirror_tower", "sky_passage", "fortress", "shrine", "wonder", "titan_gate"]
 
 const UNITS: Dictionary = {
 	"villager": {
