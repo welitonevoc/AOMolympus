@@ -112,8 +112,8 @@ def parse_brg_mesh(data: bytes):
     if num_verts == 0 or num_faces == 0 or num_verts > 65535 or num_faces > 65535:
         return None
 
-    # Cabecalho MESI v22 tem 96 bytes a partir de 'MESI'
-    v_off = mesh_pos + 96
+    # Cabecalho MESI v22 tem 84 bytes a partir de 'MESI'
+    v_off = mesh_pos + 84
     # Se couber float32 completo (12+12+8 = 32 bytes/vert), usa float32; senao tenta float16 (6+6+8 = 20 bytes/vert)
     if v_off + num_verts * 32 + num_faces * 6 <= len(data):
         n_off = v_off + num_verts * 12
