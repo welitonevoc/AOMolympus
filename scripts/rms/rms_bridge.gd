@@ -122,14 +122,22 @@ static func build_from_xs(
 		water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, rt.sea_type)
 		terrain_root.add_child(water_mesh)
 
-	# Converte objetos posicionados pelo .xs para o formato do BattleWorld
+	# Converte objetos posicionados pelo .xs para o formato do BattleWorld (100% classico AoM 2002)
 	var resources: Array = []
+	var settlements: Array = []
+	var relics: Array = []
 	for obj in rt._placed_objects:
 		var otype := String(obj["type"]).to_lower()
-		var pos: Vector3 = obj["pos"]
-		if BiomeMapGenerator.get_height(pos.x, pos.z) < rt.sea_level + 0.05:
+		var raw_pos: Vector3 = obj["pos"]
+		var ground_y: float = BiomeMapGenerator.get_height(raw_pos.x, raw_pos.z)
+		if ground_y < rt.sea_level + 0.12:
 			continue
-		if otype.contains("gold"):
+		var pos := Vector3(raw_pos.x, ground_y, raw_pos.z)
+		if otype.contains("settlement"):
+			settlements.append(pos)
+		elif otype.contains("relic"):
+			relics.append(pos)
+		elif otype.contains("gold"):
 			var gold_amt: float = float(AomOfficialTables.MAP_STANDARD_1V1.get("starting_gold_amount", 3000.0)) if otype.contains("large") else 1500.0
 			resources.append({"kind": "gold", "pos": pos, "amount": gold_amt, "variant": ""})
 		elif otype.contains("tree") or otype.contains("pine") or otype.contains("palm") or otype.contains("oak"):
@@ -150,11 +158,18 @@ static func build_from_xs(
 			resources.append({"kind": "food", "pos": pos, "amount": 300.0, "variant": herd_v})
 		elif otype.contains("chicken"):
 			resources.append({"kind": "food", "pos": pos, "amount": 100.0, "variant": "chicken"})
-		elif otype.contains("deer") or otype.contains("elk") or otype.contains("gazelle") or otype.contains("boar") or otype.contains("aurochs"):
+		elif otype.contains("deer") or otype.contains("elk") or otype.contains("gazelle") or otype.contains("boar") or otype.contains("aurochs") or otype.contains("zebra") or otype.contains("giraffe") or otype.contains("caribou") or otype.contains("elephant") or otype.contains("hippo") or otype.contains("rhino") or otype.contains("monkey") or otype.contains("baboon"):
 			var v := "deer"
 			if otype.contains("boar"): v = "boar"
 			elif otype.contains("gazelle"): v = "gazelle"
 			elif otype.contains("aurochs"): v = "aurochs"
+			elif otype.contains("zebra"): v = "zebra"
+			elif otype.contains("giraffe"): v = "giraffe"
+			elif otype.contains("caribou"): v = "caribou"
+			elif otype.contains("elephant"): v = "elephant"
+			elif otype.contains("hippo"): v = "hippo"
+			elif otype.contains("rhino"): v = "rhino"
+			elif otype.contains("monkey") or otype.contains("baboon"): v = "monkey"
 			resources.append({"kind": "food", "pos": pos, "amount": 250.0, "variant": v})
 		elif otype.contains("wolf") or otype.contains("lion") or otype.contains("bear") or otype.contains("hyena") or otype.contains("crocodile"):
 			var sp := "wolf"
@@ -166,13 +181,17 @@ static func build_from_xs(
 
 	var p1_w := rt._frac_to_world(rt.rmPlayerLocXFraction(1), rt.rmPlayerLocZFraction(1))
 	var p2_w := rt._frac_to_world(rt.rmPlayerLocXFraction(2), rt.rmPlayerLocZFraction(2))
+	var p1_y: float = maxf(rt.sea_level + 0.15, BiomeMapGenerator.get_height(p1_w.x, p1_w.y))
+	var p2_y: float = maxf(rt.sea_level + 0.15, BiomeMapGenerator.get_height(p2_w.x, p2_w.y))
 
 	return {
 		"arena_size": arena_size,
-		"player_base": Vector3(p1_w.x, 0.0, p1_w.y),
-		"enemy_base": Vector3(p2_w.x, 0.0, p2_w.y),
+		"player_base": Vector3(p1_w.x, p1_y, p1_w.y),
+		"enemy_base": Vector3(p2_w.x, p2_y, p2_w.y),
 		"resources": resources,
-		"preset": {"relic_count": 4},
+		"settlements": settlements,
+		"relics": relics,
+		"preset": {"relic_count": maxi(4, relics.size())},
 	}
 
 
