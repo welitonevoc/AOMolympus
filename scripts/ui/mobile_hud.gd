@@ -2730,7 +2730,7 @@ func _rebuild_command_grid() -> void:
 								var ba: BuildingActor = b as BuildingActor
 								ba.max_hp = int(round(float(ba.max_hp) * tm[tw_tier]))
 								ba.current_hp = mini(ba.max_hp, int(round(float(ba.current_hp) * tm[tw_tier])))
-								ba.attack_damage *= tm[tw_tier]
+								ba.age_tier = mini(5, ba.age_tier + 1)
 						GameState.notify("%s pesquisada! (+%d%% HP/Ataque)" % [tn[tw_tier], int(round((tm[tw_tier] - 1.0) * 100.0))], false)
 						_rebuild_command_grid()
 				)
@@ -2746,7 +2746,7 @@ func _rebuild_command_grid() -> void:
 						GameState.set_meta("tower_crenellations_done", true)
 						for b in get_tree().get_nodes_in_group("faction_player"):
 							if is_instance_valid(b) and b is BuildingActor and String((b as BuildingActor).building_kind) == "tower":
-								(b as BuildingActor).attack_range += 3.0
+								(b as BuildingActor).vision_radius += 3.0
 						GameState.notify("Seteiras pesquisadas! (+3m alcance nas Torres)", false)
 						_rebuild_command_grid()
 				)
