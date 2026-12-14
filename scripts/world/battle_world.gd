@@ -34,6 +34,15 @@ var _mp_snapshot_timer: float = 0.0
 
 
 func _process(delta: float) -> void:
+	var f_gen: float = OlympusRelicCatalog.get_effect_bonus(1, "favor_gen")
+	var g_gen: float = OlympusRelicCatalog.get_effect_bonus(1, "gold_gen")
+	var fd_gen: float = OlympusRelicCatalog.get_effect_bonus(1, "food_gen")
+	if f_gen > 0.0:
+		GameState.add_resource("favor", f_gen * delta)
+	if g_gen > 0.0:
+		GameState.add_resource("gold", g_gen * delta)
+	if fd_gen > 0.0:
+		GameState.add_resource("food", fd_gen * delta)
 	if not GameState.match_started:
 		return
 	_auto_economy_timer += delta

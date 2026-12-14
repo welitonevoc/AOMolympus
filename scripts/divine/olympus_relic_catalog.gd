@@ -354,3 +354,14 @@ static func get_random_relics_for_map(count: int = 4, rng: RandomNumberGenerator
 ## Retorna os dados completos de uma relíquia pelo ID
 static func get_relic(relic_id: String) -> Dictionary:
 	return RELICS.get(relic_id, {})
+
+
+## Soma o bônus total de um effect_type para as relíquias consagradas da facção.
+func get_effect_bonus(faction_player_id: int, effect_type: String) -> float:
+	var total: float = 0.0
+	var list: Array = _sanctified_relics.get(faction_player_id, [])
+	for r_id in list:
+		var r: Dictionary = RELICS.get(String(r_id), {})
+		if String(r.get("effect_type", "")) == effect_type:
+			total += float(r.get("effect_value", 0.0))
+	return total

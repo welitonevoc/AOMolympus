@@ -71,3 +71,16 @@
   - Splat de 4 camadas (`R, G, B, A` na cor do vértice) × 2 variantes AoM por camada + penhasco por inclinação (`tex_cliff`) + máscara original `blendedgebh.png` (`tex_blend`).
   - Água animada via `Texture2DArray` (`load_water_sequence_array`: `water0000..0029` e `blackwater0001..0008`).
 - **Geradores conectados:** `scripts/world/native_aom_map_generator.gd` (Acropolis, Tundra) e `scripts/world/biome_map_generator.gd` (todos os 5 biomas).
+
+---
+
+## 6. Iluminação (`rmSetLightingSet`) e Mecânicas Especiais dos 27 Mapas
+
+- **Iluminação por mapa:** o AoM usa `rmSetLightingSet("<nome>")` (arquivos `.lgt` em `lighting/`) para definir sol, cor ambiente, neblina e skybox (ex.: `egypt`, `norse`, `erebus`, `tundra`, `rain`, `night`).
+- **Mecânicas únicas por mapa que não são apenas bioma:**
+  - `Ghost Lake`: lago central de gelo sólido navegável a pé (`IceA`/`IceB` em `BaseHeight = -1.0`, sem água aberta).
+  - `Jotunheim` / `Valley of Kings`: mapa inteiro elevado (`cliffNorseA` 12m / `CliffEgyptianA` 9m) com vales escavados e passagens (`rmCreateConnection`).
+  - `Erebus`: `Styx River` (`blackwater`), platôs `HadesCliff` com rampas e manchas de lava `Hades3`.
+  - `King of the Hill`: morro central elevado com **Plenty Vault** no topo.
+  - `Nomad`: início sem Town Center (apenas aldeões).
+  - `Oasis`: 4 núcleos de água `Egyptian Nile` cercados por anéis de palmeiras (`forestfloorpalm`).

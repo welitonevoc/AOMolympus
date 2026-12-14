@@ -166,6 +166,77 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 				if ai_node != null and ai_node.has_method("add_resources"):
 					ai_node.call("add_resources", {"food": 200.0, "wood": 160.0, "gold": 140.0})
 			_spawn_ring_burst(world_pos, radius, vfx_col)
+		"great_hunt":
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#86efac"), 24)
+		"dwarven_mine":
+			_spawn_ring_burst(world_pos, radius, Color("#eab308"))
+			_spawn_sky_particles(world_pos, radius * 0.5, Color("#facc15"), 28)
+		"spy":
+			_spawn_sky_beam(world_pos, 1.2, Color("#a855f7"))
+			_spawn_ring_burst(world_pos, radius, Color("#c084fc"))
+		"fimbulwinter":
+			_damage_and_freeze_enemies(world_pos, radius * 1.5, 95.0, 5.0, enemy_grp, caster_faction, acting_pantheon)
+			_summon_allies(world_pos, "myth", 4, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius * 1.5, Color("#e0f2fe"), 48)
+			_spawn_ring_burst(world_pos, radius * 1.5, Color("#bae6fd"))
+		"undermine":
+			_damage_enemies_in_area(world_pos, radius, 40.0, 380.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_quake_fissures(world_pos, radius)
+			_spawn_ring_burst(world_pos, radius, Color("#78350f"))
+		"damage":
+			_damage_enemies_in_area(world_pos, radius, 150.0, 100.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, vfx_col)
+		"forestfire":
+			_damage_enemies_in_area(world_pos, radius, 180.0, 160.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_scorch_decal(world_pos, radius * 0.8)
+			_spawn_sky_particles(world_pos, radius, Color("#f97316"), 44)
+			_spawn_ring_burst(world_pos, radius, Color("#ea580c"))
+		"reverse_time":
+			_heal_allies_in_area(world_pos, radius, 200.0, true, ally_grp)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+		"shockwave":
+			_damage_and_freeze_enemies(world_pos, radius, 60.0, 3.5, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+		"chaos":
+			_damage_enemies_in_area(world_pos, radius, 110.0, 90.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius, Color("#ef4444"), 32)
+			_spawn_ring_burst(world_pos, radius, Color("#dc2626"))
+		"deconstruction":
+			_damage_enemies_in_area(world_pos, radius, 0.0, 450.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius * 0.6, Color("#a855f7"), 28)
+		"gaia_forest":
+			_spawn_sky_particles(world_pos, radius, Color("#16a34a"), 36)
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+		"carnivora":
+			_summon_allies(world_pos, "myth", 2, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#15803d"))
+		"implode":
+			_pull_and_damage_enemies(world_pos, radius * 1.4, 320.0, 350.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_vortex_funnel(world_pos, Color("#9333ea"))
+			_spawn_ring_burst(world_pos, radius * 1.4, Color("#c084fc"))
+		"citadel":
+			for b in get_tree().get_nodes_in_group("buildings"):
+				if b is BuildingActor and b.faction == caster_faction and b.building_kind == "town_center" and not b.is_destroyed:
+					if b.global_position.distance_to(world_pos) <= radius * 1.5:
+						b.max_hp *= 1.5
+						b.hp = b.max_hp
+						_spawn_ring_burst(b.global_position, 6.0, Color("#f59e0b"))
+						break
+		"animals_of_set":
+			_summon_allies(world_pos, "myth", 3, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#d97706"))
+		"vision":
+			_spawn_sky_beam(world_pos, 1.8, Color("#38bdf8"))
+			_spawn_ring_burst(world_pos, radius * 2.0, Color("#0ea5e9"))
+		"shifting_sands":
+			_pull_and_damage_enemies(world_pos, radius, 0.0, 10.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_vortex_funnel(world_pos, Color("#eab308"))
+			_spawn_ring_burst(world_pos, radius, Color("#facc15"))
+		"locust_swarm":
+			_damage_enemies_in_area(world_pos, radius, 160.0, 180.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius, Color("#65a30d"), 48)
+			_spawn_ring_burst(world_pos, radius, Color("#84cc16"))
 		"rain":
 			if is_player:
 				GameState.add_resource("food", 260.0)
@@ -189,8 +260,10 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			_spawn_ring_burst(world_pos, radius, vfx_col)
 		"restoration":
 			_heal_allies_in_area(world_pos, radius, 260.0, true, ally_grp)
-			_spawn_ring_burst(world_pos, radius, vfx_col)
-			_spawn_sky_particles(world_pos, radius * 0.7, vfx_col, 24)
+			_apply_unit_aura(world_pos, radius, ally_grp, Color("#fde047"))
+			_spawn_sky_beam(world_pos, 1.4, Color("#fde047"))
+			_spawn_ring_burst(world_pos, radius, Color("#fde047"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#fef08a"), 32)
 		"summon_guard":
 			_summon_allies(world_pos, "infantry", 3, caster_faction, acting_pantheon)
 			_spawn_ring_burst(world_pos, 6.0, vfx_col)
@@ -211,14 +284,125 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			_damage_and_freeze_enemies(world_pos, radius, 85.0, 8.0, enemy_grp, caster_faction, acting_pantheon)
 			_spawn_sky_particles(world_pos, radius, vfx_col, 28)
 			_spawn_ring_burst(world_pos, radius, vfx_col)
+		"great_hunt":
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#86efac"), 24)
+		"dwarven_mine":
+			_spawn_ring_burst(world_pos, radius, Color("#eab308"))
+			_spawn_sky_particles(world_pos, radius * 0.5, Color("#facc15"), 28)
+		"spy":
+			_spawn_sky_beam(world_pos, 1.2, Color("#a855f7"))
+			_spawn_ring_burst(world_pos, radius, Color("#c084fc"))
+		"fimbulwinter":
+			_damage_and_freeze_enemies(world_pos, radius * 1.5, 95.0, 5.0, enemy_grp, caster_faction, acting_pantheon)
+			_summon_allies(world_pos, "myth", 4, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius * 1.5, Color("#e0f2fe"), 48)
+			_spawn_ring_burst(world_pos, radius * 1.5, Color("#bae6fd"))
+		"undermine":
+			_damage_enemies_in_area(world_pos, radius, 40.0, 380.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_quake_fissures(world_pos, radius)
+			_spawn_ring_burst(world_pos, radius, Color("#78350f"))
+		"damage":
+			_damage_enemies_in_area(world_pos, radius, 150.0, 100.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, vfx_col)
+		"forestfire":
+			_damage_enemies_in_area(world_pos, radius, 180.0, 160.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_scorch_decal(world_pos, radius * 0.8)
+			_spawn_sky_particles(world_pos, radius, Color("#f97316"), 44)
+			_spawn_ring_burst(world_pos, radius, Color("#ea580c"))
+		"reverse_time":
+			_heal_allies_in_area(world_pos, radius, 200.0, true, ally_grp)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+		"shockwave":
+			_damage_and_freeze_enemies(world_pos, radius, 60.0, 3.5, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+		"chaos":
+			_damage_enemies_in_area(world_pos, radius, 110.0, 90.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius, Color("#ef4444"), 32)
+			_spawn_ring_burst(world_pos, radius, Color("#dc2626"))
+		"deconstruction":
+			_damage_enemies_in_area(world_pos, radius, 0.0, 450.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius * 0.6, Color("#a855f7"), 28)
+		"gaia_forest":
+			_spawn_sky_particles(world_pos, radius, Color("#16a34a"), 36)
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+		"carnivora":
+			_summon_allies(world_pos, "myth", 2, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#15803d"))
+		"implode":
+			_pull_and_damage_enemies(world_pos, radius * 1.4, 320.0, 350.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_vortex_funnel(world_pos, Color("#9333ea"))
+			_spawn_ring_burst(world_pos, radius * 1.4, Color("#c084fc"))
+		"citadel":
+			for b in get_tree().get_nodes_in_group("buildings"):
+				if b is BuildingActor and b.faction == caster_faction and b.building_kind == "town_center" and not b.is_destroyed:
+					if b.global_position.distance_to(world_pos) <= radius * 1.5:
+						b.max_hp *= 1.5
+						b.hp = b.max_hp
+						_spawn_ring_burst(b.global_position, 6.0, Color("#f59e0b"))
+						break
+		"animals_of_set":
+			_summon_allies(world_pos, "myth", 3, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#d97706"))
+		"vision":
+			_spawn_sky_beam(world_pos, 1.8, Color("#38bdf8"))
+			_spawn_ring_burst(world_pos, radius * 2.0, Color("#0ea5e9"))
+		"shifting_sands":
+			_pull_and_damage_enemies(world_pos, radius, 0.0, 10.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_vortex_funnel(world_pos, Color("#eab308"))
+			_spawn_ring_burst(world_pos, radius, Color("#facc15"))
+		"locust_swarm":
+			_damage_enemies_in_area(world_pos, radius, 160.0, 180.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius, Color("#65a30d"), 48)
+			_spawn_ring_burst(world_pos, radius, Color("#84cc16"))
+		"rain":
+			_spawn_sky_particles(world_pos, radius, Color("#38bdf8"), 48)
+			_spawn_ring_burst(world_pos, radius, Color("#0284c7"))
+		"prosperity":
+			_apply_unit_aura(world_pos, radius, ally_grp, Color("#fbbf24"))
+			_spawn_ring_burst(world_pos, radius, Color("#f59e0b"))
+		"ancestors":
+			_summon_allies(world_pos, "infantry", 5, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#a855f7"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#c084fc"), 30)
+		"eclipse":
+			_apply_unit_aura(world_pos, radius * 2.0, ally_grp, Color("#6366f1"))
+			_spawn_sky_beam(world_pos, 2.2, Color("#312e81"))
+			_spawn_ring_burst(world_pos, radius, Color("#4338ca"))
+		"tornado":
+			_pull_and_damage_enemies(world_pos, radius, 250.0, 220.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_vortex_funnel(world_pos, Color("#d6d3d1"))
+		"sentinels":
+			_summon_sentinel_statues(world_pos, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#60a5fa"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#93c5fd"), 24)
+		"plague", "plague_of_serpents":
+			_damage_enemies_in_area(world_pos, radius, 140.0, 120.0, enemy_grp, caster_faction, acting_pantheon)
+			_summon_allies(world_pos, "myth", 3, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+			_spawn_sky_particles(world_pos, radius * 0.8, Color("#4ade80"), 36)
+		"tartarian_gate":
+			_summon_allies(world_pos, "myth", 3, caster_faction, acting_pantheon)
+			_spawn_scorch_decal(world_pos, 4.5)
+			_spawn_ring_burst(world_pos, radius, Color("#dc2626"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#f97316"), 40)
+		"lure":
+			_attract_fauna_to(world_pos, radius * 1.8)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+			_spawn_sky_particles(world_pos, radius * 0.6, Color("#fde047"), 20)
+		"tidal_wave":
+			_damage_enemies_in_area(world_pos, radius, 190.0, 220.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#0284c7"))
+			_spawn_sky_particles(world_pos, radius, Color("#38bdf8"), 42)
 		"bolt":
 			_damage_enemies_in_area(world_pos, radius, 170.0, 110.0, enemy_grp, caster_faction, acting_pantheon)
-			_spawn_sky_beam(world_pos, 1.1, vfx_col)
+			_spawn_zeus_lightning_bolt(world_pos, vfx_col)
+			_spawn_scorch_decal(world_pos, 3.2)
 			_spawn_ring_burst(world_pos, radius, vfx_col)
 		"storm_bolt":
 			_damage_enemies_in_area(world_pos, radius, 260.0, 160.0, enemy_grp, caster_faction, acting_pantheon)
 			for off in [Vector3.ZERO, Vector3(3.2, 0.0, -2.5), Vector3(-3.0, 0.0, 2.8)]:
-				_spawn_sky_beam(world_pos + off, 0.9, vfx_col)
+				_spawn_zeus_lightning_bolt(world_pos + off, vfx_col)
 			_spawn_ring_burst(world_pos, radius, vfx_col)
 		"meteor":
 			_damage_enemies_in_area(world_pos, radius, 290.0, 380.0, enemy_grp, caster_faction, acting_pantheon)
@@ -230,7 +414,9 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 		"quake":
 			_damage_and_freeze_enemies(world_pos, radius, 120.0, 3.0, enemy_grp, caster_faction, acting_pantheon)
 			_damage_enemies_in_area(world_pos, radius, 0.0, 240.0, enemy_grp, caster_faction, acting_pantheon)
-			_spawn_ring_burst(world_pos, radius, vfx_col)
+			_spawn_quake_fissures(world_pos, radius)
+			_spawn_ring_burst(world_pos, radius, Color("#92400e"))
+			_spawn_sky_particles(world_pos, radius * 0.9, Color("#78350f"), 40)
 		"son_of_osiris":
 			_summon_allies(world_pos, "myth", 1, caster_faction, acting_pantheon)
 			_spawn_sky_beam(world_pos, 2.5, Color("#06b6d4"))
@@ -238,7 +424,9 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			var msg: String = "O Filho de Osiris ascendeu ao campo de batalha!" if is_player else "⚠️ O Inimigo invocou o Filho de Osiris!"
 			GameState.notify(msg, true)
 		"buff_bronze":
-			_spawn_ring_burst(world_pos, radius, vfx_col)
+			_apply_unit_aura(world_pos, radius, ally_grp, Color("#d97706"))
+			_spawn_ring_burst(world_pos, radius, Color("#d97706"))
+			_spawn_sky_particles(world_pos, radius * 0.8, Color("#f59e0b"), 28)
 			var b_msg: String = "Armadura de Bronze ativada (+40% Armadura)!" if is_player else "⚠️ Inimigo ativou Armadura de Bronze!"
 			GameState.notify(b_msg, not is_player)
 		"cease_fire":
@@ -328,6 +516,66 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			_spawn_ring_burst(world_pos, radius, vfx_col)
 			var imp_msg: String = "Implosão Gravitacional Cósmica ativada!" if is_player else "⚠️ O Inimigo conjurou Implosão Gravitacional!"
 			GameState.notify(imp_msg, not is_player)
+		"great_hunt":
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+			_spawn_sky_particles(world_pos, radius * 0.7, Color("#86efac"), 24)
+		"dwarven_mine":
+			_spawn_ring_burst(world_pos, radius, Color("#eab308"))
+			_spawn_sky_particles(world_pos, radius * 0.5, Color("#facc15"), 28)
+		"spy":
+			_spawn_sky_beam(world_pos, 1.2, Color("#a855f7"))
+			_spawn_ring_burst(world_pos, radius, Color("#c084fc"))
+		"fimbulwinter":
+			_damage_and_freeze_enemies(world_pos, radius * 1.5, 95.0, 5.0, enemy_grp, caster_faction, acting_pantheon)
+			_summon_allies(world_pos, "myth", 4, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius * 1.5, Color("#e0f2fe"), 48)
+			_spawn_ring_burst(world_pos, radius * 1.5, Color("#bae6fd"))
+		"undermine":
+			_damage_enemies_in_area(world_pos, radius, 40.0, 380.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_quake_fissures(world_pos, radius)
+			_spawn_ring_burst(world_pos, radius, Color("#78350f"))
+		"damage":
+			_damage_enemies_in_area(world_pos, radius, 150.0, 100.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, vfx_col)
+		"forestfire":
+			_damage_enemies_in_area(world_pos, radius, 180.0, 160.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_scorch_decal(world_pos, radius * 0.8)
+			_spawn_sky_particles(world_pos, radius, Color("#f97316"), 44)
+			_spawn_ring_burst(world_pos, radius, Color("#ea580c"))
+		"reverse_time":
+			_heal_allies_in_area(world_pos, radius, 200.0, true, ally_grp)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+		"shockwave":
+			_damage_and_freeze_enemies(world_pos, radius, 60.0, 3.5, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
+		"chaos":
+			_damage_enemies_in_area(world_pos, radius, 110.0, 90.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius, Color("#ef4444"), 32)
+			_spawn_ring_burst(world_pos, radius, Color("#dc2626"))
+		"deconstruction":
+			_damage_enemies_in_area(world_pos, radius, 0.0, 450.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_sky_particles(world_pos, radius * 0.6, Color("#a855f7"), 28)
+		"gaia_forest":
+			_spawn_sky_particles(world_pos, radius, Color("#16a34a"), 36)
+			_spawn_ring_burst(world_pos, radius, Color("#22c55e"))
+		"carnivora":
+			_summon_allies(world_pos, "myth", 2, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#15803d"))
+		"implode":
+			_pull_and_damage_enemies(world_pos, radius * 1.4, 320.0, 350.0, enemy_grp, caster_faction, acting_pantheon)
+			_spawn_vortex_funnel(world_pos, Color("#9333ea"))
+			_spawn_ring_burst(world_pos, radius * 1.4, Color("#c084fc"))
+		"citadel":
+			for b in get_tree().get_nodes_in_group("buildings"):
+				if b is BuildingActor and b.faction == caster_faction and b.building_kind == "town_center" and not b.is_destroyed:
+					if b.global_position.distance_to(world_pos) <= radius * 1.5:
+						b.max_hp *= 1.5
+						b.hp = b.max_hp
+						_spawn_ring_burst(b.global_position, 6.0, Color("#f59e0b"))
+						break
+		"animals_of_set":
+			_summon_allies(world_pos, "myth", 3, caster_faction, acting_pantheon)
+			_spawn_ring_burst(world_pos, radius, Color("#d97706"))
 		"vision":
 			_spawn_sky_beam(world_pos, 3.0, Color("#38bdf8"))
 			_spawn_ring_burst(world_pos, radius, Color("#38bdf8"))
@@ -337,7 +585,9 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			_damage_enemies_in_area(world_pos, radius, 150.0, 120.0, enemy_grp, caster_faction, acting_pantheon)
 			_spawn_ring_burst(world_pos, radius, vfx_col)
 
-	AudioDirector.play_sfx_3d("divine_power", world_pos, acting_pantheon)
+	var eff: String = String(spec.get("effect", ""))
+	var sfx_kind: String = eff if eff in ["bolt", "storm_bolt", "restoration", "buff_bronze", "quake", "lure", "tidal_wave", "sentinels", "plague", "eclipse", "tornado", "ragnarok", "frost", "meteor", "vortex", "rain", "prosperity", "ancestors", "vision", "shifting_sands", "locust_swarm", "citadel", "animals_of_set", "shockwave", "chaos", "deconstruction", "gaia_forest", "carnivora", "implode", "great_hunt", "dwarven_mine", "spy", "fimbulwinter", "undermine"] else "divine_power"
+	AudioDirector.play_sfx_3d(sfx_kind, world_pos, acting_pantheon)
 	if is_player:
 		GameState.notify("Poder Divino conjurado: %s!" % spec["name"], false)
 	else:
@@ -562,3 +812,135 @@ func _spawn_sky_particles(pos: Vector3, radius: float, col: Color, amount: int) 
 	var tw := p.create_tween()
 	tw.tween_interval(1.5)
 	tw.tween_callback(p.queue_free)
+
+
+## Raio de Zeus fiel ao AoM original: descarga em zigue-zague do céu, flash de luz e faíscas elétricas.
+func _spawn_zeus_lightning_bolt(pos: Vector3, col: Color) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	add_child(root)
+
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.85, 0.96, 1.0)
+	mat.emission_enabled = true
+	mat.emission = col
+	mat.emission_energy_multiplier = 4.5
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var pts: Array[Vector3] = []
+	var steps: int = 8
+	for i in range(steps + 1):
+		var t: float = float(i) / float(steps)
+		var y: float = lerpf(28.0, 0.0, t)
+		var jitter: float = 0.0 if (i == 0 or i == steps) else 1.8
+		pts.append(Vector3(randf_range(-jitter, jitter), y, randf_range(-jitter, jitter)))
+
+	for i in range(steps):
+		var a: Vector3 = pts[i]
+		var b: Vector3 = pts[i + 1]
+		var seg := MeshInstance3D.new()
+		var cyl := CylinderMesh.new()
+		cyl.top_radius = 0.22
+		cyl.bottom_radius = 0.28
+		cyl.height = a.distance_to(b)
+		cyl.material = mat
+		seg.mesh = cyl
+		seg.position = (a + b) * 0.5
+		seg.look_at_from_position(seg.position, b, Vector3.FORWARD if absf((b - a).normalized().y) > 0.9 else Vector3.UP)
+		seg.rotate_object_local(Vector3.RIGHT, PI * 0.5)
+		root.add_child(seg)
+
+	var flash := OmniLight3D.new()
+	flash.light_color = Color(0.7, 0.9, 1.0)
+	flash.light_energy = 8.0
+	flash.omni_range = 18.0
+	flash.position = Vector3(0.0, 2.5, 0.0)
+	root.add_child(flash)
+
+	var tw := root.create_tween()
+	tw.tween_property(flash, "light_energy", 0.0, 0.35)
+	tw.parallel().tween_property(root, "scale", Vector3(0.2, 1.0, 0.2), 0.35)
+	tw.tween_callback(root.queue_free)
+
+
+func _spawn_scorch_decal(pos: Vector3, radius: float) -> void:
+	var disc := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = radius
+	cyl.bottom_radius = radius
+	cyl.height = 0.05
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.08, 0.07, 0.06, 0.85)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	cyl.material = mat
+	disc.mesh = cyl
+	disc.position = pos + Vector3(0.0, 0.04, 0.0)
+	add_child(disc)
+	var tw := disc.create_tween()
+	tw.tween_interval(4.0)
+	tw.tween_property(mat, "albedo_color:a", 0.0, 1.5)
+	tw.tween_callback(disc.queue_free)
+
+
+func _spawn_quake_fissures(pos: Vector3, radius: float) -> void:
+	var root := Node3D.new()
+	root.position = pos
+	add_child(root)
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color(0.12, 0.08, 0.05, 0.9)
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	for i in range(6):
+		var seg := MeshInstance3D.new()
+		var box := BoxMesh.new()
+		box.size = Vector3(0.45, 0.08, radius * 0.85)
+		box.material = mat
+		seg.mesh = box
+		seg.rotation.y = float(i) * (PI / 3.0) + randf_range(-0.2, 0.2)
+		seg.position = Vector3(0.0, 0.05, 0.0)
+		root.add_child(seg)
+	var tw := root.create_tween()
+	tw.tween_interval(3.5)
+	tw.tween_property(mat, "albedo_color:a", 0.0, 1.2)
+	tw.tween_callback(root.queue_free)
+
+
+func _apply_unit_aura(pos: Vector3, radius: float, group_name: String, col: Color) -> void:
+	for u in get_tree().get_nodes_in_group(group_name):
+		if u is Node3D and u.global_position.distance_to(pos) <= radius:
+			var ring := MeshInstance3D.new()
+			var torus := TorusMesh.new()
+			torus.inner_radius = 0.7
+			torus.outer_radius = 0.95
+			var mat := StandardMaterial3D.new()
+			mat.albedo_color = col
+			mat.emission_enabled = true
+			mat.emission = col
+			mat.emission_energy_multiplier = 2.0
+			mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			torus.material = mat
+			ring.mesh = torus
+			ring.position = Vector3(0.0, 0.15, 0.0)
+			u.add_child(ring)
+			var tw := ring.create_tween()
+			tw.tween_interval(3.0)
+			tw.tween_callback(ring.queue_free)
+
+
+func _attract_fauna_to(pos: Vector3, radius: float) -> void:
+	for n in get_tree().get_nodes_in_group("resources"):
+		if n is Node3D and n.global_position.distance_to(pos) <= radius:
+			var r_kind: String = String(n.get("kind")) if "kind" in n else ""
+			if r_kind in ["hunt", "fauna", "deer", "boar", "elk"]:
+				var tw := n.create_tween()
+				tw.tween_property(n, "global_position", pos + Vector3(randf_range(-3.0, 3.0), 0.0, randf_range(-3.0, 3.0)), 2.5)
+
+
+func _summon_sentinel_statues(pos: Vector3, caster_faction: String, _pantheon_id: String) -> void:
+	for i in range(4):
+		var ang: float = float(i) * (PI * 0.5)
+		var off := Vector3(cos(ang) * 5.5, 0.0, sin(ang) * 5.5)
+		var b := BuildingActor.new()
+		b.building_kind = "tower"
+		b.faction = caster_faction
+		b.position = pos + off
+		get_parent().add_child(b)

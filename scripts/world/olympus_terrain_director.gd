@@ -10,7 +10,7 @@ extends RefCounted
 
 const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 
-const DEFAULT_GRID: int = 84
+const DEFAULT_GRID: int = 128
 const WATER_LEVEL: float = -0.45
 
 

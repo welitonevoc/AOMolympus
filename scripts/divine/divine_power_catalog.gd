@@ -1321,3 +1321,15 @@ static func get_canonical_hud_powers(pantheon: String) -> Array[String]:
 		_:
 			return ["bolt", "restoration", "bronze", "earthquake"]
 
+
+static func get_power_icon(power_id: String) -> Texture2D:
+	var path: String = "res://assets/textures/ui/god_powers/%s.png" % power_id
+	var abs_path: String = ProjectSettings.globalize_path(path)
+	if FileAccess.file_exists(abs_path):
+		var img := Image.load_from_file(abs_path)
+		if img != null and not img.is_empty():
+			return ImageTexture.create_from_image(img)
+	if ResourceLoader.exists(path):
+		return load(path) as Texture2D
+	return null
+

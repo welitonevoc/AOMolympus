@@ -184,6 +184,10 @@ func play_sfx_3d(kind: String, world_pos: Vector3, pantheon_id: String = "greek"
 	match kind:
 		"divine_power":
 			aom_path = _pick_aom_sound("god_powers", "god_power")
+		"bolt", "storm_bolt", "restoration", "buff_bronze", "quake", "lure", "tidal_wave", "sentinels", "plague", "eclipse", "tornado", "ragnarok", "frost", "meteor", "vortex", "rain", "prosperity", "ancestors", "vision", "shifting_sands", "locust_swarm", "citadel", "animals_of_set", "shockwave", "chaos", "deconstruction", "gaia_forest", "carnivora", "implode", "great_hunt", "dwarven_mine", "spy", "fimbulwinter", "undermine":
+			aom_path = _pick_aom_sound("god_powers", kind)
+			if aom_path == "":
+				aom_path = _pick_aom_sound("god_powers", "god_power")
 		"myth", "titan":
 			aom_path = _pick_aom_sound("myth", "myth")
 		"building", "building_select":

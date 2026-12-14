@@ -53,6 +53,8 @@ var _anchor_pos: Vector3 = Vector3.ZERO
 
 var carried_kind: String = ""
 var carried_amount: float = 0.0
+var carrying_relic_id: String = ""
+var target_relic_node: Node3D = null
 var carry_capacity: float = 15.0
 var gather_rate: float = 4.5
 
@@ -285,6 +287,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	_process_relic_carry(delta)
 	if _dead:
 		return
 	if _freeze_timer > 0.0:
@@ -514,6 +517,46 @@ func set_formation(new_formation: String) -> void:
 
 func set_stance(new_stance: String) -> void:
 	stance_id = new_stance
+
+
+func is_hero_unit() -> bool:
+	return role == "hero" or is_promoted_hero
+
+
+func command_pickup_relic(altar: Node3D) -> bool:
+	if not is_hero_unit() or carrying_relic_id != "" or altar == null or not is_instance_valid(altar):
+		return false
+	if not bool(altar.get_meta("is_relic", false)):
+		return false
+	target_relic_node = altar
+	command_move(altar.global_position)
+	return true
+
+
+func _process_relic_carry(delta: float = 0.0) -> void:
+	if not is_hero_unit():
+		return
+	var f_id: int = 1 if faction == "player" else 2
+	var regen_rate: float = OlympusRelicCatalog.get_effect_bonus(f_id, "hero_regen")
+	if regen_rate > 0.0 and current_hp < max_hp and current_hp > 0:
+		current_hp = mini(max_hp, current_hp + maxi(1, int(regen_rate * delta)))
+	if target_relic_node != null and is_instance_valid(target_relic_node):
+		if global_position.distance_to(target_relic_node.global_position) <= 3.2:
+			carrying_relic_id = String(target_relic_node.get_meta("relic_id", ""))
+			target_relic_node.queue_free()
+			target_relic_node = null
+			# Procura o Templo aliado mais próximo para consagrar
+			for b in get_tree().get_nodes_in_group("buildings"):
+				if b is BuildingActor and b.faction == faction and b.building_kind == "temple" and not b.is_destroyed:
+					command_move(b.global_position)
+					break
+	elif carrying_relic_id != "":
+		for b in get_tree().get_nodes_in_group("buildings"):
+			if b is BuildingActor and b.faction == faction and b.building_kind == "temple" and not b.is_destroyed:
+				if global_position.distance_to(b.global_position) <= 4.5:
+					OlympusRelicCatalog.sanctify_relic(carrying_relic_id, f_id)
+					carrying_relic_id = ""
+					break
 
 
 func can_promote_to_hero() -> bool:

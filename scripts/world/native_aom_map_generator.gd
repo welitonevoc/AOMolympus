@@ -18,6 +18,8 @@ static func build_map(
 		return _build_acropolis(terrain_root, biome_id, arena_size, map_seed)
 	if map_id == "tundra":
 		return _build_tundra(terrain_root, arena_size, map_seed)
+	if map_id != "":
+		return _build_special_map(map_id, terrain_root, biome_id, arena_size, map_seed)
 	return {}
 
 
@@ -989,3 +991,191 @@ void fragment() {
 	water.position = Vector3(0.0, WATER_LEVEL, 0.0)
 	water.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, "tundra pool")
 	terrain_root.add_child(water)
+
+
+## Gerador unificado para os 5 mapas especiais do AoM (Ghost Lake, Erebus, Oasis, Jotunheim, King of the Hill).
+static func _build_special_map(
+	map_id: String,
+	terrain_root: Node3D,
+	biome_id: String,
+	arena_size: float,
+	map_seed: int
+) -> Dictionary:
+	for child in terrain_root.get_children():
+		child.queue_free()
+
+	arena_size = maxf(arena_size, 274.0)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = map_seed
+	var half: float = arena_size * 0.5
+	var step: float = arena_size / float(GRID_RES)
+	var row: int = GRID_RES + 1
+	var total: int = row * row
+
+	var heights := PackedFloat32Array()
+	heights.resize(total)
+	var tile_types := PackedStringArray()
+	tile_types.resize(total)
+
+	var base_h: float = 10.5 if map_id == "jotunheim" else 0.0
+	heights.fill(base_h)
+	tile_types.fill("grass")
+
+	var blob := FastNoiseLite.new()
+	blob.noise_type = FastNoiseLite.TYPE_SIMPLEX_SMOOTH
+	blob.frequency = 0.032
+	blob.seed = map_seed + 41
+
+	var p1 := Vector2(-arena_size * 0.27, arena_size * 0.24)
+	var p2 := Vector2(arena_size * 0.27, -arena_size * 0.24)
+	var has_water: bool = false
+	var water_level: float = -0.45
+	var sea_type: String = ""
+	var eff_biome: String = biome_id
+
+	match map_id:
+		"ghost_lake":
+			eff_biome = "nordic_tundra"
+			# Lago central de gelo sólido navegável a pé (IceA/IceB em -1.0m, sem água aberta)
+			_stamp_area(heights, tile_types, row, half, step, Vector2.ZERO, arena_size * 0.21, blob, "sand", -1.0, 0.55)
+			_stamp_area(heights, tile_types, row, half, step, Vector2.ZERO, arena_size * 0.14, blob, "water", -1.0, 0.35)
+		"erebus":
+			eff_biome = "erebus_volcanic"
+			has_water = true
+			sea_type = "styx river"
+			# Rio Estige central + platôs HadesCliff com rampas + manchas de lava
+			for z_i in range(-5, 6):
+				_dig_pond(heights, tile_types, row, half, step, Vector2(float(z_i) * 6.0, float(z_i) * 18.0), 14.0, blob)
+			_stamp_area(heights, tile_types, row, half, step, p1, 30.0, blob, "grass", 4.5, 0.6)
+			_stamp_area(heights, tile_types, row, half, step, p2, 30.0, blob, "grass", 4.5, 0.6)
+			_paint_patch(tile_types, heights, row, half, step, Vector2(0.0, 0.0), 22.0, "dirt")
+		"oasis":
+			eff_biome = "nile_desert"
+			has_water = true
+			sea_type = "egyptian nile"
+			# 4 núcleos de água no centro cercados por anéis de palmeiras
+			for offset in [Vector2(-18, -18), Vector2(18, -18), Vector2(-18, 18), Vector2(18, 18)]:
+				_dig_pond(heights, tile_types, row, half, step, offset, 15.0, blob)
+				_paint_patch(tile_types, heights, row, half, step, offset, 26.0, "forest")
+		"jotunheim":
+			eff_biome = "nordic_tundra"
+			# Mapa elevado com 2 vales escavados e passagem central conectando os jogadores
+			_stamp_area(heights, tile_types, row, half, step, p1, 44.0, blob, "grass", 0.5, 0.65)
+			_stamp_area(heights, tile_types, row, half, step, p2, 44.0, blob, "grass", 0.5, 0.65)
+			for t in range(1, 10):
+				var mid: Vector2 = p1.lerp(p2, float(t) / 10.0)
+				_stamp_area(heights, tile_types, row, half, step, mid, 20.0, blob, "dirt", 0.5, 0.5)
+		"king_of_the_hill":
+			# Morro central elevado para o Plenty Vault
+			_stamp_area(heights, tile_types, row, half, step, Vector2.ZERO, 28.0, blob, "dirt", 5.5, 0.65)
+		"mediterranean", "midgard", "archipelago", "team_migration", "vinlandsaga":
+			eff_biome = "mediterranean" if map_id == "mediterranean" else "nordic_tundra"
+			has_water = true
+			sea_type = "mediterranean sea" if map_id == "mediterranean" else "norwegian sea"
+			_dig_pond(heights, tile_types, row, half, step, Vector2.ZERO, arena_size * (0.28 if map_id == "mediterranean" else 0.34), blob)
+			_stamp_area(heights, tile_types, row, half, step, p1, 36.0, blob, "grass", 1.5, 0.6)
+			_stamp_area(heights, tile_types, row, half, step, p2, 36.0, blob, "grass", 1.5, 0.6)
+		"river_nile", "highland":
+			eff_biome = "nile_desert" if map_id == "river_nile" else "mediterranean"
+			has_water = true
+			sea_type = "egyptian nile" if map_id == "river_nile" else "greek river"
+			for z_i in range(-6, 7):
+				_dig_pond(heights, tile_types, row, half, step, Vector2(sin(float(z_i)) * 8.0, float(z_i) * 18.0), 14.0, blob)
+		"valley_of_kings":
+			eff_biome = "nile_desert"
+			heights.fill(9.0)
+			_stamp_area(heights, tile_types, row, half, step, p1, 44.0, blob, "sand", 0.5, 0.65)
+			_stamp_area(heights, tile_types, row, half, step, p2, 44.0, blob, "sand", 0.5, 0.65)
+			for t in range(1, 10):
+				_stamp_area(heights, tile_types, row, half, step, p1.lerp(p2, float(t) / 10.0), 22.0, blob, "dirt", 0.5, 0.5)
+		"savannah", "watering_hole", "marsh":
+			eff_biome = "rainforest" if map_id == "marsh" else "nile_desert"
+			has_water = true
+			sea_type = "marsh pool" if map_id == "marsh" else "savannah water hole"
+			_dig_pond(heights, tile_types, row, half, step, Vector2.ZERO, 20.0, blob)
+		_:
+			# Alfheim, Anatolia, Sea of Worms, Sudden Death, The Unknown, Nomad
+			if map_id in ["alfheim", "sudden_death"]:
+				eff_biome = "nordic_tundra"
+			elif map_id in ["sea_of_worms"]:
+				eff_biome = "nile_desert"
+
+	_flatten(heights, row, half, step, p1, 18.0, _height_at(heights, row, half, step, p1))
+	_flatten(heights, row, half, step, p2, 18.0, _height_at(heights, row, half, step, p2))
+
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var use_aom_tex: bool = AomTerrain.has_biome_textures(eff_biome)
+	for gz in range(row):
+		for gx in range(row):
+			var wx: float = -half + float(gx) * step
+			var wz: float = -half + float(gz) * step
+			var idx: int = gz * row + gx
+			var h: float = heights[idx]
+			var ttype: String = tile_types[idx]
+			st.set_color(AomTerrain.vertex_weights(ttype, h, water_level if has_water else -99.0) if use_aom_tex else _tile_color(ttype))
+			st.set_uv(Vector2(float(gx) / float(GRID_RES), float(gz) / float(GRID_RES)) * 18.0)
+			st.add_vertex(Vector3(wx, h, wz))
+	for gz in range(GRID_RES):
+		for gx in range(GRID_RES):
+			var i0: int = gz * row + gx
+			var i1: int = i0 + 1
+			var i2: int = (gz + 1) * row + gx
+			var i3: int = i2 + 1
+			st.add_index(i0); st.add_index(i1); st.add_index(i2)
+			st.add_index(i1); st.add_index(i3); st.add_index(i2)
+	st.generate_normals()
+
+	var ground := MeshInstance3D.new()
+	ground.name = "TerrainMesh"
+	ground.mesh = st.commit()
+	ground.material_override = AomTerrain.make_splat_material(eff_biome, map_seed) if use_aom_tex else null
+	terrain_root.add_child(ground)
+
+	var body := StaticBody3D.new()
+	body.name = "TerrainStaticBody"
+	body.collision_layer = 1
+	body.collision_mask = 0
+	var col := CollisionShape3D.new()
+	var hs := HeightMapShape3D.new()
+	hs.map_width = row
+	hs.map_depth = row
+	hs.map_data = heights
+	col.shape = hs
+	col.scale = Vector3(step, 1.0, step)
+	body.add_child(col)
+	terrain_root.add_child(body)
+
+	if has_water:
+		var water := MeshInstance3D.new()
+		water.name = "WaterPlane"
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(arena_size * 1.2, arena_size * 1.2)
+		water.mesh = plane
+		water.position = Vector3(0.0, water_level, 0.0)
+		water.material_override = BiomeMapGenerator._make_water_material({"water_color": Color(0.12, 0.35, 0.55)}, map_seed, sea_type)
+		terrain_root.add_child(water)
+
+	var p1_y: float = _height_at(heights, row, half, step, p1)
+	var p2_y: float = _height_at(heights, row, half, step, p2)
+	var resources: Array[Dictionary] = []
+	var ctx := {"heights": heights, "types": tile_types, "row": row, "half": half, "step": step, "arena_size": arena_size, "p1": p1, "p2": p2, "k": 1.0, "placed": [], "edge": 10.0}
+	for base_p in [p1, p2]:
+		_place_group(rng, ctx, resources, base_p, 14.0, 22.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+		_place_group(rng, ctx, resources, base_p, 12.0, 20.0, "food", "food", "berry_bush", 4, 2.5, 150.0, {"avoid_water": has_water})
+		_place_group(rng, ctx, resources, base_p, 18.0, 28.0, "wood", "wood", "pine" if eff_biome == "nordic_tundra" else "oak", 10, 4.5, 150.0, {"avoid_water": has_water})
+
+	var lighting_set: String = "erebus" if eff_biome == "erebus_volcanic" else ("norse" if eff_biome == "nordic_tundra" else ("egypt" if eff_biome == "nile_desert" else "default"))
+	var result := {
+		"player_base": Vector3(p1.x, p1_y, p1.y),
+		"enemy_base": Vector3(p2.x, p2_y, p2.y),
+		"resources": resources,
+		"biome_id": eff_biome,
+		"map_id": map_id,
+		"arena_size": arena_size,
+		"lighting_set": lighting_set,
+		"nomad_start": map_id == "nomad",
+	}
+	if map_id == "king_of_the_hill":
+		result["plenty_vault_pos"] = Vector3(0.0, _height_at(heights, row, half, step, Vector2.ZERO), 0.0)
+	return result
