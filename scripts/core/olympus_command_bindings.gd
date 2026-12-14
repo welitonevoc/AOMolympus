@@ -83,7 +83,7 @@ func find_idle_villager() -> Node:
 	var idle_villagers: Array[Node] = []
 	for node in get_tree().get_nodes_in_group("faction_player"):
 		if is_instance_valid(node) and node is UnitActor and not node.is_dead() and node.unit_kind == "villager":
-			if node.is_idle():
+			if node.state == UnitActor.State.IDLE:
 				idle_villagers.append(node)
 
 	if idle_villagers.is_empty():
