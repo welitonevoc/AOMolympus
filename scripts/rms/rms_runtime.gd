@@ -479,3 +479,21 @@ func PlayerIDNameString(pid: int) -> String: return "Player %d" % pid
 
 func _frac_to_world(fx: float, fz: float) -> Vector2:
 	return Vector2((fx - 0.5) * map_size_x, (fz - 0.5) * map_size_z)
+
+
+# --- APIs rm* complementares para 100% de cobertura dos 48 scripts .xs oficiais ---
+func rmAddAreaCliffEdgeAvoidClass(_aid: Variant, _cid: Variant, _dist: Variant = 0.0) -> void:
+	pass
+
+
+func rmAddAreaInfluencePoint(_aid: Variant, _x: Variant, _z: Variant) -> void:
+	pass
+
+
+func rmGetPlayerName(player_id: Variant) -> String:
+	var pid: int = int(player_id) if player_id != null else 1
+	return "Jogador %d" % pid
+
+
+func rmSetVCFile(_filename: Variant) -> void:
+	pass
