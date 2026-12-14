@@ -17,6 +17,7 @@ var _fog: FogOfWarSystem
 var _is_dragging: bool = false
 var _redraw_accum: float = 0.0
 var _tactical_map_tex: Texture2D = null
+var _attack_pings: Array[Dictionary] = []
 
 
 func bind(p_world: BattleWorld, p_camera: TouchRTSCamera, p_fog: FogOfWarSystem = null) -> void:
@@ -35,9 +36,19 @@ func _ready() -> void:
 	_load_tactical_map_texture()
 	GameState.match_started_signal.connect(func(_p: String, _e: String) -> void:
 		arena_size = GameState.get_active_arena_size()
+		_attack_pings.clear()
 		_load_tactical_map_texture()
 		queue_redraw()
 	)
+	if GameState.has_signal("player_under_attack"):
+		GameState.player_under_attack.connect(_on_player_under_attack)
+
+
+func _on_player_under_attack(world_pos: Vector3, _victim_name: String) -> void:
+	_attack_pings.append({"pos": world_pos, "age": 0.0, "duration": 5.0})
+	if _attack_pings.size() > 6:
+		_attack_pings.pop_front()
+	queue_redraw()
 
 
 func _load_tactical_map_texture() -> void:
@@ -63,8 +74,16 @@ func _load_tactical_map_texture() -> void:
 func _process(delta: float) -> void:
 	if not GameState.match_started:
 		return
+	var has_pings: bool = not _attack_pings.is_empty()
+	if has_pings:
+		var i: int = _attack_pings.size() - 1
+		while i >= 0:
+			_attack_pings[i]["age"] = float(_attack_pings[i]["age"]) + delta
+			if float(_attack_pings[i]["age"]) >= float(_attack_pings[i]["duration"]):
+				_attack_pings.remove_at(i)
+			i -= 1
 	_redraw_accum += delta
-	if _redraw_accum >= REDRAW_INTERVAL:
+	if has_pings or _redraw_accum >= REDRAW_INTERVAL:
 		_redraw_accum = 0.0
 		queue_redraw()
 
@@ -244,6 +263,20 @@ func _draw() -> void:
 		var frustum_poly := PackedVector2Array([p0, p1, p2, p3])
 		draw_colored_polygon(frustum_poly, Color(1.0, 1.0, 1.0, 0.16))
 		draw_polyline(PackedVector2Array([p0, p1, p2, p3, p0]), Color(1.0, 1.0, 1.0, 0.95), 1.6)
+
+	# 8.5. Pings de Ataque no Minimapa (Estilo AoM original: aneis vermelhos pulsantes)
+	for ping in _attack_pings:
+		var p_pos: Vector2 = _world_to_minimap(ping["pos"] as Vector3)
+		var age: float = float(ping["age"])
+		var dur: float = maxf(0.1, float(ping["duration"]))
+		var fade: float = clampf(1.0 - (age / dur), 0.0, 1.0)
+		var pulse_t: float = fmod(age * 1.4, 1.0)
+		var r1: float = lerpf(4.0, 22.0, pulse_t)
+		var r2: float = lerpf(4.0, 22.0, fmod(pulse_t + 0.5, 1.0))
+		draw_arc(p_pos, r1, 0.0, TAU, 24, Color(1.0, 0.12, 0.12, fade * (1.0 - pulse_t)), 2.4)
+		draw_arc(p_pos, r2, 0.0, TAU, 24, Color(1.0, 0.65, 0.15, fade * (1.0 - fmod(pulse_t + 0.5, 1.0))), 1.6)
+		draw_circle(p_pos, 3.8, Color(1.0, 0.15, 0.15, fade))
+		draw_circle(p_pos, 1.8, Color(1.0, 0.92, 0.6, fade))
 
 	# 9. Moldura Dourada Imperial do Losango (Dupla borda biselada e rebites nos 4 cantos)
 	var outer_poly := PackedVector2Array([top_pt, right_pt, bot_pt, left_pt, top_pt])
