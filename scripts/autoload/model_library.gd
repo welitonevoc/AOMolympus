@@ -369,14 +369,6 @@ static func create_building_visual(
 	var age_model_tier: int = clampi(tier, 1, 4)
 
 	var civ_key: String = pantheon_id if AOM_BUILDING_BUNDLES.has(pantheon_id) else "greek"
-
-	# Piloto procedural (arquitetura espelhada para C++ GDExtension): Casa de Populacao Grega (Zeus)
-	if civ_key == "greek" and building_kind == "house":
-		var proc_house: Node3D = OlympusBuildingBuilder.build_greek_zeus_house(age_model_tier, _faction)
-		if proc_house != null:
-			_log_model_diag("BUILDING:procedural_house", "OlympusBuildingBuilder.build_greek_zeus_house", proc_house)
-			return proc_house
-
 	var civ_map: Dictionary = AOM_BUILDING_BUNDLES.get(civ_key, {})
 	var bundle_refs: Array = []
 	if civ_map.has(building_kind):
