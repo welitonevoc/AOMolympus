@@ -114,6 +114,7 @@ const AOM_BUILDING_BUNDLES: Dictionary = {
 		"house": ["greek/house", "egyptian/house"],
 		"storehouse": ["greek/storehouse"],
 		"granary": ["greek/granary", "greek/storehouse"],
+		"farm": ["greek/farm", "greek/granary"],
 		"market": ["greek/market", "egyptian/market"],
 		"armory": ["greek/armory", "egyptian/armory"],
 		"dock": ["greek/dock", "egyptian/dock"],

@@ -82,6 +82,13 @@ GREEK_TARGETS = {
             2: "building g fortifiedwall short.brg",
         },
     },
+    "farm": {
+        "base": "world a farm cabage.brg",
+        "ages": {
+            1: "world a farm cabage.brg",
+            2: "world a farm potato.brg",
+        },
+    },
 }
 
 
