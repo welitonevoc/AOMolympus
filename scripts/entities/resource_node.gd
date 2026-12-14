@@ -59,6 +59,8 @@ func _ready() -> void:
 
 	_visual_root = ModelLibrary.create_resource_visual(resource_kind, variant)
 	add_child(_visual_root)
+	if resource_kind == "wood":
+		_apply_mobile_tree_lod(_visual_root)
 	_base_visual_y = _visual_root.position.y
 	if is_animal:
 		_anim_player = _find_anim_player(_visual_root)
@@ -354,3 +356,13 @@ func _create_ring(radius: float, col: Color) -> MeshInstance3D:
 	inst.material_override = mat
 	inst.position = Vector3(0.0, 0.08, 0.0)
 	return inst
+
+
+func _apply_mobile_tree_lod(node: Node) -> void:
+	if node is MeshInstance3D:
+		var mi := node as MeshInstance3D
+		mi.visibility_range_end = 135.0
+		mi.visibility_range_end_margin = 12.0
+		mi.visibility_range_fade_mode = GeometryInstance3D.VISIBILITY_RANGE_FADE_SELF
+	for child in node.get_children():
+		_apply_mobile_tree_lod(child)
