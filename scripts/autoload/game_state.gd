@@ -40,7 +40,7 @@ var victory_condition: String = "conquest"
 var starting_resources_mode: String = "standard"
 var active_biome: String = "mediterranean"
 var active_map_size: String = "standard"
-var active_random_map_preset: String = "cidadela_do_olimpo"
+var active_random_map_preset: String = "mediterranean"
 var ai_difficulty: String = "normal"
 var active_campaign_id: String = ""
 var map_seed: int = 104729
@@ -242,6 +242,9 @@ func enter_power_target_mode(power_id: String) -> void:
 	cancel_build_mode()
 	pending_power_id = power_id
 	power_target_mode_changed.emit(pending_power_id)
+	var cur_tex: Texture2D = DivinePowerCatalog.get_power_icon("storm_bolt")
+	if cur_tex != null:
+		Input.set_custom_mouse_cursor(cur_tex)
 	var spec: Dictionary = DivinePowerCatalog.get_power(power_id)
 	notify("Toque no campo para conjurar %s (%d Favor)" % [spec["name"], int(spec["favor_cost"])], false)
 
@@ -250,6 +253,7 @@ func cancel_power_target_mode() -> void:
 	if pending_power_id.is_empty():
 		return
 	pending_power_id = ""
+	Input.set_custom_mouse_cursor(null)
 	power_target_mode_changed.emit("")
 
 
@@ -593,9 +597,10 @@ func enter_build_mode(building_kind: String) -> void:
 	pending_build_kind = building_kind
 	build_mode_changed.emit(pending_build_kind)
 	if not building_kind.is_empty():
+		var b_cost: Dictionary = PantheonCatalog.get_building_cost(active_pantheon, building_kind)
 		notify("Toque no terreno para construir %s (%s)" % [
 			spec["name"],
-			PantheonCatalog.format_cost(spec["cost"]),
+			PantheonCatalog.format_cost(b_cost),
 		], false)
 
 

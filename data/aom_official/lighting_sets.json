@@ -1,0 +1,288 @@
+{
+  "alfheim": {
+    "ambientcolor": [
+      57.0,
+      40.0,
+      86.0
+    ],
+    "file": "alfheim.lgt",
+    "name": "Alfheim",
+    "suncolor": [
+      255.0,
+      220.0,
+      90.0
+    ],
+    "suninclination": 53.0,
+    "sunrotation": 344.0,
+    "sunspecular": [
+      74.0,
+      65.0,
+      114.0
+    ],
+    "terrainambientcolor": [
+      192.0,
+      255.0,
+      255.0
+    ]
+  },
+  "anatolia": {
+    "ambientcolor": [
+      140.0,
+      39.0,
+      90.0
+    ],
+    "file": "anatolia.lgt",
+    "name": "Anatolia",
+    "suncolor": [
+      238.0,
+      230.0,
+      51.0
+    ],
+    "suninclination": 53.0,
+    "sunrotation": 344.0,
+    "sunspecular": [
+      255.0,
+      107.0,
+      20.0
+    ],
+    "terrainambientcolor": [
+      192.0,
+      255.0,
+      255.0
+    ]
+  },
+  "dawn": {
+    "ambientcolor": [
+      88.0,
+      117.0,
+      133.0
+    ],
+    "file": "dawn.lgt",
+    "name": "Dawn",
+    "suncolor": [
+      255.0,
+      204.0,
+      0.0
+    ],
+    "suninclination": -70.0,
+    "sunrotation": -6.0,
+    "sunspecular": [
+      74.0,
+      65.0,
+      114.0
+    ],
+    "terrainambientcolor": [
+      195.0,
+      232.0,
+      184.0
+    ]
+  },
+  "default": {
+    "ambientcolor": [
+      115.0,
+      115.0,
+      115.0
+    ],
+    "file": "default.lgt",
+    "name": "Default",
+    "suncolor": [
+      255.0,
+      255.0,
+      255.0
+    ],
+    "suninclination": 38.0,
+    "sunrotation": 243.0,
+    "sunspecular": [
+      10.0,
+      40.0,
+      50.0
+    ],
+    "terrainambientcolor": [
+      180.0,
+      180.0,
+      180.0
+    ]
+  },
+  "dusk": {
+    "ambientcolor": [
+      57.0,
+      19.0,
+      86.0
+    ],
+    "file": "dusk.lgt",
+    "name": "Dusk",
+    "suncolor": [
+      255.0,
+      172.0,
+      68.0
+    ],
+    "suninclination": 53.0,
+    "sunrotation": 344.0,
+    "sunspecular": [
+      74.0,
+      65.0,
+      114.0
+    ],
+    "terrainambientcolor": [
+      192.0,
+      255.0,
+      255.0
+    ]
+  },
+  "eclipse": {
+    "ambientcolor": [
+      136.0,
+      134.0,
+      230.0
+    ],
+    "file": "eclipse.lgt",
+    "name": "Eclipse",
+    "suncolor": [
+      183.0,
+      183.0,
+      255.0
+    ],
+    "suninclination": 69.0,
+    "sunrotation": 37.0,
+    "sunspecular": [
+      54.0,
+      45.0,
+      94.0
+    ],
+    "terrainambientcolor": [
+      35.0,
+      167.0,
+      208.0
+    ]
+  },
+  "erebus": {
+    "ambientcolor": [
+      149.0,
+      147.0,
+      107.0
+    ],
+    "file": "erebus.lgt",
+    "name": "Erebus",
+    "suncolor": [
+      255.0,
+      255.0,
+      143.0
+    ],
+    "suninclination": 34.0,
+    "sunrotation": 224.0,
+    "sunspecular": [
+      54.0,
+      45.0,
+      94.0
+    ],
+    "terrainambientcolor": [
+      174.0,
+      156.0,
+      194.0
+    ]
+  },
+  "fimbulwinter": {
+    "ambientcolor": [
+      20.0,
+      80.0,
+      190.0
+    ],
+    "file": "fimbulwinter.lgt",
+    "name": "Fimbulwinter",
+    "suncolor": [
+      230.0,
+      230.0,
+      255.0
+    ],
+    "suninclination": 40.0,
+    "sunrotation": 275.0,
+    "sunspecular": [
+      0.0,
+      100.0,
+      6.0
+    ],
+    "terrainambientcolor": [
+      33.0,
+      167.0,
+      208.0
+    ]
+  },
+  "ghost lake": {
+    "ambientcolor": [
+      102.0,
+      104.0,
+      157.0
+    ],
+    "file": "ghost lake.lgt",
+    "name": "Ghost Lake",
+    "suncolor": [
+      200.0,
+      200.0,
+      255.0
+    ],
+    "suninclination": 50.0,
+    "sunrotation": 59.0,
+    "sunspecular": [
+      74.0,
+      65.0,
+      114.0
+    ],
+    "terrainambientcolor": [
+      100.0,
+      148.0,
+      208.0
+    ]
+  },
+  "night": {
+    "ambientcolor": [
+      0.0,
+      104.0,
+      157.0
+    ],
+    "file": "night.lgt",
+    "name": "Night",
+    "suncolor": [
+      51.0,
+      159.0,
+      255.0
+    ],
+    "suninclination": 69.0,
+    "sunrotation": 59.0,
+    "sunspecular": [
+      74.0,
+      65.0,
+      114.0
+    ],
+    "terrainambientcolor": [
+      75.0,
+      148.0,
+      208.0
+    ]
+  },
+  "olympus": {
+    "ambientcolor": [
+      125.0,
+      149.0,
+      140.0
+    ],
+    "file": "olympus.lgt",
+    "name": "Olympus",
+    "suncolor": [
+      255.0,
+      214.0,
+      62.0
+    ],
+    "suninclination": 53.0,
+    "sunrotation": 180.0,
+    "sunspecular": [
+      255.0,
+      107.0,
+      20.0
+    ],
+    "terrainambientcolor": [
+      196.0,
+      203.0,
+      255.0
+    ]
+  }
+}

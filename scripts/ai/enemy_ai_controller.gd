@@ -28,6 +28,9 @@ var _power_timer: float = 4.0
 var _ai_resources: Dictionary = {"food": 320.0, "wood": 260.0, "gold": 220.0, "favor": 25.0}
 var _built_kinds: Dictionary = {}
 var _main_base_node: Node3D = null
+var _enemy_dock_pos: Vector3 = Vector3.ZERO
+var _transport_drop_pos: Vector3 = Vector3.ZERO
+var _transport_active: UnitActor = null
 var _rng := RandomNumberGenerator.new()
 
 
@@ -54,16 +57,25 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 	_military_mgr.init_military_manager(_profile, GameState.enemy_pantheon, base_pos, GameState.map_seed + 999)
 
 	var pantheon_spec: Dictionary = PantheonCatalog.get_pantheon(GameState.enemy_pantheon)
-	var start_bonus: Dictionary = pantheon_spec.get("starting_bonus", {})
-
-	var base_res: Dictionary = AomOfficialTables.STARTING_RESOURCES_1V1
+	var base_res: Dictionary = AomOfficialTables.get_starting_resources(GameState.enemy_pantheon)
 	_ai_resources = {
-		"food": float(base_res.get("food", 300.0)) + float(start_bonus.get("food", 0.0)),
-		"wood": float(base_res.get("wood", 200.0)) + float(start_bonus.get("wood", 0.0)),
-		"gold": float(base_res.get("gold", 100.0)) + float(start_bonus.get("gold", 0.0)),
-		"favor": float(base_res.get("favor", 0.0)) + float(start_bonus.get("favor", 0.0))
+		"food": float(base_res.get("food", 250.0)),
+		"wood": float(base_res.get("wood", 155.0)),
+		"gold": float(base_res.get("gold", 100.0)),
+		"favor": float(base_res.get("favor", 0.0))
 	}
-	_built_kinds = {"town_center": true, "barracks": true, "tower": true}
+	var rules: Dictionary = RmsBridge.get_active_map_rules()
+	if bool(rules.get("is_nomad", false)):
+		_ai_resources["food"] = float(_ai_resources["food"]) + 50.0
+		if GameState.enemy_pantheon == "egyptian":
+			_ai_resources["gold"] = float(_ai_resources["gold"]) + 400.0
+		else:
+			_ai_resources["wood"] = float(_ai_resources["wood"]) + (350.0 if GameState.enemy_pantheon in ["norse", "atlantean"] else 300.0)
+			_ai_resources["gold"] = float(_ai_resources["gold"]) + 300.0
+	_built_kinds = {}
+	_enemy_dock_pos = Vector3.ZERO
+	_transport_drop_pos = Vector3.ZERO
+	_transport_active = null
 
 	var diff: Dictionary = PantheonCatalog.get_ai_difficulty(GameState.ai_difficulty)
 	var wave_mult: float = float(_profile.get("wave_interval_mult", 1.0))
@@ -147,13 +159,19 @@ func _update_ai_state(tc_pos: Vector3) -> void:
 
 
 func _run_strategic_tick(diff: Dictionary) -> void:
+	var rules: Dictionary = RmsBridge.get_active_map_rules()
 	var tc: Node3D = _resolve_main_base()
 	if tc == null:
+		# Modo Nômade: IA corre para erguer o 1º Centro da Cidade no Assentamento Neutro mais próximo
+		if bool(rules.get("is_nomad", false)):
+			_try_build_nomad_tc()
 		return
 
 	_sync_built_kinds_from_scene()
 	var tc_pos: Vector3 = tc.global_position
 	_update_ai_state(tc_pos)
+	_process_active_naval_transport()
+	_try_collect_relics()
 
 	var max_age: int = int(diff["max_age"])
 	var army: Array = _get_enemy_military()
@@ -195,6 +213,13 @@ func _run_strategic_tick(diff: Dictionary) -> void:
 	if _try_expand_base(tc_pos):
 		return
 
+	# 4a. Economia naval, docas, barcos de pesca, navios de guerra e expansão de Assentamentos Neutros
+	if _try_manage_naval_and_water(tc_pos, rules):
+		return
+	if not bool(rules.get("is_sudden_death", false)) and GameState.enemy_age >= 2:
+		if _try_claim_neutral_settlement(tc_pos):
+			return
+
 	# 4b. Promoção de unidades Atlantes a Herói (AoModAI 1.6.0.4)
 	if GameState.enemy_pantheon == "atlantean" and GameState.enemy_age >= 2:
 		if _try_promote_atlantean_hero(army):
@@ -227,14 +252,14 @@ func _try_expand_base(tc_pos: Vector3) -> bool:
 		if GameState.enemy_age < int(item["min_age"]):
 			continue
 
-		var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
-		var cost: Dictionary = spec.get("cost", {})
+		var cost: Dictionary = PantheonCatalog.get_building_cost(GameState.enemy_pantheon, kind)
 		if _can_ai_afford(cost):
+			var pos: Vector3 = _find_valid_build_pos(tc_pos, item["offset"] as Vector3)
+			if pos == Vector3.INF:
+				continue
 			_spend_ai_resources(cost)
 			_built_kinds[kind] = true
 			if world.has_method("spawn_building"):
-				var jitter := Vector3(_rng.randf_range(-1.2, 1.2), 0.0, _rng.randf_range(-1.2, 1.2))
-				var pos: Vector3 = tc_pos + (item["offset"] as Vector3) + jitter
 				world.spawn_building(kind, pos, true, "enemy", GameState.enemy_pantheon, GameState.enemy_age)
 				print("[EnemyAI] Construiu/Reconstruiu %s." % kind)
 			return true
@@ -359,6 +384,13 @@ func _launch_attack_wave(diff: Dictionary) -> void:
 		return
 
 	var wave_units: Array = _military_mgr.get_attack_wave_units(army)
+	var rules: Dictionary = RmsBridge.get_active_map_rules()
+	if bool(rules.get("is_island_map", false)):
+		if _launch_naval_transport_assault(wave_units, target):
+			_military_mgr.register_wave_launched()
+			var ep_isl: Dictionary = PantheonCatalog.get_pantheon(GameState.enemy_pantheon)
+			GameState.notify("Desembarque anfíbio de %s detectado!" % ep_isl.get("name", "Inimigo"), true)
+			return
 	var sent: int = _military_mgr.command_wave_march(wave_units, target)
 
 	if sent >= 3:
@@ -445,9 +477,289 @@ func _get_enemy_military() -> Array:
 	var out: Array = []
 	for node in get_tree().get_nodes_in_group("faction_enemy"):
 		if is_instance_valid(node) and not bool(node.call("is_dead") if node.has_method("is_dead") else false):
-			if node is UnitActor and node.unit_kind != "villager":
-				out.append(node)
+			if node is UnitActor:
+				var ua := node as UnitActor
+				if not (ua.unit_kind in ["villager", "ox_cart", "fishing_ship", "transport_ship", "trireme"]):
+					out.append(ua)
 	return out
+
+
+func _find_valid_build_pos(tc_pos: Vector3, offset: Vector3) -> Vector3:
+	for attempt in range(8):
+		var ang: float = float(attempt) * (TAU / 8.0)
+		var jitter: Vector3 = Vector3(_rng.randf_range(-1.2, 1.2), 0.0, _rng.randf_range(-1.2, 1.2)) if attempt == 0 else Vector3(cos(ang) * (8.0 + float(attempt) * 2.0), 0.0, sin(ang) * (8.0 + float(attempt) * 2.0))
+		var cand: Vector3 = (tc_pos + offset + jitter) if attempt == 0 else (tc_pos + jitter)
+		if RmsBridge.is_buildable_at(cand.x, cand.z):
+			return cand
+	return Vector3.INF
+
+
+func _try_build_nomad_tc() -> void:
+	var ref_pos: Vector3 = Vector3.ZERO
+	var vils: Array[UnitActor] = []
+	for n in get_tree().get_nodes_in_group("faction_enemy"):
+		if is_instance_valid(n) and n is UnitActor and not (n as UnitActor).is_dead():
+			vils.append(n as UnitActor)
+	if not vils.is_empty():
+		ref_pos = vils[0].global_position
+	var best_s: Node3D = null
+	var best_d: float = 1e9
+	for s in get_tree().get_nodes_in_group("neutral_settlements"):
+		if is_instance_valid(s) and s is Node3D:
+			var d: float = (s as Node3D).global_position.distance_to(ref_pos)
+			if d < best_d:
+				best_d = d
+				best_s = s as Node3D
+	if best_s == null:
+		return
+	var tc_cost: Dictionary = PantheonCatalog.get_building_cost(GameState.enemy_pantheon, "town_center")
+	if not _can_ai_afford(tc_cost):
+		return
+	_spend_ai_resources(tc_cost)
+	var spos: Vector3 = best_s.global_position
+	best_s.queue_free()
+	if world.has_method("spawn_building"):
+		var b: Node = world.spawn_building("town_center", spos, false, "enemy", GameState.enemy_pantheon, 1)
+		if b is BuildingActor:
+			_main_base_node = b as Node3D
+			_military_mgr.update_gather_point(spos)
+			for v in vils:
+				if v.unit_kind == "villager":
+					v.command_build(b as BuildingActor)
+			print("[EnemyAI] Nômade: iniciou Centro Urbano no Assentamento em %s." % str(spos))
+
+
+func _try_claim_neutral_settlement(tc_pos: Vector3) -> bool:
+	var enemy_tcs: int = _get_enemy_base_positions().size()
+	if enemy_tcs >= 3:
+		return false
+	var tc_cost: Dictionary = PantheonCatalog.get_building_cost(GameState.enemy_pantheon, "town_center")
+	if not _can_ai_afford(tc_cost):
+		return false
+	var best_s: Node3D = null
+	var best_d: float = 1e9
+	for s in get_tree().get_nodes_in_group("neutral_settlements"):
+		if is_instance_valid(s) and s is Node3D:
+			var d: float = (s as Node3D).global_position.distance_to(tc_pos)
+			if d < best_d and d < 120.0:
+				best_d = d
+				best_s = s as Node3D
+	if best_s == null:
+		return false
+	_spend_ai_resources(tc_cost)
+	var spos: Vector3 = best_s.global_position
+	best_s.queue_free()
+	if world.has_method("spawn_building"):
+		world.spawn_building("town_center", spos, true, "enemy", GameState.enemy_pantheon, GameState.enemy_age)
+		print("[EnemyAI] Expandiu para Assentamento Neutro em %s." % str(spos))
+		return true
+	return false
+
+
+func _try_collect_relics() -> void:
+	if not _built_kinds.has("temple"):
+		return
+	var altars: Array = get_tree().get_nodes_in_group("relic_altars")
+	if altars.is_empty():
+		return
+	for n in get_tree().get_nodes_in_group("faction_enemy"):
+		if not is_instance_valid(n) or not (n is UnitActor):
+			continue
+		var ua := n as UnitActor
+		if ua.is_dead() or not ua.is_hero_unit() or ua.carrying_relic_id != "" or ua.target_relic_node != null:
+			continue
+		var best_a: Node3D = null
+		var best_d: float = 1e9
+		for a in altars:
+			if is_instance_valid(a) and a is Node3D:
+				var d: float = (a as Node3D).global_position.distance_to(ua.global_position)
+				if d < best_d:
+					best_d = d
+					best_a = a as Node3D
+		if best_a != null:
+			ua.command_pickup_relic(best_a)
+			return
+
+
+func _find_coastal_spot_near(origin: Vector3, max_radius: float = 80.0) -> Vector3:
+	for r_i in range(12, int(max_radius), 6):
+		var r: float = float(r_i)
+		for a_i in range(16):
+			var ang: float = float(a_i) * (TAU / 16.0)
+			var p := origin + Vector3(cos(ang) * r, 0.0, sin(ang) * r)
+			if RmsBridge.is_coastal_buildable(p.x, p.z):
+				return p
+	return Vector3.INF
+
+
+func _find_water_spot_near(origin: Vector3, max_radius: float = 28.0) -> Vector3:
+	for r_i in range(4, int(max_radius), 3):
+		var r: float = float(r_i)
+		for a_i in range(12):
+			var ang: float = float(a_i) * (TAU / 12.0)
+			var p := origin + Vector3(cos(ang) * r, 0.0, sin(ang) * r)
+			if RmsBridge.is_water_at(p.x, p.z):
+				return Vector3(p.x, AomOfficialTables.get_active_sea_level(), p.z)
+	return Vector3.INF
+
+
+func _try_manage_naval_and_water(tc_pos: Vector3, rules: Dictionary) -> bool:
+	var has_water: bool = bool(rules.get("has_water", false))
+	var is_island: bool = bool(rules.get("is_island_map", false))
+	if not has_water and not is_island:
+		return false
+
+	# 1. Constrói Doca na costa mais próxima
+	if not _built_kinds.has("dock"):
+		var dock_cost: Dictionary = PantheonCatalog.get_building_cost(GameState.enemy_pantheon, "dock")
+		if _can_ai_afford(dock_cost):
+			var coast: Vector3 = _find_coastal_spot_near(tc_pos, 85.0)
+			if coast != Vector3.INF and world.has_method("spawn_building"):
+				_spend_ai_resources(dock_cost)
+				_built_kinds["dock"] = true
+				_enemy_dock_pos = coast
+				world.spawn_building("dock", coast, true, "enemy", GameState.enemy_pantheon, GameState.enemy_age)
+				print("[EnemyAI] Construiu Doca costeira em %s." % str(coast))
+				return true
+		return false
+
+	if _enemy_dock_pos == Vector3.ZERO:
+		for n in get_tree().get_nodes_in_group("faction_enemy"):
+			if is_instance_valid(n) and n is BuildingActor and (n as BuildingActor).building_kind == "dock":
+				_enemy_dock_pos = (n as Node3D).global_position
+				break
+	if _enemy_dock_pos == Vector3.ZERO:
+		return false
+
+	var fish_ships: Array[UnitActor] = []
+	var war_ships: Array[UnitActor] = []
+	var trans_ships: Array[UnitActor] = []
+	for n in get_tree().get_nodes_in_group("faction_enemy"):
+		if is_instance_valid(n) and n is UnitActor and not (n as UnitActor).is_dead():
+			var ua := n as UnitActor
+			if ua.unit_kind == "fishing_ship":
+				fish_ships.append(ua)
+			elif ua.unit_kind == "trireme":
+				war_ships.append(ua)
+			elif ua.unit_kind == "transport_ship":
+				trans_ships.append(ua)
+
+	_economy_mgr.set_fishing_ship_count(fish_ships.size())
+
+	# 2. Envia barcos de pesca ociosos para cardumes/baleias
+	for fs in fish_ships:
+		if fs.state == UnitActor.State.IDLE:
+			var best_fish: ResourceNode = null
+			var best_fd: float = 1e9
+			for r in get_tree().get_nodes_in_group("resources"):
+				if r is ResourceNode and not (r as ResourceNode).is_depleted() and (r as ResourceNode).variant in ["fish", "whale"]:
+					var d: float = (r as ResourceNode).global_position.distance_to(fs.global_position)
+					if d < best_fd:
+						best_fd = d
+						best_fish = r as ResourceNode
+			if best_fish != null:
+				fs.command_gather(best_fish)
+
+	# 3. Treina barcos de pesca (até 4)
+	var water_spawn: Vector3 = _find_water_spot_near(_enemy_dock_pos, 24.0)
+	if water_spawn == Vector3.INF:
+		return false
+	if fish_ships.size() < 4:
+		var fs_cost: Dictionary = PantheonCatalog.get_unit_spec(GameState.enemy_pantheon, "fishing_ship").get("cost", {})
+		if _can_ai_afford(fs_cost) and world.has_method("spawn_unit"):
+			_spend_ai_resources(fs_cost)
+			world.spawn_unit("fishing_ship", water_spawn, "enemy", GameState.enemy_pantheon)
+			return true
+
+	# 4. Em mapas de ilhas, garante ao menos 1 Navio de Transporte
+	if is_island and trans_ships.is_empty():
+		var ts_cost: Dictionary = PantheonCatalog.get_unit_spec(GameState.enemy_pantheon, "transport_ship").get("cost", {})
+		if _can_ai_afford(ts_cost) and world.has_method("spawn_unit"):
+			_spend_ai_resources(ts_cost)
+			world.spawn_unit("transport_ship", water_spawn, "enemy", GameState.enemy_pantheon)
+			return true
+
+	# 5. Treina navios de guerra (Trirreme / Drakkar / Kebent / Birreme) na Era 2+
+	if GameState.enemy_age >= 2 and war_ships.size() < 4:
+		var ws_cost: Dictionary = PantheonCatalog.get_unit_spec(GameState.enemy_pantheon, "trireme").get("cost", {})
+		if _can_ai_afford(ws_cost) and world.has_method("spawn_unit"):
+			_spend_ai_resources(ws_cost)
+			var ws: Node = world.spawn_unit("trireme", water_spawn, "enemy", GameState.enemy_pantheon)
+			if ws is UnitActor:
+				_command_warship_patrol(ws as UnitActor)
+			return true
+
+	return false
+
+
+func _command_warship_patrol(ship: UnitActor) -> void:
+	for n in get_tree().get_nodes_in_group("faction_player"):
+		if is_instance_valid(n) and n is UnitActor and (n as UnitActor).is_naval_unit() and not (n as UnitActor).is_dead():
+			ship.command_attack(n as Node3D)
+			return
+		if is_instance_valid(n) and n is BuildingActor and (n as BuildingActor).building_kind == "dock" and not (n as BuildingActor).is_dead():
+			ship.command_attack(n as Node3D)
+			return
+
+
+func _launch_naval_transport_assault(wave_units: Array, target: Node3D) -> bool:
+	if wave_units.is_empty() or target == null or _enemy_dock_pos == Vector3.ZERO:
+		return false
+	var transport: UnitActor = null
+	for n in get_tree().get_nodes_in_group("faction_enemy"):
+		if is_instance_valid(n) and n is UnitActor and (n as UnitActor).unit_kind == "transport_ship" and not (n as UnitActor).is_dead():
+			transport = n as UnitActor
+			break
+	if transport == null:
+		return false
+	var drop_water: Vector3 = _find_water_spot_near(target.global_position, 55.0)
+	if drop_water == Vector3.INF:
+		return false
+	var boarded: int = 0
+	for u in wave_units:
+		if boarded >= 8:
+			break
+		if u is UnitActor and not (u as UnitActor).is_naval_unit():
+			(u as UnitActor).global_position = transport.global_position
+			if transport.board_unit(u as UnitActor):
+				boarded += 1
+	if boarded == 0:
+		return false
+	_transport_active = transport
+	_transport_drop_pos = target.global_position
+	transport.command_move(drop_water)
+	return true
+
+
+func _process_active_naval_transport() -> void:
+	if _transport_active == null or not is_instance_valid(_transport_active) or _transport_active.is_dead():
+		_transport_active = null
+		return
+	if _transport_active.garrisoned_units.is_empty():
+		_transport_active = null
+		return
+	if _transport_active.global_position.distance_to(_transport_drop_pos) <= 45.0 or _transport_active.state == UnitActor.State.IDLE:
+		var shore := _find_land_spot_near(_transport_active.global_position, 22.0)
+		if shore != Vector3.INF:
+			var unloaded_target: Node3D = _pick_player_target()
+			var units_copy: Array[UnitActor] = _transport_active.garrisoned_units.duplicate()
+			_transport_active.unload_all(shore)
+			if unloaded_target != null:
+				for u in units_copy:
+					if is_instance_valid(u) and not u.is_dead():
+						u.command_attack(unloaded_target)
+			_transport_active = null
+
+
+func _find_land_spot_near(origin: Vector3, max_radius: float = 24.0) -> Vector3:
+	for r_i in range(3, int(max_radius), 3):
+		var r: float = float(r_i)
+		for a_i in range(12):
+			var ang: float = float(a_i) * (TAU / 12.0)
+			var p := origin + Vector3(cos(ang) * r, 0.0, sin(ang) * r)
+			if RmsBridge.is_walkable_land(p.x, p.z):
+				return p
+	return Vector3.INF
 
 
 func _can_ai_afford(cost: Dictionary) -> bool:

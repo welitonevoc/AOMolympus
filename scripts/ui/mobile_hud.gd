@@ -1070,6 +1070,11 @@ func _resolve_god_power_icon(pid: String) -> Texture2D:
 		"quake": slug = "earthquake"
 		"plenty": slug = "prosperity"
 		"titangate": slug = "titangate"
+	var custom_tex: Texture2D = DivinePowerCatalog.get_power_icon(slug)
+	if custom_tex == null and slug != low:
+		custom_tex = DivinePowerCatalog.get_power_icon(low)
+	if custom_tex != null:
+		return custom_tex
 	var p1: String = "res://assets/ui/icons/gods/olympus_deity_god_power_%s_icon.png" % slug
 	if ResourceLoader.exists(p1):
 		return load(p1) as Texture2D
@@ -2903,9 +2908,10 @@ func _rebuild_command_grid() -> void:
 				var spec: Dictionary = PantheonCatalog.get_building_spec(b_kind)
 				var b_req_age: int = int(spec.get("min_age", 1))
 				var b_locked: bool = GameState.current_age < b_req_age
+				var b_cost: Dictionary = PantheonCatalog.get_building_cost(GameState.active_pantheon, b_kind)
 				var btn_txt: String = "%s\n[Era %d]" % [spec["name"], b_req_age] if b_locked else "%s\n(%s)" % [
 					spec["name"],
-					PantheonCatalog.format_cost(spec["cost"]),
+					PantheonCatalog.format_cost(b_cost),
 				]
 				var btn := _make_action_button(btn_txt, false, 174.0, 48.0)
 				if b_kind == "titan_gate":

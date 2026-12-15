@@ -22,6 +22,10 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 			"helle", "acheus", "libon", "philon", "zethos", "charon", "hero_physician"
 		],
 		"myth": ["minotaur", "colossus", "colossus_zeus", "centaur", "cyclops", "chimera", "hippocampus"],
+		"scout": ["scout", "flying_scout"],
+		"trireme": ["trireme", "ramming_ship_greek", "siege_ship_greek"],
+		"transport_ship": ["transport_ship_greek"],
+		"fishing_ship": ["egyptian/fishing_ship_egyptian", "atlantean/fishing_ship_atlantean"],
 		"god": ["avatar_zeus", "avatar_poseidon", "avatar_hades"],
 	},
 	"egyptian": {
@@ -30,19 +34,28 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 		"archer": ["chariot_archer", "slinger", "nubian_archer"],
 		"cavalry": ["camelry", "mercenary_cavalry", "dwarf_elephant"],
 		"hero": [
-			"hero_amanra_queen", "hero_osiris_falcon",
-			"pharaoh", "priest",
+			"pharaoh", "priest", "hero_amanra_queen", "hero_osiris_falcon",
 			"general_imothep", "ahhotep", "neheb", "amnu", "sethos", "tiye",
 			"djoser", "amnus_guard", "corrupted_son_of_osiris"
 		],
+		"priest": ["priest"],
+		"scout": ["priest", "greek/scout"],
+		"trireme": ["kebenit", "ramming_ship_egyptian", "siege_ship_egyptian"],
+		"transport_ship": ["transport_ship_egyptian"],
+		"fishing_ship": ["fishing_ship_egyptian"],
 		"myth": ["apep_colossal", "petsuchos", "avenger", "sphinx", "armored_elephant"],
 		"god": ["avatar_ra", "avatar_isis", "avatar_set"],
 	},
 	"norse": {
 		"villager": ["villager_norse", "dwarf"],
+		"ox_cart": ["ox_cart"],
+		"scout": ["ulfsark"],
 		"infantry": ["ulfsark", "huskarl", "akimbo_warrior"],
 		"archer": ["archer_bogsveigir", "throwing_axeman", "alfar"],
 		"cavalry": ["raiding_cavalry", "jarl"],
+		"trireme": ["longboat", "ramming_ship_norse", "siege_ship_norse"],
+		"transport_ship": ["transport_ship_norse"],
+		"fishing_ship": ["atlantean/fishing_ship_atlantean", "egyptian/fishing_ship_egyptian"],
 		"hero": [
 			"hero_valkyrie_em", "hero_brun",
 			"hero_norse",
@@ -57,10 +70,14 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 	},
 	"atlantean": {
 		"villager": ["villager_atlantean"],
+		"scout": ["oracle_scout", "oracle_hero"],
 		"infantry": ["murmillo", "fanatic"],
 		"archer": ["archer_atlantean"],
 		"cavalry": ["javelin_cavalry", "contarius"],
 		"siege": ["siege_onager"],
+		"trireme": ["bireme", "fire_ship_atlantean", "siege_ship_atlantean"],
+		"transport_ship": ["transport_ship_atlantean"],
+		"fishing_ship": ["fishing_ship_atlantean"],
 		"hero": [
 			"villager_atlantean_hero", "archer_atlantean_hero", "ajax_frost",
 			"tambal", "fendrel", "fendrel_call_army"
@@ -81,6 +98,10 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 	},
 	"aztec": {
 		"villager": ["villager_aztec", "villager_female_aztec"],
+		"scout": ["papalotl_runner"],
+		"fishing_ship": ["fishing_canoe"],
+		"trireme": ["hammer_canoe"],
+		"transport_ship": ["greek/transport_ship_greek"],
 		"infantry": ["cuextecatl", "papalotl_runner", "cuachicqueh", "otomitl", "skull_knight", "shadow_warrior"],
 		"archer": ["tequihuah", "feathered_warrior", "quicklime_slinger"],
 		"cavalry": ["papalotl_runner", "eagle_knight", "jaguar_knight"],
@@ -393,12 +414,30 @@ static func create_building_visual(
 		for path in candidates:
 			var loaded: Node3D = _try_instantiate_glb(path)
 			if loaded != null:
-				_force_opaque_materials(loaded)
-				_align_model_to_ground(loaded)
+				var is_farm: bool = building_kind == "farm"
+				_force_opaque_materials(loaded, is_farm, is_farm)
+				# Edifícios AoM (.grn -> .glb) já têm o piso no Y=0.0 com fundação/estacas abaixo de 0;
+				# não erguer pelo min_y negativo (evita Centro Urbano e Doca flutuando!).
+				loaded.position.y = 0.0
 				_log_model_diag("BUILDING:" + building_kind, path, loaded)
 				return loaded
 
 	push_error("ModelLibrary: modelo AoM nao encontrado para construcao '%s' (%s)." % [building_kind, pantheon_id])
+	return Node3D.new()
+
+
+static func create_farm_stage_visual(stage: int) -> Node3D:
+	## Estágios oficiais da Fazenda AoM (farm_anim.txt: ConstructionLogic 0 33 66 -> Cabbage01..04).
+	var bundle_dir: String = "res://models/civilizations/greek/cidade/farm"
+	var clamped: int = clampi(stage, 1, 4)
+	var glb_path: String = "%s/farm_stage%d.glb" % [bundle_dir, clamped] if clamped < 4 else "%s/farm_age1.glb" % bundle_dir
+	var loaded: Node3D = _try_instantiate_glb(glb_path)
+	if loaded == null:
+		loaded = _try_instantiate_glb("%s/farm_base.glb" % bundle_dir)
+	if loaded != null:
+		_force_opaque_materials(loaded, true, true)
+		loaded.position.y = 0.0
+		return loaded
 	return Node3D.new()
 
 
@@ -432,8 +471,9 @@ static func create_unit_visual(
 
 	for c_dir in civ_search:
 		for slug in slug_candidates:
-			var bundle_dir: String = "res://models/civilizations/%s/%s" % [c_dir, slug]
-			var assembled: Node3D = _instantiate_aom_bundle(bundle_dir, slug, "idle")
+			var bundle_dir: String = "res://models/civilizations/%s" % slug if "/" in slug else "res://models/civilizations/%s/%s" % [c_dir, slug]
+			var actual_slug: String = slug.get_slice("/", 1) if "/" in slug else slug
+			var assembled: Node3D = _instantiate_aom_bundle(bundle_dir, actual_slug, "idle")
 			if assembled != null:
 				# Modelos AoM usam morph targets (blend shapes) separados por GLB;
 				# consolidar em um unico AnimationPlayer descartaria os morph targets de walk/gather/attack/death.
@@ -494,15 +534,16 @@ static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_ac
 	_attach_aom_accessories(loaded, bundle_dir, manifest, slug, initial_action)
 	_log_model_diag("UNIT:" + slug + ":" + initial_action, glb_path, loaded)
 
-	# Inicia o AnimationPlayer do clipe automaticamente em loop
+	# Inicia o AnimationPlayer do clipe automaticamente em loop (autoplay garante reprodução no Godot 4.8 ao entrar na árvore!)
 	var anim_player: AnimationPlayer = _find_animation_player(loaded)
 	if anim_player != null:
 		var list: PackedStringArray = anim_player.get_animation_list()
 		if list.size() > 0:
 			var anim_res: Animation = anim_player.get_animation(list[0])
 			if anim_res != null:
-				anim_res.loop_mode = Animation.LOOP_LINEAR
-				anim_player.play(list[0])
+				anim_res.loop_mode = Animation.LOOP_NONE if initial_action == "death" else Animation.LOOP_LINEAR
+			anim_player.autoplay = list[0]
+			anim_player.play(list[0])
 
 	loaded.set_meta("aom_bundle_dir", bundle_dir)
 	loaded.set_meta("aom_slug", slug)
@@ -942,6 +983,15 @@ static func switch_aom_action(visual_holder: Node3D, action: String) -> bool:
 	visual_holder.remove_child(current)
 	current.queue_free()
 	visual_holder.add_child(next_visual)
+	# No Godot 4.8, garante play() depois de entrar na SceneTree para animações morph-target nunca travarem no frame 0
+	var ap: AnimationPlayer = _find_animation_player(next_visual)
+	if ap != null:
+		var alist: PackedStringArray = ap.get_animation_list()
+		if alist.size() > 0:
+			var ares: Animation = ap.get_animation(alist[0])
+			if ares != null:
+				ares.loop_mode = Animation.LOOP_NONE if action == "death" else Animation.LOOP_LINEAR
+			ap.play(alist[0])
 	return true
 
 
@@ -3504,12 +3554,12 @@ static func _log_model_diag(tag: String, path: String, root: Node3D) -> void:
 		fa.close()
 
 
-static func _force_opaque_materials(node: Node) -> void:
+static func _force_opaque_materials(node: Node, preserve_alpha_blend: bool = false, disable_shadow: bool = false) -> void:
 	if node is MeshInstance3D:
 		var mi: MeshInstance3D = node as MeshInstance3D
 		mi.visible = true
 		mi.layers = 1
-		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if disable_shadow else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
 		var mesh: Mesh = mi.mesh
 		if mesh != null:
 			for i in range(mesh.get_surface_count()):
@@ -3519,13 +3569,20 @@ static func _force_opaque_materials(node: Node) -> void:
 				var fresh_mat := StandardMaterial3D.new()
 				fresh_mat.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
 				fresh_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
-				fresh_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+				fresh_mat.cull_mode = BaseMaterial3D.CULL_BACK if preserve_alpha_blend else BaseMaterial3D.CULL_DISABLED
 				fresh_mat.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
 				fresh_mat.metallic = 0.0
-				fresh_mat.roughness = 0.85
+				fresh_mat.roughness = 0.88 if preserve_alpha_blend else 0.85
 				if mat is BaseMaterial3D:
 					var bm: BaseMaterial3D = mat as BaseMaterial3D
 					fresh_mat.albedo_texture = bm.albedo_texture
+					if bm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR:
+						fresh_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR
+						fresh_mat.alpha_scissor_threshold = bm.alpha_scissor_threshold
+						fresh_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+					elif preserve_alpha_blend and bm.transparency == BaseMaterial3D.TRANSPARENCY_ALPHA:
+						fresh_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+						fresh_mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
 					var col: Color = bm.albedo_color
 					col.a = 1.0
 					if col.r < 0.05 and col.g < 0.05 and col.b < 0.05 and fresh_mat.albedo_texture == null:
@@ -3536,13 +3593,14 @@ static func _force_opaque_materials(node: Node) -> void:
 				mi.set_surface_override_material(i, fresh_mat)
 		if mi.material_override != null and mi.material_override is BaseMaterial3D:
 			var mo: BaseMaterial3D = mi.material_override as BaseMaterial3D
-			mo.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
-			mo.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
-			mo.cull_mode = BaseMaterial3D.CULL_DISABLED
+			if not preserve_alpha_blend:
+				mo.transparency = BaseMaterial3D.TRANSPARENCY_DISABLED
+				mo.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_OPAQUE_ONLY
+				mo.cull_mode = BaseMaterial3D.CULL_DISABLED
 			mo.shading_mode = BaseMaterial3D.SHADING_MODE_PER_PIXEL
 			mo.albedo_color.a = 1.0
 	for child in node.get_children():
-		_force_opaque_materials(child)
+		_force_opaque_materials(child, preserve_alpha_blend, disable_shadow)
 
 
 static func _enhance_human_skin_and_cloth(node: Node) -> void:

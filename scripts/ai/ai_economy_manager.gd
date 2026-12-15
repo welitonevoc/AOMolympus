@@ -8,6 +8,7 @@ extends RefCounted
 var _profile: Dictionary = {}
 var _pantheon: String = "greek"
 var _active_workers: int = 6
+var _fishing_boats: int = 0
 var _trade_caravans: int = 0
 var _farming_active: bool = false
 var _reserve_for_age_up: bool = false
@@ -23,6 +24,7 @@ func init_economy(profile: Dictionary, pantheon: String) -> void:
 	_profile = profile
 	_pantheon = pantheon
 	_active_workers = 6
+	_fishing_boats = 0
 	_trade_caravans = 0
 	_farming_active = false
 	_reserve_for_age_up = false
@@ -98,7 +100,8 @@ func update_tick(delta: float, ai_res: Dictionary, current_age: int, difficulty:
 	var base_worker_rate: float = 1.85 * income_mult * gather_mult * age_boost * tech_boost
 	var total_econ_power: float = float(_active_workers) * base_worker_rate
 
-	ai_res["food"] = float(ai_res.get("food", 0.0)) + (total_econ_power * food_w * delta)
+	var fish_food: float = float(_fishing_boats) * 1.65 * income_mult * delta
+	ai_res["food"] = float(ai_res.get("food", 0.0)) + (total_econ_power * food_w * delta) + fish_food
 	ai_res["wood"] = float(ai_res.get("wood", 0.0)) + (total_econ_power * wood_w * delta)
 	var trade_gold: float = float(_trade_caravans) * 1.15 * income_mult * delta
 	ai_res["gold"] = float(ai_res.get("gold", 0.0)) + (total_econ_power * gold_w * delta) + trade_gold
@@ -166,6 +169,10 @@ func get_escrow_budget(bucket: String, ai_res: Dictionary) -> Dictionary:
 
 func get_active_workers() -> int:
 	return _active_workers
+
+
+func set_fishing_ship_count(count: int) -> void:
+	_fishing_boats = maxi(0, count)
 
 
 func is_farming() -> bool:

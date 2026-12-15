@@ -9,6 +9,33 @@ signal construction_finished(building: Node)
 signal projectile_requested(start_pos: Vector3, target: Node3D, damage: float, faction: String, pantheon: String, kind: String)
 signal building_destroyed(building: Node)
 
+## Raios de obstrução oficiais de /sdcard/aom/data/data2.bar (proto101x.xmb: ObstructionRadiusX/Z).
+## Farm tem flag NonSolid (0.0 -> unidades caminham sobre a plantação!).
+const AOM_OBSTRUCTION_RADIUS: Dictionary = {
+	"farm": 0.0,
+	"tower": 1.0,
+	"wall": 1.0,
+	"mirror_tower": 1.2,
+	"house": 2.0,
+	"storehouse": 2.0,
+	"granary": 2.0,
+	"monument": 2.0,
+	"sky_passage": 2.2,
+	"armory": 3.2,
+	"barracks": 3.4,
+	"archery": 3.4,
+	"stable": 3.4,
+	"market": 3.4,
+	"dock": 3.6,
+	"shrine": 3.8,
+	"divine_altar": 4.0,
+	"town_center": 4.4,
+	"temple": 4.4,
+	"fortress": 4.6,
+	"titan_gate": 4.6,
+	"wonder": 5.0,
+}
+
 var faction: String = "player"
 var pantheon_id: String = "greek"
 var building_kind: String = "town_center"
@@ -17,6 +44,8 @@ var age_tier: int = 1
 var is_constructed: bool = true
 var build_progress: float = 1.0
 var build_duration: float = 10.0
+var assigned_farmer: Node = null
+var _farm_stage: int = 0
 
 var max_hp: int = 1000
 var current_hp: int = 1000
@@ -99,17 +128,25 @@ func _ready() -> void:
 			add_to_group("player_town_centers")
 		else:
 			add_to_group("enemy_town_centers")
-	collision_layer = 4
-	collision_mask = 0
-
 	var spec: Dictionary = PantheonCatalog.get_building_spec(building_kind)
 	var fp: float = float(spec["footprint"])
+	var obs_r: float = get_obstruction_radius()
 
 	var shape := CollisionShape3D.new()
 	var box := BoxShape3D.new()
-	box.size = Vector3(fp * 1.45, 3.2, fp * 1.45)
-	shape.shape = box
-	shape.position = Vector3(0.0, 1.6, 0.0)
+	if is_non_solid():
+		# Fazenda oficial AoM (flag NonSolid): camada 8 clicável sem bloquear unidades caminhando sobre o cultivo!
+		collision_layer = 8
+		collision_mask = 0
+		box.size = Vector3(5.6, 0.35, 5.6)
+		shape.shape = box
+		shape.position = Vector3(0.0, 0.18, 0.0)
+	else:
+		collision_layer = 4
+		collision_mask = 0
+		box.size = Vector3(obs_r * 2.0, 3.2, obs_r * 2.0)
+		shape.shape = box
+		shape.position = Vector3(0.0, 1.6, 0.0)
 	add_child(shape)
 
 	_visual_holder = Node3D.new()
@@ -273,6 +310,17 @@ func is_dead() -> bool:
 	return _dead
 
 
+func is_non_solid() -> bool:
+	return building_kind == "farm"
+
+
+func get_obstruction_radius() -> float:
+	if AOM_OBSTRUCTION_RADIUS.has(building_kind):
+		return float(AOM_OBSTRUCTION_RADIUS[building_kind])
+	var spec: Dictionary = PantheonCatalog.get_building_spec(building_kind)
+	return clampf(float(spec.get("footprint", 2.2)), 1.0, 4.8)
+
+
 func get_training_progress() -> float:
 	if training_queue.is_empty():
 		return 0.0
@@ -350,13 +398,30 @@ func _on_lighting_changed(is_night: bool) -> void:
 		_night_torch.visible = is_night
 
 
+func _compute_farm_stage() -> int:
+	# AoM original (farm_anim.txt): ConstructionLogic 0 33 66 -> Cabbage01..04
+	if is_constructed or build_progress >= 0.99:
+		return 4
+	if build_progress >= 0.66:
+		return 3
+	if build_progress >= 0.33:
+		return 2
+	return 1
+
+
 func _rebuild_visual(animate_pop: bool) -> void:
 	for child in _visual_holder.get_children():
 		child.queue_free()
-	var mesh_root: Node3D = ModelLibrary.create_building_visual(pantheon_id, building_kind, age_tier, faction)
+	var mesh_root: Node3D
+	if building_kind == "farm":
+		_farm_stage = _compute_farm_stage()
+		mesh_root = ModelLibrary.create_farm_stage_visual(_farm_stage)
+	else:
+		mesh_root = ModelLibrary.create_building_visual(pantheon_id, building_kind, age_tier, faction)
 	_visual_holder.add_child(mesh_root)
-	_ground_building_mesh(mesh_root)
-	if animate_pop and is_constructed:
+	if building_kind != "farm":
+		_ground_building_mesh(mesh_root)
+	if animate_pop and is_constructed and building_kind != "farm":
 		_visual_holder.scale = Vector3(1.0, 0.72, 1.0)
 		var tw := create_tween()
 		tw.set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -366,6 +431,9 @@ func _rebuild_visual(animate_pop: bool) -> void:
 func _ground_building_mesh(root_node: Node3D) -> void:
 	if root_node == null:
 		return
+	# Modelos oficiais do AoM já têm o nível do chão em Y = 0.0 e saia de fundação/estacas em Y < 0.
+	# Apenas encosta no chão se o modelo começar flutuando acima de Y = +0.05; nunca ergue por min_y negativo.
+	root_node.position.y = 0.0
 	var min_y: float = 9999.0
 	var stack: Array[Node] = [root_node]
 	while not stack.is_empty():
@@ -379,12 +447,18 @@ func _ground_building_mesh(root_node: Node3D) -> void:
 					min_y = local_bottom
 		for ch in cur.get_children():
 			stack.append(ch)
-	if min_y < 9000.0:
-		root_node.position.y -= (min_y + 0.12)
+	if min_y < 9000.0 and min_y > 0.05:
+		root_node.position.y = -min_y
 
 
 func _apply_construction_visual() -> void:
 	if _visual_holder == null:
+		return
+	if building_kind == "farm":
+		_visual_holder.scale = Vector3.ONE
+		var desired_stage: int = _compute_farm_stage()
+		if desired_stage != _farm_stage:
+			_rebuild_visual(false)
 		return
 	var y_scale: float = 1.0 if is_constructed else clampf(build_progress, 0.15, 1.0)
 	_visual_holder.scale = Vector3(1.0, y_scale, 1.0)

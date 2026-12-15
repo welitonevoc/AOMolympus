@@ -26,6 +26,7 @@ var _touches: Dictionary = {}
 var _prev_pinch_dist: float = 0.0
 var _prev_twist_angle: float = 0.0
 var _mouse_dragging: bool = false
+var drag_command_lock: bool = false
 
 
 func _ready() -> void:
@@ -94,7 +95,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 	if event is InputEventScreenDrag:
 		_touches[event.index] = event.position
-		if _touches.size() == 1 and not GameState.box_select_mode and GameState.pending_build_kind.is_empty():
+		if _touches.size() == 1 and not drag_command_lock and not GameState.box_select_mode and GameState.pending_build_kind.is_empty():
 			var drag_pan_scale: float = _current_distance * 0.0022
 			_pan_by_local(Vector2(-event.relative.x * drag_pan_scale, -event.relative.y * drag_pan_scale))
 		elif _touches.size() >= 2:
@@ -175,6 +176,13 @@ func _pan_by_local(delta_xz: Vector2) -> void:
 
 func adjust_pitch(delta_deg: float) -> void:
 	_target_pitch = clampf(_target_pitch + delta_deg, min_pitch_degrees, max_pitch_degrees)
+
+
+func edge_pan(screen_dir: Vector2, delta: float) -> void:
+	if screen_dir.length_squared() < 0.001:
+		return
+	var speed: float = clampf(_current_distance * 0.65, 16.0, 44.0)
+	_pan_by_local(screen_dir * speed * delta)
 
 
 func reset_pitch() -> void:

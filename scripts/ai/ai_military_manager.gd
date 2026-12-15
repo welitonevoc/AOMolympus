@@ -65,6 +65,8 @@ func get_attack_wave_units(army: Array) -> Array:
 		var u: Node = army[i]
 		if not is_instance_valid(u) or bool(u.call("is_dead") if u.has_method("is_dead") else false):
 			continue
+		if u is UnitActor and ((u as UnitActor).is_naval_unit() or (u as UnitActor).unit_kind in ["villager", "ox_cart"]):
+			continue
 		out.append(u)
 	return out
 
@@ -146,6 +148,13 @@ func pick_strategic_target(tree: SceneTree, tc_pos: Vector3, plan: int = -1) -> 
 	if threat != null or plan == int(AttackPlan.COUNTER_ATTACK):
 		if threat != null:
 			return threat
+
+	# Modo Rei da Colina (`king_of_the_hill.xs`): prioriza capturar e defender o Cofre da Abundância
+	var rules: Dictionary = RmsBridge.get_active_map_rules()
+	if bool(rules.get("is_king_of_the_hill", false)) and _rng.randf() < 0.70:
+		for pv in tree.get_nodes_in_group("plenty_vault"):
+			if is_instance_valid(pv) and pv is Node3D:
+				return pv as Node3D
 
 	var active_plan: int = plan if plan >= 0 else int(current_attack_plan)
 	if active_plan == int(AttackPlan.ECONOMIC_RAID):

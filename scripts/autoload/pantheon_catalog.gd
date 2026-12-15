@@ -906,7 +906,7 @@ const BUILDINGS: Dictionary = {
 	},
 }
 
-const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "farm", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "mirror_tower", "sky_passage", "fortress", "shrine", "wonder", "titan_gate"]
+const VILLAGER_BUILD_ORDER: Array[String] = ["house", "storehouse", "granary", "farm", "town_center", "monument", "dock", "temple", "barracks", "archery", "stable", "armory", "market", "wall", "tower", "mirror_tower", "sky_passage", "fortress", "shrine", "wonder", "titan_gate"]
 
 const UNITS: Dictionary = {
 	"villager": {
@@ -1075,6 +1075,89 @@ const UNITS: Dictionary = {
 		"speed": 4.8,
 		"ranged": false,
 		"projectile": "",
+	},
+	"transport_ship": {
+		"kind": "transport_ship",
+		"role": "transport",
+		"min_age": 1,
+		"cost": {"wood": 100},
+		"train_time": 7.0,
+		"pop": 1,
+		"hp": 220,
+		"attack": 0.0,
+		"armor": 0.25,
+		"hack_armor": 0.20,
+		"pierce_armor": 0.45,
+		"crush_armor": 0.40,
+		"range": 1.5,
+		"vision_radius": 14.0,
+		"cooldown": 1.5,
+		"speed": 5.4,
+		"ranged": false,
+		"projectile": "",
+		"carry_units": 10,
+	},
+	"ox_cart": {
+		"kind": "ox_cart",
+		"role": "dropoff",
+		"min_age": 1,
+		"cost": {"wood": 50, "gold": 50},
+		"train_time": 6.0,
+		"pop": 1,
+		"hp": 180,
+		"attack": 0.0,
+		"armor": 0.20,
+		"hack_armor": 0.15,
+		"pierce_armor": 0.35,
+		"crush_armor": 0.50,
+		"range": 1.5,
+		"vision_radius": 11.0,
+		"cooldown": 1.5,
+		"speed": 3.4,
+		"ranged": false,
+		"projectile": "",
+	},
+	"scout": {
+		"kind": "scout",
+		"role": "cavalry",
+		"min_age": 1,
+		"cost": {"food": 50},
+		"train_time": 6.0,
+		"pop": 1,
+		"hp": 115,
+		"attack": 5.0,
+		"attack_hack": 5.0,
+		"armor": 0.15,
+		"hack_armor": 0.15,
+		"pierce_armor": 0.20,
+		"crush_armor": 0.99,
+		"range": 1.8,
+		"vision_radius": 18.5,
+		"cooldown": 1.2,
+		"speed": 7.4,
+		"ranged": false,
+		"projectile": "",
+	},
+	"priest": {
+		"kind": "priest",
+		"role": "hero",
+		"min_age": 1,
+		"cost": {"gold": 100},
+		"train_time": 7.5,
+		"pop": 2,
+		"hp": 90,
+		"attack": 10.0,
+		"attack_pierce": 10.0,
+		"armor": 0.15,
+		"hack_armor": 0.15,
+		"pierce_armor": 0.20,
+		"crush_armor": 0.99,
+		"range": 11.0,
+		"vision_radius": 16.0,
+		"cooldown": 1.3,
+		"speed": 5.0,
+		"ranged": true,
+		"projectile": "arrow",
 	},
 	"trireme": {
 		"kind": "trireme",
@@ -1272,7 +1355,9 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"hetairoi": "Hetairoi",
 		"helepolis": "Helepolis",
 		"fishing_ship": "Barco de Pesca",
+		"transport_ship": "Navio de Transporte",
 		"trireme": "Trirreme",
+		"scout": "Kataskopos",
 		"caravan": "Caravana",
 		"hero": "Heroi Grego",
 		"myth": "Minotauro",
@@ -1292,7 +1377,10 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"hetairoi": "Elefante Blindado",
 		"helepolis": "Catapulta Egipcia",
 		"fishing_ship": "Barco de Pesca",
+		"transport_ship": "Navio de Transporte",
 		"trireme": "Navio Kebent",
+		"priest": "Sacerdote Egipcio",
+		"scout": "Batedor de Set",
 		"caravan": "Caravana Egipcia",
 		"hero": "Farao",
 		"myth": "Anubita",
@@ -1312,7 +1400,10 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"hetairoi": "Jarl Real",
 		"helepolis": "Balista Nordica",
 		"fishing_ship": "Barco de Pesca",
+		"transport_ship": "Barco de Transporte",
 		"trireme": "Drakkar",
+		"ox_cart": "Carro de Boi",
+		"scout": "Batedor Nordico",
 		"caravan": "Caravana Nordica",
 		"hero": "Hersir",
 		"myth": "Valquiria",
@@ -1332,7 +1423,9 @@ const PANTHEON_UNIT_NAMES: Dictionary = {
 		"hetairoi": "Contarius Heroi",
 		"helepolis": "Sifao de Fogo",
 		"fishing_ship": "Barco de Pesca",
+		"transport_ship": "Navio de Transporte",
 		"trireme": "Birreme",
+		"scout": "Oraculo Batedor",
 		"caravan": "Lhama de Carga",
 		"hero": "Heroi Atlante",
 		"myth": "Prometeano",
@@ -3132,6 +3225,17 @@ static func get_building_spec(kind: String) -> Dictionary:
 	return BUILDINGS.get(kind, BUILDINGS["house"])
 
 
+## Custo oficial de construção por panteão (Egípcios constroem Casas, Celeiros e Armazéns sem madeira e Centro Urbano por 400 Ouro, como no AoM original).
+static func get_building_cost(pantheon_id: String, kind: String) -> Dictionary:
+	var pid: String = pantheon_id.to_lower().strip_edges()
+	if pid == "egyptian":
+		if kind in ["house", "storehouse", "granary"]:
+			return {}
+		if kind == "town_center":
+			return {"gold": 400}
+	return get_building_spec(kind).get("cost", {}).duplicate()
+
+
 static func get_building_max_hp(kind: String, age: int) -> int:
 	var spec: Dictionary = get_building_spec(kind)
 	return int(spec["base_hp"]) + int(spec["hp_per_age"]) * maxi(0, age - 1)
@@ -3203,7 +3307,7 @@ func get_trainable_units(building_kind: String) -> Array[String]:
 		"fortress":
 			return ["hero", "siege", "myrmidon", "hetairoi", "helepolis"]
 		"dock":
-			return ["fishing_ship", "trireme"]
+			return ["fishing_ship", "transport_ship", "trireme"]
 		"market":
 			return ["caravan"]
 		_:
@@ -3220,6 +3324,8 @@ func format_cost(cost: Dictionary) -> String:
 		parts.append("%d Ouro" % int(cost["gold"]))
 	if cost.get("favor", 0) > 0:
 		parts.append("%d Fav" % int(cost["favor"]))
+	if parts.is_empty():
+		return "Gratis"
 	return " · ".join(parts)
 
 

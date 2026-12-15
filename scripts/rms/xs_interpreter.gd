@@ -291,6 +291,11 @@ func _exec_var_decl() -> void:
 	if _peek().type == TokType.ASSIGN:
 		_advance()
 		val = _eval_expr()
+		match typ:
+			"int": val = int(val)
+			"float": val = float(val)
+			"bool": val = _to_bool(val)
+			"string": val = str(val)
 	if _peek().type == TokType.SEMI:
 		_advance()
 	_declare_var(vname, val)
@@ -473,9 +478,12 @@ func _eval_assign() -> Variant:
 		var cur: Variant = _get_var(vname)
 		var res: Variant = rhs
 		if op == TokType.PLUS_ASSIGN:
-			res = cur + rhs
+			if cur is String or rhs is String:
+				res = str(cur) + str(rhs)
+			else:
+				res = _to_num(cur) + _to_num(rhs)
 		elif op == TokType.MINUS_ASSIGN:
-			res = cur - rhs
+			res = _to_num(cur) - _to_num(rhs)
 		_set_var(vname, res)
 		return res
 	return _eval_or()
@@ -512,11 +520,13 @@ func _eval_rel() -> Variant:
 	while _peek().type in [TokType.LT, TokType.LTE, TokType.GT, TokType.GTE]:
 		var op := _advance().type
 		var right: Variant = _eval_add()
+		var lf: float = _to_num(left)
+		var rf: float = _to_num(right)
 		match op:
-			TokType.LT: left = (left < right)
-			TokType.LTE: left = (left <= right)
-			TokType.GT: left = (left > right)
-			TokType.GTE: left = (left >= right)
+			TokType.LT: left = (lf < rf)
+			TokType.LTE: left = (lf <= rf)
+			TokType.GT: left = (lf > rf)
+			TokType.GTE: left = (lf >= rf)
 	return left
 
 func _eval_add() -> Variant:
@@ -527,10 +537,15 @@ func _eval_add() -> Variant:
 		if op == TokType.PLUS:
 			if left is String or right is String:
 				left = str(left) + str(right)
+			elif left is int and right is int:
+				left = int(left) + int(right)
 			else:
-				left = left + right
+				left = _to_num(left) + _to_num(right)
 		else:
-			left = left - right
+			if left is int and right is int:
+				left = int(left) - int(right)
+			else:
+				left = _to_num(left) - _to_num(right)
 	return left
 
 func _eval_mul() -> Variant:
@@ -539,18 +554,41 @@ func _eval_mul() -> Variant:
 		var op := _advance().type
 		var right: Variant = _eval_unary()
 		match op:
-			TokType.STAR: left = left * right
-			TokType.SLASH: left = (left / right) if right != 0 else 0
-			TokType.PERCENT: left = int(left) % int(right) if int(right) != 0 else 0
+			TokType.STAR:
+				left = (int(left) * int(right)) if (left is int and right is int) else (_to_num(left) * _to_num(right))
+			TokType.SLASH:
+				var rf: float = _to_num(right)
+				if rf == 0.0:
+					left = 0
+				elif left is int and right is int:
+					left = int(left) / int(right)
+				else:
+					left = _to_num(left) / rf
+			TokType.PERCENT:
+				var ri: int = int(_to_num(right))
+				left = int(_to_num(left)) % ri if ri != 0 else 0
 	return left
 
 func _eval_unary() -> Variant:
 	if _peek().type == TokType.MINUS:
 		_advance()
-		return -_eval_unary()
+		var v: Variant = _eval_unary()
+		return -int(v) if v is int else -_to_num(v)
 	if _peek().type == TokType.BANG:
 		_advance()
 		return not _to_bool(_eval_unary())
+	if _peek().type == TokType.PLUS_PLUS and _peek(1).type == TokType.IDENT:
+		_advance()
+		var id_p := String(_advance().value)
+		var nv: Variant = _to_num(_get_var(id_p)) + 1
+		_set_var(id_p, nv)
+		return nv
+	if _peek().type == TokType.MINUS_MINUS and _peek(1).type == TokType.IDENT:
+		_advance()
+		var id_m := String(_advance().value)
+		var nv2: Variant = _to_num(_get_var(id_m)) - 1
+		_set_var(id_m, nv2)
+		return nv2
 	return _eval_primary()
 
 func _eval_primary() -> Variant:
@@ -593,10 +631,24 @@ func _eval_primary() -> Variant:
 
 func _call_builtin_or_host(fn_name: String, args: Array) -> Variant:
 	if fn_name == "sqrt" and args.size() >= 1:
-		return sqrt(float(args[0]))
+		return sqrt(_to_num(args[0]))
+	if fn_name == "PlayerNameString" or fn_name == "PlayerIDNameString":
+		return "Player %s" % (str(args[0]) if args.size() >= 1 else "1")
 	if _host != null and _host.has_method(fn_name):
 		return _host.callv(fn_name, args)
 	return 0
+
+
+func _to_num(v: Variant) -> float:
+	if v == null:
+		return 0.0
+	if v is bool:
+		return 1.0 if v else 0.0
+	if v is int or v is float:
+		return float(v)
+	if v is String:
+		return float(v) if v.is_valid_float() else 0.0
+	return 0.0
 
 func _to_bool(v: Variant) -> bool:
 	if v == null:

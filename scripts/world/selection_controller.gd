@@ -5,6 +5,9 @@ extends Node
 ## movimentacao em 5 formacoes, posicionamento de obras e conjuracao de Poderes Divinos no solo.
 
 const TAP_MAX_MOVE_PX: float = 26.0
+const DRAG_CMD_START_RADIUS_PX: float = 78.0
+const DRAG_CMD_ACTIVATE_PX: float = 16.0
+const EDGE_SCROLL_MARGIN_PX: float = 68.0
 const MapEcology = preload("res://scripts/world/olympus_map_ecology.gd")
 const BUILDING_LIMITS: Dictionary = {
 	"house": 30,
@@ -24,8 +27,26 @@ var _is_box_dragging: bool = false
 var _box_start: Vector2 = Vector2.ZERO
 var _box_current: Vector2 = Vector2.ZERO
 
+var _drag_cmd_armed: bool = false
+var _is_drag_commanding: bool = false
+var _drag_cmd_units: Array = []
+var _drag_cmd_screen_pos: Vector2 = Vector2.ZERO
+var _drag_cmd_intent: Dictionary = {}
+var _drag_trail_time: float = 0.0
+var _active_order_trails: Dictionary = {} # unit instance_id -> {"unit", "target_node", "target_pos", "color"}
+
 var _overlay_layer: CanvasLayer
 var _box_rect: ColorRect
+var _drag_badge_panel: PanelContainer
+var _drag_badge_label: Label
+var _drag_badge_style: StyleBoxFlat
+var _drag_trail_im: ImmediateMesh
+var _drag_trail_inst: MeshInstance3D
+var _persist_trail_im: ImmediateMesh
+var _persist_trail_inst: MeshInstance3D
+var _drag_target_ring: MeshInstance3D
+var _drag_ring_mat: StandardMaterial3D
+var _trail_mat_cache: StandardMaterial3D = null
 var _build_ghost: MeshInstance3D
 var _power_ring: MeshInstance3D
 var _ghost_valid_mat: StandardMaterial3D
@@ -40,15 +61,21 @@ func bind(p_world: Node3D, p_camera_rig: TouchRTSCamera, p_power_system: DivineP
 
 func _ready() -> void:
 	_setup_box_overlay()
+	_setup_drag_command_visuals()
 	_setup_build_ghost()
 	_setup_power_ring()
 	GameState.build_mode_changed.connect(_on_build_mode_changed)
 	GameState.power_target_mode_changed.connect(_on_power_target_mode_changed)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_drag_trail_time += delta
 	if _build_ghost != null and _build_ghost.visible:
 		_build_ghost.rotation_degrees.y = GameState.pending_build_rotation_deg
+	if _is_drag_commanding and camera_rig != null and camera_rig.camera != null:
+		_process_drag_edge_scroll(delta)
+		_update_drag_command_preview(_drag_cmd_screen_pos)
+	_update_persistent_order_trails()
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -89,7 +116,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_update_power_ring(event.position)
 		elif not GameState.pending_build_kind.is_empty():
 			_update_build_ghost(event.position)
-		elif _is_box_dragging:
+		elif _is_box_dragging or _drag_cmd_armed or _is_drag_commanding:
 			_on_pointer_drag(event.position)
 		else:
 			_update_mouse_hover_cursor(event.position)
@@ -109,6 +136,14 @@ func _on_pointer_down(screen_pos: Vector2) -> void:
 		_box_start = screen_pos
 		_box_current = screen_pos
 		_update_box_rect()
+		return
+	var sel_u: Array = _get_selected_units()
+	if not sel_u.is_empty() and _is_touch_near_selected_unit(screen_pos, sel_u):
+		_drag_cmd_armed = true
+		_drag_cmd_units = sel_u
+		_drag_cmd_screen_pos = screen_pos
+		if camera_rig != null:
+			camera_rig.drag_command_lock = true
 
 
 func _on_pointer_drag(screen_pos: Vector2) -> void:
@@ -121,6 +156,14 @@ func _on_pointer_drag(screen_pos: Vector2) -> void:
 	if _is_box_dragging:
 		_box_current = screen_pos
 		_update_box_rect()
+		return
+	if _drag_cmd_armed or _is_drag_commanding:
+		_drag_cmd_screen_pos = screen_pos
+		if not _is_drag_commanding and screen_pos.distance_to(_press_pos) >= DRAG_CMD_ACTIVATE_PX:
+			_is_drag_commanding = true
+			_is_tracking_tap = false
+		if _is_drag_commanding:
+			_update_drag_command_preview(screen_pos)
 		return
 	if _is_tracking_tap and screen_pos.distance_to(_press_pos) > TAP_MAX_MOVE_PX:
 		_is_tracking_tap = false
@@ -146,6 +189,11 @@ func _on_pointer_up(screen_pos: Vector2) -> void:
 		_cancel_tracking()
 		return
 
+	if _is_drag_commanding:
+		_execute_drag_command(screen_pos)
+		_cancel_tracking()
+		return
+
 	if _is_tracking_tap and screen_pos.distance_to(_press_pos) <= TAP_MAX_MOVE_PX:
 		_handle_single_tap(screen_pos)
 	_cancel_tracking()
@@ -154,12 +202,24 @@ func _on_pointer_up(screen_pos: Vector2) -> void:
 func _cancel_tracking() -> void:
 	_is_tracking_tap = false
 	_is_box_dragging = false
+	_drag_cmd_armed = false
+	_is_drag_commanding = false
+	_drag_cmd_units.clear()
+	_drag_cmd_intent.clear()
+	if camera_rig != null:
+		camera_rig.drag_command_lock = false
 	if _box_rect != null:
 		_box_rect.visible = false
+	if _drag_badge_panel != null:
+		_drag_badge_panel.visible = false
+	if _drag_target_ring != null:
+		_drag_target_ring.visible = false
+	if _drag_trail_im != null:
+		_drag_trail_im.clear_surfaces()
 
 
 func _handle_single_tap(screen_pos: Vector2) -> void:
-	var hit: Dictionary = _raycast_world(screen_pos, 1 | 2 | 4)
+	var hit: Dictionary = _raycast_world(screen_pos, 1 | 2 | 4 | 8)
 	var selected_units := _get_selected_units()
 	var selected_villagers: Array = []
 
@@ -193,6 +253,18 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 				AudioDirector.play_sfx_3d("voice_order", collider.global_position, GameState.active_pantheon)
 				GameState.notify("Aldeoes enviados para concluir %s." % collider.get_display_name(), false)
 				return
+			if collider.building_kind == "farm" and collider.is_constructed and selected_villagers.size() > 0:
+				var assigned: Array = []
+				for v in selected_villagers:
+					if v.command_farm(collider):
+						assigned.append(v)
+						break
+				if not assigned.is_empty():
+					_register_order_trails(assigned, collider, collider.global_position, Color("#eab308"))
+					_spawn_ring_marker(collider.global_position, Color("#eab308"), Color("#fef08a"), CursorManager.CursorType.GATHER_FOOD)
+					AudioDirector.play_sfx_3d("voice_order", collider.global_position, GameState.active_pantheon)
+					GameState.notify("Aldeão enviado para cultivar Fazenda.", false)
+					return
 			if collider.building_kind == "temple" and collider.is_constructed and selected_villagers.size() > 0:
 				for v in selected_villagers:
 					v.command_pray(collider)
@@ -204,41 +276,60 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 			return
 
 		if collider is ResourceNode:
-			selected_villagers = _get_selected_villagers()
-			if selected_villagers.size() > 0:
-				collider.flash_target()
-				for v in selected_villagers:
-					v.command_gather(collider)
-				var c_type: int = _cursor_for_resource((collider as ResourceNode).resource_kind)
-				_spawn_ring_marker(collider.global_position, Color("#eab308"), Color("#fef08a"), c_type)
-				AudioDirector.play_sfx_3d("voice_order", collider.global_position, GameState.active_pantheon)
-				GameState.notify("Coletando %s." % collider.get_display_name(), false)
+			var r_tap := collider as ResourceNode
+			var is_aquatic_tap: bool = r_tap.variant in ["fish", "whale"]
+			var tap_gatherers: Array = _get_selected_fishing_ships() if is_aquatic_tap else _get_selected_villagers()
+			if tap_gatherers.size() > 0:
+				r_tap.flash_target()
+				for v in tap_gatherers:
+					v.command_gather(r_tap)
+				var c_type: int = _cursor_for_resource(r_tap.resource_kind)
+				var ring_c: Color = Color("#06b6d4") if is_aquatic_tap else Color("#eab308")
+				_register_order_trails(tap_gatherers, r_tap, r_tap.global_position, ring_c)
+				_spawn_ring_marker(r_tap.global_position, ring_c, Color("#fef08a"), c_type)
+				AudioDirector.play_sfx_3d("voice_order", r_tap.global_position, GameState.active_pantheon)
+				GameState.notify("Pescando %s." % r_tap.get_display_name() if is_aquatic_tap else "Coletando %s." % r_tap.get_display_name(), false)
 				return
-			GameState.set_selection([collider])
+			GameState.set_selection([r_tap])
 			return
 
 	if selected_units.size() > 0:
 		var ground_pos: Variant = _project_to_ground(screen_pos)
 		if ground_pos is Vector3:
 			selected_villagers = _get_selected_villagers()
+			var selected_fishers: Array = _get_selected_fishing_ships()
+			# Ergonomia Mobile: se barcos de pesca estiverem selecionados e o toque estiver perto de peixes/baleias, pesca!
+			if selected_fishers.size() > 0:
+				var nearby_fish: ResourceNode = _find_resource_near(ground_pos, 7.0, true)
+				if nearby_fish != null:
+					nearby_fish.flash_target()
+					for fs in selected_fishers:
+						fs.command_gather(nearby_fish)
+					_register_order_trails(selected_fishers, nearby_fish, nearby_fish.global_position, Color("#06b6d4"))
+					_spawn_ring_marker(nearby_fish.global_position, Color("#06b6d4"), Color("#a5f3fc"), CursorManager.CursorType.GATHER_FOOD)
+					AudioDirector.play_sfx_3d("voice_order", nearby_fish.global_position, GameState.active_pantheon)
+					GameState.notify("Barco de Pesca enviado para %s!" % nearby_fish.get_display_name(), false)
+					return
 			# Ergonomia Mobile: se aldeões estiverem selecionados e o toque estiver próximo de um recurso, colhe o recurso!
 			if selected_villagers.size() > 0:
 				var nearby_settlement: Node3D = _find_neutral_settlement_near(ground_pos, 7.5)
 				if nearby_settlement != null:
 					_try_build_tc_on_settlement(nearby_settlement, selected_villagers)
 					return
-				var nearby_res: ResourceNode = _find_resource_near(ground_pos, 5.0)
+				var nearby_res: ResourceNode = _find_resource_near(ground_pos, 5.0, false)
 				if nearby_res != null:
 					nearby_res.flash_target()
 					for v in selected_villagers:
 						v.command_gather(nearby_res)
 					var c_type: int = _cursor_for_resource(nearby_res.resource_kind)
+					_register_order_trails(selected_villagers, nearby_res, nearby_res.global_position, Color("#eab308"))
 					_spawn_ring_marker(nearby_res.global_position, Color("#eab308"), Color("#fef08a"), c_type)
 					AudioDirector.play_sfx_3d("voice_order", nearby_res.global_position, GameState.active_pantheon)
 					GameState.notify("Coletando %s." % nearby_res.get_display_name(), false)
 					return
 
 			_move_units_in_formation(selected_units, ground_pos)
+			_register_order_trails(selected_units, null, ground_pos, Color("#e2c060"))
 			_spawn_ring_marker(ground_pos, Color("#d4af37"), Color("#f6e08b"), CursorManager.CursorType.MOVE)
 			AudioDirector.play_sfx_3d("voice_order", ground_pos, GameState.active_pantheon)
 	else:
@@ -273,7 +364,7 @@ func _issue_context_order(screen_pos: Vector2) -> void:
 	var selected_units := _get_selected_units()
 	if selected_units.is_empty():
 		return
-	var hit: Dictionary = _raycast_world(screen_pos, 1 | 2 | 4)
+	var hit: Dictionary = _raycast_world(screen_pos, 1 | 2 | 4 | 8)
 	if not hit.is_empty():
 		var collider: Object = hit.get("collider")
 		if collider is UnitActor and collider.faction == "enemy" and not collider.is_dead() and collider.visible:
@@ -282,29 +373,80 @@ func _issue_context_order(screen_pos: Vector2) -> void:
 		if collider is BuildingActor and collider.faction == "enemy" and collider.visible:
 			_command_units_attack(selected_units, collider)
 			return
+		if collider is UnitActor and collider.faction == "player" and collider.unit_kind == "transport_ship" and not collider.is_dead():
+			var boarded: int = 0
+			for u in selected_units:
+				if u != collider and not u.is_naval_unit():
+					if (collider as UnitActor).board_unit(u):
+						boarded += 1
+					else:
+						u.command_move(collider.global_position)
+			if boarded > 0:
+				GameState.notify("%d unidade(s) embarcada(s) no Navio de Transporte." % boarded, false)
+				_spawn_ring_marker(collider.global_position, Color("#38bdf8"), Color("#bae6fd"), CursorManager.CursorType.MOVE)
+				return
 		var villagers := _get_selected_villagers()
 		if collider is ResourceNode:
-			if villagers.size() > 0:
+			var r_node := collider as ResourceNode
+			var gatherers: Array = []
+			if r_node.variant in ["fish", "whale"]:
+				for u in selected_units:
+					if u.unit_kind == "fishing_ship":
+						gatherers.append(u)
+			else:
+				gatherers = villagers
+			if gatherers.size() > 0:
 				collider.flash_target()
-				for v in villagers:
+				for v in gatherers:
 					v.command_gather(collider)
-				var c_type: int = _cursor_for_resource((collider as ResourceNode).resource_kind)
+				var c_type: int = _cursor_for_resource(r_node.resource_kind)
 				_spawn_ring_marker(collider.global_position, Color("#eab308"), Color("#fef08a"), c_type)
 				return
-		if collider is BuildingActor and collider.faction == "player" and not collider.is_constructed:
-			if villagers.size() > 0:
+		if collider is BuildingActor and collider.faction == "player":
+			if not collider.is_constructed and villagers.size() > 0:
 				for v in villagers:
 					v.command_build(collider)
 				_spawn_ring_marker(collider.global_position, Color("#3b82f6"), Color("#93c5fd"), CursorManager.CursorType.BUILD)
 				return
+			if collider.building_kind == "farm" and collider.is_constructed and villagers.size() > 0:
+				for v in villagers:
+					if v.command_farm(collider):
+						_register_order_trails([v], collider, collider.global_position, Color("#eab308"))
+						_spawn_ring_marker(collider.global_position, Color("#eab308"), Color("#fef08a"), CursorManager.CursorType.GATHER_FOOD)
+						return
 	var ground_pos: Variant = _project_to_ground(screen_pos)
 	if ground_pos is Vector3:
+		# Herói clicando perto de um Altar de Relíquia -> coleta a relíquia
+		for altar in get_tree().get_nodes_in_group("relic_altars"):
+			if is_instance_valid(altar) and altar is Node3D and (altar as Node3D).global_position.distance_to(ground_pos) <= 4.5:
+				for u in selected_units:
+					if u.is_hero_unit() and u.command_pickup_relic(altar as Node3D):
+						_spawn_ring_marker((altar as Node3D).global_position, Color("#fbbf24"), Color("#fef08a"), CursorManager.CursorType.MOVE)
+						GameState.notify("Herói enviado para recolher a Relíquia!", false)
+						return
+		# Navio de Transporte com unidades embarcadas clicando em costa caminhável -> desembarca
+		if RmsBridge.is_walkable_land(ground_pos.x, ground_pos.z):
+			for u in selected_units:
+				if u.unit_kind == "transport_ship" and not u.garrisoned_units.is_empty():
+					if u.global_position.distance_to(ground_pos) <= 14.0:
+						var cnt: int = u.unload_all(ground_pos)
+						if cnt > 0:
+							GameState.notify("%d unidade(s) desembarcada(s) na costa!" % cnt, false)
+							_spawn_ring_marker(ground_pos, Color("#22c55e"), Color("#86efac"), CursorManager.CursorType.MOVE)
+							return
 		var villagers := _get_selected_villagers()
-		if villagers.size() > 0:
-			var nearby_res: ResourceNode = _find_resource_near(ground_pos, 5.0)
-			if nearby_res != null:
+		var nearby_res: ResourceNode = _find_resource_near(ground_pos, 5.0)
+		if nearby_res != null:
+			var gatherers_g: Array = []
+			if nearby_res.variant in ["fish", "whale"]:
+				for u in selected_units:
+					if u.unit_kind == "fishing_ship":
+						gatherers_g.append(u)
+			else:
+				gatherers_g = villagers
+			if gatherers_g.size() > 0:
 				nearby_res.flash_target()
-				for v in villagers:
+				for v in gatherers_g:
 					v.command_gather(nearby_res)
 				var c_type: int = _cursor_for_resource(nearby_res.resource_kind)
 				_spawn_ring_marker(nearby_res.global_position, Color("#eab308"), Color("#fef08a"), c_type)
@@ -331,6 +473,7 @@ func _command_units_attack(units: Array, target: Node3D) -> void:
 	else:
 		for u in units:
 			u.command_attack(target)
+	_register_order_trails(units, target, target.global_position, Color("#ef4444"))
 	_spawn_ring_marker(target.global_position, Color("#ef4444"), Color("#fca5a5"), CursorManager.CursorType.ATTACK)
 	AudioDirector.play_sfx_3d("voice_order", target.global_position, GameState.active_pantheon)
 	var target_name: String = target.get_display_name() if target.has_method("get_display_name") else String(target.name)
@@ -390,7 +533,12 @@ func _move_units_in_formation(units: Array, center: Vector3) -> void:
 		centroid += u.global_position
 	centroid /= float(units.size())
 
-	var valid_center := _clamp_to_walkable_terrain(center, centroid)
+	var all_naval: bool = true
+	for u in units:
+		if not (u is UnitActor and (u as UnitActor).is_naval_unit()):
+			all_naval = false
+			break
+	var valid_center: Vector3 = center if all_naval else _clamp_to_walkable_terrain(center, centroid)
 	if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active:
 		MultiplayerManager.send_move_command(_unit_net_ids(units), valid_center, GameState.active_formation)
 		return
@@ -423,7 +571,7 @@ func _move_units_in_formation(units: Array, center: Vector3) -> void:
 			0.0,
 			clampf(valid_center.z + off.z, -arena_limit, arena_limit)
 		)
-		var dest := _clamp_to_walkable_terrain(raw_dest, valid_center)
+		var dest: Vector3 = raw_dest if ordered[i].is_naval_unit() else _clamp_to_walkable_terrain(raw_dest, valid_center)
 		ordered[i].set_formation(chosen_formation)
 		ordered[i].command_move(dest)
 
@@ -576,8 +724,8 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		if cur_count >= max_lim:
 			GameState.notify("Limite atingido para esta construcao (%d/%d)." % [cur_count, max_lim], true)
 			return
-	var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
-	if not GameState.spend_resources(spec["cost"]):
+	var cost_dict: Dictionary = PantheonCatalog.get_building_cost(GameState.active_pantheon, kind)
+	if not GameState.spend_resources(cost_dict):
 		GameState.cancel_build_mode()
 		CursorManager.reset_cursor()
 		return
@@ -591,7 +739,7 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 			MultiplayerManager.send_build_command(_unit_net_ids(builders), kind, pos, MultiplayerManager.get_local_faction(), GameState.active_pantheon)
 		else:
 			var building: BuildingActor = world.spawn_building(kind, pos, false, "player", GameState.active_pantheon)
-			if building != null:
+			if building != null and (kind != "dock" or absf(GameState.pending_build_rotation_deg) > 0.1):
 				building.rotation_degrees.y = GameState.pending_build_rotation_deg
 			if claimed_settlement != null and is_instance_valid(claimed_settlement):
 				claimed_settlement.queue_free()
@@ -627,8 +775,11 @@ func _find_neutral_settlement_near(pos: Vector3, max_radius: float) -> Node3D:
 
 
 func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array) -> void:
-	var spec: Dictionary = PantheonCatalog.get_building_spec("town_center")
-	if not GameState.spend_resources(spec["cost"]):
+	if bool(RmsBridge.get_active_map_rules().get("is_sudden_death", false)):
+		GameState.notify("Morte Súbita: não é permitido construir novos Centros da Cidade!", true)
+		return
+	var cost_dict: Dictionary = PantheonCatalog.get_building_cost(GameState.active_pantheon, "town_center")
+	if not GameState.spend_resources(cost_dict):
 		return
 	if world != null and world.has_method("spawn_building"):
 		var pos: Vector3 = settlement.global_position
@@ -647,11 +798,20 @@ func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array) -> void:
 
 
 func _can_place_at(pos: Vector3, kind: String) -> bool:
-	var half_limit: float = GameState.get_active_arena_size() * 0.46
+	var half_limit: float = GameState.get_active_arena_size() * 0.47
 	if absf(pos.x) > half_limit or absf(pos.z) > half_limit:
 		return false
-	if kind == "town_center" and not get_tree().get_nodes_in_group("neutral_settlements").is_empty():
-		if _find_neutral_settlement_near(pos, 8.0) == null:
+	if kind == "town_center":
+		if bool(RmsBridge.get_active_map_rules().get("is_sudden_death", false)):
+			return false
+		if not get_tree().get_nodes_in_group("neutral_settlements").is_empty():
+			if _find_neutral_settlement_near(pos, 8.5) == null:
+				return false
+	if kind == "dock":
+		if RmsBridge._pass_grid_w > 0 and not RmsBridge.is_coastal_buildable(pos.x, pos.z):
+			return false
+	else:
+		if RmsBridge._pass_grid_w > 0 and not RmsBridge.is_buildable_at(pos.x, pos.z):
 			return false
 	var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
 	var fp_new: float = float(spec.get("footprint", 2.2))
@@ -694,8 +854,11 @@ func _project_to_ground(screen_pos: Vector2) -> Variant:
 	if hit == null:
 		return null
 	var p: Vector3 = hit
+	var sea_lvl: float = AomOfficialTables.get_active_sea_level()
 	for _i in range(4):
 		var h: float = BiomeMapGenerator.get_height(p.x, p.z)
+		if RmsBridge._pass_grid_w > 0 and RmsBridge.is_water_at(p.x, p.z):
+			h = maxf(h, sea_lvl)
 		var refined: Variant = Plane(Vector3.UP, h).intersects_ray(origin, dir)
 		if refined == null:
 			break
@@ -757,6 +920,14 @@ func _get_selected_villagers() -> Array:
 	var out: Array = []
 	for u in _get_selected_units():
 		if u.unit_kind == "villager":
+			out.append(u)
+	return out
+
+
+func _get_selected_fishing_ships() -> Array:
+	var out: Array = []
+	for u in _get_selected_units():
+		if u.unit_kind == "fishing_ship":
 			out.append(u)
 	return out
 
@@ -828,13 +999,19 @@ func _setup_power_ring() -> void:
 	add_child(_power_ring)
 
 
-func _find_resource_near(pos: Vector3, max_dist: float) -> ResourceNode:
+func _find_resource_near(pos: Vector3, max_dist: float, aquatic_only: Variant = null) -> ResourceNode:
 	var best: ResourceNode = null
 	var best_dist: float = max_dist
 	for r in get_tree().get_nodes_in_group("resources"):
 		if r is ResourceNode and not (r as ResourceNode).is_depleted():
 			var res_node := r as ResourceNode
-			var d: float = res_node.global_position.distance_to(pos)
+			var is_aq: bool = res_node.variant in ["fish", "whale"]
+			if aquatic_only is bool:
+				if bool(aquatic_only) and not is_aq:
+					continue
+				if not bool(aquatic_only) and is_aq:
+					continue
+			var d: float = Vector2(res_node.global_position.x - pos.x, res_node.global_position.z - pos.z).length()
 			if d < best_dist:
 				best_dist = d
 				best = res_node
@@ -901,3 +1078,573 @@ func _update_mouse_hover_cursor(screen_pos: Vector2) -> void:
 			return
 
 	CursorManager.set_cursor(CursorManager.CursorType.MOVE)
+
+
+# ==============================================================================
+# Gesto Tátil: Arrastar-a-partir-da-Unidade + Rastro 3D Luminoso + Badge Dinâmico
+# ==============================================================================
+
+func _setup_drag_command_visuals() -> void:
+	# 1. Malha 3D reutilizável para o rastro ativo durante o arrasto
+	_drag_trail_im = ImmediateMesh.new()
+	_drag_trail_inst = MeshInstance3D.new()
+	_drag_trail_inst.name = "DragCommandTrail3D"
+	_drag_trail_inst.mesh = _drag_trail_im
+	_drag_trail_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_drag_trail_inst)
+
+	# 2. Malha 3D reutilizável para trilhas suaves persistentes das unidades selecionadas
+	_persist_trail_im = ImmediateMesh.new()
+	_persist_trail_inst = MeshInstance3D.new()
+	_persist_trail_inst.name = "PersistentOrderTrails3D"
+	_persist_trail_inst.mesh = _persist_trail_im
+	_persist_trail_inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	add_child(_persist_trail_inst)
+
+	# 3. Anel 3D magnético no alvo travado pelo dedo
+	_drag_ring_mat = StandardMaterial3D.new()
+	_drag_ring_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_drag_ring_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	_drag_ring_mat.albedo_color = Color(0.95, 0.80, 0.30, 0.90)
+	_drag_ring_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var torus := TorusMesh.new()
+	torus.inner_radius = 1.15
+	torus.outer_radius = 1.50
+	_drag_target_ring = MeshInstance3D.new()
+	_drag_target_ring.name = "DragTargetRing3D"
+	_drag_target_ring.mesh = torus
+	_drag_target_ring.material_override = _drag_ring_mat
+	_drag_target_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_drag_target_ring.visible = false
+	add_child(_drag_target_ring)
+
+	# 4. Badge flutuante acima do dedo indicando a ação detectada (mouse_filter = IGNORE)
+	if _overlay_layer != null:
+		_drag_badge_panel = PanelContainer.new()
+		_drag_badge_panel.name = "DragActionBadge"
+		_drag_badge_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_drag_badge_panel.visible = false
+		_drag_badge_style = StyleBoxFlat.new()
+		_drag_badge_style.bg_color = Color(0.06, 0.09, 0.15, 0.90)
+		_drag_badge_style.border_color = Color(0.92, 0.76, 0.32, 0.95)
+		_drag_badge_style.set_border_width_all(2)
+		_drag_badge_style.set_corner_radius_all(12)
+		_drag_badge_style.content_margin_left = 12
+		_drag_badge_style.content_margin_right = 12
+		_drag_badge_style.content_margin_top = 5
+		_drag_badge_style.content_margin_bottom = 5
+		_drag_badge_panel.add_theme_stylebox_override("panel", _drag_badge_style)
+
+		_drag_badge_label = Label.new()
+		_drag_badge_label.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_drag_badge_label.add_theme_font_size_override("font_size", 15)
+		_drag_badge_label.add_theme_color_override("font_color", Color("#fef3c7"))
+		_drag_badge_panel.add_child(_drag_badge_label)
+		_overlay_layer.add_child(_drag_badge_panel)
+
+
+func _make_trail_material() -> StandardMaterial3D:
+	var mat := StandardMaterial3D.new()
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.vertex_color_use_as_albedo = true
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	return mat
+
+
+func _get_trail_material() -> StandardMaterial3D:
+	if _trail_mat_cache == null:
+		_trail_mat_cache = _make_trail_material()
+	return _trail_mat_cache
+
+
+func _is_touch_near_selected_unit(screen_pos: Vector2, units: Array) -> bool:
+	if camera_rig == null or camera_rig.camera == null:
+		return false
+	var cam: Camera3D = camera_rig.camera
+	for u in units:
+		if not is_instance_valid(u) or not (u is UnitActor):
+			continue
+		var ua := u as UnitActor
+		var wpos: Vector3 = ua.global_position + Vector3(0.0, 0.9, 0.0)
+		if cam.is_position_behind(wpos):
+			continue
+		if cam.unproject_position(wpos).distance_to(screen_pos) <= DRAG_CMD_START_RADIUS_PX:
+			return true
+	return false
+
+
+func _process_drag_edge_scroll(delta: float) -> void:
+	if camera_rig == null:
+		return
+	var vp_size: Vector2 = get_viewport().get_visible_rect().size
+	var dir := Vector2.ZERO
+	if _drag_cmd_screen_pos.x < EDGE_SCROLL_MARGIN_PX:
+		dir.x = -((EDGE_SCROLL_MARGIN_PX - _drag_cmd_screen_pos.x) / EDGE_SCROLL_MARGIN_PX)
+	elif _drag_cmd_screen_pos.x > vp_size.x - EDGE_SCROLL_MARGIN_PX:
+		dir.x = (_drag_cmd_screen_pos.x - (vp_size.x - EDGE_SCROLL_MARGIN_PX)) / EDGE_SCROLL_MARGIN_PX
+	if _drag_cmd_screen_pos.y < EDGE_SCROLL_MARGIN_PX:
+		dir.y = -((EDGE_SCROLL_MARGIN_PX - _drag_cmd_screen_pos.y) / EDGE_SCROLL_MARGIN_PX)
+	elif _drag_cmd_screen_pos.y > vp_size.y - EDGE_SCROLL_MARGIN_PX:
+		dir.y = (_drag_cmd_screen_pos.y - (vp_size.y - EDGE_SCROLL_MARGIN_PX)) / EDGE_SCROLL_MARGIN_PX
+	if dir.length_squared() > 0.001:
+		camera_rig.edge_pan(dir, delta)
+
+
+func _resolve_drag_command_intent(screen_pos: Vector2, units: Array) -> Dictionary:
+	var has_villager: bool = false
+	var has_fisher: bool = false
+	var has_hero: bool = false
+	var has_land: bool = false
+	var has_loaded_transport: bool = false
+	var all_naval: bool = true
+	for u in units:
+		if not is_instance_valid(u) or not (u is UnitActor):
+			continue
+		var ua := u as UnitActor
+		if ua.unit_kind == "villager":
+			has_villager = true
+		if ua.unit_kind == "fishing_ship":
+			has_fisher = true
+		if ua.is_hero_unit():
+			has_hero = true
+		if ua.is_naval_unit():
+			if ua.unit_kind == "transport_ship" and not ua.garrisoned_units.is_empty():
+				has_loaded_transport = true
+		else:
+			has_land = true
+			all_naval = false
+
+	var hit: Dictionary = _raycast_world(screen_pos, 1 | 2 | 4 | 8)
+	var collider: Object = hit.get("collider") if not hit.is_empty() else null
+	if collider == null or not (collider is UnitActor or collider is BuildingActor or collider is ResourceNode):
+		var near_ent: Object = _pick_nearest_entity_on_screen(screen_pos)
+		if near_ent != null:
+			collider = near_ent
+
+	# 1. Inimigo (Unidade ou Edifício) -> Atacar
+	if collider is UnitActor and not (collider as UnitActor).is_dead() and (collider as UnitActor).visible:
+		var tu := collider as UnitActor
+		if tu.faction == "enemy":
+			return {
+				"action": "attack", "target_node": tu, "target_pos": tu.global_position,
+				"color": Color("#ef4444"), "label": "⚔️ Atacar", "cursor": CursorManager.CursorType.ATTACK,
+			}
+		if tu.faction == "player" and tu.unit_kind == "transport_ship" and has_land:
+			return {
+				"action": "board", "target_node": tu, "target_pos": tu.global_position,
+				"color": Color("#38bdf8"), "label": "🚢 Embarcar", "cursor": CursorManager.CursorType.MOVE,
+			}
+
+	if collider is BuildingActor and (collider as BuildingActor).visible:
+		var tb := collider as BuildingActor
+		if tb.faction == "enemy":
+			return {
+				"action": "attack", "target_node": tb, "target_pos": tb.global_position,
+				"color": Color("#ef4444"), "label": "⚔️ Atacar %s" % tb.get_display_name(), "cursor": CursorManager.CursorType.ATTACK,
+			}
+		if tb.faction == "player" and has_villager:
+			if not tb.is_constructed:
+				return {
+					"action": "build", "target_node": tb, "target_pos": tb.global_position,
+					"color": Color("#3b82f6"), "label": "🔨 Construir", "cursor": CursorManager.CursorType.BUILD,
+				}
+			if tb.building_kind == "farm":
+				return {
+					"action": "farm", "target_node": tb, "target_pos": tb.global_position,
+					"color": Color("#eab308"), "label": "🌾 Cultivar Fazenda", "cursor": CursorManager.CursorType.GATHER_FOOD,
+				}
+			if tb.building_kind == "temple":
+				return {
+					"action": "pray", "target_node": tb, "target_pos": tb.global_position,
+					"color": Color("#f59e0b"), "label": "🙏 Adorar (+Favor)", "cursor": CursorManager.CursorType.GATHER_FAVOR,
+				}
+
+	# 2. Recurso direto sob o dedo (Peixe/Baleia ou Madeira/Ouro/Comida)
+	if collider is ResourceNode and not (collider as ResourceNode).is_depleted():
+		var rn := collider as ResourceNode
+		var is_aq: bool = rn.variant in ["fish", "whale"]
+		if is_aq and has_fisher:
+			return {
+				"action": "fish", "target_node": rn, "target_pos": rn.global_position,
+				"color": Color("#06b6d4"), "label": "🐟 Pescar", "cursor": CursorManager.CursorType.GATHER_FOOD,
+			}
+		if not is_aq and has_villager:
+			return _build_gather_intent(rn)
+
+	# 3. Trava magnética por proximidade no mundo 3D
+	var ground_pos_v: Variant = _project_to_ground(screen_pos)
+	if not (ground_pos_v is Vector3):
+		return {}
+	var gpos: Vector3 = ground_pos_v
+
+	if has_hero:
+		for altar in get_tree().get_nodes_in_group("relic_altars"):
+			if is_instance_valid(altar) and altar is Node3D and (altar as Node3D).global_position.distance_to(gpos) <= 5.5:
+				return {
+					"action": "relic", "target_node": altar as Node3D, "target_pos": (altar as Node3D).global_position,
+					"color": Color("#fbbf24"), "label": "✨ Pegar Relíquia", "cursor": CursorManager.CursorType.MOVE,
+				}
+
+	if has_fisher:
+		var near_fish: ResourceNode = _find_resource_near(gpos, 7.5, true)
+		if near_fish != null:
+			return {
+				"action": "fish", "target_node": near_fish, "target_pos": near_fish.global_position,
+				"color": Color("#06b6d4"), "label": "🐟 Pescar", "cursor": CursorManager.CursorType.GATHER_FOOD,
+			}
+
+	if has_villager:
+		var near_settle: Node3D = _find_neutral_settlement_near(gpos, 7.5)
+		if near_settle != null:
+			return {
+				"action": "found_tc", "target_node": near_settle, "target_pos": near_settle.global_position,
+				"color": Color("#38bdf8"), "label": "🏛️ Fundar Centro", "cursor": CursorManager.CursorType.BUILD,
+			}
+		var near_res: ResourceNode = _find_resource_near(gpos, 5.5, false)
+		if near_res != null:
+			return _build_gather_intent(near_res)
+
+	if has_loaded_transport and RmsBridge.is_walkable_land(gpos.x, gpos.z):
+		return {
+			"action": "unload", "target_node": null, "target_pos": gpos,
+			"color": Color("#22c55e"), "label": "🏖️ Desembarcar", "cursor": CursorManager.CursorType.MOVE,
+		}
+
+	return {
+		"action": "move", "target_node": null, "target_pos": gpos,
+		"color": Color("#38bdf8") if all_naval else Color("#e2c060"),
+		"label": "⛵ Navegar" if all_naval else "👣 Mover",
+		"cursor": CursorManager.CursorType.MOVE,
+	}
+
+
+func _build_gather_intent(rn: ResourceNode) -> Dictionary:
+	var lbl: String = "🌾 Colher Comida"
+	var col: Color = Color("#eab308")
+	if rn.resource_kind == "wood":
+		lbl = "🪓 Cortar Madeira"
+		col = Color("#22c55e")
+	elif rn.resource_kind == "gold":
+		lbl = "⛏️ Minerar Ouro"
+		col = Color("#facc15")
+	elif rn.is_fauna_animal():
+		lbl = "🏹 Caçar"
+		col = Color("#f97316")
+	return {
+		"action": "gather", "target_node": rn, "target_pos": rn.global_position,
+		"color": col, "label": lbl, "cursor": _cursor_for_resource(rn.resource_kind),
+	}
+
+
+func _update_drag_command_preview(screen_pos: Vector2) -> void:
+	var valid_units: Array = []
+	for u in _drag_cmd_units:
+		if is_instance_valid(u) and u is UnitActor and not (u as UnitActor).is_dead():
+			valid_units.append(u)
+	if valid_units.is_empty():
+		_cancel_tracking()
+		return
+
+	_drag_cmd_intent = _resolve_drag_command_intent(screen_pos, valid_units)
+	if _drag_cmd_intent.is_empty():
+		return
+
+	var target_pos: Vector3 = _drag_cmd_intent["target_pos"]
+	var col: Color = _drag_cmd_intent["color"]
+	var label_txt: String = String(_drag_cmd_intent["label"])
+
+	# Desenha rastro 3D animado das unidades selecionadas até o alvo
+	_drag_trail_im.clear_surfaces()
+	var mat: StandardMaterial3D = _get_trail_material()
+	var started: bool = false
+	var max_lines: int = mini(valid_units.size(), 8)
+	for i in range(max_lines):
+		var ua := valid_units[i] as UnitActor
+		var from_p: Vector3 = ua.global_position
+		if from_p.distance_to(target_pos) < 0.8:
+			continue
+		if not started:
+			_drag_trail_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES, mat)
+			started = true
+		_append_3d_ribbon(_drag_trail_im, from_p, target_pos, col, ua.is_naval_unit(), _drag_trail_time, 0.32, 0.92, true)
+	if started:
+		_drag_trail_im.surface_end()
+
+	# Anel magnético pulsante no alvo
+	if _drag_target_ring != null:
+		var pulse: float = 1.0 + 0.12 * sin(_drag_trail_time * 8.0)
+		var ring_y: float = AomOfficialTables.get_active_sea_level() + 0.16 if (String(_drag_cmd_intent["action"]) == "fish" or (valid_units[0] as UnitActor).is_naval_unit()) else BiomeMapGenerator.get_height(target_pos.x, target_pos.z) + 0.18
+		_drag_target_ring.global_position = Vector3(target_pos.x, ring_y, target_pos.z)
+		_drag_target_ring.scale = Vector3(pulse, 1.0, pulse)
+		_drag_ring_mat.albedo_color = Color(col.r, col.g, col.b, 0.92)
+		_drag_target_ring.visible = true
+
+	# Badge flutuante acima do dedo
+	if _drag_badge_panel != null and _drag_badge_label != null:
+		_drag_badge_label.text = label_txt
+		_drag_badge_style.border_color = col
+		_drag_badge_panel.visible = true
+		var vp_size: Vector2 = get_viewport().get_visible_rect().size
+		var b_size: Vector2 = _drag_badge_panel.get_combined_minimum_size()
+		var bx: float = clampf(screen_pos.x - b_size.x * 0.5, 12.0, maxf(12.0, vp_size.x - b_size.x - 12.0))
+		var by: float = clampf(screen_pos.y - 78.0 - b_size.y, 12.0, maxf(12.0, vp_size.y - b_size.y - 12.0))
+		_drag_badge_panel.position = Vector2(bx, by)
+
+
+func _execute_drag_command(screen_pos: Vector2) -> void:
+	var valid_units: Array = []
+	for u in _drag_cmd_units:
+		if is_instance_valid(u) and u is UnitActor and not (u as UnitActor).is_dead():
+			valid_units.append(u)
+	if valid_units.is_empty():
+		return
+
+	var intent: Dictionary = _resolve_drag_command_intent(screen_pos, valid_units)
+	if intent.is_empty():
+		return
+
+	var act: String = String(intent["action"])
+	var raw_t: Variant = intent.get("target_node", null)
+	var t_node: Node3D = (raw_t as Node3D) if (raw_t != null and is_instance_valid(raw_t) and raw_t is Node3D) else null
+	var t_pos: Vector3 = intent["target_pos"]
+	var col: Color = intent["color"]
+	var c_type: int = int(intent["cursor"])
+
+	match act:
+		"attack":
+			if t_node != null and is_instance_valid(t_node):
+				_command_units_attack(valid_units, t_node)
+		"fish":
+			if t_node is ResourceNode:
+				var rn := t_node as ResourceNode
+				rn.flash_target()
+				var fishers: Array = []
+				for u in valid_units:
+					if (u as UnitActor).unit_kind == "fishing_ship":
+						(u as UnitActor).command_gather(rn)
+						fishers.append(u)
+				_register_order_trails(fishers, rn, rn.global_position, col)
+				_spawn_ring_marker(rn.global_position, col, Color("#a5f3fc"), c_type)
+				AudioDirector.play_sfx_3d("voice_order", rn.global_position, GameState.active_pantheon)
+				GameState.notify("Barco de Pesca enviado para %s!" % rn.get_display_name(), false)
+		"gather":
+			if t_node is ResourceNode:
+				var rn := t_node as ResourceNode
+				rn.flash_target()
+				var vils: Array = []
+				for u in valid_units:
+					if (u as UnitActor).unit_kind == "villager":
+						(u as UnitActor).command_gather(rn)
+						vils.append(u)
+				_register_order_trails(vils, rn, rn.global_position, col)
+				_spawn_ring_marker(rn.global_position, col, Color("#fef08a"), c_type)
+				AudioDirector.play_sfx_3d("voice_order", rn.global_position, GameState.active_pantheon)
+				GameState.notify("Coletando %s." % rn.get_display_name(), false)
+		"build":
+			if t_node is BuildingActor:
+				var ba := t_node as BuildingActor
+				var vils: Array = []
+				for u in valid_units:
+					if (u as UnitActor).unit_kind == "villager":
+						(u as UnitActor).command_build(ba)
+						vils.append(u)
+				_register_order_trails(vils, ba, ba.global_position, col)
+				_spawn_ring_marker(ba.global_position, col, Color("#93c5fd"), c_type)
+				AudioDirector.play_sfx_3d("voice_order", ba.global_position, GameState.active_pantheon)
+				GameState.notify("Aldeões enviados para construir %s." % ba.get_display_name(), false)
+		"found_tc":
+			if t_node != null and is_instance_valid(t_node):
+				var vils: Array = []
+				for u in valid_units:
+					if (u as UnitActor).unit_kind == "villager":
+						vils.append(u)
+				if not vils.is_empty():
+					_try_build_tc_on_settlement(t_node, vils)
+		"pray":
+			if t_node is BuildingActor:
+				var ba := t_node as BuildingActor
+				var vils: Array = []
+				for u in valid_units:
+					if (u as UnitActor).unit_kind == "villager":
+						(u as UnitActor).command_pray(ba)
+						vils.append(u)
+				_register_order_trails(vils, ba, ba.global_position, col)
+				_spawn_ring_marker(ba.global_position, col, Color("#fef08a"), c_type)
+				AudioDirector.play_sfx_3d("voice_order", ba.global_position, GameState.active_pantheon)
+				GameState.notify("Aldeões adorando no Templo (+Favor).", false)
+		"farm":
+			if t_node is BuildingActor:
+				var ba := t_node as BuildingActor
+				var vils: Array = []
+				for u in valid_units:
+					if (u as UnitActor).unit_kind == "villager" and (u as UnitActor).command_farm(ba):
+						vils.append(u)
+						break
+				if not vils.is_empty():
+					_register_order_trails(vils, ba, ba.global_position, col)
+					_spawn_ring_marker(ba.global_position, col, Color("#fef08a"), c_type)
+					AudioDirector.play_sfx_3d("voice_order", ba.global_position, GameState.active_pantheon)
+					GameState.notify("Aldeão enviado para cultivar Fazenda!", false)
+		"relic":
+			if t_node != null and is_instance_valid(t_node):
+				var heroes: Array = []
+				for u in valid_units:
+					var ua := u as UnitActor
+					if ua.is_hero_unit() and ua.command_pickup_relic(t_node):
+						heroes.append(ua)
+						break
+				if not heroes.is_empty():
+					_register_order_trails(heroes, t_node, t_node.global_position, col)
+					_spawn_ring_marker(t_node.global_position, col, Color("#fef08a"), c_type)
+					GameState.notify("Herói enviado para recolher a Relíquia!", false)
+		"board":
+			if t_node is UnitActor:
+				var ship := t_node as UnitActor
+				var boarded: int = 0
+				var walkers: Array = []
+				for u in valid_units:
+					var ua := u as UnitActor
+					if ua != ship and not ua.is_naval_unit():
+						if ship.board_unit(ua):
+							boarded += 1
+						else:
+							ua.command_move(ship.global_position)
+							walkers.append(ua)
+				if not walkers.is_empty():
+					_register_order_trails(walkers, ship, ship.global_position, col)
+				if boarded > 0:
+					GameState.notify("%d unidade(s) embarcada(s) no Navio de Transporte." % boarded, false)
+				_spawn_ring_marker(ship.global_position, col, Color("#bae6fd"), c_type)
+		"unload":
+			for u in valid_units:
+				var ua := u as UnitActor
+				if ua.unit_kind == "transport_ship" and not ua.garrisoned_units.is_empty():
+					if ua.global_position.distance_to(t_pos) <= 16.0:
+						var cnt: int = ua.unload_all(t_pos)
+						if cnt > 0:
+							GameState.notify("%d unidade(s) desembarcada(s) na costa!" % cnt, false)
+					else:
+						ua.command_move(t_pos)
+						_register_order_trails([ua], null, t_pos, col)
+			_spawn_ring_marker(t_pos, col, Color("#86efac"), c_type)
+		_:
+			_move_units_in_formation(valid_units, t_pos)
+			_register_order_trails(valid_units, null, t_pos, col)
+			_spawn_ring_marker(t_pos, col, Color("#f6e08b"), c_type)
+			AudioDirector.play_sfx_3d("voice_order", t_pos, GameState.active_pantheon)
+
+
+func _register_order_trails(units: Array, target_node: Node3D, target_pos: Vector3, col: Color) -> void:
+	for u in units:
+		if is_instance_valid(u) and u is UnitActor:
+			_active_order_trails[u.get_instance_id()] = {
+				"unit": u,
+				"target_node": target_node,
+				"target_pos": target_pos,
+				"color": col,
+			}
+
+
+func _update_persistent_order_trails() -> void:
+	if _persist_trail_im == null:
+		return
+	_persist_trail_im.clear_surfaces()
+	if _active_order_trails.is_empty():
+		return
+
+	var sel_ids: Dictionary = {}
+	for e in GameState.selected_entities:
+		if is_instance_valid(e) and e is UnitActor:
+			sel_ids[e.get_instance_id()] = true
+
+	var to_erase: Array[int] = []
+	var started: bool = false
+	var mat: StandardMaterial3D = _get_trail_material()
+	var drawn: int = 0
+
+	for uid in _active_order_trails.keys():
+		var info: Dictionary = _active_order_trails[uid]
+		var raw_u: Variant = info.get("unit", null)
+		if raw_u == null or not is_instance_valid(raw_u) or not (raw_u is UnitActor):
+			to_erase.append(int(uid))
+			continue
+		var ua: UnitActor = raw_u as UnitActor
+		if ua.is_dead() or ua.state == UnitActor.State.IDLE:
+			to_erase.append(int(uid))
+			continue
+		var dest: Vector3 = info["target_pos"]
+		var raw_tn: Variant = info.get("target_node", null)
+		if raw_tn != null and is_instance_valid(raw_tn) and raw_tn is Node3D:
+			dest = (raw_tn as Node3D).global_position
+		elif ua.state == UnitActor.State.RETURNING and is_instance_valid(ua.dropoff_building):
+			dest = ua.dropoff_building.global_position
+		var dist_xz: float = Vector2(ua.global_position.x - dest.x, ua.global_position.z - dest.z).length()
+		if dist_xz <= 2.2 and ua.state == UnitActor.State.MOVING:
+			to_erase.append(int(uid))
+			continue
+		# Exibe a trilha suave somente enquanto a unidade estiver selecionada (mantém a tela limpa!)
+		if not sel_ids.has(uid) or dist_xz <= 2.0 or drawn >= 10:
+			continue
+		if not started:
+			_persist_trail_im.surface_begin(Mesh.PRIMITIVE_TRIANGLES, mat)
+			started = true
+		_append_3d_ribbon(_persist_trail_im, ua.global_position, dest, info["color"] as Color, ua.is_naval_unit(), _drag_trail_time, 0.22, 0.52, false)
+		drawn += 1
+
+	if started:
+		_persist_trail_im.surface_end()
+	for eid in to_erase:
+		_active_order_trails.erase(eid)
+
+
+func _append_3d_ribbon(
+	im: ImmediateMesh,
+	from_pos: Vector3,
+	to_pos: Vector3,
+	col: Color,
+	is_naval: bool,
+	time_sec: float,
+	half_w: float,
+	alpha_base: float,
+	draw_arrow: bool
+) -> void:
+	var delta_xz := Vector2(to_pos.x - from_pos.x, to_pos.z - from_pos.z)
+	var total_len: float = delta_xz.length()
+	if total_len < 0.6:
+		return
+	var dir_xz: Vector2 = delta_xz / total_len
+	var perp := Vector3(-dir_xz.y, 0.0, dir_xz.x)
+	var segs: int = clampi(int(total_len / 2.2), 6, 28)
+	var sea_lvl: float = AomOfficialTables.get_active_sea_level()
+
+	for i in range(segs):
+		var t0: float = float(i) / float(segs)
+		var t1: float = float(i + 1) / float(segs)
+		# Padrão tracejado/pulsante correndo da unidade em direção ao alvo
+		var phase: float = fposmod(t0 * 6.0 - time_sec * 3.2, 1.0)
+		var dash_alpha: float = alpha_base * (0.25 + 0.75 * smoothstep(0.0, 0.35, phase) * (1.0 - smoothstep(0.65, 1.0, phase)))
+		var p0 := Vector3(lerpf(from_pos.x, to_pos.x, t0), 0.0, lerpf(from_pos.z, to_pos.z, t0))
+		var p1 := Vector3(lerpf(from_pos.x, to_pos.x, t1), 0.0, lerpf(from_pos.z, to_pos.z, t1))
+		p0.y = (sea_lvl + 0.24) if is_naval else (maxf(BiomeMapGenerator.get_height(p0.x, p0.z), sea_lvl) + 0.22)
+		p1.y = (sea_lvl + 0.24) if is_naval else (maxf(BiomeMapGenerator.get_height(p1.x, p1.z), sea_lvl) + 0.22)
+		var c := Color(col.r, col.g, col.b, dash_alpha)
+		var a: Vector3 = p0 - perp * half_w
+		var b: Vector3 = p0 + perp * half_w
+		var c_pt: Vector3 = p1 + perp * half_w
+		var d: Vector3 = p1 - perp * half_w
+		im.surface_set_color(c); im.surface_add_vertex(a)
+		im.surface_set_color(c); im.surface_add_vertex(b)
+		im.surface_set_color(c); im.surface_add_vertex(c_pt)
+		im.surface_set_color(c); im.surface_add_vertex(a)
+		im.surface_set_color(c); im.surface_add_vertex(c_pt)
+		im.surface_set_color(c); im.surface_add_vertex(d)
+
+	if draw_arrow:
+		var tip := Vector3(to_pos.x, (sea_lvl + 0.26) if is_naval else (maxf(BiomeMapGenerator.get_height(to_pos.x, to_pos.z), sea_lvl) + 0.26), to_pos.z)
+		var back := tip - Vector3(dir_xz.x, 0.0, dir_xz.y) * 1.45
+		back.y = tip.y
+		var ac := Color(col.r, col.g, col.b, minf(1.0, alpha_base + 0.1))
+		im.surface_set_color(ac); im.surface_add_vertex(tip)
+		im.surface_set_color(ac); im.surface_add_vertex(back + perp * (half_w * 2.6))
+		im.surface_set_color(ac); im.surface_add_vertex(back - perp * (half_w * 2.6))

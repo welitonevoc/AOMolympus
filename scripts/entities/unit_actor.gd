@@ -4,7 +4,7 @@ extends CharacterBody3D
 ## Suporta triangulo de contra-ataque, 5 formacoes, 3 posturas, projeteis 3D, Favor Nordico em combate
 ## e Promocao individual de unidades Atlantes para Herois em campo.
 
-enum State { IDLE, MOVING, GATHERING, RETURNING, BUILDING, ATTACKING, PRAYING }
+enum State { IDLE, MOVING, GATHERING, RETURNING, BUILDING, ATTACKING, PRAYING, FARMING }
 
 signal projectile_requested(start_pos: Vector3, target: Node3D, damage: float, faction: String, pantheon: String, kind: String)
 
@@ -47,6 +47,7 @@ var is_promoted_hero: bool = false
 var state: State = State.IDLE
 var target_resource: ResourceNode = null
 var target_building: BuildingActor = null
+var target_farm: BuildingActor = null
 var dropoff_building: BuildingActor = null
 var combat_target: Node3D = null
 var _anchor_pos: Vector3 = Vector3.ZERO
@@ -55,6 +56,7 @@ var carried_kind: String = ""
 var carried_amount: float = 0.0
 var carrying_relic_id: String = ""
 var target_relic_node: Node3D = null
+var garrisoned_units: Array[UnitActor] = []
 var carry_capacity: float = 15.0
 var gather_rate: float = 4.5
 
@@ -223,7 +225,8 @@ func _ready() -> void:
 		if role == "titan":
 			add_to_group("titans")
 	collision_layer = 1
-	collision_mask = 2 | 4
+	# Física fiel ao AoM original (BObstructionManager): resolução 2D XZ determinística sem quique/trepidação contra caixas 3D
+	collision_mask = 0
 	floor_max_angle = deg_to_rad(65.0)
 	floor_snap_length = 0.6
 	floor_stop_on_slope = false
@@ -407,15 +410,17 @@ func _physics_process(delta: float) -> void:
 				_stuck_timer = 0.0
 				state = State.IDLE
 			else:
-				# Watchdog anti-travamento: se a unidade tentar se mover mas ficar colidindo sem sair do lugar por >0.65s
+				# Watchdog anti-travamento: dispara tanto por colisão física quanto por margem de água/penhasco
 				var dist_moved: float = global_position.distance_to(_last_stuck_pos)
-				if dist_moved < 0.06 and get_slide_collision_count() > 0:
+				if dist_moved < 0.04:
 					_stuck_timer += delta
-					if _stuck_timer >= 0.65:
+					if _stuck_timer >= 0.85:
 						velocity = Vector3.ZERO
 						_anchor_pos = global_position
 						_stuck_timer = 0.0
 						state = State.IDLE
+						if auto_scout and faction == "player":
+							_pick_next_auto_scout_point()
 				else:
 					_last_stuck_pos = global_position
 					_stuck_timer = 0.0
@@ -427,6 +432,8 @@ func _physics_process(delta: float) -> void:
 			_process_building(delta)
 		State.PRAYING:
 			_process_praying(delta)
+		State.FARMING:
+			_process_farming(delta)
 		State.ATTACKING:
 			_process_attacking(delta)
 
@@ -434,6 +441,7 @@ func _physics_process(delta: float) -> void:
 func command_move(world_pos: Vector3) -> void:
 	target_resource = null
 	target_building = null
+	_release_farm()
 	combat_target = null
 	_anchor_pos = Vector3(world_pos.x, 0.0, world_pos.z)
 	_stuck_timer = 0.0
@@ -452,10 +460,14 @@ func set_auto_scout(enabled: bool) -> void:
 
 func _pick_next_auto_scout_point() -> void:
 	var half: float = GameState.get_active_arena_size() * 0.42
-	for _i in range(8):
-		var rx: float = _auto_scout_rng.randf_range(-half, half)
-		var rz: float = _auto_scout_rng.randf_range(-half, half)
-		if not preload("res://scripts/world/olympus_map_ecology.gd").is_water(rx, rz):
+	for _i in range(16):
+		var ang: float = _auto_scout_rng.randf_range(0.0, TAU)
+		var dist: float = _auto_scout_rng.randf_range(28.0, 72.0)
+		var rx: float = clampf(global_position.x + cos(ang) * dist, -half, half)
+		var rz: float = clampf(global_position.z + sin(ang) * dist, -half, half)
+		var mid_x: float = (global_position.x + rx) * 0.5
+		var mid_z: float = (global_position.z + rz) * 0.5
+		if RmsBridge.is_walkable_land(rx, rz) and RmsBridge.is_walkable_land(mid_x, mid_z):
 			_anchor_pos = Vector3(rx, 0.0, rz)
 			_stuck_timer = 0.0
 			_last_stuck_pos = global_position
@@ -467,6 +479,7 @@ func _pick_next_auto_scout_point() -> void:
 func command_stop() -> void:
 	target_resource = null
 	target_building = null
+	_release_farm()
 	combat_target = null
 	_anchor_pos = global_position
 	_stuck_timer = 0.0
@@ -481,6 +494,7 @@ func command_attack(target: Node3D) -> void:
 		return
 	target_resource = null
 	target_building = null
+	_release_farm()
 	combat_target = target
 	state = State.ATTACKING
 	if faction == "player":
@@ -488,9 +502,19 @@ func command_attack(target: Node3D) -> void:
 
 
 func command_gather(res_node: ResourceNode) -> void:
-	if unit_kind != "villager" or not is_instance_valid(res_node):
+	if not is_instance_valid(res_node):
+		return
+	var is_aquatic_res: bool = res_node.variant in ["fish", "whale"]
+	if unit_kind == "fishing_ship":
+		if not is_aquatic_res:
+			return
+	elif unit_kind == "villager":
+		if is_aquatic_res:
+			return
+	else:
 		return
 	target_building = null
+	_release_farm()
 	combat_target = null
 	target_resource = res_node
 	state = State.GATHERING
@@ -503,12 +527,76 @@ func command_build(building: BuildingActor) -> void:
 	if unit_kind != "villager" or not is_instance_valid(building) or building.is_constructed:
 		return
 	target_resource = null
+	_release_farm()
 	combat_target = null
 	target_building = building
 	state = State.BUILDING
 	_nav_agent.target_position = Vector3(building.global_position.x, 0.0, building.global_position.z)
 	if faction == "player":
 		AudioDirector.play_voice(pantheon_id, role, "move", global_position)
+
+
+func _release_farm() -> void:
+	if is_instance_valid(target_farm) and target_farm.assigned_farmer == self:
+		target_farm.assigned_farmer = null
+	target_farm = null
+
+
+func command_farm(farm: BuildingActor) -> bool:
+	if unit_kind != "villager" or not is_instance_valid(farm) or farm.is_dead():
+		return false
+	if farm.building_kind != "farm" or not farm.is_constructed:
+		return false
+	# Regra oficial AoM: máximo 1 aldeão por Fazenda
+	if is_instance_valid(farm.assigned_farmer) and farm.assigned_farmer != self:
+		if not (farm.assigned_farmer is UnitActor and (farm.assigned_farmer as UnitActor).is_dead()):
+			return false
+	_release_farm()
+	target_resource = null
+	target_building = null
+	combat_target = null
+	auto_scout = false
+	target_farm = farm
+	farm.assigned_farmer = self
+	carried_kind = "food"
+	state = State.FARMING
+	_nav_agent.target_position = Vector3(farm.global_position.x, 0.0, farm.global_position.z)
+	if faction == "player":
+		AudioDirector.play_voice(pantheon_id, role, "move", global_position)
+	return true
+
+
+func _process_farming(delta: float) -> void:
+	if not is_instance_valid(target_farm) or target_farm.is_dead() or not target_farm.is_constructed:
+		_release_farm()
+		state = State.IDLE
+		return
+	var farm_work_pos: Vector3 = target_farm.global_position + Vector3(0.4, 0.0, 0.4)
+	var dist_xz: float = Vector2(global_position.x - farm_work_pos.x, global_position.z - farm_work_pos.z).length()
+	if dist_xz > 1.75:
+		_step_navigation(delta)
+		return
+	velocity = Vector3.ZERO
+	_face_towards(target_farm.global_position, delta)
+	if not _set_visual_action("gather_farm"):
+		_animate_work()
+	if faction == "player":
+		_gather_sfx_timer -= delta
+		if _gather_sfx_timer <= 0.0:
+			_gather_sfx_timer = 1.6
+			AudioDirector.play_sfx_3d("gather_forage", global_position, pantheon_id)
+	var p: Dictionary = PantheonCatalog.get_pantheon(pantheon_id)
+	var mult: float = float(p.get("gather_multiplier", 1.0))
+	var taken: float = gather_rate * 0.85 * mult * delta
+	carried_kind = "food"
+	if bool(p.get("autonomous_gather", false)):
+		if faction == "player":
+			GameState.add_resource("food", taken)
+		_update_carry_visual(false)
+		return
+	carried_amount += taken
+	if carried_amount >= carry_capacity:
+		_begin_return()
 
 
 func set_formation(new_formation: String) -> void:
@@ -520,7 +608,43 @@ func set_stance(new_stance: String) -> void:
 
 
 func is_hero_unit() -> bool:
-	return role == "hero" or is_promoted_hero
+	return role == "hero" or unit_kind == "priest" or is_promoted_hero
+
+
+func is_naval_unit() -> bool:
+	return unit_kind in ["fishing_ship", "trireme", "transport_ship"]
+
+
+func board_unit(u: UnitActor) -> bool:
+	if unit_kind != "transport_ship" or u == null or not is_instance_valid(u):
+		return false
+	if u.faction != faction or u.is_naval_unit() or garrisoned_units.size() >= 10:
+		return false
+	if global_position.distance_to(u.global_position) > 9.5:
+		return false
+	garrisoned_units.append(u)
+	u.visible = false
+	u.set_physics_process(false)
+	return true
+
+
+func unload_all(shore_pos: Vector3) -> int:
+	if unit_kind != "transport_ship" or garrisoned_units.is_empty():
+		return 0
+	var unloaded: int = 0
+	for i in range(garrisoned_units.size()):
+		var u: UnitActor = garrisoned_units[i]
+		if u == null or not is_instance_valid(u):
+			continue
+		var ang: float = float(i) * (TAU / maxf(1.0, float(garrisoned_units.size())))
+		var drop := shore_pos + Vector3(cos(ang) * 2.2, 0.0, sin(ang) * 2.2)
+		drop.y = BiomeMapGenerator.get_height(drop.x, drop.z)
+		u.global_position = drop
+		u.visible = true
+		u.set_physics_process(true)
+		unloaded += 1
+	garrisoned_units.clear()
+	return unloaded
 
 
 func command_pickup_relic(altar: Node3D) -> bool:
@@ -547,12 +671,12 @@ func _process_relic_carry(delta: float = 0.0) -> void:
 			target_relic_node = null
 			# Procura o Templo aliado mais próximo para consagrar
 			for b in get_tree().get_nodes_in_group("buildings"):
-				if b is BuildingActor and b.faction == faction and b.building_kind == "temple" and not b.is_destroyed:
+				if b is BuildingActor and b.faction == faction and b.building_kind == "temple" and b.is_constructed and not b.is_dead():
 					command_move(b.global_position)
 					break
 	elif carrying_relic_id != "":
 		for b in get_tree().get_nodes_in_group("buildings"):
-			if b is BuildingActor and b.faction == faction and b.building_kind == "temple" and not b.is_destroyed:
+			if b is BuildingActor and b.faction == faction and b.building_kind == "temple" and b.is_constructed and not b.is_dead():
 				if global_position.distance_to(b.global_position) <= 4.5:
 					OlympusRelicCatalog.sanctify_relic(carrying_relic_id, f_id)
 					carrying_relic_id = ""
@@ -663,11 +787,18 @@ func get_status_text() -> String:
 		State.MOVING:
 			base_txt = "Em marcha · HP %d/%d · %s" % [current_hp, max_hp, form_short]
 		State.GATHERING:
-			base_txt = "Coletando %s (%.0f/%.0f)" % [_resource_label(carried_kind), carried_amount, carry_capacity]
+			if unit_kind == "fishing_ship":
+				base_txt = "Pescando (%.0f/%.0f)" % [carried_amount, carry_capacity]
+			else:
+				base_txt = "Coletando %s (%.0f/%.0f)" % [_resource_label(carried_kind), carried_amount, carry_capacity]
 		State.RETURNING:
 			base_txt = "Entregando %s (%.0f)" % [_resource_label(carried_kind), carried_amount]
 		State.BUILDING:
 			base_txt = "Construindo estrutura..."
+		State.FARMING:
+			base_txt = "Cultivando Fazenda (%.0f/%.0f)" % [carried_amount, carry_capacity]
+		State.PRAYING:
+			base_txt = "Adorando no Templo (+Favor)"
 		_:
 			if role == "worker":
 				base_txt = "Ocioso · HP %d/%d" % [current_hp, max_hp]
@@ -808,7 +939,8 @@ func _process_gathering(delta: float) -> void:
 
 	var res_pos_xz := Vector2(target_resource.global_position.x, target_resource.global_position.z)
 	var my_pos_xz := Vector2(global_position.x, global_position.z)
-	if my_pos_xz.distance_to(res_pos_xz) > 2.4:
+	var gather_reach: float = 4.4 if unit_kind == "fishing_ship" else 2.4
+	if my_pos_xz.distance_to(res_pos_xz) > gather_reach:
 		if target_resource.is_fauna_animal():
 			_nav_agent.target_position = Vector3(target_resource.global_position.x, 0.0, target_resource.global_position.z)
 		_step_navigation(delta)
@@ -858,6 +990,21 @@ func _process_gathering(delta: float) -> void:
 
 
 func _begin_return() -> void:
+	# Carro de Boi nórdico atua como ponto de entrega móvel
+	if pantheon_id == "norse" and not is_naval_unit():
+		var ox_group: String = "faction_player" if faction == "player" else "faction_enemy"
+		for n in get_tree().get_nodes_in_group(ox_group):
+			if n is UnitActor and (n as UnitActor).unit_kind == "ox_cart" and (n as UnitActor).current_hp > 0:
+				if global_position.distance_to((n as Node3D).global_position) <= 6.5:
+					if faction == "player":
+						GameState.add_resource(carried_kind, carried_amount)
+					carried_amount = 0.0
+					_update_carry_visual(false)
+					if is_instance_valid(target_resource):
+						state = State.GATHERING
+					else:
+						state = State.IDLE
+					return
 	dropoff_building = _find_nearest_town_center()
 	if dropoff_building == null:
 		GameState.add_resource(carried_kind, carried_amount)
@@ -876,17 +1023,22 @@ func _process_returning(delta: float) -> void:
 		if dropoff_building == null:
 			state = State.IDLE
 			return
-	var drop_fp: float = float(PantheonCatalog.get_building_spec(dropoff_building.building_kind).get("footprint", 2.4))
+	var drop_obs: float = dropoff_building.get_obstruction_radius()
 	var dist_xz: float = Vector2(global_position.x - dropoff_building.global_position.x, global_position.z - dropoff_building.global_position.z).length()
-	if dist_xz > drop_fp + 2.2:
+	var drop_reach: float = drop_obs + (6.2 if unit_kind == "fishing_ship" else 2.2)
+	if dist_xz > drop_reach:
 		_step_navigation(delta)
 		return
 
-	GameState.add_resource(carried_kind, carried_amount)
+	if faction == "player":
+		GameState.add_resource(carried_kind, carried_amount)
 	carried_amount = 0.0
 	_update_carry_visual(false)
 
-	if is_instance_valid(target_resource):
+	if is_instance_valid(target_farm) and not target_farm.is_dead() and target_farm.is_constructed:
+		state = State.FARMING
+		_nav_agent.target_position = target_farm.global_position
+	elif is_instance_valid(target_resource):
 		state = State.GATHERING
 		_nav_agent.target_position = target_resource.global_position
 	else:
@@ -902,9 +1054,10 @@ func _process_building(delta: float) -> void:
 		target_building = null
 		state = State.IDLE
 		return
-	var spec: Dictionary = PantheonCatalog.get_building_spec(target_building.building_kind)
-	var reach: float = float(spec["footprint"]) + 2.5
-	if global_position.distance_to(target_building.global_position) > reach:
+	var obs_r: float = target_building.get_obstruction_radius()
+	var reach: float = (2.8 if target_building.is_non_solid() else obs_r + 2.2)
+	var dist_xz: float = Vector2(global_position.x - target_building.global_position.x, global_position.z - target_building.global_position.z).length()
+	if dist_xz > reach:
 		_step_navigation(delta)
 		return
 	velocity = Vector3.ZERO
@@ -920,7 +1073,10 @@ func _process_building(delta: float) -> void:
 			AudioDirector.play_sfx_3d("build_step", global_position, pantheon_id)
 
 	if target_building.advance_construction(delta):
+		var finished_bldg: BuildingActor = target_building
 		target_building = null
+		if finished_bldg.building_kind == "farm" and command_farm(finished_bldg):
+			return
 		state = State.IDLE
 		# Limpa animação de construção (martelo) e volta para idle
 		_set_visual_action("idle")
@@ -930,18 +1086,17 @@ func command_pray(temple: BuildingActor) -> void:
 	if not is_instance_valid(temple):
 		return
 	target_resource = null
+	_release_farm()
 	combat_target = null
 	target_building = temple
 	auto_scout = false
 	state = State.PRAYING
-	# Posiciona o alvo na borda do templo (fora da colisão), perto do aldeão
-	# Usa b_fp + 1.0 para ficar bem na borda, dentro do limite de parada (_process_praying usa b_fp + 1.5)
-	var b_fp: float = float(PantheonCatalog.get_building_spec(temple.building_kind).get("footprint", 2.4))
+	var b_obs: float = temple.get_obstruction_radius()
 	var to_temple: Vector3 = temple.global_position - global_position
 	to_temple.y = 0.0
 	if to_temple.length_squared() > 0.001:
 		var dir_from_temple: Vector3 = -to_temple.normalized()
-		var edge_pos: Vector3 = temple.global_position + dir_from_temple * (b_fp + 1.0)
+		var edge_pos: Vector3 = temple.global_position + dir_from_temple * (b_obs + 1.2)
 		_nav_agent.target_position = edge_pos
 	else:
 		_nav_agent.target_position = temple.global_position
@@ -959,10 +1114,9 @@ func _process_praying(delta: float) -> void:
 		# Volta para animação idle ao parar de orar
 		_set_visual_action("idle")
 		return
-	var b_fp: float = float(PantheonCatalog.get_building_spec(target_building.building_kind).get("footprint", 2.4))
+	var b_obs: float = target_building.get_obstruction_radius()
 	var dist_xz: float = Vector2(global_position.x - target_building.global_position.x, global_position.z - target_building.global_position.z).length()
-	# Precisa chegar na borda do templo (fora da colisão) para começar a orar
-	if dist_xz > b_fp + 1.5:
+	if dist_xz > b_obs + 1.9:
 		_step_navigation(delta)
 		_prayer_timer = 0.0
 		return
@@ -977,6 +1131,9 @@ func _process_praying(delta: float) -> void:
 
 ## Mantem a unidade sobre o relevo: usa raycast fisico no terreno (camada 1) com fallback para BiomeMapGenerator.
 func _snap_to_terrain(delta: float) -> void:
+	if is_naval_unit():
+		global_position.y = AomOfficialTables.get_active_sea_level()
+		return
 	var ground_y: float = BiomeMapGenerator.get_height(global_position.x, global_position.z)
 	var space_state := get_world_3d().direct_space_state
 	if space_state != null:
@@ -997,6 +1154,8 @@ func _step_navigation(delta: float) -> void:
 	var target_dest := Vector3.ZERO
 	if state == State.GATHERING and is_instance_valid(target_resource):
 		target_dest = target_resource.global_position
+	elif state == State.FARMING and is_instance_valid(target_farm):
+		target_dest = target_farm.global_position + Vector3(0.4, 0.0, 0.4)
 	elif state == State.RETURNING and is_instance_valid(dropoff_building):
 		target_dest = dropoff_building.global_position
 	elif state == State.BUILDING and is_instance_valid(target_building):
@@ -1008,7 +1167,8 @@ func _step_navigation(delta: float) -> void:
 	else:
 		target_dest = _nav_agent.target_position
 
-	var next_point: Vector3 = target_dest
+	# Contorno determinístico por quina de obstrução (física 2D XZ do AoM Bang! Engine — zero trepidação!)
+	var next_point: Vector3 = _route_around_solid_buildings(target_dest)
 
 	var dir: Vector3 = next_point - global_position
 	dir.y = 0.0
@@ -1018,44 +1178,62 @@ func _step_navigation(delta: float) -> void:
 	dir = dir.normalized()
 	var speed_mult: float = float(PantheonCatalog.get_formation(formation_id).get("speed_mult", 1.0))
 	speed_mult *= BiomeMapGenerator.get_terrain_speed_modifier(global_position.x, global_position.z)
-	if _avoid_timer > 0.0:
-		_avoid_timer = maxf(0.0, _avoid_timer - delta)
-		if _avoid_timer <= 0.0:
-			_avoid_side = 0.0
+
 	var sep: Vector3 = _compute_unit_separation()
-	var avoid: Vector3 = _compute_obstacle_avoidance(dir, target_dest)
-	var move_dir: Vector3 = (dir + sep * 0.45 + avoid * 1.35).normalized()
+	var move_dir: Vector3 = (dir + sep * 0.38).normalized()
 	var prev_pos := global_position
+	var step_vec: Vector3 = move_dir * base_speed * speed_mult * delta
+	global_position.x += step_vec.x
+	global_position.z += step_vec.z
 	velocity = move_dir * base_speed * speed_mult
-	move_and_slide()
-	if global_position.distance_squared_to(prev_pos) < 0.00001 and get_slide_collision_count() == 0:
-		global_position += move_dir * base_speed * speed_mult * delta
-	if get_slide_collision_count() > 0:
-		var col := get_slide_collision(0)
-		if col != null:
-			var n: Vector3 = col.get_normal()
-			if n.y < 0.45:
-				n.y = 0.0
-				if n.length_squared() > 0.01:
-					var tangent: Vector3 = Vector3(-n.z, 0.0, n.x).normalized()
-					if _avoid_side != 0.0:
-						var side_vec: Vector3 = Vector3(-dir.z, 0.0, dir.x) * _avoid_side
-						if tangent.dot(side_vec) < 0.0:
-							tangent = -tangent
-					elif tangent.dot(dir) < 0.0:
-						tangent = -tangent
-					velocity = tangent * base_speed * speed_mult * 0.9
-					move_and_slide()
-					# Deslocamento sutil ao longo da normal de colisao para impedir que a capsula fique cravada no obstaculo
-					if n.length_squared() > 0.01:
-						global_position += n * (0.04 * delta * base_speed)
 
-					if get_slide_collision_count() > 0 and _avoid_side == 0.0:
-						_avoid_side = 1.0 if (randf() > 0.5) else -1.0
-						_avoid_timer = 0.8
+	# Projeção limpa fora de obstruções sólidas 2D XZ (edifícios sólidos + recursos) — deslize suave sem quicar!
+	if not is_naval_unit():
+		_resolve_aom_obstructions()
 
-	_face_towards(global_position + move_dir, delta)
-	if _set_visual_action("walk"):
+	# Grade real de passabilidade do RMS (terra / água / vau raso / penhasco bloqueado / gelo)
+	if RmsBridge._pass_grid_w > 0:
+		var prev_pcode: int = RmsBridge.get_passability(prev_pos.x, prev_pos.z)
+		var pcode: int = RmsBridge.get_passability(global_position.x, global_position.z)
+		if is_naval_unit():
+			var new_ok: bool = (pcode == RmsRuntime.PASS_WATER or pcode == RmsRuntime.PASS_SHALLOWS)
+			var prev_ok: bool = (prev_pcode == RmsRuntime.PASS_WATER or prev_pcode == RmsRuntime.PASS_SHALLOWS)
+			if not new_ok and prev_ok:
+				var try_x: int = RmsBridge.get_passability(global_position.x, prev_pos.z)
+				var try_z: int = RmsBridge.get_passability(prev_pos.x, global_position.z)
+				if try_x == RmsRuntime.PASS_WATER or try_x == RmsRuntime.PASS_SHALLOWS:
+					global_position.z = prev_pos.z
+				elif try_z == RmsRuntime.PASS_WATER or try_z == RmsRuntime.PASS_SHALLOWS:
+					global_position.x = prev_pos.x
+				else:
+					global_position.x = prev_pos.x
+					global_position.z = prev_pos.z
+					velocity = Vector3.ZERO
+			global_position.y = AomOfficialTables.get_active_sea_level()
+		else:
+			var new_blocked: bool = (pcode == RmsRuntime.PASS_WATER or pcode == RmsRuntime.PASS_CLIFF_BLOCKED)
+			var prev_blocked: bool = (prev_pcode == RmsRuntime.PASS_WATER or prev_pcode == RmsRuntime.PASS_CLIFF_BLOCKED)
+			if new_blocked and not prev_blocked:
+				var p_x: int = RmsBridge.get_passability(global_position.x, prev_pos.z)
+				var p_z: int = RmsBridge.get_passability(prev_pos.x, global_position.z)
+				if p_x != RmsRuntime.PASS_WATER and p_x != RmsRuntime.PASS_CLIFF_BLOCKED:
+					global_position.z = prev_pos.z
+				elif p_z != RmsRuntime.PASS_WATER and p_z != RmsRuntime.PASS_CLIFF_BLOCKED:
+					global_position.x = prev_pos.x
+				else:
+					global_position.x = prev_pos.x
+					global_position.z = prev_pos.z
+
+	var actual_disp: Vector3 = global_position - prev_pos
+	actual_disp.y = 0.0
+	_face_towards(global_position + (actual_disp.normalized() if actual_disp.length_squared() > 0.0001 else move_dir), delta)
+
+	# Animação real AoM: "carry" ao carregar recurso de volta, "walk" ao caminhar
+	var move_anim: String = "carry" if (state == State.RETURNING and carried_amount > 0.0) else "walk"
+	var played_move: bool = _set_visual_action(move_anim)
+	if not played_move and move_anim != "walk":
+		played_move = _set_visual_action("walk")
+	if played_move:
 		if _visual_holder != null:
 			_visual_holder.position.y = 0.0
 			_visual_holder.rotation.x = 0.0
@@ -1064,6 +1242,124 @@ func _step_navigation(delta: float) -> void:
 	elif _visual_holder != null:
 		_visual_holder.position.y = absf(sin(_anim_time * 10.5)) * 0.09
 		_visual_holder.rotation.x = 0.0
+
+
+func _route_around_solid_buildings(target_dest: Vector3) -> Vector3:
+	if is_naval_unit():
+		return target_dest
+	var p0 := Vector2(global_position.x, global_position.z)
+	var p1 := Vector2(target_dest.x, target_dest.z)
+	var seg: Vector2 = p1 - p0
+	var seg_len: float = seg.length()
+	if seg_len < 0.5:
+		return target_dest
+	var unit_r: float = 0.65
+	var best_t: float = 1.0
+	var blocking_b: BuildingActor = null
+	var blocking_r: float = 0.0
+
+	for b in get_tree().get_nodes_in_group("buildings"):
+		if not is_instance_valid(b) or not (b is BuildingActor):
+			continue
+		var ba := b as BuildingActor
+		if ba.is_dead() or ba.is_non_solid():
+			continue
+		if ba == target_building or ba == dropoff_building or ba == combat_target:
+			continue
+		var r: float = ba.get_obstruction_radius() + unit_r
+		var bc := Vector2(ba.global_position.x, ba.global_position.z)
+		var t_hit: float = _segment_hits_aabb(p0, p1, bc - Vector2(r, r), bc + Vector2(r, r))
+		if t_hit >= 0.0 and t_hit < best_t:
+			best_t = t_hit
+			blocking_b = ba
+			blocking_r = r + 0.55
+
+	if blocking_b == null:
+		return target_dest
+
+	# Escolhe deterministicamente a quina mais curta do AABB da construção (sem oscilar lados!)
+	var c := Vector2(blocking_b.global_position.x, blocking_b.global_position.z)
+	var corners: Array[Vector2] = [
+		c + Vector2(-blocking_r, -blocking_r),
+		c + Vector2(blocking_r, -blocking_r),
+		c + Vector2(blocking_r, blocking_r),
+		c + Vector2(-blocking_r, blocking_r),
+	]
+	var best_corner: Vector2 = corners[0]
+	var best_cost: float = INF
+	for cn in corners:
+		var cost: float = p0.distance_to(cn) + cn.distance_to(p1)
+		if p0.distance_to(cn) < 0.7:
+			continue
+		if cost < best_cost:
+			best_cost = cost
+			best_corner = cn
+	return Vector3(best_corner.x, target_dest.y, best_corner.y)
+
+
+func _segment_hits_aabb(p0: Vector2, p1: Vector2, bmin: Vector2, bmax: Vector2) -> float:
+	var d: Vector2 = p1 - p0
+	var tmin: float = 0.0
+	var tmax: float = 1.0
+	if absf(d.x) < 0.0001:
+		if p0.x < bmin.x or p0.x > bmax.x:
+			return -1.0
+	else:
+		var inv_x: float = 1.0 / d.x
+		var tx1: float = (bmin.x - p0.x) * inv_x
+		var tx2: float = (bmax.x - p0.x) * inv_x
+		tmin = maxf(tmin, minf(tx1, tx2))
+		tmax = minf(tmax, maxf(tx1, tx2))
+	if absf(d.y) < 0.0001:
+		if p0.y < bmin.y or p0.y > bmax.y:
+			return -1.0
+	else:
+		var inv_y: float = 1.0 / d.y
+		var ty1: float = (bmin.y - p0.y) * inv_y
+		var ty2: float = (bmax.y - p0.y) * inv_y
+		tmin = maxf(tmin, minf(ty1, ty2))
+		tmax = minf(tmax, maxf(ty1, ty2))
+	if tmax >= tmin and tmax > 0.0 and tmin < 1.0:
+		return tmin
+	return -1.0
+
+
+func _resolve_aom_obstructions() -> void:
+	var unit_r: float = 0.52
+	# 1. Caixas de obstrução sólidas das construções (proto101x.xmb — Farm é NonSolid e ignorada)
+	for b in get_tree().get_nodes_in_group("buildings"):
+		if not is_instance_valid(b) or not (b is BuildingActor):
+			continue
+		var ba := b as BuildingActor
+		if ba.is_dead() or ba.is_non_solid():
+			continue
+		var r: float = ba.get_obstruction_radius() + unit_r
+		var dx: float = global_position.x - ba.global_position.x
+		var dz: float = global_position.z - ba.global_position.z
+		if absf(dx) < r and absf(dz) < r:
+			var pen_x: float = r - absf(dx)
+			var pen_z: float = r - absf(dz)
+			if pen_x < pen_z:
+				global_position.x = ba.global_position.x + (r if dx >= 0.0 else -r)
+			else:
+				global_position.z = ba.global_position.z + (r if dz >= 0.0 else -r)
+
+	# 2. Recursos sólidos (minas de ouro e troncos de árvores) — deslize circular suave sem travar
+	for res in get_tree().get_nodes_in_group("resources"):
+		if not is_instance_valid(res) or not (res is ResourceNode):
+			continue
+		var rn := res as ResourceNode
+		if rn == target_resource or rn.is_depleted() or rn.is_fauna_animal() or rn.variant in ["fish", "whale"]:
+			continue
+		var rr: float = (1.85 if rn.resource_kind == "gold" else 0.95) + unit_r
+		var diff_x: float = global_position.x - rn.global_position.x
+		var diff_z: float = global_position.z - rn.global_position.z
+		var d2: float = diff_x * diff_x + diff_z * diff_z
+		if d2 > 0.0001 and d2 < rr * rr:
+			var dist: float = sqrt(d2)
+			var push_s: float = rr / dist
+			global_position.x = rn.global_position.x + diff_x * push_s
+			global_position.z = rn.global_position.z + diff_z * push_s
 
 
 func _compute_obstacle_avoidance(desired_dir: Vector3, _target_dest: Vector3) -> Vector3:
@@ -1097,7 +1393,7 @@ func _compute_obstacle_avoidance(desired_dir: Vector3, _target_dest: Vector3) ->
 			continue
 		var rn := r as ResourceNode
 		var is_animal: bool = rn.resource_kind == "food" and rn.variant != "berry" and not (rn.variant in ["fish", "whale"])
-		var avoid_r: float = 1.45 if is_animal else 2.1
+		var avoid_r: float = 3.2 if rn.resource_kind == "gold" else (1.45 if is_animal else 2.2)
 		var to_obs: Vector3 = rn.global_position - global_position
 		to_obs.y = 0.0
 		var dist: float = to_obs.length()
@@ -1146,11 +1442,14 @@ func _set_visual_action(action: String) -> bool:
 				if prev_action != action or _anim_player == null or not is_instance_valid(_anim_player):
 					_anim_player = _find_anim_player(_visual_holder)
 				if _anim_player != null and is_instance_valid(_anim_player):
-					var cur_anim_name: String = _anim_player.current_animation
-					if cur_anim_name != "":
+					var alist: PackedStringArray = _anim_player.get_animation_list()
+					if alist.size() > 0:
+						var cur_anim_name: String = _anim_player.current_animation if _anim_player.current_animation != "" else alist[0]
 						var anim_res: Animation = _anim_player.get_animation(cur_anim_name)
 						if anim_res != null and action != "death" and anim_res.loop_mode == Animation.LOOP_NONE:
 							anim_res.loop_mode = Animation.LOOP_LINEAR
+						if not _anim_player.is_playing() and action != "death":
+							_anim_player.play(cur_anim_name)
 				return true
 	if _anim_player != null and is_instance_valid(_anim_player) and _anim_player.has_animation(action):
 		if _anim_player.current_animation != action:
@@ -1248,7 +1547,14 @@ func _rebuild_visual() -> void:
 		_visual_holder.scale = Vector3(2.5, 2.5, 2.5)
 	_anim_player = _find_anim_player(mesh_root)
 	if _anim_player != null:
-		_play_named_anim("base")
+		var alist_init: PackedStringArray = _anim_player.get_animation_list()
+		if alist_init.size() > 0:
+			var a0: Animation = _anim_player.get_animation(alist_init[0])
+			if a0 != null:
+				a0.loop_mode = Animation.LOOP_LINEAR
+			_anim_player.play(alist_init[0])
+		else:
+			_play_named_anim("base")
 
 
 func _find_anim_player(node: Node) -> AnimationPlayer:
@@ -1289,6 +1595,7 @@ func _die() -> void:
 	if _dead:
 		return
 	_dead = true
+	_release_farm()
 	AudioDirector.play_sfx_3d("unit_death", global_position, pantheon_id)
 	if faction == "player":
 		GameState.add_population_used(-pop_cost)
@@ -1361,7 +1668,9 @@ func _find_nearest_town_center() -> BuildingActor:
 		if not bld.is_constructed:
 			continue
 		var accepts: bool = (bld.building_kind == "town_center")
-		if not accepts:
+		if unit_kind == "fishing_ship":
+			accepts = (bld.building_kind == "dock")
+		elif not accepts:
 			var spec: Dictionary = PantheonCatalog.get_building_spec(bld.building_kind)
 			var dropoffs: Array = spec.get("dropoff_resources", [])
 			if not carried_kind.is_empty() and dropoffs.has(carried_kind):
@@ -1375,7 +1684,7 @@ func _find_nearest_town_center() -> BuildingActor:
 			if d < best_d:
 				best_d = d
 				best = bld
-	if best != null:
+	if best != null or unit_kind == "fishing_ship":
 		return best
 	# Fallback para player_town_centers
 	for node in get_tree().get_nodes_in_group("player_town_centers"):
@@ -1396,6 +1705,11 @@ func _find_nearest_resource(kind: String) -> ResourceNode:
 	for node in get_tree().get_nodes_in_group("resources"):
 		if node is ResourceNode and (node as ResourceNode).resource_kind == kind and (node as ResourceNode).remaining > 0.0:
 			var res_node := node as ResourceNode
+			var is_aquatic_res: bool = res_node.variant in ["fish", "whale"]
+			if unit_kind == "fishing_ship" and not is_aquatic_res:
+				continue
+			if unit_kind != "fishing_ship" and is_aquatic_res:
+				continue
 			var d: float = global_position.distance_squared_to(res_node.global_position)
 			if d < best_d:
 				best_d = d

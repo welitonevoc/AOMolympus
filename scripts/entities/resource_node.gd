@@ -26,7 +26,7 @@ func setup(kind: String, amount: float, p_variant: String = "") -> void:
 func _ready() -> void:
 	add_to_group("resources")
 	if variant in ["fish", "whale"]:
-		position.y = -0.35
+		position.y = AomOfficialTables.get_active_sea_level()
 	else:
 		# Encaixa a base do recurso perfeitamente na superficie do relevo
 		position.y = BiomeMapGenerator.get_height(position.x, position.z)

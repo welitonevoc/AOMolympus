@@ -426,7 +426,7 @@ void fragment() {
 	col = mix(col, foam_color.rgb, foam);
 
 	ALBEDO = col;
-	ALPHA = mix(0.88, 1.0, foam) * smoothstep(0.0, 0.08, depth + 0.02);
+	ALPHA = mix(0.88, 1.0, foam) * smoothstep(0.02, 0.22, depth);
 	ROUGHNESS = mix(0.22, 0.9, foam);
 	METALLIC = 0.0;
 	SPECULAR = 0.18;

@@ -11,6 +11,8 @@ const TEX_DIR: String = "res://assets/textures/terrain/aom/"
 ## bioma -> [[R_a,R_b],[G_a,G_b],[B_a,B_b],[A_a,A_b], cliff]
 const BIOME_LAYERS: Dictionary = {
 	"mediterranean": [["grassa", "grassb"], ["grassdirt50", "grassdirt75"], ["forestflooroak", "forestfloorpine"], ["shorelinemediterraneanb", "sanda"], "cliffgreeka"],
+	"alfheim": [["grassa", "grassb"], ["grassdirt25", "grassdirt50"], ["forestfloorpine", "forestflooroak"], ["greekroada", "grassdirt25"], "cliffgreeka"],
+	"savannah": [["savannaha", "savannahb"], ["savannahc", "sanda"], ["forestfloorsavannah", "forestfloorpalm"], ["shorelineredseab", "sanda"], "cliffegyptiana"],
 	"nile_desert": [["sanda", "sandb"], ["sanddirt50", "sandc"], ["forestfloorpalm", "savannaha"], ["shorelineredseab", "sandd"], "cliffegyptiana"],
 	"nordic_tundra": [["tundrarocka", "snowb"], ["tundragrassa", "snowgrass50"], ["tundragrassb", "forestfloortundra"], ["shorelinetundraa", "icea"], "cliffnorsea"],
 	"erebus_volcanic": [["hades4", "hades5"], ["hades3", "hades7"], ["hadesbuildable1", "hadesbuildable2"], ["hades1", "hades2"], "hadescliff"],
@@ -58,7 +60,30 @@ static func vertex_weights(ttype: String, h: float, water_level: float) -> Color
 	return w.lerp(Color(0, 0, 0, 1), shore)
 
 
-static func make_splat_material(biome_id: String, map_seed: int, tile_meters: float = 6.0) -> ShaderMaterial:
+## Peso de splat (Color RGBA) para nomes oficiais de terreno AoM (vindos dos 27 scripts `.xs`).
+static func vertex_weights_for_aom_terrain(terrain_name: String, h: float, water_level: float, pass_code: int = 0) -> Color:
+	var t: String = terrain_name.to_lower()
+	var w := Color(0, 0, 0, 0)
+	if pass_code == 4 or t.contains("icea") or t.contains("iceb") or t.contains("icec"):
+		# Gelo de Ghost Lake -> camada A (icea)
+		return Color(0, 0, 0, 1)
+	if t.contains("greekroad"):
+		w.a = 1.0
+	elif t.contains("forest") or t.contains("tundragrassb") or t.contains("hadesbuildable") or t.contains("marshb"):
+		w.b = 1.0
+	elif t.contains("dirt") or t.contains("road") or t.contains("hades3") or t.contains("hades7") or t.contains("savannahb") or t.contains("savannahc") or t.contains("tundragrassa") or t.contains("snowgrass") or t.contains("marshc"):
+		w.g = 1.0
+	elif t.contains("shore") or t.contains("river") or t.contains("coral") or t.contains("beach") or t.contains("water") or t.contains("hades1") or t.contains("hades2"):
+		w.a = 1.0
+	else:
+		w.r = 1.0
+	if water_level > -50.0:
+		var shore: float = 1.0 - smoothstep(water_level + 0.05, water_level + 0.72, h)
+		w = w.lerp(Color(0, 0, 0, 1), shore)
+	return w
+
+
+static func make_splat_material(biome_id: String, map_seed: int, tile_meters: float = 6.0, cliff_override_stem: String = "") -> ShaderMaterial:
 	var layers: Array = BIOME_LAYERS.get(biome_id, BIOME_LAYERS["mediterranean"])
 	var mat := ShaderMaterial.new()
 	mat.shader = _shader()
@@ -66,7 +91,8 @@ static func make_splat_material(biome_id: String, map_seed: int, tile_meters: fl
 	for i in range(4):
 		mat.set_shader_parameter("tex_%s1" % names[i], load_texture(String(layers[i][0])))
 		mat.set_shader_parameter("tex_%s2" % names[i], load_texture(String(layers[i][1])))
-	mat.set_shader_parameter("tex_cliff", load_texture(String(layers[4])))
+	var cliff_stem: String = cliff_override_stem if (cliff_override_stem != "" and load_texture(cliff_override_stem) != null) else String(layers[4])
+	mat.set_shader_parameter("tex_cliff", load_texture(cliff_stem))
 	var blend_tex: Texture2D = load_texture("blendedgebh")
 	if blend_tex != null:
 		mat.set_shader_parameter("tex_blend", blend_tex)
@@ -162,7 +188,7 @@ void fragment() {
 	w = max(w + (edge_noise - 0.5) * 0.35 * step(0.02, w) * step(w, vec4(0.98)), vec4(0.0));
 	w /= max(w.r + w.g + w.b + w.a, 0.001);
 	vec3 col = layer(tex_r1, tex_r2, uv, m) * w.r + layer(tex_g1, tex_g2, uv, m) * w.g
-		+ layer(tex_b1, tex_b2, uv, m) * w.b + layer(tex_a1, tex_a2, uv, m) * w.a;
+		+ layer(tex_b1, tex_b2, uv, m) * w.b + layer(tex_a1, tex_a2, uv, m) * 0.85 * w.a;
 	vec3 cliff = texture(tex_cliff, vec2(v_pos.x + v_pos.z, v_pos.y * 1.6) / tile_meters).rgb;
 	float slope = 1.0 - clamp(v_nrm.y, 0.0, 1.0);
 	float cm = smoothstep(0.18, 0.40, slope + (m - 0.5) * 0.08);

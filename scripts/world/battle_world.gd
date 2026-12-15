@@ -31,6 +31,10 @@ var _command_bindings: OlympusCommandBindings = null
 var _last_idle_villager_idx: int = -1
 var _auto_economy_timer: float = 0.0
 var _mp_snapshot_timer: float = 0.0
+var _koth_vault_node: Node3D = null
+var _koth_owner: String = ""
+var _koth_timer: float = 300.0
+var _active_map_rules: Dictionary = {}
 
 
 func _process(delta: float) -> void:
@@ -45,6 +49,8 @@ func _process(delta: float) -> void:
 		GameState.add_resource("food", fd_gen * delta)
 	if not GameState.match_started:
 		return
+	if _koth_vault_node != null and is_instance_valid(_koth_vault_node):
+		_process_koth_vault(delta)
 	_auto_economy_timer += delta
 	if _auto_economy_timer >= 2.5:
 		_auto_economy_timer = 0.0
@@ -398,15 +404,17 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
 		_setup_navigation_mesh()
 	else:
-		var xs_path := "res://data/rm/%s.xs" % GameState.active_random_map_preset
-		if FileAccess.file_exists(xs_path):
+		var xs_path: String = _resolve_xs_map_path(GameState.active_random_map_preset)
+		if not xs_path.is_empty():
 			gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
 				xs_path,
 				_terrain_holder,
 				GameState.active_biome,
 				GameState.active_map_size,
 				GameState.map_seed,
-				2
+				2,
+				pantheon_id,
+				enemy_pantheon_id
 			)
 			if not gen_result.is_empty():
 				arena_size = float(gen_result.get("arena_size", arena_size))
@@ -422,9 +430,30 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			enemy_base_pos,
 			GameState.map_seed
 		)
-	_apply_day_night_lighting(GameState.is_night)
+	_active_map_rules = gen_result.get("map_rules", {})
+	_koth_vault_node = null
+	_koth_owner = ""
+	_koth_timer = 300.0
 
-	# 3. Instancia recursos procedurais do plano do bioma
+	# Aplica recursos iniciais oficiais do AoM: The Titans por panteão (no modo padrão) + bônus do `.xs` (ex.: Nomad)
+	if GameState.active_campaign_id.is_empty() and GameState.starting_resources_mode == "standard":
+		var off_res: Dictionary = AomOfficialTables.get_starting_resources(pantheon_id)
+		for rk in off_res.keys():
+			GameState.resources[rk] = float(off_res[rk])
+		var bonus_map: Dictionary = gen_result.get("player_bonus_resources", {})
+		var p1_bonus: Dictionary = bonus_map.get(1, {})
+		for bk in p1_bonus.keys():
+			if float(p1_bonus[bk]) > 0.0:
+				GameState.add_resource(String(bk), float(p1_bonus[bk]))
+
+	# Iluminação oficial `.lgt` do mapa (ou ciclo dia/noite)
+	var map_lgt: String = String(gen_result.get("lighting_set", ""))
+	if not map_lgt.is_empty() and not GameState.is_night:
+		OlympusAtmosphereDirector.set_lighting_set(map_lgt, 0.0)
+	else:
+		_apply_day_night_lighting(GameState.is_night)
+
+	# 3. Instancia recursos, fauna, peixes e predadores do `.xs`
 	var res_plan: Array = gen_result.get("resources", [])
 	for item in res_plan:
 		if String(item["kind"]) == "predator":
@@ -432,48 +461,124 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			continue
 		_spawn_resource(String(item["kind"]), item["pos"], float(item["amount"]), String(item.get("variant", "")))
 
-	# 3.1 Spawna relíquias sagradas dispersas pelo mapa (OlympusRelicCatalog)
-	# No AoM clássico: relíquias ficam em pontos neutros disputados equidistantes das bases
-	var relics: Array[Dictionary] = OlympusRelicCatalog.get_random_relics_for_map(int(gen_result.get("preset", {}).get("relic_count", 4)))
-	var relic_angles: Array[float] = [PI * 0.25, -PI * 0.75, PI * 0.75, -PI * 0.25, 0.0, PI]
-	for idx in range(relics.size()):
-		var r_data: Dictionary = relics[idx]
-		var ang: float = relic_angles[idx % relic_angles.size()] + randf_range(-0.2, 0.2)
-		var dist: float = randf_range(arena_size * 0.18, arena_size * 0.32)
-		var r_pos := Vector3(cos(ang) * dist, 0.0, sin(ang) * dist)
-		if r_pos.distance_to(player_base_pos) > 22.0 and r_pos.distance_to(enemy_base_pos) > 22.0:
-			_spawn_relic_altar(r_data, r_pos)
+	# 3.05 Assentamentos Neutros (`Settlement` do `.xs`) onde TCs podem ser erguidos
+	var xs_settlements: Array = gen_result.get("settlements", [])
+	for s_idx in range(xs_settlements.size()):
+		_spawn_neutral_settlement_foundation(xs_settlements[s_idx], s_idx)
 
-	# 4. === BASE DO JOGADOR (Roster inicial oficial por panteão — AomOfficialTables) ===
-	var tc: BuildingActor = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
+	# 3.08 Plenty Vault (`King of the Hill`)
+	if bool(_active_map_rules.get("is_king_of_the_hill", false)):
+		var pv_pos: Vector3 = gen_result.get("plenty_vault_pos", Vector3.ZERO)
+		_spawn_plenty_vault(pv_pos)
 
+	# 3.1 Relíquias sagradas nas posições oficiais do `.xs` (fallback aleatório só se o `.xs` não gerar)
+	var xs_relics: Array = gen_result.get("relics", [])
+	var relic_count: int = xs_relics.size() if not xs_relics.is_empty() else int(gen_result.get("preset", {}).get("relic_count", 4))
+	var relics: Array[Dictionary] = OlympusRelicCatalog.get_random_relics_for_map(relic_count)
+	if not xs_relics.is_empty():
+		for idx in range(mini(xs_relics.size(), relics.size())):
+			_spawn_relic_altar(relics[idx], xs_relics[idx])
+	else:
+		var relic_angles: Array[float] = [PI * 0.25, -PI * 0.75, PI * 0.75, -PI * 0.25, 0.0, PI]
+		for idx in range(relics.size()):
+			var r_data: Dictionary = relics[idx]
+			var ang: float = relic_angles[idx % relic_angles.size()] + randf_range(-0.2, 0.2)
+			var dist: float = randf_range(arena_size * 0.18, arena_size * 0.32)
+			var r_pos := Vector3(cos(ang) * dist, 0.0, sin(ang) * dist)
+			if r_pos.distance_to(player_base_pos) > 22.0 and r_pos.distance_to(enemy_base_pos) > 22.0:
+				_spawn_relic_altar(r_data, r_pos)
+
+	# 3.2 Torres iniciais do `.xs` (4 Torres de Vigia por jogador nos mapas padrão)
+	var is_nomad: bool = bool(_active_map_rules.get("is_nomad", false))
+	var is_sudden_death: bool = bool(_active_map_rules.get("is_sudden_death", false))
+	if is_sudden_death and is_instance_valid(_victory_rules):
+		_victory_rules.mode = OlympusVictoryRules.VictoryMode.SUDDEN_DEATH
+	if not is_nomad:
+		for tw_info in gen_result.get("starting_towers", []):
+			var tw_owner: int = int(tw_info.get("owner", 0))
+			var tw_fac: String = "player" if tw_owner == 1 else ("enemy" if tw_owner == 2 else "")
+			if tw_fac != "":
+				var tw_pan: String = pantheon_id if tw_fac == "player" else enemy_pantheon_id
+				spawn_building("tower", tw_info["pos"], true, tw_fac, tw_pan, 1)
+		for sb_info in gen_result.get("starting_buildings", []):
+			var sb_owner: int = int(sb_info.get("owner", 0))
+			var sb_fac: String = "player" if sb_owner == 1 else ("enemy" if sb_owner == 2 else "")
+			if sb_fac != "":
+				var sb_pan: String = pantheon_id if sb_fac == "player" else enemy_pantheon_id
+				spawn_building(String(sb_info.get("kind", "fortress")), sb_info["pos"], true, sb_fac, sb_pan, 1)
+
+	# 3.25 Navios de Transporte iniciais definidos no `.xs` (ex.: Vinlandsaga)
+	if not is_nomad:
+		for u_info in gen_result.get("xs_starting_units", []):
+			if String(u_info.get("type", "")) == "transport_ship":
+				var ts_owner: int = int(u_info.get("owner", 0))
+				var ts_fac: String = "player" if ts_owner == 1 else ("enemy" if ts_owner == 2 else "")
+				if ts_fac != "":
+					var ts_pan: String = pantheon_id if ts_fac == "player" else enemy_pantheon_id
+					spawn_unit("transport_ship", u_info["pos"], ts_fac, ts_pan)
+
+	# 4. === BASE DO JOGADOR (Nomad = sem TC + aldeões espalhados; padrão = TC + Roster oficial `techtree101x`) ===
+	var tc: BuildingActor = null
 	var starting_villagers: Array = []
-	var player_roster: Array = AomOfficialTables.get_starting_units(pantheon_id)
 	var first_scout: UnitActor = null
-	for i in range(player_roster.size()):
-		var u_kind: String = String(player_roster[i])
-		var angle: float = -0.9 + (float(i) / maxf(1.0, float(player_roster.size() - 1))) * 1.8
-		var offset := Vector3(sin(angle) * 8.0, 0.0, cos(angle) * 8.0)
-		var u_actor: UnitActor = spawn_unit(u_kind, player_base_pos + offset, "player", pantheon_id)
-		if u_actor != null:
-			if u_kind == "villager":
-				starting_villagers.append(u_actor)
-			elif u_kind == "scout" and first_scout == null:
-				first_scout = u_actor
+	if is_nomad:
+		GameState.notify("Modo Nômade: encontre um Assentamento Neutro e construa seu primeiro Centro da Cidade!", true)
+		var xs_u: Array = gen_result.get("xs_starting_units", [])
+		for u_info in xs_u:
+			if int(u_info.get("owner", 0)) == 1:
+				var uk: String = _map_xs_unit_kind(String(u_info.get("type", "")))
+				var ua: UnitActor = spawn_unit(uk, u_info["pos"], "player", pantheon_id)
+				if ua != null and uk == "villager":
+					starting_villagers.append(ua)
+		if starting_villagers.is_empty():
+			for i in range(3):
+				var u_fb: UnitActor = spawn_unit("villager", player_base_pos + Vector3(float(i - 1) * 8.0, 0.0, 6.0), "player", pantheon_id)
+				if u_fb != null:
+					starting_villagers.append(u_fb)
+	else:
+		tc = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
+		if is_sudden_death and tc != null:
+			tc.max_hp = int(float(tc.max_hp) * 1.5)
+			tc.current_hp = tc.max_hp
+			GameState.notify("Morte Súbita: proteja sua única Cidadela — perdê-la significa derrota imediata!", true)
+		var player_roster: Array = AomOfficialTables.get_starting_units(pantheon_id, GameState.active_major_god)
+		for i in range(player_roster.size()):
+			var u_kind: String = String(player_roster[i])
+			var angle: float = -0.9 + (float(i) / maxf(1.0, float(player_roster.size() - 1))) * 1.8
+			var offset := Vector3(sin(angle) * 8.0, 0.0, cos(angle) * 8.0)
+			var u_actor: UnitActor = spawn_unit(u_kind, player_base_pos + offset, "player", pantheon_id)
+			if u_actor != null:
+				if u_kind == "villager":
+					starting_villagers.append(u_actor)
+				elif u_kind == "scout" and first_scout == null:
+					first_scout = u_actor
 
-	if not starting_villagers.is_empty():
+	if not starting_villagers.is_empty() and not is_nomad:
 		call_deferred("_start_villager_demo_action", starting_villagers[0])
 	if first_scout != null:
 		first_scout.set_auto_scout(true)
 
-	# 5. === CIDADELA INIMIGA (Roster inicial oficial por panteão — AomOfficialTables) ===
-	spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
-	var enemy_roster: Array = AomOfficialTables.get_starting_units(enemy_pantheon_id)
-	for i in range(enemy_roster.size()):
-		var e_kind: String = String(enemy_roster[i])
-		var e_angle: float = -0.9 + (float(i) / maxf(1.0, float(enemy_roster.size() - 1))) * 1.8
-		var e_offset := Vector3(sin(e_angle) * 8.0, 0.0, -cos(e_angle) * 8.0)
-		spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
+	# 5. === CIDADELA INIMIGA (Nomad = sem TC + aldeões espalhados; padrão = TC + Roster oficial `techtree101x`) ===
+	if is_nomad:
+		var enemy_spawned: int = 0
+		for u_info in gen_result.get("xs_starting_units", []):
+			if int(u_info.get("owner", 0)) == 2:
+				spawn_unit(_map_xs_unit_kind(String(u_info.get("type", ""))), u_info["pos"], "enemy", enemy_pantheon_id)
+				enemy_spawned += 1
+		if enemy_spawned == 0:
+			for i in range(3):
+				spawn_unit("villager", enemy_base_pos + Vector3(float(i - 1) * 8.0, 0.0, -6.0), "enemy", enemy_pantheon_id)
+	else:
+		var e_tc: BuildingActor = spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
+		if is_sudden_death and e_tc != null:
+			e_tc.max_hp = int(float(e_tc.max_hp) * 1.5)
+			e_tc.current_hp = e_tc.max_hp
+		var enemy_roster: Array = AomOfficialTables.get_starting_units(enemy_pantheon_id)
+		for i in range(enemy_roster.size()):
+			var e_kind: String = String(enemy_roster[i])
+			var e_angle: float = -0.9 + (float(i) / maxf(1.0, float(enemy_roster.size() - 1))) * 1.8
+			var e_offset := Vector3(sin(e_angle) * 8.0, 0.0, -cos(e_angle) * 8.0)
+			spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
 
 	# 6. Sincroniza Fog of War e limites da câmera com o tamanho da arena
 	if _fog_system != null:
@@ -542,7 +647,14 @@ func spawn_building(
 	if MultiplayerManager != null:
 		b.net_id = MultiplayerManager.allocate_net_id()
 	b.setup(pid, kind, age, starts_complete, p_faction)
-	b.position = Vector3(world_pos.x, BiomeMapGenerator.get_height(world_pos.x, world_pos.z), world_pos.z)
+	if kind == "dock":
+		b.position = Vector3(world_pos.x, AomOfficialTables.get_active_sea_level() + 0.15, world_pos.z)
+		var w_dir: Vector3 = _find_water_spawn_near(world_pos, world_pos) - world_pos
+		w_dir.y = 0.0
+		if w_dir.length_squared() > 0.25:
+			b.rotation.y = atan2(w_dir.x, w_dir.z)
+	else:
+		b.position = Vector3(world_pos.x, BiomeMapGenerator.get_height(world_pos.x, world_pos.z), world_pos.z)
 	b.training_completed.connect(_on_building_training_completed)
 	b.projectile_requested.connect(_on_projectile_requested)
 	b.building_destroyed.connect(_on_building_destroyed)
@@ -567,7 +679,8 @@ func spawn_unit(
 	if MultiplayerManager != null:
 		u.net_id = MultiplayerManager.allocate_net_id()
 	u.setup(pid, unit_kind, p_faction)
-	u.position = Vector3(world_pos.x, BiomeMapGenerator.get_height(world_pos.x, world_pos.z), world_pos.z)
+	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else BiomeMapGenerator.get_height(world_pos.x, world_pos.z)
+	u.position = Vector3(world_pos.x, spawn_y, world_pos.z)
 	u.projectile_requested.connect(_on_projectile_requested)
 	_entities_root.add_child(u)
 	return u
@@ -750,7 +863,10 @@ func _find_nearest_resource_of_kind(pos: Vector3, kind: String) -> ResourceNode:
 
 
 func _on_building_training_completed(building: BuildingActor, unit_kind: String, spawn_pos: Vector3) -> void:
-	var u: UnitActor = spawn_unit(unit_kind, spawn_pos, building.faction, building.pantheon_id)
+	var final_pos: Vector3 = spawn_pos
+	if unit_kind in ["fishing_ship", "transport_ship", "trireme"]:
+		final_pos = _find_water_spawn_near(building.global_position, spawn_pos)
+	var u: UnitActor = spawn_unit(unit_kind, final_pos, building.faction, building.pantheon_id)
 	if u != null and building.has_rally_point:
 		u.command_move(building.rally_point)
 	if building.faction == "player":
@@ -758,6 +874,28 @@ func _on_building_training_completed(building: BuildingActor, unit_kind: String,
 		GameState.notify("%s pronto para combate!" % u_name, false)
 		if unit_kind == "villager" and not building.has_rally_point and GameState.villager_priority_preset != "off":
 			_auto_assign_single_villager(u)
+		elif unit_kind == "fishing_ship" and not building.has_rally_point and u != null:
+			var best_fish: ResourceNode = null
+			var best_d: float = 1e9
+			for r in get_tree().get_nodes_in_group("resources"):
+				if r is ResourceNode and not (r as ResourceNode).is_depleted() and (r as ResourceNode).variant in ["fish", "whale"]:
+					var d: float = (r as ResourceNode).global_position.distance_to(u.global_position)
+					if d < best_d:
+						best_d = d
+						best_fish = r as ResourceNode
+			if best_fish != null:
+				u.command_gather(best_fish)
+
+
+func _find_water_spawn_near(origin: Vector3, fallback: Vector3) -> Vector3:
+	for r_i in range(4, 28, 3):
+		var r: float = float(r_i)
+		for a_i in range(12):
+			var ang: float = float(a_i) * (TAU / 12.0)
+			var p := origin + Vector3(cos(ang) * r, 0.0, sin(ang) * r)
+			if RmsBridge.is_water_at(p.x, p.z):
+				return Vector3(p.x, AomOfficialTables.get_active_sea_level(), p.z)
+	return Vector3(fallback.x, AomOfficialTables.get_active_sea_level(), fallback.z)
 
 
 func _on_divine_altar_finished(building: BuildingActor) -> void:
@@ -885,9 +1023,140 @@ func _spawn_predator(species: String, pos: Vector3) -> void:
 func _spawn_resource(kind: String, pos: Vector3, amount: float, variant: String = "") -> ResourceNode:
 	var res := ResourceNode.new()
 	res.setup(kind, amount, variant)
-	res.position = Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	res.position = Vector3(pos.x, AomOfficialTables.get_active_sea_level() if variant in ["fish", "whale"] else BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
 	_entities_root.add_child(res)
 	return res
+
+
+func _resolve_xs_map_path(preset_id: String) -> String:
+	var pid: String = preset_id.strip_edges()
+	var preset: Dictionary = OlympusRandomMapPresets.PRESETS.get(pid, {})
+	if preset.is_empty():
+		var spaced: String = pid.replace("_", " ")
+		if spaced == "megalopolis":
+			spaced = "megaopolis"
+		preset = OlympusRandomMapPresets.PRESETS.get(spaced, {})
+	if not preset.is_empty():
+		var p_file: String = "res://data/rm/%s" % String(preset.get("xs_file", ""))
+		if FileAccess.file_exists(p_file):
+			return p_file
+	var candidates: Array[String] = [
+		"res://data/rm/%s.xs" % pid,
+		"res://data/rm/%s.xs" % pid.replace("_", " "),
+	]
+	if pid == "megalopolis":
+		candidates.append("res://data/rm/megaopolis.xs")
+	for c in candidates:
+		if FileAccess.file_exists(c):
+			return c
+	return ""
+
+
+func _map_xs_unit_kind(xs_type: String) -> String:
+	var t: String = xs_type.to_lower()
+	if t.contains("transport"): return "transport_ship"
+	if t.contains("priest"): return "priest"
+	if t.contains("ulfsark"): return "infantry"
+	if t.contains("ox cart"): return "ox_cart"
+	if t.contains("scout") or t.contains("oracle"): return "scout"
+	return "villager"
+
+
+func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
+	var spos := Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
+	if ResourceLoader.exists(glb_path):
+		var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene
+		if ps != null:
+			var inst := ps.instantiate() as Node3D
+			if inst != null:
+				inst.name = "NeutralSettlement_%d" % idx
+				inst.position = spos
+				inst.add_to_group("neutral_settlements")
+				_entities_root.add_child(inst)
+				return
+	var ring := TorusMesh.new()
+	ring.inner_radius = 4.2
+	ring.outer_radius = 4.8
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("#cbd5e1")
+	mat.roughness = 0.85
+	var mi := MeshInstance3D.new()
+	mi.name = "NeutralSettlement_%d" % idx
+	mi.mesh = ring
+	mi.material_override = mat
+	mi.position = spos + Vector3(0.0, 0.15, 0.0)
+	mi.add_to_group("neutral_settlements")
+	_entities_root.add_child(mi)
+
+
+func _spawn_plenty_vault(pos: Vector3) -> void:
+	var v_pos := Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	var root := Node3D.new()
+	root.name = "PlentyVaultKOTH"
+	root.position = v_pos
+	root.add_to_group("plenty_vault")
+	var base := MeshInstance3D.new()
+	var cyl := CylinderMesh.new()
+	cyl.top_radius = 2.6
+	cyl.bottom_radius = 3.2
+	cyl.height = 3.6
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("#f59e0b")
+	mat.emission_enabled = true
+	mat.emission = Color("#fbbf24")
+	mat.emission_energy_multiplier = 1.4
+	cyl.material = mat
+	base.mesh = cyl
+	base.position = Vector3(0.0, 1.8, 0.0)
+	root.add_child(base)
+	var lbl := Label3D.new()
+	lbl.name = "VaultLabel"
+	lbl.text = "🏛️ Cofre da Abundância (Rei da Colina)"
+	lbl.font_size = 22
+	lbl.outline_size = 4
+	lbl.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+	lbl.position = Vector3(0.0, 4.4, 0.0)
+	root.add_child(lbl)
+	_entities_root.add_child(root)
+	_koth_vault_node = root
+
+
+func _process_koth_vault(delta: float) -> void:
+	var p_cnt: int = 0
+	var e_cnt: int = 0
+	var vp: Vector3 = _koth_vault_node.global_position
+	for u in get_tree().get_nodes_in_group("faction_player"):
+		if u is UnitActor and (u as UnitActor).current_hp > 0 and (u as Node3D).global_position.distance_to(vp) <= 14.0:
+			p_cnt += 1
+	for u in get_tree().get_nodes_in_group("faction_enemy"):
+		if u is UnitActor and (u as UnitActor).current_hp > 0 and (u as Node3D).global_position.distance_to(vp) <= 14.0:
+			e_cnt += 1
+	var new_owner: String = _koth_owner
+	if p_cnt > 0 and e_cnt == 0:
+		new_owner = "player"
+	elif e_cnt > 0 and p_cnt == 0:
+		new_owner = "enemy"
+	if new_owner != _koth_owner:
+		_koth_owner = new_owner
+		_koth_timer = 300.0
+		if _koth_owner == "player":
+			GameState.notify("Você capturou o Cofre da Abundância! Segure por 5:00 para vencer!", false)
+		elif _koth_owner == "enemy":
+			GameState.notify("⚠️ O inimigo capturou o Cofre da Abundância! Contagem iniciada (5:00)!", true)
+	if _koth_owner != "":
+		_koth_timer = maxf(0.0, _koth_timer - delta)
+		if _koth_owner == "player":
+			GameState.add_resource("food", 3.0 * delta)
+			GameState.add_resource("wood", 3.0 * delta)
+			GameState.add_resource("gold", 3.0 * delta)
+		var lbl := _koth_vault_node.get_node_or_null("VaultLabel") as Label3D
+		if lbl != null:
+			var mins: int = int(_koth_timer) / 60
+			var secs: int = int(_koth_timer) % 60
+			lbl.text = "🏛️ Cofre (%s) — %d:%02d" % ["Você" if _koth_owner == "player" else "Inimigo", mins, secs]
+		if _koth_timer <= 0.0:
+			GameState.finish_match("victory" if _koth_owner == "player" else "defeat")
 
 
 func _spawn_relic_altar(relic_data: Dictionary, pos: Vector3) -> Node3D:
@@ -930,35 +1199,53 @@ func _spawn_relic_altar(relic_data: Dictionary, pos: Vector3) -> Node3D:
 
 	altar.set_meta("relic_id", relic_data.get("id", ""))
 	altar.set_meta("is_relic", true)
+	altar.add_to_group("relic_altars")
 	_entities_root.add_child(altar)
 	return altar
 
 
 func _setup_lighting_and_sky() -> void:
-	_sun_light = DirectionalLight3D.new()
-	_sun_light.name = "SunMoonLight"
+	# Reutiliza o DirectionalLight3D e o WorldEnvironment existentes em Main (evita 2 sóis estourados
+	# e evita que o WorldEnvironment duplicado de BattleWorld seja ignorado pelo Godot 4!).
+	var existing_sun := get_node_or_null("../DirectionalLight3D") as DirectionalLight3D
+	if existing_sun != null:
+		_sun_light = existing_sun
+	else:
+		_sun_light = DirectionalLight3D.new()
+		_sun_light.name = "SunMoonLight"
+		add_child(_sun_light)
 	_sun_light.shadow_enabled = true
 	_sun_light.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
-	_sun_light.directional_shadow_max_distance = 90.0
+	_sun_light.directional_shadow_max_distance = 110.0
+	_sun_light.shadow_bias = 0.04
+	_sun_light.shadow_normal_bias = 1.6
 	_sun_light.rotation_degrees = Vector3(-52.0, 32.0, 0.0)
-	add_child(_sun_light)
 
 	_sky_mat = ProceduralSkyMaterial.new()
 	var sky := Sky.new()
 	sky.sky_material = _sky_mat
 
-	var env := Environment.new()
+	var existing_env := get_node_or_null("../WorldEnvironment") as WorldEnvironment
+	if existing_env != null:
+		_world_env = existing_env
+	else:
+		_world_env = WorldEnvironment.new()
+		_world_env.name = "WorldEnvironment"
+		add_child(_world_env)
+
+	var env: Environment = _world_env.environment
+	if env == null:
+		env = Environment.new()
+		_world_env.environment = env
 	env.background_mode = Environment.BG_SKY
 	env.sky = sky
 	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
+	env.ambient_light_color = Color(0.58, 0.66, 0.72, 1.0)
+	env.ambient_light_energy = 0.88
+	env.reflected_light_source = Environment.REFLECTION_SOURCE_SKY
 	env.tonemap_mode = Environment.TONE_MAPPER_ACES
 	env.fog_enabled = true
-	env.fog_density = 0.0042
-
-	_world_env = WorldEnvironment.new()
-	_world_env.name = "WorldEnvironment"
-	_world_env.environment = env
-	add_child(_world_env)
+	env.fog_density = 0.0022
 
 	# Vincula ao OlympusAtmosphereDirector para suporte aos 11 climas épicos
 	var atmos := get_node_or_null("/root/OlympusAtmosphereDirector") as OlympusAtmosphereDirector

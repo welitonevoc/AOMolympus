@@ -8,18 +8,13 @@ const GRID_RES: int = 140
 const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 
 static func build_map(
-	map_id: String,
-	terrain_root: Node3D,
-	biome_id: String,
-	arena_size: float,
-	map_seed: int
+	_map_id: String,
+	_terrain_root: Node3D,
+	_biome_id: String,
+	_arena_size: float,
+	_map_seed: int
 ) -> Dictionary:
-	if map_id == "acropolis":
-		return _build_acropolis(terrain_root, biome_id, arena_size, map_seed)
-	if map_id == "tundra":
-		return _build_tundra(terrain_root, arena_size, map_seed)
-	if map_id != "":
-		return _build_special_map(map_id, terrain_root, biome_id, arena_size, map_seed)
+	# Motor unificado (Fase 0): delega todos os 27 mapas oficiais para RmsBridge + RmsRuntime (.xs reais).
 	return {}
 
 

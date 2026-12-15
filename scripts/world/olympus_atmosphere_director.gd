@@ -133,26 +133,26 @@ const PRESETS: Dictionary = {
 	},
 	AtmospherePreset.ALFHEIM_ENCHANTED: {
 		"name": "Bosque Sagrado dos Elfos",
-		"desc": "Florestas mágicas banhadas por luminosidade esmeralda e reluzente harmonia.",
+		"desc": "Prados dourados e pinheirais de Alfheim sob sol clássico do AoM (alfheim.lgt).",
 		"sun_color": Color(255.0 / 255.0, 220.0 / 255.0, 90.0 / 255.0),
-		"sun_energy": 1.20,
+		"sun_energy": 1.25,
 		"sun_rotation": Vector3(-53.0, 344.0, 0.0),
-		"ambient_color": Color(57.0 / 255.0, 40.0 / 255.0, 86.0 / 255.0),
-		"ambient_energy": 0.85,
-		"sky_top": Color("#064e3b"),
-		"sky_horizon": Color("#34d399"),
-		"ground_bottom": Color("#022c22"),
+		"ambient_color": Color(142.0 / 255.0, 162.0 / 255.0, 174.0 / 255.0),
+		"ambient_energy": 0.90,
+		"sky_top": Color("#4785d8"),
+		"sky_horizon": Color("#d6ebd4"),
+		"ground_bottom": Color("#2d442b"),
 		"fog_enabled": true,
-		"fog_color": Color("#059669"),
-		"fog_density": 0.003
+		"fog_color": Color("#cfe4d2"),
+		"fog_density": 0.0018
 	},
 	AtmospherePreset.ANATOLIA_DESERT: {
 		"name": "Areias Flamejantes de Rá",
-		"desc": "Sol inclemente de meio-dia sobre o deserto dourado de pirâmides e monumentos.",
-		"sun_color": Color(238.0 / 255.0, 230.0 / 255.0, 51.0 / 255.0),
-		"sun_energy": 1.35,
+		"desc": "Sol inclemente de meio-dia sobre o deserto dourado de pirâmides e monumentos (anatolia.lgt).",
+		"sun_color": Color(238.0 / 255.0, 230.0 / 255.0, 120.0 / 255.0),
+		"sun_energy": 1.32,
 		"sun_rotation": Vector3(-53.0, 344.0, 0.0),
-		"ambient_color": Color(140.0 / 255.0, 39.0 / 255.0, 90.0 / 255.0),
+		"ambient_color": Color(160.0 / 255.0, 152.0 / 255.0, 144.0 / 255.0),
 		"ambient_energy": 0.90,
 		"sky_top": Color("#0284c7"),
 		"sky_horizon": Color("#fed7aa"),
@@ -236,6 +236,8 @@ func apply_preset(preset: AtmospherePreset, transition_time: float = 1.2) -> voi
 		return
 
 	var env: Environment = _world_env.environment
+	# Garante sempre fonte de luz ambiente ativa (nunca DISABLED, que deixa paredes na sombra 100% pretas)
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 
 	if _active_tween != null and _active_tween.is_valid():
 		_active_tween.kill()
@@ -315,3 +317,27 @@ static func get_current_preset_name() -> String:
 		var d: Dictionary = PRESETS.get(instance.current_preset, {})
 		return String(d.get("name", "Desconhecido"))
 	return "Esplendor do Olimpo"
+
+
+## Aplica o LightingSet oficial de um mapa `.xs` (ex.: "alfheim", "anatolia", "erebus", "ghost lake", "Fimbulwinter", "night").
+func apply_lighting_set_by_name(lgt_name: String, duration: float = 0.0) -> void:
+	var k: String = lgt_name.strip_edges().to_lower()
+	var preset: AtmospherePreset = AtmospherePreset.DEFAULT_DAY
+	match k:
+		"alfheim": preset = AtmospherePreset.ALFHEIM_ENCHANTED
+		"anatolia": preset = AtmospherePreset.ANATOLIA_DESERT
+		"erebus": preset = AtmospherePreset.TARTARUS_EREBUS
+		"ghost lake", "ghost_lake": preset = AtmospherePreset.GHOST_LAKE_MIST
+		"fimbulwinter", "norse": preset = AtmospherePreset.FIMBULWINTER_FROST
+		"night": preset = AtmospherePreset.NIGHT_TACTICAL
+		"dawn": preset = AtmospherePreset.DAWN_AWAKENING
+		"dusk": preset = AtmospherePreset.DUSK_FALL
+		"eclipse": preset = AtmospherePreset.DIVINE_ECLIPSE
+		"olympus": preset = AtmospherePreset.OLYMPUS_GLORY
+		_: preset = AtmospherePreset.DEFAULT_DAY
+	apply_preset(preset, duration)
+
+
+static func set_lighting_set(lgt_name: String, duration: float = 0.0) -> void:
+	if instance != null:
+		instance.apply_lighting_set_by_name(lgt_name, duration)
