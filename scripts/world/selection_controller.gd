@@ -49,6 +49,7 @@ var _drag_ring_mat: StandardMaterial3D
 var _trail_mat_cache: StandardMaterial3D = null
 var _build_ghost: MeshInstance3D
 var _wall_drag_start: Vector3 = Vector3.INF
+var _wall_preview_ghosts: Array[MeshInstance3D] = []
 var _power_ring: MeshInstance3D
 var _ghost_valid_mat: StandardMaterial3D
 var _ghost_invalid_mat: StandardMaterial3D
@@ -134,6 +135,8 @@ func _on_pointer_down(screen_pos: Vector2) -> void:
 			var g_start: Variant = _project_to_ground(screen_pos)
 			if g_start is Vector3:
 				_wall_drag_start = Vector3(snappedf(g_start.x, 1.0), g_start.y, snappedf(g_start.z, 1.0))
+			if camera_rig != null:
+				camera_rig.drag_command_lock = true
 		_update_build_ghost(screen_pos)
 		return
 	if GameState.box_select_mode:
@@ -158,10 +161,6 @@ func _on_pointer_drag(screen_pos: Vector2) -> void:
 		_update_power_ring(screen_pos)
 		return
 	if not GameState.pending_build_kind.is_empty():
-		if GameState.pending_build_kind == "wall":
-			var g_start: Variant = _project_to_ground(screen_pos)
-			if g_start is Vector3:
-				_wall_drag_start = Vector3(snappedf(g_start.x, 1.0), g_start.y, snappedf(g_start.z, 1.0))
 		_update_build_ghost(screen_pos)
 		return
 	if _is_box_dragging:
@@ -187,6 +186,10 @@ func _on_pointer_up(screen_pos: Vector2) -> void:
 		return
 
 	if not GameState.pending_build_kind.is_empty():
+		if GameState.pending_build_kind == "wall" and _wall_drag_start != Vector3.INF:
+			_confirm_build_placement(screen_pos)
+			_cancel_tracking()
+			return
 		var gpos: Variant = _project_to_ground(screen_pos)
 		if _build_ghost != null and _build_ghost.visible and _build_ghost.global_position != Vector3.ZERO and gpos is Vector3 and (gpos as Vector3).distance_to(_build_ghost.global_position) < 4.5:
 			_confirm_build_placement(screen_pos)
@@ -733,6 +736,43 @@ func _update_build_ghost(screen_pos: Vector2) -> void:
 	_build_ghost.rotation_degrees.y = GameState.pending_build_rotation_deg
 	var valid: bool = _can_place_at(Vector3(snapped.x, snapped.y, snapped.z), GameState.pending_build_kind)
 	_build_ghost.material_override = _ghost_valid_mat if valid else _ghost_invalid_mat
+	if GameState.pending_build_kind == "wall" and _wall_drag_start != Vector3.INF:
+		_update_wall_preview(snapped)
+	else:
+		_clear_wall_preview()
+
+
+func _clear_wall_preview() -> void:
+	for g in _wall_preview_ghosts:
+		if is_instance_valid(g):
+			g.queue_free()
+	_wall_preview_ghosts.clear()
+
+
+func _update_wall_preview(end_pos: Vector3) -> void:
+	_clear_wall_preview()
+	var line_vec: Vector3 = end_pos - _wall_drag_start
+	line_vec.y = 0.0
+	var line_len: float = line_vec.length()
+	if line_len < 3.0 or _build_ghost == null or _build_ghost.mesh == null:
+		return
+	var line_dir: Vector3 = line_vec / line_len
+	var seg_step: float = 3.2
+	var seg_count: int = clampi(int(floor(line_len / seg_step)) + 1, 1, 24)
+	var seg_rot_deg: float = rad_to_deg(atan2(line_dir.x, line_dir.z)) + 90.0
+	var parent_node: Node = _build_ghost.get_parent()
+	if parent_node == null:
+		return
+	for s_i in range(seg_count):
+		var seg_pos: Vector3 = _wall_drag_start + line_dir * (float(s_i) * seg_step)
+		seg_pos.y = BiomeMapGenerator.get_height(seg_pos.x, seg_pos.z)
+		var mi := MeshInstance3D.new()
+		mi.mesh = _build_ghost.mesh
+		mi.position = seg_pos
+		mi.rotation_degrees.y = seg_rot_deg
+		mi.material_override = _ghost_valid_mat if _can_place_at(seg_pos, "wall") else _ghost_invalid_mat
+		parent_node.add_child(mi)
+		_wall_preview_ghosts.append(mi)
 
 
 func _confirm_build_placement(screen_pos: Vector2) -> void:
@@ -769,7 +809,7 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		var line_dir: Vector3 = line_vec / line_len
 		var seg_step: float = 3.2
 		var seg_count: int = clampi(int(floor(line_len / seg_step)) + 1, 1, 24)
-		var seg_rot_deg: float = rad_to_deg(atan2(line_dir.x, line_dir.z))
+		var seg_rot_deg: float = rad_to_deg(atan2(line_dir.x, line_dir.z)) + 90.0
 		var builders_w := _get_selected_villagers()
 		if builders_w.is_empty():
 			var idle_w := _find_any_villager()
@@ -789,14 +829,21 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 			GameState.pending_build_rotation_deg = prev_rot
 			if wb != null:
 				wb.rotation_degrees.y = seg_rot_deg
+				if not placed_any:
+					for u in builders_w:
+						u.command_build(wb)
 				placed_any = true
-				for u in builders_w:
-					u.command_build(wb)
 		_wall_drag_start = Vector3.INF
+		_clear_wall_preview()
+		if camera_rig != null:
+			camera_rig.drag_command_lock = false
 		GameState.cancel_build_mode()
 		CursorManager.reset_cursor()
 		return
 	_wall_drag_start = Vector3.INF
+	_clear_wall_preview()
+	if camera_rig != null:
+		camera_rig.drag_command_lock = false
 	if not GameState.spend_resources(cost_dict):
 		GameState.cancel_build_mode()
 		CursorManager.reset_cursor()
@@ -897,6 +944,8 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 		if b is BuildingActor:
 			var fp_other: float = float(PantheonCatalog.get_building_spec(b.building_kind).get("footprint", 2.2))
 			var min_dist: float = fp_new + fp_other + 0.4
+			if kind == "wall" and b.building_kind == "wall":
+				min_dist = 2.6
 			if kind == "town_center" and b.building_kind == "town_center":
 				min_dist = maxf(min_dist, 24.0)
 			if b.global_position.distance_to(pos) < min_dist:

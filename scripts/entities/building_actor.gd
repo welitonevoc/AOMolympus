@@ -183,6 +183,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if _dead or not is_constructed:
 		return
+	_update_gate_animation(delta)
 
 	var spec: Dictionary = PantheonCatalog.get_building_spec(building_kind)
 
@@ -353,7 +354,87 @@ func is_dead() -> bool:
 
 
 func is_non_solid() -> bool:
-	return building_kind == "farm"
+	return building_kind == "farm" or building_kind == "gate"
+
+
+var _gate_door_l: Node3D = null
+var _gate_door_r: Node3D = null
+var _gate_open_amount: float = 0.0
+
+
+func convert_to_gate() -> void:
+	building_kind = "gate"
+	set_meta("is_gate", true)
+	_gate_door_l = null
+	_gate_door_r = null
+	if _visual_holder != null:
+		for ch in _visual_holder.get_children():
+			ch.queue_free()
+		var gate_glb: String = "res://models/civilizations/%s/cidade/gate/gate_base.glb" % pantheon_id
+		if ResourceLoader.exists(gate_glb):
+			var ps: PackedScene = ResourceLoader.load(gate_glb) as PackedScene
+			if ps != null:
+				var inst := ps.instantiate() as Node3D
+				if inst != null:
+					_visual_holder.add_child(inst)
+					return
+		var stone_mat := StandardMaterial3D.new()
+		stone_mat.albedo_color = Color("#b8a88a")
+		stone_mat.roughness = 0.85
+		var wood_mat := StandardMaterial3D.new()
+		wood_mat.albedo_color = Color("#5c3a21")
+		wood_mat.roughness = 0.8
+		for sx in [-1.35, 1.35]:
+			var pillar := MeshInstance3D.new()
+			var pmesh := BoxMesh.new()
+			pmesh.size = Vector3(0.65, 2.8, 0.9)
+			pillar.mesh = pmesh
+			pillar.material_override = stone_mat
+			pillar.position = Vector3(sx, 1.4, 0.0)
+			_visual_holder.add_child(pillar)
+		var lintel := MeshInstance3D.new()
+		var lmesh := BoxMesh.new()
+		lmesh.size = Vector3(3.4, 0.55, 0.95)
+		lintel.mesh = lmesh
+		lintel.material_override = stone_mat
+		lintel.position = Vector3(0.0, 2.85, 0.0)
+		_visual_holder.add_child(lintel)
+		_gate_door_l = Node3D.new()
+		_gate_door_l.position = Vector3(-1.02, 0.0, 0.0)
+		var dmesh_l := BoxMesh.new()
+		dmesh_l.size = Vector3(1.0, 2.2, 0.2)
+		var mi_l := MeshInstance3D.new()
+		mi_l.mesh = dmesh_l
+		mi_l.material_override = wood_mat
+		mi_l.position = Vector3(0.5, 1.1, 0.0)
+		_gate_door_l.add_child(mi_l)
+		_visual_holder.add_child(_gate_door_l)
+		_gate_door_r = Node3D.new()
+		_gate_door_r.position = Vector3(1.02, 0.0, 0.0)
+		var dmesh_r := BoxMesh.new()
+		dmesh_r.size = Vector3(1.0, 2.2, 0.2)
+		var mi_r := MeshInstance3D.new()
+		mi_r.mesh = dmesh_r
+		mi_r.material_override = wood_mat
+		mi_r.position = Vector3(-0.5, 1.1, 0.0)
+		_gate_door_r.add_child(mi_r)
+		_visual_holder.add_child(_gate_door_r)
+
+
+func _update_gate_animation(delta: float) -> void:
+	if building_kind != "gate" or _gate_door_l == null or _gate_door_r == null:
+		return
+	var ally_near: bool = false
+	var ally_group: String = "faction_player" if faction == "player" else "faction_enemy"
+	for u in get_tree().get_nodes_in_group(ally_group):
+		if u is UnitActor and not (u as UnitActor).is_dead():
+			if global_position.distance_squared_to((u as UnitActor).global_position) <= 30.25:
+				ally_near = true
+				break
+	var target_open: float = 1.0 if ally_near else 0.0
+	_gate_open_amount = move_toward(_gate_open_amount, target_open, delta * 3.5)
+	_gate_door_l.rotation_degrees.y = -75.0 * _gate_open_amount
+	_gate_door_r.rotation_degrees.y = 75.0 * _gate_open_amount
 
 
 func get_obstruction_radius() -> float:

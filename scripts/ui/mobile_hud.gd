@@ -2433,6 +2433,15 @@ func _rebuild_command_grid() -> void:
 						first.rotation_degrees.y = wrapf(first.rotation_degrees.y + 45.0, 0.0, 360.0)
 				)
 				_command_grid.add_child(rot_r)
+				if first.building_kind == "wall":
+					var gate_btn := _make_action_button("Portão\n(20 Mad)", true, 114.0, 48.0)
+					gate_btn.pressed.connect(func() -> void:
+						if is_instance_valid(first) and not first.is_dead() and GameState.spend_resources({"wood": 20}):
+							first.convert_to_gate()
+							GameState.notify("Portão construído na muralha!", false)
+							_rebuild_command_grid()
+					)
+					_command_grid.add_child(gate_btn)
 			var del_b_btn := _make_action_button("Demolir\n(Excluir)", true, 128.0, 48.0)
 			del_b_btn.pressed.connect(func() -> void:
 				if is_instance_valid(first) and not first.is_dead():
@@ -2901,6 +2910,15 @@ func _rebuild_command_grid() -> void:
 						first.rotation_degrees.y = wrapf(first.rotation_degrees.y + 45.0, 0.0, 360.0)
 				)
 				_command_grid.add_child(rot_r)
+				if first.building_kind == "wall":
+					var gate_btn := _make_action_button("Portão\n(20 Mad)", true, 114.0, 48.0)
+					gate_btn.pressed.connect(func() -> void:
+						if is_instance_valid(first) and not first.is_dead() and GameState.spend_resources({"wood": 20}):
+							first.convert_to_gate()
+							GameState.notify("Portão construído na muralha!", false)
+							_rebuild_command_grid()
+					)
+					_command_grid.add_child(gate_btn)
 			var del_b_btn := _make_action_button("Demolir\n(Excluir)", true, 128.0, 48.0)
 			del_b_btn.pressed.connect(func() -> void:
 				if is_instance_valid(first) and not first.is_dead():

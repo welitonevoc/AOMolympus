@@ -1051,6 +1051,17 @@ func _process_returning(delta: float) -> void:
 
 func _process_building(delta: float) -> void:
 	if not is_instance_valid(target_building) or target_building.is_constructed:
+		var next_b: BuildingActor = null
+		var best_d: float = 18.0
+		for b in get_tree().get_nodes_in_group("buildings"):
+			if b is BuildingActor and not (b as BuildingActor).is_dead() and not (b as BuildingActor).is_constructed and (b as BuildingActor).faction == faction:
+				var d: float = global_position.distance_to((b as BuildingActor).global_position)
+				if d < best_d:
+					best_d = d
+					next_b = b as BuildingActor
+		if next_b != null:
+			target_building = next_b
+			return
 		target_building = null
 		state = State.IDLE
 		return
@@ -1076,6 +1087,17 @@ func _process_building(delta: float) -> void:
 		var finished_bldg: BuildingActor = target_building
 		target_building = null
 		if finished_bldg.building_kind == "farm" and command_farm(finished_bldg):
+			return
+		var next_b: BuildingActor = null
+		var best_d: float = 18.0
+		for b in get_tree().get_nodes_in_group("buildings"):
+			if b is BuildingActor and not (b as BuildingActor).is_dead() and not (b as BuildingActor).is_constructed and (b as BuildingActor).faction == faction:
+				var d: float = global_position.distance_to((b as BuildingActor).global_position)
+				if d < best_d:
+					best_d = d
+					next_b = b as BuildingActor
+		if next_b != null:
+			target_building = next_b
 			return
 		state = State.IDLE
 		# Limpa animação de construção (martelo) e volta para idle
