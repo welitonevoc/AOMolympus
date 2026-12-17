@@ -456,10 +456,34 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	# 3. Instancia recursos, fauna, peixes e predadores do `.xs`
 	var res_plan: Array = gen_result.get("resources", [])
 	for item in res_plan:
+		var r_pos: Vector3 = item["pos"]
 		if String(item["kind"]) == "predator":
-			_spawn_predator(String(item.get("variant", "wolf")), item["pos"])
+			_spawn_predator(String(item.get("variant", "wolf")), r_pos)
 			continue
-		_spawn_resource(String(item["kind"]), item["pos"], float(item["amount"]), String(item.get("variant", "")))
+		for base_p in [player_base_pos, enemy_base_pos]:
+			var diff_xz := Vector2(r_pos.x - base_p.x, r_pos.z - base_p.z)
+			if diff_xz.length() < 11.0:
+				var push_dir: Vector2 = diff_xz.normalized() if diff_xz.length_squared() > 0.01 else Vector2(1.0, 0.0)
+				r_pos.x = base_p.x + push_dir.x * 13.5
+				r_pos.z = base_p.z + push_dir.y * 13.5
+		_spawn_resource(String(item["kind"]), r_pos, float(item["amount"]), String(item.get("variant", "")))
+
+	# Garantia AoM: todo jogador sempre inicia com pelo menos 1 mina de ouro próxima ao TC (14m - 26m)
+	for base_idx in range(2):
+		var b_pos: Vector3 = player_base_pos if base_idx == 0 else enemy_base_pos
+		var has_starting_gold: bool = false
+		for r in get_tree().get_nodes_in_group("resources"):
+			if r is ResourceNode and (r as ResourceNode).resource_kind == "gold":
+				var d_xz: float = Vector2(r.global_position.x - b_pos.x, r.global_position.z - b_pos.z).length()
+				if d_xz <= 28.0:
+					has_starting_gold = true
+					break
+		if not has_starting_gold:
+			var dir_out: Vector2 = Vector2(-b_pos.x, -b_pos.z).normalized()
+			if dir_out.length_squared() < 0.01:
+				dir_out = Vector2(1.0, 0.0)
+			var g_pos := Vector3(b_pos.x - dir_out.x * 16.0, 0.0, b_pos.z - dir_out.y * 16.0)
+			_spawn_resource("gold", g_pos, 2500.0, "")
 
 	# 3.05 Assentamentos Neutros (`Settlement` do `.xs`) onde TCs podem ser erguidos
 	var xs_settlements: Array = gen_result.get("settlements", [])
@@ -1064,30 +1088,31 @@ func _map_xs_unit_kind(xs_type: String) -> String:
 
 func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
 	var spos := Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	var holder := Node3D.new()
+	holder.name = "NeutralSettlement_%d" % idx
+	holder.position = spos
+	holder.add_to_group("neutral_settlements")
+	_entities_root.add_child(holder)
+
+	var ring := TorusMesh.new()
+	ring.inner_radius = 4.2
+	ring.outer_radius = 4.9
+	var mat := StandardMaterial3D.new()
+	mat.albedo_color = Color("#cbd5e1")
+	mat.roughness = 0.85
+	var mi := MeshInstance3D.new()
+	mi.mesh = ring
+	mi.material_override = mat
+	mi.position = Vector3(0.0, 0.15, 0.0)
+	holder.add_child(mi)
+
 	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
 	if ResourceLoader.exists(glb_path):
 		var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene
 		if ps != null:
 			var inst := ps.instantiate() as Node3D
 			if inst != null:
-				inst.name = "NeutralSettlement_%d" % idx
-				inst.position = spos
-				inst.add_to_group("neutral_settlements")
-				_entities_root.add_child(inst)
-				return
-	var ring := TorusMesh.new()
-	ring.inner_radius = 4.2
-	ring.outer_radius = 4.8
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#cbd5e1")
-	mat.roughness = 0.85
-	var mi := MeshInstance3D.new()
-	mi.name = "NeutralSettlement_%d" % idx
-	mi.mesh = ring
-	mi.material_override = mat
-	mi.position = spos + Vector3(0.0, 0.15, 0.0)
-	mi.add_to_group("neutral_settlements")
-	_entities_root.add_child(mi)
+				holder.add_child(inst)
 
 
 func _spawn_plenty_vault(pos: Vector3) -> void:

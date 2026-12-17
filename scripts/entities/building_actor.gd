@@ -298,12 +298,54 @@ func take_damage(amount: float, attacker_faction: String, attacker_pantheon: Str
 	var final_dmg: int = maxi(1, int(round(amount)))
 	current_hp = maxi(0, current_hp - final_dmg)
 	_update_hp_bar()
+	_update_damage_fire_vfx()
 	if faction == "player":
 		GameState.notify_player_under_attack(global_position, building_kind)
 	if attacker_faction == "player" and attacker_pantheon == "norse":
 		GameState.add_resource("favor", 0.25)
 	if current_hp <= 0:
 		_die()
+
+
+var _fire_vfx: GPUParticles3D = null
+
+
+func _update_damage_fire_vfx() -> void:
+	var hp_ratio: float = float(current_hp) / maxf(1.0, float(max_hp))
+	if hp_ratio >= 0.65 or _dead:
+		if _fire_vfx != null and is_instance_valid(_fire_vfx):
+			_fire_vfx.emitting = false
+		return
+	if _fire_vfx == null or not is_instance_valid(_fire_vfx):
+		_fire_vfx = GPUParticles3D.new()
+		_fire_vfx.name = "BuildingFireVFX"
+		_fire_vfx.amount = 18
+		_fire_vfx.lifetime = 0.85
+		_fire_vfx.position = Vector3(0.0, 1.4, 0.0)
+		var pmat := ParticleProcessMaterial.new()
+		pmat.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX
+		pmat.emission_box_extents = Vector3(1.6, 0.6, 1.6)
+		pmat.direction = Vector3(0.0, 1.0, 0.0)
+		pmat.spread = 18.0
+		pmat.initial_velocity_min = 1.6
+		pmat.initial_velocity_max = 3.2
+		pmat.gravity = Vector3(0.0, 1.2, 0.0)
+		pmat.scale_min = 0.45
+		pmat.scale_max = 1.15
+		pmat.color = Color(1.0, 0.42, 0.08, 0.9)
+		_fire_vfx.process_material = pmat
+		var mesh := SphereMesh.new()
+		mesh.radius = 0.32
+		mesh.height = 0.64
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.albedo_color = Color(1.0, 0.48, 0.1, 0.85)
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mesh.material = mat
+		_fire_vfx.draw_pass_1 = mesh
+		add_child(_fire_vfx)
+	_fire_vfx.emitting = true
+	_fire_vfx.amount = 28 if hp_ratio < 0.35 else 16
 
 
 func is_dead() -> bool:

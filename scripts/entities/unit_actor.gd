@@ -1143,7 +1143,9 @@ func _snap_to_terrain(delta: float) -> void:
 		query.exclude = [get_rid()]
 		var hit: Dictionary = space_state.intersect_ray(query)
 		if not hit.is_empty():
-			ground_y = float(hit["position"].y)
+			var collider: Object = hit.get("collider")
+			if not (collider is UnitActor) and not (collider is BuildingActor):
+				ground_y = float(hit["position"].y)
 	if global_position.y < ground_y:
 		global_position.y = ground_y
 	elif global_position.y > ground_y + 0.02:
@@ -1206,9 +1208,21 @@ func _step_navigation(delta: float) -> void:
 				elif try_z == RmsRuntime.PASS_WATER or try_z == RmsRuntime.PASS_SHALLOWS:
 					global_position.x = prev_pos.x
 				else:
-					global_position.x = prev_pos.x
-					global_position.z = prev_pos.z
-					velocity = Vector3.ZERO
+					var steered: bool = false
+					for ang in [0.65, -0.65, 1.25, -1.25]:
+						var alt_dir: Vector3 = move_dir.rotated(Vector3.UP, ang)
+						var ax: float = prev_pos.x + alt_dir.x * base_speed * speed_mult * delta
+						var az: float = prev_pos.z + alt_dir.z * base_speed * speed_mult * delta
+						var ap: int = RmsBridge.get_passability(ax, az)
+						if ap == RmsRuntime.PASS_WATER or ap == RmsRuntime.PASS_SHALLOWS:
+							global_position.x = ax
+							global_position.z = az
+							steered = true
+							break
+					if not steered:
+						global_position.x = prev_pos.x
+						global_position.z = prev_pos.z
+						velocity = Vector3.ZERO
 			global_position.y = AomOfficialTables.get_active_sea_level()
 		else:
 			var new_blocked: bool = (pcode == RmsRuntime.PASS_WATER or pcode == RmsRuntime.PASS_CLIFF_BLOCKED)
@@ -1341,8 +1355,12 @@ func _resolve_aom_obstructions() -> void:
 			var pen_z: float = r - absf(dz)
 			if pen_x < pen_z:
 				global_position.x = ba.global_position.x + (r if dx >= 0.0 else -r)
+				if absf(pen_x - pen_z) < 0.35:
+					global_position.z += (0.08 if dz >= 0.0 else -0.08)
 			else:
 				global_position.z = ba.global_position.z + (r if dz >= 0.0 else -r)
+				if absf(pen_x - pen_z) < 0.35:
+					global_position.x += (0.08 if dx >= 0.0 else -0.08)
 
 	# 2. Recursos sólidos (minas de ouro e troncos de árvores) — deslize circular suave sem travar
 	for res in get_tree().get_nodes_in_group("resources"):

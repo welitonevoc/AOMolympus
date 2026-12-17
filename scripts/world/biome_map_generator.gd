@@ -715,28 +715,28 @@ static func _build_neutral_settlements(
 					break
 		result_positions.append(spos)
 
-		if ps != null:
-			var inst := ps.instantiate() as Node3D
-			if inst != null:
-				inst.name = "NeutralSettlement_%d" % idx
-				inst.position = spos
-				inst.add_to_group("neutral_settlements")
-				root.add_child(inst)
-				continue
+		var holder := Node3D.new()
+		holder.name = "NeutralSettlement_%d" % idx
+		holder.position = spos
+		holder.add_to_group("neutral_settlements")
+		root.add_child(holder)
 
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = rock_color.lightened(0.18)
 		mat.roughness = 0.85
 		var ring := TorusMesh.new()
 		ring.inner_radius = 4.2
-		ring.outer_radius = 4.8
+		ring.outer_radius = 4.9
 		var mi := MeshInstance3D.new()
-		mi.name = "NeutralSettlement_%d" % idx
 		mi.mesh = ring
 		mi.material_override = mat
-		mi.position = spos + Vector3(0.0, 0.03, 0.0)
-		mi.add_to_group("neutral_settlements")
-		root.add_child(mi)
+		mi.position = Vector3(0.0, 0.12, 0.0)
+		holder.add_child(mi)
+
+		if ps != null:
+			var inst := ps.instantiate() as Node3D
+			if inst != null:
+				holder.add_child(inst)
 
 	return result_positions
 
@@ -993,17 +993,34 @@ static func _generate_resource_plan(
 	plan.append({"kind": "gold", "pos": gold1_e, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
 	plan.append({"kind": "gold", "pos": gold2_e, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
 
-	# Bosques iniciais com 3 clusters de 6 arvores ao redor das bases (flanco e retaguarda)
-	for cluster_idx in range(3):
-		var w_ang_p: float = base_angle_p + PI * 0.65 * float(cluster_idx - 1) + rng.randf_range(-0.2, 0.2)
-		var w_dist_p: float = rng.randf_range(12.0, 18.0)
+	# Bosques iniciais com 4 clusters de 14 arvores ao redor das bases (flanco e retaguarda)
+	for cluster_idx in range(4):
+		var w_ang_p: float = base_angle_p + PI * 0.55 * float(cluster_idx - 1) + rng.randf_range(-0.2, 0.2)
+		var w_dist_p: float = rng.randf_range(13.0, 20.0)
 		var w_center_p := player_base + Vector3(cos(w_ang_p), 0.0, sin(w_ang_p)) * w_dist_p
 		var w_center_e := enemy_base - (w_center_p - player_base)
 
-		for t_i in range(10):
-			var j := Vector3(rng.randf_range(-3.8, 3.8), 0.0, rng.randf_range(-3.8, 3.8))
-			plan.append({"kind": "wood", "pos": w_center_p + j, "amount": 550.0 * mult * wood_mult})
-			plan.append({"kind": "wood", "pos": w_center_e - j, "amount": 550.0 * mult * wood_mult})
+		for t_i in range(14):
+			var j := Vector3(rng.randf_range(-4.5, 4.5), 0.0, rng.randf_range(-4.5, 4.5))
+			plan.append({"kind": "wood", "pos": w_center_p + j, "amount": 600.0 * mult * wood_mult})
+			plan.append({"kind": "wood", "pos": w_center_e - j, "amount": 600.0 * mult * wood_mult})
+
+	# Rebanho inicial (4 cabras/vacas) + Caca inicial (5 cervos) por base, padrao AoM
+	var herd_ang_p: float = base_angle_p + 0.45
+	var herd_center_p := player_base + Vector3(cos(herd_ang_p), 0.0, sin(herd_ang_p)) * 13.5
+	var herd_center_e := enemy_base - (herd_center_p - player_base)
+	for h_i in range(4):
+		var hj := Vector3(rng.randf_range(-2.2, 2.2), 0.0, rng.randf_range(-2.2, 2.2))
+		plan.append({"kind": "food", "variant": "goat", "pos": herd_center_p + hj, "amount": 150.0 * mult * food_mult})
+		plan.append({"kind": "food", "variant": "goat", "pos": herd_center_e - hj, "amount": 150.0 * mult * food_mult})
+
+	var hunt_ang_p: float = base_angle_p - 0.65
+	var hunt_center_p := player_base + Vector3(cos(hunt_ang_p), 0.0, sin(hunt_ang_p)) * 18.0
+	var hunt_center_e := enemy_base - (hunt_center_p - player_base)
+	for d_i in range(5):
+		var dj := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
+		plan.append({"kind": "food", "variant": "deer", "pos": hunt_center_p + dj, "amount": 300.0 * mult * food_mult})
+		plan.append({"kind": "food", "variant": "deer", "pos": hunt_center_e - dj, "amount": 300.0 * mult * food_mult})
 
 	# Arbustos de bagas iniciais (6 arbustos por base, padrão AoM)
 	for b_i in range(6):

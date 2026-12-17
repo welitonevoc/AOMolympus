@@ -11,6 +11,7 @@ static var _manifest_cache: Dictionary = {}
 const AOM_UNIT_BUNDLES: Dictionary = {
 	"greek": {
 		"villager": ["villager_greek", "villager_greek_zeus", "villager_greek_hades", "villager_greek_poseidon"],
+		"master_villager": ["master_villager_greek"],
 		"infantry": ["hoplite", "swordman", "spartan_hoplite", "theban_sacred_band"],
 		"archer": ["toxotes", "agrianian"],
 		"cavalry": ["hippikon", "amazon_horse_archer"],
@@ -23,6 +24,8 @@ const AOM_UNIT_BUNDLES: Dictionary = {
 		],
 		"myth": ["minotaur", "colossus", "colossus_zeus", "centaur", "cyclops", "chimera", "hippocampus"],
 		"scout": ["scout", "flying_scout"],
+		"caravan": ["caravan_greek"],
+		"caravan_greek": ["caravan_greek"],
 		"trireme": ["trireme", "ramming_ship_greek", "siege_ship_greek"],
 		"transport_ship": ["transport_ship_greek"],
 		"fishing_ship": ["egyptian/fishing_ship_egyptian", "atlantean/fishing_ship_atlantean"],
@@ -454,7 +457,7 @@ static func create_unit_visual(
 
 	var slug_candidates: Array[String] = []
 	var god_clean: String = major_god_id.to_lower().replace("_major", "").strip_edges()
-	if civ_key == "greek" and unit_kind == "villager" and god_clean in ["zeus", "hades", "poseidon"]:
+	if civ_key == "greek" and unit_kind == "villager" and god_clean in ["hades", "poseidon"]:
 		slug_candidates.append("villager_greek_%s" % god_clean)
 	slug_candidates.append(unit_kind)
 	if civ_map.has(unit_kind):
@@ -528,9 +531,12 @@ static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_ac
 
 	_force_opaque_materials(loaded)
 	_apply_external_manifest_texture(loaded, bundle_dir, manifest)
-	if "villager" in slug.to_lower() or "citizen" in slug.to_lower():
-		_enhance_human_skin_and_cloth(loaded)
 	_align_model_to_ground(loaded)
+	if slug == "nemean_lion":
+		loaded.rotation.y = PI
+	elif slug == "master_villager_greek":
+		loaded.scale = Vector3.ONE * 1.12
+		_attach_hero_aura(loaded, Color("#fbbf24"))
 	_attach_aom_accessories(loaded, bundle_dir, manifest, slug, initial_action)
 	_log_model_diag("UNIT:" + slug + ":" + initial_action, glb_path, loaded)
 
@@ -539,11 +545,12 @@ static func _instantiate_aom_bundle(bundle_dir: String, slug: String, initial_ac
 	if anim_player != null:
 		var list: PackedStringArray = anim_player.get_animation_list()
 		if list.size() > 0:
-			var anim_res: Animation = anim_player.get_animation(list[0])
+			var chosen: String = _pick_anim_name_for_action(list, initial_action)
+			var anim_res: Animation = anim_player.get_animation(chosen)
 			if anim_res != null:
 				anim_res.loop_mode = Animation.LOOP_NONE if initial_action == "death" else Animation.LOOP_LINEAR
-			anim_player.autoplay = list[0]
-			anim_player.play(list[0])
+			anim_player.autoplay = chosen
+			anim_player.play(chosen)
 
 	loaded.set_meta("aom_bundle_dir", bundle_dir)
 	loaded.set_meta("aom_slug", slug)
@@ -957,6 +964,39 @@ static func _find_animation_player(node: Node) -> AnimationPlayer:
 	return null
 
 
+static func _pick_anim_name_for_action(alist: PackedStringArray, action: String) -> String:
+	if alist.size() <= 1:
+		return alist[0] if alist.size() == 1 else ""
+	var candidates: Array[String] = []
+	match action:
+		"idle":
+			candidates = ["Idle", "idle"]
+		"walk", "carry":
+			candidates = ["Walk", "walk", "Run", "run"]
+		"attack", "ranged_attack":
+			candidates = ["Attack", "attack"]
+		"death":
+			candidates = ["Death_01", "Death", "death"]
+		"gather_bush":
+			candidates = ["Gather_Berries", "Gather_Tool", "Work"]
+		"gather_farm":
+			candidates = ["Gather_Farm", "Gather_Tool", "Work"]
+		"build":
+			candidates = ["Work", "Gather_Tool", "Build"]
+		"pray":
+			candidates = ["Pray_Temple", "Pray", "pray"]
+		_:
+			if action.begins_with("gather"):
+				candidates = ["Gather_Tool", "Work", "Gather"]
+			else:
+				candidates = [action]
+	for cand in candidates:
+		for anim_name in alist:
+			if anim_name == cand or anim_name.to_lower() == cand.to_lower():
+				return anim_name
+	return alist[0]
+
+
 static func switch_aom_action(visual_holder: Node3D, action: String) -> bool:
 	if visual_holder == null or visual_holder.get_child_count() == 0:
 		return false
@@ -966,6 +1006,20 @@ static func switch_aom_action(visual_holder: Node3D, action: String) -> bool:
 	var cur_action: String = String(current.get_meta("aom_action", ""))
 	if cur_action == action:
 		return true
+	var cur_ap: AnimationPlayer = _find_animation_player(current)
+	if cur_ap != null:
+		var cur_alist: PackedStringArray = cur_ap.get_animation_list()
+		if cur_alist.size() > 1:
+			var chosen_cur: String = _pick_anim_name_for_action(cur_alist, action)
+			var cur_ares: Animation = cur_ap.get_animation(chosen_cur)
+			if cur_ares != null:
+				cur_ares.loop_mode = Animation.LOOP_NONE if action == "death" else Animation.LOOP_LINEAR
+			cur_ap.play(chosen_cur)
+			current.set_meta("aom_action", action)
+			var cur_bundle_dir: String = String(current.get_meta("aom_bundle_dir", ""))
+			var cur_slug: String = String(current.get_meta("aom_slug", ""))
+			_attach_aom_accessories(current as Node3D, cur_bundle_dir, _load_aom_manifest(cur_bundle_dir), cur_slug, action)
+			return true
 	var bundle_dir: String = String(current.get_meta("aom_bundle_dir", ""))
 	var slug: String = String(current.get_meta("aom_slug", ""))
 	var manifest: Dictionary = _load_aom_manifest(bundle_dir)
@@ -988,10 +1042,11 @@ static func switch_aom_action(visual_holder: Node3D, action: String) -> bool:
 	if ap != null:
 		var alist: PackedStringArray = ap.get_animation_list()
 		if alist.size() > 0:
-			var ares: Animation = ap.get_animation(alist[0])
+			var chosen: String = _pick_anim_name_for_action(alist, action)
+			var ares: Animation = ap.get_animation(chosen)
 			if ares != null:
 				ares.loop_mode = Animation.LOOP_NONE if action == "death" else Animation.LOOP_LINEAR
-			ap.play(alist[0])
+			ap.play(chosen)
 	return true
 
 

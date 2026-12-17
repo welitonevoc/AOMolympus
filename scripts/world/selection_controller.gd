@@ -135,6 +135,8 @@ func _on_pointer_down(screen_pos: Vector2) -> void:
 		_is_box_dragging = true
 		_box_start = screen_pos
 		_box_current = screen_pos
+		if camera_rig != null:
+			camera_rig.drag_command_lock = true
 		_update_box_rect()
 		return
 	var sel_u: Array = _get_selected_units()
@@ -594,10 +596,36 @@ func _formation_rank_weight(unit_role: String) -> int:
 			return 6
 
 
+var _last_tap_unit: UnitActor = null
+var _last_tap_ms: int = 0
+
+
 func _finish_box_select() -> void:
+	if camera_rig != null:
+		camera_rig.drag_command_lock = false
 	var rect := Rect2(_box_start, _box_current - _box_start).abs()
 	if rect.size.length() < 14.0:
 		_handle_single_tap(_box_current)
+		var now_ms: int = Time.get_ticks_msec()
+		if GameState.selected_entities.size() == 1 and GameState.selected_entities[0] is UnitActor:
+			var tapped: UnitActor = GameState.selected_entities[0] as UnitActor
+			if tapped.faction == "player" and not tapped.is_dead():
+				if _last_tap_unit == tapped and (now_ms - _last_tap_ms) <= 420:
+					var is_vil: bool = tapped.unit_kind == "villager"
+					var nearby: Array = []
+					for node in get_tree().get_nodes_in_group("units"):
+						if node is UnitActor and node.faction == "player" and not node.is_dead():
+							if node.global_position.distance_to(tapped.global_position) <= 22.0:
+								if (is_vil and node.unit_kind == "villager") or (not is_vil and node.unit_kind != "villager" and not node.is_naval_unit()):
+									nearby.append(node)
+					if not nearby.is_empty():
+						GameState.set_selection(nearby)
+					_last_tap_unit = null
+					return
+				_last_tap_unit = tapped
+				_last_tap_ms = now_ms
+				return
+		_last_tap_unit = null
 		return
 	var found: Array = []
 	for node in get_tree().get_nodes_in_group("units"):
@@ -824,7 +852,7 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 	for b in get_tree().get_nodes_in_group("buildings"):
 		if b is BuildingActor:
 			var fp_other: float = float(PantheonCatalog.get_building_spec(b.building_kind).get("footprint", 2.2))
-			var min_dist: float = (fp_new + fp_other) * 1.25 + 1.8
+			var min_dist: float = fp_new + fp_other + 0.4
 			if kind == "town_center" and b.building_kind == "town_center":
 				min_dist = maxf(min_dist, 24.0)
 			if b.global_position.distance_to(pos) < min_dist:

@@ -2356,19 +2356,7 @@ func _rebuild_command_grid() -> void:
 
 	if not GameState.pending_build_kind.is_empty():
 		_command_grid.columns = 3
-		var rot_left_btn := _make_action_button("↺ -45°\n(%d°)" % int(round(GameState.pending_build_rotation_deg)), false, 96.0, 52.0)
-		rot_left_btn.pressed.connect(func() -> void:
-			GameState.rotate_pending_build(-45.0)
-			_rebuild_command_grid()
-		)
-		_command_grid.add_child(rot_left_btn)
-		var rot_right_btn := _make_action_button("↻ +45°\n(%d°)" % int(round(GameState.pending_build_rotation_deg)), false, 96.0, 52.0)
-		rot_right_btn.pressed.connect(func() -> void:
-			GameState.rotate_pending_build(45.0)
-			_rebuild_command_grid()
-		)
-		_command_grid.add_child(rot_right_btn)
-		var cancel_btn := _make_action_button("Cancelar Obra", true, 96.0, 52.0)
+		var cancel_btn := _make_action_button("Cancelar Obra", true, 174.0, 52.0)
 		cancel_btn.pressed.connect(func() -> void: GameState.cancel_build_mode())
 		_command_grid.add_child(cancel_btn)
 		return
@@ -2430,6 +2418,29 @@ func _rebuild_command_grid() -> void:
 			train_btn.disabled = locked
 			train_btn.pressed.connect(func() -> void: first.queue_unit(u_kind))
 			_command_grid.add_child(train_btn)
+
+		if first.faction == "player" and not first.is_dead():
+			if first.is_constructed:
+				var rot_l := _make_action_button("↺ -45°", false, 84.0, 48.0)
+				rot_l.pressed.connect(func() -> void:
+					if is_instance_valid(first):
+						first.rotation_degrees.y = wrapf(first.rotation_degrees.y - 45.0, 0.0, 360.0)
+				)
+				_command_grid.add_child(rot_l)
+				var rot_r := _make_action_button("↻ +45°", false, 84.0, 48.0)
+				rot_r.pressed.connect(func() -> void:
+					if is_instance_valid(first):
+						first.rotation_degrees.y = wrapf(first.rotation_degrees.y + 45.0, 0.0, 360.0)
+				)
+				_command_grid.add_child(rot_r)
+			var del_b_btn := _make_action_button("Demolir\n(Excluir)", true, 128.0, 48.0)
+			del_b_btn.pressed.connect(func() -> void:
+				if is_instance_valid(first) and not first.is_dead():
+					first.take_damage(999999.0, "enemy")
+				GameState.clear_selection()
+				_rebuild_command_grid()
+			)
+			_command_grid.add_child(del_b_btn)
 
 		if first.building_kind == "town_center":
 			if GameState.current_age < 5:
@@ -2876,6 +2887,28 @@ func _rebuild_command_grid() -> void:
 			_command_grid.add_child(back_btn)
 		return
 
+		if first.faction == "player" and not first.is_dead():
+			if first.is_constructed:
+				var rot_l := _make_action_button("↺ -45°", false, 84.0, 48.0)
+				rot_l.pressed.connect(func() -> void:
+					if is_instance_valid(first):
+						first.rotation_degrees.y = wrapf(first.rotation_degrees.y - 45.0, 0.0, 360.0)
+				)
+				_command_grid.add_child(rot_l)
+				var rot_r := _make_action_button("↻ +45°", false, 84.0, 48.0)
+				rot_r.pressed.connect(func() -> void:
+					if is_instance_valid(first):
+						first.rotation_degrees.y = wrapf(first.rotation_degrees.y + 45.0, 0.0, 360.0)
+				)
+				_command_grid.add_child(rot_r)
+			var del_b_btn := _make_action_button("Demolir\n(Excluir)", true, 128.0, 48.0)
+			del_b_btn.pressed.connect(func() -> void:
+				if is_instance_valid(first) and not first.is_dead():
+					first.take_damage(999999.0, "enemy")
+				GameState.clear_selection()
+				_rebuild_command_grid()
+			)
+			_command_grid.add_child(del_b_btn)
 	if first is UnitActor:
 		var has_military: bool = false
 		var has_promotable: bool = false
@@ -2989,6 +3022,16 @@ func _rebuild_command_grid() -> void:
 						_rebuild_command_grid()
 					)
 					_command_grid.add_child(trigger_btn)
+
+			var del_u_btn := _make_action_button("Excluir\nUnidade", true, 114.0, 48.0)
+			del_u_btn.pressed.connect(func() -> void:
+				for u in player_units:
+					if is_instance_valid(u) and not u.is_dead():
+						u.take_damage(999999.0, "enemy")
+				GameState.clear_selection()
+				_rebuild_command_grid()
+			)
+			_command_grid.add_child(del_u_btn)
 
 
 func _cycle_stance() -> void:
