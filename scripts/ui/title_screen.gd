@@ -214,107 +214,85 @@ func _build_background_backdrop() -> void:
 func _build_main_menu_hub() -> void:
 	var root_margin := MarginContainer.new()
 	root_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root_margin.add_theme_constant_override("margin_left", 36)
-	root_margin.add_theme_constant_override("margin_right", 36)
-	root_margin.add_theme_constant_override("margin_top", 22)
-	root_margin.add_theme_constant_override("margin_bottom", 34)
+	root_margin.add_theme_constant_override("margin_left", 40)
+	root_margin.add_theme_constant_override("margin_right", 40)
+	root_margin.add_theme_constant_override("margin_top", 26)
+	root_margin.add_theme_constant_override("margin_bottom", 26)
 	add_child(root_margin)
 
 	_main_menu_panel = VBoxContainer.new()
 	_main_menu_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_main_menu_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_main_menu_panel.add_theme_constant_override("separation", 14)
+	_main_menu_panel.add_theme_constant_override("separation", 18)
 	root_margin.add_child(_main_menu_panel)
 
-	# ── 1. BARRA SUPERIOR (Logo + Cartão do Comandante + Favor do Olimpo) ───
-	var top_bar := HBoxContainer.new()
-	top_bar.add_theme_constant_override("separation", 16)
-	_main_menu_panel.add_child(top_bar)
-
-	var brand_col := VBoxContainer.new()
-	brand_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	brand_col.add_theme_constant_override("separation", 2)
-	top_bar.add_child(brand_col)
+	# ── 1. CABEÇALHO CLÁSSICO AGE OF MYTHOLOGY (Pedra & Ouro) ──────────────
+	var title_box := VBoxContainer.new()
+	title_box.alignment = BoxContainer.ALIGNMENT_CENTER
+	title_box.add_theme_constant_override("separation", 2)
+	_main_menu_panel.add_child(title_box)
 
 	var title_lbl := Label.new()
 	title_lbl.text = "AGE OF MYTHOLOGY"
-	title_lbl.add_theme_font_size_override("font_size", 32)
+	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title_lbl.add_theme_font_size_override("font_size", 42)
 	title_lbl.add_theme_color_override("font_color", Color("#f6e08b"))
-	title_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-	title_lbl.add_theme_constant_override("shadow_offset_y", 2)
-	title_lbl.add_theme_color_override("font_outline_color", Color(0.22, 0.14, 0.04, 0.95))
-	title_lbl.add_theme_constant_override("outline_size", 3)
-	brand_col.add_child(title_lbl)
+	title_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
+	title_lbl.add_theme_constant_override("shadow_offset_y", 3)
+	title_lbl.add_theme_color_override("font_outline_color", Color(0.24, 0.14, 0.04, 0.98))
+	title_lbl.add_theme_constant_override("outline_size", 4)
+	title_box.add_child(title_lbl)
 
 	var sub_lbl := Label.new()
-	sub_lbl.text = "OLYMPUS — EDIÇÃO MITOLÓGICA MOBILE"
-	sub_lbl.add_theme_font_size_override("font_size", 13)
-	sub_lbl.add_theme_color_override("font_color", Color("#cbd5e1"))
-	brand_col.add_child(sub_lbl)
+	sub_lbl.text = "THE TITANS  •  OLYMPUS"
+	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	sub_lbl.add_theme_font_size_override("font_size", 14)
+	sub_lbl.add_theme_color_override("font_color", Color("#d4af37"))
+	sub_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	sub_lbl.add_theme_constant_override("shadow_offset_y", 2)
+	title_box.add_child(sub_lbl)
 
-	# Cartão do Comandante (Perfil + Ambrósia + Botão Destaque Favor do Olimpo)
-	var cmd_panel := PanelContainer.new()
-	cmd_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.05, 0.08, 0.14, 0.88), 12))
-	top_bar.add_child(cmd_panel)
-
-	var cmd_row := HBoxContainer.new()
-	cmd_row.add_theme_constant_override("separation", 12)
-	cmd_panel.add_child(cmd_row)
-
-	var cmd_info := VBoxContainer.new()
-	cmd_info.alignment = BoxContainer.ALIGNMENT_CENTER
-	cmd_row.add_child(cmd_info)
-
-	_commander_lbl = Label.new()
-	_commander_lbl.text = "Comandante do Olimpo  •  Nv. 1"
-	_commander_lbl.add_theme_font_size_override("font_size", 13)
-	_commander_lbl.add_theme_color_override("font_color", Color("#f8fafc"))
-	cmd_info.add_child(_commander_lbl)
-
-	_ambrosia_pill_lbl = Label.new()
-	_ambrosia_pill_lbl.text = "100 Ambrósia  |  ELO 1000"
-	_ambrosia_pill_lbl.add_theme_font_size_override("font_size", 12)
-	_ambrosia_pill_lbl.add_theme_color_override("font_color", Color("#fde68a"))
-	cmd_info.add_child(_ambrosia_pill_lbl)
-
-	_top_rewards_btn = _make_action_button("FAVOR DO OLIMPO", true, 195, 44)
-	_top_rewards_btn.pressed.connect(_open_rewards_modal)
-	cmd_row.add_child(_top_rewards_btn)
-
-	# ── 2. CORPO WIDESCREEN (Deck de Comando à Esq. + Oráculo Vivo à Dir.) ──
+	# ── 2. COLUNA CLÁSSICA DO MENU ORIGINAL (uimain.xmb) ───────────────────
 	var body_row := HBoxContainer.new()
 	body_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_row.add_theme_constant_override("separation", 24)
+	body_row.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_main_menu_panel.add_child(body_row)
 
-	# Coluna Esquerda: Painel de Vidro com Ações Principais + Grade 2x2
-	var left_glass := PanelContainer.new()
-	left_glass.custom_minimum_size = Vector2(410, 0)
-	left_glass.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	left_glass.add_theme_stylebox_override("panel", _make_panel_style(Color(0.04, 0.06, 0.11, 0.86), 14))
-	body_row.add_child(left_glass)
+	var classic_tablet := PanelContainer.new()
+	classic_tablet.custom_minimum_size = Vector2(360, 0)
+	classic_tablet.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	var tablet_style := StyleBoxFlat.new()
+	tablet_style.bg_color = Color(0.08, 0.06, 0.04, 0.90)
+	tablet_style.border_color = Color("#c9a227")
+	tablet_style.set_border_width_all(2)
+	tablet_style.set_corner_radius_all(6)
+	tablet_style.set_content_margin_all(18)
+	classic_tablet.add_theme_stylebox_override("panel", tablet_style)
+	body_row.add_child(classic_tablet)
 
-	var left_vbox := VBoxContainer.new()
-	left_vbox.add_theme_constant_override("separation", 9)
-	left_glass.add_child(left_vbox)
+	var menu_col := VBoxContainer.new()
+	menu_col.add_theme_constant_override("separation", 10)
+	classic_tablet.add_child(menu_col)
 
-	var play_hdr := Label.new()
-	play_hdr.text = "COMANDO DE BATALHA"
-	play_hdr.add_theme_font_size_override("font_size", 11)
-	play_hdr.add_theme_color_override("font_color", Color("#d4af37"))
-	left_vbox.add_child(play_hdr)
+	var sp_btn := _make_menu_button("UM JOGADOR", true)
+	sp_btn.custom_minimum_size = Vector2(320, 46)
+	sp_btn.pressed.connect(_open_skirmish_modal)
+	menu_col.add_child(sp_btn)
 
-	# 1. Batalha Rápida (Ação Principal em Destaque Dourado)
-	var skirmish_btn := _make_menu_button("BATALHA RÁPIDA (SKIRMISH)", true)
-	skirmish_btn.custom_minimum_size = Vector2(370, 50)
-	skirmish_btn.pressed.connect(_open_skirmish_modal)
-	left_vbox.add_child(skirmish_btn)
+	var camp_btn := _make_menu_button("CAMPANHA", false)
+	camp_btn.custom_minimum_size = Vector2(320, 44)
+	camp_btn.pressed.connect(_open_campaign_modal)
+	menu_col.add_child(camp_btn)
 
-	# 2. Continuar Partida
-	_continue_btn = _make_menu_button("CONTINUAR PARTIDA", false)
-	_continue_btn.custom_minimum_size = Vector2(370, 44)
+	var mp_btn := _make_menu_button("MULTIJOGADOR", false)
+	mp_btn.custom_minimum_size = Vector2(320, 44)
+	mp_btn.pressed.connect(_open_multiplayer_modal)
+	menu_col.add_child(mp_btn)
+
+	_continue_btn = _make_menu_button("CARREGAR JOGO", false)
+	_continue_btn.custom_minimum_size = Vector2(320, 42)
 	_continue_btn.pressed.connect(_on_continue_pressed)
-	left_vbox.add_child(_continue_btn)
+	menu_col.add_child(_continue_btn)
 	_update_continue_button()
 
 	if SaveLoadSystem != null:
@@ -322,108 +300,25 @@ func _build_main_menu_hub() -> void:
 			_update_continue_button()
 		)
 
-	# 3. Campanha Mitológica
-	var campaign_btn := _make_menu_button("CAMPANHA MITOLÓGICA", false)
-	campaign_btn.custom_minimum_size = Vector2(370, 44)
-	campaign_btn.pressed.connect(_open_campaign_modal)
-	left_vbox.add_child(campaign_btn)
-
-	# 4. Multiplayer LAN / Relay
-	var mp_btn := _make_menu_button("MULTIPLAYER (LAN / RELAY)", false)
-	mp_btn.custom_minimum_size = Vector2(370, 44)
-	mp_btn.pressed.connect(_open_multiplayer_modal)
-	left_vbox.add_child(mp_btn)
-
 	var sep := ColorRect.new()
 	sep.custom_minimum_size = Vector2(0, 1)
-	sep.color = Color(0.83, 0.69, 0.22, 0.35)
-	left_vbox.add_child(sep)
+	sep.color = Color(0.79, 0.64, 0.15, 0.45)
+	menu_col.add_child(sep)
 
-	var explore_hdr := Label.new()
-	explore_hdr.text = "OLIMPO & PROGRESSÃO"
-	explore_hdr.add_theme_font_size_override("font_size", 11)
-	explore_hdr.add_theme_color_override("font_color", Color("#d4af37"))
-	left_vbox.add_child(explore_hdr)
+	var learn_btn := _make_menu_button("APRENDER A JOGAR / COMPÊNDIO", false)
+	learn_btn.custom_minimum_size = Vector2(320, 40)
+	learn_btn.pressed.connect(_open_compendium_modal)
+	menu_col.add_child(learn_btn)
 
-	# Grade 2x2 moderna (zero aperto vertical!)
-	var explore_grid := GridContainer.new()
-	explore_grid.columns = 2
-	explore_grid.add_theme_constant_override("h_separation", 8)
-	explore_grid.add_theme_constant_override("v_separation", 8)
-	left_vbox.add_child(explore_grid)
+	var opt_btn := _make_menu_button("OPÇÕES", false)
+	opt_btn.custom_minimum_size = Vector2(320, 40)
+	opt_btn.pressed.connect(_open_settings_modal)
+	menu_col.add_child(opt_btn)
 
-	_rewards_btn = _make_action_button("RECOMPENSAS", true, 180, 44)
-	_rewards_btn.pressed.connect(_open_rewards_modal)
-	explore_grid.add_child(_rewards_btn)
-
-	var galeria_btn := _make_action_button("GALERIA 3D", false, 180, 44)
-	galeria_btn.pressed.connect(_open_galeria_olympus)
-	explore_grid.add_child(galeria_btn)
-
-	var compendium_btn := _make_action_button("COMPÊNDIO", false, 180, 44)
-	compendium_btn.pressed.connect(_open_compendium_modal)
-	explore_grid.add_child(compendium_btn)
-
-	var arena_btn := _make_action_button("ARENA DE TREINO", false, 180, 44)
-	arena_btn.pressed.connect(_open_training_arena)
-	explore_grid.add_child(arena_btn)
-
-	# Espaçador central para deixar a arte heroica da Cidadela livre
-	var center_spacer := Control.new()
-	center_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	body_row.add_child(center_spacer)
-
-	# Coluna Direita (Inferior): Cartão Vivo "Favor do Olimpo & Oráculo do Dia"
-	var right_col := VBoxContainer.new()
-	right_col.alignment = BoxContainer.ALIGNMENT_END
-	right_col.custom_minimum_size = Vector2(330, 0)
-	body_row.add_child(right_col)
-
-	var oracle_panel := PanelContainer.new()
-	oracle_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.05, 0.08, 0.14, 0.88), 14))
-	right_col.add_child(oracle_panel)
-
-	var oracle_vbox := VBoxContainer.new()
-	oracle_vbox.add_theme_constant_override("separation", 8)
-	oracle_panel.add_child(oracle_vbox)
-
-	var oracle_hdr := Label.new()
-	oracle_hdr.text = "FAVOR DO OLIMPO — HOJE"
-	oracle_hdr.add_theme_font_size_override("font_size", 14)
-	oracle_hdr.add_theme_color_override("font_color", Color("#f6e08b"))
-	oracle_vbox.add_child(oracle_hdr)
-
-	_oracle_card_lbl = Label.new()
-	_oracle_card_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_oracle_card_lbl.add_theme_font_size_override("font_size", 12)
-	_oracle_card_lbl.add_theme_color_override("font_color", Color("#e2e8f0"))
-	_oracle_card_lbl.text = "Tributo Diário pronto para resgate!\n 3 Oráculos Diários ativos.\n Desbloqueie Títulos e Maestria dos Panteões."
-	oracle_vbox.add_child(_oracle_card_lbl)
-
-	var open_favor_btn := _make_action_button("ABRIR RECOMPENSAS", true, 290, 42)
-	open_favor_btn.pressed.connect(_open_rewards_modal)
-	oracle_vbox.add_child(open_favor_btn)
-
-	# ── 3. DOCK INFERIOR (Cinemática, Configurações, Sair) ──────────────────
-	var dock_row := HBoxContainer.new()
-	dock_row.add_theme_constant_override("separation", 10)
-	_main_menu_panel.add_child(dock_row)
-
-	var cine_btn := _make_action_button("CINEMÁTICA", false, 150, 40)
-	cine_btn.pressed.connect(_on_watch_cinematic_pressed)
-	dock_row.add_child(cine_btn)
-
-	var settings_btn := _make_action_button("CONFIGURAÇÕES", false, 175, 40)
-	settings_btn.pressed.connect(_open_settings_modal)
-	dock_row.add_child(settings_btn)
-
-	var dock_spacer := Control.new()
-	dock_spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	dock_row.add_child(dock_spacer)
-
-	var quit_btn := _make_action_button("SAIR", false, 120, 40)
+	var quit_btn := _make_menu_button("SAIR", false)
+	quit_btn.custom_minimum_size = Vector2(320, 40)
 	quit_btn.pressed.connect(_open_quit_dialog)
-	dock_row.add_child(quit_btn)
+	menu_col.add_child(quit_btn)
 
 
 func _on_watch_cinematic_pressed() -> void:
@@ -640,7 +535,7 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 
 # ── Submenu 1: Batalha Rápida (Skirmish) — Layout em 2 Colunas RTS ──────────
 func _build_skirmish_modal() -> void:
-	_skirmish_modal = _create_base_modal("CONFIGURAR BATALHA RÁPIDA", 1080, 620)
+	_skirmish_modal = _create_base_modal("ESCARAMUÇA — UM JOGADOR", 1080, 620)
 	var content: VBoxContainer = _skirmish_modal.get_node("VBox/Content") as VBoxContainer
 
 	# ══════════════════════════════════════════════════════════════════════════
@@ -654,7 +549,7 @@ func _build_skirmish_modal() -> void:
 
 	var p1_left := PanelContainer.new()
 	p1_left.custom_minimum_size = Vector2(560, 480)
-	p1_left.add_theme_stylebox_override("panel", _make_panel_style(Color(0.08, 0.10, 0.14, 0.92), 10))
+	p1_left.add_theme_stylebox_override("panel", _make_panel_style(Color(0.08, 0.06, 0.04, 0.94), 6))
 	page1.add_child(p1_left)
 
 	var p1_vbox := VBoxContainer.new()
