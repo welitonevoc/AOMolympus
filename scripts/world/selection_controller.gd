@@ -48,6 +48,7 @@ var _drag_target_ring: MeshInstance3D
 var _drag_ring_mat: StandardMaterial3D
 var _trail_mat_cache: StandardMaterial3D = null
 var _build_ghost: MeshInstance3D
+var _wall_drag_start: Vector3 = Vector3.INF
 var _power_ring: MeshInstance3D
 var _ghost_valid_mat: StandardMaterial3D
 var _ghost_invalid_mat: StandardMaterial3D
@@ -129,6 +130,10 @@ func _on_pointer_down(screen_pos: Vector2) -> void:
 		_update_power_ring(screen_pos)
 		return
 	if not GameState.pending_build_kind.is_empty():
+		if GameState.pending_build_kind == "wall":
+			var g_start: Variant = _project_to_ground(screen_pos)
+			if g_start is Vector3:
+				_wall_drag_start = Vector3(snappedf(g_start.x, 1.0), g_start.y, snappedf(g_start.z, 1.0))
 		_update_build_ghost(screen_pos)
 		return
 	if GameState.box_select_mode:
@@ -153,6 +158,10 @@ func _on_pointer_drag(screen_pos: Vector2) -> void:
 		_update_power_ring(screen_pos)
 		return
 	if not GameState.pending_build_kind.is_empty():
+		if GameState.pending_build_kind == "wall":
+			var g_start: Variant = _project_to_ground(screen_pos)
+			if g_start is Vector3:
+				_wall_drag_start = Vector3(snappedf(g_start.x, 1.0), g_start.y, snappedf(g_start.z, 1.0))
 		_update_build_ghost(screen_pos)
 		return
 	if _is_box_dragging:
@@ -753,6 +762,41 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 			GameState.notify("Limite atingido para esta construcao (%d/%d)." % [cur_count, max_lim], true)
 			return
 	var cost_dict: Dictionary = PantheonCatalog.get_building_cost(GameState.active_pantheon, kind)
+	if kind == "wall" and _wall_drag_start != Vector3.INF and _wall_drag_start.distance_to(pos) >= 3.0:
+		var line_vec: Vector3 = pos - _wall_drag_start
+		line_vec.y = 0.0
+		var line_len: float = line_vec.length()
+		var line_dir: Vector3 = line_vec / line_len
+		var seg_step: float = 3.2
+		var seg_count: int = clampi(int(floor(line_len / seg_step)) + 1, 1, 24)
+		var seg_rot_deg: float = rad_to_deg(atan2(line_dir.x, line_dir.z))
+		var builders_w := _get_selected_villagers()
+		if builders_w.is_empty():
+			var idle_w := _find_any_villager()
+			if idle_w != null:
+				builders_w.append(idle_w)
+		var placed_any: bool = false
+		for s_i in range(seg_count):
+			var seg_pos: Vector3 = _wall_drag_start + line_dir * (float(s_i) * seg_step)
+			seg_pos.y = BiomeMapGenerator.get_height(seg_pos.x, seg_pos.z)
+			if not _can_place_at(seg_pos, "wall"):
+				continue
+			if not GameState.spend_resources(cost_dict):
+				break
+			var prev_rot: float = GameState.pending_build_rotation_deg
+			GameState.pending_build_rotation_deg = seg_rot_deg
+			var wb: BuildingActor = world.spawn_building("wall", seg_pos, false, "player", GameState.active_pantheon)
+			GameState.pending_build_rotation_deg = prev_rot
+			if wb != null:
+				wb.rotation_degrees.y = seg_rot_deg
+				placed_any = true
+				for u in builders_w:
+					u.command_build(wb)
+		_wall_drag_start = Vector3.INF
+		GameState.cancel_build_mode()
+		CursorManager.reset_cursor()
+		return
+	_wall_drag_start = Vector3.INF
 	if not GameState.spend_resources(cost_dict):
 		GameState.cancel_build_mode()
 		CursorManager.reset_cursor()

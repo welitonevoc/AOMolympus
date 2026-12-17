@@ -2437,7 +2437,7 @@ func _rebuild_command_grid() -> void:
 			del_b_btn.pressed.connect(func() -> void:
 				if is_instance_valid(first) and not first.is_dead():
 					first.take_damage(999999.0, "enemy")
-				GameState.clear_selection()
+				GameState.set_selection([])
 				_rebuild_command_grid()
 			)
 			_command_grid.add_child(del_b_btn)
@@ -2905,7 +2905,7 @@ func _rebuild_command_grid() -> void:
 			del_b_btn.pressed.connect(func() -> void:
 				if is_instance_valid(first) and not first.is_dead():
 					first.take_damage(999999.0, "enemy")
-				GameState.clear_selection()
+				GameState.set_selection([])
 				_rebuild_command_grid()
 			)
 			_command_grid.add_child(del_b_btn)
@@ -3028,7 +3028,7 @@ func _rebuild_command_grid() -> void:
 				for u in player_units:
 					if is_instance_valid(u) and not u.is_dead():
 						u.take_damage(999999.0, "enemy")
-				GameState.clear_selection()
+				GameState.set_selection([])
 				_rebuild_command_grid()
 			)
 			_command_grid.add_child(del_u_btn)
