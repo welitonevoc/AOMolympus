@@ -12,6 +12,27 @@
 
 ## Estrutura de um Mapa RMS (.xs)
 
+### Assentamentos vazios e centros da cidade
+
+O AoM distingue o ponto de expansão neutro do centro da cidade construído. Os
+RMS usam o protótipo `Settlement` para pontos comuns e `Settlement Level 1` para
+os assentamentos iniciais dos jogadores. O visual genérico `Settlement` é
+definido por `Visual Building Settlement` em `settlement_anim.txt`; já o
+protótipo evolutivo `Settlement Level 1` usa visuais por cultura/era, como
+`Building G Settlement0` e `Building G Settlement01` para os gregos, em
+`settlement level 1_anim.txt`. Portanto, o ponto vazio não deve reutilizar o
+centro grego/egípcio construído nem receber um toro procedural como decoração.
+
+**Fonte consultada em 2026-12-18:** `/sdcard/aom/rm2/acropolis.xs` (linhas de
+definição dos objetos `Settlement` e `Settlement Level 1`), arquivos extraídos
+`extraido/anim2/settlement_anim.txt` e
+`extraido/anim2/settlement level 1_anim.txt`. O `Settlement` comum é objeto
+neutro reivindicável; ao ser reivindicado, o jogo o substitui pelo centro da
+cidade pertencente ao jogador. No Olympus, `models/neutral/empty_settlement.glb`
+usa somente a primitiva do material original `Building Settlement`, isolada do
+GLB extraído `models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb`;
+as primitivas egípcias de `Settlement Level 1` não representam o ponto neutro.
+
 ```xs
 // Main entry point
 void main(void)

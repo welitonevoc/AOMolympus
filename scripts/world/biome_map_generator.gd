@@ -798,7 +798,7 @@ static func _build_neutral_settlements(
 ) -> Array[Vector3]:
 	var result_positions: Array[Vector3] = []
 	var ext: float = arena_size * 0.28
-	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
+	var glb_path: String = "res://models/neutral/empty_settlement.glb"
 	var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene if ResourceLoader.exists(glb_path) else null
 
 	# Dinâmica oficial de expansão do AoM (rm2/*.xs):
@@ -845,19 +845,6 @@ static func _build_neutral_settlements(
 			if inst != null:
 				inst.position = Vector3(0.0, 0.0, 0.0)
 				holder.add_child(inst)
-
-		# Anel visual de indicacao (padrao AoM: base de assento ao redor do TC)
-		var mat := StandardMaterial3D.new()
-		mat.albedo_color = rock_color.lightened(0.18)
-		mat.roughness = 0.85
-		var ring := TorusMesh.new()
-		ring.inner_radius = 4.2
-		ring.outer_radius = 4.9
-		var mi := MeshInstance3D.new()
-		mi.mesh = ring
-		mi.material_override = mat
-		mi.position = Vector3(0.0, 0.12, 0.0)
-		holder.add_child(mi)
 
 	return result_positions
 

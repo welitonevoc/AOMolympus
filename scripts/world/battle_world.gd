@@ -1204,19 +1204,7 @@ func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
 	holder.add_to_group("neutral_settlements")
 	_entities_root.add_child(holder)
 
-	var ring := TorusMesh.new()
-	ring.inner_radius = 4.2
-	ring.outer_radius = 4.9
-	var mat := StandardMaterial3D.new()
-	mat.albedo_color = Color("#cbd5e1")
-	mat.roughness = 0.85
-	var mi := MeshInstance3D.new()
-	mi.mesh = ring
-	mi.material_override = mat
-	mi.position = Vector3(0.0, 0.15, 0.0)
-	holder.add_child(mi)
-
-	var glb_path: String = "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb"
+	var glb_path: String = "res://models/neutral/empty_settlement.glb"
 	if ResourceLoader.exists(glb_path):
 		var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene
 		if ps != null:
