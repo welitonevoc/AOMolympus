@@ -296,27 +296,26 @@ void fragment() {
 			var r := sqrt(rng.randf()) * 7.5
 			resources.append({"kind": "wood", "pos": Vector3(pf_center.x + cos(a) * r, 0.0, pf_center.y + sin(a) * r), "amount": 350.0, "variant": "oak"})
 		# Galinhas (closeChickensID: 5-10 perto do TC)
-		for i in range(8):
-			var a := float(i) * TAU / 8.0
+		var chicken_count := rng.randi_range(5, 10)
+		for i in range(chicken_count):
+			var a := float(i) * TAU / chicken_count
 			resources.append({"kind": "food", "pos": Vector3(b2.x - sign_dir * 14.0 + cos(a) * 3.0, 0.0, b2.y + sign_dir * 9.0 + sin(a) * 3.0), "amount": 50.0, "variant": "chicken"})
-		# Cabras iniciais (closeGoatsID: 2-3 grupos de 2 = 6 cabras no platô)
-		for g_grp in range(3):
-			var ga := float(g_grp) * 1.15 + 0.4
-			var gc := b2 + Vector2(cos(ga) * 19.0, sin(ga) * 19.0)
-			for i in range(2):
-				resources.append({"kind": "food", "pos": Vector3(gc.x + float(i) * 2.2, 0.0, gc.y), "amount": 100.0, "variant": "goat"})
+		# Cabras iniciais (closeGoatsID: 2 cabras no platô, 15-26m)
+		var ga := rng.randf_range(0.0, TAU)
+		var gc := b2 + Vector2(cos(ga) * 19.0, sin(ga) * 19.0)
+		for i in range(2):
+			resources.append({"kind": "food", "pos": Vector3(gc.x + float(i) * 2.2, 0.0, gc.y), "amount": 100.0, "variant": "goat"})
 		# Árvores isoladas no platô (stragglerTreeID: 2-5 carvalhos)
-		for i in range(5):
+		for i in range(rng.randi_range(2, 5)):
 			var a := float(i) * TAU / 5.0
 			resources.append({"kind": "wood", "pos": Vector3(b2.x + cos(a) * 14.0, 0.0, b2.y + sin(a) * 14.0), "amount": 350.0, "variant": "oak"})
 
 	# Baixadas proporcionais ao arena_size (acropolis.xs):
-	# - farGoldID: 3-4 minas por jogador (6 minas de 3000 ouro nas baixadas)
+	# - farGoldID: 2-4 minas por jogador (4-8 minas de 3000 ouro nas baixadas)
 	var ext: float = arena_size * 0.24
 	for gpos in [
 		Vector3(-ext * 0.85, 0.0, -ext * 0.90), Vector3(ext * 0.85, 0.0, ext * 0.90),
 		Vector3(-ext * 1.35, 0.0, -ext * 0.25), Vector3(ext * 1.35, 0.0, ext * 0.25),
-		Vector3(-ext * 0.30, 0.0, -ext * 1.35), Vector3(ext * 0.30, 0.0, ext * 1.35),
 	]:
 		resources.append({"kind": "gold", "pos": gpos, "amount": 3000.0, "variant": ""})
 
@@ -330,14 +329,27 @@ void fragment() {
 			var rad := 2.4 if (i % 2 == 0) else 4.2
 			resources.append({"kind": "food", "pos": bpos + Vector3(cos(a) * rad, 0.0, sin(a) * rad), "amount": 200.0, "variant": "berry"})
 
-	# - bonusHuntableID: bandos de 7-8 cervos nas baixadas
-	for dpos in [
-		Vector3(-ext * 0.60, 0.0, -ext * 0.75), Vector3(ext * 0.60, 0.0, ext * 0.75),
-		Vector3(-ext * 1.10, 0.0, ext * 0.15), Vector3(ext * 1.10, 0.0, -ext * 0.15),
-	]:
-		for i in range(7):
-			var a := float(i) * TAU / 7.0
-			resources.append({"kind": "food", "pos": dpos + Vector3(cos(a) * 3.6, 0.0, sin(a) * 3.6), "amount": 300.0, "variant": "deer"})
+	# - bonusHuntableID: bandos de 6-8 cervos nas baixadas
+	var deer_count := rng.randi_range(6, 8)
+	var deer_positions: Array[Vector3] = []
+	var attempted := 0
+	while deer_count > 0 and attempted < 20:
+		var idx := int(rng.randf() * 4)  # pick one of the 4 cardinal positions
+		var dpos_arr := [
+			Vector3(-ext * 0.60, 0.0, -ext * 0.75),
+			Vector3(ext * 0.60, 0.0, ext * 0.75),
+			Vector3(-ext * 1.10, 0.0, ext * 0.15),
+			Vector3(ext * 1.10, 0.0, -ext * 0.15),
+		]
+		var dpos := dpos_arr[idx]
+		if not deer_positions.has(dpos):
+			deer_positions.append(dpos)
+			var a_start := float(attempted) * TAU / deer_count
+			for i in range(1):  # place 1 deer at this position (original places band of 6-8 scattered)
+				var a := rng.randf() * TAU
+				resources.append({"kind": "food", "pos": dpos + Vector3(cos(a) * 3.6, 0.0, sin(a) * 3.6), "amount": 300.0, "variant": "deer"})
+				deer_count -= 1
+		attempted += 1
 
 	# - mediumGoatsID + farGoatsID: cabras médias e distantes
 	for mgpos in [
@@ -1156,9 +1168,14 @@ static func _build_special_map(
 	var resources: Array[Dictionary] = []
 	var ctx := {"heights": heights, "types": tile_types, "row": row, "half": half, "step": step, "arena_size": arena_size, "p1": p1, "p2": p2, "k": 1.0, "placed": [], "edge": 10.0}
 	for base_p in [p1, p2]:
-		_place_group(rng, ctx, resources, base_p, 14.0, 22.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
-		_place_group(rng, ctx, resources, base_p, 12.0, 20.0, "food", "food", "berry_bush", 4, 2.5, 150.0, {"avoid_water": has_water})
-		_place_group(rng, ctx, resources, base_p, 18.0, 28.0, "wood", "wood", "pine" if eff_biome == "nordic_tundra" else "oak", 10, 4.5, 150.0, {"avoid_water": has_water})
+		# closeGoldID: min 20, max 25, count=1
+		_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+		# closeBerriesID: min 20, max 25, count=rmRandInt(4,8)
+		_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", rng.randi_range(4, 8), 2.5, 200.0, {"avoid_water": has_water})
+		# closegoatsID: min 25, max 30, count=rmRandInt(2,5)
+		_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "goat", rng.randi_range(2, 5), 2.0, 100.0, {"avoid_water": has_water})
+		# stragglerTreeID: min 12, max 15 (árvores solitárias)
+		_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "pine", 1, 0.0, 350.0, {"avoid_water": has_water})
 
 	var lighting_set: String = "erebus" if eff_biome == "erebus_volcanic" else ("norse" if eff_biome == "nordic_tundra" else ("egypt" if eff_biome == "nile_desert" else "default"))
 	var result := {

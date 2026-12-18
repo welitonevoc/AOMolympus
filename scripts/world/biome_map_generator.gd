@@ -974,24 +974,27 @@ static func _generate_resource_plan(
 	var dir_to_center_p: Vector3 = -player_base.normalized()
 	var base_angle_p: float = atan2(dir_to_center_p.z, dir_to_center_p.x)
 
-	# Mina de ouro inicial 1: 15m da base, na retaguarda (afastada do rush frontal)
-	var gold1_ang_p: float = base_angle_p + PI + rng.randf_range(-0.35, 0.35)
-	var gold1_dist_p: float = rng.randf_range(14.0, 18.0)
-	var gold1_p := player_base + Vector3(cos(gold1_ang_p), 0.0, sin(gold1_ang_p)) * gold1_dist_p
+	# Mina de ouro inicial (closeGoldID): 1 mina por base, posição aleatória em 15-26m
+	var dir_to_center_p: Vector3 = -player_base.normalized()
+	var base_angle_p: float = atan2(dir_to_center_p.z, dir_to_center_p.x)
 
-	# Mina de ouro inicial 2: flanco lateral seguro (a 90 graus da linha de confronto)
+	# Mina de ouro inicial 1 (base)
+	var gold_ang_p: float = base_angle_p + PI + rng.randf_range(-0.35, 0.35)
+	var gold_dist_p: float = rng.randf_range(15.0, 26.0)
+	var gold_p := player_base + Vector3(cos(gold_ang_p), 0.0, sin(gold_ang_p)) * gold_dist_p
+	plan.append({"kind": "gold", "pos": gold_p, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
+
+	# Mina de ouro inicial 2 (oponente)
 	var gold2_ang_p: float = base_angle_p + (PI * 0.5) * (1.0 if rng.randf() > 0.5 else -1.0) + rng.randf_range(-0.25, 0.25)
 	var gold2_dist_p: float = rng.randf_range(16.0, 22.0)
 	var gold2_p := player_base + Vector3(cos(gold2_ang_p), 0.0, sin(gold2_ang_p)) * gold2_dist_p
-
-	plan.append({"kind": "gold", "pos": gold1_p, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
-	plan.append({"kind": "gold", "pos": gold2_p, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_p, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
 
 	# Espelho exato para o oponente (garantia de fair-play competitivo do AoM)
-	var gold1_e := enemy_base - (gold1_p - player_base)
+	var gold1_e := enemy_base - (gold_p - player_base)
 	var gold2_e := enemy_base - (gold2_p - player_base)
-	plan.append({"kind": "gold", "pos": gold1_e, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
-	plan.append({"kind": "gold", "pos": gold2_e, "amount": 2500.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold1_e, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
+	plan.append({"kind": "gold", "pos": gold2_e, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
 
 	# Bosques iniciais com 4 clusters de 14 arvores ao redor das bases (flanco e retaguarda)
 	for cluster_idx in range(4):
@@ -1017,7 +1020,7 @@ static func _generate_resource_plan(
 	var hunt_ang_p: float = base_angle_p - 0.65
 	var hunt_center_p := player_base + Vector3(cos(hunt_ang_p), 0.0, sin(hunt_ang_p)) * 18.0
 	var hunt_center_e := enemy_base - (hunt_center_p - player_base)
-	for d_i in range(5):
+	for d_i in range(6):
 		var dj := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
 		plan.append({"kind": "food", "variant": "deer", "pos": hunt_center_p + dj, "amount": 300.0 * mult * food_mult})
 		plan.append({"kind": "food", "variant": "deer", "pos": hunt_center_e - dj, "amount": 300.0 * mult * food_mult})
