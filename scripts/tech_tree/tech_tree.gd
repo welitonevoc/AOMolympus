@@ -17,7 +17,8 @@ func _ready() -> void:
 		loader._is_loaded = true
 
 func research_tech(dbid: int, player_culture: int, player_god: int, current_age: int, game_state_ref: Object = null) -> bool:
-	var ok: bool = loader.research_tech(dbid, player_culture, player_god, current_age, game_state_ref)
+	var resource_state: Object = game_state_ref if game_state_ref != null else GameState
+	var ok: bool = loader.research_tech(dbid, player_culture, player_god, current_age, resource_state)
 	if ok:
 		var t: TechTreeResource = loader.get_tech(dbid)
 		var t_name: String = String(t.name) if t != null else str(dbid)

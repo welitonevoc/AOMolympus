@@ -536,7 +536,8 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 						_spawn_resource("wood", Vector3(tx, 0.0, tz), 300.0, "oak")
 
 	# 3.05 Assentamentos Neutros (`Settlement` do `.xs`) onde TCs podem ser erguidos
-	# Garantia AoM 1v1: 2 centros de cidade vazios por lado (1 recuado/seguro + 1 avançado)
+	# O `.xs` original determina quantos assentamentos cada mapa tem. Só gere
+	# posições substitutas quando a geração não retornou nenhum.
 	var xs_settlements: Array = gen_result.get("settlements", [])
 	var spawned_settlements: Array[Vector3] = []
 	for s_idx in range(xs_settlements.size()):
@@ -544,44 +545,44 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		_spawn_neutral_settlement_foundation(sp, s_idx)
 		spawned_settlements.append(sp)
 
-	var next_s_idx: int = spawned_settlements.size()
-	for base_idx in range(2):
-		var b_pos: Vector3 = player_base_pos if base_idx == 0 else enemy_base_pos
-		var opp_pos: Vector3 = enemy_base_pos if base_idx == 0 else player_base_pos
-		var fwd_v := Vector2(opp_pos.x - b_pos.x, opp_pos.z - b_pos.z)
-		var fwd_dir: Vector2 = fwd_v.normalized() if fwd_v.length_squared() > 0.01 else Vector2(1.0, 0.0)
-		var side_dir := Vector2(-fwd_dir.y, fwd_dir.x)
+	if xs_settlements.is_empty():
+		var fallback_nomad: bool = bool(_active_map_rules.get("is_nomad", false))
+		var target_per_side: int = 3 if fallback_nomad else 2
+		var min_settlement_gap: float = 50.0 if fallback_nomad else 24.0
+		var next_s_idx: int = 0
+		for base_idx in range(2):
+			var b_pos: Vector3 = player_base_pos if base_idx == 0 else enemy_base_pos
+			var opp_pos: Vector3 = enemy_base_pos if base_idx == 0 else player_base_pos
+			var fwd_v := Vector2(opp_pos.x - b_pos.x, opp_pos.z - b_pos.z)
+			var fwd_dir: Vector2 = fwd_v.normalized() if fwd_v.length_squared() > 0.01 else Vector2(1.0, 0.0)
+			var side_dir := Vector2(-fwd_dir.y, fwd_dir.x)
+			var desired_offsets: Array[Vector2] = [
+				(-fwd_dir * 16.0 - side_dir * 38.0),
+				(fwd_dir * 46.0 + side_dir * 26.0),
+			]
+			if fallback_nomad:
+				desired_offsets.append(-fwd_dir * 28.0 + side_dir * 30.0)
 
-		var side_count: int = 0
-		for sp in spawned_settlements:
-			if sp.distance_to(b_pos) < sp.distance_to(opp_pos):
-				side_count += 1
-
-		# 1 recuado/lateral (seguro) + 1 avançado em direção ao centro
-		var desired_offsets: Array[Vector2] = [
-			(-fwd_dir * 16.0 - side_dir * 38.0),
-			(fwd_dir * 46.0 + side_dir * 26.0),
-		]
-		for off_s in desired_offsets:
-			if side_count >= 2:
-				break
-			var sx: float = clampf(b_pos.x + off_s.x, -half_lim, half_lim)
-			var sz: float = clampf(b_pos.z + off_s.y, -half_lim, half_lim)
-			# Se cair na água, tenta o flanco oposto
-			if RmsBridge.is_water_at(sx, sz):
-				sx = clampf(b_pos.x + off_s.x - side_dir.x * 52.0, -half_lim, half_lim)
-				sz = clampf(b_pos.z + off_s.y - side_dir.y * 52.0, -half_lim, half_lim)
-			var cand_s := Vector3(sx, 0.0, sz)
-			var too_close: bool = cand_s.distance_to(b_pos) < 26.0 or cand_s.distance_to(opp_pos) < 26.0
-			for ex_s in spawned_settlements:
-				if ex_s.distance_to(cand_s) < 24.0:
-					too_close = true
+			var side_count: int = 0
+			for off_s in desired_offsets:
+				if side_count >= target_per_side:
 					break
-			if not too_close and not RmsBridge.is_water_at(sx, sz):
-				_spawn_neutral_settlement_foundation(cand_s, next_s_idx)
-				spawned_settlements.append(cand_s)
-				next_s_idx += 1
-				side_count += 1
+				var sx: float = clampf(b_pos.x + off_s.x, -half_lim, half_lim)
+				var sz: float = clampf(b_pos.z + off_s.y, -half_lim, half_lim)
+				if RmsBridge.is_water_at(sx, sz):
+					sx = clampf(b_pos.x + off_s.x - side_dir.x * 52.0, -half_lim, half_lim)
+					sz = clampf(b_pos.z + off_s.y - side_dir.y * 52.0, -half_lim, half_lim)
+				var cand_s := Vector3(sx, 0.0, sz)
+				var too_close: bool = cand_s.distance_to(b_pos) < 26.0 or cand_s.distance_to(opp_pos) < 26.0
+				for ex_s in spawned_settlements:
+					if ex_s.distance_to(cand_s) < min_settlement_gap:
+						too_close = true
+						break
+				if not too_close and not RmsBridge.is_water_at(sx, sz):
+					_spawn_neutral_settlement_foundation(cand_s, next_s_idx)
+					spawned_settlements.append(cand_s)
+					next_s_idx += 1
+					side_count += 1
 
 	# 3.08 Plenty Vault (`King of the Hill`)
 	if bool(_active_map_rules.get("is_king_of_the_hill", false)):
@@ -779,9 +780,6 @@ func spawn_building(
 				claimed_settlement.visible = true
 				if not claimed_settlement.is_in_group("neutral_settlements"):
 					claimed_settlement.add_to_group("neutral_settlements")
-			else:
-				var next_idx: int = get_tree().get_nodes_in_group("neutral_settlements").size()
-				_spawn_neutral_settlement_foundation(b.global_position, next_idx)
 		)
 	if kind == "dock":
 		b.position = Vector3(world_pos.x, AomOfficialTables.get_active_sea_level() + 0.15, world_pos.z)

@@ -81,8 +81,8 @@ func _json_cost_to_tech(cost_array: Array) -> Array[Dictionary]:
 func _json_prereqs_to_tech(prereqs_array: Array) -> Array[int]:
 	var result: Array[int] = []
 	for prereq in prereqs_array:
-		if prereq is int:
-			result.append(prereq)
+		if prereq is int or prereq is float:
+			result.append(int(prereq))
 		elif prereq is String and prereq.is_valid_int():
 			result.append(int(prereq))
 	return result
@@ -155,20 +155,22 @@ func research_tech(dbid: int, player_culture: int, player_god: int, current_age:
 	if not tech.is_available(researched_techs, current_age, player_culture, player_god):
 		push_warning("[TechTreeLoader] Tech não disponível: %s" % tech.name)
 		return false
-	var can_afford := true
+	# Agrega entradas repetidas antes de cobrar: nenhuma pesquisa pode ficar gratuita.
+	var cost: Dictionary = {}
 	for entry in tech.cost:
-		var res_type := int(entry.get("resourcetype", 0))
-		var amount := float(entry.get("value1", 0))
-		if not _can_afford_resource(res_type, amount, game_state_ref):
-			can_afford = false
-			break
-	if not can_afford:
-		push_warning("[TechTreeLoader] Recursos insuficientes para: %s" % tech.name)
-		return false
-	for entry in tech.cost:
-		var res_type := int(entry.get("resourcetype", 0))
-		var amount := float(entry.get("value1", 0))
-		_deduct_resource(res_type, amount, game_state_ref)
+		var res_type: int = int(entry.get("resourcetype", -1))
+		var amount: float = float(entry.get("value1", 0.0))
+		if res_type < 0 or res_type > 3 or not is_finite(amount) or amount < 0.0:
+			push_warning("[TechTreeLoader] Custo inválido: %s" % tech.name)
+			return false
+		var resource_name: String = _res_type_to_name(res_type)
+		cost[resource_name] = float(cost.get(resource_name, 0.0)) + amount
+	if not cost.is_empty():
+		if not is_instance_valid(game_state_ref) or not game_state_ref.has_method("spend_resources"):
+			push_warning("[TechTreeLoader] Estado de recursos indisponível: %s" % tech.name)
+			return false
+		if not bool(game_state_ref.call("spend_resources", cost)):
+			return false
 	researched_techs.append(dbid)
 	tech.status = 2
 	var applied_effects := tech.apply_effects()
@@ -177,22 +179,6 @@ func research_tech(dbid: int, player_culture: int, player_god: int, current_age:
 	print("[TechTreeLoader] Tech pesquisada: %s (dbid=%d, efeitos=%d)" % [tech.name, dbid, applied_effects.size()])
 	_update_availability()
 	return true
-
-func _can_afford_resource(res_type: int, amount: float, game_state_ref: Object) -> bool:
-	var resource_name := _res_type_to_name(res_type)
-	if game_state_ref != null and game_state_ref.has_method("resources"):
-		var resources: Dictionary = game_state_ref.resources
-		var current: float = resources.get(resource_name, 0.0)
-		return current >= amount
-	return true
-
-func _deduct_resource(res_type: int, amount: float, game_state_ref: Object) -> void:
-	var resource_name := _res_type_to_name(res_type)
-	if game_state_ref != null and game_state_ref.has_method("resources"):
-		var current: float = game_state_ref.resources.get(resource_name, 0.0)
-		game_state_ref.resources[resource_name] = maxf(0.0, current - amount)
-		if game_state_ref.has_method("resources_changed"):
-			game_state_ref.resources_changed.emit(game_state_ref.resources.duplicate())
 
 func _res_type_to_name(res_type: int) -> String:
 	match res_type:

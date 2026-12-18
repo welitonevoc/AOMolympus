@@ -860,8 +860,6 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 			var building: BuildingActor = world.spawn_building(kind, pos, false, "player", GameState.active_pantheon)
 			if building != null and (kind != "dock" or absf(GameState.pending_build_rotation_deg) > 0.1):
 				building.rotation_degrees.y = GameState.pending_build_rotation_deg
-			if claimed_settlement != null and is_instance_valid(claimed_settlement):
-				claimed_settlement.queue_free()
 			for v in builders:
 				v.command_build(building)
 			GameState.set_selection([building])

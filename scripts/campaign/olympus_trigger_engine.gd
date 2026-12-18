@@ -16,6 +16,7 @@ class TriggerDefinition:
 	var conditions: Array[Dictionary] = []
 	var effects: Array[Dictionary] = []
 	var _timer_accum: float = 0.0
+	var observed_target_groups: Dictionary = {}
 
 var _triggers: Array[TriggerDefinition] = []
 var _named_triggers: Dictionary = {}
@@ -46,6 +47,7 @@ func register_trigger(t_name: String, conditions: Array[Dictionary], effects: Ar
 	trig.active = starts_active
 	trig.fire_count = 0
 	trig._timer_accum = 0.0
+	_observe_target_groups(trig)
 
 	if _named_triggers.has(t_name):
 		var old_trig: TriggerDefinition = _named_triggers[t_name]
@@ -83,6 +85,7 @@ func _process(delta: float) -> void:
 	for trig in _triggers:
 		if trig.active:
 			trig._timer_accum += delta
+			_observe_target_groups(trig)
 
 	# Avalia condicoes a cada 0.5s para economizar processamento mobile
 	_check_accumulator += delta
@@ -98,6 +101,19 @@ func _evaluate_all_triggers() -> void:
 
 		if _check_conditions(trig):
 			_execute_trigger(trig)
+
+
+func _observe_target_groups(trig: TriggerDefinition) -> void:
+	for cond in trig.conditions:
+		if String(cond.get("type", "")) != "target_destroyed":
+			continue
+		var group_name: String = String(cond.get("group_name", ""))
+		if group_name.is_empty() or trig.observed_target_groups.has(group_name):
+			continue
+		for target in get_tree().get_nodes_in_group(group_name):
+			if target is UnitActor or target is BuildingActor:
+				trig.observed_target_groups[group_name] = true
+				break
 
 
 func _check_conditions(trig: TriggerDefinition) -> bool:
@@ -125,18 +141,14 @@ func _check_conditions(trig: TriggerDefinition) -> bool:
 
 			"target_destroyed":
 				var group_name: String = String(cond.get("group_name", ""))
-				if not group_name.is_empty():
-					var nodes: Array[Node] = get_tree().get_nodes_in_group(group_name)
-					if nodes.is_empty():
+				if group_name.is_empty() or not trig.observed_target_groups.has(group_name):
+					return false
+				for target in get_tree().get_nodes_in_group(group_name):
+					if not is_instance_valid(target) or target.is_queued_for_deletion():
+						continue
+					if target is UnitActor and not target.is_dead():
 						return false
-					var living_count: int = 0
-					for n in nodes:
-						if is_instance_valid(n):
-							if n is UnitActor and not n.is_dead():
-								living_count += 1
-							elif n is BuildingActor and not n.is_queued_for_deletion() and not n.is_dead():
-								living_count += 1
-					if living_count > 0:
+					if target is BuildingActor and not target.is_dead():
 						return false
 
 			"resource_at_least":

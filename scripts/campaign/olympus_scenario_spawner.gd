@@ -23,7 +23,7 @@ static func apply_scenario_to_game_state(scenario_data: Dictionary) -> void:
 		for k in ["gold", "wood", "food", "favor"]:
 			if res_dict.has(k):
 				GameState.resources[k] = float(res_dict[k])
-		GameState.resources_changed.emit()
+		GameState.resources_changed.emit(GameState.resources.duplicate())
 
 
 static func setup_scenario_in_world(world: Node, scenario_data: Dictionary) -> void:
@@ -37,16 +37,16 @@ static func setup_scenario_in_world(world: Node, scenario_data: Dictionary) -> v
 			var vrule: String = String(scenario_data.get("victory_rule", "conquest")).to_upper()
 			match vrule:
 				"WONDER":
-					vr.victory_mode = OlympusVictoryRules.VictoryMode.WONDER
-					vr.wonder_countdown_seconds = float(scenario_data.get("wonder_countdown_seconds", 600.0))
+					vr.mode = OlympusVictoryRules.VictoryMode.WONDER
+					vr.wonder_duration = float(scenario_data.get("wonder_countdown_seconds", 600.0))
 				"SUDDEN_DEATH":
-					vr.victory_mode = OlympusVictoryRules.VictoryMode.SUDDEN_DEATH
+					vr.mode = OlympusVictoryRules.VictoryMode.SUDDEN_DEATH
 				"REGICIDE":
-					vr.victory_mode = OlympusVictoryRules.VictoryMode.REGICIDE
+					vr.mode = OlympusVictoryRules.VictoryMode.REGICIDE
 				"LIGHTNING":
-					vr.victory_mode = OlympusVictoryRules.VictoryMode.LIGHTNING
+					vr.mode = OlympusVictoryRules.VictoryMode.LIGHTNING
 				_:
-					vr.victory_mode = OlympusVictoryRules.VictoryMode.CONQUEST
+					vr.mode = OlympusVictoryRules.VictoryMode.CONQUEST
 
 	# 2. Configura Gatilhos de Triggers e Dialogos
 	if world.has_method("get_trigger_engine"):
@@ -97,4 +97,17 @@ static func setup_scenario_in_world(world: Node, scenario_data: Dictionary) -> v
 						}
 					}
 				]
+				# Usa a tropa e a quantidade declaradas pelo cenário.
+				var unit_kind: String = String(rf.get("unit_type", ""))
+				var unit_count: int = int(rf.get("count", 0))
+				if not unit_kind.is_empty() and unit_count > 0:
+					var spawn_pos: Vector3 = world.get("player_base_pos")
+					actions.append({
+						"type": "spawn_reinforcements",
+						"faction": "player",
+						"pantheon": String(scenario_data.get("pantheon", "greek")),
+						"unit_kind": unit_kind,
+						"count": unit_count,
+						"position": spawn_pos
+					})
 				te.register_trigger("reinforce_%s_%d" % [scn_id, j], conditions, actions)
