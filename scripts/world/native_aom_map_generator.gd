@@ -2050,6 +2050,73 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 25.0, 50.0, "food", "food", "deer", rng.randi_range(4, 6), 4.0, 300.0, {"avoid_water": has_water})
 
+		"islands":
+			# islands.xs: startingGold 2 mines (20-25m), closePigs 2 (25-30m)
+			# closeChickens 7-10 (20-25m), closeWaterBuffalo 1-3 (30-50m)
+			# stragglerTree palm (12-15m), mediumGold 2 mines (30-65m)
+			# mediumPigs 2 (50-70m), farGold anywhere (0-100m), bonusGold anywhere (0-150m)
+			# farPigs 2 (80-150m), player fish near shore
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 2, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "pig", 2, 2.0, 300.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", rng.randi_range(7, 10), 5.0, 50.0, {"avoid_water": has_water})
+				var wb_chance := rng.randf()
+				if wb_chance < 0.3:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "water_buffalo", 1, 4.0, 500.0, {"avoid_water": has_water})
+				elif wb_chance < 0.6:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "water_buffalo", 2, 4.0, 500.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "water_buffalo", 3, 6.0, 500.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 30.0, 65.0, "gold", "gold", "gold_mine", 2, 12.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 50.0, 70.0, "food", "food", "pig", 2, 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# far / bonus gold anywhere
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 0.0, 100.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 0.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "pig", 2, 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"megaopolis":
+			# megaopolis.xs: startingGold 1 mine (12-25m)
+			# closeChickens 12 (8-20m), closeHippo 2-3 hippo OR 2 rhino (12-25m)
+			# stragglerTree palm (12-15m), mediumGold 1 mine (40-60m)
+			# mediumGoats 0-3 (50-70m), mediumDeer gazelle 3-9 OR giraffe 3-9 (60-80m)
+			# farGold 1 mine (80-150m), farGoats 1-2 (80-150m)
+			# farPredator lion 2 OR hyena 3 (50-100m), farBerries 10 anywhere
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 12.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 8.0, 20.0, "food", "food", "chicken", 12, 4.0, 50.0, {"avoid_water": has_water})
+				var hippo_chance := rng.randf()
+				if hippo_chance < 0.3:
+					_place_group(rng, ctx, resources, base_p, 12.0, 25.0, "food", "food", "hippo", 2, 1.0, 500.0, {"avoid_water": has_water})
+				elif hippo_chance < 0.6:
+					_place_group(rng, ctx, resources, base_p, 12.0, 25.0, "food", "food", "hippo", 3, 2.0, 500.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 12.0, 25.0, "food", "food", "rhinoceros", 2, 1.0, 700.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 40.0, 60.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 50.0, 70.0, "food", "food", "goat", rng.randi_range(0, 3), 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+				var deer_chance := rng.randf()
+				if deer_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 60.0, 80.0, "food", "food", "gazelle", rng.randi_range(3, 9), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 60.0, 80.0, "food", "food", "giraffe", rng.randi_range(3, 9), 4.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", rng.randi_range(1, 2), 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", 10, 4.0, 550.0, {"avoid_water": has_water})
+			# predators
+			for _ in range(2):
+				if rng.randf() < 0.5:
+					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "hyena", 3, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+
 		_:
 			# Fallback genérico para outros mapas
 			for base_p in [p1, p2]:
