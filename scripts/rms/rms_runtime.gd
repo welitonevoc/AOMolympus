@@ -84,6 +84,10 @@ var _areas: Array[Dictionary] = []
 var _area_names: Dictionary = {}   # name -> id
 var _object_defs: Array[Dictionary] = []
 var _placed_objects: Array[Dictionary] = []
+var _class_discs: Dictionary = {}   # class_id -> Array[Vector3] (x, z, raio em metros)
+var _tag_grid: Dictionary = {}      # tag -> { Vector2i(célula) -> Array[Vector2] }
+var _tag_cache: Dictionary = {}     # tipo (minúsculo) -> PackedStringArray
+const TAG_CELL_M: float = 12.0
 var _fair_locs: Array[Dictionary] = []
 var _placed_fair_locs: Dictionary = {}
 var _connections: Array[Dictionary] = []
@@ -309,15 +313,19 @@ func rmDefineClass(cname: Variant) -> int:
 		var cid: int = _classes.size()
 		_classes[n] = cid
 		_class_areas[cid] = []
+		_class_discs[cid] = []
 	return _classes[n]
 
 func rmClassID(cname: Variant) -> int:
 	return rmDefineClass(cname)
 
-func _record_class_pos(cid: int, world_pos: Vector2) -> void:
+func _record_class_pos(cid: int, world_pos: Vector2, radius_m: float = 0.0) -> void:
 	if not _class_areas.has(cid):
 		_class_areas[cid] = []
 	_class_areas[cid].append(world_pos)
+	if not _class_discs.has(cid):
+		_class_discs[cid] = []
+	_class_discs[cid].append(Vector3(world_pos.x, world_pos.y, radius_m))
 
 func rmCreateBoxConstraint(_name: Variant, x1: Variant, z1: Variant, x2: Variant, z2: Variant, fail_inside: Variant = null) -> int:
 	_constraints.append({
@@ -564,7 +572,7 @@ func rmBuildArea(aid_v: Variant) -> bool:
 				else:
 					cand_f = Vector2(rng.randf_range(0.08, 0.92), rng.randf_range(0.08, 0.92))
 				var cand_w: Vector2 = _frac_to_world(cand_f.x, cand_f.y)
-				if _check_constraints(cand_w, area["constraints"]):
+				if _check_constraints(cand_w, area["constraints"], 1.0, true):
 					center_frac = cand_f
 					found = true
 					break
@@ -579,7 +587,7 @@ func rmBuildArea(aid_v: Variant) -> bool:
 	if area["has_loc"] and not area["constraints"].is_empty():
 		var aname_l: String = String(area["name"]).to_lower()
 		var is_core_player: bool = aname_l.begins_with("player") or aname_l.begins_with("team") or aname_l.begins_with("core") or aname_l.begins_with("forest one") or aname_l.begins_with("forest two")
-		if not is_core_player and not _check_constraints(center_w, area["constraints"]):
+		if not is_core_player and not _check_constraints(center_w, area["constraints"], 1.0, true):
 			return false
 	var area_frac: float = rng.randf_range(float(area["size_min"]), float(area["size_max"]))
 	var radius_m: float = sqrt(maxf(0.0001, area_frac) * map_size_x * map_size_z / PI)
@@ -603,7 +611,7 @@ func rmBuildArea(aid_v: Variant) -> bool:
 	area["radius_m"] = radius_m
 
 	for cid in area["classes"]:
-		_record_class_pos(int(cid), center_w)
+		_record_class_pos(int(cid), center_w, radius_m)
 
 	var coherence: float = float(area.get("coherence", 0.5))
 	var smooth_d: float = float(area.get("smooth_dist", 2))
@@ -654,11 +662,16 @@ func rmBuildArea(aid_v: Variant) -> bool:
 			for ip in pts_arr:
 				centers_to_paint.append({"pos": _frac_to_world(ip.x, ip.y), "r_tiles": maxi(2, int(float(sub_r_tiles) * 0.85))})
 
+	var paint_discs: Array = []
+	for entry_d in centers_to_paint:
+		paint_discs.append(Vector3(entry_d["pos"].x, entry_d["pos"].y, float(entry_d["r_tiles"]) * TILE_METERS * 0.92))
+	area["discs"] = paint_discs
+
 	for entry in centers_to_paint:
 		_paint_disk_area(area, entry["pos"], int(entry["r_tiles"]), blend_tiles, amp, p1, p2, is_water_area, is_forest_area, cliff_arcs)
 		for cid in area["classes"]:
 			if entry["pos"].distance_to(center_w) > 4.0:
-				_record_class_pos(int(cid), entry["pos"])
+				_record_class_pos(int(cid), entry["pos"], float(entry["r_tiles"]) * TILE_METERS)
 
 	# Floresta oficial usando forest.json (piso + espécies exatas)
 	if is_forest_area:
@@ -674,7 +687,14 @@ func rmBuildArea(aid_v: Variant) -> bool:
 			var tx: float = pick_c["pos"].x + cos(ang) * dist
 			var tz: float = pick_c["pos"].y + sin(ang) * dist
 			var t_choice: String = String(tree_types[rng.randi_range(0, tree_types.size() - 1)])
-			_placed_objects.append({
+			var t_pos := Vector2(tx, tz)
+			if absf(tx) > map_size_x * 0.5 - 3.0 or absf(tz) > map_size_z * 0.5 - 3.0:
+				continue
+			if not _terrain_ok_for_type(t_choice.to_lower(), t_pos):
+				continue
+			if _any_within("abstractsettlement", t_pos, 14.0):
+				continue
+			_add_placed({
 				"type": t_choice, "pos": Vector3(tx, 0.0, tz), "owner": 0, "class_ids": area["classes"]
 			})
 	return true
@@ -807,7 +827,7 @@ func rmBuildAllAreas() -> void:
 func rmCreateObjectDef(oname: Variant) -> int:
 	_object_defs.append({
 		"name": String(oname), "items": [], "classes": [], "constraints": [],
-		"min_dist": 0.0, "max_dist": 10.0
+		"min_dist": 0.0, "max_dist": 0.0
 	})
 	return _object_defs.size() - 1
 
@@ -846,68 +866,257 @@ func rmPlaceObjectDefPerPlayer(oid: Variant, use_player_owner: Variant, count: V
 		var loc: Vector2 = player_locs[pid]
 		rmPlaceObjectDefAtLoc(oid, owner, loc.x, loc.y, cnt)
 
-func rmPlaceObjectDefAtLoc(oid_v: Variant, owner_v: Variant, fx: Variant, fz: Variant, count_v: Variant = 1) -> void:
-	var oid: int = int(oid_v)
-	if oid < 0 or oid >= _object_defs.size():
+# ── Tipos abstratos do AoM + índice espacial ──────────────────────────────────
+# O .xs original usa tipos abstratos (AbstractSettlement, food, herdable, huntable,
+# animalPredator, Building, unit, tree, bush...). Cada objeto colocado recebe as tags
+# equivalentes para que rmCreateTypeDistanceConstraint funcione como no motor original.
+
+const _HUNTABLE_KEYS: Array = ["deer", "elk", "boar", "gazelle", "zebra", "giraffe", "caribou", "aurochs", "elephant", "hippo", "rhino", "walrus", "water buffalo", "monkey", "baboon", "crowned crane", "yak"]
+const _HERDABLE_KEYS: Array = ["goat", "pig", "cow", "chicken"]
+const _PREDATOR_KEYS: Array = ["wolf", "lion", "bear", "hyena", "crocodile"]
+const _BUILDING_KEYS: Array = ["settlement", "tower", "fortress", "hill fort", "migdol", "palace", "citadel"]
+const _UNIT_KEYS: Array = ["villager", "priest", "ulfsark", "skraeling", "transport ship", "scout", "ox cart"]
+const _TREE_KEYS: Array = ["tree", "pine", "palm", "oak", "gaia forest"]
+const _WATER_KEYS: Array = ["fish", "whale", "orca", "shark", "seaweed", "transport ship", "serpent", "water decoration", "water lil"]
+const _FREE_KEYS: Array = ["hawk", "vulture", "seagull", "harpy", "mist", "papyrus", "water reeds", "sand drift", "shade of erebus", "pestilence", "snow drift"]
+const _CRITICAL_KEYS: Array = ["gold", "berry", "goat", "pig", "cow", "chicken", "deer", "boar", "tower", "settlement", "villager", "priest", "ulfsark", "scout"]
+const _TAG_ALIAS: Dictionary = {
+	"abstractgold": "gold", "abstractfood": "food", "abstracthuntable": "huntable",
+	"abstractherdable": "herdable", "abstractpredator": "animalpredator", "abstracttower": "tower",
+	"abstractbuilding": "building", "abstractunit": "unit", "abstractfish": "fish",
+	"abstracttree": "tree", "abstractrelic": "relic",
+}
+
+func _contains_any(t: String, keys: Array) -> bool:
+	for k in keys:
+		if t.contains(String(k)):
+			return true
+	return false
+
+func _tags_for_type(t: String) -> PackedStringArray:
+	if _tag_cache.has(t):
+		return _tag_cache[t]
+	var tags := PackedStringArray()
+	tags.append("all")
+	tags.append(t)
+	var clean: String = t.replace("-", " ").replace("_", " ")
+	for tok in clean.split(" ", false):
+		tags.append(String(tok))
+	var is_statue: bool = t.contains("statue") or t.contains("columns") or t.contains("ruins")
+	if t.begins_with("settlement") or t == "citadel center":
+		tags.append("abstractsettlement")
+	var huntable: bool = (not is_statue) and _contains_any(t, _HUNTABLE_KEYS)
+	var herdable: bool = (not is_statue) and _contains_any(t, _HERDABLE_KEYS)
+	var predator: bool = (not is_statue) and _contains_any(t, _PREDATOR_KEYS)
+	if huntable: tags.append("huntable")
+	if herdable: tags.append("herdable")
+	if predator: tags.append("animalpredator")
+	if huntable or herdable or t.contains("berry") or t.contains("fish") or t.contains("whale"):
+		tags.append("food")
+	if (not is_statue) and _contains_any(t, _BUILDING_KEYS):
+		tags.append("building")
+	if _contains_any(t, _UNIT_KEYS):
+		tags.append("unit")
+	if _contains_any(t, _TREE_KEYS) and not t.contains("tree house"):
+		tags.append("tree")
+	_tag_cache[t] = tags
+	return tags
+
+func _add_placed(obj: Dictionary) -> void:
+	_placed_objects.append(obj)
+	var p3: Vector3 = obj["pos"]
+	var p2 := Vector2(p3.x, p3.z)
+	var cell := Vector2i(int(floor(p2.x / TAG_CELL_M)), int(floor(p2.y / TAG_CELL_M)))
+	for tag in _tags_for_type(String(obj["type"]).to_lower()):
+		var grid: Dictionary = _tag_grid.get(tag, {})
+		if not _tag_grid.has(tag):
+			_tag_grid[tag] = grid
+		if not grid.has(cell):
+			grid[cell] = []
+		grid[cell].append(p2)
+
+func _any_within(tag_in: String, pos: Vector2, d: float) -> bool:
+	var tag: String = String(_TAG_ALIAS.get(tag_in, tag_in))
+	var grid: Dictionary = _tag_grid.get(tag, {})
+	if grid.is_empty():
+		return false
+	var cr: int = int(ceil(d / TAG_CELL_M))
+	var c0 := Vector2i(int(floor(pos.x / TAG_CELL_M)), int(floor(pos.y / TAG_CELL_M)))
+	var d2: float = d * d
+	for dz in range(-cr, cr + 1):
+		for dx in range(-cr, cr + 1):
+			var arr: Variant = grid.get(Vector2i(c0.x + dx, c0.y + dz))
+			if arr == null:
+				continue
+			for p in arr:
+				if (p as Vector2).distance_squared_to(pos) < d2:
+					return true
+	return false
+
+## 0 = terra, 1 = água, 2 = livre (aves, névoa, papiro...)
+func _placement_kind(t: String) -> int:
+	if _contains_any(t, _FREE_KEYS):
+		return 2
+	if _contains_any(t, _WATER_KEYS):
+		return 1
+	return 0
+
+func _terrain_ok_for_type(t: String, pos: Vector2) -> bool:
+	var kind: int = _placement_kind(t)
+	if kind == 2 or water_grid.is_empty():
+		return true
+	var gx: int = clampi(int((pos.x + map_size_x * 0.5) / TILE_METERS), 0, grid_w)
+	var gz: int = clampi(int((pos.y + map_size_z * 0.5) / TILE_METERS), 0, grid_h)
+	var idx: int = gz * (grid_w + 1) + gx
+	if idx < 0 or idx >= water_grid.size():
+		return true
+	var is_w: bool = water_grid[idx] == 1
+	if kind == 1:
+		return is_w
+	if is_w:
+		return false
+	return cliff_grid.is_empty() or cliff_grid[idx] != 1
+
+func _def_is_critical(odef: Dictionary, owner: int, origin: Vector2, random_loc: bool) -> bool:
+	if random_loc:
+		return false
+	var near: bool = owner > 0
+	if not near:
+		for pid in range(1, num_players + 1):
+			if origin.distance_to(_frac_to_world(player_locs[pid].x, player_locs[pid].y)) < 80.0:
+				near = true
+				break
+	if not near:
+		return false
+	for it in odef["items"]:
+		if _contains_any(String(it["type"]).to_lower(), _CRITICAL_KEYS):
+			return true
+	return false
+
+func _random_point_in_area(aid: int) -> Vector2:
+	if aid < 0 or aid >= _areas.size():
+		return Vector2.ZERO
+	var discs: Array = _areas[aid].get("discs", [])
+	if discs.is_empty():
+		return _frac_to_world(_areas[aid]["loc"].x, _areas[aid]["loc"].y)
+	var d: Vector3 = discs[rng.randi_range(0, discs.size() - 1)]
+	var ang: float = rng.randf_range(0.0, TAU)
+	var rr: float = sqrt(rng.randf()) * maxf(1.0, d.z)
+	return Vector2(d.x + cos(ang) * rr, d.y + sin(ang) * rr)
+
+## Núcleo de colocação fiel ao motor do AoM:
+##  - min/max padrão = 0; fx/fz < 0 => local aleatório do mapa; aid >= 0 => dentro da área
+##  - restrições valem para cada item; falha => objeto NÃO é colocado (sem empilhar na origem)
+##  - itens do mesmo grupo não se bloqueiam entre si
+##  - base de jogador (ouro/frutas/rebanho/torre/TC): relaxa 50% e 100% das distâncias antes de desistir
+func _place_def(oid: int, owner: int, count: int, fx: float, fz: float, aid: int) -> void:
+	if oid < 0 or oid >= _object_defs.size() or count <= 0:
 		return
-	var owner: int = int(owner_v)
-	var count: int = maxi(0, int(count_v))
 	var odef: Dictionary = _object_defs[oid]
-	var origin: Vector2 = _frac_to_world(float(fx), float(fz))
+	var random_loc: bool = aid < 0 and (fx < 0.0 or fz < 0.0)
+	var origin_fixed: Vector2 = Vector2.ZERO if (random_loc or aid >= 0) else _frac_to_world(fx, fz)
 	var min_d: float = float(odef["min_dist"])
 	var max_d: float = maxf(min_d, float(odef["max_dist"]))
 	var half_x: float = map_size_x * 0.5 - 3.0
 	var half_z: float = map_size_z * 0.5 - 3.0
+	var critical: bool = _def_is_critical(odef, owner, origin_fixed, random_loc or aid >= 0)
+	var stages: Array = [[1.0, 72]]
+	if critical:
+		stages.append([0.5, 48])
+		stages.append([0.0, 48])
+	var fixed_spot: bool = (max_d - min_d) < 0.5 and not random_loc and aid < 0
 
 	for _c in range(count):
-		var pos: Vector2 = origin
+		var pos := Vector2.ZERO
+		var used_relax: float = 1.0
 		var placed_ok: bool = false
-		for _try in range(32):
-			var ang: float = rng.randf_range(0.0, TAU)
-			var dist: float = rng.randf_range(min_d, max_d)
-			var cand: Vector2 = origin + Vector2(cos(ang) * dist, sin(ang) * dist)
-			if absf(cand.x) > half_x or absf(cand.y) > half_z:
-				continue
-			if _check_constraints(cand, odef["constraints"]):
-				pos = cand
-				placed_ok = true
+		for st in stages:
+			var relax: float = float(st[0])
+			var tries: int = 1 if fixed_spot else int(st[1])
+			for _try in range(tries):
+				var origin: Vector2 = origin_fixed
+				if random_loc:
+					origin = Vector2(rng.randf_range(-half_x, half_x), rng.randf_range(-half_z, half_z))
+				elif aid >= 0:
+					origin = _random_point_in_area(aid)
+				var ang: float = rng.randf_range(0.0, TAU)
+				var dist: float = min_d
+				if max_d > min_d:
+					dist = sqrt(rng.randf_range(min_d * min_d, max_d * max_d))
+				var cand: Vector2 = origin + Vector2(cos(ang) * dist, sin(ang) * dist)
+				if absf(cand.x) > half_x or absf(cand.y) > half_z:
+					continue
+				if not _terrain_ok_for_def(odef, cand):
+					continue
+				if _check_constraints(cand, odef["constraints"], relax):
+					pos = cand
+					used_relax = relax
+					placed_ok = true
+					break
+			if placed_ok:
 				break
-		if not placed_ok and not odef["constraints"].is_empty() and max_d > 25.0:
-			# Para espalhamentos globais, respeita pelo menos água/borda
-			var gx_f: int = clampi(int((pos.x + map_size_x * 0.5) / TILE_METERS), 0, grid_w)
-			var gz_f: int = clampi(int((pos.y + map_size_z * 0.5) / TILE_METERS), 0, grid_h)
-			if cliff_grid[gz_f * (grid_w + 1) + gx_f] == 1:
-				continue
+		if not placed_ok:
+			continue
+
+		var group: Array[Dictionary] = []
 		for item in odef["items"]:
 			var itype: String = String(item["type"])
+			var itype_l: String = itype.to_lower()
 			var icnt: int = int(item["count"])
 			var icluster: float = float(item["cluster"])
 			for _k in range(icnt):
-				var j_ang: float = rng.randf_range(0.0, TAU)
-				var j_dist: float = rng.randf_range(0.0, icluster)
-				var p: Vector2 = pos + Vector2(cos(j_ang) * j_dist, sin(j_ang) * j_dist)
-				p.x = clampf(p.x, -half_x, half_x)
-				p.y = clampf(p.y, -half_z, half_z)
-				_placed_objects.append({
-					"type": itype,
-					"pos": Vector3(p.x, 0.0, p.y),
-					"owner": owner,
-					"oid": oid,
-					"class_ids": odef["classes"]
+				var p: Vector2 = pos
+				var item_ok: bool = false
+				var jtries: int = 1 if icluster <= 0.01 else 12
+				for _j in range(jtries):
+					var cand_i: Vector2 = pos
+					if icluster > 0.01:
+						var j_ang: float = rng.randf_range(0.0, TAU)
+						cand_i = pos + Vector2.from_angle(j_ang) * rng.randf_range(0.0, icluster)
+					cand_i.x = clampf(cand_i.x, -half_x, half_x)
+					cand_i.y = clampf(cand_i.y, -half_z, half_z)
+					if not _terrain_ok_for_type(itype_l, cand_i):
+						continue
+					if icluster > 0.01 and not _check_constraints(cand_i, odef["constraints"], used_relax):
+						continue
+					p = cand_i
+					item_ok = true
+					break
+				if not item_ok:
+					continue
+				group.append({
+					"type": itype, "pos": Vector3(p.x, 0.0, p.y), "owner": owner,
+					"oid": oid, "class_ids": odef["classes"]
 				})
-				for cid in odef["classes"]:
-					_record_class_pos(int(cid), p)
+		for g in group:
+			_add_placed(g)
+			var gp: Vector3 = g["pos"]
+			for cid in odef["classes"]:
+				_record_class_pos(int(cid), Vector2(gp.x, gp.z))
+
+func _terrain_ok_for_def(odef: Dictionary, cand: Vector2) -> bool:
+	for it in odef["items"]:
+		if not _terrain_ok_for_type(String(it["type"]).to_lower(), cand):
+			return false
+	return true
+
+func rmPlaceObjectDefAtLoc(oid_v: Variant, owner_v: Variant, fx: Variant, fz: Variant, count_v: Variant = 1) -> void:
+	_place_def(int(oid_v), int(owner_v), maxi(0, int(count_v)), float(fx), float(fz), -1)
 
 func rmPlaceObjectDefInArea(oid: Variant, owner: Variant, aid_v: Variant, count: Variant = 1) -> void:
 	var aid: int = int(aid_v)
 	if aid >= 0 and aid < _areas.size():
-		var loc: Vector2 = _areas[aid]["loc"]
-		rmPlaceObjectDefAtLoc(oid, owner, loc.x, loc.y, count)
+		_place_def(int(oid), int(owner), maxi(0, int(count)), 0.5, 0.5, aid)
 	else:
-		rmPlaceObjectDefAtLoc(oid, owner, 0.5, 0.5, count)
+		_place_def(int(oid), int(owner), maxi(0, int(count)), -1.0, -1.0, -1)
 
-func rmPlaceObjectDefAtAreaLoc(oid: Variant, owner: Variant, aid: Variant, count: Variant = 1) -> void:
-	rmPlaceObjectDefInArea(oid, owner, aid, count)
+func rmPlaceObjectDefAtAreaLoc(oid: Variant, owner: Variant, aid_v: Variant, count: Variant = 1) -> void:
+	var aid: int = int(aid_v)
+	if aid >= 0 and aid < _areas.size():
+		var loc: Vector2 = _areas[aid]["loc"]
+		_place_def(int(oid), int(owner), maxi(0, int(count)), loc.x, loc.y, -1)
+	else:
+		_place_def(int(oid), int(owner), maxi(0, int(count)), -1.0, -1.0, -1)
 
 func rmPlaceObjectDefInRandomAreaOfClass(oid: Variant, owner: Variant, cid_v: Variant, count: Variant = 1) -> void:
 	var cid: int = int(cid_v)
@@ -930,7 +1139,7 @@ func rmGetNumberUnitsPlaced(oid_v: Variant) -> int:
 	return total
 
 
-func _check_constraints(pos: Vector2, cids: Array) -> bool:
+func _check_constraints(pos: Vector2, cids: Array, relax: float = 1.0, for_area: bool = false) -> bool:
 	var fx: float = (pos.x + map_size_x * 0.5) / maxf(1.0, map_size_x)
 	var fz: float = (pos.y + map_size_z * 0.5) / maxf(1.0, map_size_z)
 	for cid_v in cids:
@@ -946,24 +1155,19 @@ func _check_constraints(pos: Vector2, cids: Array) -> bool:
 				else:
 					if not inside: return false
 			"class_dist":
-				var min_d: float = float(c["dist"])
-				for p2 in _class_areas.get(int(c["cid"]), []):
-					if pos.distance_to(p2) < min_d:
-						return false
-			"type_dist":
-				var target_t: String = String(c["type"])
-				var min_td: float = float(c["dist"])
-				var checked: int = 0
-				for idx_o in range(_placed_objects.size() - 1, -1, -1):
-					var po: Dictionary = _placed_objects[idx_o]
-					var pt: String = String(po["type"]).to_lower()
-					if pt == target_t or pt.contains(target_t) or (target_t == "all" or target_t == "unit"):
-						var p3: Vector3 = po["pos"]
-						if pos.distance_to(Vector2(p3.x, p3.z)) < min_td:
+				var min_d: float = float(c["dist"]) * relax
+				if for_area:
+					for p2 in _class_areas.get(int(c["cid"]), []):
+						if pos.distance_to(p2) < min_d:
 							return false
-					checked += 1
-					if checked > 120:
-						break
+				else:
+					for disc in _class_discs.get(int(c["cid"]), []):
+						if Vector2(disc.x, disc.y).distance_to(pos) - disc.z < min_d:
+							return false
+			"type_dist":
+				var min_td: float = float(c["dist"]) * relax
+				if min_td > 0.0 and _any_within(String(c["type"]), pos, min_td):
+					return false
 			"edge_dist":
 				var m: float = float(c["dist"])
 				if absf(pos.x) > map_size_x * 0.5 - m or absf(pos.y) > map_size_z * 0.5 - m:
