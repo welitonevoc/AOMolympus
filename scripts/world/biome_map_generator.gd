@@ -260,7 +260,7 @@ static func build_biome_environment(
 		var wz: float = _weed_rng.randf_range(-weed_limit, weed_limit)
 		var wh: float = get_height(wx, wz)
 		if wh > shore_level - 1.5 and wh < shore_level + 0.3:
-			var t: Transform3D = Transform3D(Basis(IDENTITY), Vector3(wx, shore_level + 0.05, wz))
+			var t: Transform3D = Transform3D(Basis.IDENTITY, Vector3(wx, shore_level + 0.05, wz))
 			t = t.rotated(Vector3.UP, _weed_rng.randf_range(0.0, TAU))
 			weed_instances.append(t)
 			weed_placed += 1
