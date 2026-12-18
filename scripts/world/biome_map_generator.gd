@@ -169,6 +169,12 @@ static func build_biome_environment(
 			# Planicies, florestas densas, savana, tundra, megalopole, nomade, morte subita e desconhecido
 			_build_biome_centerpiece(terrain_root, biome_id, biome, rng, arena_size)
 
+	# 3.5. Relevos adicionais aplicados a todos os mapas (penhascos, dunas, abismos, lava)
+	_build_cliff_walls(terrain_root, arena_size, biome_id, rng)
+	_build_desert_dunes(terrain_root, arena_size, biome_id, rng)
+	_build_abyss_chasm(terrain_root, arena_size, biome_id, rng)
+	_build_lava_flows(terrain_root, arena_size, biome_id, rng)
+
 	# 4. Pracas das duas cidadelas + Assentamentos Neutros Dinâmicos + Ruinas Antigas + Estrada
 	_build_epic_ground_details(terrain_root, arena_size, biome, player_base, enemy_base, rng)
 	var settlements: Array[Vector3] = _build_neutral_settlements(terrain_root, arena_size, biome["rock_color"], player_base, enemy_base)
@@ -975,6 +981,160 @@ static func _build_marsh_pools(root: Node3D, arena_size: float, water_color: Col
 			0.02,
 			rng.randf_range(-arena_size * 0.25, arena_size * 0.25)
 		)
+		root.add_child(inst)
+
+
+static func _build_cliff_walls(root: Node3D, arena_size: float, biome_id: String, rng: RandomNumberGenerator) -> void:
+	# Penhascos com geometria real (estilo Jotunheim / Valley of Kings / Erebus)
+	# Gerados onde o heightmap tem transicao acentuada
+	var cliff_stem: String = ""
+	if biome_id == "nordic_tundra":
+		cliff_stem = "cliffnorsea"
+	elif biome_id == "erebus_volcanic":
+		cliff_stem = "hadescliff"
+	elif biome_id in ["nile_desert", "savannah", "anatolia"]:
+		cliff_stem = "cliffegyptiana"
+	else:
+		cliff_stem = "cliffgreeka"
+
+	var cliff_tex := AomTerrain.load_texture(cliff_stem)
+	if cliff_tex == null:
+		return
+
+	var cliff_mat := StandardMaterial3D.new()
+	cliff_mat.albedo_texture = cliff_tex
+	cliff_mat.roughness = 0.9
+	cliff_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+
+	var cliff_count: int = 10
+	for i in range(cliff_count):
+		var wall := BoxMesh.new()
+		var w: float = rng.randf_range(4.0, 9.0)
+		var h: float = rng.randf_range(2.0, 5.0)
+		var d: float = rng.randf_range(1.5, 3.0)
+		wall.size = Vector3(w, h, d)
+
+		var inst := MeshInstance3D.new()
+		inst.mesh = wall
+		inst.material_override = cliff_mat
+		inst.name = "CliffWall_%d" % i
+		# Posiciona nas bordas do mapa e em locais aleatorios nos flancos
+		var side: float = rng.randf_range(-1.0, 1.0)
+		var ax: float = rng.randf_range(-arena_size * 0.35, arena_size * 0.35)
+		var az: float = rng.randf_range(-arena_size * 0.35, arena_size * 0.35)
+		if absf(ax) < arena_size * 0.15:
+			ax = sign(side) * arena_size * 0.35
+		inst.position = Vector3(ax, h * 0.5 - 0.2, az)
+		root.add_child(inst)
+
+		# Colisor do penhasco
+		var body := StaticBody3D.new()
+		body.name = "CliffCollision_%d" % i
+		body.collision_layer = 4
+		body.collision_mask = 0
+		body.position = inst.position
+		var col := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(w, h, d)
+		col.shape = box
+		body.add_child(col)
+		root.add_child(body)
+
+
+static func _build_desert_dunes(root: Node3D, arena_size: float, biome_id: String, rng: RandomNumberGenerator) -> void:
+	if biome_id not in ["nile_desert", "anatolia", "savannah"]:
+		return
+
+	var sand_mat := StandardMaterial3D.new()
+	sand_mat.albedo_color = Color("#e8d0a8")
+	sand_mat.roughness = 0.95
+
+	var dune_count: int = 12
+	for i in range(dune_count):
+		var dune := CapsuleMesh.new()
+		var r: float = rng.randf_range(2.5, 5.0)
+		var h: float = rng.randf_range(0.6, 1.5)
+		dune.radius = r
+		dune.height = h
+
+		var inst := MeshInstance3D.new()
+		inst.mesh = dune
+		inst.material_override = sand_mat
+		inst.name = "SandDune_%d" % i
+		var dx: float = rng.randf_range(-arena_size * 0.40, arena_size * 0.40)
+		var dz: float = rng.randf_range(-arena_size * 0.40, arena_size * 0.40)
+		inst.position = Vector3(dx, h * 0.5 - 0.15, dz)
+		root.add_child(inst)
+
+
+static func _build_abyss_chasm(root: Node3D, arena_size: float, biome_id: String, rng: RandomNumberGenerator) -> void:
+	if biome_id not in ["canyon_divide", "valley_gold", "erebus_volcanic"]:
+		return
+
+	var abyss_mat := StandardMaterial3D.new()
+	abyss_mat.albedo_color = Color("#1a1a1a")
+	abyss_mat.roughness = 0.95
+	abyss_mat.emission_enabled = biome_id == "erebus_volcanic"
+	if biome_id == "erebus_volcanic":
+		abyss_mat.emission = Color("#3a1a00")
+		abyss_mat.emission_energy_multiplier = 0.5
+
+	var abyss_count: int = 2
+	for i in range(abyss_count):
+		var chasm := BoxMesh.new()
+		var cw: float = rng.randf_range(8.0, 14.0)
+		var cd: float = rng.randf_range(8.0, 14.0)
+		chasm.size = Vector3(cw, 6.0, cd)
+
+		var inst := MeshInstance3D.new()
+		inst.mesh = chasm
+		inst.material_override = abyss_mat
+		inst.name = "AbyssChasm_%d" % i
+		var cx: float = rng.randf_range(-arena_size * 0.30, arena_size * 0.30)
+		var cz: float = rng.randf_range(-arena_size * 0.30, arena_size * 0.30)
+		inst.position = Vector3(cx, -3.1, cz)
+		root.add_child(inst)
+
+		# Colisor do abismo (intransitavel)
+		var body := StaticBody3D.new()
+		body.name = "AbyssCollision_%d" % i
+		body.collision_layer = 4
+		body.collision_mask = 0
+		body.position = Vector3(cx, -3.1, cz)
+		var col := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(cw, 6.0, cd)
+		col.shape = box
+		body.add_child(col)
+		root.add_child(body)
+
+
+static func _build_lava_flows(root: Node3D, arena_size: float, biome_id: String, rng: RandomNumberGenerator) -> void:
+	if biome_id != "erebus_volcanic":
+		return
+
+	var lava_mat := StandardMaterial3D.new()
+	lava_mat.albedo_color = Color("#f97316")
+	lava_mat.emission_enabled = true
+	lava_mat.emission = Color("#ea580c")
+	lava_mat.emission_energy_multiplier = 1.5
+	lava_mat.roughness = 0.3
+
+	var flow_count: int = 4
+	for i in range(flow_count):
+		var flow := BoxMesh.new()
+		var fw: float = rng.randf_range(6.0, 12.0)
+		var fd: float = rng.randf_range(2.0, 5.0)
+		flow.size = Vector3(fw, 0.08, fd)
+
+		var inst := MeshInstance3D.new()
+		inst.mesh = flow
+		inst.material_override = lava_mat
+		inst.name = "LavaFlow_%d" % i
+		var lx: float = rng.randf_range(-arena_size * 0.35, arena_size * 0.35)
+		var lz: float = rng.randf_range(-arena_size * 0.35, arena_size * 0.35)
+		inst.position = Vector3(lx, 0.04, lz)
+		inst.rotation_degrees = Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
 		root.add_child(inst)
 
 

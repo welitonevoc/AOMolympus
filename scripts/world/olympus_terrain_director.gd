@@ -47,6 +47,40 @@ static func build_geographic_terrain(
 	var ab_len_sq: float = maxf(1.0, ab.length_squared())
 
 	# --- FASE 1: TECTONICA & HIDROLOGIA ---
+	# Pontos de montanha dispersa (seedados deterministamente)
+	var mtn_rng := RandomNumberGenerator.new()
+	mtn_rng.seed = map_seed + 555
+	var mountain_peaks: Array[Vector2] = []
+	var mtn_count: int = 6
+	for _ in range(mtn_count):
+		mountain_peaks.append(Vector2(mtn_rng.randi_range(int(-half * 0.85), int(half * 0.85)), mtn_rng.randi_range(int(-half * 0.85), int(half * 0.85))))
+
+	# Pontos de abismo (casmo profundo) para mapas adequados
+	var abyss_rng := RandomNumberGenerator.new()
+	abyss_rng.seed = map_seed + 777
+	var abyss_peaks: Array[Vector2] = []
+	var abyss_count: int = topo in ["canyon_divide", "valley_gold", "erebus_volcanic"] and 2 or 0
+	for _ in range(abyss_count):
+		abyss_peaks.append(Vector2(abyss_rng.randi_range(int(-half * 0.6), int(half * 0.6)), abyss_rng.randi_range(int(-half * 0.6), int(half * 0.6))))
+
+	# Pontos de dunas de areia para biomas de deserto
+	var dune_rng := RandomNumberGenerator.new()
+	dune_rng.seed = map_seed + 999
+	var dune_peaks: Array[Vector2] = []
+	var is_desert: bool = biome_id in ["nile_desert", "anatolia", "savannah"]
+	var dune_count: int = is_desert and 8 or 0
+	for _ in range(dune_count):
+		dune_peaks.append(Vector2(dune_rng.randi_range(int(-half * 0.8), int(half * 0.8)), dune_rng.randi_range(int(-half * 0.8), int(half * 0.8))))
+
+	# Pontos de fluxo de lava para erebus
+	var lava_rng := RandomNumberGenerator.new()
+	lava_rng.seed = map_seed + 333
+	var lava_flows: Array[Vector2] = []
+	var is_lava: bool = biome_id == "erebus_volcanic"
+	var lava_count: int = is_lava and 4 or 0
+	for _ in range(lava_count):
+		lava_flows.append(Vector2(lava_rng.randi_range(int(-half * 0.7), int(half * 0.7)), lava_rng.randi_range(int(-half * 0.7), int(half * 0.7))))
+
 	for gz in range(row):
 		for gx in range(row):
 			var wx: float = -half + float(gx) * step
@@ -59,12 +93,43 @@ static func build_geographic_terrain(
 			var ridge: float = 1.0 - absf(ridge_noise.get_noise_2d(wx, wz))
 			base_h += pow(clampf(ridge, 0.0, 1.0), 3.0) * 1.4
 
+			# Montanhas dispersas (nao apenas perimetral) - estilo montanhas do AoM
+			for mp in mountain_peaks:
+				var md: float = p.distance_to(mp)
+				if md < 12.0:
+					var mh: float = 1.0 - md / 12.0
+					var m_peak: float = pow(mh, 2.0) * 6.0 * (0.8 + 0.4 * ridge_noise.get_noise_2d(wx * 2.0, wz * 2.0))
+					base_h += m_peak
+
 			# Cordilheira perimetral (estilo Jotunheim / Valley of Kings)
 			var edge_d: float = maxf(absf(wx), absf(wz)) / half
 			if edge_d > 0.76:
 				var rim: float = clampf((edge_d - 0.76) / 0.24, 0.0, 1.0)
 				var peak_var: float = 0.75 + 0.5 * absf(ridge_noise.get_noise_2d(wx * 1.3, wz * 1.3))
 				base_h += rim * rim * 8.2 * peak_var
+
+			# Abismo / casmo profundo (areas intransitaveis)
+			for ap in abyss_peaks:
+				var ad: float = p.distance_to(ap)
+				if ad < 9.0:
+					var ah: float = 1.0 - ad / 9.0
+					base_h = lerpf(base_h, -6.0, pow(ah, 2.0))  # casmo profundo
+
+			# Dunas de areia para biomas de deserto
+			if is_desert:
+				for dp in dune_peaks:
+					var dd: float = p.distance_to(dp)
+					if dd < 10.0:
+						var dh: float = 1.0 - dd / 10.0
+						base_h += pow(dh, 1.5) * 1.8 * (0.7 + 0.3 * humid_noise.get_noise_2d(wx * 1.5, wz * 1.5))
+
+			# Fluxos de lava para erebus_volcanic
+			if is_lava:
+				for lf in lava_flows:
+					var ld: float = p.distance_to(lf)
+					if ld < 11.0:
+						var lh: float = 1.0 - ld / 11.0
+						base_h = lerpf(base_h, 0.2, pow(lh, 2.0) * 0.9)  # plataforma de lava baixa
 
 			var is_water: float = 0.0
 
