@@ -1271,8 +1271,6 @@ func _step_navigation(delta: float) -> void:
 					global_position.x = prev_pos.x
 					global_position.z = prev_pos.z
 
-	var actual_disp: Vector3 = global_position - prev_pos
-	actual_disp.y = 0.0
 	_face_towards(global_position + (actual_disp.normalized() if actual_disp.length_squared() > 0.0001 else move_dir), delta)
 
 	# Animação real AoM: "carry" ao carregar recurso de volta, "walk" ao caminhar

@@ -1191,11 +1191,11 @@ static func _build_special_map(
 			for base_p in [p1, p2]:
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "boar", rng.randi_range(3, 6), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# serpents and shades
-			for _ in range(2):
+			for i in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "serpent", rng.randi_range(2, 4), 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "shade_of_erebus", rng.randi_range(2, 4), 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random pine dead trees
-			for _ in range(20 * 2):
+			for i in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "pine_dead", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"tundra":

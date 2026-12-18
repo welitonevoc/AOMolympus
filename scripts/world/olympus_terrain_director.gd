@@ -50,32 +50,32 @@ static func build_geographic_terrain(
 	# Pontos de montanha dispersa (seedados deterministamente)
 	var mtn_rng := RandomNumberGenerator.new()
 	mtn_rng.seed = map_seed + 555
-	var mountain_peaks: Array[Vector2] = []
+	var mountain_peaks = []
 	var mtn_count: int = 6
-	for _ in range(mtn_count):
+	for i in range(mtn_count):
 		mountain_peaks.append(Vector2(mtn_rng.randi_range(int(-half * 0.85), int(half * 0.85)), mtn_rng.randi_range(int(-half * 0.85), int(half * 0.85))))
 
 	# Pontos de abismo (casmo profundo) para mapas adequados
 	var abyss_rng := RandomNumberGenerator.new()
 	abyss_rng.seed = map_seed + 777
-	var abyss_peaks: Array[Vector2] = []
+	var abyss_peaks = []
 	var abyss_count: int = topo in ["canyon_divide", "valley_gold", "erebus_volcanic"] and 2 or 0
-	for _ in range(abyss_count):
+	for i in range(abyss_count):
 		abyss_peaks.append(Vector2(abyss_rng.randi_range(int(-half * 0.6), int(half * 0.6)), abyss_rng.randi_range(int(-half * 0.6), int(half * 0.6))))
 
 	# Pontos de dunas de areia para biomas de deserto
 	var dune_rng := RandomNumberGenerator.new()
 	dune_rng.seed = map_seed + 999
-	var dune_peaks: Array[Vector2] = []
+	var dune_peaks = []
 	var is_desert: bool = biome_id in ["nile_desert", "anatolia", "savannah"]
 	var dune_count: int = is_desert and 8 or 0
-	for _ in range(dune_count):
+	for i in range(dune_count):
 		dune_peaks.append(Vector2(dune_rng.randi_range(int(-half * 0.8), int(half * 0.8)), dune_rng.randi_range(int(-half * 0.8), int(half * 0.8))))
 
 	# Pontos de fluxo de lava para erebus
 	var lava_rng := RandomNumberGenerator.new()
 	lava_rng.seed = map_seed + 333
-	var lava_flows: Array[Vector2] = []
+	var lava_flows = []
 	var is_lava: bool = biome_id == "erebus_volcanic"
 	var lava_count: int = is_lava and 4 or 0
 	for _ in range(lava_count):

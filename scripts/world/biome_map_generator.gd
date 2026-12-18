@@ -210,7 +210,7 @@ static func build_biome_environment(
 	var shore_mesh := CapsuleMesh.new()
 	shore_mesh.radius = 1.6
 	shore_mesh.height = 0.12
-	var shore_instances: Array[Transform3D] = []
+	var shore_instances = []
 	var check_step: float = 3.0
 	var half: float = arena_size * 0.48
 	var x: float = -half
@@ -248,7 +248,7 @@ static func build_biome_environment(
 	weed_mesh.radius = 0.15
 	weed_mesh.height = 1.2
 	weed_mesh.top_radius = 0.05
-	weed_instances: Array[Transform3D] = []
+	weed_instances = []
 	var weed_limit: float = arena_size * 0.46
 	var weed_attempts: int = 150
 	var weed_placed: int = 0
@@ -1168,7 +1168,7 @@ static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng:
 	# Pedras grandes (pilhas de pedra)
 	for _i in range(rock_count_large):
 		var rp := _find_spot_in_arena(rng, arena_size * 0.42, arena_size * 0.45)
-		if rp == Vector2.INF:
+		if rp == Vector2(99999, 99999):
 			continue
 		var h: float = get_height(rp.x, rp.y)
 		var size: float = rng.randf_range(1.5, 3.0)
@@ -1206,7 +1206,7 @@ static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng:
 	small_mat.roughness = 0.9
 	for _i in range(rock_count_small):
 		var rp := _find_spot_in_arena(rng, arena_size * 0.40, arena_size * 0.44)
-		if rp == Vector2.INF:
+		if rp == Vector2(99999, 99999):
 			continue
 		var h: float = get_height(rp.x, rp.y)
 		var size: float = rng.randf_range(0.3, 0.8)
@@ -1227,16 +1227,16 @@ static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng:
 		root.add_child(inst)
 
 
-static func _find_spot_in_arena(rng: RandomNumberGenerator, min_dist: float, max_dist: float) -> Vector2:
+static func _find_spot_in_arena(rng: RandomNumberGenerator, min_dist: float, max_dist: float):
 	# Encontra um ponto aleatorio na arena respeitando distancia minima do centro
 	var half: float = max_dist
-	for _try in range(40):
+	for i in range(40):
 		var p := Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(min_dist * 0.3, max_dist)
 		if absf(p.x) > half or absf(p.y) > half:
 			continue
 		# Evita area muito perto das bases (verificado pelo chamador se necessario)
 		return p
-	return Vector2.INF
+	return Vector2(99999, 99999)
 
 
 static func _build_biome_centerpiece(
