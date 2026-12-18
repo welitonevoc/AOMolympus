@@ -9,6 +9,9 @@ signal construction_finished(building: Node)
 signal projectile_requested(start_pos: Vector3, target: Node3D, damage: float, faction: String, pantheon: String, kind: String)
 signal building_destroyed(building: Node)
 
+# Textura original do AoM: shadow select circle (decal projetado no chao sob edificios selecionados)
+var _sel_circle_tex: Texture2D = load("res://assets/textures/misc/shadow select circle 128x128.png")
+
 ## Raios de obstrução oficiais de /sdcard/aom/data/data2.bar (proto101x.xmb: ObstructionRadiusX/Z).
 ## Farm tem flag NonSolid (0.0 -> unidades caminham sobre a plantação!).
 const AOM_OBSTRUCTION_RADIUS: Dictionary = {
@@ -631,17 +634,17 @@ func _update_hp_bar() -> void:
 
 
 func _create_ring(radius: float, col: Color) -> MeshInstance3D:
-	var torus := TorusMesh.new()
-	torus.inner_radius = radius - 0.12
-	torus.outer_radius = radius
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(radius * 2.0, radius * 2.0)
 	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = _sel_circle_tex
 	mat.albedo_color = col
-	mat.emission_enabled = true
-	mat.emission = col
-	mat.emission_energy_multiplier = 1.3
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.depth_draw_alpha = 1.0
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var inst := MeshInstance3D.new()
-	inst.mesh = torus
+	inst.mesh = plane
 	inst.material_override = mat
-	inst.position = Vector3(0.0, 0.08, 0.0)
+	inst.position = Vector3(0.0, 0.05, 0.0)
 	return inst

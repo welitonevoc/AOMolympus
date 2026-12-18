@@ -4,6 +4,9 @@ extends StaticBody3D
 
 signal depleted(node: Node)
 
+# Textura original do AoM: shadow select circle (decal projetado no chao sob recursos selecionados)
+var _sel_circle_tex: Texture2D = load("res://assets/textures/misc/shadow select circle 128x128.png")
+
 const MapEcology = preload("res://scripts/world/olympus_map_ecology.gd")
 
 @export var resource_kind: String = "wood"
@@ -342,19 +345,19 @@ func _color_for_kind() -> Color:
 
 
 func _create_ring(radius: float, col: Color) -> MeshInstance3D:
-	var torus := TorusMesh.new()
-	torus.inner_radius = radius - 0.1
-	torus.outer_radius = radius
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(radius * 2.0, radius * 2.0)
 	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = _sel_circle_tex
 	mat.albedo_color = col
-	mat.emission_enabled = true
-	mat.emission = col
-	mat.emission_energy_multiplier = 1.2
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.depth_draw_alpha = 1.0
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var inst := MeshInstance3D.new()
-	inst.mesh = torus
+	inst.mesh = plane
 	inst.material_override = mat
-	inst.position = Vector3(0.0, 0.08, 0.0)
+	inst.position = Vector3(0.0, 0.05, 0.0)
 	return inst
 
 
