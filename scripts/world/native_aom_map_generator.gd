@@ -1727,6 +1727,219 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", 2, 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 
+		"king_of_the_hill":
+			# king of the hill.xs: terreno variável (greek/egyptian/norse), Plenty Vault no centro
+			# Recursos básicos perto das bases (próximo ao acropolis mediterranean)
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "goat", rng.randi_range(2, 5), 2.0, 100.0, {"avoid_water": has_water})
+				var num_chicken := 0; var num_berry := 0
+				var berry_chance := rng.randf()
+				if berry_chance < 0.25:
+					num_chicken = 4; num_berry = 3
+				elif berry_chance < 0.75:
+					num_chicken = 8; num_berry = 6
+				else:
+					num_chicken = 12; num_berry = 9
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", num_chicken, 2.0, 50.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", num_berry, 2.0, 200.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium/far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 40.0, 60.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "berry_bush", rng.randi_range(6, 10), 4.0, 550.0, {"avoid_water": has_water})
+			# predators
+			for _ in range(2):
+				if rng.randf() < 0.5:
+					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "bear", 1, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"nomad":
+			# nomad.xs: sem TC inicial, aldeões começam soltos
+			# farGold 80-150m x2, farGoats 2 (80-150m), farBerries 10 (anywhere)
+			# bonusHuntable zebra 5-8 OR giraffe 3-5
+			# bonusHuntable2 elephant 2 OR rhinoceros 2
+			# randomTree palm + oak anywhere
+			# monkeys baboon 8 anywhere
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", 2, 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# berries far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", 10, 4.0, 550.0, {"avoid_water": has_water})
+			# bonus huntable
+			for base_p in [p1, p2]:
+				var bonus_chance := rng.randf()
+				if bonus_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "zebra", rng.randi_range(5, 8), 3.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "giraffe", rng.randi_range(3, 5), 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# bonus huntable 2
+			for base_p in [p1, p2]:
+				var bonus_chance2 := rng.randf()
+				if bonus_chance2 < 0.5:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "elephant", 2, 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "rhinoceros", 2, 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# random trees palm + oak
+			for _ in range(10 * 2):
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# monkeys baboon
+			for _ in range(8 * 2):
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "baboon", 1, 2.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"river_nile":
+			# river nile.xs: startingGold 34-40m, closeGoats 2 (20-25m)
+			# closeChickens 5-9 (20-25m), closeHippo 1-2 OR rhinoceros 1 (30-50m)
+			# stragglerTree (palm 12-15m), mediumGold 40-60m
+			# mediumGoats 2 (50-70m), mediumGazelle 6-10 (40-80m), mediumZebra 6-10 (40-80m)
+			# farGold 70-160m, farBerries random 6-10 (anywhere)
+			# bonusHuntable boar 1-3 OR elk 2-8
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 34.0, 40.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "goat", 2, 2.0, 100.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", rng.randi_range(5, 9), 5.0, 50.0, {"avoid_water": has_water})
+				var hippo_chance := rng.randf()
+				if hippo_chance < 0.3:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "hippo", 1, 1.0, 500.0, {"avoid_water": has_water})
+				elif hippo_chance < 0.6:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "hippo", 2, 4.0, 500.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "rhinoceros", 1, 1.0, 700.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 40.0, 60.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 50.0, 70.0, "food", "food", "goat", 2, 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 40.0, 80.0, "food", "food", "gazelle", rng.randi_range(6, 10), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 40.0, 80.0, "food", "food", "zebra", rng.randi_range(6, 10), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 70.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# berries far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", rng.randi_range(6, 10), 4.0, 550.0, {"avoid_water": has_water})
+			# bonus huntable
+			for base_p in [p1, p2]:
+				var bonus_chance := rng.randf()
+				if bonus_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "boar", rng.randi_range(1, 3), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "elk", rng.randi_range(2, 8), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"sea_of_worms":
+			# sea of worms.xs: startingGold 20-25m, closeChickens 5-8 (15-20m)
+			# closeBerries 6 (15-20m), closeBoar 1-3 (30-50m)
+			# stragglerTree (pine 12-15m), mediumGold 40-60m
+			# farGold 70-160m, bonusGold anywhere
+			# farPredator bear 1 OR polar bear 1 (50-100m)
+			# farBerries random 6-10 (anywhere)
+			# bonusHuntable boar 1-3 OR elk 2-8
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 15.0, 20.0, "food", "food", "chicken", rng.randi_range(5, 8), 5.0, 50.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 15.0, 20.0, "food", "food", "berry_bush", 6, 4.0, 200.0, {"avoid_water": has_water})
+				var boar_chance := rng.randf()
+				if boar_chance < 0.3:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "boar", 1, 4.0, 300.0, {"avoid_water": has_water})
+				elif boar_chance < 0.6:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "boar", 2, 4.0, 300.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "boar", 3, 6.0, 300.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "pine", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 40.0, 60.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+			# far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 70.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# predators
+			for _ in range(2):
+				if rng.randf() < 0.5:
+					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "bear", 1, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "polar_bear", 1, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# berries far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", rng.randi_range(6, 10), 4.0, 550.0, {"avoid_water": has_water})
+			# bonus huntable
+			for base_p in [p1, p2]:
+				var bonus_chance := rng.randf()
+				if bonus_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "boar", rng.randi_range(1, 3), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "elk", rng.randi_range(2, 8), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"team_migration":
+			# team migration.xs: startingGold 34-40m, closePigs 2 (20-25m)
+			# closeChickens 4-12 OR berries 3-9 (20-25m), closeBoar/hippo 2-4 (30-50m)
+			# stragglerTree (palm 12-15m), mediumGold 28-65m
+			# mediumPigs 2 (50-70m), farGold 80-150m x2
+			# farGoats 2 (80-150m), farBerries 10 (anywhere)
+			# bonusHuntable zebra 5-8 OR giraffe 3-5
+			# bonusHuntable2 elephant 2 OR rhinoceros 2
+			# randomTree palm + oak anywhere
+			# monkeys baboon 8 anywhere
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 34.0, 40.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "pig", 2, 2.0, 300.0, {"avoid_water": has_water})
+				var num_chicken := 0; var num_berry := 0
+				var berry_chance := rng.randf()
+				if berry_chance < 0.25:
+					num_chicken = 4; num_berry = 3
+				elif berry_chance < 0.75:
+					num_chicken = 8; num_berry = 6
+				else:
+					num_chicken = 12; num_berry = 9
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", num_chicken, 2.0, 50.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", num_berry, 2.0, 200.0, {"avoid_water": has_water})
+				var hippo_chance := rng.randf()
+				if hippo_chance < 0.3:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "hippo", 2, 4.0, 500.0, {"avoid_water": has_water})
+				elif hippo_chance < 0.6:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "hippo", 3, 4.0, 500.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 30.0, 50.0, "food", "food", "hippo", 4, 6.0, 500.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 28.0, 65.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 50.0, 70.0, "food", "food", "pig", 2, 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", 2, 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# berries far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", 10, 4.0, 550.0, {"avoid_water": has_water})
+			# bonus huntable
+			for base_p in [p1, p2]:
+				var bonus_chance := rng.randf()
+				if bonus_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "zebra", rng.randi_range(5, 8), 3.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "giraffe", rng.randi_range(3, 5), 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# bonus huntable 2
+			for base_p in [p1, p2]:
+				var bonus_chance2 := rng.randf()
+				if bonus_chance2 < 0.5:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "elephant", 2, 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "rhinoceros", 2, 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# random trees palm + oak
+			for _ in range(10 * 2):
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# monkeys baboon
+			for _ in range(8 * 2):
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "baboon", 1, 2.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+
 		_:
 			# Fallback genérico para outros mapas
 			for base_p in [p1, p2]:
