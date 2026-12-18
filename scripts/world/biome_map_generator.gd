@@ -1162,7 +1162,7 @@ static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng:
 		rock_color = Color(0.82, 0.78, 0.70)
 	rock_mat.albedo_color = rock_color
 
-	var rock_count_large: int = rock_count // 4  # Pedras grandes
+	var rock_count_large: int = int(rock_count / 4.0)  # Pedras grandes
 	var rock_count_small: int = rock_count - rock_count_large  # Pedras pequenas
 
 	# Pedras grandes (pilhas de pedra)
