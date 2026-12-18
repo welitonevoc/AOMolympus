@@ -1546,8 +1546,9 @@ func _animate_work() -> void:
 	if _anim_player != null and is_instance_valid(_anim_player):
 		if carried_kind == "gold" or (target_resource != null and target_resource.resource_kind == "gold"):
 			_play_named_anim("ouro")
-		elif carried_kind == "fish" or (target_resource != null and target_resource.resource_kind == "fish"):
-			_play_named_anim("pesca")
+		elif carried_kind == "food" or (target_resource != null and target_resource.variant in ["fish", "whale"]):
+			# Barco de pesca nao tem animacao "pesca" propria no modelo GLB; usa idle (balanco no mar) como no AoM
+			_play_named_anim("idle")
 		else:
 			_play_named_anim("madeira")
 	elif _visual_holder != null:

@@ -379,7 +379,7 @@ void fragment() {
 	}
 
 
-const WATER_LEVEL: float = -0.5
+static var WATER_LEVEL: float = AomOfficialTables.get_active_sea_level()
 
 
 ## Cor de vértice: pesos de splat AoM (texturas reais) ou cor procedural (fallback).

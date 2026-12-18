@@ -11,7 +11,7 @@ extends RefCounted
 const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 
 const DEFAULT_GRID: int = 128
-const WATER_LEVEL: float = -0.45
+static var WATER_LEVEL: float = AomOfficialTables.get_active_sea_level()
 
 
 ## Gera malha 3D, heightmap e metadados geograficos para o BiomeMapGenerator.

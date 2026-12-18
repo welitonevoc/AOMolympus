@@ -187,7 +187,7 @@ const PROFILES: Dictionary = {
 }
 
 const DEFAULT_PROFILE: String = "unknown_random"
-const WATER_LEVEL: float = -0.3
+static var WATER_LEVEL: float = AomOfficialTables.get_active_sea_level()
 
 ## Predadores por estilo de flora (como lion/hyena na savana, wolf/bear nos mapas norse).
 const PREDATORS: Dictionary = {

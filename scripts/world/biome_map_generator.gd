@@ -112,12 +112,13 @@ static func build_biome_environment(
 	# 2. Mar / Fiorde / Rio de Lava circundante
 	var sea_mesh := PlaneMesh.new()
 	sea_mesh.size = Vector2(arena_size * 3.5, arena_size * 3.5)
-	var sea_mat: Material = _make_water_material(biome, map_seed)
+	var sea_type: String = _map_topography_to_sea_type(String(preset.get("topography_type", "")), String(preset.get("pantheon_division", "")))
+	var sea_mat: Material = _make_water_material(biome, map_seed, sea_type)
 	var sea := MeshInstance3D.new()
 	sea.name = "PerimeterWater"
 	sea.mesh = sea_mesh
 	sea.material_override = sea_mat
-	sea.position = Vector3(0.0, -0.45, 0.0)
+	sea.position = Vector3(0.0, AomOfficialTables.get_active_sea_level(), 0.0)
 	terrain_root.add_child(sea)
 
 	# 2.1 Colisao perimetral das bordas de agua (impede unidades de andarem para fora da arena no mar)
@@ -189,6 +190,83 @@ static func build_biome_environment(
 		var p_pos: Vector3 = plaza_cfg["pos"]
 		plaza.position = Vector3(p_pos.x, 0.02, p_pos.z)
 		terrain_root.add_child(plaza)
+
+	# 5. Orla/praia (shoreline) onde agua encontra o solo — decal misto areia + agua raso (AoM)
+	var shore_level: float = AomOfficialTables.get_active_sea_level()
+	var shore_mat := StandardMaterial3D.new()
+	shore_mat.albedo_color = Color(0.92, 0.84, 0.68, 0.95)
+	shore_mat.roughness = 0.95
+	shore_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	var shore_count: int = 0
+	var shore_mesh := CapsuleMesh.new()
+	shore_mesh.radius = 1.6
+	shore_mesh.height = 0.12
+	var shore_instances: Array[Transform3D] = []
+	var check_step: float = 3.0
+	var half: float = arena_size * 0.48
+	var x: float = -half
+	while x <= half:
+		var z: float = -half
+		while z <= half:
+			var h: float = get_height(x, z)
+			if h > shore_level - 0.5 and h < shore_level + 0.6:
+				# Apenas na borda agua-terra (nao dentro da agua profunda nem longe na terra)
+				var t: Transform3D = Transform3D(Basis(IDENTITY), Vector3(x, shore_level + 0.02, z))
+				shore_instances.append(t)
+				shore_count += 1
+			z += check_step
+		x += check_step
+	if shore_count > 0:
+		var shore_multi := MultiMesh.new()
+		shore_multi.transform_format = MultiMesh.TRANSFORM_3D
+		shore_multi.mesh = shore_mesh
+		shore_multi.instance_count = shore_count
+		for i in range(shore_count):
+			shore_multi.set_instance_transform(i, shore_instances[i])
+		var shore_mi := MultiMeshInstance3D.new()
+		shore_mi.name = "ShorelineBeach"
+		shore_mi.multimesh = shore_multi
+		shore_mi.material_override = shore_mat
+		terrain_root.add_child(shore_mi)
+
+	# 6. Decoracoes aquaticas (algas, kelp) proximo a borda da agua — oficial AoM
+	var weed_mat := StandardMaterial3D.new()
+	weed_mat.albedo_color = Color(0.2, 0.5, 0.2, 0.85)
+	weed_mat.roughness = 0.8
+	weed_mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	weed_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var weed_mesh := CylinderMesh.new()
+	weed_mesh.radius = 0.15
+	weed_mesh.height = 1.2
+	weed_mesh.top_radius = 0.05
+	weed_instances: Array[Transform3D] = []
+	var weed_limit: float = arena_size * 0.46
+	var weed_attempts: int = 150
+	var weed_placed: int = 0
+	var _weed_rng := RandomNumberGenerator.new()
+	_weed_rng.seed = map_seed + 777
+	while weed_placed < 40 and weed_attempts > 0:
+		weed_attempts -= 1
+		var wx: float = _weed_rng.randf_range(-weed_limit, weed_limit)
+		var wz: float = _weed_rng.randf_range(-weed_limit, weed_limit)
+		var wh: float = get_height(wx, wz)
+		if wh > shore_level - 1.5 and wh < shore_level + 0.3:
+			var t: Transform3D = Transform3D(Basis(IDENTITY), Vector3(wx, shore_level + 0.05, wz))
+			t = t.rotated(Vector3.UP, _weed_rng.randf_range(0.0, TAU))
+			weed_instances.append(t)
+			weed_placed += 1
+	if weed_placed > 0:
+		var weed_multi := MultiMesh.new()
+		weed_multi.transform_format = MultiMesh.TRANSFORM_3D
+		weed_multi.mesh = weed_mesh
+		weed_multi.instance_count = weed_placed
+		for i in range(weed_placed):
+			weed_multi.set_instance_transform(i, weed_instances[i])
+		var weed_mi := MultiMeshInstance3D.new()
+		weed_mi.name = "WaterWeed"
+		weed_mi.multimesh = weed_multi
+		weed_mi.material_override = weed_mat
+		terrain_root.add_child(weed_mi)
 
 	# 5. Borda rochosa natural instanciada em lote via MultiMeshInstance3D (1 unico draw call)
 	var rock_mat := StandardMaterial3D.new()
@@ -318,6 +396,33 @@ static func _make_terrain_material(biome: Dictionary, biome_id: String, map_seed
 	mat.roughness = 0.92
 	mat.metallic = 0.0
 	return mat
+
+
+static func _map_topography_to_sea_type(topo: String, pantheon_division: String = "") -> String:
+	var k := topo.strip_edges().to_lower()
+	var div := pantheon_division.strip_edges().to_lower()
+	if k in ["central_sea", "worm_sea", "dual_coast", "archipelago", "islands", "team_migration_sea"]:
+		if div == "norse":
+			return "norwegian sea"
+		elif div == "egyptian":
+			return "red sea"
+		else:
+			return "mediterranean sea"
+	if k in ["frozen_lake", "vinland_ice", "midgard_ring"]:
+		return "norwegian sea"
+	if k in ["oasis", "watering_hole", "marshland"]:
+		return "egyptian nile shallow"
+	if k == "magma_rift":
+		return "styx river"
+	if k == "river_divide":
+		return "greek river"
+	if k == "canyon_divide" or k == "valley_gold":
+		return "mediterranean sea"
+	if div == "norse":
+		return "norwegian sea"
+	elif div == "egyptian":
+		return "red sea"
+	return "mediterranean sea"
 
 
 static func _waterbody_color(sea_type: String, fallback: Color) -> Color:
