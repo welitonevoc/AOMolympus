@@ -570,7 +570,7 @@ static func _build_tundra(terrain_root: Node3D, arena_size: float, map_seed: int
 		# Médio: ouro 1-2 (40-60m), Elk 4-9 (60-80m), Caribou 4-5 x2 (50-70m)
 		for _i in range(rng.randi_range(1, 2)):
 			_place_group(rng, ctx, resources, c, 40, 60, "gold", "gold", "", 1, 0.0, 1000.0, {"water": 5.0, "edge": true, "far_tc": far_tc, "avoid": [["gold", 30.0], ["settlement", 10.0]]})
-		_place_group(rng, ctx, resources, c, 60, 80, "hunt", "food", "deer", rng.randi_range(4, 9), 4.0, 300.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0], ["hunt", 20.0]]})
+		_place_group(rng, ctx, resources, c, 60, 80, "hunt", "food", "elk", rng.randi_range(4, 9), 4.0, 300.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0], ["hunt", 20.0]]})
 		for _i in range(2):
 			_place_group(rng, ctx, resources, c, 50, 70, "food", "food", "caribou", rng.randi_range(4, 5), 4.0, 300.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0]]})
 		# Longe: ouro 2-4 (80-150m), relíquia (60-150m) cuidada pelo battle_world, predadores x2 (50-100m)
@@ -578,13 +578,13 @@ static func _build_tundra(terrain_root: Node3D, arena_size: float, map_seed: int
 			_place_group(rng, ctx, resources, c, 80, 150, "gold", "gold", "", 1, 0.0, 1000.0, {"water": 5.0, "edge": true, "far_tc": far_tc, "avoid": [["gold", 50.0], ["settlement", 10.0]]})
 		for _i in range(2):
 			if rng.randf() < 0.5:
-				_place_group(rng, ctx, resources, c, 50, 100, "predator", "predator", "bear", 1, 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["predator", 20.0], ["settlement", 10.0]]})
+				_place_group(rng, ctx, resources, c, 50, 100, "predator", "predator", "polar_bear", 1, 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["predator", 20.0], ["settlement", 10.0]]})
 			else:
-				_place_group(rng, ctx, resources, c, 50, 100, "predator", "predator", "wolf", 2, 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["predator", 20.0], ["settlement", 10.0]]})
+				_place_group(rng, ctx, resources, c, 50, 100, "predator", "predator", "wolf_arctic", 2, 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["predator", 20.0], ["settlement", 10.0]]})
 		# "far monkeys" = Wolf Arctic 2 (1-2) x3, 50% de chance
 		if rng.randf() < 0.5:
 			for _i in range(3):
-				_place_group(rng, ctx, resources, c, 0, aom_size * 0.5, "predator", "predator", "wolf", rng.randi_range(1, 2), 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0]]})
+				_place_group(rng, ctx, resources, c, 0, aom_size * 0.5, "predator", "predator", "wolf_arctic", rng.randi_range(1, 2), 4.0, 0.0, {"water": 5.0, "far_tc": far_tc, "avoid": [["settlement", 10.0]]})
 
 	var center := Vector2.ZERO
 	var map_half_m: float = aom_size * 0.5
@@ -1167,15 +1167,75 @@ static func _build_special_map(
 	var p2_y: float = _height_at(heights, row, half, step, p2)
 	var resources: Array[Dictionary] = []
 	var ctx := {"heights": heights, "types": tile_types, "row": row, "half": half, "step": step, "arena_size": arena_size, "p1": p1, "p2": p2, "k": 1.0, "placed": [], "edge": 10.0}
-	for base_p in [p1, p2]:
-		# closeGoldID: min 20, max 25, count=1
-		_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
-		# closeBerriesID: min 20, max 25, count=rmRandInt(4,8)
-		_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", rng.randi_range(4, 8), 2.5, 200.0, {"avoid_water": has_water})
-		# closegoatsID: min 25, max 30, count=rmRandInt(2,5)
-		_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "goat", rng.randi_range(2, 5), 2.0, 100.0, {"avoid_water": has_water})
-		# stragglerTreeID: min 12, max 15 (árvores solitárias)
-		_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "pine", 1, 0.0, 350.0, {"avoid_water": has_water})
+
+	# Recursos específicos por mapa (baseados nos .xs originais)
+	match map_id:
+		"erebus":
+			# erebus.xs: startingGoldID (Gold mine small, 25-30m), closeBoarID (boar 3-5, 16-24m)
+			# mediumGoldID (Gold mine, 40-60m), mediumBoarID (boar 2-4, 70-90m)
+			# farGoldID (Gold mine, 80-150m), bonusHuntableID (boar 3-6 anywhere)
+			# farPredatorID (serpent 2-4, 50-100m), farPredator2ID (shade of erebus 2-4, 50-100m)
+			# stragglerTreeID (pine dead, 12-15m), randomTreeID (pine dead anywhere)
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 16.0, 24.0, "food", "food", "boar", rng.randi_range(3, 5), 4.0, 300.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "pine_dead", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# medium/far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 40.0, 60.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 70.0, 90.0, "food", "food", "boar", rng.randi_range(2, 4), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# far gold
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
+			# bonus huntable (boar) + predators
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "boar", rng.randi_range(3, 6), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# serpents and shades
+			for _ in range(2):
+				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "serpent", rng.randi_range(2, 4), 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "shade_of_erebus", rng.randi_range(2, 4), 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# random pine dead trees
+			for _ in range(20 * 2):
+				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "pine_dead", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"tundra":
+			# tundra.xs já tem implementação dedicada em _build_tundra (mais fiel)
+			# Aqui apenas recursos genéricos de fallback
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "caribou", 6, 2.0, 300.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "goat", rng.randi_range(6, 8), 5.0, 100.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "pine_snow", 1, 0.0, 350.0, {"avoid_water": has_water})
+
+		"ghost_lake":
+			# ghost lake.xs: startingGold (20-25m), closegoats (2-5, 25-30m), closeBerries (4-8, 20-25m)
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "goat", rng.randi_range(2, 5), 2.0, 100.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", rng.randi_range(4, 8), 2.5, 200.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "pine_snow", 1, 0.0, 350.0, {"avoid_water": has_water})
+
+		"oasis":
+			# oasis.xs: closeGold (15-25m?), closeGoats, closeBerries, etc.
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 15.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 30.0, "food", "food", "goat", rng.randi_range(4, 6), 2.0, 100.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", rng.randi_range(6, 10), 2.5, 200.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water})
+
+		"valley_of_kings":
+			# valley of kings.xs: similar to acropolis but desert
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 15.0, 26.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 15.0, 26.0, "food", "food", "goat", 2, 2.0, 100.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "acacia", 1, 0.0, 350.0, {"avoid_water": has_water})
+
+		_:
+			# Fallback genérico para outros mapas
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 14.0, 22.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 20.0, "food", "food", "berry_bush", 4, 2.5, 150.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 18.0, 28.0, "wood", "wood", "pine" if eff_biome == "nordic_tundra" else "oak", 10, 4.5, 150.0, {"avoid_water": has_water})
 
 	var lighting_set: String = "erebus" if eff_biome == "erebus_volcanic" else ("norse" if eff_biome == "nordic_tundra" else ("egypt" if eff_biome == "nile_desert" else "default"))
 	var result := {
