@@ -764,12 +764,25 @@ func spawn_building(
 	if MultiplayerManager != null:
 		b.net_id = MultiplayerManager.allocate_net_id()
 	b.setup(pid, kind, age, starts_complete, p_faction)
-	if kind == "town_center" and not starts_complete:
-		for s in get_tree().get_nodes_in_group("neutral_settlements"):
-			if s is Node3D and is_instance_valid(s) and (s as Node3D).global_position.distance_to(world_pos) < 10.0:
-				world_pos = (s as Node3D).global_position
-				s.queue_free()
-				break
+	if kind == "town_center":
+		var claimed_settlement: Node3D = null
+		if not starts_complete:
+			for s in get_tree().get_nodes_in_group("neutral_settlements"):
+				if s is Node3D and is_instance_valid(s) and (s as Node3D).global_position.distance_to(world_pos) < 10.0:
+					world_pos = (s as Node3D).global_position
+					claimed_settlement = s as Node3D
+					claimed_settlement.visible = false
+					claimed_settlement.remove_from_group("neutral_settlements")
+					break
+		b.building_destroyed.connect(func(_destroyed: Node) -> void:
+			if claimed_settlement != null and is_instance_valid(claimed_settlement):
+				claimed_settlement.visible = true
+				if not claimed_settlement.is_in_group("neutral_settlements"):
+					claimed_settlement.add_to_group("neutral_settlements")
+			else:
+				var next_idx: int = get_tree().get_nodes_in_group("neutral_settlements").size()
+				_spawn_neutral_settlement_foundation(b.global_position, next_idx)
+		)
 	if kind == "dock":
 		b.position = Vector3(world_pos.x, AomOfficialTables.get_active_sea_level() + 0.15, world_pos.z)
 		var w_dir: Vector3 = _find_water_spawn_near(world_pos, world_pos) - world_pos
@@ -1698,11 +1711,6 @@ func _on_mp_command_received(command_name: String, data: Dictionary) -> void:
 			var fac: String = String(data.get("faction", "player"))
 			var pan: String = String(data.get("pantheon", GameState.active_pantheon))
 			var b: BuildingActor = spawn_building(kind, bpos, false, fac, pan)
-			if kind == "town_center":
-				for s in get_tree().get_nodes_in_group("neutral_settlements"):
-					if s is Node3D and (s as Node3D).global_position.distance_to(bpos) < 8.0:
-						s.queue_free()
-						break
 			for raw_id in data.get("unit_ids", []):
 				var u: UnitActor = _find_unit_by_net_id(int(raw_id))
 				if u != null:

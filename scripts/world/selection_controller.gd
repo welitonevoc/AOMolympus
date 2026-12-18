@@ -906,7 +906,6 @@ func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array) -> void:
 			MultiplayerManager.send_build_command(_unit_net_ids(villagers), "town_center", pos, MultiplayerManager.get_local_faction(), GameState.active_pantheon)
 		else:
 			var building: BuildingActor = world.spawn_building("town_center", pos, false, "player", GameState.active_pantheon)
-			settlement.queue_free()
 			for v in villagers:
 				v.command_build(building)
 		if OlympusProfileManager != null:
@@ -923,9 +922,8 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 	if kind == "town_center":
 		if bool(RmsBridge.get_active_map_rules().get("is_sudden_death", false)):
 			return false
-		if not get_tree().get_nodes_in_group("neutral_settlements").is_empty():
-			if _find_neutral_settlement_near(pos, 8.5) == null:
-				return false
+		if _find_neutral_settlement_near(pos, 8.5) == null:
+			return false
 	if kind == "dock":
 		if RmsBridge._pass_grid_w > 0 and not RmsBridge.is_coastal_buildable(pos.x, pos.z):
 			return false
