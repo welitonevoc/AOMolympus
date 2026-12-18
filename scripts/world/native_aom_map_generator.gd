@@ -2002,6 +2002,61 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 12.0, 20.0, "food", "food", "berry_bush", 4, 2.5, 150.0, {"avoid_water": has_water})
 				_place_group(rng, ctx, resources, base_p, 18.0, 28.0, "wood", "wood", "pine" if eff_biome == "nordic_tundra" else "oak", 10, 4.5, 150.0, {"avoid_water": has_water})
 
+		"sudden_death":
+			# sudden death.xs: Citadel Center no lugar do TC
+			# startingGold 15-28m, closeGoats 2 (15-30m)
+			# closeChickens 9-12 (20-25m), closeElk 4/6/7 (25-35m)
+			# stragglerTree (oak 12-15m), farGold 70-160m, farGoats 2 (80-150m)
+			# bonusHuntable boar 3 OR deer 7 (80-160m)
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 15.0, 28.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 15.0, 30.0, "food", "food", "goat", 2, 2.0, 100.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", rng.randi_range(9, 12), 4.0, 50.0, {"avoid_water": has_water})
+				var elk_chance := rng.randf()
+				if elk_chance < 0.3:
+					_place_group(rng, ctx, resources, base_p, 25.0, 35.0, "food", "food", "elk", 4, 2.0, 700.0, {"avoid_water": has_water})
+				elif elk_chance < 0.6:
+					_place_group(rng, ctx, resources, base_p, 25.0, 35.0, "food", "food", "elk", 6, 2.0, 700.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 25.0, 35.0, "food", "food", "elk", 7, 2.0, 700.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 15.0, "wood", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water})
+			# far
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 70.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
+				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", 2, 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
+			# bonus huntable
+			for base_p in [p1, p2]:
+				var bonus_chance := rng.randf()
+				if bonus_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 80.0, 160.0, "food", "food", "boar", 3, 2.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+				else:
+					_place_group(rng, ctx, resources, base_p, 80.0, 160.0, "food", "food", "deer", 7, 6.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
+
+		"the_unknown":
+			# the unknown.xs: terreno variável (greek/egyptian/norse)
+			# startingGold 20-25m, closePigs 1-3/4-5 (25-30m)
+			# closeChickens berryNum*4 (20-25m), closeBerries berryNum*3 (20-25m)
+			# closeBoar/deer/hippo/zebra/giraffe (25-50m) - varia por terreno
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				var animal_num := rng.randi_range(1, 5)
+				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "pig", animal_num, 2.0, 300.0, {"avoid_water": has_water})
+				var berry_num := rng.randi_range(1, 3)
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", berry_num * 4, 5.0, 50.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", berry_num * 3, 4.0, 200.0, {"avoid_water": has_water})
+				var hunt_chance := rng.randf()
+				if hunt_chance < 0.5:
+					_place_group(rng, ctx, resources, base_p, 25.0, 50.0, "food", "food", "boar", rng.randi_range(1, 3), 4.0, 300.0, {"avoid_water": has_water})
+				else:
+					_place_group(rng, ctx, resources, base_p, 25.0, 50.0, "food", "food", "deer", rng.randi_range(4, 6), 4.0, 300.0, {"avoid_water": has_water})
+
+		_:
+			# Fallback genérico para outros mapas
+			for base_p in [p1, p2]:
+				_place_group(rng, ctx, resources, base_p, 14.0, 22.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 12.0, 20.0, "food", "food", "berry_bush", 4, 2.5, 150.0, {"avoid_water": has_water})
+				_place_group(rng, ctx, resources, base_p, 18.0, 28.0, "wood", "wood", "pine" if eff_biome == "nordic_tundra" else "oak", 10, 4.5, 150.0, {"avoid_water": has_water})
+
 	var lighting_set: String = "erebus" if eff_biome == "erebus_volcanic" else ("norse" if eff_biome == "nordic_tundra" else ("egypt" if eff_biome == "nile_desert" else "default"))
 	var result := {
 		"player_base": Vector3(p1.x, p1_y, p1.y),
