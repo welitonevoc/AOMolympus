@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "fire_giant",
+  "display_name": "Fire Giant",
+  "pantheon": "norse",
+  "kind": "giant",
+  "base": {
+    "unit": "fire_giant",
+    "path": "models/civilizations/norse/fire_giant/fire_giant_base.glb",
+    "copy_only": false,
+    "reason": "Gigante de fogo nórdico da Era 4; ataque à distância (RangedAttack) com textura Special N Fire Giant."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "norse_giant",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.4,
+    "notes": "Gigante de assédio à distância (MythUnitSiege); ataque ChargedRangedAttack de carga."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 30000,
+    "max_materials": 5,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/giants/fire_giant/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/giants/fire_giant/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "fire_giant",
+        "texture": "models/civilizations/norse/fire_giant/textures/special_n_fire_giant.png",
+        "copy_to": "work/giants/fire_giant/src/base_fire_giant.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/norse/fire_giant/textures/fire_giant_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  },
+  "stats_ref": {
+    "id": "olympus_fire_giant",
+    "display_name": "Fire Giant",
+    "pantheon": "norse",
+    "category": "mythic",
+    "age": 4,
+    "max_hp": 600,
+    "speed": 3.2,
+    "los": 18,
+    "population": 5,
+    "train_time": 24,
+    "cost": {"food": 0, "wood": 0, "gold": 300, "favor": 28},
+    "armor": {"hack": 0.6, "pierce": 0.8, "crush": 0.8},
+    "attacks": [
+      {"action_name": "RangedAttack", "range": 14, "rate": 1, "damage": 15, "damage_type": "hack", "bonuses": {"Hero": 0.25, "MythUnit": 2}},
+      {"action_name": "ChargedRangedAttack", "range": 14, "rate": 1, "damage": 15, "damage_type": "crush", "bonuses": {"Hero": 0.25}}
+    ],
+    "unittypes": ["MythUnitSiege", "Military", "Unit", "UnitClass", "MythUnit"]
+  }
+}

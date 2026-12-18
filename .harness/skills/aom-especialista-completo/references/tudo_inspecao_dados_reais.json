@@ -1,0 +1,4679 @@
+{
+  "raiz": "/sdcard/aom",
+  "sistemas": {
+    "triggers": {
+      "trigger": [
+        {
+          "arquivo": "basicvcnomain.xs",
+          "condicoes_usadas": {
+            "trTimeMS": 4
+          },
+          "efeitos_usados": {},
+          "quest_vars": [],
+          "includes": [],
+          "funcoes_definidas": [
+            "checkSettlementVictory",
+            "checkWonderVictory",
+            "for",
+            "resignEventHandler",
+            "buildingUpgradeEventHandler",
+            "allianceChangeEventHandler",
+            "buildingConstructedEventHandler"
+          ],
+          "linhas": 135
+        },
+        {
+          "arquivo": "rmsuddendeathvc.xs",
+          "condicoes_usadas": {},
+          "efeitos_usados": {},
+          "quest_vars": [],
+          "includes": [
+            "basicvcnomain.xs"
+          ],
+          "funcoes_definidas": [],
+          "linhas": 40
+        }
+      ],
+      "trigger2": [
+        {
+          "arquivo": "basicvcnomain.xs",
+          "condicoes_usadas": {
+            "trTimeMS": 4
+          },
+          "efeitos_usados": {},
+          "quest_vars": [],
+          "includes": [],
+          "funcoes_definidas": [
+            "checkSettlementVictory",
+            "checkWonderVictory",
+            "for",
+            "resignEventHandler",
+            "buildingUpgradeEventHandler",
+            "allianceChangeEventHandler",
+            "buildingConstructedEventHandler"
+          ],
+          "linhas": 135
+        },
+        {
+          "arquivo": "rmsuddendeathvc.xs",
+          "condicoes_usadas": {},
+          "efeitos_usados": {},
+          "quest_vars": [],
+          "includes": [
+            "basicvcnomain.xs"
+          ],
+          "funcoes_definidas": [],
+          "linhas": 40
+        }
+      ]
+    },
+    "ia": {
+      "ai": [
+        {
+          "arquivo": "aomdefaultai.xs",
+          "includes": [
+            "AOMDefaultAIEconomy.xs",
+            "AOMDefaultAIProgress.xs",
+            "AOMDefaultAIMilitary.xs",
+            "AOMDefaultAIGodPowers.xs"
+          ],
+          "modulos_reconhecidos": [
+            "AOMDefaultAIEconomy.xs",
+            "AOMDefaultAIProgress.xs",
+            "AOMDefaultAIMilitary.xs",
+            "AOMDefaultAIGodPowers.xs"
+          ],
+          "funcoes_ia_usadas": {
+            "econAge3Handler": 1,
+            "findUnit": 1,
+            "gpHandler": 1,
+            "initGodPowers": 1,
+            "initProgress": 1,
+            "progressAge4Handler": 1,
+            "econAge4Handler": 1,
+            "econAge2Handler": 1,
+            "initEcon": 1,
+            "progressAge2Handler": 1,
+            "progressAge3Handler": 1
+          },
+          "kb_queries": 74,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "void",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "int",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "else",
+            "goal",
+            "goal",
+            "void",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "void",
+            "void",
+            "void",
+            "void",
+            "players",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 4053
+        },
+        {
+          "arquivo": "aomdefaultaieconomy.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "econAge3Handler": 1,
+            "findUnit": 1,
+            "findNumberOfUnitsInBase": 1,
+            "econAge4Handler": 1,
+            "econAge2Handler": 1,
+            "getNumberUnits": 1,
+            "getUnit": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 40,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "units",
+            "int",
+            "units",
+            "vector",
+            "bool",
+            "int",
+            "int",
+            "int",
+            "else",
+            "void",
+            "else",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1176
+        },
+        {
+          "arquivo": "aomdefaultaigodpowers.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initGodPowers": 1
+          },
+          "kb_queries": 44,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "vector",
+            "bool",
+            "gold",
+            "world",
+            "meters",
+            "it",
+            "buildings",
+            "meters",
+            "meters",
+            "immediately",
+            "meters",
+            "buildings",
+            "meters",
+            "meters",
+            "meters",
+            "gather",
+            "meters",
+            "buildings",
+            "meters",
+            "immediately",
+            "meters",
+            "immediately",
+            "meters",
+            "immediately",
+            "meters",
+            "buildings",
+            "points",
+            "power",
+            "Osiris",
+            "power",
+            "farms",
+            "defenders",
+            "meters",
+            "villagers",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 965
+        },
+        {
+          "arquivo": "aomdefaultaimilitary.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int",
+            "int"
+          ],
+          "linhas": 276
+        },
+        {
+          "arquivo": "aomdefaultaiprogress.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initProgress": 1,
+            "progressAge4Handler": 1,
+            "progressAge2Handler": 1,
+            "progressAge3Handler": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 245
+        },
+        {
+          "arquivo": "scn lib.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "getUnit": 1
+          },
+          "kb_queries": 33,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "units",
+            "int",
+            "int",
+            "one",
+            "string",
+            "int",
+            "void",
+            "bool"
+          ],
+          "linhas": 518
+        },
+        {
+          "arquivo": "scn04p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "void"
+          ],
+          "linhas": 443
+        },
+        {
+          "arquivo": "scn04p5.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 209
+        },
+        {
+          "arquivo": "scn05p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "bool",
+            "int",
+            "void",
+            "void",
+            "fast",
+            "else",
+            "fast"
+          ],
+          "linhas": 993
+        },
+        {
+          "arquivo": "scn05p5.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 78
+        },
+        {
+          "arquivo": "scn06p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "int",
+            "void",
+            "previous",
+            "bool",
+            "right",
+            "bool",
+            "void",
+            "void",
+            "else",
+            "void",
+            "point",
+            "void"
+          ],
+          "linhas": 1000
+        },
+        {
+          "arquivo": "scn07p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 63,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "2002"
+          ],
+          "linhas": 1013
+        },
+        {
+          "arquivo": "scn07p7.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 619
+        },
+        {
+          "arquivo": "scn08p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 32,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 859
+        },
+        {
+          "arquivo": "scn09p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 15,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 520
+        },
+        {
+          "arquivo": "scn10p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 25,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 651
+        },
+        {
+          "arquivo": "scn11p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 18,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "int",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 977
+        },
+        {
+          "arquivo": "scn12p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 40,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 714
+        },
+        {
+          "arquivo": "scn14p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 9,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 257
+        },
+        {
+          "arquivo": "scn15p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 130
+        },
+        {
+          "arquivo": "scn15p3.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 18,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 707
+        },
+        {
+          "arquivo": "scn17altp2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 20,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 826
+        },
+        {
+          "arquivo": "scn17p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 20,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 952
+        },
+        {
+          "arquivo": "scn18p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "int",
+            "int",
+            "int",
+            "int",
+            "void",
+            "else",
+            "fast",
+            "void"
+          ],
+          "linhas": 1060
+        },
+        {
+          "arquivo": "scn18p3.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "plan",
+            "else",
+            "int",
+            "int",
+            "else",
+            "void",
+            "void",
+            "else"
+          ],
+          "linhas": 725
+        },
+        {
+          "arquivo": "scn18p9.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "void"
+          ],
+          "linhas": 575
+        },
+        {
+          "arquivo": "scn19ap2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 32,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 678
+        },
+        {
+          "arquivo": "scn20p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 20,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 948
+        },
+        {
+          "arquivo": "scn21p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 17,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "int",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "it",
+            "elephants",
+            "seconds",
+            "generator",
+            "void",
+            "void"
+          ],
+          "linhas": 1462
+        },
+        {
+          "arquivo": "scn22p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void"
+          ],
+          "linhas": 852
+        },
+        {
+          "arquivo": "scn22p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 13,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void"
+          ],
+          "linhas": 570
+        },
+        {
+          "arquivo": "scn23p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 13,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "int",
+            "int",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "void",
+            "Adjustments",
+            "else"
+          ],
+          "linhas": 973
+        },
+        {
+          "arquivo": "scn24p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "void",
+            "void"
+          ],
+          "linhas": 749
+        },
+        {
+          "arquivo": "scn25p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "wolves",
+            "int",
+            "int",
+            "else",
+            "void",
+            "void",
+            "else",
+            "else",
+            "void"
+          ],
+          "linhas": 795
+        },
+        {
+          "arquivo": "scn25p3.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "bool",
+            "else",
+            "void"
+          ],
+          "linhas": 277
+        },
+        {
+          "arquivo": "scn25p4.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "bool",
+            "void"
+          ],
+          "linhas": 257
+        },
+        {
+          "arquivo": "scn26p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 21,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1030
+        },
+        {
+          "arquivo": "scn27p6.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 5,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 205
+        },
+        {
+          "arquivo": "scn28p234.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "float",
+            "void",
+            "void"
+          ],
+          "linhas": 356
+        },
+        {
+          "arquivo": "scn29p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "adjustments",
+            "void",
+            "previous",
+            "bool",
+            "plan",
+            "else",
+            "void",
+            "void",
+            "void",
+            "based",
+            "else",
+            "fast",
+            "fast",
+            "based",
+            "else"
+          ],
+          "linhas": 477
+        },
+        {
+          "arquivo": "scn29p7.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "adjustments",
+            "void",
+            "previous",
+            "bool",
+            "void",
+            "void",
+            "else",
+            "else"
+          ],
+          "linhas": 369
+        },
+        {
+          "arquivo": "scn30p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 23,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1138
+        },
+        {
+          "arquivo": "scn31p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 2,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 301
+        },
+        {
+          "arquivo": "scn31p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "else",
+            "else",
+            "else",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 610
+        },
+        {
+          "arquivo": "scn33p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 11,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 800
+        },
+        {
+          "arquivo": "scn33p4.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 6,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 764
+        },
+        {
+          "arquivo": "scn33p6.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 6,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 692
+        },
+        {
+          "arquivo": "scn34p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "else",
+            "first",
+            "bool",
+            "else",
+            "void",
+            "void",
+            "void",
+            "fast",
+            "else",
+            "fast",
+            "fast",
+            "fast",
+            "fast",
+            "void"
+          ],
+          "linhas": 1132
+        },
+        {
+          "arquivo": "scn35p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "available",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 800
+        },
+        {
+          "arquivo": "scn35p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 532
+        },
+        {
+          "arquivo": "scn35p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 523
+        },
+        {
+          "arquivo": "scn35p5.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 807
+        },
+        {
+          "arquivo": "spcebp2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 2,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "vector",
+            "void",
+            "void"
+          ],
+          "linhas": 351
+        }
+      ],
+      "ai2": [
+        {
+          "arquivo": "aomdefaultai.xs",
+          "includes": [
+            "AOMDefaultAIEconomy.xs",
+            "AOMDefaultAIProgress.xs",
+            "AOMDefaultAIMilitary.xs",
+            "AOMDefaultAIGodPowers.xs"
+          ],
+          "modulos_reconhecidos": [
+            "AOMDefaultAIEconomy.xs",
+            "AOMDefaultAIProgress.xs",
+            "AOMDefaultAIMilitary.xs",
+            "AOMDefaultAIGodPowers.xs"
+          ],
+          "funcoes_ia_usadas": {
+            "econAge3Handler": 1,
+            "findUnit": 1,
+            "gpHandler": 1,
+            "initGodPowers": 1,
+            "initProgress": 1,
+            "progressAge4Handler": 1,
+            "econAge4Handler": 1,
+            "econAge2Handler": 1,
+            "initEcon": 1,
+            "progressAge2Handler": 1,
+            "progressAge3Handler": 1
+          },
+          "kb_queries": 74,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "void",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "int",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "else",
+            "goal",
+            "goal",
+            "void",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "void",
+            "void",
+            "void",
+            "void",
+            "players",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 4053
+        },
+        {
+          "arquivo": "aomdefaultaieconomy.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "econAge3Handler": 1,
+            "findUnit": 1,
+            "findNumberOfUnitsInBase": 1,
+            "econAge4Handler": 1,
+            "econAge2Handler": 1,
+            "getNumberUnits": 1,
+            "getUnit": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 40,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "units",
+            "int",
+            "units",
+            "vector",
+            "bool",
+            "int",
+            "int",
+            "int",
+            "else",
+            "void",
+            "else",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1176
+        },
+        {
+          "arquivo": "aomdefaultaigodpowers.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initGodPowers": 1
+          },
+          "kb_queries": 44,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "vector",
+            "bool",
+            "gold",
+            "world",
+            "meters",
+            "it",
+            "buildings",
+            "meters",
+            "meters",
+            "immediately",
+            "meters",
+            "buildings",
+            "meters",
+            "meters",
+            "meters",
+            "gather",
+            "meters",
+            "buildings",
+            "meters",
+            "immediately",
+            "meters",
+            "immediately",
+            "meters",
+            "immediately",
+            "meters",
+            "buildings",
+            "points",
+            "power",
+            "Osiris",
+            "power",
+            "farms",
+            "defenders",
+            "meters",
+            "villagers",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 965
+        },
+        {
+          "arquivo": "aomdefaultaimilitary.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "int",
+            "int",
+            "int",
+            "int",
+            "int"
+          ],
+          "linhas": 276
+        },
+        {
+          "arquivo": "aomdefaultaiprogress.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initProgress": 1,
+            "progressAge4Handler": 1,
+            "progressAge2Handler": 1,
+            "progressAge3Handler": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 245
+        },
+        {
+          "arquivo": "aomx01p3.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 211
+        },
+        {
+          "arquivo": "aomx01p6.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 259
+        },
+        {
+          "arquivo": "aomx01p7.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 254
+        },
+        {
+          "arquivo": "aomx02p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 186
+        },
+        {
+          "arquivo": "aomx02p5.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs",
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "getUnit": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 227
+        },
+        {
+          "arquivo": "aomx02p8.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 266
+        },
+        {
+          "arquivo": "aomx03p2.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 9,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 294
+        },
+        {
+          "arquivo": "aomx03p6.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 9,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 205
+        },
+        {
+          "arquivo": "aomx04p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs",
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "getUnit": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 154
+        },
+        {
+          "arquivo": "aomx04p3.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs",
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "getUnit": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 154
+        },
+        {
+          "arquivo": "aomx04p4.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs",
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "getUnit": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 157
+        },
+        {
+          "arquivo": "aomx05p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 8,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 231
+        },
+        {
+          "arquivo": "aomx05p3.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 22,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 460
+        },
+        {
+          "arquivo": "aomx05p4.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 14,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 243
+        },
+        {
+          "arquivo": "aomx06p2.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 225
+        },
+        {
+          "arquivo": "aomx06p4.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 8,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 296
+        },
+        {
+          "arquivo": "aomx06p5.xs",
+          "includes": [
+            "aomxaiutil.xs",
+            "AOMXaiMilitaryManager.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 8,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 293
+        },
+        {
+          "arquivo": "aomx07p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 153
+        },
+        {
+          "arquivo": "aomx07p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 71
+        },
+        {
+          "arquivo": "aomx07p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 93
+        },
+        {
+          "arquivo": "aomx07p6.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs",
+            "AoMXaiutil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 122
+        },
+        {
+          "arquivo": "aomx08p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 167
+        },
+        {
+          "arquivo": "aomx08p3.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 11,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 234
+        },
+        {
+          "arquivo": "aomx08p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 71
+        },
+        {
+          "arquivo": "aomx08p6.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 182
+        },
+        {
+          "arquivo": "aomx09p2.xs",
+          "includes": [
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 11,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 239
+        },
+        {
+          "arquivo": "aomx09p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 22
+        },
+        {
+          "arquivo": "aomx09p6.xs",
+          "includes": [
+            "AoMXaiUtil.xs",
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "findUnit": 1
+          },
+          "kb_queries": 3,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 168
+        },
+        {
+          "arquivo": "aomx10p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs",
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "getUnit": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 88
+        },
+        {
+          "arquivo": "aomx10p4.xs",
+          "includes": [
+            "AoMXaiUtil.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "findUnit": 1
+          },
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "units",
+            "void",
+            "void"
+          ],
+          "linhas": 277
+        },
+        {
+          "arquivo": "aomx11p10.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 79
+        },
+        {
+          "arquivo": "aomx11p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 212
+        },
+        {
+          "arquivo": "aomx11p3.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 200
+        },
+        {
+          "arquivo": "aomx11p4.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 200
+        },
+        {
+          "arquivo": "aomx11p6.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 157
+        },
+        {
+          "arquivo": "aomx11p7.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 120
+        },
+        {
+          "arquivo": "aomx11p8.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 173
+        },
+        {
+          "arquivo": "aomx11p9.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void"
+          ],
+          "linhas": 79
+        },
+        {
+          "arquivo": "aomx12p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void"
+          ],
+          "linhas": 221
+        },
+        {
+          "arquivo": "aomx12p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "findUnit": 1,
+            "createAttackPlan": 1
+          },
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "units",
+            "int",
+            "void",
+            "void"
+          ],
+          "linhas": 143
+        },
+        {
+          "arquivo": "aomxai.xs",
+          "includes": [
+            "AoMXaiEcon.xs",
+            "AoMXaiProg.xs",
+            "AoMXaiMil.xs",
+            "AoMXaiGP.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "econAge3Handler": 1,
+            "findUnit": 1,
+            "gpHandler": 1,
+            "initGodPowers": 1,
+            "initProgress": 1,
+            "progressAge4Handler": 1,
+            "econAge4Handler": 1,
+            "econAge2Handler": 1,
+            "getNumberUnits": 1,
+            "initEcon": 1,
+            "progressAge2Handler": 1,
+            "progressAge3Handler": 1
+          },
+          "kb_queries": 150,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "int",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void",
+            "int",
+            "bool",
+            "int",
+            "void",
+            "econ",
+            "float",
+            "void",
+            "void",
+            "void",
+            "void",
+            "gatherer",
+            "carts",
+            "upgrades",
+            "gatherer",
+            "carts",
+            "upgrades",
+            "total",
+            "gatherer",
+            "upgrades",
+            "outposts",
+            "gatherer",
+            "boats",
+            "Guild",
+            "upgrade",
+            "outposts",
+            "total",
+            "have",
+            "outposts",
+            "total",
+            "boats",
+            "dropsites",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "int",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "cvPrimaryMilitaryUnit",
+            "void",
+            "else",
+            "else",
+            "need",
+            "goal",
+            "goal",
+            "settlements",
+            "settlement",
+            "void",
+            "else",
+            "else",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "void",
+            "else",
+            "else",
+            "else",
+            "void",
+            "int",
+            "void",
+            "void",
+            "void",
+            "void",
+            "players",
+            "void",
+            "void",
+            "void",
+            "void",
+            "attack",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 8472
+        },
+        {
+          "arquivo": "aomxaicv.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 196
+        },
+        {
+          "arquivo": "aomxaicvfuncs.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "any",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 374
+        },
+        {
+          "arquivo": "aomxaiecon.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "econAge3Handler": 1,
+            "findUnit": 1,
+            "findNumberOfUnitsInBase": 1,
+            "econAge4Handler": 1,
+            "econAge2Handler": 1,
+            "getNumberUnits": 1,
+            "getUnit": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 40,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "int",
+            "int",
+            "units",
+            "int",
+            "units",
+            "vector",
+            "bool",
+            "int",
+            "int",
+            "int",
+            "exit",
+            "exit",
+            "void",
+            "void",
+            "Atlantean",
+            "Transports",
+            "Fishing",
+            "void",
+            "Fishing",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1843
+        },
+        {
+          "arquivo": "aomxaigp.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initGodPowers": 1
+          },
+          "kb_queries": 59,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "vector",
+            "bool",
+            "gold",
+            "world",
+            "meters",
+            "it",
+            "buildings",
+            "meters",
+            "meters",
+            "immediately",
+            "meters",
+            "buildings",
+            "meters",
+            "meters",
+            "meters",
+            "gather",
+            "meters",
+            "buildings",
+            "meters",
+            "immediately",
+            "meters",
+            "immediately",
+            "meters",
+            "immediately",
+            "meters",
+            "buildings",
+            "points",
+            "power",
+            "Osiris",
+            "power",
+            "farms",
+            "defenders",
+            "meters",
+            "villagers",
+            "points",
+            "position",
+            "building",
+            "Serpents",
+            "carnivora",
+            "units",
+            "plan",
+            "HP",
+            "MK",
+            "protection",
+            "panic",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1339
+        },
+        {
+          "arquivo": "aomxailoader.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "5",
+            "Aggressive",
+            "Aggressive",
+            "Economic",
+            "Defensive",
+            "Defensive"
+          ],
+          "linhas": 217
+        },
+        {
+          "arquivo": "aomxailoaderaggboom.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 65
+        },
+        {
+          "arquivo": "aomxailoaderbalanced.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 77
+        },
+        {
+          "arquivo": "aomxailoaderboom.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 65
+        },
+        {
+          "arquivo": "aomxailoaderdefboom.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 65
+        },
+        {
+          "arquivo": "aomxailoaderdefrush.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 64
+        },
+        {
+          "arquivo": "aomxailoaderecorush.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 64
+        },
+        {
+          "arquivo": "aomxailoaderrush.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 64
+        },
+        {
+          "arquivo": "aomxaimil.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "int",
+            "variable",
+            "int",
+            "int",
+            "int",
+            "int",
+            "int"
+          ],
+          "linhas": 456
+        },
+        {
+          "arquivo": "aomxaimilitarymanager.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "int",
+            "void",
+            "int",
+            "against",
+            "33"
+          ],
+          "linhas": 406
+        },
+        {
+          "arquivo": "aomxaiprog.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initProgress": 1,
+            "progressAge4Handler": 1,
+            "progressAge2Handler": 1,
+            "progressAge3Handler": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 270
+        },
+        {
+          "arquivo": "aomxaiutil.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 37,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "units",
+            "int",
+            "int",
+            "one",
+            "string",
+            "int",
+            "void",
+            "int"
+          ],
+          "linhas": 522
+        },
+        {
+          "arquivo": "scn lib.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "getUnit": 1
+          },
+          "kb_queries": 33,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "units",
+            "int",
+            "int",
+            "one",
+            "string",
+            "int",
+            "void",
+            "bool"
+          ],
+          "linhas": 518
+        },
+        {
+          "arquivo": "scn04p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "void"
+          ],
+          "linhas": 443
+        },
+        {
+          "arquivo": "scn04p5.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 209
+        },
+        {
+          "arquivo": "scn05p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "bool",
+            "int",
+            "void",
+            "void",
+            "fast",
+            "else",
+            "fast"
+          ],
+          "linhas": 993
+        },
+        {
+          "arquivo": "scn05p5.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 78
+        },
+        {
+          "arquivo": "scn06p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "int",
+            "void",
+            "previous",
+            "bool",
+            "right",
+            "bool",
+            "void",
+            "void",
+            "else",
+            "void",
+            "point",
+            "void"
+          ],
+          "linhas": 1000
+        },
+        {
+          "arquivo": "scn07p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 63,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "2002"
+          ],
+          "linhas": 1013
+        },
+        {
+          "arquivo": "scn07p7.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 619
+        },
+        {
+          "arquivo": "scn08p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 32,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 859
+        },
+        {
+          "arquivo": "scn09p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 15,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 520
+        },
+        {
+          "arquivo": "scn10p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 25,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 651
+        },
+        {
+          "arquivo": "scn11p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 18,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "int",
+            "int",
+            "bool",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 977
+        },
+        {
+          "arquivo": "scn12p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 40,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 714
+        },
+        {
+          "arquivo": "scn14p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 9,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 257
+        },
+        {
+          "arquivo": "scn15p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 130
+        },
+        {
+          "arquivo": "scn15p3.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 18,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 707
+        },
+        {
+          "arquivo": "scn17altp2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 20,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 826
+        },
+        {
+          "arquivo": "scn17p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 20,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 952
+        },
+        {
+          "arquivo": "scn18p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 10,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "int",
+            "int",
+            "int",
+            "int",
+            "void",
+            "else",
+            "fast",
+            "void"
+          ],
+          "linhas": 1060
+        },
+        {
+          "arquivo": "scn18p3.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "plan",
+            "else",
+            "int",
+            "int",
+            "else",
+            "void",
+            "void",
+            "else"
+          ],
+          "linhas": 725
+        },
+        {
+          "arquivo": "scn18p9.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "void"
+          ],
+          "linhas": 575
+        },
+        {
+          "arquivo": "scn19ap2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 32,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 678
+        },
+        {
+          "arquivo": "scn20p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1,
+            "initEcon": 1
+          },
+          "kb_queries": 20,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 948
+        },
+        {
+          "arquivo": "scn21p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 17,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "int",
+            "int",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "it",
+            "elephants",
+            "seconds",
+            "generator",
+            "void",
+            "void"
+          ],
+          "linhas": 1462
+        },
+        {
+          "arquivo": "scn22p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void"
+          ],
+          "linhas": 852
+        },
+        {
+          "arquivo": "scn22p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 13,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void"
+          ],
+          "linhas": 570
+        },
+        {
+          "arquivo": "scn23p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 13,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "int",
+            "int",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "void",
+            "Adjustments",
+            "else"
+          ],
+          "linhas": 973
+        },
+        {
+          "arquivo": "scn24p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "void",
+            "void"
+          ],
+          "linhas": 749
+        },
+        {
+          "arquivo": "scn25p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "wolves",
+            "int",
+            "int",
+            "else",
+            "void",
+            "void",
+            "else",
+            "else",
+            "void"
+          ],
+          "linhas": 795
+        },
+        {
+          "arquivo": "scn25p3.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "bool",
+            "else",
+            "void"
+          ],
+          "linhas": 277
+        },
+        {
+          "arquivo": "scn25p4.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "bool",
+            "void"
+          ],
+          "linhas": 257
+        },
+        {
+          "arquivo": "scn26p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 21,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1030
+        },
+        {
+          "arquivo": "scn27p6.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 5,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 205
+        },
+        {
+          "arquivo": "scn28p234.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 4,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "float",
+            "void",
+            "void"
+          ],
+          "linhas": 356
+        },
+        {
+          "arquivo": "scn29p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "adjustments",
+            "void",
+            "previous",
+            "bool",
+            "plan",
+            "else",
+            "void",
+            "void",
+            "void",
+            "based",
+            "else",
+            "fast",
+            "fast",
+            "based",
+            "else"
+          ],
+          "linhas": 477
+        },
+        {
+          "arquivo": "scn29p7.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "adjustments",
+            "void",
+            "previous",
+            "bool",
+            "void",
+            "void",
+            "else",
+            "else"
+          ],
+          "linhas": 369
+        },
+        {
+          "arquivo": "scn30p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 23,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 1138
+        },
+        {
+          "arquivo": "scn31p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 2,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 301
+        },
+        {
+          "arquivo": "scn31p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "else",
+            "else",
+            "else",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 610
+        },
+        {
+          "arquivo": "scn33p2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 11,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 800
+        },
+        {
+          "arquivo": "scn33p4.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 6,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 764
+        },
+        {
+          "arquivo": "scn33p6.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "researchTech": 1
+          },
+          "kb_queries": 6,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 692
+        },
+        {
+          "arquivo": "scn34p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "else",
+            "first",
+            "bool",
+            "else",
+            "void",
+            "void",
+            "void",
+            "fast",
+            "else",
+            "fast",
+            "fast",
+            "fast",
+            "fast",
+            "void"
+          ],
+          "linhas": 1132
+        },
+        {
+          "arquivo": "scn35p2.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "available",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 800
+        },
+        {
+          "arquivo": "scn35p3.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 532
+        },
+        {
+          "arquivo": "scn35p4.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {
+            "initEcon": 1
+          },
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "int",
+            "int",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 523
+        },
+        {
+          "arquivo": "scn35p5.xs",
+          "includes": [],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 7,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "void",
+            "void",
+            "previous",
+            "bool",
+            "bool",
+            "void",
+            "void",
+            "void",
+            "void"
+          ],
+          "linhas": 807
+        },
+        {
+          "arquivo": "scx02p2.xs",
+          "includes": [
+            "AoMXaiCV.xs",
+            "AoMXai.xs",
+            "AoMXaiCVFuncs.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 0,
+          "escrow_uses": 0,
+          "funcoes_definidas": [],
+          "linhas": 168
+        },
+        {
+          "arquivo": "spcebp2.xs",
+          "includes": [
+            "scn lib.xs"
+          ],
+          "modulos_reconhecidos": [],
+          "funcoes_ia_usadas": {},
+          "kb_queries": 2,
+          "escrow_uses": 0,
+          "funcoes_definidas": [
+            "void",
+            "vector",
+            "void",
+            "void"
+          ],
+          "linhas": 351
+        }
+      ]
+    },
+    "god_powers": [
+      {
+        "arquivo": "godpowers.bar",
+        "effect_ids": [],
+        "favor_costs": [],
+        "cooldowns": [],
+        "targeting": [],
+        "linhas": 230
+      },
+      {
+        "arquivo": "godpowers2.bar",
+        "effect_ids": [],
+        "favor_costs": [],
+        "cooldowns": [],
+        "targeting": [],
+        "linhas": 320
+      }
+    ],
+    "data": [
+      {
+        "arquivo": "alfheim.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Alfheim\"\n\n suncolor 255 220 90\n\n sunspecular 74.000000 65.000000 114.000001\n\n ambientcolor 57 40 86\n\n terrainambientcolor 192 255 255\n\n suninclination 53\n\n sunrotation 344\n"
+      },
+      {
+        "arquivo": "anatolia.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Anatolia\"\n\n suncolor 238 230 51\n\n\\\\ was 255 220 38\n sunspecular 255.000000 107.000000 20.000001\n \n \\\\was 120 70 20\n\n ambientcolor 140 39 90\n\n terrainambientcolor 192 255 255\n\n suninclination 53\n\n sunrotation 344\n"
+      },
+      {
+        "arquivo": "data.bar",
+        "extensao": ".bar",
+        "strings_legiveis": [
+          "l33tb",
+          "Db4n",
+          "|76\\",
+          "O-xE",
+          "c?oU",
+          ".49Q",
+          "l33t",
+          "jQ@W",
+          "w\\ic",
+          "9[`l",
+          "{Nn4V",
+          "OKd7WA",
+          "C!nK",
+          "M=ju",
+          "Wxl33t",
+          "\\fR=A",
+          "1?bT",
+          "\"RfB",
+          "Ry?]",
+          "YD?e",
+          "l33t",
+          "OuC4",
+          "&GuT",
+          "U;tQ",
+          "=Va[",
+          "Dt3-Ww",
+          "5%u]",
+          "}se:=",
+          "GHKa]]",
+          "nK2Z",
+          "tl33t",
+          "I(jB",
+          "oBS=",
+          "sS]~",
+          "S~k'bAj",
+          "%~b-I",
+          "@~p*",
+          "A<J6",
+          "<:K&",
+          "\\48\"",
+          "%/f3",
+          "iM>+U",
+          "yFD:",
+          "t-<!",
+          ",g2X",
+          "3a3H",
+          "P'^Y+E;",
+          "nkzk",
+          "ZOhn",
+          "INJ|"
+        ],
+        "tamanho_bytes": 1650791
+      },
+      {
+        "arquivo": "data2.bar",
+        "extensao": ".bar",
+        "strings_legiveis": [
+          "l33tb",
+          "Db4n",
+          "|76\\",
+          "O-xE",
+          "c?oU",
+          ".49Q",
+          "l33t",
+          "jQ@W",
+          "w\\ic",
+          "9[`l",
+          "{Nn4V",
+          "OKd7WA",
+          "C!nK",
+          "M=ju",
+          "Wxl33t",
+          "\\fR=A",
+          "1?bT",
+          "\"RfB",
+          "Ry?]",
+          "YD?e",
+          "l33t",
+          "OuC4",
+          "&GuT",
+          "U;tQ",
+          "=Va[",
+          "Dt3-Ww",
+          "5%u]",
+          "}se:=",
+          "GHKa]]",
+          "nK2Z",
+          "tl33t<%",
+          "ZJ)P",
+          "%^;!",
+          "*DS7",
+          "y.3zD",
+          "DLKm=Z",
+          "t\\'<",
+          "LyZ)",
+          "o!?:",
+          "yU'l",
+          "d\"]'",
+          "\\48\"",
+          "a29i0",
+          "R6iZh{",
+          "Ws<&",
+          "K3o{",
+          "^3K3",
+          "+TMX",
+          ":7;V",
+          "+YW&j>"
+        ],
+        "tamanho_bytes": 2481314
+      },
+      {
+        "arquivo": "dawn.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Dawn\"\n\n suncolor 255 204 0\n\n sunspecular 74.000000 65.000000 114.000001\n\n ambientcolor 88 117 133\n\n terrainambientcolor 195 232 184\n\n suninclination -70\n\n sunrotation -6\n"
+      },
+      {
+        "arquivo": "default.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Default\"\n\n suncolor 255.000000 255.000000 255.000000\n\n sunspecular 10.000000 40.000002 50.000001\n\n ambientcolor 115.00000 115.00000 115.00000\n\n terrainambientcolor 180.000009 180.00000 180.00000\n\n suninclination 38.00000\n\n sunrotation 243.00000\n\n"
+      },
+      {
+        "arquivo": "dusk.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Dusk\"\n\n suncolor 255 172 68\n\n sunspecular 74.000000 65.000000 114.000001\n\n ambientcolor 57 19 86\n\n terrainambientcolor 192 255 255\n\n suninclination 53\n\n sunrotation 344\n"
+      },
+      {
+        "arquivo": "eclipse.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Eclipse\"\n\n suncolor 183 183 255\n\n sunspecular 54.000000 45.000000 94.000001\n\n ambientcolor 136 134 230\n\n terrainambientcolor 35 167 208\n\n suninclination 69\n\n sunrotation 37\n"
+      },
+      {
+        "arquivo": "erebus.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Erebus\"\n\n suncolor 255 255 143\n\n sunspecular 54.000000 45.000000 94.000001\n\n ambientcolor 149 147 107\n\n terrainambientcolor 174 156 194\n\n suninclination 34\n\n sunrotation 224\n"
+      },
+      {
+        "arquivo": "fimbulwinter.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Fimbulwinter\"\n\n suncolor 230 230 255\n\n sunspecular 0 100 6\n\n ambientcolor 20 80 190\n\n terrainambientcolor 33 167 208\n\n suninclination 40\n\n sunrotation 275\n"
+      },
+      {
+        "arquivo": "ghost lake.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Ghost Lake\"\n\n suncolor 200 200 255\n\n sunspecular 74.000000 65.000000 114.000001\n\n ambientcolor 102 104 157\n\n terrainambientcolor 100 148 208\n\n suninclination 50\n\n sunrotation 59\n"
+      },
+      {
+        "arquivo": "learn to play.cpn",
+        "extensao": ".cpn",
+        "tipo": "outro",
+        "tamanho_bytes": 2261
+      },
+      {
+        "arquivo": "main campaign.cpn",
+        "extensao": ".cpn",
+        "tipo": "outro",
+        "tamanho_bytes": 40880
+      },
+      {
+        "arquivo": "night.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Night\"\n\n suncolor 51 159 255\n\n sunspecular 74.000000 65.000000 114.000001\n\n ambientcolor 0 104 157\n\n terrainambientcolor 75 148 208\n\n suninclination 69\n\n sunrotation 59\n"
+      },
+      {
+        "arquivo": "olympus.lgt",
+        "extensao": ".lgt",
+        "tipo": "light_terrain",
+        "conteudo_primeiras_linhas": "\\\\lighting set file \n\nLightingSet \"Olympus\"\n\n suncolor 255 214 62\n\n\\\\ was 255 220 38\n sunspecular 255.000000 107.000000 20.000001\n \n \\\\was 120 70 20\n\n ambientcolor 125 149 140\n\n terrainambientcolor 196 203 255\n\n suninclination 53\n\n sunrotation 180\n"
+      },
+      {
+        "arquivo": "protox.Voobly Balance Patch 6.0.6.0.1",
+        "extensao": ".1",
+        "tipo": "protox_binario",
+        "tamanho_bytes": 380247,
+        "unidades_possiveis": [
+          "l33t",
+          "@~F(",
+          "GtUh",
+          "'{ku",
+          "w7Sz",
+          ":<K=",
+          "fVXS",
+          "=C+{",
+          "a9*p",
+          "Zj%v",
+          "[$-j",
+          "O4_yW3X",
+          "ub?-",
+          "BQO'f",
+          "AgTz",
+          "])=ww",
+          "i4#k",
+          "Z'g}",
+          "4-a$",
+          "6wh,6ja5",
+          "'(3+P",
+          "kPv#",
+          "oLnO",
+          "e6Ce",
+          "8WjsTj",
+          "D(5:",
+          "ONGRf",
+          "2yWTJ",
+          "C{-=Y",
+          "Rg*[",
+          "G54H",
+          "5g1 ",
+          "o2JA",
+          "L*{x",
+          "X3+l",
+          "Tqks*",
+          "V>3U3",
+          "oER:",
+          "n]lY",
+          "}@{?zN=",
+          " NF^",
+          ",F> ",
+          "Y-t{x",
+          "]xS[F",
+          "9>De",
+          "cQ\"b5",
+          "RPOG",
+          "bO k!/9I*",
+          "-NeY",
+          "O~4JA"
+        ]
+      },
+      {
+        "arquivo": "prwordlist.xml",
+        "extensao": ".xml",
+        "tipo": "xml",
+        "tags": []
+      },
+      {
+        "arquivo": "techtreex.Voobly Balance Patch 6.0.6.0.1",
+        "extensao": ".1",
+        "tipo": "techtreex_binario",
+        "tamanho_bytes": 101027
+      },
+      {
+        "arquivo": "uimain.xmb",
+        "extensao": ".xmb",
+        "tipo": "xmb_binario",
+        "tamanho_bytes": 21292
+      },
+      {
+        "arquivo": "xpack campaign.cpx",
+        "extensao": ".cpx",
+        "tipo": "outro",
+        "tamanho_bytes": 8871
+      }
+    ],
+    "models": [
+      {
+        "arquivo": "models.bar",
+        "extensao": ".bar",
+        "tamanho_bytes": 279419350
+      },
+      {
+        "arquivo": "models2.bar",
+        "extensao": ".bar",
+        "tamanho_bytes": 142384355
+      },
+      {
+        "arquivo": "sfx a bolt.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1153
+      },
+      {
+        "arquivo": "sfx a implode lightning birth.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1219
+      },
+      {
+        "arquivo": "sfx a implode lightning death.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1272
+      },
+      {
+        "arquivo": "sfx a implode lightning.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1267
+      },
+      {
+        "arquivo": "sfx a osiris.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1153
+      },
+      {
+        "arquivo": "sfx a petosuchus.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 921
+      },
+      {
+        "arquivo": "sfx g lightning bolt large.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1270
+      },
+      {
+        "arquivo": "sfx g lightning bolt medium.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1269
+      },
+      {
+        "arquivo": "sfx g lightning bolt small.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1018
+      },
+      {
+        "arquivo": "special n kraken bolts.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 1217
+      },
+      {
+        "arquivo": "special x manowar bolts.lng",
+        "extensao": ".lng",
+        "tamanho_bytes": 2489
+      }
+    ],
+    "scenario": [
+      {
+        "arquivo": "scenarios.bar",
+        "extensao": ".bar",
+        "tamanho_bytes": 14848784,
+        "objetivos": [],
+        "victory_conditions": []
+      },
+      {
+        "arquivo": "scenarios2.bar",
+        "extensao": ".bar",
+        "tamanho_bytes": 6049724,
+        "objetivos": [],
+        "victory_conditions": []
+      }
+    ],
+    "history": {
+      "history": [
+        {
+          "arquivo": "archers.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1586,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "arrow ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 596,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "black map.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 848,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "buildings.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1102,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "cavalry.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1442,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "egyptian.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2504,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "favor.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1262,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "fog of war.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 570,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "food.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1160,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "god powers.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1872,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "gold.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 892,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "greek.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2096,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "hero death model.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1770,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "heroes.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2150,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "hippopotamus.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1696,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "history.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 4428,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "human soldiers.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 678,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "infantry.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1490,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "line of sight.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 632,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "myth units.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1376,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "norse.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1994,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "population.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1444,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "ramming ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 664,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "rammming ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 670,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 3314,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "siege ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 826,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "siege weapons.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 998,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "stances.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1316,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "table of contents.xmb",
+          "extensao": ".xmb",
+          "tamanho_bytes": 1248,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "techs",
+          "extensao": "",
+          "tamanho_bytes": 20480
+        },
+        {
+          "arquivo": "units",
+          "extensao": "",
+          "tamanho_bytes": 24576
+        },
+        {
+          "arquivo": "wood.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 840,
+          "eventos": [],
+          "filmes": []
+        }
+      ],
+      "history2": [
+        {
+          "arquivo": "archers.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1836,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "arrow ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 692,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "atlantean.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2158,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "black map.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 848,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "buildings.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1102,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "cavalry.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1682,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "egyptian.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2502,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "favor.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1466,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "fog of war.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 570,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "food.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1258,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "god powers.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1872,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "gold.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 892,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "greek.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2096,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "hero death model.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1768,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "heroes.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 2378,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "history.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 4746,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "human soldiers.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 678,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "infantry.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1924,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "line of sight.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 632,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "myth units.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1376,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "norse.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1994,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "population.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1432,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "ramming ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 664,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "rammming ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 670,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 4356,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "siege ships.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 966,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "siege weapons.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1280,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "stances.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 1302,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "table of contents.xmb",
+          "extensao": ".xmb",
+          "tamanho_bytes": 1287,
+          "eventos": [],
+          "filmes": []
+        },
+        {
+          "arquivo": "techs",
+          "extensao": "",
+          "tamanho_bytes": 24576
+        },
+        {
+          "arquivo": "units",
+          "extensao": "",
+          "tamanho_bytes": 24576
+        },
+        {
+          "arquivo": "wood.txt",
+          "extensao": ".txt",
+          "tamanho_bytes": 836,
+          "eventos": [],
+          "filmes": []
+        }
+      ]
+    }
+  },
+  "resumo": {
+    "triggers": {
+      "total_arquivos": 4,
+      "condicoes_mais_usadas": {
+        "trTimeMS": 8
+      },
+      "efeitos_mais_usados": {},
+      "quest_vars_unicas": []
+    },
+    "ia": {
+      "total_arquivos": 164,
+      "funcoes_ia_mais_usadas": {
+        "initEcon": 39,
+        "researchTech": 38,
+        "getUnit": 10,
+        "findUnit": 9,
+        "econAge3Handler": 6,
+        "initGodPowers": 6,
+        "initProgress": 6,
+        "progressAge4Handler": 6,
+        "econAge4Handler": 6,
+        "econAge2Handler": 6,
+        "progressAge2Handler": 6,
+        "progressAge3Handler": 6,
+        "getNumberUnits": 4,
+        "gpHandler": 3,
+        "findNumberOfUnitsInBase": 3,
+        "createAttackPlan": 1
+      },
+      "modulos_reconhecidos": {
+        "AOMDefaultAIEconomy.xs": 2,
+        "AOMDefaultAIProgress.xs": 2,
+        "AOMDefaultAIMilitary.xs": 2,
+        "AOMDefaultAIGodPowers.xs": 2
+      },
+      "kb_queries_total": 1865,
+      "escrow_uses_total": 0
+    },
+    "god_powers": {
+      "total_arquivos": 2,
+      "effect_ids": [],
+      "favor_costs": []
+    },
+    "data": {
+      "total_arquivos": 20,
+      "tipos": {
+        "light_terrain": 11,
+        "desconhecido": 2,
+        "outro": 3,
+        "protox_binario": 1,
+        "xml": 1,
+        "techtreex_binario": 1,
+        "xmb_binario": 1
+      }
+    },
+    "models": {
+      "total_arquivos": 13
+    },
+    "scenario": {
+      "total_arquivos": 2
+    },
+    "history": {
+      "total_arquivos": 64
+    }
+  }
+}

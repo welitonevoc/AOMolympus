@@ -1,0 +1,83 @@
+{
+  "schema_version": 1,
+  "id": "titan_atlantean",
+  "display_name": "Titan Atlantean",
+  "pantheon": "atlantean",
+  "kind": "titan",
+  "base": {
+    "unit": "titan_atlantean",
+    "path": "models/civilizations/atlantean/titan_atlantean/titan_atlantean_base.glb",
+    "copy_only": false,
+    "reason": "Titã atlanteano da Era 4, invocação épica; silhueta imponente com texturas Titan E Ra Map/Pads/Skirt."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "titan_humanoid",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "birth": "Birth",
+      "cast": "Attack"
+    },
+    "cast_point": 0.5,
+    "notes": "Titã de assédio contra unidades e edifícios; animações de pisoteio/ataque corporal a verificar."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 45000,
+    "max_materials": 8,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/titans/titan_atlantean/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/titans/titan_atlantean/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "titan_atlantean",
+        "texture": "models/civilizations/atlantean/titan_atlantean/textures/titan_e_ra_map.png",
+        "copy_to": "work/titans/titan_atlantean/src/base_titan_atlantean.png"
+      },
+      {
+        "role": "pads",
+        "unit": "titan_atlantean",
+        "texture": "models/civilizations/atlantean/titan_atlantean/textures/titan_e_ra_pads_map.png",
+        "copy_to": "work/titans/titan_atlantean/src/pads.png"
+      },
+      {
+        "role": "skirt",
+        "unit": "titan_atlantean",
+        "texture": "models/civilizations/atlantean/titan_atlantean/textures/titan_e_ra_skirt_map.png",
+        "copy_to": "work/titans/titan_atlantean/src/skirt.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/atlantean/titan_atlantean/textures/titan_atlantean_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  },
+  "stats_ref": {
+    "id": "olympus_titan_atlantean",
+    "display_name": "Titan Atlantean",
+    "pantheon": "atlantean",
+    "category": "mythic",
+    "age": 4,
+    "max_hp": 7000,
+    "speed": 3.75,
+    "los": 25,
+    "population": 20,
+    "train_time": 2,
+    "cost": {"food": 0, "wood": 0, "gold": 0, "favor": 0},
+    "armor": {"hack": 0.9, "pierce": 0.95, "crush": 0.9},
+    "attacks": [
+      {"action_name": "HandAttack", "range": 2, "rate": 1, "damage": 70, "damage_type": "crush", "bonuses": {"HumanSoldier": 2, "MythUnit": 2, "Titan Atlantean": 20, "Building": 5}},
+      {"action_name": "BuckAttack", "range": 0, "rate": 0, "damage": 0, "damage_type": "crush", "bonuses": {}}
+    ],
+    "unittypes": ["Unit", "UnitClass", "Military", "MythUnit", "WalkingWood"]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "titan_norse",
+  "display_name": "Titan Norse",
+  "pantheon": "norse",
+  "kind": "titan",
+  "base": {
+    "unit": "titan_norse",
+    "path": "models/civilizations/norse/titan/titan_base.glb",
+    "copy_only": false,
+    "reason": "Titã nórdico; base com textura Special N Giant e cabeça Special N Giant Head."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [
+    {
+      "name": "norse_titan_head",
+      "socket": "HEAD",
+      "source": {
+        "mesh": "special_n_giant_head",
+        "texture": "models/civilizations/norse/titan/textures/special_n_giant_head.png"
+      },
+      "attach_bone": "HEAD",
+      "scale_to": "titan_base",
+      "offset": [0, 0, 0],
+      "hide_base_mesh": true,
+      "notes": "Cabeça de gigante nórdico no titã."
+    }
+  ],
+  "animations": {
+    "skeleton_compat": "norse_titan",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.5,
+    "notes": "Titã nórdico sem entrada de stats no banco de dados (apenas modelo)."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 45000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/titans/titan_norse/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/titans/titan_norse/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "titan_norse",
+        "texture": "models/civilizations/norse/titan/textures/special_n_giant.png",
+        "copy_to": "work/titans/titan_norse/src/base_titan_norse.png"
+      },
+      {
+        "role": "head",
+        "unit": "titan_norse",
+        "texture": "models/civilizations/norse/titan/textures/special_n_giant_head.png",
+        "copy_to": "work/titans/titan_norse/src/head.png"
+      },
+      {
+        "role": "map",
+        "unit": "titan_norse",
+        "texture": "models/civilizations/norse/titan/textures/special_n_giant_map.png",
+        "copy_to": "work/titans/titan_norse/src/map.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/norse/titan/textures/titan_norse_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  }
+}

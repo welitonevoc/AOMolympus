@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "id": "heka_gigantes",
+  "display_name": "Heka Gigantes",
+  "pantheon": "atlantean",
+  "kind": "giant",
+  "base": {
+    "unit": "heka_gigantes",
+    "path": "models/civilizations/atlantean/heka_gigantes/heka_gigantes_base.glb",
+    "copy_only": false,
+    "reason": "Gigante mítico atlanteano da Era 4; base GLB existente com textura Mu X Atlantean Hundred Giant Map."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "titan_gaia_humanoid",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.4,
+    "notes": "Ataque corporal HandAttack + BuckAttack; verificar animações de salto/buck no GLB base."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 30000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/giants/heka_gigantes/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/giants/heka_gigantes/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "heka_gigantes",
+        "texture": "models/civilizations/atlantean/heka_gigantes/textures/mu_x_atlantean_hundred_giant_map.png",
+        "copy_to": "work/giants/heka_gigantes/src/base_heka.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/atlantean/heka_gigantes/textures/heka_gigantes_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  },
+  "stats_ref": {
+    "id": "olympus_heka_gigantes",
+    "display_name": "Heka Gigantes",
+    "pantheon": "atlantean",
+    "category": "mythic",
+    "age": 4,
+    "max_hp": 850,
+    "speed": 3.3,
+    "los": 18,
+    "population": 5,
+    "train_time": 24,
+    "cost": {"food": 0, "wood": 0, "gold": 300, "favor": 25},
+    "armor": {"hack": 0.45, "pierce": 0.45, "crush": 0.8},
+    "attacks": [
+      {"action_name": "HandAttack", "range": 0.1, "rate": 5, "damage": 30, "damage_type": "crush", "bonuses": {"Hero": 0.5}},
+      {"action_name": "BuckAttack", "range": 2, "rate": 1, "damage": 25, "damage_type": "crush", "bonuses": {"Hero": 0.5, "MythUnit": 3}}
+    ],
+    "unittypes": ["Unit", "UnitClass", "Military", "MythUnit"]
+  }
+}

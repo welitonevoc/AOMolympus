@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "titan_aztec",
+  "display_name": "Titan Aztec",
+  "pantheon": "aztec",
+  "kind": "titan",
+  "base": {
+    "unit": "titan_aztec",
+    "path": "models/civilizations/aztec/titan_aztec/titan_aztec_base.glb",
+    "copy_only": false,
+    "reason": "Titã azteca; modelo GLB existente, sem entrada de stats no banco de dados."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "aztec_titan",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.5,
+    "notes": "Titã azteca sem stats de referência no olympus_units_database.json."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 45000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/titans/titan_aztec/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/titans/titan_aztec/",
+    "sources": [],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/aztec/titan_aztec/textures/titan_aztec_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  }
+}

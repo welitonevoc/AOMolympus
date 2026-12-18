@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "apep_colossal",
+  "display_name": "Apep Colossal",
+  "pantheon": "egyptian",
+  "kind": "colossal",
+  "base": {
+    "unit": "apep_colossal",
+    "path": "models/civilizations/egyptian/apep_colossal/apep_colossal_base.glb",
+    "copy_only": false,
+    "reason": "Ser colossal egípcio (Apep); modelo GLB existente, sem entrada de stats no banco de dados."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "egyptian_colossal",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.5,
+    "notes": "Colossal egípcio sem stats de referência no olympus_units_database.json."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 45000,
+    "max_materials": 6,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/colossals/apep_colossal/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/colossals/apep_colossal/",
+    "sources": [],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/egyptian/apep_colossal/textures/apep_colossal_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  }
+}

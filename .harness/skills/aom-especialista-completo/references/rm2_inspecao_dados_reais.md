@@ -1,0 +1,340 @@
+# Relatório de Inspeção RMS — Dados Reais do AoM
+
+Arquivos processados: 27
+Arquivos com erro: 0
+
+## Funções RMS usadas (ordenadas por frequência)
+
+- `rmAddObjectDefConstraint`: 1724x
+- `rmAddObjectDefItem`: 1063x
+- `rmCreateObjectDef`: 700x
+- `rmSetObjectDefMinDistance`: 661x
+- `rmSetObjectDefMaxDistance`: 658x
+- `rmAddAreaConstraint`: 533x
+- `rmCreateTypeDistanceConstraint`: 492x
+- `rmRandFloat`: 461x
+- `rmRandInt`: 418x
+- `rmAreaTilesToFraction`: 393x
+- `rmPlaceObjectDefPerPlayer`: 330x
+- `rmCreateClassDistanceConstraint`: 296x
+- `rmPlaceObjectDefAtLoc`: 294x
+- `rmSetAreaSize`: 276x
+- `rmClassID`: 256x
+- `rmCreateArea`: 253x
+- `rmXFractionToMeters`: 252x
+- `rmSetAreaCoherence`: 247x
+- `rmSetAreaMinBlobs`: 229x
+- `rmSetAreaMaxBlobs`: 229x
+- `rmBuildArea`: 226x
+- `rmDefineClass`: 213x
+- `rmSetAreaMinBlobDistance`: 204x
+- `rmSetAreaMaxBlobDistance`: 204x
+- `rmSetAreaTerrainType`: 198x
+- `rmAddAreaToClass`: 185x
+- `rmSetStatusText`: 183x
+- `rmSetAreaWarnFailure`: 179x
+- `rmSetAreaForestType`: 150x
+- `rmEchoInfo`: 140x
+- `rmSetAreaBaseHeight`: 136x
+- `rmAreaID`: 125x
+- `rmAddAreaTerrainLayer`: 111x
+- `rmCreateTerrainDistanceConstraint`: 101x
+- `rmPlaceObjectDefInArea`: 101x
+- `rmSetAreaLocation`: 97x
+- `rmSetAreaSmoothDistance`: 97x
+- `rmXTilesToFraction`: 88x
+- `rmZTilesToFraction`: 88x
+- `rmAddObjectDefToClass`: 78x
+- `rmSetAreaHeightBlend`: 78x
+- `rmSetTriggerEffectParam`: 78x
+- `rmAddTriggerEffect`: 62x
+- `rmSetTriggerEffectParamInt`: 58x
+- `rmCreateBoxConstraint`: 52x
+- `rmAddFairLoc`: 49x
+- `rmSetAreaLocPlayer`: 45x
+- `rmAddPlayerResource`: 44x
+- `rmTerrainInitialize`: 43x
+- `rmAddFairLocConstraint`: 36x
+- `rmTriggerID`: 36x
+- `rmPlayerLocXFraction`: 35x
+- `rmPlayerLocZFraction`: 35x
+- `rmBuildAllAreas`: 34x
+- `rmPlacePlayersCircular`: 30x
+- `rmDegreesToRadians`: 30x
+- `rmSetSeaLevel`: 28x
+- `rmSetAreaWaterType`: 28x
+- `rmAddConnectionTerrainReplacement`: 28x
+- `rmSetPlayerArea`: 28x
+- `rmFairLocXFraction`: 28x
+- `rmFairLocZFraction`: 28x
+- `rmSetMapSize`: 27x
+- `rmSetAreaCliffHeight`: 27x
+- `rmSetSeaType`: 27x
+- `rmSetAreaCliffType`: 25x
+- `rmGetPlayerCulture`: 25x
+- `rmSetAreaCliffPainting`: 24x
+- `rmPlaceFairLocs`: 24x
+- `rmGetNumberFairLocs`: 24x
+- `rmSetTeamSpacingModifier`: 24x
+- `rmSetAreaCliffEdge`: 23x
+- `rmCreateTrigger`: 23x
+- `rmSetTriggerConditionParamInt`: 23x
+- `rmSetTriggerActive`: 22x
+- `rmSwitchToTrigger`: 20x
+- `rmAddTriggerCondition`: 18x
+- `rmSetConnectionType`: 17x
+- `rmCreateTerrainMaxDistanceConstraint`: 16x
+- `rmBuildConnection`: 15x
+- `rmAddConnectionArea`: 14x
+- `rmGetPlayerName`: 14x
+- `rmCreateConnection`: 13x
+- `rmSetConnectionWidth`: 13x
+- `rmSetConnectionBaseHeight`: 12x
+- `rmGetPlayerTeam`: 12x
+- `rmPlacePlayersSquare`: 11x
+- `rmSetConnectionHeightBlend`: 11x
+- `rmSetConnectionSmoothDistance`: 11x
+- `rmSetConnectionWarnFailure`: 10x
+- `rmSetTriggerConditionParam`: 10x
+- `rmSetLightingSet`: 9x
+- `rmAddConnectionStartConstraint`: 9x
+- `rmAddConnectionEndConstraint`: 9x
+- `rmPlacePlayersLine`: 8x
+- `rmAddAreaInfluenceSegment`: 8x
+- `rmSetConnectionTerrainCost`: 8x
+- `rmSetConnectionPositionVariance`: 8x
+- `rmCreateEdgeDistanceConstraint`: 7x
+- `rmPlaceObjectDefInRandomAreaOfClass`: 7x
+- `rmPlaceObjectDefAtAreaLoc`: 7x
+- `rmSetTriggerPriority`: 7x
+- `rmSetTriggerLoop`: 7x
+- `rmAddConnectionToClass`: 6x
+- `rmGetNumberPlayersOnTeam`: 5x
+- `rmSetTriggerEffectParamFloat`: 5x
+- `rmSetPlacementTeam`: 4x
+- `rmSetAreaLocTeam`: 4x
+- `rmResetFairLocs`: 4x
+- `rmSetGaiaCiv`: 3x
+- `rmAddAreaInfluencePoint`: 3x
+- `rmGetNumberUnitsPlaced`: 2x
+- `rmCreateAreaDistanceConstraint`: 2x
+- `rmSetPlacementSection`: 2x
+- `rmAddAreaCliffEdgeAvoidClass`: 1x
+- `rmCreateCliffRampConstraint`: 1x
+- `rmCreateCliffEdgeMaxDistanceConstraint`: 1x
+- `rmSetAreaTerrainLayerVariance`: 1x
+- `rmSetTeamArea`: 1x
+- `rmGetPlayerCiv`: 1x
+- `rmAreaFractionToTiles`: 1x
+- `rmSetVCFile`: 1x
+
+## Classes definidas (32)
+
+- `big continent`
+- `bonus huntable`
+- `bonus island`
+- `center`
+- `classHill`
+- `classPatch`
+- `cliff`
+- `connection`
+- `corner`
+- `elevation`
+- `forest`
+- `ice`
+- `island`
+- `islandClass`
+- `islandsX`
+- `islandsY`
+- `islandsZ`
+- `lake`
+- `ocean`
+- `patch`
+- `patchClass`
+- `pathableClass`
+- `player`
+- `player core`
+- `pond`
+- `rock pile`
+- `shallows`
+- `starting forest`
+- `starting settlement`
+- `starting towers`
+- `team`
+- `teamClass`
+
+## Tipos de terreno usados
+
+- `GrassA`
+- `GrassDirt25`
+- `HadesCliff`
+- `SandA`
+- `SandB`
+- `SandC`
+- `SavannahA`
+- `SavannahB`
+- `SnowA`
+- `SnowB`
+- `SnowSand25`
+- `TundraRockA`
+- `grassA`
+- `water`
+
+## Object Defs definidos (144)
+
+- `Priest`
+- `Skraeling natives`
+- `Starting gold`
+- `Starting settlement`
+- `Starting tower`
+- `Starting tower2`
+- `Ulfsark`
+- `Vault`
+- `Villager Atlantean`
+- `Villager Egyptian`
+- `Villager Greek`
+- `Villager norse`
+- `big bush patch`
+- `blowing sand`
+- `blowing snow`
+- `bonus gold`
+- `bonus huntable`
+- `bonus huntable 2`
+- `bonus huntable2`
+- `bonus huntable3`
+- `bonus huntable3b`
+- `bonus relic`
+- `bonus settlement`
+- `bonus walrus`
+- `bubble`
+- `bugs`
+- `bush`
+- `bush group`
+- `bushs by river`
+- `close Boar`
+- `close Chickens`
+- `close Cows`
+- `close Goats`
+- `close Hippo`
+- `close Pigs`
+- `close berries`
+- `close birdies`
+- `close boar`
+- `close cows`
+- `close elk`
+- `close gazelles`
+- `close goats`
+- `close gold`
+- `close huntable`
+- `close pigs`
+- `close water buffalo`
+- `close zebra`
+- `columns`
+- `dead animal`
+- `fair gold and migdols`
+- `far 2 predator`
+- `far Cow`
+- `far Crane`
+- `far Crocs`
+- `far Goats`
+- `far berries`
+- `far birds`
+- `far cows`
+- `far goats`
+- `far gold`
+- `far gold 2`
+- `far hawks`
+- `far monkeys`
+- `far pigs`
+- `far predator`
+- `far predator 2`
+- `far settlement`
+- `far settlement2`
+- `fire`
+- `fish`
+- `fish2`
+- `gold on bonus islands`
+- `grass`
+- `grasses`
+- `grouped papyrus`
+- `lily pads`
+- `lily2 pad groups`
+- `log`
+- `lone papyrus`
+- `lonely baboon`
+- `lonely deer`
+- `lonely deer2`
+- `med settlement`
+- `medium Cow`
+- `medium Goats`
+- `medium boar`
+- `medium deer`
+- `medium gazelle`
+- `medium gazelles`
+- `medium goats`
+- `medium gold`
+- `medium pigs`
+- `medium walrus`
+- `medium zebra`
+- `migdol and gold`
+- `mo' pads`
+- `monkey`
+- `near fish`
+- `orca`
+- `owned fish`
+- `pads`
+- `papyrus`
+- `player fortress`
+- `player hill fort`
+- `player migdol`
+- `player palace`
+- `random far settlement`
+- `random tree`
+- `random tree 2`
+- `random tree two`
+- `reeds`
+- `relic`
+- `rock`
+- `rock 2`
+- `rock 3`
+- `rock and grass`
+- `rock group`
+- `rock small`
+- `rock sprite`
+- `rock2`
+- `runestone`
+- `seaweed`
+- `seaweed 2`
+- `second bonus huntable`
+- `shark`
+- `skeleton`
+- `small bush patch`
+- `stalagmite`
+- `stalagmite2`
+- `stalagmite3`
+- `starting settlement`
+- `statue`
+- `straggler tree`
+- `straggler tree2`
+- `super gold`
+- `swarms`
+- `swarms2`
+- `transport Atlantean`
+- `transport Egyptian`
+- `transport Norse`
+- `transport greek`
+- `unguarded gold`
+- `water decoration`
+- `water decorations`
+
+## Place calls totais
+
+- `rmPlaceObjectDefAtLoc`: 294x
+- `rmPlaceObjectDefAlongLine`: 0x
+- `rmPlaceObjectDefInArea`: 101x
+
+## Conversões tile/metro usadas
+
+- `XF`: 252x
+- `XT`: 88x
+- `ZT`: 88x

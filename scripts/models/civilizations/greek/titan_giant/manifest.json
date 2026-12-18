@@ -1,0 +1,25 @@
+{
+  "unit": "titan_giant",
+  "civ": "greek",
+  "god": "zeus",
+  "category": "unidades",
+  "base": "titan_giant_base.glb",
+  "source_model": "colossus_zeus",
+  "source_type": "kitbash",
+  "animations": {
+    "ground_slam": "animations/ground_slam.glb"
+  },
+  "textures": [],
+  "provenance": {
+    "base": "colossus_zeus",
+    "animation_source": "mountain giant_anim.txt (WhirlwindAttack / Groundsmash)",
+    "animation_info": {
+      "name": "ground_slam",
+      "source": "/sdcard/Extraido/anim/mountain giant_anim.txt",
+      "visual": null,
+      "tags": {},
+      "length": null
+    },
+    "note": "Animacao de golpe no chão extraida do _anim.txt do AoM. Substitua ground_slam.glb pela animação real quando disponível."
+  }
+}

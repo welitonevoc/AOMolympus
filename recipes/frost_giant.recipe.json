@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "id": "frost_giant",
+  "display_name": "Frost Giant",
+  "pantheon": "norse",
+  "kind": "giant",
+  "base": {
+    "unit": "frost_giant",
+    "path": "models/civilizations/norse/frost_giant/frost_giant_base.glb",
+    "copy_only": false,
+    "reason": "Gigante de gelo nórdico da Era 3; cabeça em accessories/special_n_frost_giant_head.glb."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [
+    {
+      "name": "frost_giant_head",
+      "socket": "HEAD",
+      "source": {
+        "mesh": "special_n_frost_giant_head",
+        "texture": "models/civilizations/norse/frost_giant/accessories/special_n_frost_giant_head_Special N Frost Giant Head.png"
+      },
+      "attach_bone": "HEAD",
+      "scale_to": "frost_giant_base",
+      "offset": [0, 0, 0],
+      "hide_base_mesh": true,
+      "notes": "Cabeça de gelo como acessório separado."
+    }
+  ],
+  "animations": {
+    "skeleton_compat": "norse_giant",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.4,
+    "notes": "Gigante de gelo, ataque corpo a corpo."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 30000,
+    "max_materials": 5,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/giants/frost_giant/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/giants/frost_giant/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "frost_giant",
+        "texture": "models/civilizations/norse/frost_giant/textures/special_n_giant.png",
+        "copy_to": "work/giants/frost_giant/src/base_frost_giant.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/norse/frost_giant/textures/frost_giant_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  }
+}

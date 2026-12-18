@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "id": "giant_aztec",
+  "display_name": "Giant Aztec",
+  "pantheon": "aztec",
+  "kind": "giant",
+  "base": {
+    "unit": "giant_aztec",
+    "path": "models/civilizations/aztec/giant_aztec/giant_aztec_base.glb",
+    "copy_only": false,
+    "reason": "Gigante azteca; modelo GLB existente, sem entrada de stats no banco de dados."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "aztec_giant",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.4,
+    "notes": "Gigante azteca sem stats de referência no olympus_units_database.json."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 30000,
+    "max_materials": 5,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/giants/giant_aztec/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/giants/giant_aztec/",
+    "sources": [],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/aztec/giant_aztec/textures/giant_aztec_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  }
+}

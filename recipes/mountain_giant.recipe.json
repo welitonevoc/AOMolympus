@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "id": "mountain_giant",
+  "display_name": "Mountain Giant",
+  "pantheon": "norse",
+  "kind": "giant",
+  "base": {
+    "unit": "mountain_giant",
+    "path": "models/civilizations/norse/mountain_giant/mountain_giant_base.glb",
+    "copy_only": false,
+    "reason": "Gigante da montanha nórdico da Era 3; tanque com 1200 HP, textura Special N Giant."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "norse_giant",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "cast": "Attack"
+    },
+    "cast_point": 0.4,
+    "notes": "Gigante corpo a corpo de alta resistência."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 30000,
+    "max_materials": 5,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/giants/mountain_giant/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/giants/mountain_giant/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "mountain_giant",
+        "texture": "models/civilizations/norse/mountain_giant/textures/special_n_giant.png",
+        "copy_to": "work/giants/mountain_giant/src/base_mountain_giant.png"
+      },
+      {
+        "role": "head",
+        "unit": "mountain_giant",
+        "texture": "models/civilizations/norse/mountain_giant/textures/special_n_giant_head.png",
+        "copy_to": "work/giants/mountain_giant/src/head.png"
+      },
+      {
+        "role": "map",
+        "unit": "mountain_giant",
+        "texture": "models/civilizations/norse/mountain_giant/textures/special_n_giant_map.png",
+        "copy_to": "work/giants/mountain_giant/src/map.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/norse/mountain_giant/textures/mountain_giant_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  },
+  "stats_ref": {
+    "id": "olympus_mountain_giant",
+    "display_name": "Mountain Giant",
+    "pantheon": "norse",
+    "category": "mythic",
+    "age": 3,
+    "max_hp": 1200,
+    "speed": 3.2,
+    "los": 16,
+    "population": 5,
+    "train_time": 17,
+    "cost": {"food": 300, "wood": 0, "gold": 0, "favor": 27},
+    "armor": {"hack": 0.6, "pierce": 0.6, "crush": 0.8},
+    "attacks": [
+      {"action_name": "HandAttack", "range": 0.1, "rate": 5, "damage": 25, "damage_type": "crush", "bonuses": {}}
+    ],
+    "unittypes": ["MythUnitSiege", "Military", "Unit", "UnitClass", "MythUnit"]
+  }
+}

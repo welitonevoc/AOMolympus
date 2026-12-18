@@ -1,0 +1,77 @@
+{
+  "schema_version": 1,
+  "id": "titan_gaia",
+  "display_name": "Titan Gaia",
+  "pantheon": "atlantean",
+  "kind": "titan",
+  "base": {
+    "unit": "titan_gaia",
+    "path": "models/civilizations/shared/titan_gaia/titan_gaia_base.glb",
+    "copy_only": false,
+    "reason": "Titã Gaia compartilhado (Era 4); base usada como referência de escala e esqueleto para outros avatares gigantes (ex.: Zeus Avatar)."
+  },
+  "scale": 1.0,
+  "texture_patches": [],
+  "emissive": [],
+  "accessories": [],
+  "animations": {
+    "skeleton_compat": "titan_humanoid",
+    "roles": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "attack": "Attack",
+      "death": "Death",
+      "bored": "Bored",
+      "birth": "Birth",
+      "cast": "Attack"
+    },
+    "cast_point": 0.4,
+    "notes": "Usa morph targets (Idle, Death, Walk, Bored, Attack, Birth). Referência para transplante de cabeça e regiões UV."
+  },
+  "powers": [],
+  "budget": {
+    "max_tris": 45000,
+    "max_materials": 8,
+    "max_glb_mb": 2
+  },
+  "provenance": "work/titans/titan_gaia/provenance.json",
+  "part_swaps": [],
+  "texture_workflow": {
+    "work_dir": "work/titans/titan_gaia/",
+    "sources": [
+      {
+        "role": "base_body",
+        "unit": "titan_gaia",
+        "texture": "models/civilizations/shared/titan_gaia/textures/titan_x_gaia.png",
+        "copy_to": "work/titans/titan_gaia/src/base_gaia.png"
+      },
+      {
+        "role": "sfx_carnivora",
+        "unit": "titan_gaia",
+        "texture": "models/civilizations/shared/titan_gaia/textures/titan_x_gaia.png",
+        "copy_to": "work/titans/titan_gaia/src/sfx_carnivora.png"
+      }
+    ],
+    "steps": ["copy_sources", "build_uv_masks", "compose_regions", "harmonize_skin", "blend_seams", "export"],
+    "output": "models/civilizations/shared/titan_gaia/textures/titan_gaia_albedo_v1.png",
+    "rules": ["nunca editar originais", "mesma UV da base", "nao inverter V", "registrar proveniencia no manifest"]
+  },
+  "stats_ref": {
+    "id": "olympus_titan_gaia",
+    "display_name": "Titan Gaia",
+    "pantheon": "atlantean",
+    "category": "mythic",
+    "age": 4,
+    "max_hp": 50000,
+    "speed": 5,
+    "los": 25,
+    "population": 20,
+    "train_time": 2,
+    "cost": {"food": 0, "wood": 0, "gold": 0, "favor": 0},
+    "armor": {"hack": 0.9, "pierce": 0.95, "crush": 0.9},
+    "attacks": [
+      {"action_name": "HandAttack", "range": 1, "rate": 1, "damage": 150, "damage_type": "crush", "bonuses": {"Building": 5, "MythUnit": 2, "HumanSoldier": 2, "Titan Kronos": 100}}
+    ],
+    "unittypes": ["Unit", "UnitClass", "Military", "MythUnit", "MythUnitSiege", "AbstractTitan"]
+  }
+}
