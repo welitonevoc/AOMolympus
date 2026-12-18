@@ -1206,15 +1206,23 @@ func _step_navigation(delta: float) -> void:
 	var speed_mult: float = float(PantheonCatalog.get_formation(formation_id).get("speed_mult", 1.0))
 	speed_mult *= BiomeMapGenerator.get_terrain_speed_modifier(global_position.x, global_position.z)
 
+	var avoid_steer: Vector3 = _compute_obstacle_avoidance(dir, next_point)
 	var sep: Vector3 = _compute_unit_separation()
-	var move_dir: Vector3 = (dir + sep * 0.38).normalized()
+	var move_dir: Vector3 = (dir + avoid_steer * 0.85 + sep * 0.38).normalized()
 	var prev_pos := global_position
-	var step_vec: Vector3 = move_dir * base_speed * speed_mult * delta
-	global_position.x += step_vec.x
-	global_position.z += step_vec.z
-	velocity = move_dir * base_speed * speed_mult
+	var step_speed: float = base_speed * speed_mult * delta
 
-	# Projeção limpa fora de obstruções sólidas 2D XZ (edifícios sólidos + recursos) — deslize suave sem quicar!
+	if not is_naval_unit():
+		velocity = move_dir * step_speed / delta
+		move_and_slide()
+	else:
+		velocity = move_dir * step_speed / delta
+		move_and_slide()
+
+	var actual_disp: Vector3 = global_position - prev_pos
+	actual_disp.y = 0.0
+
+	# Resolve sobreposições restantes (edge cases onde move_and_slide não separa totalmente)
 	if not is_naval_unit():
 		_resolve_aom_obstructions()
 
