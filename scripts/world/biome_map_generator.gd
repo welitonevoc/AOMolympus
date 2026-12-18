@@ -221,7 +221,7 @@ static func build_biome_environment(
 	terrain_root.add_child(multi_inst)
 
 	# 6. Plano procedural balanceado de recursos escalado ao tamanho da arena e preset
-	var resource_plan: Array[Dictionary] = _generate_resource_plan(player_base, enemy_base, arena_size, rng, preset)
+	var resource_plan: Array[Dictionary] = _generate_resource_plan(player_base, enemy_base, arena_size, rng, preset, settlements)
 	return {
 		"biome": biome,
 		"preset": preset,
@@ -703,16 +703,20 @@ static func _build_neutral_settlements(
 		spos.z = clampf(spos.z, -max_coord, max_coord)
 		spos.y = get_height(spos.x, spos.z)
 		# Se caiu na agua (rio/lago/oasis), desloca em espiral ate achar terra firme
-		if spos.y < -0.15:
+		if spos.y < -0.10 or MapEcology.is_water(spos.x, spos.z):
+			var placed_ok: bool = false
 			for step_i in range(1, 13):
 				var ang: float = float(step_i) * 0.95
 				var rad: float = 5.0 * float(step_i)
 				var cx: float = clampf(spos.x + cos(ang) * rad, -max_coord, max_coord)
 				var cz: float = clampf(spos.z + sin(ang) * rad, -max_coord, max_coord)
 				var ch: float = get_height(cx, cz)
-				if ch >= -0.10:
+				if ch >= -0.10 and not MapEcology.is_water(cx, cz):
 					spos = Vector3(cx, ch, cz)
+					placed_ok = true
 					break
+			if not placed_ok:
+				continue  # pula se nao achou firme fora da agua
 		result_positions.append(spos)
 
 		var holder := Node3D.new()
@@ -721,6 +725,14 @@ static func _build_neutral_settlements(
 		holder.add_to_group("neutral_settlements")
 		root.add_child(holder)
 
+		# Modelo GLB real do assentamento (texturas oficiais: building_settlement.png etc.)
+		if ps != null:
+			var inst := ps.instantiate() as Node3D
+			if inst != null:
+				inst.position = Vector3(0.0, 0.0, 0.0)
+				holder.add_child(inst)
+
+		# Anel visual de indicacao (padrao AoM: base de assento ao redor do TC)
 		var mat := StandardMaterial3D.new()
 		mat.albedo_color = rock_color.lightened(0.18)
 		mat.roughness = 0.85
@@ -732,11 +744,6 @@ static func _build_neutral_settlements(
 		mi.material_override = mat
 		mi.position = Vector3(0.0, 0.12, 0.0)
 		holder.add_child(mi)
-
-		if ps != null:
-			var inst := ps.instantiate() as Node3D
-			if inst != null:
-				holder.add_child(inst)
 
 	return result_positions
 
@@ -959,13 +966,32 @@ static func _generate_resource_plan(
 	enemy_base: Vector3,
 	arena_size: float,
 	rng: RandomNumberGenerator,
-	preset: Dictionary = {}
+	preset: Dictionary = {},
+	settlements: Array[Vector3] = []
 ) -> Array[Dictionary]:
 	var plan: Array[Dictionary] = []
 	var mult: float = float(PantheonCatalog.get_map_size(GameState.active_map_size).get("resource_mult", 1.0))
 	var gold_mult: float = float(preset.get("gold_multiplier", 1.0))
 	var food_mult: float = float(preset.get("food_multiplier", 1.0))
 	var wood_mult: float = float(preset.get("wood_multiplier", 1.0))
+
+	# Helper: evita colocar recursos dentro de assentamentos (TCs neutros e bases dos jogadores)
+	var too_near_settlement := func(p: Vector3) -> bool:
+		if p.distance_to(player_base) < 22.0:
+			return true
+		if p.distance_to(enemy_base) < 22.0:
+			return true
+		for s in settlements:
+			if p.distance_to(s) < 14.0:
+				return true
+		return false
+
+	# Helper: evita colocar recursos na agua (exceto peixes/baleias)
+	var in_water := func(p: Vector3, variant: String = "") -> bool:
+		if variant in ["fish", "whale"]:
+			return false
+		return MapEcology.is_water(p.x, p.z)
+
 
 	# ── ANEL 1: Recursos Imediatos de Abertura (14m - 24m da base) ──────────
 	# No AoM clássico: mina de ouro inicial segura (na retaguarda/flanco da base),
@@ -982,19 +1008,23 @@ static func _generate_resource_plan(
 	var gold_ang_p: float = base_angle_p + PI + rng.randf_range(-0.35, 0.35)
 	var gold_dist_p: float = rng.randf_range(15.0, 26.0)
 	var gold_p := player_base + Vector3(cos(gold_ang_p), 0.0, sin(gold_ang_p)) * gold_dist_p
-	plan.append({"kind": "gold", "pos": gold_p, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
+	if not too_near_settlement(gold_p) and not in_water(gold_p, "gold"):
+		plan.append({"kind": "gold", "pos": gold_p, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
 
 	# Mina de ouro inicial 2 (oponente)
 	var gold2_ang_p: float = base_angle_p + (PI * 0.5) * (1.0 if rng.randf() > 0.5 else -1.0) + rng.randf_range(-0.25, 0.25)
 	var gold2_dist_p: float = rng.randf_range(16.0, 22.0)
 	var gold2_p := player_base + Vector3(cos(gold2_ang_p), 0.0, sin(gold2_ang_p)) * gold2_dist_p
-	plan.append({"kind": "gold", "pos": gold2_p, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
+	if not too_near_settlement(gold2_p) and not in_water(gold2_p, "gold"):
+		plan.append({"kind": "gold", "pos": gold2_p, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
 
 	# Espelho exato para o oponente (garantia de fair-play competitivo do AoM)
 	var gold1_e := enemy_base - (gold_p - player_base)
 	var gold2_e := enemy_base - (gold2_p - player_base)
-	plan.append({"kind": "gold", "pos": gold1_e, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
-	plan.append({"kind": "gold", "pos": gold2_e, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
+	if not too_near_settlement(gold1_e) and not in_water(gold1_e, "gold"):
+		plan.append({"kind": "gold", "pos": gold1_e, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
+	if not too_near_settlement(gold2_e) and not in_water(gold2_e, "gold"):
+		plan.append({"kind": "gold", "pos": gold2_e, "amount": 3000.0 * mult * gold_mult, "tier": "starting"})
 
 	# Bosques iniciais com 4 clusters de 14 arvores ao redor das bases (flanco e retaguarda)
 	for cluster_idx in range(4):
@@ -1005,8 +1035,12 @@ static func _generate_resource_plan(
 
 		for t_i in range(14):
 			var j := Vector3(rng.randf_range(-4.5, 4.5), 0.0, rng.randf_range(-4.5, 4.5))
-			plan.append({"kind": "wood", "pos": w_center_p + j, "amount": 600.0 * mult * wood_mult})
-			plan.append({"kind": "wood", "pos": w_center_e - j, "amount": 600.0 * mult * wood_mult})
+			var wp := w_center_p + j
+			var we := w_center_e - j
+			if not too_near_settlement(wp) and not in_water(wp, "wood"):
+				plan.append({"kind": "wood", "pos": wp, "amount": 600.0 * mult * wood_mult})
+			if not too_near_settlement(we) and not in_water(we, "wood"):
+				plan.append({"kind": "wood", "pos": we, "amount": 600.0 * mult * wood_mult})
 
 	# Rebanho inicial (4 cabras/vacas) + Caca inicial (5 cervos) por base, padrao AoM
 	var herd_ang_p: float = base_angle_p + 0.45
@@ -1014,24 +1048,34 @@ static func _generate_resource_plan(
 	var herd_center_e := enemy_base - (herd_center_p - player_base)
 	for h_i in range(4):
 		var hj := Vector3(rng.randf_range(-2.2, 2.2), 0.0, rng.randf_range(-2.2, 2.2))
-		plan.append({"kind": "food", "variant": "goat", "pos": herd_center_p + hj, "amount": 150.0 * mult * food_mult})
-		plan.append({"kind": "food", "variant": "goat", "pos": herd_center_e - hj, "amount": 150.0 * mult * food_mult})
+		var hp := herd_center_p + hj
+		var he := herd_center_e - hj
+		if not too_near_settlement(hp) and not in_water(hp, "food"):
+			plan.append({"kind": "food", "variant": "goat", "pos": hp, "amount": 150.0 * mult * food_mult})
+		if not too_near_settlement(he) and not in_water(he, "food"):
+			plan.append({"kind": "food", "variant": "goat", "pos": he, "amount": 150.0 * mult * food_mult})
 
 	var hunt_ang_p: float = base_angle_p - 0.65
 	var hunt_center_p := player_base + Vector3(cos(hunt_ang_p), 0.0, sin(hunt_ang_p)) * 18.0
 	var hunt_center_e := enemy_base - (hunt_center_p - player_base)
 	for d_i in range(6):
 		var dj := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
-		plan.append({"kind": "food", "variant": "deer", "pos": hunt_center_p + dj, "amount": 300.0 * mult * food_mult})
-		plan.append({"kind": "food", "variant": "deer", "pos": hunt_center_e - dj, "amount": 300.0 * mult * food_mult})
+		var dp := hunt_center_p + dj
+		var de := hunt_center_e - dj
+		if not too_near_settlement(dp) and not in_water(dp, "food"):
+			plan.append({"kind": "food", "variant": "deer", "pos": dp, "amount": 300.0 * mult * food_mult})
+		if not too_near_settlement(de) and not in_water(de, "food"):
+			plan.append({"kind": "food", "variant": "deer", "pos": de, "amount": 300.0 * mult * food_mult})
 
 	# Arbustos de bagas iniciais (6 arbustos por base, padrão AoM)
 	for b_i in range(6):
 		var berry_ang_p: float = base_angle_p + PI * 0.80 + float(b_i) * 0.16
 		var b_pos_p := player_base + Vector3(cos(berry_ang_p), 0.0, sin(berry_ang_p)) * rng.randf_range(11.0, 14.0)
 		var b_pos_e := enemy_base - (b_pos_p - player_base)
-		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_p, "amount": 550.0 * mult * food_mult})
-		plan.append({"kind": "food", "variant": "berry", "pos": b_pos_e, "amount": 550.0 * mult * food_mult})
+		if not too_near_settlement(b_pos_p) and not in_water(b_pos_p, "food"):
+			plan.append({"kind": "food", "variant": "berry", "pos": b_pos_p, "amount": 550.0 * mult * food_mult})
+		if not too_near_settlement(b_pos_e) and not in_water(b_pos_e, "food"):
+			plan.append({"kind": "food", "variant": "berry", "pos": b_pos_e, "amount": 550.0 * mult * food_mult})
 
 	# ── ANEL 2: Recursos Médios de Expansão (36m - 55m nos flancos e assentamentos) ─────────
 	# Minas de ouro médias simétricas de expansão próximas aos caminhos dos assentamentos
@@ -1040,10 +1084,14 @@ static func _generate_resource_plan(
 	var flank1_e: Vector3 = enemy_base - (flank1_p - player_base)
 	var flank2_e: Vector3 = enemy_base - (flank2_p - player_base)
 
-	plan.append({"kind": "gold", "pos": flank1_p, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
-	plan.append({"kind": "gold", "pos": flank2_p, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
-	plan.append({"kind": "gold", "pos": flank1_e, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
-	plan.append({"kind": "gold", "pos": flank2_e, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	if not too_near_settlement(flank1_p) and not in_water(flank1_p, "gold"):
+		plan.append({"kind": "gold", "pos": flank1_p, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	if not too_near_settlement(flank2_p) and not in_water(flank2_p, "gold"):
+		plan.append({"kind": "gold", "pos": flank2_p, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	if not too_near_settlement(flank1_e) and not in_water(flank1_e, "gold"):
+		plan.append({"kind": "gold", "pos": flank1_e, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
+	if not too_near_settlement(flank2_e) and not in_water(flank2_e, "gold"):
+		plan.append({"kind": "gold", "pos": flank2_e, "amount": 3500.0 * mult * gold_mult, "tier": "expansion"})
 
 	# ── ANEL 3: Recursos Neutros Disputados no Centro e Zonas Abertas ────────
 	var topography: String = String(preset.get("topography_type", "plains"))
@@ -1081,7 +1129,9 @@ static func _generate_resource_plan(
 
 	for base_gold in center_golds:
 		var jitter := Vector3(rng.randf_range(-3.0, 3.0), 0.0, rng.randf_range(-3.0, 3.0))
-		plan.append({"kind": "gold", "pos": base_gold + jitter, "amount": 4000.0 * mult * gold_mult})
+		var bg := base_gold + jitter
+		if not too_near_settlement(bg) and not in_water(bg, "gold"):
+			plan.append({"kind": "gold", "pos": bg, "amount": 4000.0 * mult * gold_mult})
 
 	# Bosques em clusters densos (6-7 arvores por bosque) + agrupamentos de alimento
 	var spawn_extent: float = arena_size * 0.42
@@ -1096,7 +1146,9 @@ static func _generate_resource_plan(
 			continue
 		for _t in range(rng.randi_range(10, 14)):
 			var off := Vector3(rng.randf_range(-5.5, 5.5), 0.0, rng.randf_range(-5.5, 5.5))
-			plan.append({"kind": "wood", "variant": tree_style, "pos": c_pos + off, "amount": 540.0 * mult * wood_mult})
+			var wp := c_pos + off
+			if not too_near_settlement(wp) and not in_water(wp, "wood"):
+				plan.append({"kind": "wood", "variant": tree_style, "pos": wp, "amount": 540.0 * mult * wood_mult})
 
 	for _fa in range(10):
 		var fx: float = rng.randf_range(-spawn_extent, spawn_extent)
@@ -1106,7 +1158,9 @@ static func _generate_resource_plan(
 			continue
 		for _b in range(4):
 			var off := Vector3(rng.randf_range(-2.6, 2.6), 0.0, rng.randf_range(-2.6, 2.6))
-			plan.append({"kind": "food", "variant": "berry", "pos": f_pos + off, "amount": 520.0 * mult * food_mult})
+			var fp := f_pos + off
+			if not too_near_settlement(fp) and not in_water(fp, "food"):
+				plan.append({"kind": "food", "variant": "berry", "pos": fp, "amount": 520.0 * mult * food_mult})
 
 	# Fauna, rebanhos e peixes por mapa (OlympusMapEcology) + filtro: nada de arvore/ouro/comida em agua.
 	plan.append_array(MapEcology.build_fauna_plan(topography, player_base, enemy_base, arena_size, rng, food_mult * mult))
