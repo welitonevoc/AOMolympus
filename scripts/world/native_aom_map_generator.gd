@@ -341,7 +341,7 @@ void fragment() {
 			Vector3(-ext * 1.10, 0.0, ext * 0.15),
 			Vector3(ext * 1.10, 0.0, -ext * 0.15),
 		]
-		var dpos := dpos_arr[idx]
+		var dpos: Vector3 = dpos_arr[idx]
 		if not deer_positions.has(dpos):
 			deer_positions.append(dpos)
 			var a_start := float(attempted) * TAU / deer_count
@@ -1278,16 +1278,16 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "water_buffalo", 4, 3.0, 500.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "bear", rng.randi_range(1, 2), 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# crocodiles
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "bear", rng.randi_range(1, 2), 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# cranes near water
-			for _ in range(rng.randi_range(6, 8)):
+			for _iteration: int in range(rng.randi_range(6, 8)):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 150.0, "food", "food", "crowned_crane", 1, 3.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# fish in river (greek river)
-			for _ in range(4):
+			for _iteration: int in range(4):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "fish", 1, 0.0, 400.0, {"avoid_water": false})
 
 		"jotunheim":
@@ -1301,12 +1301,14 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "gold", "gold", "gold_mine", 1, 2.0, 3000.0, {"avoid_water": has_water})
 				_place_group(rng, ctx, resources, base_p, 25.0, 30.0, "food", "food", "cow", 2, 2.0, 300.0, {"avoid_water": has_water})
 				var berry_chance := rng.randf()
+				var num_chicken: int = 8
+				var num_berry: int = 6
 				if berry_chance < 0.25:
-					var num_chicken := 4; var num_berry := 3
-				elif berry_chance < 0.75:
-					var num_chicken := 8; var num_berry := 6
-				else:
-					var num_chicken := 12; var num_berry := 9
+					num_chicken = 4
+					num_berry = 3
+				elif berry_chance >= 0.75:
+					num_chicken = 12
+					num_berry = 9
 				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "chicken", num_chicken, 2.0, 50.0, {"avoid_water": has_water})
 				_place_group(rng, ctx, resources, base_p, 20.0, 25.0, "food", "food", "berry_bush", num_berry, 2.0, 200.0, {"avoid_water": has_water})
 				var hunt_chance := rng.randf()
@@ -1329,7 +1331,7 @@ static func _build_special_map(
 			_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "wolf", 3, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "bear", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# bonus huntable (2)
-			for _ in range(2):
+			for _iteration: int in range(2):
 				var bonus_chance := rng.randf()
 				if bonus_chance < 0.3:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "deer", 6, 2.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
@@ -1338,10 +1340,10 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "caribou", 4, 2.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "pine_snow", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# hawks
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "hawk", 1, 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"marsh":
@@ -1377,19 +1379,19 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 90.0, 180.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "pig", rng.randi_range(1, 2), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "crocodile", 1, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "crocodile", 2, 2.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# far crocs
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "crocodile", rng.randi_range(1, 2), 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# cranes
-			for _ in range(rng.randi_range(6, 8)):
+			for _iteration: int in range(rng.randi_range(6, 8)):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 150.0, "food", "food", "crowned_crane", 1, 3.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# bonus huntable (4 tiers)
-			for _ in range(4):
+			for _iteration: int in range(4):
 				var bonus_chance := rng.randf()
 				if bonus_chance < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "water_buffalo", 2, 2.0, 500.0, {"avoid_water": has_water, "far_tc": 70.0})
@@ -1398,10 +1400,10 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "hippo", rng.randi_range(3, 5), 3.0, 500.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# hawks
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "hawk", 1, 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees (pine)
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "pine", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"mediterranean":
@@ -1435,7 +1437,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 70.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "pig", 2, 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1453,10 +1455,10 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "aurochs", rng.randi_range(1, 3), 4.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# hawks
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "hawk", 1, 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"midgard":
@@ -1492,7 +1494,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "cow", rng.randi_range(1, 2), 2.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "wolf", 2, 2.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1508,10 +1510,10 @@ static func _build_special_map(
 			for base_p in [p1, p2]:
 				_place_group(rng, ctx, resources, base_p, 60.0, 150.0, "food", "food", "walrus", rng.randi_range(2, 5), 8.0, 300.0, {"avoid_water": false, "far_tc": 70.0})
 			# random trees
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "pine_snow", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# hawks
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "hawk", 1, 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"savannah":
@@ -1558,7 +1560,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", rng.randi_range(1, 2), 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1590,13 +1592,13 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "rhinoceros", 4, 4.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "savannah_tree", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# monkeys baboon
 			for base_p in [p1, p2]:
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "baboon", rng.randi_range(4, 12), 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# hawks vulture
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "vulture", 1, 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"vinlandsaga":
@@ -1614,7 +1616,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "pig", 2, 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "predator", "predator", "wolf", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1639,7 +1641,7 @@ static func _build_special_map(
 			for base_p in [p1, p2]:
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "fish", 3, 10.0, 400.0, {"avoid_water": false})
 			# random trees oak
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"alfheim":
@@ -1672,7 +1674,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "edge": true, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "cow", rng.randi_range(1, 2), 4.0, 300.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "wolf", rng.randi_range(2, 4), 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1687,10 +1689,10 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "aurochs", rng.randi_range(2, 3), 4.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees pine
-			for _ in range(20 * 2):
+			for _iteration: int in range(20 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "pine", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# hawks
-			for _ in range(2):
+			for _iteration: int in range(2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "hawk", 1, 0.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"anatolia":
@@ -1750,7 +1752,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 80.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "berry_bush", rng.randi_range(6, 10), 4.0, 550.0, {"avoid_water": has_water})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1785,11 +1787,11 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "rhinoceros", 2, 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees palm + oak
-			for _ in range(10 * 2):
+			for _iteration: int in range(10 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# monkeys baboon
-			for _ in range(8 * 2):
+			for _iteration: int in range(8 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "baboon", 1, 2.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"river_nile":
@@ -1859,7 +1861,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 70.0, 160.0, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "bear", 1, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -1933,11 +1935,11 @@ static func _build_special_map(
 				else:
 					_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "rhinoceros", 2, 2.0, 700.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# random trees palm + oak
-			for _ in range(10 * 2):
+			for _iteration: int in range(10 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "palm", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "tree", "wood", "oak", 1, 0.0, 350.0, {"avoid_water": has_water, "far_tc": 70.0})
 			# monkeys baboon
-			for _ in range(8 * 2):
+			for _iteration: int in range(8 * 2):
 				_place_group(rng, ctx, resources, Vector2.ZERO, 0.0, arena_size * 0.5, "food", "food", "baboon", 1, 2.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 
 		"archipelago":
@@ -1967,7 +1969,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "gold", "gold", "gold_mine", 1, 0.0, 3000.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", rng.randi_range(6, 10), 4.0, 550.0, {"avoid_water": has_water})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
@@ -2111,7 +2113,7 @@ static func _build_special_map(
 				_place_group(rng, ctx, resources, base_p, 80.0, 150.0, "food", "food", "goat", rng.randi_range(1, 2), 4.0, 100.0, {"avoid_water": has_water, "far_tc": 70.0})
 				_place_group(rng, ctx, resources, base_p, 0.0, arena_size * 0.5, "food", "food", "berry_bush", 10, 4.0, 550.0, {"avoid_water": has_water})
 			# predators
-			for _ in range(2):
+			for _iteration: int in range(2):
 				if rng.randf() < 0.5:
 					_place_group(rng, ctx, resources, Vector2.ZERO, 50.0, 100.0, "predator", "predator", "lion", 2, 4.0, 0.0, {"avoid_water": has_water, "far_tc": 70.0})
 				else:
