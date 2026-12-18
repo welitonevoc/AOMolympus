@@ -9,6 +9,12 @@ extends RefCounted
 const TEX_DIR: String = "res://assets/textures/terrain/aom/"
 
 ## bioma -> [[R_a,R_b],[G_a,G_b],[B_a,B_b],[A_a,A_b], cliff]
+## Camada R (slot 0): grama ou rocha (tundra usa rocha nativamente)
+## Camada G (slot 1): terra
+## Camada B (slot 2): floresta
+## Camada A (slot 3): areia/água/costa
+## Tipo "rock" no TYPE_SLOT mapeia para slot 0 (mesmo que grama); a diferenca visual
+## vem das malhas 3D de pedra (_build_rocks) e da textura de penhasco em inclinacoes.
 const BIOME_LAYERS: Dictionary = {
 	"mediterranean": [["grassa", "grassb"], ["grassdirt50", "grassdirt75"], ["forestflooroak", "forestfloorpine"], ["shorelinemediterraneanb", "sanda"], "cliffgreeka"],
 	"alfheim": [["grassa", "grassb"], ["grassdirt25", "grassdirt50"], ["forestfloorpine", "forestflooroak"], ["greekroada", "grassdirt25"], "cliffgreeka"],
@@ -17,6 +23,28 @@ const BIOME_LAYERS: Dictionary = {
 	"nordic_tundra": [["tundrarocka", "snowb"], ["tundragrassa", "snowgrass50"], ["tundragrassb", "forestfloortundra"], ["shorelinetundraa", "icea"], "cliffnorsea"],
 	"erebus_volcanic": [["hades4", "hades5"], ["hades3", "hades7"], ["hadesbuildable1", "hadesbuildable2"], ["hades1", "hades2"], "hadescliff"],
 	"rainforest": [["marsha", "grassb"], ["marshc", "rivermarsha"], ["forestfloormarsh", "forestfloorgaia"], ["shorelineatlantica", "marshe"], "cliffnorseb"],
+}
+
+## Tipo de rocha por bioma para objetos 3D espalhados no mapa
+const ROCK_TYPE_BY_BIOME: Dictionary = {
+	"mediterranean": "rock_limestone_sprite",
+	"alfheim": "rock_norse_sprite",
+	"savannah": "rock_sandstone_sprite",
+	"nile_desert": "rock_sandstone_sprite",
+	"nordic_tundra": "rock_snow_sprite",
+	"erebus_volcanic": "rock_hades_sprite",
+	"rainforest": "rock_limestone_sprite",
+}
+
+## Contagem de objetos de rocha por jogador por biome
+const ROCK_COUNT_PER_PLAYER: Dictionary = {
+	"mediterranean": 12,
+	"alfheim": 10,
+	"savannah": 15,
+	"nile_desert": 20,
+	"nordic_tundra": 8,
+	"erebus_volcanic": 25,
+	"rainforest": 10,
 }
 
 ## tipo de tile do gerador -> camada (0=R,1=G,2=B,3=A)

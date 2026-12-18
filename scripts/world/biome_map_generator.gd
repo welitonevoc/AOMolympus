@@ -197,7 +197,10 @@ static func build_biome_environment(
 		plaza.position = Vector3(p_pos.x, 0.02, p_pos.z)
 		terrain_root.add_child(plaza)
 
-	# 5. Orla/praia (shoreline) onde agua encontra o solo — decal misto areia + agua raso (AoM)
+	# 5. Objetos de rocha/pedra espalhados pelo mapa (estilo AoM: rock limestone sprite, etc.)
+	_build_rocks(terrain_root, arena_size, biome_id, rng)
+
+	# 6. Orla/praia (shoreline) onde agua encontra o solo — decal misto areia + agua raso (AoM)
 	var shore_level: float = AomOfficialTables.get_active_sea_level()
 	var shore_mat := StandardMaterial3D.new()
 	shore_mat.albedo_color = Color(0.92, 0.84, 0.68, 0.95)
@@ -1136,6 +1139,104 @@ static func _build_lava_flows(root: Node3D, arena_size: float, biome_id: String,
 		inst.position = Vector3(lx, 0.04, lz)
 		inst.rotation_degrees = Vector3(0.0, rng.randf_range(0.0, 360.0), 0.0)
 		root.add_child(inst)
+
+
+static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng: RandomNumberGenerator) -> void:
+	# Objetos de rocha/pedra espalhados pelo mapa (estilo AoM: rock limestone sprite, etc.)
+	# Usa malhas de capsule simplificadas com material de pedra por bioma
+	var rock_type: String = AomTerrain.ROCK_TYPE_BY_BIOME.get(biome_id, "rock_limestone_sprite")
+	var rock_count: int = AomTerrain.ROCK_COUNT_PER_PLAYER.get(biome_id, 10) * 2  # 2 jogadores
+
+	var rock_mat := StandardMaterial3D.new()
+	rock_mat.roughness = 0.95
+
+	# Cor da pedra por bioma
+	var rock_color: Color = Color(0.50, 0.49, 0.47)
+	if biome_id == "nordic_tundra":
+		rock_color = Color(0.70, 0.72, 0.74)
+	elif biome_id == "erebus_volcanic":
+		rock_color = Color(0.30, 0.28, 0.26)
+	elif biome_id in ["nile_desert", "savannah", "anatolia"]:
+		rock_color = Color(0.78, 0.72, 0.62)
+	elif biome_id == "mediterranean":
+		rock_color = Color(0.82, 0.78, 0.70)
+	rock_mat.albedo_color = rock_color
+
+	var rock_count_large: int = rock_count // 4  # Pedras grandes
+	var rock_count_small: int = rock_count - rock_count_large  # Pedras pequenas
+
+	# Pedras grandes (pilhas de pedra)
+	for _i in range(rock_count_large):
+		var rp := _find_spot_in_arena(rng, arena_size * 0.42, arena_size * 0.45)
+		if rp == Vector2.INF:
+			continue
+		var h: float = get_height(rp.x, rp.y)
+		var size: float = rng.randf_range(1.5, 3.0)
+
+		var rock := CapsuleMesh.new()
+		rock.radius = size
+		rock.height = size * 1.4
+
+		var inst := MeshInstance3D.new()
+		inst.mesh = rock
+		inst.material_override = rock_mat
+		inst.name = "RockBig_%d" % _i
+		inst.position = Vector3(rp.x, h + size * 0.25, rp.y)
+		inst.rotation = Vector3(rng.randf() * 0.5, rng.randf() * TAU, rng.randf() * 0.5)
+		inst.scale = Vector3(rng.randf_range(0.8, 1.3), rng.randf_range(0.7, 1.1), rng.randf_range(0.8, 1.3))
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		root.add_child(inst)
+
+		# Colisor da pedra grande
+		var body := StaticBody3D.new()
+		body.name = "RockCollision_%d" % _i
+		body.collision_layer = 4
+		body.collision_mask = 0
+		body.position = inst.position
+		var col := CollisionShape3D.new()
+		var box := BoxShape3D.new()
+		box.size = Vector3(size * 2.0, size * 1.4, size * 2.0)
+		col.shape = box
+		body.add_child(col)
+		root.add_child(body)
+
+	# Pedras pequenas (rochas soltas)
+	var small_mat := StandardMaterial3D.new()
+	small_mat.albedo_color = rock_color
+	small_mat.roughness = 0.9
+	for _i in range(rock_count_small):
+		var rp := _find_spot_in_arena(rng, arena_size * 0.40, arena_size * 0.44)
+		if rp == Vector2.INF:
+			continue
+		var h: float = get_height(rp.x, rp.y)
+		var size: float = rng.randf_range(0.3, 0.8)
+
+		var rock := SphereMesh.new()
+		rock.radius = size
+		rock.radial_segments = 6
+		rock.rings = 3
+
+		var inst := MeshInstance3D.new()
+		inst.mesh = rock
+		inst.material_override = small_mat
+		inst.name = "RockSmall_%d" % _i
+		inst.position = Vector3(rp.x, h + size * 0.3, rp.y)
+		inst.rotation = Vector3(rng.randf() * 0.4, rng.randf() * TAU, rng.randf() * 0.4)
+		inst.scale = Vector3(rng.randf_range(0.7, 1.3), rng.randf_range(0.6, 1.0), rng.randf_range(0.7, 1.3))
+		inst.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		root.add_child(inst)
+
+
+static func _find_spot_in_arena(rng: RandomNumberGenerator, min_dist: float, max_dist: float) -> Vector2:
+	# Encontra um ponto aleatorio na arena respeitando distancia minima do centro
+	var half: float = max_dist
+	for _try in range(40):
+		var p := Vector2.from_angle(rng.randf() * TAU) * rng.randf_range(min_dist * 0.3, max_dist)
+		if absf(p.x) > half or absf(p.y) > half:
+			continue
+		# Evita area muito perto das bases (verificado pelo chamador se necessario)
+		return p
+	return Vector2.INF
 
 
 static func _build_biome_centerpiece(
