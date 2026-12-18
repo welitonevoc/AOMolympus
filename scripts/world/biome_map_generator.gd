@@ -1367,10 +1367,6 @@ static func _generate_resource_plan(
 	var base_angle_p: float = atan2(dir_to_center_p.z, dir_to_center_p.x)
 
 	# Mina de ouro inicial (closeGoldID): 1 mina por base, posição aleatória em 15-26m
-	var dir_to_center_p: Vector3 = -player_base.normalized()
-	var base_angle_p: float = atan2(dir_to_center_p.z, dir_to_center_p.x)
-
-	# Mina de ouro inicial 1 (base)
 	var gold_ang_p: float = base_angle_p + PI + rng.randf_range(-0.35, 0.35)
 	var gold_dist_p: float = rng.randf_range(15.0, 26.0)
 	var gold_p := player_base + Vector3(cos(gold_ang_p), 0.0, sin(gold_ang_p)) * gold_dist_p
