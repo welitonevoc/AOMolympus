@@ -78,7 +78,7 @@ static func build_geographic_terrain(
 	var lava_flows = []
 	var is_lava: bool = biome_id == "erebus_volcanic"
 	var lava_count: int = is_lava and 4 or 0
-	for _ in range(lava_count):
+	for i in range(lava_count):
 		lava_flows.append(Vector2(lava_rng.randi_range(int(-half * 0.7), int(half * 0.7)), lava_rng.randi_range(int(-half * 0.7), int(half * 0.7))))
 
 	for gz in range(row):

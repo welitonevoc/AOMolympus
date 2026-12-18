@@ -220,7 +220,7 @@ static func build_biome_environment(
 			var h: float = get_height(x, z)
 			if h > shore_level - 0.5 and h < shore_level + 0.6:
 				# Apenas na borda agua-terra (nao dentro da agua profunda nem longe na terra)
-				var t: Transform3D = Transform3D(Basis(IDENTITY), Vector3(x, shore_level + 0.02, z))
+				var t: Transform3D = Transform3D(Basis.IDENTITY, Vector3(x, shore_level + 0.02, z))
 				shore_instances.append(t)
 				shore_count += 1
 			z += check_step
@@ -248,7 +248,7 @@ static func build_biome_environment(
 	weed_mesh.radius = 0.15
 	weed_mesh.height = 1.2
 	weed_mesh.top_radius = 0.05
-	weed_instances = []
+	var weed_instances = []
 	var weed_limit: float = arena_size * 0.46
 	var weed_attempts: int = 150
 	var weed_placed: int = 0
@@ -1167,7 +1167,7 @@ static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng:
 
 	# Pedras grandes (pilhas de pedra)
 	for _i in range(rock_count_large):
-		var rp := _find_spot_in_arena(rng, arena_size * 0.42, arena_size * 0.45)
+		var rp: Vector2 = _find_spot_in_arena(rng, arena_size * 0.42, arena_size * 0.45)
 		if rp == Vector2(99999, 99999):
 			continue
 		var h: float = get_height(rp.x, rp.y)
@@ -1205,7 +1205,7 @@ static func _build_rocks(root: Node3D, arena_size: float, biome_id: String, rng:
 	small_mat.albedo_color = rock_color
 	small_mat.roughness = 0.9
 	for _i in range(rock_count_small):
-		var rp := _find_spot_in_arena(rng, arena_size * 0.40, arena_size * 0.44)
+		var rp: Vector2 = _find_spot_in_arena(rng, arena_size * 0.40, arena_size * 0.44)
 		if rp == Vector2(99999, 99999):
 			continue
 		var h: float = get_height(rp.x, rp.y)
