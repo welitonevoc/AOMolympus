@@ -131,7 +131,7 @@ func _montar_botoes_principais() -> void:
 		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_MINIMA) / CANVAS_ALTURA
 		_aplicar_estilo_botao_original(btn)
 		btn.pressed.connect(b["sinal"])
-		var cb := func(): menu_opcao_selecionada.emit(b["rotulo"])
+		var cb := func() -> void: menu_opcao_selecionada.emit(String(b["rotulo"]))
 		btn.pressed.connect(cb)
 		_painel_botoes.add_child(btn)
 
@@ -187,16 +187,16 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> PanelCo
 		btn.custom_minimum_size = Vector2(520.0, BOTAO_ALTURA_MINIMA)
 		_aplicar_estilo_botao_original(btn)
 		btn.pressed.connect(e["sinal"])
-			var cb := func(): menu_opcao_selecionada.emit(e["rotulo"])
-			btn.pressed.connect(cb)
-			content.add_child(btn)
+		var cb := func() -> void: menu_opcao_selecionada.emit(String(e["rotulo"]))
+		btn.pressed.connect(cb)
+		content.add_child(btn)
 	var separador := HSeparator.new()
 	content.add_child(separador)
 	var voltar := Button.new()
 	voltar.text = "VOLTAR"
 	voltar.custom_minimum_size = Vector2(520.0, BOTAO_ALTURA_MINIMA)
 	_aplicar_estilo_botao_original(voltar)
-	voltar.pressed.connect(func(): esconder_submenus(); mostrar_menu_principal())
+	voltar.pressed.connect(func() -> void: esconder_submenus(); mostrar_menu_principal())
 	content.add_child(voltar)
 	return modal
 
