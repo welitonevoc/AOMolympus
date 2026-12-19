@@ -1,0 +1,26 @@
+
+[config]
+Vendor=Intel
+defaultdevice=i845.gfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+// NOTE: I have no idea if this i740 device id is correct
+
+[device]
+0x7123=810,i810.gfx
+0x7121=810e,i810e.gfx
+0x7125=810e,i810e.gfx
+0x1132=815,i815.gfx
+0x00d1=740,<unsupported>
+0x7800=740,<unsupported>
+0x2562=82845G/GL Graphics Controller,i845.gfx
+
+

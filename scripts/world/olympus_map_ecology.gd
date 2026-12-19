@@ -13,6 +13,7 @@ const SPECIES: Dictionary = {
 	"goat": {"food": 100.0, "kind": "herd", "color": "#d6c7a1", "scale": 0.7, "flees": false, "fattens": true, "anims": ["idle", "bored", "walk", "death"]},
 	"pig": {"food": 150.0, "kind": "herd", "color": "#f0a6a6", "scale": 0.75},
 	"cow": {"food": 300.0, "kind": "herd", "color": "#8b5e3c", "scale": 1.0},
+	"yak": {"food": 300.0, "kind": "herd", "color": "#574b42", "scale": 1.1},
 	"deer": {"food": 300.0, "kind": "hunt", "color": "#a16c3a", "scale": 0.95},
 	"boar": {"food": 340.0, "kind": "hunt", "color": "#4b3426", "scale": 0.85},
 	"aurochs": {"food": 700.0, "kind": "hunt", "color": "#3b2a20", "scale": 1.25},

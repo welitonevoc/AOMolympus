@@ -207,7 +207,7 @@ func _process(delta: float) -> void:
 			training_completed.emit(self, next_unit, global_position + spawn_offset)
 
 	var atk_dmg: float = float(spec.get("attack_damage", 0.0))
-	if atk_dmg > 0.0:
+	if atk_dmg > 0.0 and GameState.nomad_ceasefire_timer <= 0.0:
 		_attack_timer = maxf(0.0, _attack_timer - delta)
 		if _attack_timer <= 0.0:
 			var atk_range: float = float(spec.get("attack_range", 13.0)) + float(age_tier - 1) * 0.8
@@ -298,6 +298,8 @@ func queue_villager() -> bool:
 
 func take_damage(amount: float, attacker_faction: String, attacker_pantheon: String = "", damage_type: String = "hack") -> void:
 	if _dead or attacker_faction == faction:
+		return
+	if GameState.nomad_ceasefire_timer > 0.0 and attacker_faction in ["player", "enemy"]:
 		return
 	var final_dmg: int = maxi(1, int(round(amount)))
 	current_hp = maxi(0, current_hp - final_dmg)

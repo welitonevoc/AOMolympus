@@ -1,0 +1,17 @@
+
+[config]
+Vendor=Trident
+defaultdevice=CyberBladeXP.gfx
+
+[knownGoodDriver]
+Month=10
+Day=22
+Year=2001
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x9910=CyberBladeXP,CyberBladeXP.gfx
+

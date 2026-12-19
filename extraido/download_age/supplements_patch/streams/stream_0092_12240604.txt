@@ -1,0 +1,883 @@
+/****************************************************************
+
+SHIPWRECKED
+	by Matei of Woad Creations
+
+OVERVIEW: 
+
+Being shipwrecked on a desert island would not have been half as bad if those Norse, Greeks and Egyptians hadn't all landed on the same island! It's almost as if the gods wanted a little laugh in setting you all here, but like it or not you'll have to fight before you get out of this situation. Now you must choose between fighting for the scarce resources here or getting back to land and rebuilding there. The inland sea you're on contains reasonable amounts of fish, but you'll have to search on the land surrounding it for good sources of wood and gold.
+
+In this "reverse Migration" map based on Ensemble Studios' Shipwrecked RMS for Age of Kings: The Conquerors, players start with one town center tightly clumped on a central desert island, on an inland sea with rich temperate land around it. Resources on the island are scarce, and you might soon find yourself walling the enemy's gold mine or stealing their goats to survive. Resources come in slightly randomized amounts to make for different strategies, but all the extra TC's and a lot of gold and wood will be on the lands around the sea. Control of the water is important but there is enough food off the island to keep you going without fish if you want. Lots of possible strategies exist, and playing the map in teams is even more fun.
+
+HOW TO HOST A GAME:
+
+- Shipwrecked should be played mutiplayer with human players, as computer players don't know how to colonize the mainland
+- Host a game using ESO Advanced Setup or LAN/DirectIP
+- Select Supremacy, Lightning, Death Match or Conquest under Game Type
+- Click Select Map and choose Shipwrecked from the list
+
+TO OTHER SCRIPTERS:
+
+- You are free to use this script or parts of it in your own work, but PLEASE GIVE CREDIT TO THE ORIGINAL AUTHOR (MATEI) if you do so! Use a script comment and/or an in-game text message.
+- If you want to edit the map, PLEASE DO NOT MODIFY THIS FILE. Copy the file and rename it, so that there aren't any version conflicts with people who don't have your edited version.
+
+****************************************************************/
+
+string chooseRand2(string s1="", string s2="") {
+	int r = rmRandInt(1,2);
+	if(r==1) {return(s1);} else {return(s2);}
+}
+
+string chooseRand3(string s1="", string s2="", string s3="") {
+	int r = rmRandInt(1,3);
+	if(r==1) {return(s1);} else if(r==2) {return(s2);} else {return(s3);}
+}
+
+string chooseRand4(string s1="", string s2="", string s3="", string s4="") {
+	return(chooseRand2(chooseRand2(s1,s2), chooseRand2(s3,s4)));
+}
+
+void main(void)
+{
+	rmSetStatusText("",0.01);
+
+	int id=0; int i=0; int j=0; int k=0; int id2=0; int failCount=0; float f=0; string s="";
+	float CENTER_RADIUS = 0.13;
+
+	// ENVIRONMENT VARIABLES
+	string tSea = "";
+	string tCenter = "";
+	string tCenterDirtPatch1 = "";
+	string tCenterDirtPatch2 = "";
+	string tCenterDirtPatch3 = "";
+	string tCenterDirtPatch4 = "";
+	string tCenterGrassPatchInner = "";
+	string tCenterGrassPatchOuter1 = "";
+	string tCenterGrassPatchOuter2 = "";
+	string tCenterGrassPatchOuter3 = "";
+	string tCenterForest = "";
+	string tOutside = "";
+	string tOutsideForest1 = "";
+	string tOutsideForest2 = "";
+	string tOutsidePatch1 = "";
+	string tOutsidePatch1Outer = "";
+	string tOutsidePatch2 = "";
+	string tOutsidePatch2Outer = "";
+	string tOutsidePatch3 = "";
+	string tOutsidePatch3Outer = "";
+	string tOutsidePatch4 = "";
+	string tOutsidePatch4Outer = "";
+	string tOutsideHill = "";
+	string oPlayerFood1 = "";
+	string oPlayerFood2 = "";
+	string oCenterStraggler = "";
+	string oCenterHuntableSmall1 = "";
+	string oCenterHuntableSmall2 = "";
+	string oCenterHuntableBig = "";
+	string oCenterHerdable = "";
+	string oCenterRock = "";
+	string oCenterDeco = "";
+	int nCenterDeco = 0;
+	string oOutsideStraggler = "";
+	string oOutsideHuntableSmall1 = "";
+	string oOutsideHuntableSmall2 = "";
+	string oOutsideHuntableBig1 = "";
+	string oOutsideHuntableBig2 = "";
+	string oOutsideHerdable = "";
+	string oOutsideForage = "";
+	string oOutsideRock = "";
+	string oOutsideDeco1 = "";
+	int nOutsideDeco1 = 0;
+	string oOutsideDeco2 = "";
+	int nOutsideDeco2 = 0;
+	string oOutsideDeco3 = "";
+	int nOutsideDeco3 = 0;
+	string oFish = "";
+	string oDecoFish = "";
+	string oBird = "";
+
+	i = rmRandInt(1,4);
+	if(i<=2) {	// MEDITERRANEAN ENVIRONMENT
+		tSea = "Mediterranean Sea";
+		tCenter = "SandA";
+		tCenterDirtPatch1 = "SandA";
+		tCenterDirtPatch2 = "SandB";
+		tCenterDirtPatch3 = "SandC";
+		tCenterDirtPatch4 = "SandD";
+		tCenterGrassPatchInner = "GrassA";
+		tCenterGrassPatchOuter1 = "GrassDirt25";
+		tCenterGrassPatchOuter2 = "GrassDirt50";
+		tCenterGrassPatchOuter3 = "GrassDirt75";
+		tCenterForest = "Palm Forest";
+		tOutside = "GrassA";
+		tOutsideForest1 = "Oak Forest";
+		tOutsideForest2 = "Oak Forest";
+		tOutsidePatch1 = "GrassDirt50";
+		tOutsidePatch1Outer = "GrassDirt25";
+		tOutsidePatch2 = "GrassB";
+		tOutsidePatch2Outer = "GrassB";
+		tOutsidePatch3 = "GrassB";
+		tOutsidePatch3Outer = "GrassB";
+		tOutsidePatch4 = "CliffGreekB";
+		tOutsidePatch4Outer = "GrassDirt25";
+		tOutsideHill = "Greek";
+		oPlayerFood1 = "Berry Bush";
+		oPlayerFood2 = "Chicken";
+		oCenterStraggler = "Palm";
+		oCenterHuntableSmall1 = "Monkey";
+		oCenterHuntableSmall2 = "Crowned Crane";
+		oCenterHuntableBig = chooseRand2("Water Buffalo", "Hippo");
+		oCenterHerdable = "Goat";
+		oCenterRock = "Rock Sandstone Small";
+		oCenterDeco = "Sand Drift Patch";
+		nCenterDeco = 1;
+		oOutsideStraggler = "Oak Tree";
+		oOutsideHuntableSmall1 = "Deer";
+		oOutsideHuntableSmall2 = "Deer";
+		oOutsideHuntableBig1 = "Aurochs";
+		oOutsideHuntableBig2 = "Boar";
+		oOutsideHerdable = "Goat";
+		oOutsideForage = "Berry Bush";
+		oOutsideRock = "Rock Limestone Small";
+		oOutsideDeco1 = "Grass";
+		nOutsideDeco1 = 3;
+		oOutsideDeco2 = "Flowers";
+		nOutsideDeco2 = 2;
+		oOutsideDeco3 = chooseRand2("Ruins", "Rotting Log");
+		nOutsideDeco3 = 1;
+		oFish = "Fish - Perch";
+		oDecoFish = chooseRand2("Whale", "Shark");
+		oBird = "Hawk";
+	}
+	else if(i==3) {	// RED SEA ENVIRONMENT
+		tSea = "Red Sea";
+		tCenter = "SandB";
+		tCenterDirtPatch1 = "SandDirt50";
+		tCenterDirtPatch2 = "SandA";
+		tCenterDirtPatch3 = "SandC";
+		tCenterDirtPatch4 = "SandDirt50";
+		tCenterGrassPatchInner = "SavannahC";
+		tCenterGrassPatchOuter1 = "SavannahC";
+		tCenterGrassPatchOuter2 = "SavannahC";
+		tCenterGrassPatchOuter3 = "SandDirt50";
+		tCenterForest = "Palm Forest";
+		tOutside = "SandA";
+		tOutsideForest1 = "Palm Forest";
+		tOutsideForest2 = "Palm Forest";
+		tOutsidePatch1 = "SandC";
+		tOutsidePatch1Outer = "SandC";
+		tOutsidePatch2 = "CliffEgyptianB";
+		tOutsidePatch2Outer = "CliffEgyptianB";
+		tOutsidePatch3 = "GrassDirt50";
+		tOutsidePatch3Outer = "GrassDirt75";
+		tOutsidePatch4 = "SandB";
+		tOutsidePatch4Outer = "SandB";
+		tOutsideHill = "Egyptian";
+		oPlayerFood1 = "Chicken";
+		oPlayerFood2 = "Berry Bush";
+		oCenterStraggler = "Palm";
+		oCenterHuntableSmall1 = "Monkey";
+		oCenterHuntableSmall2 = "Baboon";
+		oCenterHuntableBig = chooseRand2("Water Buffalo", "Hippo");
+		oCenterHerdable = "Goat";
+		oCenterRock = "Rock Sandstone Small";
+		oCenterDeco = "Sand Drift Patch";
+		nCenterDeco = 1;
+		oOutsideStraggler = "Palm";
+		oOutsideHuntableSmall1 = "Gazelle";
+		oOutsideHuntableSmall2 = "Zebra";
+		oOutsideHuntableBig1 = "Rhinocerous";
+		oOutsideHuntableBig2 = "Elephant";
+		oOutsideHerdable = "Goat";
+		oOutsideForage = "Berry Bush";
+		oOutsideRock = "Rock Sandstone Small";
+		oOutsideDeco1 = "Bush";
+		nOutsideDeco1 = 3;
+		oOutsideDeco2 = "Rock Sandstone Sprite";
+		nOutsideDeco2 = 1;
+		oOutsideDeco3 = "Rock River Sandy";
+		nOutsideDeco3 = 1;
+		oFish = "Fish - Mahi";
+		oDecoFish = "Shark";
+		oBird = "Vulture";
+	}
+	else {	// NORWEGIAN SEA ENVIRONMENT
+		tSea = "North Atlantic Ocean";
+		tCenter = "SnowSand25";
+		tCenterDirtPatch1 = "SnowA";
+		tCenterDirtPatch2 = "SnowB";
+		tCenterDirtPatch3 = "CliffNorseB";
+		tCenterDirtPatch4 = "SnowSand25";
+		tCenterGrassPatchInner = "SnowSand75";
+		tCenterGrassPatchOuter1 = "SnowSand50";
+		tCenterGrassPatchOuter2 = "SnowSand50";
+		tCenterGrassPatchOuter3 = "SnowSand25";
+		tCenterForest = "Snow Pine Forest";
+		tOutside = "SnowGrass25";
+		tOutsideForest1 = "Snow Pine Forest";
+		tOutsideForest2 = "Snow Pine Forest";
+		tOutsidePatch1 = "SnowGrass75";
+		tOutsidePatch1Outer = "SnowGrass50";
+		tOutsidePatch2 = "CliffNorseB";
+		tOutsidePatch2Outer = "CliffNorseB";
+		tOutsidePatch3 = "SnowA";
+		tOutsidePatch3Outer = "SnowA";
+		tOutsidePatch4 = "SnowB";
+		tOutsidePatch4Outer = "SnowB";
+		tOutsideHill = "Norse";
+		oPlayerFood1 = "Chicken";
+		oPlayerFood2 = "Goat";
+		oCenterStraggler = "Pine Snow";
+		oCenterHuntableSmall1 = "Deer";
+		oCenterHuntableSmall2 = "Caribou";
+		oCenterHuntableBig = "Walrus";
+		oCenterHerdable = "Goat";
+		oCenterRock = "Rock Granite Small";
+		oCenterDeco = "Snow Drift";
+		nCenterDeco = 1;
+		oOutsideStraggler = "Pine Snow";
+		oOutsideHuntableSmall1 = "Elk";
+		oOutsideHuntableSmall2 = "Caribou";
+		oOutsideHuntableBig1 = "Polar Bear";
+		oOutsideHuntableBig2 = "Walrus";
+		oOutsideHerdable = "Goat";
+		oOutsideForage = "Berry Bush";
+		oOutsideRock = "Rock Granite Small";
+		oOutsideDeco1 = "Ice Block";
+		nOutsideDeco1 = 1;
+		oOutsideDeco2 = "Snow Drift";
+		nOutsideDeco2 = 1;
+		oOutsideDeco3 = chooseRand2("Rock River Icy", "Runestone");
+		nOutsideDeco3 = 1;
+		oFish = "Fish - Salmon";
+		oDecoFish = chooseRand2("Orca", "Whale");
+		oBird = "Hawk";
+	}
+
+	// MAP SIZE
+	int baseTiles = 3000;
+	int playerTiles=8000;
+	if(cMapSize == 1)
+	{
+		playerTiles = 10000;
+		rmEchoInfo("Large map");
+	}
+	int size=2.0*sqrt(baseTiles + cNumberNonGaiaPlayers*playerTiles);
+	rmSetMapSize(size, size);
+
+	// AREAS
+	int areaCenter = 0;
+	int areaSea = 0;
+
+	// CLASSES
+	int clSea = rmDefineClass("Sea");
+	int clCenter = rmDefineClass("CenterIsland");
+	int clForest = rmDefineClass("Forest");
+	int clHill = rmDefineClass("Hill");
+	int clCenterForest = rmDefineClass("CenterForest");
+	int clPlayers = rmDefineClass("Players");
+
+	// CONSTRAINT DISTANCES
+	float fAvoidResourcesClose = 4.0; if(cNumberPlayers>2) fAvoidResourcesClose = 5.0; if(cNumberPlayers>4) fAvoidResourcesClose = 6.0;
+	float fAvoidResourcesFar = 13.5; if(cNumberPlayers>2) fAvoidResourcesFar = 15.0; if(cNumberPlayers>4) fAvoidResourcesClose = 16.5;
+	float fAvoidResourcesVeryFar = 27.0; if(cNumberPlayers>2) fAvoidResourcesVeryFar = 30.0; if(cNumberPlayers>4) fAvoidResourcesVeryFar = 33.0;
+
+	// CONSTRAINTS
+	int cnsSeaClose = rmCreateClassDistanceConstraint("AvoidSeaClose", clSea, 5.0);
+	int cnsSeaFar = rmCreateClassDistanceConstraint("AvoidSeaFar", clSea, 15.0);
+	int cnsCenterClose = rmCreateClassDistanceConstraint("AvoidCenterClose", clCenter, 5.0);
+	int cnsCenterFar = rmCreateClassDistanceConstraint("AvoidCenterFar", clCenter, 15.0);
+	int cnsCenterForestClose = rmCreateClassDistanceConstraint("AvoidCenterForestClose", clCenterForest, 5.0);
+	int cnsCenterForestFar = rmCreateClassDistanceConstraint("AvoidCenterForestFar", clCenterForest, 15.0);
+	int cnsForestClose = rmCreateClassDistanceConstraint("AvoidForestClose", clForest, 5.0);
+	int cnsForestFar = rmCreateClassDistanceConstraint("AvoidForestFar", clForest, 15.0);
+	int cnsForestVeryFar = rmCreateClassDistanceConstraint("AvoidForestVeryFar", clForest, 50.0);
+	int cnsHillClose = rmCreateClassDistanceConstraint("AvoidHillClose", clHill, 5.0);
+	int cnsHillFar = rmCreateClassDistanceConstraint("AvoidHillFar", clHill, 15.0);
+	int cnsPlayersClose = rmCreateClassDistanceConstraint("AvoidPlayersClose", clPlayers, 5.0);
+	int cnsPlayersFar = rmCreateClassDistanceConstraint("AvoidPlayersFar", clPlayers, 15.0);
+	int cnsObjectsVeryClose = rmCreateTypeDistanceConstraint("AvoidObjectsVeryClose", "all", 2.0);
+	int cnsObjectsClose = rmCreateTypeDistanceConstraint("AvoidObjectsClose", "all", 5.0);
+	int cnsObjectsFar = rmCreateTypeDistanceConstraint("AvoidObjectsFar", "all", 15.0);
+	int cnsSettlementsClose = rmCreateTypeDistanceConstraint("AvoidSettlementsClose", "AbstractSettlement", 5.0);
+	int cnsSettlementsFar = rmCreateTypeDistanceConstraint("AvoidSettlementsFar", "AbstractSettlement", 15.0);
+	int cnsSettlementsVeryFar = rmCreateTypeDistanceConstraint("AvoidSettlementsVeryFar", "AbstractSettlement", 100.0);
+	int cnsGoldClose = rmCreateTypeDistanceConstraint("AvoidGoldClose", "gold", fAvoidResourcesClose);
+	int cnsGoldFar = rmCreateTypeDistanceConstraint("AvoidGoldFar", "gold", fAvoidResourcesFar);
+	int cnsGoldVeryFar = rmCreateTypeDistanceConstraint("AvoidGoldVeryFar", "gold", 50.0);
+	int cnsFoodClose = rmCreateTypeDistanceConstraint("AvoidFoodClose", "food", fAvoidResourcesClose);
+	int cnsFoodFar = rmCreateTypeDistanceConstraint("AvoidFoodFar", "food", fAvoidResourcesFar);
+	int cnsFoodVeryFar = rmCreateTypeDistanceConstraint("AvoidFoodVeryFar", "food", fAvoidResourcesVeryFar);
+	int cnsWaterClose = rmCreateTerrainDistanceConstraint("AvoidShoreClose", "water", true, 5.0);
+	int cnsWaterFar = rmCreateTerrainDistanceConstraint("AvoidShoreFar", "water", true, 15.0);
+	int cnsWaterVeryFar = rmCreateTerrainDistanceConstraint("AvoidShoreVeryFar", "water", true, 30.0);
+	int cnsNearShoreClose = rmCreateTerrainMaxDistanceConstraint("NearShoreClose", "water", true, 5.0);
+	int cnsNearShoreFar = rmCreateTerrainMaxDistanceConstraint("NearShoreFar", "water", true, 15.0);
+	int cnsLandClose = rmCreateTerrainDistanceConstraint("AvoidLandClose", "land", true, fAvoidResourcesClose);
+	int cnsLandFar = rmCreateTerrainDistanceConstraint("AvoidLandFar", "land", true, 10.0);
+	int cnsNearLandClose = rmCreateTerrainMaxDistanceConstraint("NearLandClose", "land", true, 5.0);
+	int cnsNearLandFar = rmCreateTerrainMaxDistanceConstraint("NearLandFar", "land", true, 17.0);
+	int cnsImpassableLandClose = rmCreateTerrainDistanceConstraint("AvoidImpassableLandClose", "land", false, 3.0);
+	int cnsRelicsFar = rmCreateTypeDistanceConstraint("AvoidRelicsFar", "Relic", 15.0);
+	int cnsRelicsVeryFar = rmCreateTypeDistanceConstraint("AvoidRelicsVeryFar", "Relic", 50.0);
+	int cnsEdgeClose=rmCreateBoxConstraint("AvoidMapEdgeClose", rmXTilesToFraction(4), rmZTilesToFraction(4), 1.0-rmXTilesToFraction(5), 1.0-rmZTilesToFraction(5));
+
+	// MAP SETUP
+	rmSetSeaLevel(0.0);
+	rmSetSeaType(tSea);
+	rmTerrainInitialize(tOutside);
+	rmSetLightingSet("default");
+	rmSetGaiaCiv(cCivZeus);
+
+	// PLAYER PLACEMENT
+	rmSetTeamSpacingModifier(0.90);
+	f = sqrt(CENTER_RADIUS/3.1415926)*rmRandFloat(0.96,1.00)-rmXTilesToFraction(12);
+	rmPlacePlayersCircular(f, f+rmXTilesToFraction(3), rmDegreesToRadians(5.0));
+
+	// SEA
+	id = rmCreateArea("Sea");
+	rmSetAreaSize(id, 0.35, 0.36);
+	rmSetAreaLocation(id, 0.5, 0.5);
+	rmSetAreaWaterType(id, tSea);
+	rmAddAreaToClass(id, clSea);
+	rmSetAreaBaseHeight(id, 0.0);
+	rmSetAreaMinBlobs(id, 8);
+	rmSetAreaMaxBlobs(id, 10);
+	rmSetAreaMinBlobDistance(id, 10);
+	rmSetAreaMaxBlobDistance(id, 20);
+	rmSetAreaSmoothDistance(id, 50);
+	rmSetAreaCoherence(id, 0.25);
+	rmBuildArea(id); 
+	areaSea = id;
+
+	// CENTER ISLAND
+	id = rmCreateArea("CenterIsland");
+	rmSetAreaSize(id, CENTER_RADIUS*1.05, CENTER_RADIUS*1.08);
+	rmSetAreaLocation(id, 0.5, 0.5);
+	rmSetAreaTerrainType(id, tCenter);
+	rmAddAreaToClass(id, clCenter);
+	rmSetAreaBaseHeight(id, 1.5);
+	rmSetAreaHeightBlend(id, 2);
+	rmSetAreaSmoothDistance(id, 20);
+	rmSetAreaCoherence(id, 0.90);
+	rmBuildArea(id); 
+	areaCenter = id;
+
+	rmSetStatusText("",0.20);
+	
+	// PLAYER TOWN CENTRES
+	id = rmCreateObjectDef("Players");
+	rmAddObjectDefToClass(id, clPlayers);
+	rmAddObjectDefItem(id, "Settlement Level 1", 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0.0);
+	rmSetObjectDefMaxDistance(id, 1.0);
+	rmPlaceObjectDefPerPlayer(id, true, 1);
+
+	// CENTER ELEVATION
+	k = 3*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("CenterElevation"+i, areaCenter);
+		rmSetAreaSize(id, rmAreaTilesToFraction(50), rmAreaTilesToFraction(70));
+		rmSetAreaTerrainType(id, tCenter);
+		rmSetAreaBaseHeight(id, rmRandFloat(1.5, 2.5));
+		rmSetAreaHeightBlend(id, 1);
+		rmSetAreaCoherence(id, 0.20);
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 2);
+		rmSetAreaMinBlobDistance(id, 4.0);
+		rmSetAreaMaxBlobDistance(id, 10.0);
+		rmAddAreaConstraint(id, cnsPlayersClose);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	// CENTER DIRT PATCHES
+	k = 15*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("CenterDirtPatch"+i, areaCenter);
+		rmSetAreaSize(id, rmAreaTilesToFraction(40), rmAreaTilesToFraction(50));
+		rmSetAreaTerrainType(id, chooseRand4(tCenterDirtPatch1, tCenterDirtPatch2,
+		tCenterDirtPatch3, tCenterDirtPatch4));
+		rmSetAreaCoherence(id, 0.15);
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 3);
+		rmSetAreaMinBlobDistance(id, 4.0);
+		rmSetAreaMaxBlobDistance(id, 10.0);
+		rmAddAreaConstraint(id, cnsPlayersClose);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	// CENTER FORESTS
+	k = 2*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("CenterForest"+i, areaCenter);
+		rmSetAreaSize(id, rmAreaTilesToFraction(35), rmAreaTilesToFraction(50));
+		rmSetAreaForestType(id, tCenterForest);
+		rmAddAreaToClass(id, clCenterForest);
+		rmSetAreaCoherence(id, 0.0);
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 3);
+		rmSetAreaMinBlobDistance(id, 4.0);
+		rmSetAreaMaxBlobDistance(id, 14.0);
+		rmAddAreaConstraint(id, cnsCenterForestFar);
+		rmAddAreaConstraint(id, cnsPlayersFar);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	// CENTER GRASS PATCHES
+	k = 2*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("CenterGrassPatch"+i, areaCenter);
+		rmSetAreaSize(id, rmAreaTilesToFraction(90), rmAreaTilesToFraction(180));
+		rmSetAreaTerrainType(id, tCenterGrassPatchInner);
+		rmAddAreaTerrainLayer(id, tCenterGrassPatchOuter1, 2, 3);
+		rmAddAreaTerrainLayer(id, tCenterGrassPatchOuter2, 1, 2);
+		rmAddAreaTerrainLayer(id, tCenterGrassPatchOuter3, 0, 1);
+		rmSetAreaCoherence(id, 0.35);
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 4);
+		rmSetAreaMinBlobDistance(id, 4.0);
+		rmSetAreaMaxBlobDistance(id, 10.0);
+		rmAddAreaConstraint(id, cnsPlayersClose);
+		rmAddAreaConstraint(id, cnsCenterForestClose);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	rmSetStatusText("",0.40);
+	
+	// OUTSIDE HILLS
+	k = 2*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("Hill"+i);
+		rmSetAreaSize(id, rmAreaTilesToFraction(190), rmAreaTilesToFraction(250));
+		rmSetAreaCliffType(id, tOutsideHill);
+		rmSetAreaCliffHeight(id, rmRandFloat(5.5, 6.5), 1.0, 0.8);
+		j = rmRandInt(1, 2);
+		rmSetAreaCliffEdge(id, j, rmRandFloat(0.7,0.8)/j);
+		rmAddAreaToClass(id, clHill);
+		rmSetAreaHeightBlend(id, 1);
+		rmSetAreaCoherence(id, 0.80);
+		rmSetAreaSmoothDistance(id, 15);
+		rmAddAreaConstraint(id, cnsSeaFar);
+		rmAddAreaConstraint(id, cnsHillFar);
+		rmAddAreaConstraint(id, cnsEdgeClose);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	// OUTSIDE ELEVATION
+	k = 20*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("Elevation"+i);
+		rmSetAreaSize(id, rmAreaTilesToFraction(50), rmAreaTilesToFraction(70));
+		rmSetAreaTerrainType(id, tOutside);
+		rmSetAreaBaseHeight(id, rmRandFloat(3.0, 4.0));
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 3);
+		rmSetAreaMinBlobDistance(id, 3.0);
+		rmSetAreaMaxBlobDistance(id, 14.0);
+		rmSetAreaHeightBlend(id, 1);
+		rmSetAreaCoherence(id, 0.30);
+		rmSetAreaSmoothDistance(id, 10);
+		rmAddAreaConstraint(id, cnsSeaFar);
+		rmAddAreaConstraint(id, cnsHillClose);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	// OUTSIDE PATCHES
+	k = 22*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("OutsidePatch"+i);
+		rmSetAreaSize(id, rmAreaTilesToFraction(35), rmAreaTilesToFraction(50));
+					s = chooseRand4(tOutsidePatch1, tOutsidePatch2, tOutsidePatch3, tOutsidePatch4);
+		rmSetAreaTerrainType(id, s);
+		if(s==tOutsidePatch1) rmAddAreaTerrainLayer(id, tOutsidePatch1Outer, 0, 1);
+		else if(s==tOutsidePatch2) rmAddAreaTerrainLayer(id, tOutsidePatch2Outer, 0, 1);
+		else if(s==tOutsidePatch3) rmAddAreaTerrainLayer(id, tOutsidePatch3Outer, 0, 1);
+					else rmAddAreaTerrainLayer(id, tOutsidePatch4Outer, 0, 1);
+		rmSetAreaCoherence(id, 0.10);
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 3);
+		rmSetAreaMinBlobDistance(id, 5.0);
+		rmSetAreaMaxBlobDistance(id, 17.0);
+		rmAddAreaConstraint(id, cnsSeaClose);
+		rmAddAreaConstraint(id, cnsHillFar);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	// OUTSIDE FORESTS
+	k = 7*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers);
+	if(cMapSize==1) k = k*12/10;
+	failCount = 0;
+	for(i=0; <k) {
+		id = rmCreateArea("Forest"+i);
+		rmSetAreaSize(id, rmAreaTilesToFraction(70), rmAreaTilesToFraction(120));
+		rmSetAreaForestType(id, chooseRand2(tOutsideForest1, tOutsideForest2));
+		rmAddAreaToClass(id, clForest);
+		rmSetAreaCoherence(id, 0.20);
+		rmSetAreaMinBlobs(id, 1);
+		rmSetAreaMaxBlobs(id, 3);
+		rmSetAreaMinBlobDistance(id, 5.0);
+		rmSetAreaMaxBlobDistance(id, 17.0);
+		rmAddAreaConstraint(id, cnsSeaClose);
+		rmAddAreaConstraint(id, cnsHillClose);
+		rmAddAreaConstraint(id, cnsForestVeryFar);
+		rmSetAreaWarnFailure(id, false);
+		if(rmBuildArea(id)==false) {
+			failCount++;
+			if(failCount>=3) break;
+		}
+	}
+
+	
+	// PLAYER NEAR GOLD MINES
+	id = rmCreateObjectDef("PlayerNearGold");
+	rmAddObjectDefItem(id, "Gold Mine Small", 1, 1.0);
+	rmSetObjectDefMinDistance(id, 17.0);
+	rmSetObjectDefMaxDistance(id, 18.0);
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsWaterClose);
+	rmPlaceObjectDefPerPlayer(id, true, 1);
+	
+	// PLAYER FAR GOLD MINES
+	id = rmCreateObjectDef("PlayerFarGold");
+	rmAddObjectDefItem(id, "Gold Mine Tiny", 1, 1.0);
+	rmSetObjectDefMinDistance(id, 27.0);
+	rmSetObjectDefMaxDistance(id, 28.0);
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsWaterClose);
+	rmAddObjectDefConstraint(id, cnsGoldFar);
+	rmPlaceObjectDefPerPlayer(id, true, 1);
+
+	// PLAYER FOOD
+	id = rmCreateObjectDef("PlayerFood");
+	rmAddObjectDefItem(id, chooseRand2(oPlayerFood1, oPlayerFood2), rmRandInt(5,8), 5.0);
+	rmSetObjectDefMinDistance(id, 17.0);
+	rmSetObjectDefMaxDistance(id, 18.0);
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsWaterFar);
+	rmPlaceObjectDefPerPlayer(id, true, 1);
+
+	// PLAYER STRAGGLERS
+	id = rmCreateObjectDef("PlayerStragglers");
+	rmAddObjectDefItem(id, oCenterStraggler, 1, 1.0);
+	rmSetObjectDefMinDistance(id, 12.0);
+	rmSetObjectDefMaxDistance(id, 15.0);
+	rmAddObjectDefConstraint(id, cnsObjectsVeryClose);
+	rmPlaceObjectDefPerPlayer(id, true, rmRandInt(4,5));
+	
+	// PLAYER TRANSPORTS
+	for(i=1; <cNumberPlayers) {
+		id = rmCreateObjectDef("PlayerTransport"+i);
+		if(rmGetPlayerCulture(i)==cCultureNorse)
+			rmAddObjectDefItem(id, "Transport Ship Norse", 1, 1.0);
+		else if(rmGetPlayerCulture(i)==cCultureGreek)
+			rmAddObjectDefItem(id, "Transport Ship Greek", 1, 1.0);
+		else
+			rmAddObjectDefItem(id, "Transport Ship Egyptian", 1, 1.0);
+		rmSetObjectDefMinDistance(id, 0.0);
+		rmSetObjectDefMaxDistance(id, rmXFractionToTiles(0.2));
+		rmAddObjectDefConstraint(id, cnsObjectsClose);
+		rmPlaceObjectDefAtLoc(id, i, rmPlayerLocXFraction(i), rmPlayerLocZFraction(i));
+	}
+	
+	// PLAYER CRATES
+	id = rmCreateObjectDef("PlayerCrates");
+	rmAddObjectDefItem(id, "Crate", rmRandInt(1,2), 2.0);
+	rmAddObjectDefItem(id, "Crate Small", rmRandInt(2,3), 2.0);
+	rmSetObjectDefMinDistance(id, 12.0);
+	rmSetObjectDefMaxDistance(id, 13.0);
+	rmPlaceObjectDefPerPlayer(id, true, 1);
+
+	rmSetStatusText("",0.60);
+
+	// CENTER STRAGGLERS
+	id = rmCreateObjectDef("CenterStragglers");
+	rmAddObjectDefItem(id, oCenterStraggler, 1, 3.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(CENTER_RADIUS*2.0));
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsPlayersFar);
+	for(i=0; <3*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	
+	// CENTER HUNTABLES 
+	k = cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/3);
+	for(i=0; <k) {
+		id = rmCreateObjectDef("CenterHuntables"+i);
+		if(rmRandInt(1,3)==1)	
+			rmAddObjectDefItem(id, oCenterHuntableBig, 2, 3.0);
+		else
+			rmAddObjectDefItem(id, chooseRand2(oCenterHuntableSmall1, oCenterHuntableSmall2), rmRandInt(4,6), 3.0);
+		rmSetObjectDefMinDistance(id, 0);
+		rmSetObjectDefMaxDistance(id, rmXFractionToTiles(CENTER_RADIUS*2.0));
+		rmAddObjectDefConstraint(id, cnsObjectsClose);
+		rmAddObjectDefConstraint(id, cnsFoodFar);
+		rmAddObjectDefConstraint(id, cnsPlayersFar);
+		rmAddObjectDefConstraint(id, cnsWaterFar);
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	}
+	
+	// CENTER HERDABLES
+	id = rmCreateObjectDef("CenterHerdables");
+	rmAddObjectDefItem(id, oCenterHerdable, 3, 4.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(CENTER_RADIUS*2.0));
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsFoodClose);
+	rmAddObjectDefConstraint(id, cnsPlayersFar);
+	k = cNumberNonGaiaPlayers+rmRandInt(0, cNumberNonGaiaPlayers/2);
+	for(i=0; <k)
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+		
+	// CENTER RELICS
+	id = rmCreateObjectDef("CenterRelics");
+	rmAddObjectDefItem(id, "Relic", 1, 1.0);
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsRelicsFar);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(CENTER_RADIUS*1.0));
+	for(i=0; <cNumberNonGaiaPlayers/2) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// CENTER ROCKS
+	id = rmCreateObjectDef("CenterRocks");
+	rmAddObjectDefItem(id, oCenterRock, 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(CENTER_RADIUS*2.0));
+	for(i=0; <3*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	
+	// CENTER DECO
+	id = rmCreateObjectDef("CenterDeco");
+	rmAddObjectDefItem(id, oCenterDeco, nCenterDeco, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(CENTER_RADIUS*1.8));
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	for(i=0; <cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// OUTSIDE SETTLEMENTS
+	id = rmCreateObjectDef("Settlements");
+	rmAddObjectDefItem(id, "Settlement", 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsSettlementsVeryFar);
+	rmAddObjectDefConstraint(id, cnsSeaFar);
+	rmAddObjectDefConstraint(id, cnsForestClose);
+	rmAddObjectDefConstraint(id, cnsImpassableLandClose);
+	rmAddObjectDefConstraint(id, cnsEdgeClose);
+	for(i=0; <2*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// OUTSIDE STRAGGLERS
+	id = rmCreateObjectDef("OutsideStragglers");
+	rmAddObjectDefItem(id, oOutsideStraggler, 1, 3.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsSeaClose);
+	for(i=0; <32*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	
+	// OUTSIDE RELICS
+	id = rmCreateObjectDef("OutsideRelics");
+	rmAddObjectDefItem(id, "Relic", 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsObjectsClose);
+	rmAddObjectDefConstraint(id, cnsRelicsVeryFar);
+	rmAddObjectDefConstraint(id, cnsSeaClose);
+	for(i=0; <cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);	
+	
+	rmSetStatusText("",0.80);
+
+	// OUTSIDE GOLD
+	k = 4*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers);
+	for(i=0; <k) {
+		id = rmCreateObjectDef("OutsideGold"+i);
+		rmAddObjectDefItem(id, chooseRand2("Gold Mine", "Gold Mine Small"), 1, 1.0);
+		rmSetObjectDefMinDistance(id, 0);
+		rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+		rmAddObjectDefConstraint(id, cnsObjectsClose);
+		rmAddObjectDefConstraint(id, cnsGoldVeryFar);
+		rmAddObjectDefConstraint(id, cnsSeaClose);
+		rmAddObjectDefConstraint(id, cnsImpassableLandClose);
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	}
+	
+	// OUTSIDE HUNTABLES
+	k = 3*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	for(i=0; <k) {
+		id = rmCreateObjectDef("OutsideHuntables"+i);
+		if(rmRandInt(1,3)==1)	
+			rmAddObjectDefItem(id, chooseRand2(oOutsideHuntableBig1, oOutsideHuntableBig2),
+				rmRandInt(2,3), 3.0);
+		else
+			rmAddObjectDefItem(id, chooseRand2(oOutsideHuntableSmall1, oOutsideHuntableSmall2),
+				rmRandInt(4,6), 3.0);
+		rmSetObjectDefMinDistance(id, 0);
+		rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+		rmAddObjectDefConstraint(id, cnsFoodVeryFar);
+		rmAddObjectDefConstraint(id, cnsSeaClose);
+		rmAddObjectDefConstraint(id, cnsForestClose);
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	}
+	
+	// OUTSIDE FORAGE
+	k = cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	for(i=0; <k) {
+		id = rmCreateObjectDef("OutsideForage"+i);
+		rmAddObjectDefItem(id, oOutsideForage, rmRandInt(6,9), 5.0);
+		rmSetObjectDefMinDistance(id, 0);
+		rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+		rmAddObjectDefConstraint(id, cnsFoodVeryFar);
+		rmAddObjectDefConstraint(id, cnsSeaClose);
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	}
+	
+	// OUTSIDE HERDABLES
+	k = 3*cNumberNonGaiaPlayers + rmRandInt(0, cNumberNonGaiaPlayers/2);
+	for(i=0; <k) {
+		id = rmCreateObjectDef("OutsideHerdables"+i);
+		rmAddObjectDefItem(id, oOutsideHerdable, rmRandInt(1,3), 3.0);
+		rmSetObjectDefMinDistance(id, 0);
+		rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+		rmAddObjectDefConstraint(id, cnsFoodFar);
+		rmAddObjectDefConstraint(id, cnsSeaClose);
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+	}
+
+	// OUTSIDE DECO 1
+	id = rmCreateObjectDef("OutsideDeco1");
+	rmAddObjectDefItem(id, oOutsideDeco1, nOutsideDeco1, 4.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsSeaClose);
+	for(i=0; <30*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// OUTSIDE DECO 2
+	id = rmCreateObjectDef("OutsideDeco2");
+	rmAddObjectDefItem(id, oOutsideDeco2, nOutsideDeco2, 4.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsSeaClose);
+	for(i=0; <13*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// OUTSIDE DECO 3
+	id = rmCreateObjectDef("OutsideDeco3");
+	rmAddObjectDefItem(id, oOutsideDeco3, nOutsideDeco3, 4.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsSeaClose);
+	for(i=0; <2*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// OUTSIDE ROCKS
+	id = rmCreateObjectDef("OutsideRocks");
+	rmAddObjectDefItem(id, oOutsideRock, 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsSeaClose);
+	for(i=0; <16*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// FISH
+	id = rmCreateObjectDef("Fish");
+	rmAddObjectDefItem(id, oFish, 3, 7.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsFoodVeryFar);
+	rmAddObjectDefConstraint(id, cnsLandClose);
+	k = 3*cNumberNonGaiaPlayers+rmRandInt(0,cNumberNonGaiaPlayers);
+	if(cMapSize==1) k = k*12/10;
+	for(i=0; <k)
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// DECO FISH
+	id = rmCreateObjectDef("DecoFish");
+	rmAddObjectDefItem(id, oDecoFish, 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsLandFar);
+	rmAddObjectDefConstraint(id, cnsObjectsVeryClose);
+	for(i=0; <3*cNumberNonGaiaPlayers/2)
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+		
+	// SHIPWRECKS
+	id = rmCreateObjectDef("Shipwrecks");
+	rmAddObjectDefItem(id, "Shipwreck", 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsNearLandClose);
+	for(i=0; <3*cNumberNonGaiaPlayers/2)
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// SEAWEED
+	id = rmCreateObjectDef("Seaweed");
+	rmAddObjectDefItem(id, "Seaweed", 2, 3.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	rmAddObjectDefConstraint(id, cnsNearLandFar);
+	rmAddObjectDefConstraint(id, cnsLandFar);
+	for(i=0; <14*cNumberNonGaiaPlayers)
+		rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// BIRDS
+	id = rmCreateObjectDef("Birds");
+	rmAddObjectDefItem(id, oBird, 1, 1.0);
+	rmSetObjectDefMinDistance(id, 0);
+	rmSetObjectDefMaxDistance(id, rmXFractionToTiles(1.0));
+	for(i=0; <2*cNumberNonGaiaPlayers) rmPlaceObjectDefAtLoc(id, 0, 0.5, 0.5);
+
+	// AUTHOR MESSAGE
+	id = rmCreateTrigger("author");
+	rmSwitchToTrigger(id);
+	rmSetTriggerPriority(3);
+	rmAddTriggerCondition("Timer");
+	 rmSetTriggerConditionParamInt("Param1", 0, false);
+	rmAddTriggerEffect("Message");
+	 rmSetTriggerEffectParamInt("Timeout", 30000, false); 
+	 rmSetTriggerEffectParam("Text", "Welcome to Shipwrecked by Matei of Woad Creations!"+" Visit us at www.woadcreations.com.", false);
+	rmAddTriggerEffect("Sound Filename");
+	 rmSetTriggerEffectParam("Sound", "lightningstrike3.wav", false);
+
+	rmSetStatusText("",1.00);
+}	
+
+
+
+

@@ -1,0 +1,20 @@
+[config]
+Vendor=Guillemot (nVidia)
+defaultdevice=tnt1and2.gfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x5810=TNT2,tnt1and2.gfx
+0x5820=TNT2 Ultra,tnt1and2.gfx
+0x5620=TNT2 M64,tnt1and2.gfx
+0x5020=GeForce256,geforce1.gfx
+0x5008=TNT Vanta,tnt1and2.gfx
+0x4D20=TNT2 M64,tnt1and2.gfx

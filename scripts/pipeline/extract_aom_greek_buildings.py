@@ -477,7 +477,15 @@ def write_multimat_glb(out_path: Path, verts, norms, uvs, groups: dict[str, list
         idx_acc = len(accessors)
         accessors.append({"bufferView": idx_bv, "componentType": 5123, "count": len(indices), "type": "SCALAR"})
 
-        is_cutout_mask = "roofage3" in mname.lower() or "plants" in mname.lower()
+        # Grass BRGs use the RGBA atlas alpha to recortar as folhas; descartá-lo
+        # transforma o quad inteiro em uma placa texturizada.
+        is_cutout_mask = (
+            "roofage3" in mname.lower()
+            or "plants" in mname.lower()
+            or "grass" in mname.lower()
+            or "settlement" in mname.lower()
+            or "shared03" in mname.lower()
+        )
         png_bytes = _load_material_png(mname, tex_idx, is_cutout_mask)
         mat_pbr: dict = {"metallicFactor": 0.02, "roughnessFactor": 0.86}
         mat_obj: dict = {"name": mname or "AoMMaterial", "pbrMetallicRoughness": mat_pbr, "doubleSided": True}

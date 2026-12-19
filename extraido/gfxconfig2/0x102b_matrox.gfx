@@ -1,0 +1,26 @@
+
+[config]
+Vendor=Matrox
+defaultDevice=parhelia.gfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x2527=G550,g550.gfx
+0x0525=G400 or G450,g400.gfx
+0x0521=G200 AGP,<nosupport>
+0x0520=G200 PCI,<nosupport>
+0x1001=G100 AGP,<nosupport>
+0x1000=G100 PCI,<nosupport>
+0x051F=Millennium2 AGP,<nosupport>
+0x051B=Millennium2 PCI,<nosupport>
+0x0519=Millennium,<nosupport>
+0x051A=Mystique,<nosupport>
+

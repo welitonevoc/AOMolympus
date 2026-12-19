@@ -1,0 +1,17 @@
+// suck-diddly-uck: they appear to use the save device ID for Kyro I and Kyro II :(
+
+[config]
+Vendor=ST Microelectronics PowerVR
+defaultdevice=kyro.gfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x0010=KYRO 1 or KYRO 2,kyro.gfx

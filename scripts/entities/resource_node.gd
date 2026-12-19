@@ -14,6 +14,9 @@ const MapEcology = preload("res://scripts/world/olympus_map_ecology.gd")
 
 var remaining: float = 450.0
 var variant: String = ""
+var fatten_capacity: float = 0.0
+var fatten_rate: float = 0.55
+var auto_gather_rate: float = 0.0
 var _tree_felled: bool = false
 var _visual_root: Node3D
 var _highlight_ring: MeshInstance3D
@@ -24,6 +27,13 @@ func setup(kind: String, amount: float, p_variant: String = "") -> void:
 	resource_kind = kind
 	max_amount = amount
 	remaining = amount
+	if variant == "goat":
+		fatten_capacity = 300.0
+		fatten_rate = 0.25
+		auto_gather_rate = 0.25
+	else:
+		fatten_capacity = amount * 1.5
+		fatten_rate = 0.55
 
 
 func _ready() -> void:
@@ -160,15 +170,16 @@ func _process(delta: float) -> void:
 				if tree != null:
 					for u in tree.get_nodes_in_group("faction_player"):
 						if is_instance_valid(u) and u is Node3D:
-							if (u as Node3D).global_position.distance_squared_to(global_position) <= 121.0:
+							if (u as Node3D).global_position.distance_squared_to(global_position) <= 144.0:
 								owner_faction = "player"
 								flash_target()
 								GameState.notify("%s convertido! Selecione para guiar até a base." % get_display_name(), false)
 								break
 		else:
-			var fatten_cap: float = max_amount * 1.5
-			if remaining > 0.0 and remaining < fatten_cap:
-				remaining = minf(fatten_cap, remaining + 0.55 * delta)
+			if remaining > 0.0 and remaining < fatten_capacity:
+				remaining = minf(fatten_capacity, remaining + fatten_rate * delta)
+			if auto_gather_rate > 0.0:
+				_auto_gather_nearby_villagers(delta)
 
 	# 2. Movimento comandado pelo jogador (Herdables convertidos)
 	if _has_move_target and is_herdable():
@@ -244,6 +255,7 @@ func harvest(requested: float) -> float:
 		return 0.0
 
 	var is_animal: bool = is_fauna_animal()
+	var is_herdable_food: bool = is_herdable()
 
 	if resource_kind == "wood" and not _tree_felled:
 		_tree_felled = true
@@ -255,7 +267,7 @@ func harvest(requested: float) -> float:
 			fall_tw.parallel().tween_property(_visual_root, "position:y", 0.25, 0.85)
 
 	# Mecânica Canônica AoM: Caça viva vs Carcaça de Alimento
-	if is_animal and not _is_carcass:
+	if is_animal and not is_herdable_food and not _is_carcass:
 		_is_carcass = true
 		set_physics_process(false)
 		# Animal de caça tomba em carcaça ao ser abatido pelos caçadores
@@ -275,7 +287,7 @@ func harvest(requested: float) -> float:
 		var ratio: float = clampf(remaining / maxf(1.0, max_amount), 0.35, 1.0)
 		if _visual_root != null:
 			_visual_root.scale = Vector3.ONE * ratio
-	elif is_animal and _is_carcass:
+	elif is_animal and not is_herdable_food and _is_carcass:
 		var ratio: float = clampf(remaining / maxf(1.0, max_amount), 0.4, 1.0)
 		if _visual_root != null:
 			_visual_root.scale = Vector3(ratio, 1.0, ratio)
@@ -284,6 +296,29 @@ func harvest(requested: float) -> float:
 		depleted.emit(self)
 		queue_free()
 	return taken
+
+
+func _auto_gather_nearby_villagers(delta: float) -> void:
+	var scene_tree: SceneTree = get_tree()
+	if scene_tree == null:
+		return
+	for node in scene_tree.get_nodes_in_group("faction_player"):
+		if not is_instance_valid(node) or not node is UnitActor:
+			continue
+		var villager := node as UnitActor
+		if villager.unit_kind != "villager" or villager.faction != "player":
+			continue
+		if villager.global_position.distance_squared_to(global_position) > 144.0:
+			continue
+		var gathered: float = minf(auto_gather_rate * delta, remaining)
+		if gathered <= 0.0:
+			return
+		remaining -= gathered
+		GameState.add_resource("food", gathered)
+		if remaining <= 0.01:
+			depleted.emit(self)
+			queue_free()
+			return
 
 
 func is_depleted() -> bool:

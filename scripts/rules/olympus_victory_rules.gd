@@ -12,7 +12,7 @@ signal victory_evaluated(mode: String, winner_faction: String, reason: String)
 
 enum VictoryMode {
 	CONQUEST,      ## Aniquilacao total de centros urbanos e forcas militares
-	SUDDEN_DEATH,  ## Destruicao da Cidadela / Centro da Vila principal encerra a partida
+	SUDDEN_DEATH,  ## Sem assentamentos por 150 segundos encerra a partida
 	WONDER,        ## Construir e defender Maravilha por 600 segundos
 	LIGHTNING,     ## Conquista acelerada
 	REGICIDE       ## Perda do heroi/rei encerra a partida
@@ -20,6 +20,7 @@ enum VictoryMode {
 
 const WONDER_DEFAULT_COUNTDOWN: float = 600.0  ## 10 minutos classicos do AoM
 const GRACE_PERIOD_SECONDS: float = 10.0       ## 10s iniciais de carencia (como no AoM XS)
+const SUDDEN_DEATH_RECOVERY_SECONDS: float = 150.0
 
 @export var mode: VictoryMode = VictoryMode.CONQUEST
 @export var grace_period: float = GRACE_PERIOD_SECONDS
@@ -35,6 +36,8 @@ var _wonder_notified_milestones: Dictionary = {
 	"player": {},
 	"enemy": {}
 }
+var _sudden_death_timers: Dictionary = {"player": -1.0, "enemy": -1.0}
+var _sudden_death_warned: Dictionary = {"player": false, "enemy": false}
 
 
 func _ready() -> void:
@@ -62,6 +65,10 @@ func _on_match_started(_p: String, _e: String) -> void:
 	_eval_accumulator = 0.0
 	_wonder_timers["player"] = -1.0
 	_wonder_timers["enemy"] = -1.0
+	_sudden_death_timers["player"] = -1.0
+	_sudden_death_timers["enemy"] = -1.0
+	_sudden_death_warned["player"] = false
+	_sudden_death_warned["enemy"] = false
 	_wonder_notified_milestones["player"].clear()
 	_wonder_notified_milestones["enemy"].clear()
 
@@ -74,6 +81,8 @@ func _process(delta: float) -> void:
 
 	# Processa cronometros regressivos de Maravilha (ativo em qualquer modo que permita Maravilha ou modo WONDER)
 	_process_wonder_timers(delta)
+	if mode == VictoryMode.SUDDEN_DEATH:
+		_process_sudden_death_timers(delta)
 
 	# Checagem periodica a cada 2.5s (similar ao timer do AoM XS)
 	_eval_accumulator += delta
@@ -122,34 +131,43 @@ func register_building_destroyed(building: BuildingActor) -> void:
 
 	if building.building_kind == "town_center":
 		if mode == VictoryMode.SUDDEN_DEATH:
-			_handle_sudden_death_tc_lost(building.faction)
+			_update_sudden_death_faction(building.faction)
 
 
-func _handle_sudden_death_tc_lost(faction: String) -> void:
-	# No modo Morte Subita (rmsuddendeathvc.xs), se todos os centros de cidade cairem, derrota imediata
-	var tcs: Array[Node] = []
-	if faction == "player":
-		tcs = get_tree().get_nodes_in_group("player_town_centers")
-	else:
-		tcs = get_tree().get_nodes_in_group("enemy_town_centers")
+func _process_sudden_death_timers(delta: float) -> void:
+	for faction in ["player", "enemy"]:
+		_update_sudden_death_faction(faction)
+		var remaining: float = float(_sudden_death_timers[faction])
+		if remaining < 0.0:
+			continue
+		remaining = maxf(0.0, remaining - delta)
+		_sudden_death_timers[faction] = remaining
+		if remaining <= 30.0 and not bool(_sudden_death_warned[faction]):
+			_sudden_death_warned[faction] = true
+			GameState.notify("Morte Súbita: %s tem 30 segundos para recuperar um assentamento." % ("você" if faction == "player" else "o inimigo"), faction == "player")
+		if remaining <= 0.0:
+			var winner: String = "enemy" if faction == "player" else "player"
+			victory_evaluated.emit("sudden_death", winner, "Sem assentamento por 150 segundos")
+			GameState.finish_match("defeat" if faction == "player" else "victory")
+			return
 
-	var active_count: int = 0
-	for tc in tcs:
-		if is_instance_valid(tc) and not tc.is_queued_for_deletion():
-			if tc is BuildingActor and not tc.is_dead():
-				active_count += 1
-			elif not (tc is BuildingActor):
-				active_count += 1
 
-	if active_count <= 1: # O centro atual acabou de cair
-		if faction == "player":
-			victory_evaluated.emit("sudden_death", "enemy", "Centro da Vila aliado destruido em Morte Subita")
-			GameState.notify("💀 MORTE SÚBITA: Seu Centro de Cidade ruiu! Derrota!", true)
-			GameState.finish_match("defeat")
-		else:
-			victory_evaluated.emit("sudden_death", "player", "Centro da Vila inimigo destruido em Morte Subita")
-			GameState.notify("🏆 MORTE SÚBITA: Centro de Cidade inimigo aniquilado! Vitória!", false)
-			GameState.finish_match("victory")
+func _update_sudden_death_faction(faction: String) -> void:
+	var group_name: String = "player_town_centers" if faction == "player" else "enemy_town_centers"
+	var has_center: bool = false
+	for tc in get_tree().get_nodes_in_group(group_name):
+		if is_instance_valid(tc) and not tc.is_queued_for_deletion() and tc is BuildingActor and not tc.is_dead():
+			has_center = true
+			break
+	if has_center:
+		if float(_sudden_death_timers[faction]) >= 0.0:
+			GameState.notify("Assentamento recuperado. Contagem cancelada.", faction == "player")
+		_sudden_death_timers[faction] = -1.0
+		_sudden_death_warned[faction] = false
+	elif float(_sudden_death_timers[faction]) < 0.0:
+		_sudden_death_timers[faction] = SUDDEN_DEATH_RECOVERY_SECONDS
+		_sudden_death_warned[faction] = false
+		GameState.notify("Morte Súbita: %s tem 2min30s para recuperar um assentamento." % ("você" if faction == "player" else "o inimigo"), faction == "player")
 
 
 func _process_wonder_timers(delta: float) -> void:

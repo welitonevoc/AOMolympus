@@ -1,0 +1,369 @@
+void code(string xs="") {
+	rmAddTriggerEffect("SetIdleProcessing");
+	 rmSetTriggerEffectParam("IdleProc", "true); "+xs+" trSetUnitIdleProcessing(true");
+}
+
+// Main entry point for random map script
+void main(void) {
+	rmSetStatusText("",0.01);
+	int myEnvironment = rmRandInt(1,2);
+	int myPlayerNumber = 8;
+	rmSetMapSize(400,400);
+	if (cMapSize == 1) {
+		rmSetMapSize(500,500);
+	}
+	rmSetSeaLevel(0);
+	if (myEnvironment == 1) rmSetSeaType("North Atlantic Ocean");
+	else rmSetSeaType("Mediterranean Sea");
+	rmTerrainInitialize("GrassB",0);
+	rmSetGaiaCiv(cCivZeus);
+	rmSetLightingSet("Alfheim");
+// DONE_BASIC_MAP_INFO
+
+// Define some constants
+	int i	= 0;
+	int j	= 0;
+	int k	= 0;
+	int l	= 0;
+	string dummy	= "";
+	int armydummy	= 0;
+	int c = cNumberNonGaiaPlayers;
+// DONE_DEFINE_CONSTANTS
+
+// Define some classes
+	int myUnitClass = rmDefineClass("Unit Class");
+	int cow3 = rmDefineClass("cow3");
+	int myAvoidUnitClass = rmCreateClassDistanceConstraint("Avoid Unit Class Distance Constraint",myUnitClass,0.5);
+	int moo3 = rmCreateClassDistanceConstraint("moo3",cow3,30.0);
+// DONE_DEFINE_CLASSES
+
+// Define some constraints
+	int myLandConstraint	= rmCreateTerrainDistanceConstraint("land constraint","land",false,3.0);
+// DONE_SETTING_CONSTRAINTS
+
+int moo = rmDefineClass("moo");
+int moo2 = rmDefineClass("moo2");
+int cow=rmCreateClassDistanceConstraint("cow", moo, 20);
+int cow2=rmCreateClassDistanceConstraint("cow2", moo, 10);
+
+// Create Area: Main Island
+	int myIsland = rmCreateArea("Island");
+	rmSetAreaTerrainType(myIsland,"GrassB");
+	rmSetAreaBaseHeight(myIsland,0);
+	rmSetAreaCoherence(myIsland,1.0);
+	rmSetAreaHeightBlend(myIsland,10);
+	rmSetAreaLocation(myIsland,0.5,0.5);
+	rmSetAreaSize(myIsland,1,1);
+	rmSetAreaSmoothDistance(myIsland,5);
+	rmBuildArea(myIsland);
+// DONE_SETTING_ISLAND
+
+	for (i=1; <= 30) {
+	int myIsland3 = rmCreateArea("myIsland3"+i);
+	rmSetAreaForestType(myIsland3,"Mixed Oak forest");
+	rmSetAreaBaseHeight(myIsland3, 3);
+	rmSetAreaCoherence(myIsland3,-1.0);
+	rmSetAreaHeightBlend(myIsland3,10);
+	rmSetAreaSize(myIsland3,0.01,0.01);
+	rmSetAreaSmoothDistance(myIsland3,5);
+	rmAddAreaToClass(myIsland3, moo);
+	rmAddAreaConstraint(myIsland3, cow);
+	rmBuildArea(myIsland3);
+	}
+
+	for (i=1; <= 20) {
+	int myIsland4 = rmCreateArea("myIsland4"+i);
+	if (i <= 10)rmSetAreaTerrainType(myIsland4, "GrassA");
+	else rmSetAreaTerrainType(myIsland4, "GrassDirt25");
+	rmSetAreaBaseHeight(myIsland4, -2);
+	rmSetAreaCoherence(myIsland4,-1.0);
+	rmSetAreaHeightBlend(myIsland4,10);
+	rmSetAreaSize(myIsland4,0.01,0.01);
+	rmSetAreaSmoothDistance(myIsland4,5);
+	rmAddAreaToClass(myIsland4, moo);
+	rmAddAreaConstraint(myIsland4, cow2);
+	rmBuildArea(myIsland4);
+	}
+
+// Player
+	rmPlacePlayersSquare(0.38,0.0,0.0);
+	float idTerrainLayerFraction = rmAreaTilesToFraction(500); // Gives a constant Player Terrain
+	for(i = 1; <= c) {
+		int id = rmCreateArea("Player"+i);
+		rmAddAreaRemoveType(id, "tree");
+		rmSetAreaCoherence(id,1.0);
+		rmSetAreaSize(id,rmAreaTilesToFraction(1600),rmAreaTilesToFraction(1600));
+		rmSetAreaLocPlayer(id,i);
+		rmSetPlayerArea(i,id);
+		rmSetAreaTerrainType(id,"GrassB");
+		rmSetAreaBaseHeight(id,0);
+		rmSetAreaHeightBlend(id,1);
+		rmSetAreaSize(id,idTerrainLayerFraction,idTerrainLayerFraction);
+		if (i==1) int BaseAreaP1 = id;
+		if (i==2) int BaseAreaP2 = id;
+		if (i==3) int BaseAreaP3 = id;
+		if (i==4) int BaseAreaP4 = id;
+		if (i==5) int BaseAreaP5 = id;
+		if (i==6) int BaseAreaP6 = id;
+		if (i==7) int BaseAreaP7 = id;
+		if (i==8) int BaseAreaP8 = id;
+		rmBuildArea(id);
+	}
+// DONE_SETTING_PLAYER
+
+// Create Base
+	for(i = 1; <= c) {
+		int myBase = rmCreateObjectDef("Base Pl"+i);
+		rmAddObjectDefConstraint(myBase,myLandConstraint);
+		rmAddObjectDefItem(myBase,"Settlement Level 1",1,5.0);
+		rmAddObjectDefItem(myBase,"Camera Start",1,5.0);
+		rmAddObjectDefItem(myBase,"Cow",10,20.0);
+		rmAddObjectDefItem(myBase,"Gold Mine",1,20.0);
+		rmAddObjectDefToClass(myBase,myUnitClass);
+		rmPlaceObjectDefAtLoc(myBase,i,rmPlayerLocXFraction(i),rmPlayerLocZFraction(i),1);
+		dummy = ""+rmGetUnitPlaced(myBase,0);
+		k = rmCreateArmy(i,"BaseP"+i);
+		rmAddUnitsToArmy(i,k,myBase);
+		if (i==1) {string BasePl1  = dummy; int BaseP1   = k;}
+		else if (i==2) {string BasePl2	= dummy; int BaseP2	= k;}
+		else if (i==3) {string BasePl3	= dummy; int BaseP3	= k;}
+		else if (i==4) {string BasePl4	= dummy; int BaseP4	= k;}
+		else if (i==5) {string BasePl5	= dummy; int BaseP5	= k;}
+		else if (i==6) {string BasePl6	= dummy; int BaseP6	= k;}
+		else if (i==7) {string BasePl7	= dummy; int BaseP7	= k;}
+		else if (i==8) {string BasePl8	= dummy; int BaseP8	= k;}
+	}
+// DONE_SETTING_BASE
+
+// Create Army MyArmyName1
+	for (j=1; <= 1) {
+		int myMyArmyName1 = rmCreateObjectDef("MyArmyName1No"+j);
+		rmAddObjectDefItem(myMyArmyName1,"Gold Mine",1,10.0);
+		rmAddObjectDefToClass(myMyArmyName1,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName1,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName1,0,myIsland,100);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName1,0);
+		armydummy = rmCreateArmy(0,"MyArmyName1No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName1);
+		if (j==1) {int MyArmyName1No1   = armydummy; string MyArmyName1ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName2
+	for (j=1; <= 1) {
+		int myMyArmyName2 = rmCreateObjectDef("MyArmyName2No"+j);
+		rmAddObjectDefItem(myMyArmyName2,"Fish - Salmon",1,10.0);
+		rmAddObjectDefToClass(myMyArmyName2,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName2,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName2,0,myIsland,100);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName2,0);
+		armydummy = rmCreateArmy(0,"MyArmyName2No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName2);
+		if (j==1) {int MyArmyName2No1   = armydummy; string MyArmyName2ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName3
+	for (j=1; <= 1) {
+		int myMyArmyName3 = rmCreateObjectDef("MyArmyName3No"+j);
+		rmAddObjectDefItem(myMyArmyName3,"Berry bush",10,10.0);
+		rmAddObjectDefToClass(myMyArmyName3,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName3,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName3,0,myIsland,20);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName3,0);
+		armydummy = rmCreateArmy(0,"MyArmyName3No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName3);
+		if (j==1) {int MyArmyName3No1   = armydummy; string MyArmyName3ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName4
+	for (j=1; <= 1) {
+		int myMyArmyName4 = rmCreateObjectDef("MyArmyName4No"+j);
+		rmAddObjectDefItem(myMyArmyName4,"Blowing leaves",1,10.0);
+		rmAddObjectDefToClass(myMyArmyName4,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName4,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName4,0,myIsland,50);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName4,0);
+		armydummy = rmCreateArmy(0,"MyArmyName4No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName4);
+		if (j==1) {int MyArmyName4No1   = armydummy; string MyArmyName4ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName5
+	for (j=1; <= 1) {
+		int myMyArmyName5 = rmCreateObjectDef("MyArmyName5No"+j);
+		rmAddObjectDefItem(myMyArmyName5,"relic",1,10.0);
+		rmAddObjectDefToClass(myMyArmyName5,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName5,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName5,0,myIsland,30);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName5,0);
+		armydummy = rmCreateArmy(0,"MyArmyName5No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName5);
+		if (j==1) {int MyArmyName5No1   = armydummy; string MyArmyName5ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName6
+	for (j=1; <= 1) {
+		int myMyArmyName6 = rmCreateObjectDef("MyArmyName6No"+j);
+		rmAddObjectDefItem(myMyArmyName6,"Elk",5,10.0);
+		rmAddObjectDefToClass(myMyArmyName6,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName6,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName6,0,myIsland,50);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName6,0);
+		armydummy = rmCreateArmy(0,"MyArmyName6No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName6);
+		if (j==1) {int MyArmyName6No1   = armydummy; string MyArmyName6ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName7
+	for (j=1; <= 1) {
+		int myMyArmyName7 = rmCreateObjectDef("MyArmyName7No"+j);
+		rmAddObjectDefItem(myMyArmyName7,"mist",5,10.0);
+		rmAddObjectDefToClass(myMyArmyName7,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName7,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName7,0,myIsland,50);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName7,0);
+		armydummy = rmCreateArmy(0,"MyArmyName7No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName7);
+		if (j==1) {int MyArmyName7No1   = armydummy; string MyArmyName7ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName8
+	for (j=1; <= 1) {
+		int myMyArmyName8 = rmCreateObjectDef("MyArmyName8No"+j);
+		rmAddObjectDefItem(myMyArmyName8,"hawk",1,40.0);
+		rmAddObjectDefToClass(myMyArmyName8,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName8,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName8,0,myIsland,30);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName8,0);
+		armydummy = rmCreateArmy(0,"MyArmyName8No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName8);
+		if (j==1) {int MyArmyName8No1   = armydummy; string MyArmyName8ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName9
+	for (j=1; <= 1) {
+		int myMyArmyName9 = rmCreateObjectDef("MyArmyName9No"+j);
+		rmAddObjectDefItem(myMyArmyName9,"bush",10,10.0);
+		rmAddObjectDefToClass(myMyArmyName9,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName9,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName9,0,myIsland,60);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName9,0);
+		armydummy = rmCreateArmy(0,"MyArmyName9No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName9);
+		if (j==1) {int MyArmyName9No1   = armydummy; string MyArmyName9ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName10
+	for (j=1; <= 1) {
+		int myMyArmyName10 = rmCreateObjectDef("MyArmyName10No"+j);
+		rmAddObjectDefItem(myMyArmyName10,"oak tree",1,40.0);
+		rmAddObjectDefToClass(myMyArmyName10,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName10,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName10,0,myIsland,1000);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName10,0);
+		armydummy = rmCreateArmy(0,"MyArmyName10No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName10);
+		if (j==1) {int MyArmyName10No1   = armydummy; string MyArmyName10ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName11
+	for (j=1; <= 1) {
+		int myMyArmyName11 = rmCreateObjectDef("MyArmyName11No"+j);
+		rmAddObjectDefItem(myMyArmyName11,"settlement",1,40.0);
+		rmAddObjectDefToClass(myMyArmyName11,cow3);
+		rmAddObjectDefToClass(myMyArmyName11,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName11,myAvoidUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName11,moo3);
+		rmPlaceObjectDefInArea(myMyArmyName11,0,myIsland,c*10);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName11,0);
+		armydummy = rmCreateArmy(0,"MyArmyName11No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName11);
+		if (j==1) {int MyArmyName11No1   = armydummy; string MyArmyName11ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName12
+	for (j=1; <= c) {
+		int myMyArmyName12 = rmCreateObjectDef("MyArmyName12No"+j);
+		rmAddObjectDefItem(myMyArmyName12,"GaiaCreepflowers",50,30.0);
+		rmAddObjectDefToClass(myMyArmyName12,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName12,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName12,j,myIsland,30);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName12,0);
+		armydummy = rmCreateArmy(0,"MyArmyName12No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName12);
+		if (j==1) {int MyArmyName12No1   = armydummy; string MyArmyName12ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName13
+	for (j=1; <= 1) {
+		int myMyArmyName13 = rmCreateObjectDef("MyArmyName13No"+j);
+		rmAddObjectDefItem(myMyArmyName13,"taproot small",1,30.0);
+		rmAddObjectDefToClass(myMyArmyName13,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName13,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName13,0,myIsland,30);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName13,0);
+		armydummy = rmCreateArmy(0,"MyArmyName13No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName13);
+		if (j==1) {int MyArmyName13No1   = armydummy; string MyArmyName13ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+// Create Army MyArmyName14
+	for (j=1; <= 1) {
+		int myMyArmyName14 = rmCreateObjectDef("MyArmyName14No"+j);
+		rmAddObjectDefItem(myMyArmyName14,"Pine",1,30.0);
+		rmAddObjectDefToClass(myMyArmyName14,myUnitClass);
+		rmAddObjectDefConstraint(myMyArmyName14,myAvoidUnitClass);
+		rmPlaceObjectDefInArea(myMyArmyName14,0,myIsland,1000);
+		dummy = ""+rmGetUnitPlaced(myMyArmyName14,0);
+		armydummy = rmCreateArmy(0,"MyArmyName14No"+j);
+		rmAddUnitsToArmy(0,armydummy,myMyArmyName14);
+		if (j==1) {int MyArmyName14No1   = armydummy; string MyArmyName14ObjectNo1  = dummy;}
+	}
+// DONE_SETTING_ARMY
+
+	rmCreateTrigger("1");
+	rmSwitchToTrigger(rmTriggerID("1"));
+	rmAddTriggerCondition("Timer");
+	rmSetTriggerConditionParamInt("Param1",0);
+	rmAddTriggerEffect("Overlay Text");
+    	rmSetTriggerEffectParam("Text","AOM's Off Limit Supremecy - By Nottud");
+	rmAddTriggerEffect("Send Chat");
+    	rmSetTriggerEffectParamInt("PlayerID",0);
+    	rmSetTriggerEffectParam("Message", "<color=1,0,0>Features:</color>");
+	rmAddTriggerEffect("Send Chat");
+    	rmSetTriggerEffectParamInt("PlayerID", 0);
+    	rmSetTriggerEffectParam("Message", "<color=1,1,0>Every unit that costs population now costs 1 population</color>");
+	rmAddTriggerEffect("Send Chat");
+    	rmSetTriggerEffectParamInt("PlayerID", 0);
+    	rmSetTriggerEffectParam("Message", "<color=0,1,0>Build limit on all buildings and units is off</color>");
+	code("for(i = 1; <= 12) {");
+	code("trQuestVarSet(\"ModProtoRandomQV\",0);");
+	code("while(999>=trQuestVarGet(\"ModProtoRandomQV\")) {");
+	code("trModifyProtounit(\"\"+kbGetProtoUnitName(trQuestVarGet(\"ModProtoRandomQV\")),i,10,999999999);");
+	code("trQuestVarSet(\"ModProtoRandomQV\", trQuestVarGet(\"ModProtoRandomQV\")+1);}");
+	code("}");
+	code("for(i = 1; <= 12) {");
+	code("trQuestVarSet(\"m\", 0);");
+	code("while(999>=trQuestVarGet(\"m\")){");
+	code("trQuestVarSet(\"g\",kbGetPopSlots(i,1*trQuestVarGet(\"m\")));");
+	code("if(1*trQuestVarGet(\"g\")>0){");
+	code("trModifyProtounit(\"\"+kbGetProtoUnitName(trQuestVarGet(\"m\")),i,6,1-trQuestVarGet(\"g\"));}");
+	code("trQuestVarSet(\"m\",trQuestVarGet(\"m\")+1);}}");
+	rmSetTriggerPriority(4);
+	rmSetTriggerActive(true);
+	rmSetTriggerRunImmediately(false);
+	rmSetTriggerLoop(false);
+	rmSetStatusText("",1.00);
+}

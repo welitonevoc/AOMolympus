@@ -80,6 +80,8 @@ var villager_priority_preset: String = "balanced"
 
 var flaming_weapons_timer: float = 0.0
 var eclipse_timer: float = 0.0
+var nomad_ceasefire_timer: float = 0.0
+var nomad_tc_build_work_rate: float = 1.0
 var powers_cast_count: int = 0
 
 # --- Era dos Deuses (T5) — Estado de invocacao divina ---
@@ -106,11 +108,20 @@ func _process(delta: float) -> void:
 		flaming_weapons_timer = maxf(0.0, flaming_weapons_timer - delta)
 	if eclipse_timer > 0.0:
 		eclipse_timer = maxf(0.0, eclipse_timer - delta)
+	if nomad_ceasefire_timer > 0.0:
+		nomad_ceasefire_timer = maxf(0.0, nomad_ceasefire_timer - delta)
 
 
 func get_active_arena_size() -> float:
 	var spec: Dictionary = PantheonCatalog.get_map_size(active_map_size)
 	return float(spec.get("meters", 220.0))
+
+
+func is_nomad_attack_building_blocked(kind: String) -> bool:
+	if nomad_ceasefire_timer <= 0.0:
+		return false
+	var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
+	return float(spec.get("attack_damage", 0.0)) > 0.0
 
 
 func start_new_match(
@@ -189,6 +200,8 @@ func start_new_match(
 	box_select_mode = false
 	flaming_weapons_timer = 0.0
 	eclipse_timer = 0.0
+	nomad_ceasefire_timer = 0.0
+	nomad_tc_build_work_rate = 1.0
 	powers_cast_count = 0
 	chosen_minor_gods.clear()
 	advancing_minor_god.clear()

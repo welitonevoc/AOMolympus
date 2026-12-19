@@ -1,0 +1,17 @@
+
+// if the device id and vendor id come back as zero, this file is used as a hack-o-tron to find the right driver
+
+[drivers]
+nv4_disp.dll=0x10de
+
+
+// these are used to strstr in order, so put generic things like "geforce" after specific things like "geforce4"
+
+[0x10de]
+GeForce2=0x0101
+GeForce3=0x0200
+GeForce4=0x0250
+GeForce1=0x0101
+GeForce=0x0101
+
+

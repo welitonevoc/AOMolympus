@@ -1,0 +1,1423 @@
+///////////////////////////////////////////////////////////////////////////////////////
+//                                                                                   //
+// This is a                                                                         //
+//  __  __  __        __  ____      ____                     _                 _     // 
+// |  \/  | \ \      / / |  _ \    |  _ \   _ __    ___     (_)   ___    ___  | |_   // 
+// | |\/| |  \ \ /\ / /  | | | |   | |_) | | '__|  / _ \    | |  / _ \  / __| | __|  //
+// | |  | |   \ V  V /   | |_| |   |  __/  | |    | (_) |   | | |  __/ | (__  | |_   //
+// |_|  |_|    \_/\_/    |____/    |_|     |_|     \___/   _/ |  \___|  \___|  \__|  //
+//                                                        |__/                       // 
+//   Map             : Amazonas                                                      //
+//   RM Author       : kalus                                                         //
+//   Description     : Amazonas:                                                     //
+//   Remarks         : The trigonometric functions are stolen from The Void RMS by   //
+//                     Wolfenhex. Many thanks to Wolfenhex for providing these       //
+//                     functions. His RMS can be found here:                         //
+//                     http://aom.heavengames.com/downloads/showfile.php?fileid=1377 //
+//                     Many thanks go to Matei and TOS for their contributions about //
+//                     Trigger injection.                                            //
+//                     Special thanks to reyk: This map uses lots of his terrain-mod //
+//                     terrains and forests!                                         //
+//-----------------------------------------------------------------------------------//
+//   History         : kalus   one day in 2003  creation                             //
+//                     kalus   12. Jul 2004 Added comments                           //
+//                     kalus   17. Aug 2004 Minor trigger changes                    //
+///////////////////////////////////////////////////////////////////////////////////////
+
+//==============================================================================
+// the following section uses the pseudo-array technique suggested by Matei
+//==============================================================================
+float cpX0=0;
+float cpX1=0; float cpX2=0; float cpX3=0; float cpX4=0;
+float cpX5=0; float cpX6=0; float cpX7=0; float cpX8=0;
+float cpX9=0; float cpX10=0; float cpX11=0; float cpX12=0;
+float cpX13=0; float cpX14=0; float cpX15=0; float cpX16=0;
+float cpX17=0; float cpX18=0; float cpX19=0; float cpX20=0;
+float getControlPointX(int p=0) 
+{
+   if (p==0) { return(cpX0); }
+   else if(p==1) {return(cpX1);} else if(p==2) {return(cpX2);} else if(p==3) {return(cpX3);} 
+   else if(p==4) {return(cpX4);} else if(p==5) {return(cpX5);} else if(p==6) {return(cpX6);}
+   else if(p==7) {return(cpX7);} else if(p==8) {return(cpX8);} else if(p==9) {return(cpX9);} 
+   else if(p==10) {return(cpX10);} else if(p==11) {return(cpX11);} else if(p==12) {return(cpX12);}
+}
+void setControlPointX(int p=0, float v=0)
+{
+   if (p==0) { cpX0 = v; }
+   else if(p==1) {cpX1 = v;} else if(p==2) {cpX2 = v;} else if(p==3) {cpX3 = v;} 
+   else if(p==4) {cpX4 = v;} else if(p==5) {cpX5 = v;} else if(p==6) {cpX6 = v;} 
+   else if(p==7) {cpX7 = v;} else if(p==8) {cpX8 = v;} else if(p==9) {cpX9 = v;} 
+   else if(p==10) {cpX10 = v;} else if(p==11) {cpX11 = v;} else if(p==12) {cpX12 = v;} 
+   else if(p==13) {cpX13 = v;} else if(p==14) {cpX14 = v;} else if(p==15) {cpX15 = v;} 
+   else if(p==16) {cpX16 = v;} else if(p==17) {cpX17 = v;} else if(p==18) {cpX18 = v;} 
+   else if(p==19) {cpX19 = v;} else if(p==20) {cpX20 = v;}
+}
+
+float cpZ0=0;
+float cpZ1=0; float cpZ2=0; float cpZ3=0; float cpZ4=0;
+float cpZ5=0; float cpZ6=0; float cpZ7=0; float cpZ8=0;
+float cpZ9=0; float cpZ10=0; float cpZ11=0; float cpZ12=0;
+float cpZ13=0; float cpZ14=0; float cpZ15=0; float cpZ16=0;
+float cpZ17=0; float cpZ18=0; float cpZ19=0; float cpZ20=0;
+float getControlPointZ(int p=0) 
+{
+   if (p==0) { return(cpZ0); }
+   else if(p==1) {return(cpZ1);} else if(p==2) {return(cpZ2);} else if(p==3) {return(cpZ3);} 
+   else if(p==4) {return(cpZ4);} else if(p==5) {return(cpZ5);} else if(p==6) {return(cpZ6);}
+   else if(p==7) {return(cpZ7);} else if(p==8) {return(cpZ8);} else if(p==9) {return(cpZ9);} 
+   else if(p==10) {return(cpZ10);} else if(p==11) {return(cpZ11);} else if(p==12) {return(cpZ12);}
+}
+void setControlPointZ(int p=0, float v=0)
+{
+   if (p==0) { cpZ0 = v; }
+   else if(p==1) {cpZ1 = v;} else if(p==2) {cpZ2 = v;} else if(p==3) {cpZ3 = v;} 
+   else if(p==4) {cpZ4 = v;} else if(p==5) {cpZ5 = v;} else if(p==6) {cpZ6 = v;} 
+   else if(p==7) {cpZ7 = v;} else if(p==8) {cpZ8 = v;} else if(p==9) {cpZ9 = v;} 
+   else if(p==10) {cpZ10 = v;} else if(p==11) {cpZ11 = v;} else if(p==12) {cpZ12 = v;} 
+   else if(p==13) {cpZ13 = v;} else if(p==14) {cpZ14 = v;} else if(p==15) {cpZ15 = v;} 
+   else if(p==16) {cpZ16 = v;} else if(p==17) {cpZ17 = v;} else if(p==18) {cpZ18 = v;} 
+   else if(p==19) {cpZ19 = v;} else if(p==20) {cpZ20 = v;}
+}
+
+// use this array to store all sorted player locations. Necessary to determine the positions of the mountains
+// between the player areas.
+float playerLocX1=0; float playerLocX2=0; float playerLocX3=0; float playerLocX4=0;
+float playerLocX5=0; float playerLocX6=0; float playerLocX7=0; float playerLocX8=0;
+float playerLocX9=0; float playerLocX10=0; float playerLocX11=0; float playerLocX12=0;
+float getPlayerLocX(int p=1) {
+	if(p==1) {return(playerLocX1);} else if(p==2) {return(playerLocX2);} else if(p==3) {return(playerLocX3);} 
+	else if(p==4) {return(playerLocX4);} else if(p==5) {return(playerLocX5);} else if(p==6) {return(playerLocX6);}
+	else if(p==7) {return(playerLocX7);} else if(p==8) {return(playerLocX8);} else if(p==9) {return(playerLocX9);} 
+	else if(p==10) {return(playerLocX10);} else if(p==11) {return(playerLocX11);} else if(p==12) {return(playerLocX12);}
+}
+void setPlayerLocX(int p=1, float v=0) {
+	if(p==1) {playerLocX1 = v;} else if(p==2) {playerLocX2 = v;} else if(p==3) {playerLocX3 = v;} 
+	else if(p==4) {playerLocX4 = v;} else if(p==5) {playerLocX5 = v;} else if(p==6) {playerLocX6 = v;} 
+	else if(p==7) {playerLocX7 = v;} else if(p==8) {playerLocX8 = v;} else if(p==9) {playerLocX9 = v;} 
+	else if(p==10) {playerLocX10 = v;} else if(p==11) {playerLocX11 = v;} else if(p==12) {playerLocX12 = v;} 
+}
+//==============================================================================
+// pseudo-arrays END
+//==============================================================================
+
+//==============================================================================
+// modifyProtoUnitFor -- I think I have taken this one from Norse Wars by Matei
+//==============================================================================
+void modifyProtoUnitFor(int player=0, string unit="", int field=1, float delta=0.0)
+{
+   rmAddTriggerEffect("Modify Protounit");
+   rmSetTriggerEffectParam("PlayerID", ""+player, false);
+   rmSetTriggerEffectParam("ProtoUnit", unit, false);
+   rmSetTriggerEffectParam("Field", ""+field, false);
+   rmSetTriggerEffectParam("Delta", ""+delta, false);
+}
+
+const int cHitpoints=0;
+const int cSpeed=1;
+const int cLOS=2;
+const int cTrainPoints=3;
+const int cBuildPoints=4;
+const int cMaxContained=5;
+const int cPopCount=6;
+const int cPopCapAdd=7;
+const int cLifespan=8;
+const int cRechargeTime=9;
+const int cBuildLimit=10;
+const int cRange=11;
+const int cMinRange=12;
+const int cNumProjectiles=13;
+const int cHealingRate=14;
+const int cHealingRange=15;
+const int cCostGold=16;
+const int cCostWood=17;
+const int cCostFood=18;
+const int cCostFavor=19;
+const int cCarryCapacityGold=20;
+const int cCarryCapacityWood=21;
+const int cCarryCapacityFood=22;
+const int cCarryCapacityFavor=23;
+const int cUnitTypeBolderWall=1068;
+
+//==============================================================================
+// changeProtoUnits -- change the temple to have almost infinite HP. Otherwise
+// it burns. GRRR!
+// grant watch tower technology to all players.
+//==============================================================================
+void changeProtoUnits()
+{
+   int id=rmCreateTrigger("changeProtounits");
+   rmSwitchToTrigger(id);
+   rmSetTriggerLoop(false);
+   rmSetTriggerPriority(4);
+   modifyProtoUnitFor(0, "Temple Overgrown", cHitpoints, 100000);
+
+   for(i=1; <cNumberPlayers)
+   {
+      rmAddTriggerEffect("Set Tech Status");
+      rmSetTriggerEffectParamInt("PlayerID", i);
+      rmSetTriggerEffectParam("TechID", "27"); // cTechWatchTower == 27
+      rmSetTriggerEffectParam("Status", "4"); // active == 4
+	}
+
+   rmSetTriggerActive(true);
+   rmSetTriggerRunImmediately(true);
+}
+
+//==============================================================================
+//  convertForests -- make all forest objects belong to player 0 (gaia)
+//  This function uses a trigger injection method suggested by Matei or TOS
+//  (I don't remember)
+//==============================================================================
+void convertForests()
+{
+   int id = rmCreateTrigger("Convert Forests");
+   rmSwitchToTrigger(id);
+   rmSetTriggerLoop(false);
+   rmSetTriggerPriority(4);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("From Player", "0", false);
+   rmSetTriggerEffectParam("Message", "\");/*", false);
+   /******** START of custom trigger code ********/
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/xsSetContextPlayer(1);/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/trUnitSelectClear();/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/int id=kbUnitQueryCreate(\"Query\"); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetPlayerID(id, 1); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 527); /*", false); // 527 = cUnitTypeBolderWall
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/int numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/trUnitConvert(0); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQueryResetData(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetPlayerID(id, 1); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 718); /*", false); // 718 = cUnitTypeAudrey
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQueryResetData(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetPlayerID(id, 1); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 301); /*", false); // 301 = cUnitTypeAudreyBase
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQueryResetData(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetPlayerID(id, 1); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 733); /*", false); // 733 = cUnitTypeGaiaForestTree 
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQueryResetData(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetPlayerID(id, 1); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 293); /*", false); // 293 = cUnitTypeGaiaFlowers
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQueryResetData(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetPlayerID(id, 1); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 745); /*", false); // 745 = cUnitTypeHesperidesTree
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/kbUnitQuerySetUnitType(id, 408); /*", false); // 408 = cUnitTypePig
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/numberFound=kbUnitQueryExecute(id); /*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/for (i=0; < numberFound) trUnitSelectByID(kbUnitQueryGetResult(id, i));/*", false);
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*/trUnitConvert(0); /*", false);
+   /******** END of custom trigger code ********/
+   rmAddTriggerEffect("Send Chat");
+   rmSetTriggerEffectParam("Message", "*///\"", false);
+   rmSetTriggerActive(true);
+   rmSetTriggerRunImmediately(true);
+
+   id = rmCreateTrigger("Cleanup");
+   rmSwitchToTrigger(id);
+   rmSetTriggerLoop(false);
+   rmSetTriggerPriority(4);
+   rmAddTriggerEffect("Reveal Map");
+   rmSetTriggerActive(true);
+   rmSetTriggerRunImmediately(true);
+
+}
+
+float X=0.0;
+float Z=0.0;
+int N=5;
+const string waterType="Dirt River";
+const string mountainType="Greek";
+float smallRiverFrac=0.5;
+int classMountain=-1;
+
+//==============================================================================
+//  _pow -- taken from Fire Void by Wolfenhex
+//==============================================================================
+float _pow(float n = 0,int x = 0)
+{
+   float r = n;
+   for(i = 1; < x)
+   {
+      r = r * n;
+   }
+   return (r);
+}
+
+//==============================================================================
+// Bezier -- 
+// General Bezier curve
+// Number of control points is n+1
+// 0 <= mu < 1    IMPORTANT, the last point is not computed
+// It takes uses the control points stored in the conrolpoints array. This array
+// has to be initialized before calling this function.
+// since we cannot return a vector here, we will store the result of this function
+// in the global variables X and Z
+//==============================================================================
+void Bezier(float mu=1.0)
+{
+   int n=N;
+   int k=0;
+   int kn=0;
+   int nn=0;
+   int nkn=0;
+   float blend=0.0;
+   float muk=0.0;
+   float munk=0.0;
+   X = 0.0;
+   Z = 0.0;
+
+   muk = 1.0;
+   munk = _pow(1.0-mu,n);
+
+   for (k=0;<=n)
+   {
+      nn = n;
+      kn = k;
+      nkn = n - k;
+      blend = muk * munk;
+      muk = muk * mu;
+      munk = munk / (1.0-mu);
+      while (nn >= 1)
+      {
+         blend = blend * nn;
+         nn=nn-1;
+         if (kn > 1)
+      	{
+	         float knfl=kn;
+            blend = blend / knfl;
+            kn = kn-1;
+         }
+         if (nkn > 1)
+	      {
+            float nknfl=nkn;
+            blend = blend / nknfl;
+            nkn = nkn-1;
+         }
+      }
+      X = X + (getControlPointX(k) * blend);
+      Z = Z + (getControlPointZ(k) * blend);
+   }
+}
+
+//==============================================================================
+// createControlPoints -- Initializes the control-points-array
+//==============================================================================
+void createControlPoints(void)
+{
+   for(i=0; <= N)
+   {
+      float ifl=i;
+      float Nfl=N;
+      float x= ifl * (1.0 / Nfl);
+      float z=rmRandFloat(0.25, 0.75); // keep the river in the middle of the map
+      setControlPointX(i, x);
+      setControlPointZ(i, z);
+   }
+}
+
+//==============================================================================
+// createSmallRiverControlPoints -- Initializes the control-points-array for the
+// small side-rivers
+//==============================================================================
+void createSmallRiverControlPoints(float xp=0.0, float zp=0.0)
+{
+   setControlPointX(0, xp);
+   setControlPointZ(0, zp);
+   smallRiverFrac=rmRandFloat(0.3, 0.45);
+   bool smallRiverDir=false;
+   if(rmRandInt(0,1) == 0)
+      smallRiverDir=true;
+   int smallN=rmRandInt(3,5);
+   for(i=1; <= smallN)
+   {
+      float ifl=i;
+      float Nfl=smallN;
+      float x=rmRandFloat(0, 1);
+      float z = 0.5;
+      if(smallRiverDir == true)
+         z = zp + (ifl * (smallRiverFrac / Nfl));
+      else
+         z = zp - (ifl * (smallRiverFrac / Nfl));
+      setControlPointX(i, x);
+      setControlPointZ(i, z);
+   }
+}
+
+//==============================================================================
+// enhanceMountain -- Beautify the mountains
+//==============================================================================
+void enhanceMountain(int parentID=-1)
+{
+   for(i=0; < rmRandInt(2,5))
+   {
+      // Create the area.
+      int mountainID=rmCreateArea("Mountain"+parentID+" Beautifier"+i, parentID);
+      // Set the size.
+      rmSetAreaSize(mountainID, rmAreaTilesToFraction(20), rmAreaTilesToFraction(150));
+      rmAddAreaToClass(mountainID, classMountain);
+      // Set type.
+      rmSetAreaCliffType(mountainID, mountainType);
+//      rmSetAreaCliffType(mountainID, "CliffNorseA");
+//      rmSetAreaTerrainType(mountainID, "CliffNorseB");
+      // Cliff style
+      rmSetAreaCliffEdge(mountainID, 1, 1.0, 0.0, 1.0, 0);
+      rmSetAreaCliffHeight(mountainID, 4, 1.0, 0.7);
+
+      rmSetAreaHeightBlend(mountainID, 1);
+      rmSetAreaMinBlobs(mountainID, 3);
+      rmSetAreaMaxBlobs(mountainID, 8);
+      rmSetAreaMinBlobDistance(mountainID, 10.0);
+      rmSetAreaMaxBlobDistance(mountainID, 24.0);
+      rmSetAreaCoherence(mountainID, 0.0);
+      rmBuildArea(mountainID);
+   }
+   for(i=0; < 8)
+   {
+      int mountainForestID=rmCreateArea("mountain forest"+i+"For"+parentID, parentID);
+//      int shortAvoidImpassable=rmCreateCliffEdgeDistanceConstraint("mountain forest avoid cliff edge", parentID, 6.0);
+//      int shortAvoidMountainBeauty=rmCreateClassDistanceConstraint("mountain forest avoid mountain beauty", classMountainBeauty, 3.0);
+      rmSetAreaSize(mountainForestID, rmAreaTilesToFraction(30), rmAreaTilesToFraction(250));
+      rmSetAreaWarnFailure(mountainForestID, false);
+      rmSetAreaForestType(mountainForestID, "Granite XP");
+//      rmAddAreaConstraint(mountainForestID, forestSettleConstraint);
+//      rmAddAreaConstraint(mountainForestID, allObjConstraint);
+//      rmAddAreaConstraint(mountainForestID, forestConstraint);
+//      rmAddAreaConstraint(mountainForestID, playerConstraint);
+//      rmAddAreaConstraint(mountainForestID, shortAvoidImpassable);
+//      rmAddAreaConstraint(mountainForestID, shortAvoidMountainBeauty);
+//      rmAddAreaConstraint(mountainForestID, avoidMountains);
+//      rmAddAreaConstraint(mountainForestID, avoidInitMountain);
+//      rmAddAreaToClass(mountainForestID, classForest);
+      
+      rmBuildArea(mountainForestID);
+   }
+}
+
+//==============================================================================
+// main -- Main entry point for random map script
+//==============================================================================
+void main(void)
+{
+   createControlPoints();
+
+  // Text
+   rmSetStatusText("",0.01);
+
+   // Set size.
+   int playerTiles=9000;
+   if(cMapSize == 1)
+   {
+      playerTiles = 12000;
+      rmEchoInfo("Large map");
+   }
+   int size=2.0*sqrt(cNumberNonGaiaPlayers*playerTiles);
+//   int sizez=1.2*size;
+   int sizez=size;
+   rmEchoInfo("Map size="+size+"m x "+sizez+"m");
+   rmSetMapSize(size, sizez);
+
+   // Set up default water.
+   rmSetSeaLevel(0.0);
+   rmSetSeaType(waterType);
+
+   // Init map.
+   rmTerrainInitialize("GrassB");
+//   rmSetLightingSet("ghost lake");
+//   rmSetLightingSet("Dawn");
+
+   // Define some classes.
+   int classRiver=rmDefineClass("River Class");
+   int classInitMountain=rmDefineClass("InitMountain Class");
+   int classPlayer=rmDefineClass("Player Class");
+   rmDefineClass("starting settlement");
+   classMountain=rmDefineClass("Mountain Class");
+   int classPatch=rmDefineClass("Patches Class");
+
+// ==================================================
+// DEFINE SOME CONSTRAINTS
+// ==================================================
+   // Player area constraint.
+   int playerConstraint=rmCreateClassDistanceConstraint("stay away from players", classPlayer, 12.0);
+   int veryShortPlayerConstraint=rmCreateClassDistanceConstraint("short away from players", classPlayer, 0.01);
+
+   // Settlements
+   int shortAvoidSettlement=rmCreateTypeDistanceConstraint("short avoid settlement", "AbstractSettlement", 10.0);
+   int farAvoidSettlement=rmCreateTypeDistanceConstraint("TCs avoid TCs by long distance", "AbstractSettlement", 50.0);
+   int farStartingSettleConstraint=rmCreateClassDistanceConstraint("objects avoid player TCs", rmClassID("starting settlement"), 60.0);
+
+   // avoid edge of map
+   int edgeConstraint=rmCreateBoxConstraint("edge of map", rmXTilesToFraction(6), rmZTilesToFraction(6), 1.0-rmXTilesToFraction(6), 1.0-rmZTilesToFraction(6));
+   int shortEdgeConstraint=rmCreateBoxConstraint("short edge of map", rmXTilesToFraction(2), rmZTilesToFraction(2), 1.0-rmXTilesToFraction(2), 1.0-rmZTilesToFraction(2));
+
+   // Avoid impassable land
+   int avoidImpassableLand=rmCreateTerrainDistanceConstraint("avoid impassable land", "land", false, 10.0);
+   if(cNumberTeams > 7)
+      avoidImpassableLand=rmCreateTerrainDistanceConstraint("avoid impassable land by less", "land", false, 6.0);
+   int farAvoidImpassableLand=rmCreateTerrainDistanceConstraint("far avoid impassable land", "land", false, 20.0);
+   if(cNumberTeams > 7)
+      farAvoidImpassableLand=rmCreateTerrainDistanceConstraint("far avoid impassable land by not so much", "land", false, 8.0);
+   int shortAvoidImpassableLand=rmCreateTerrainDistanceConstraint("short avoid impassable land", "land", false, 5.0);
+   int avoidShore=rmCreateTerrainDistanceConstraint("stay in middle of ocean", "land", true, 5.0);
+   int avoidBuildings=rmCreateTypeDistanceConstraint("avoid buildings", "Building", 10.0);
+   
+   // Food
+   int avoidHerdable=rmCreateTypeDistanceConstraint("avoid herdable", "herdable", 20.0);
+   int avoidFood=rmCreateTypeDistanceConstraint("avoid other food sources", "food", 6.0);
+   int avoidFoodFar=rmCreateTypeDistanceConstraint("avoid food by more", "food", 20.0);
+//   int avoidPredator=rmCreateTypeDistanceConstraint("avoid predator", "animalPredator", 20.0);
+
+   // Avoid mountains
+   int avoidMountains=rmCreateClassDistanceConstraint("Avoid Mountains", classMountain, 6.0);
+   int shortAvoidInitMountain=rmCreateClassDistanceConstraint("short avoid init mountain", classInitMountain, 1.0);
+   int avoidInitMountain=rmCreateClassDistanceConstraint("avoid init mountain", classInitMountain, 6.0);
+
+   // Gold
+   int avoidGold=rmCreateTypeDistanceConstraint("avoid gold", "gold", 30.0);
+   int shortAvoidGold=rmCreateTypeDistanceConstraint("short avoid gold", "gold", 10.0);
+   
+   // Stay near shore
+   int nearShore=rmCreateTerrainMaxDistanceConstraint("near shore", "water", true, 5.0);
+
+// ==================================================
+// DEFINE OBJECTS
+// ==================================================
+   
+   // Close Objects
+   int startingSettlementID=rmCreateObjectDef("starting settlement");
+   rmAddObjectDefItem(startingSettlementID, "Settlement Level 1", 1, 0.0);
+   rmAddObjectDefToClass(startingSettlementID, rmClassID("starting settlement"));
+   rmSetObjectDefMinDistance(startingSettlementID, 0.0);
+   rmSetObjectDefMaxDistance(startingSettlementID, 0.0);
+   rmAddObjectDefConstraint(startingSettlementID, edgeConstraint);
+
+    int stragglerTreeID=rmCreateObjectDef("straggler tree");
+   rmAddObjectDefItem(stragglerTreeID, "pine", 1, 0.0);
+   rmSetObjectDefMinDistance(stragglerTreeID, 0.0);
+   rmSetObjectDefMaxDistance(stragglerTreeID, 25.0);
+   rmAddObjectDefConstraint(stragglerTreeID, avoidBuildings);
+   rmAddObjectDefConstraint(stragglerTreeID, shortAvoidImpassableLand);
+
+   // gold avoids gold
+   int startingGoldID=rmCreateObjectDef("Starting gold");
+   rmAddObjectDefItem(startingGoldID, "Gold mine", 1, 0.0);
+   rmSetObjectDefMinDistance(startingGoldID, 0.0);
+   rmSetObjectDefMaxDistance(startingGoldID, 20.0);
+   rmAddObjectDefConstraint(startingGoldID, shortAvoidImpassableLand);
+   rmAddObjectDefConstraint(startingGoldID, avoidBuildings);
+
+   int closeBerriesID=rmCreateObjectDef("close berries");
+   rmAddObjectDefItem(closeBerriesID, "berry bush", rmRandInt(4,6), 4.0);
+   rmSetObjectDefMinDistance(closeBerriesID, 0.0);
+   rmSetObjectDefMaxDistance(closeBerriesID, 15.0);
+   rmAddObjectDefConstraint(closeBerriesID, shortAvoidImpassableLand);
+   rmAddObjectDefConstraint(closeBerriesID, avoidBuildings);
+   rmAddObjectDefConstraint(closeBerriesID, shortAvoidGold);
+
+   int closeHippoID=rmCreateObjectDef("close Rhino");
+   rmAddObjectDefItem(closeHippoID, "rhinocerous", 1, 1.0);
+   rmSetObjectDefMinDistance(closeHippoID, 30.0);
+   rmSetObjectDefMaxDistance(closeHippoID, 50.0);
+   rmAddObjectDefConstraint(closeHippoID, avoidImpassableLand);
+
+   int closePigsID=rmCreateObjectDef("close Pigs");
+   rmAddObjectDefItem(closePigsID, "pig", rmRandInt(2,4), 2.0);
+   rmSetObjectDefMinDistance(closePigsID, 25.0);
+   rmSetObjectDefMaxDistance(closePigsID, 30.0);
+   rmAddObjectDefConstraint(closePigsID, avoidImpassableLand);
+   rmAddObjectDefConstraint(closePigsID, avoidFood);
+
+   int closeGazelleID=rmCreateObjectDef("close gazelles");
+   rmAddObjectDefItem(closeGazelleID, "gazelle", rmRandInt(3,8), 4.0);
+   rmSetObjectDefMinDistance(closeGazelleID, 25.0);
+   rmSetObjectDefMaxDistance(closeGazelleID, 30.0);
+   rmAddObjectDefConstraint(closeGazelleID, avoidImpassableLand);
+   rmAddObjectDefConstraint(closeGazelleID, avoidFood);
+
+   // medium objects
+   // gold avoids gold and Settlements
+   int mediumGoldID=rmCreateObjectDef("medium gold");
+   rmAddObjectDefItem(mediumGoldID, "Gold mine", 1, 0.0);
+   rmSetObjectDefMinDistance(mediumGoldID, 60.0);
+   rmSetObjectDefMaxDistance(mediumGoldID, 130.0);
+   rmAddObjectDefConstraint(mediumGoldID, avoidGold);
+   rmAddObjectDefConstraint(mediumGoldID, edgeConstraint);
+   rmAddObjectDefConstraint(mediumGoldID, farStartingSettleConstraint);
+   rmAddObjectDefConstraint(mediumGoldID, shortAvoidImpassableLand);
+   rmAddObjectDefConstraint(mediumGoldID, avoidInitMountain);
+
+   int mediumPigsID=rmCreateObjectDef("medium pigs");
+   rmAddObjectDefItem(mediumPigsID, "pig", rmRandInt(2,3), 4.0);
+   rmSetObjectDefMinDistance(mediumPigsID, 50.0);
+   rmSetObjectDefMaxDistance(mediumPigsID, 120.0);
+   rmAddObjectDefConstraint(mediumPigsID, shortAvoidImpassableLand);
+   rmAddObjectDefConstraint(mediumPigsID, avoidFoodFar);
+   rmAddObjectDefConstraint(mediumPigsID, farStartingSettleConstraint);
+   rmAddObjectDefConstraint(mediumPigsID, avoidInitMountain);
+
+   // This map will either use elephants, giraffe, or zebra as the extra huntable food.
+   int avoidHuntable=rmCreateTypeDistanceConstraint("avoid huntable", "huntable", 20.0);
+   int bonusHuntableID=rmCreateObjectDef("bonus huntable");
+   float bonusChance=rmRandFloat(0, 1);
+   if(bonusChance<0.5)   
+      rmAddObjectDefItem(bonusHuntableID, "elephant", 2, 4.0);
+   else if(bonusChance<0.75)
+      rmAddObjectDefItem(bonusHuntableID, "giraffe", 3, 6.0);
+   else
+      rmAddObjectDefItem(bonusHuntableID, "rhinocerous", 2, 8.0);
+   rmSetObjectDefMinDistance(bonusHuntableID, 0.0);
+   rmSetObjectDefMaxDistance(bonusHuntableID, 600);
+   rmAddObjectDefConstraint(bonusHuntableID, farStartingSettleConstraint);
+   rmAddObjectDefConstraint(bonusHuntableID, avoidHuntable);
+   rmAddObjectDefConstraint(bonusHuntableID, avoidImpassableLand);
+   rmAddObjectDefConstraint(bonusHuntableID, avoidInitMountain);
+  
+   // Pick hippos
+   int bonusHuntableID2=rmCreateObjectDef("bonus huntable2");
+   bonusChance=rmRandFloat(0, 1);
+   if(bonusChance<0.8)   
+      rmAddObjectDefItem(bonusHuntableID2, "hippo", 2, 2.0);
+   else
+      rmAddObjectDefItem(bonusHuntableID2, "Water Buffalo", 3, 3.0);
+   rmSetObjectDefMinDistance(bonusHuntableID2, 0.0);
+   rmSetObjectDefMaxDistance(bonusHuntableID2, 600);
+   rmAddObjectDefConstraint(bonusHuntableID2, farStartingSettleConstraint);
+   rmAddObjectDefConstraint(bonusHuntableID2, nearShore);
+   rmAddObjectDefConstraint(bonusHuntableID2, avoidInitMountain);
+
+   int farCrocsID=rmCreateObjectDef("far Crocs");
+   rmAddObjectDefItem(farCrocsID, "crocodile", rmRandInt(1,2), 0.0);
+   rmSetObjectDefMinDistance(farCrocsID, 50.0);
+   rmSetObjectDefMaxDistance(farCrocsID, 100.0);
+   rmAddObjectDefConstraint(farCrocsID, farStartingSettleConstraint);
+   rmAddObjectDefConstraint(farCrocsID, nearShore);
+
+   // far objects
+
+   // gold avoids gold, Settlements and TCs
+   int farGoldID=rmCreateObjectDef("far gold");
+   rmAddObjectDefItem(farGoldID, "Gold mine", 1, 0.0);
+   rmSetObjectDefMinDistance(farGoldID, 120.0);
+   rmSetObjectDefMaxDistance(farGoldID, 180.0);
+   rmAddObjectDefConstraint(farGoldID, avoidGold);
+   rmAddObjectDefConstraint(farGoldID, edgeConstraint);
+   rmAddObjectDefConstraint(farGoldID, shortAvoidSettlement);
+   rmAddObjectDefConstraint(farGoldID, avoidImpassableLand);
+   rmAddObjectDefConstraint(farGoldID, avoidInitMountain);
+
+   int farPigsID=rmCreateObjectDef("far pigs");
+   rmAddObjectDefItem(farPigsID, "pig", rmRandInt(1,2), 4.0);
+   rmSetObjectDefMinDistance(farPigsID, 120.0);
+   rmSetObjectDefMaxDistance(farPigsID, 180.0);
+   rmAddObjectDefConstraint(farPigsID, avoidHerdable);
+   rmAddObjectDefConstraint(farPigsID, shortAvoidImpassableLand);
+   rmAddObjectDefConstraint(farPigsID, avoidInitMountain);
+
+   // Relics 
+   int relicID=rmCreateObjectDef("relic");
+   rmAddObjectDefItem(relicID, "relic", 1, 0.0);
+   rmSetObjectDefMinDistance(relicID, 40.0);
+   rmSetObjectDefMaxDistance(relicID, 150.0);
+   rmAddObjectDefConstraint(relicID, rmCreateTypeDistanceConstraint("relic vs relic", "relic", 70.0));
+   rmAddObjectDefConstraint(relicID, shortAvoidImpassableLand);
+   rmAddObjectDefConstraint(relicID, farStartingSettleConstraint);
+   rmAddObjectDefConstraint(relicID, avoidMountains);
+
+// ==================================================
+// PLAYER AREAS
+// ==================================================
+   if(cNumberNonGaiaPlayers < 3)
+   {
+      rmPlacePlayersLine(0.5, 0.08, 0.5, 0.92);
+   }
+   else if(cNumberTeams < 3)
+   {
+      rmSetPlacementTeam(0);
+      rmPlacePlayersLine(0.12, 0.08, 0.88, 0.08, 20, 10); /* x z x2 z2 */
+      rmSetPlacementTeam(1);
+      rmPlacePlayersLine(0.12, 0.92, 0.88, 0.92, 20, 10);
+   } 
+   else    
+   {
+      int numLeft=cNumberNonGaiaPlayers/2;
+      int numRight=cNumberNonGaiaPlayers-numLeft;
+      float dist=0.0;
+      float numFloat=0.0;
+      float iFloat=0.0;
+      rmEchoInfo("numLeft="+numLeft);
+      rmEchoInfo("numRight="+numRight);
+      for(i=0; < numLeft)
+      {
+   	   numFloat=numLeft-1.0;
+         dist=0.76/numFloat;
+	      iFloat=i;
+	      rmPlacePlayer(i+1, 0.12 + iFloat*dist, 0.08);
+      }
+      for(i=0; < numRight)
+      {
+   	   numFloat=numRight-1.0;
+         dist=0.76/numFloat;
+      	iFloat=i;
+	      rmPlacePlayer(i+numLeft+1, 0.12 + iFloat*dist, 0.92);
+      }
+   }
+
+   for(k=0; <2)
+   {
+      // Create the area.
+      int initMountain=rmCreateArea("Initial Mountain"+k);
+      rmAddAreaToClass(initMountain, classInitMountain);
+      // Set the size.
+      rmSetAreaSize(initMountain, 0.18, 0.22);
+      // Set the location.
+      if(k==0)
+         rmSetAreaLocation(initMountain, 0.5, 0.01);
+      else
+         rmSetAreaLocation(initMountain, 0.5, 0.97);
+
+      // Set type.
+      rmSetAreaCliffType(initMountain, mountainType);
+      rmSetAreaTerrainType(initMountain, "CliffGreekB");
+      // Cliff style
+      rmSetAreaCliffEdge(initMountain, 1, 1.0, 0.0, 1.0, 0);
+      rmSetAreaCliffPainting(initMountain, true, true, true, 1.5, false);
+
+      rmSetAreaCliffHeight(initMountain, 7, 1.0, 0.65);
+
+      rmSetAreaHeightBlend(initMountain, 1.8);
+      rmSetAreaMinBlobs(initMountain, 10);
+      rmSetAreaMaxBlobs(initMountain, 30);
+      rmSetAreaMinBlobDistance(initMountain, 10.0);
+      rmSetAreaMaxBlobDistance(initMountain, 20.0);
+      rmSetAreaSmoothDistance(initMountain, 10);
+      rmSetAreaCoherence(initMountain, 0.5);
+      if(k==0)
+         rmAddAreaInfluenceSegment(initMountain, 0.0, 0.01, 1.0, 0.01);
+      else
+         rmAddAreaInfluenceSegment(initMountain, 0.0, 0.99, 1.0, 0.99);
+
+      rmBuildArea(initMountain);
+   }
+
+   float playerFraction=rmAreaTilesToFraction(1800);
+   for(i=1; <cNumberPlayers)
+   {
+      // Create the area.
+     int parent=rmAreaID("Initial Mountain0");
+     if(rmPlayerLocZFraction(i) > 0.5)
+         parent=rmAreaID("Initial Mountain1");
+      int id=rmCreateArea("Player"+i, parent);
+      // Assign to the player.
+      rmSetPlayerArea(i, id);
+      // Set the size.
+      rmSetAreaSize(id, playerFraction, playerFraction);
+      rmAddAreaToClass(id, classPlayer);
+      // Add constraints.
+      rmAddAreaConstraint(id, playerConstraint); 
+      // Set the location.
+      rmSetAreaLocPlayer(id, i);
+      // Set type.
+      rmSetAreaTerrainType(id, "CliffGreekB");
+      rmSetAreaMinBlobs(id, 1);
+      rmSetAreaMaxBlobs(id, 3);
+      rmSetAreaMinBlobDistance(id, 10.0);
+      rmSetAreaMaxBlobDistance(id, 20.0);
+      rmSetAreaSmoothDistance(id, 10);
+      rmSetAreaCoherence(id, 0.5);
+   }
+
+   // Build the player areas.
+   rmBuildAllAreas();
+
+    // Set up player areas.
+    // Set up player garden areas.
+   for(i=1; <cNumberPlayers)
+   {
+      // Create the area.
+      int playerGarden=rmCreateArea("PlayerGarden"+i);
+      // Set the size.
+      rmSetAreaSize(playerGarden, rmAreaTilesToFraction(300), rmAreaTilesToFraction(400));
+      // Add constraints.
+      rmAddAreaConstraint(playerGarden,veryShortPlayerConstraint); 
+      rmAddAreaConstraint(playerGarden,shortAvoidInitMountain); 
+      // Set the location.
+      if(rmPlayerLocZFraction(i) > 0.5)
+         rmSetAreaLocation(playerGarden, rmPlayerLocXFraction(i), rmPlayerLocZFraction(i)-0.20);
+      else
+         rmSetAreaLocation(playerGarden, rmPlayerLocXFraction(i), rmPlayerLocZFraction(i)+0.20);
+      // Set type.
+      rmSetAreaTerrainType(playerGarden, "MarshA");
+   }
+
+   // Build the areas.
+   rmBuildAllAreas();
+
+   rmSetStatusText("",0.1);
+   
+   // Ramps between player areas and the ground
+   for(i=1; <cNumberPlayers)
+   {
+      int rampID=rmCreateConnection("ramp"+i);
+      rmSetConnectionType(rampID, cConnectAreas, true, 1.0);
+      rmSetConnectionWidth(rampID, 12, 2);
+      rmSetConnectionHeightBlend(rampID, 3);
+      rmSetConnectionBaseHeight(rampID, 3.0); // halfway between ground and mountain
+      rmSetConnectionSmoothDistance(rampID, 10.0);
+      rmSetConnectionSmoothDistance(rampID, 10.0);
+      rmSetConnectionCoherence(rampID, 0.0);
+//      rmAddConnectionTerrainReplacement(rampID, "GrassA", "GreekRoadA");
+//      rmAddConnectionTerrainReplacement(rampID, "GrassB", "GreekRoadA");
+      rmAddConnectionTerrainReplacement(rampID, "cliffGreekA", "CliffGreekB");
+//      rmAddConnectionTerrainReplacement(rampID, "GrassB", "CliffGreekB");
+//      rmAddConnectionTerrainReplacement(rampID, "GrassDirt25", "GreekRoadA");
+//      rmAddConnectionTerrainReplacement(rampID, "GrassDirt50", "GreekRoadA");
+      rmAddConnectionToClass(rampID, classPlayer);
+      int myOwnClass=rmDefineClass("RampClass"+i);
+      rmAddConnectionToClass(rampID, myOwnClass);
+      rmAddConnectionArea(rampID, rmAreaID("Player"+i));
+      rmAddConnectionArea(rampID, rmAreaID("PlayerGarden"+i));
+
+      rmBuildConnection(rampID);
+   }
+
+// ==================================================
+// RIVERS
+// ==================================================
+
+   float myWallHeight=2.0;
+   float ploinkSize=3.0;
+    
+   int smallRiver1Start=rmRandInt(0, 50);
+   int smallRiver2Start=rmRandInt(0, 50);
+   int smallRiver3Start=rmRandInt(0, 50);
+   int smallRiver4Start=rmRandInt(0, 50);
+
+   float smallRiver1StartX=0.5;
+   float smallRiver2StartX=0.5;
+   float smallRiver3StartX=0.5;
+   float smallRiver4StartX=0.5;
+
+   float smallRiver1StartZ=0.5;
+   float smallRiver2StartZ=0.5;
+   float smallRiver3StartZ=0.5;
+   float smallRiver4StartZ=0.5;
+
+   for(i=0; < 50)
+   {
+      float ifl=i;
+      float mu= ifl * (1.0/50.0);
+      Bezier(mu);
+      int areaID = rmCreateArea("River Area"+i);
+      rmSetAreaWarnFailure(areaID, false);
+      rmSetAreaCoherence(areaID,0.9);
+      rmSetAreaLocation(areaID,X,Z);
+      rmSetAreaSize(areaID,rmXMetersToFraction(ploinkSize),rmZMetersToFraction(ploinkSize));
+      rmSetAreaBaseHeight(areaID,myWallHeight);
+      rmAddAreaToClass(areaID,classRiver);
+      rmSetAreaWaterType(areaID, waterType);
+      rmAddAreaConstraint(areaID, playerConstraint);
+
+      if(smallRiver1Start == i)
+      {
+         smallRiver1StartX=X;
+         smallRiver1StartZ=Z;
+      }
+      if(smallRiver2Start == i)
+      {
+         smallRiver2StartX=X;
+         smallRiver2StartZ=Z;
+      }
+      if(smallRiver3Start == i)
+      {
+         smallRiver3StartX=X;
+         smallRiver3StartZ=Z;
+      }
+      if(smallRiver4Start == i)
+      {
+         smallRiver4StartX=X;
+         smallRiver4StartZ=Z;
+      }
+   }
+
+   createSmallRiverControlPoints(smallRiver1StartX, smallRiver1StartZ);
+   float smallRiverPloinkSize=1.8;
+   for(i=0; < 50)
+   {
+      ifl=i;
+      mu= ifl * (smallRiverFrac/50.0);
+      Bezier(mu);
+      areaID = rmCreateArea("Small River 1 Area"+i);
+      rmSetAreaCoherence(areaID,0.9);
+      rmSetAreaLocation(areaID,X,Z);
+      rmSetAreaSize(areaID,rmXMetersToFraction(smallRiverPloinkSize),rmZMetersToFraction(smallRiverPloinkSize));
+      rmSetAreaBaseHeight(areaID,myWallHeight);
+      rmAddAreaToClass(areaID,classRiver);
+      rmSetAreaWaterType(areaID, waterType);
+      rmAddAreaConstraint(areaID, playerConstraint);
+      rmSetAreaWarnFailure(areaID, false);
+//      smallRiverPloinkSize = smallRiverPloinkSize - 0.02;
+   }
+   createSmallRiverControlPoints(smallRiver2StartX, smallRiver2StartZ);
+   smallRiverPloinkSize=1.8;
+   for(i=0; < 50)
+   {
+      ifl=i;
+      mu= ifl * (smallRiverFrac/50.0);
+      Bezier(mu);
+      areaID = rmCreateArea("Small River 2 Area"+i);
+      rmSetAreaCoherence(areaID,0.9);
+      rmSetAreaLocation(areaID,X,Z);
+      rmSetAreaSize(areaID,rmXMetersToFraction(smallRiverPloinkSize),rmZMetersToFraction(smallRiverPloinkSize));
+      rmSetAreaBaseHeight(areaID,myWallHeight);
+      rmAddAreaToClass(areaID,classRiver);
+      rmSetAreaWaterType(areaID, waterType);
+      rmAddAreaConstraint(areaID, playerConstraint);
+      rmSetAreaWarnFailure(areaID, false);
+//      smallRiverPloinkSize = smallRiverPloinkSize - 0.02;
+   }
+   createSmallRiverControlPoints(smallRiver3StartX, smallRiver3StartZ);
+   smallRiverPloinkSize=1.8;
+   for(i=0; < 50)
+   {
+      ifl=i;
+      mu= ifl * (smallRiverFrac/50.0);
+      Bezier(mu);
+      areaID = rmCreateArea("Small River 3 Area"+i);
+      rmSetAreaCoherence(areaID,0.9);
+      rmSetAreaLocation(areaID,X,Z);
+      rmSetAreaSize(areaID,rmXMetersToFraction(smallRiverPloinkSize),rmZMetersToFraction(smallRiverPloinkSize));
+      rmSetAreaBaseHeight(areaID,myWallHeight);
+      rmAddAreaToClass(areaID,classRiver);
+      rmSetAreaWaterType(areaID, waterType);
+      rmAddAreaConstraint(areaID, playerConstraint);
+      rmSetAreaWarnFailure(areaID, false);
+//      smallRiverPloinkSize = smallRiverPloinkSize - 0.02;
+   }
+   createSmallRiverControlPoints(smallRiver4StartX, smallRiver4StartZ);
+   smallRiverPloinkSize=1.8;
+   for(i=0; < 50)
+   {
+      ifl=i;
+      mu= ifl * (smallRiverFrac/50.0);
+      Bezier(mu);
+      areaID = rmCreateArea("Small River 4 Area"+i);
+      rmSetAreaCoherence(areaID,0.9);
+      rmSetAreaLocation(areaID,X,Z);
+      rmSetAreaSize(areaID,rmXMetersToFraction(smallRiverPloinkSize),rmZMetersToFraction(smallRiverPloinkSize));
+      rmSetAreaBaseHeight(areaID,myWallHeight);
+      rmSetAreaWarnFailure(areaID, false);
+
+      rmAddAreaToClass(areaID,classRiver);
+      rmSetAreaWaterType(areaID, waterType);
+      rmAddAreaConstraint(areaID, playerConstraint);
+//      smallRiverPloinkSize = smallRiverPloinkSize - 0.02;
+   }
+
+   rmBuildAllAreas();
+
+   rmSetStatusText("",0.2);
+
+// ==================================================
+// MOUNTAINS BETWEEN PLAYERS
+// ==================================================
+   int avoidRiver=rmCreateClassDistanceConstraint("stay away from rivers", classRiver, 1.0);
+   int avoidMountain=rmCreateClassDistanceConstraint("stay away from mountains", classMountain, 16.0);
+   for(i=0; <cNumberNonGaiaPlayers*2)
+   {
+      for(j=0; < 3)
+      {
+         // Create the area.
+	 parent=rmAreaID("Initial Mountain0");
+	 if(i<cNumberNonGaiaPlayers)
+            parent=rmAreaID("Initial Mountain1");
+         int mountainID=rmCreateArea("Mountain"+i+j, parent);
+         rmAddAreaToClass(mountainID,classMountain);
+         rmSetAreaWarnFailure(mountainID, false);
+         // Set the size.
+	 int minSize=1200;
+	 int maxSize=2000;
+         rmSetAreaSize(mountainID, rmAreaTilesToFraction(minSize), rmAreaTilesToFraction(maxSize));
+         // Add constraints.
+         rmAddAreaConstraint(mountainID, veryShortPlayerConstraint); 
+         rmAddAreaConstraint(mountainID, avoidRiver); 
+         rmAddAreaConstraint(mountainID, avoidMountain); 
+         // Set type.
+         rmSetAreaCliffType(mountainID, mountainType);
+         rmSetAreaTerrainType(mountainID, "CliffGreekB");
+         // Cliff style
+         rmSetAreaCliffEdge(mountainID, 1, 1.0, 0.0, 1.0, 0);
+         rmSetAreaCliffPainting(mountainID, true, true, true, 1.5, false);
+         rmSetAreaCliffHeight(mountainID, 5, 1.0, 1.0);
+
+         rmSetAreaHeightBlend(mountainID, 1);
+         rmSetAreaMinBlobs(mountainID, 7);
+         rmSetAreaMaxBlobs(mountainID, 10);
+         rmSetAreaMinBlobDistance(mountainID, 5.0);
+         rmSetAreaMaxBlobDistance(mountainID, 24.0);
+         rmSetAreaCoherence(mountainID, 0.1);
+         if(rmBuildArea(mountainID)==true)
+	 {
+            enhanceMountain(mountainID);
+            break;
+	 }
+      }
+   }
+
+   rmSetStatusText("",0.3);
+
+// ==================================================
+// BEAUTIFICATION AREAS
+// ==================================================
+   for(i=1; <cNumberPlayers*20)
+   {
+      // Beautification sub area.
+      int patch2=rmCreateArea("patch dirt"+i);
+      rmSetAreaWarnFailure(patch2, false);
+      rmAddAreaToClass(patch2,classPatch);
+      rmSetAreaSize(patch2, rmAreaTilesToFraction(50), rmAreaTilesToFraction(120));
+      rmSetAreaTerrainType(patch2, "MarshA");
+      rmAddAreaTerrainLayer(patch2, "MarshE", 0, 5);
+      rmSetAreaMinBlobs(patch2, 2);
+      rmSetAreaMaxBlobs(patch2, 5);
+      rmSetAreaMinBlobDistance(patch2, 16.0);
+      rmSetAreaMaxBlobDistance(patch2, 40.0);
+      rmSetAreaCoherence(patch2, 0.0);
+      rmAddAreaConstraint(patch2, playerConstraint);
+      rmAddAreaConstraint(patch2, avoidImpassableLand);
+      rmAddAreaConstraint(patch2, avoidMountains);
+      rmAddAreaConstraint(patch2, avoidInitMountain);
+      rmBuildArea(patch2);
+   }
+
+   for(i=1; <cNumberPlayers*20)
+   {
+      // Beautification sub area.
+      patch2=rmCreateArea("patch2 dirt"+i);
+      rmSetAreaWarnFailure(patch2, false);
+      rmAddAreaToClass(patch2,classPatch);
+      rmSetAreaSize(patch2, rmAreaTilesToFraction(15), rmAreaTilesToFraction(50));
+      rmSetAreaTerrainType(patch2, "ForestFloorMarsh");
+      rmSetAreaCoherence(patch2, 0.0);
+      rmAddAreaConstraint(patch2, playerConstraint);
+      rmAddAreaConstraint(patch2, avoidImpassableLand);
+      rmAddAreaConstraint(patch2, avoidMountains);
+      rmAddAreaConstraint(patch2, avoidInitMountain);
+      rmBuildArea(patch2);
+   }
+
+   // Slight Elevation
+   int failCount=0;
+   int numTries=20*cNumberNonGaiaPlayers;
+   for(i=0; <numTries)
+   {
+      int elevID=rmCreateArea("wrinkle"+i);
+      rmSetAreaSize(elevID, rmAreaTilesToFraction(15), rmAreaTilesToFraction(120));
+      rmSetAreaWarnFailure(elevID, false);
+      rmSetAreaBaseHeight(elevID, rmRandFloat(3.0, 5.0));
+      rmSetAreaHeightBlend(elevID, 1);
+      rmSetAreaMinBlobs(elevID, 1);
+      rmSetAreaMaxBlobs(elevID, 3);
+      rmSetAreaMinBlobDistance(elevID, 16.0);
+      rmSetAreaMaxBlobDistance(elevID, 20.0);
+      rmSetAreaCoherence(elevID, 0.0);
+      rmAddAreaConstraint(elevID, avoidImpassableLand);
+      rmAddAreaConstraint(elevID, avoidBuildings);
+      rmAddAreaConstraint(elevID, playerConstraint);
+      rmAddAreaConstraint(elevID, avoidMountains);
+      rmAddAreaConstraint(elevID, avoidInitMountain);
+
+      if(rmBuildArea(elevID)==false)
+      {
+         // Stop trying once we fail 3 times in a row.
+         failCount++;
+         if(failCount==3)
+            break;
+      }
+      else
+         failCount=0;
+   }
+
+   // Bit more Elevation
+   failCount=0;
+   numTries=10*cNumberNonGaiaPlayers;
+   for(i=0; <numTries)
+   {
+      elevID=rmCreateArea("wrunkle"+i);
+      rmSetAreaSize(elevID, rmAreaTilesToFraction(50), rmAreaTilesToFraction(300));
+      rmSetAreaWarnFailure(elevID, false);
+      rmSetAreaBaseHeight(elevID, rmRandFloat(5.0, 7.0));
+      rmSetAreaHeightBlend(elevID, 2);
+      rmSetAreaMinBlobs(elevID, 1);
+      rmSetAreaMaxBlobs(elevID, 3);
+      rmSetAreaMinBlobDistance(elevID, 16.0);
+      rmSetAreaMaxBlobDistance(elevID, 20.0);
+      rmSetAreaCoherence(elevID, 0.0);
+      rmAddAreaConstraint(elevID, avoidImpassableLand);
+      rmAddAreaConstraint(elevID, avoidBuildings);
+      rmAddAreaConstraint(elevID, playerConstraint);
+      rmAddAreaConstraint(elevID, avoidMountains);
+      rmAddAreaConstraint(elevID, avoidInitMountain);
+      if(rmBuildArea(elevID)==false)
+      {
+         // Stop trying once we fail 3 times in a row.
+         failCount++;
+         if(failCount==3)
+            break;
+      }
+      else
+         failCount=0;
+   }
+
+   rmSetStatusText("",0.4);
+
+// ==================================================
+// PLACE OBJECTS
+// ==================================================
+
+   // Place starting settlements.
+   rmPlaceObjectDefPerPlayer(startingSettlementID, true);
+
+   // Home Settlement
+   id=rmAddFairLoc("Settlement", false, true, 40, 120, 40, 16, true);
+   rmAddFairLocConstraint(id, avoidImpassableLand);
+   
+   if(rmPlaceFairLocs())
+   {
+      id=rmCreateObjectDef("far settlement");
+      rmAddObjectDefItem(id, "Settlement", 1, 0.0);
+      for(i=1; <cNumberPlayers)
+      {
+         for(j=0; <rmGetNumberFairLocs(i))
+         {
+            int settleArea = rmCreateArea("settlement area"+i +j, rmAreaID("Player"+i));
+            rmSetAreaLocation(settleArea, rmFairLocXFraction(i, j), rmFairLocZFraction(i, j));
+            rmBuildArea(settleArea);
+            rmPlaceObjectDefAtAreaLoc(id, i, settleArea);
+         } 
+      }
+   }
+
+   rmResetFairLocs();
+
+   // Bonus Settlement
+   id=rmAddFairLoc("Settlement", true, false,  60, 200, 70, 16); 
+   rmAddFairLocConstraint(id, shortAvoidImpassableLand);
+   rmAddFairLocConstraint(id, playerConstraint);
+   rmAddFairLocConstraint(id, avoidInitMountain);
+
+   if(rmPlaceFairLocs())
+   {
+      id=rmCreateObjectDef("bonus settlement");
+      rmAddObjectDefItem(id, "Settlement", 1, 0.0);
+      for(i=1; <cNumberPlayers)
+      {
+         for(j=0; <rmGetNumberFairLocs(i))
+         {
+            int bonusSettleArea = rmCreateArea("bonus settlement area"+i +j);
+            rmSetAreaLocation(bonusSettleArea, rmFairLocXFraction(i, j), rmFairLocZFraction(i, j));
+            rmBuildArea(bonusSettleArea);
+            rmPlaceObjectDefAtAreaLoc(id, i, bonusSettleArea); 
+         }
+      }
+   }
+
+   // Ramp Towers.
+   int classTower=rmDefineClass("Tower Class");
+   int avoidTower=rmCreateClassDistanceConstraint("towers avoid towers", classTower, 8.0);
+   for(i=1; <cNumberPlayers)
+   {
+      parent=rmAreaID("Initial Mountain0");
+      if(rmPlayerLocZFraction(i) > 0.5)
+         parent=rmAreaID("Initial Mountain1");
+      int startingTowerID=rmCreateObjectDef("Starting tower"+i);
+      int towerRampEdgeConstraint=rmCreateCliffEdgeMaxDistanceConstraint("nearCliffEdge"+i, parent, 3);
+      rmAddObjectDefItem(startingTowerID, "tower", 1, 0.0);
+      rmAddObjectDefConstraint(startingTowerID, towerRampEdgeConstraint);
+      rmAddObjectDefToClass(startingTowerID, classTower);
+      rmPlaceObjectDefInRandomAreaOfClass(startingTowerID, i, rmClassID("RampClass"+i), 2);
+   }
+
+   // Gold
+   rmPlaceObjectDefPerPlayer(startingGoldID, false);
+
+   // Berries  
+   rmPlaceObjectDefPerPlayer(closeBerriesID, true);
+
+   // Straggler trees.
+   rmPlaceObjectDefPerPlayer(stragglerTreeID, false, rmRandInt(10,16));
+   
+   rmSetStatusText("",0.5);
+
+   // Hippo.
+   rmPlaceObjectDefPerPlayer(closeHippoID, false);
+
+    // Pigs
+   rmPlaceObjectDefPerPlayer(closePigsID, true);
+
+    // Gazelles
+   rmPlaceObjectDefPerPlayer(closeGazelleID, false);
+
+   // Medium things....
+   // Gold
+   rmPlaceObjectDefPerPlayer(mediumGoldID, false, 1);
+
+   // Pigs
+   rmPlaceObjectDefPerPlayer(mediumPigsID, false, 1);
+
+   // Fish
+   int fishVsFishID=rmCreateTypeDistanceConstraint("fish v fish", "fish", 22.0);
+   int fishLand = rmCreateTerrainDistanceConstraint("fish land", "land", true, 6.0);
+
+   int fishID=rmCreateObjectDef("fish");
+   rmAddObjectDefItem(fishID, "fish - perch", 3, 9.0);
+   rmSetObjectDefMinDistance(fishID, 0.0);
+   rmSetObjectDefMaxDistance(fishID, 600);
+   rmAddObjectDefConstraint(fishID, fishVsFishID);
+   rmAddObjectDefConstraint(fishID, fishLand);
+   rmPlaceObjectDefAtLoc(fishID, 0, 0.5, 0.5, 3*cNumberNonGaiaPlayers); 
+
+   rmSetStatusText("",0.6);
+
+   //papyrus
+   int avoidAll=rmCreateTypeDistanceConstraint("avoid all", "all", 6.0);
+   int papyrusID=rmCreateObjectDef("lone papyrus");
+   int nearshore=rmCreateTerrainMaxDistanceConstraint("papyrus near shore", "land", true, 4.0);
+   rmAddObjectDefItem(papyrusID, "papyrus", 3, 2.0);
+   rmSetObjectDefMinDistance(papyrusID, 0.0);
+   rmSetObjectDefMaxDistance(papyrusID, 600);
+   rmAddObjectDefConstraint(papyrusID, avoidAll);
+   rmAddObjectDefConstraint(papyrusID, nearshore);
+   rmPlaceObjectDefAtLoc(papyrusID, 0, 0.5, 0.5, 12*cNumberNonGaiaPlayers);
+
+   int papyrus2ID=rmCreateObjectDef("grouped papyrus");
+   rmAddObjectDefItem(papyrus2ID, "papyrus", 5, 7.0);
+   rmSetObjectDefMinDistance(papyrus2ID, 0.0);
+   rmSetObjectDefMaxDistance(papyrus2ID, 600);
+   rmAddObjectDefConstraint(papyrus2ID, avoidAll);
+   rmAddObjectDefConstraint(papyrus2ID, nearshore);
+   rmPlaceObjectDefAtLoc(papyrus2ID, 0, 0.5, 0.5, 4*cNumberNonGaiaPlayers);
+
+   int lilyID=rmCreateObjectDef("pads");
+   rmAddObjectDefItem(lilyID, "water lilly", 4, 2.0);
+   rmSetObjectDefMinDistance(lilyID, 0.0);
+   rmSetObjectDefMaxDistance(lilyID, 600);
+   rmAddObjectDefConstraint(lilyID, avoidAll);
+   rmPlaceObjectDefAtLoc(lilyID, 0, 0.5, 0.5, 4*cNumberNonGaiaPlayers);
+
+   int lily2ID=rmCreateObjectDef("mo' pads");
+   rmAddObjectDefItem(lily2ID, "water lilly", 1, 0.0);
+   rmSetObjectDefMinDistance(lily2ID, 0.0);
+   rmSetObjectDefMaxDistance(lily2ID, 600);
+   rmAddObjectDefConstraint(lily2ID, avoidAll);
+   rmPlaceObjectDefAtLoc(lily2ID, 0, 0.5, 0.5, 8*cNumberNonGaiaPlayers);
+
+   int templeID=rmCreateObjectDef("old temples");
+   rmAddObjectDefItem(templeID, "temple overgrown", 1, 0.0);
+   rmSetObjectDefMinDistance(templeID, 0.0);
+   rmSetObjectDefMaxDistance(templeID, 600);
+   rmAddObjectDefConstraint(templeID, avoidAll);
+   rmAddObjectDefConstraint(templeID, avoidInitMountain);
+   rmPlaceObjectDefAtLoc(templeID, 0, 0.5, 0.5, cNumberPlayers/2);
+
+   // Bonus huntable
+   rmPlaceObjectDefPerPlayer(bonusHuntableID, 0, rmRandInt(2,3));
+ 
+   // Bonus huntable2
+   rmPlaceObjectDefPerPlayer(bonusHuntableID2, 0, rmRandInt(1,2));
+
+   rmPlaceObjectDefPerPlayer(farCrocsID, 0, rmRandInt(1,2));
+
+   // far things
+
+   // Player Far Gold, need goldNum since it randomizes for each i
+   int goldNum = rmRandInt(1,2);
+   rmPlaceObjectDefPerPlayer(farGoldID, false, goldNum);
+  
+   // Bonus Gold
+//   rmPlaceObjectDefPerPlayer(bonusGoldID, false, rmRandInt(1,2));
+
+   // Relics
+   int relicNum = rmRandInt(1,2);
+   rmPlaceObjectDefPerPlayer(relicID, false, relicNum);
+
+
+   rmSetStatusText("",0.7);
+
+// ==================================================
+// FORESTS
+// ==================================================
+   int classGaiaForest=rmDefineClass("gaia forest");
+   int classJungleForest=rmDefineClass("jungle forest");
+   int forestGaiaConstraint=rmCreateClassDistanceConstraint("forest v forest", classGaiaForest, 25.0);
+   int forestJungleConstraint=rmCreateClassDistanceConstraint("forest v forest 2", classJungleForest, 25.0);
+   int forestSettleConstraint=rmCreateClassDistanceConstraint("forest settle", rmClassID("starting settlement"), 20.0);
+   int allObjConstraint=rmCreateTypeDistanceConstraint("all obj", "all", 6.0);
+
+   // big trees: Tamariske
+   // need to find a way to keep vills away from these trees.
+   int kelp7ID=rmCreateObjectDef("Blowing Leaves");
+   rmAddObjectDefItem(kelp7ID, "tamarisk tree dead", 1, 0.0);
+   rmAddObjectDefItem(kelp7ID, "Blowing Leaves", 2, 2.0);
+   rmSetObjectDefMinDistance(kelp7ID, 0.0);
+   rmSetObjectDefMaxDistance(kelp7ID, rmXFractionToMeters(0.5));
+   rmAddObjectDefConstraint(kelp7ID, allObjConstraint);
+   rmAddObjectDefConstraint(kelp7ID, avoidImpassableLand);
+   rmAddObjectDefConstraint(kelp7ID, playerConstraint);
+   rmAddObjectDefConstraint(kelp7ID, avoidMountains);
+   rmAddObjectDefConstraint(kelp7ID, avoidInitMountain);
+//   rmAddObjectDefConstraint(kelp7ID, tamariskCenterConstraint);
+   rmPlaceObjectDefAtLoc(kelp7ID, 0, 0.5, 0.5, 3*cNumberNonGaiaPlayers);
+
+   rmSetStatusText("",0.8);
+
+   failCount=0;
+   numTries=4*cNumberNonGaiaPlayers;
+   for(i=0; <numTries)
+   {
+      int forestID=rmCreateArea("Gaia forest"+i);
+      rmSetAreaSize(forestID, rmAreaTilesToFraction(40), rmAreaTilesToFraction(130));
+      rmSetAreaWarnFailure(forestID, false);
+      rmSetAreaForestType(forestID, "Hesperides Forest");
+      rmAddAreaConstraint(forestID, forestSettleConstraint);
+      rmAddAreaConstraint(forestID, allObjConstraint);
+      rmAddAreaConstraint(forestID, forestGaiaConstraint);
+      rmAddAreaConstraint(forestID, playerConstraint);
+      rmAddAreaConstraint(forestID, avoidImpassableLand);
+      rmAddAreaConstraint(forestID, avoidMountains);
+      rmAddAreaConstraint(forestID, avoidInitMountain);
+      rmAddAreaToClass(forestID, classGaiaForest);
+      
+      rmSetAreaMinBlobs(forestID, 3);
+      rmSetAreaMaxBlobs(forestID, 7);
+      rmSetAreaMinBlobDistance(forestID, 16.0);
+      rmSetAreaMaxBlobDistance(forestID, 40.0);
+      rmSetAreaCoherence(forestID, 0.0);
+
+      if(rmBuildArea(forestID)==false)
+      {
+         // Stop trying once we fail 3 times in a row.
+         failCount++;
+         if(failCount==3)
+            break;
+      }
+      else
+         failCount=0;
+   }
+
+   failCount=0;
+   numTries=10*cNumberNonGaiaPlayers;
+   for(i=0; <numTries)
+   {
+      forestID=rmCreateArea("Jungle forest"+i);
+      rmSetAreaSize(forestID, rmAreaTilesToFraction(250), rmAreaTilesToFraction(370));
+      rmSetAreaWarnFailure(forestID, false);
+      rmSetAreaForestType(forestID, "Jungle XP");
+      rmAddAreaConstraint(forestID, forestSettleConstraint);
+      rmAddAreaConstraint(forestID, allObjConstraint);
+      rmAddAreaConstraint(forestID, forestJungleConstraint);
+      rmAddAreaConstraint(forestID, playerConstraint);
+//      rmAddAreaConstraint(forestID, avoidImpassableLand);
+      rmAddAreaConstraint(forestID, avoidMountains);
+      rmAddAreaConstraint(forestID, avoidInitMountain);
+      rmAddAreaToClass(forestID, classJungleForest);
+      
+      rmSetAreaMinBlobs(forestID, 3);
+      rmSetAreaMaxBlobs(forestID, 7);
+      rmSetAreaMinBlobDistance(forestID, 16.0);
+      rmSetAreaMaxBlobDistance(forestID, 40.0);
+      rmSetAreaCoherence(forestID, 0.0);
+
+      if(rmBuildArea(forestID)==false)
+      {
+         // Stop trying once we fail 3 times in a row.
+         failCount++;
+         if(failCount==3)
+            break;
+      }
+      else
+         failCount=0;
+   }
+
+   rmSetStatusText("",0.9);
+
+   int avoidOtherPatches=rmCreateClassDistanceConstraint("avoid other patches", classPatch, 2.0);
+   int flowerPatchClass=rmDefineClass("Flower Patch Class");
+   for(i=1; <cNumberPlayers*10)
+   {
+      // Beautification sub area.
+      patch2=rmCreateArea("flowers patch"+i);
+      rmSetAreaWarnFailure(patch2, false);
+      rmAddAreaToClass(flowerPatchClass);
+      rmSetAreaSize(patch2, rmAreaTilesToFraction(15), rmAreaTilesToFraction(40));
+//      rmSetAreaTerrainType(patch2, "ForestFloorMarsh");
+      rmSetAreaForestType(patch2, "Gaia Grass Flowers");
+//      rmSetAreaMinBlobs(patch2, 2);
+//      rmSetAreaMaxBlobs(patch2, 5);
+//      rmSetAreaMinBlobDistance(patch2, 16.0);
+//      rmSetAreaMaxBlobDistance(patch2, 40.0);
+      rmSetAreaCoherence(patch2, 0.0);
+      rmAddAreaConstraint(patch2, playerConstraint);
+      rmAddAreaConstraint(patch2, avoidImpassableLand);
+      rmAddAreaConstraint(patch2, avoidMountains);
+      rmAddAreaConstraint(patch2, avoidInitMountain);
+      rmAddAreaConstraint(patch2, avoidOtherPatches);
+      rmBuildArea(patch2);
+   }
+
+// ==================================================
+// TRIGGERS
+// ==================================================
+   changeProtoUnits();
+   convertForests();
+
+   // Text
+   rmSetStatusText("",1.0);
+
+   // obsolete because of injected custom trigger code -> see convertForests
+//   rmSetVCFile("amazonasvc");
+}  

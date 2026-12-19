@@ -1,0 +1,46 @@
+// these are the plain vanilla versions we start from
+
+[config]
+softwareTNL=software.gfx
+
+[features]
+//anisotropy=1      // DWORD. hardcodes anisotropy on (or off), regardless of what driver says
+fontUVOffset=0.0  // float. font UV offset
+win32Cursor=0     // DWORD. 0 == d3d cursor.  1 == win32 cursor
+QualityLevel=low
+AlwaysShowCursor=1
+DoNotRunInWindow=1
+NoWaterBump=1
+2PassWaterFog=1
+
+[resolutions]
+0=640x480x16
+1=800x600x16
+2=1024x768x16
+3=1280x1024x16
+
+[multisampleModes]
+modes=1
+
+[softwareTextureStageState]
+mtOff=mtOff2Stage.tss
+mtOffNoVtxAlpha=mtOffNoVtxAlpha2stage.tss
+mtOffNoTx=mtOffNoTx2Stage.tss
+mtOffOnlyAlpha=mtOffOnlyAlpha2Stage.tss
+mtLinearBlend=mtLinearBlend2Stage.tss
+mtEmissiveSpecularFactor=mtEmissiveSpecularFactor2Stage.tss
+mtEmissiveSpecularFactorNoTx=mtEmissiveSpecularFactorNoTx.tss
+mtSpecularBump=mtSpecularBump2Stage.tss
+mtLinearBlendAlpha=mtLinearBlendAlpha2Stage.tss
+mtLinearBlendInverseAlpha=mtLinearBlendInverseAlpha.tss
+mtLinearBlendAlphaEmissiveSpecularFactor=mtLinearBlendAlphaEmissiveSpecularFactor.tss
+mtLinearBlendEmissiveSpecularFactor=mtLinearBlendEmissiveSpecularFactor.tss
+mtAdd=mtAdd.tss
+mtAddFactor=mtOff.tss
+mtAddAlpha=mtOff.tss
+mtAddInverseAlpha=mtOff.tss
+mtSeparateAlpha=mtOff.tss
+mtLightmap=mtLightmap.tss
+mtFogMask=mtFogMask2stage.tss
+mtFadeLightmapByAlpha=mtFadeLightmapByAlpha.tss
+

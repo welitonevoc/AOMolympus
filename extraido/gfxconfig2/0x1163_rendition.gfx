@@ -1,0 +1,18 @@
+
+[config]
+Vendor=Rendition
+DefaultDevice=<nosupport>
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x0001=Verite 1000,<nosupport>
+0x2000=Verite 2100 or 2200,<nosupport>
+

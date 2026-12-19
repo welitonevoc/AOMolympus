@@ -1,0 +1,20 @@
+{
+  "unit": "master_villager_greek",
+  "civ": "greek",
+  "category": "unidades",
+  "base": "master_villager_greek_base.glb",
+  "sockets": [
+    "HITPOINTBAR"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "walk": "animations/walk.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb",
+    "gather": "animations/gather.glb"
+  },
+  "accessories": {},
+  "textures": [
+    "master_villager_greek.png"
+  ]
+}

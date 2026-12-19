@@ -1,0 +1,168 @@
+{
+  "source": "data/proto_real/data2/uipregamenew.json (Extraido do data2.uipregamenew.xmb do AoM original)",
+  "canvas": {
+    "size_original": [1024, 768],
+    "escala": "uniforme",
+    "area_segura": true,
+    "alvo_toque_minimo_px": 48
+  },
+  "pecas_visuais": [
+    {
+      "nome": "BordersRightTop",
+      "asset_original": "ui\\ui pregame right top",
+      "retangulo_original": [512, 0, 768, 256]
+    },
+    {
+      "nome": "BordersLeftTop",
+      "asset_original": "ui\\ui pregame left top",
+      "retangulo_original": [256, 0, 512, 256]
+    },
+    {
+      "nome": "BordersRightTopLogo",
+      "asset_original": "ui\\ui pregame AOM Titan Logo Right",
+      "retangulo_original": [512, 0, 768, 256]
+    },
+    {
+      "nome": "BordersLeftTopLogo",
+      "asset_original": "ui\\ui pregame AOM Titan Logo Left",
+      "retangulo_original": [256, 0, 512, 256]
+    },
+    {
+      "nome": "BordersRight",
+      "asset_original": "ui\\ui pregame right middle",
+      "retangulo_original": [512, 256, 768, 512]
+    },
+    {
+      "nome": "BordersLeft",
+      "asset_original": "ui\\ui pregame left middle",
+      "retangulo_original": [256, 256, 512, 512]
+    },
+    {
+      "nome": "BordersRightBottom",
+      "asset_original": "ui\\ui pregame right bottom",
+      "retangulo_original": [512, 512, 768, 768]
+    },
+    {
+      "nome": "BordersLeftBottom",
+      "asset_original": "ui\\ui pregame left bottom",
+      "retangulo_original": [256, 512, 512, 768]
+    },
+    {
+      "nome": "BordersBackground",
+      "asset_original": "ui\\ui pregame transparency background",
+      "retangulo_original": [395, 300, 620, 680]
+    },
+    {
+      "nome": "MainMenuOptions",
+      "asset_original": "painel de botoes",
+      "retangulo_original": [400, 310, 620, 620]
+    }
+  ],
+  "entrada_logotipo": [
+    {
+      "nome": "TitansLogoLeft",
+      "asset_original": "ui\\ui pregame AOM Titan Logo Left",
+      "retangulo_original": [256, 0, 512, 256]
+    },
+    {
+      "nome": "TitansLogoRight",
+      "asset_original": "ui\\ui pregame AOM Titan Logo Right",
+      "retangulo_original": [512, 0, 768, 256]
+    }
+  ],
+  "acoes_principais": [
+    {
+      "botao": "LearnToPlayButton",
+      "rotulo": "APRENDER A JOGAR",
+      "acoes_original": "gadgetReal(\"LearnSubMenu\") gadgetUnReal(\"MainMenuOptions\")",
+      "retangulo_original": [417, 325, 591, 357],
+      "destino_olympus": "_open_original_learn_menu"
+    },
+    {
+      "botao": "CampaignButton",
+      "rotulo": "CAMPANHA",
+      "acoes_original": "gadgetReal(\"CampaignSubMenu\") gadgetUnReal(\"MainMenuOptions\")",
+      "retangulo_original": [417, 365, 591, 397],
+      "destino_olympus": "_open_original_campaign_menu"
+    },
+    {
+      "botao": "SinglePlayerButton",
+      "rotulo": "UM JOGADOR",
+      "acoes_original": "gadgetReal(\"SinglePlayerSubMenu\") gadgetUnReal(\"MainMenuOptions\")",
+      "retangulo_original": [417, 405, 591, 437],
+      "destino_olympus": "_open_original_single_player_menu"
+    },
+    {
+      "botao": "MultiplayerButton",
+      "rotulo": "MULTIJOGADOR",
+      "acoes_original": "gadgetReal(\"MultiPlayerSubMenu\") gadgetUnReal(\"MainMenuOptions\")",
+      "retangulo_original": [417, 445, 591, 477],
+      "destino_olympus": "_open_original_multiplayer_menu"
+    },
+    {
+      "botao": "OptionsButton",
+      "rotulo": "OPÇÕES",
+      "acoes_original": "subModeEnter(\"PreGame\",\"Options\")",
+      "retangulo_original": [417, 485, 591, 517],
+      "destino_olympus": "_open_settings_modal"
+    },
+    {
+      "botao": "MoreButton",
+      "rotulo": "MAIS",
+      "acoes_original": "gadgetReal(\"MoreSubMenu\") gadgetUnReal(\"MainMenuOptions\")",
+      "retangulo_original": [417, 525, 591, 557],
+      "destino_olympus": "_open_original_more_menu"
+    },
+    {
+      "botao": "ExitButton",
+      "rotulo": "SAIR",
+      "acoes_original": "exit(false)",
+      "retangulo_original": [417, 573, 591, 605],
+      "destino_olympus": "_open_quit_dialog"
+    }
+  ],
+  "submenus_originais": {
+    "learn": [
+      {"rotulo": "TUTORIAL", "acao_original": "campaignStart(\"Learn To Play.cpn\")", "destino": "placeholder_tutorial"},
+      {"rotulo": "CINEMÁTICA NÓRDICA", "acao_original": "LoadScenario(\"spc\\cinematics\\aomspno.scn\")", "destino": "placeholder_cinematic"},
+      {"rotulo": "CINEMÁTICA EGÍPCIA", "acao_original": "LoadScenario(\"spc\\cinematics\\aomspeg.scn\")", "destino": "placeholder_cinematic"},
+      {"rotulo": "CINEMÁTICA ATLANTE", "acao_original": "LoadScenario(\"xspc\\aomxtutorial.scx\")", "destino": "placeholder_cinematic"}
+    ],
+    "campaign": [
+      {"rotulo": "CAMPANHA DE AGE OF MYTHOLOGY", "destino": "_open_campaign_modal"},
+      {"rotulo": "CAMPANHA DE THE TITANS", "destino": "_open_campaign_modal"},
+      {"rotulo": "CARREGAR JOGO SALVO", "destino": "_on_continue_pressed"}
+    ],
+    "single_player": [
+      {"rotulo": "MAPA ALEATÓRIO", "destino": "_open_skirmish_modal"},
+      {"rotulo": "CAMPANHA", "destino": "_open_original_campaign_menu"},
+      {"rotulo": "CARREGAR CENÁRIO", "destino": "placeholder_scenario_browser"},
+      {"rotulo": "JOGOS GRAVADOS", "destino": "placeholder_replay_browser"}
+    ],
+    "multiplayer": [
+      {"rotulo": "ONLINE", "destino": "placeholder_eso_online"},
+      {"rotulo": "LAN / IP DIRETO", "destino": "_open_multiplayer_modal"},
+      {"rotulo": "CONFIGURAÇÃO RÁPIDA", "destino": "_open_multiplayer_modal"},
+      {"rotulo": "CONFIGURAÇÃO AVANÇADA", "destino": "_open_multiplayer_modal"}
+    ],
+    "more": [
+      {"rotulo": "EDITOR", "destino": "placeholder_scenario_editor"},
+      {"rotulo": "HISTÓRIA", "destino": "_open_compendium_modal"},
+      {"rotulo": "FILMES", "destino": "_open_original_movies_menu"},
+      {"rotulo": "SOBRE AGE OF MYTHOLOGY", "destino": "placeholder_about"},
+      {"rotulo": "ATUALIZAR AoM", "destino": "placeholder_update"}
+    ],
+    "movies": [
+      {"rotulo": "CINEMÁTICA DE AGE OF MYTHOLOGY", "destino": "placeholder_cinematic"},
+      {"rotulo": "CINEMÁTICA DE THE TITANS", "destino": "placeholder_cinematic"},
+      {"rotulo": "CRÉDITOS DE AGE OF MYTHOLOGY", "destino": "placeholder_credits"},
+      {"rotulo": "CRÉDITOS DE THE TITANS", "destino": "placeholder_credits"}
+    ]
+  },
+  "notas_integracao": [
+    "Os retangulos originais estão em coordenadas 1024x768. Converter para anchors normalizados dividindo por 1024 (X) e 768 (Y).",
+    "Os botoes originais tem 32px de altura; aumentar para >=48px para toque mobile, preservando largura e posicao X.",
+    "A moldura atual em title_screen.gd usa pecas gregas (ui_ui_border_greek_*). Substituir ou complementar com pecas 'ui pregame' quando os assets originais estiverem disponíveis.",
+    "Nenhum destino placeholder exige parser novo; cada um mapeia para funcao existente ou aviso ja implementado em title_screen.gd."
+  ]
+}

@@ -1,0 +1,15 @@
+
+[config]
+Vendor=3Dfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x643D=Voodoo_Rush(Alliance AT25/AT3D based reference board),<nosupport>

@@ -1,0 +1,19 @@
+
+[config]
+Vendor=SiS
+defaultdevice=sis315.gfx
+
+[knownGoodDriver]
+Month=10
+Day=29
+Year=2001
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x0315=SYS315,sis315.gfx
+0x0325=SYS315,sis315.gfx
+0x0330=Xabre,xabre.gfx
+0x6300=SiS 630/730,sis315.gfx

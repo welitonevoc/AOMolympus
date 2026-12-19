@@ -33,8 +33,13 @@ var _auto_economy_timer: float = 0.0
 var _mp_snapshot_timer: float = 0.0
 var _koth_vault_node: Node3D = null
 var _koth_owner: String = ""
-var _koth_timer: float = 300.0
+var _koth_timer: float = 480.0
+var _koth_warned_120: bool = false
+var _koth_warned_30: bool = false
+var _koth_resources_enabled: bool = false
+var _koth_enable_timer: float = 30.0
 var _active_map_rules: Dictionary = {}
+var _rms_environment_triggers: Node = null
 
 
 func _process(delta: float) -> void:
@@ -49,6 +54,10 @@ func _process(delta: float) -> void:
 		GameState.add_resource("food", fd_gen * delta)
 	if not GameState.match_started:
 		return
+	if _koth_vault_node != null and not _koth_resources_enabled:
+		_koth_enable_timer = maxf(0.0, _koth_enable_timer - delta)
+		if _koth_enable_timer <= 0.0:
+			_koth_resources_enabled = true
 	if _koth_vault_node != null and is_instance_valid(_koth_vault_node):
 		_process_koth_vault(delta)
 	_auto_economy_timer += delta
@@ -398,6 +407,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		arena_size,
 		GameState.map_seed
 	)
+	var generated_from_xs: bool = false
 	if not gen_result.is_empty():
 		arena_size = float(gen_result.get("arena_size", arena_size))
 		player_base_pos = gen_result.get("player_base", player_base_pos)
@@ -417,6 +427,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 				enemy_pantheon_id
 			)
 			if not gen_result.is_empty():
+				generated_from_xs = true
 				arena_size = float(gen_result.get("arena_size", arena_size))
 				player_base_pos = gen_result.get("player_base", player_base_pos)
 				enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
@@ -431,9 +442,21 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			GameState.map_seed
 		)
 	_active_map_rules = gen_result.get("map_rules", {})
+	if is_instance_valid(_rms_environment_triggers):
+		_rms_environment_triggers.queue_free()
+	_rms_environment_triggers = null
+	if generated_from_xs and String(GameState.active_random_map_preset).to_lower() in ["nomad", "tundra"]:
+		var environment_triggers := preload("res://scripts/rms/rms_environment_triggers.gd").new()
+		environment_triggers.configure(gen_result.get("rms_triggers", []), _terrain_holder)
+		add_child(environment_triggers)
+		_rms_environment_triggers = environment_triggers
 	_koth_vault_node = null
 	_koth_owner = ""
-	_koth_timer = 300.0
+	_koth_timer = 480.0
+	_koth_warned_120 = false
+	_koth_warned_30 = false
+	_koth_resources_enabled = false
+	_koth_enable_timer = 30.0
 
 	# Aplica recursos iniciais oficiais do AoM: The Titans por panteão (no modo padrão) + bônus do `.xs` (ex.: Nomad)
 	if GameState.active_campaign_id.is_empty() and GameState.starting_resources_mode == "standard":
@@ -460,17 +483,18 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		if String(item["kind"]) == "predator":
 			_spawn_predator(String(item.get("variant", "wolf")), r_pos)
 			continue
-		for base_p in [player_base_pos, enemy_base_pos]:
-			var diff_xz := Vector2(r_pos.x - base_p.x, r_pos.z - base_p.z)
-			if diff_xz.length() < 11.0:
-				var push_dir: Vector2 = diff_xz.normalized() if diff_xz.length_squared() > 0.01 else Vector2(1.0, 0.0)
-				r_pos.x = base_p.x + push_dir.x * 13.5
-				r_pos.z = base_p.z + push_dir.y * 13.5
+		if not generated_from_xs:
+			for base_p in [player_base_pos, enemy_base_pos]:
+				var diff_xz := Vector2(r_pos.x - base_p.x, r_pos.z - base_p.z)
+				if diff_xz.length() < 11.0:
+					var push_dir: Vector2 = diff_xz.normalized() if diff_xz.length_squared() > 0.01 else Vector2(1.0, 0.0)
+					r_pos.x = base_p.x + push_dir.x * 13.5
+					r_pos.z = base_p.z + push_dir.y * 13.5
 		_spawn_resource(String(item["kind"]), r_pos, float(item["amount"]), String(item.get("variant", "")))
 
-	# Garantia AoM: todo jogador inicia com 3 minas de ouro (1 inicial + 2 expansão) e bosques de madeira suficientes
+	# Recursos artificiais somente no gerador alternativo; mapas RMS preservam as posições do .xs.
 	var half_lim: float = arena_size * 0.44
-	for base_idx in range(2):
+	for base_idx in range(0 if generated_from_xs else 2):
 		var b_pos: Vector3 = player_base_pos if base_idx == 0 else enemy_base_pos
 		var opp_pos: Vector3 = enemy_base_pos if base_idx == 0 else player_base_pos
 		var fwd_v := Vector2(opp_pos.x - b_pos.x, opp_pos.z - b_pos.z)
@@ -656,9 +680,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	else:
 		tc = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
 		if is_sudden_death and tc != null:
-			tc.max_hp = int(float(tc.max_hp) * 1.5)
-			tc.current_hp = tc.max_hp
-			GameState.notify("Morte Súbita: proteja sua única Cidadela — perdê-la significa derrota imediata!", true)
+			GameState.notify("Morte Súbita: sem assentamentos, você terá 2min30s para recuperar um.", true)
 		var player_roster: Array = AomOfficialTables.get_starting_units(pantheon_id, GameState.active_major_god)
 		for i in range(player_roster.size()):
 			var u_kind: String = String(player_roster[i])
@@ -687,10 +709,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			for i in range(3):
 				spawn_unit("villager", enemy_base_pos + Vector3(float(i - 1) * 8.0, 0.0, -6.0), "enemy", enemy_pantheon_id)
 	else:
-		var e_tc: BuildingActor = spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
-		if is_sudden_death and e_tc != null:
-			e_tc.max_hp = int(float(e_tc.max_hp) * 1.5)
-			e_tc.current_hp = e_tc.max_hp
+		spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
 		var enemy_roster: Array = AomOfficialTables.get_starting_units(enemy_pantheon_id)
 		for i in range(enemy_roster.size()):
 			var e_kind: String = String(enemy_roster[i])
@@ -759,6 +778,8 @@ func spawn_building(
 	p_pantheon: String = "",
 	p_age: int = -1
 ) -> BuildingActor:
+	if GameState.is_nomad_attack_building_blocked(kind):
+		return null
 	var pid: String = GameState.active_pantheon if p_pantheon.is_empty() else p_pantheon
 	var age: int = (GameState.current_age if p_faction == "player" else GameState.enemy_age) if p_age < 1 else p_age
 	var b := BuildingActor.new()
@@ -1204,13 +1225,19 @@ func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
 	holder.add_to_group("neutral_settlements")
 	_entities_root.add_child(holder)
 
-	var glb_path: String = "res://models/neutral/empty_settlement.glb"
-	if ResourceLoader.exists(glb_path):
-		var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene
-		if ps != null:
-			var inst := ps.instantiate() as Node3D
-			if inst != null:
-				holder.add_child(inst)
+	var inst: Node3D = ModelLibrary.create_neutral_settlement_visual()
+	holder.add_child(inst)
+	var body := StaticBody3D.new()
+	body.name = "SettlementTouchTarget"
+	body.collision_layer = 2
+	body.collision_mask = 0
+	var shape := CollisionShape3D.new()
+	var box := BoxShape3D.new()
+	box.size = Vector3(10.5, 2.0, 10.5)
+	shape.shape = box
+	shape.position.y = 0.5
+	body.add_child(shape)
+	holder.add_child(body)
 
 
 func _spawn_plenty_vault(pos: Vector3) -> void:
@@ -1262,14 +1289,22 @@ func _process_koth_vault(delta: float) -> void:
 		new_owner = "enemy"
 	if new_owner != _koth_owner:
 		_koth_owner = new_owner
-		_koth_timer = 300.0
+		_koth_timer = 480.0
+		_koth_warned_120 = false
+		_koth_warned_30 = false
 		if _koth_owner == "player":
-			GameState.notify("Você capturou o Cofre da Abundância! Segure por 5:00 para vencer!", false)
+			GameState.notify("Você capturou o Cofre da Abundância! Segure por 8:00 para vencer!", false)
 		elif _koth_owner == "enemy":
-			GameState.notify("⚠️ O inimigo capturou o Cofre da Abundância! Contagem iniciada (5:00)!", true)
+			GameState.notify("⚠️ O inimigo capturou o Cofre da Abundância! Contagem iniciada (8:00)!", true)
 	if _koth_owner != "":
 		_koth_timer = maxf(0.0, _koth_timer - delta)
-		if _koth_owner == "player":
+		if _koth_timer <= 120.0 and not _koth_warned_120:
+			_koth_warned_120 = true
+			GameState.notify("Rei da Colina: %s vencerá em 2 minutos se mantiver o Cofre." % ("você" if _koth_owner == "player" else "o inimigo"), _koth_owner == "enemy")
+		if _koth_timer <= 30.0 and not _koth_warned_30:
+			_koth_warned_30 = true
+			GameState.notify("Rei da Colina: faltam 30 segundos!", _koth_owner == "enemy")
+		if _koth_owner == "player" and _koth_resources_enabled:
 			GameState.add_resource("food", 3.0 * delta)
 			GameState.add_resource("wood", 3.0 * delta)
 			GameState.add_resource("gold", 3.0 * delta)

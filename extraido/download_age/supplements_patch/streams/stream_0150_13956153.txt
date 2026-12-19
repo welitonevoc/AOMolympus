@@ -1,0 +1,167 @@
+SOMENEWTRIGGER Vers. 3.1
+contains 20 new conditions, 49 new effects and
+also included the USER DEFINED conditions and effects by TwentyOneScore.
+
+Install:
+Save typetest.xml from the AoM/trigger folder. The attached file will copy to the "Trigger" folder. 
+The most new triggers are "By Name" files, you can write in the object-info name or the scen-name of a new created object.
+Uninstall: 
+Remove this typetest.xml and the typetest.xmb from the trigger2 folder and copy in from Your original CD: AOM/trigger and AOM/trigger2 the original ones.
+
+The original effect "Unit Create Multi" do not work, thus it was removed for safety reasons from the file, since with a use all other triggers do not work any longer.
+
+CONDITIONS
+____________________________________________________________
+"ArmySelected"
+=> if a whole army is selected
+____________________________________________________________
+"Camera Cut"
+  => This unites "Camera CUT" with the "timer ms"; in the position "immediately implement" the camera focusing changes, an effect after x ms switches immediately!
+(In a nutshell, this is the same as the timer ms, accept that it will Cut the camera at the given time, and fire an effect as well. Good for cutscenes or cinematics) 
+____________________________________________________________
+"Move To Unit" as condition
+=> Modification of the effect "move to unit", which makes it possible, to make a unit patrol with two switch combinations (without loop, both switch actively). 
+____________________________________________________________
+"Not Visible to Player"
+=> If a object is not (more) visible.
+____________________________________________________________
+"Proto Units In Area" 
+  =>That is a modification of the condition "Unit in AREA", only that now the proto unit can be determined. Also known as "Selection".
+____________________________________________________________
+"Units Built Building" as condition
+As modification of the effect "Unit Build Building".  
+____________________________________________________________ 
+"Unit Created" as condition
+=> Modification of the effect "unit Created".
+____________________________________________________________
+"Units Created (Timer)"
+=> Additionally equipped with timer. Objects will be made untill the timer runs off. About every 4.5 seconds a new object appears, at expiration of the total time the effect is released. 
+____________________________________________________________
+"Units in LOS (Gaia)"
+=> If the textfield "Gaia" is blank, this condition will work for GAIA. An effect will function after x seconds.
+____________________________________________________________
+-Condition "Distance to Unit (Names)"
+-Condition "Distance To Point By Name"
+-Condition "Is Dead By Name"
+-Condition "Not Visible to Player by Name"
+-Condition "Percent Complete by Name" 
+-Condition "Percent Damaged by Name"
+-Condition "Unit in Area by Name"
+-Condition "Unit In LOS By Name"
+-Condition "Unit Selected By Name"
+-Condition "Unit Owned by Name"
+-Condition "Visible To Player By Name"
+____________________________________________________________
+All conditions, where You can set the player, are blank now for player 0=GAIA.
+____________________________________________________________
+____________________________________________________________
+EFFECTS
+____________________________________________________________
+"Army Immediate Garrison"
+similar to "Unit Immediate Garrison", an army can select.
+__________________________________________________________
+"Army Set Current HP "
+Set a selected army HP. This can be used to heal or restory the army, or to damage buildings or units in an army.
+____________________________________________________________
+"Camera Cut Hero"
+"Camera Cut Scout" and 8 more Cuts
+Will cut the camera to a hero / a scout /...  from player 1.
+The cut will go to the units with the lowest object ID number
+___________________
+"Camera Cut Object"
+Type in the textfield the ID-No. (Object-Info) of an object, the camera will cut. With loop the camera will trace the object. "Disable Trigger" set the loop off.
+____________________________________________________________
+"Camera Cut Protounit"
+Camera will look for the given prounit.
+____________________________________________________________
+"Camera Lock/Unlock" (by Alexandergreat3)
+Will lock the camera , for unlock set again the same effect.
+____________________________________________________________
+ "CameraRotate Left", "CameraRotate Right","CameraRotate Left Stop", "CameraRotate Right Stop"
+rotates the Camera and stopped rotating
+____________________________________________________________
+"Change Difficulty"
+one can change the difficulty level in the game.
+____________________________________________________________
+"Go To Editor"
+Leave the game and go to the editor
+____________________________________________________________
+"Group Select", "Group Create"
+A Group No. 1-9 will select (existing group) or create (new group).
+For creating a new group must be the condition "Unit Selected" (an object near the group will creating), than must get select the number of units for this group you will create.
+____________________________________________________________
+"Load Scenario" ( by Larmir)
+Give the right scenario name and this scenario will load, also restarts the same scenario.
+____________________________________________________________
+"Player Population"  (by TwentyOneScore)
+Shows the momentary number of units of the player (x). Prepared for player 2, You can change the player, when You change the number "+trPlayerGetPopulation(2)+" between the cramps.
+____________________________________________________________
+"Record Game On"
+"Record Game Ended"
+Lets start and end a record of the game. You find the record file at the folder "savegame", default.rec.
+____________________________________________________________
+"Screenshot"
+if this effect fires, a screenshot will be saved into the screenshot folder
+____________________________________________________________
+"Set Water"
+Cover terrain with water. The normal water depth is 3. Possible water names: 
+Greek River
+Norse River	  
+Egyptian Nile   
+Egyptian Nile Shallow
+Savannah Water Hole
+Styx River
+Mediterranean Sea
+Aegean Sea
+Red Sea
+North Atlantic Ocean
+Norwegian Sea
+Watering Hole
+Setting water is not removeable. If You want to let units move, set a second effect with depth < 1.3.
+If You set height and depth = 0, the water will disappear.	
+____________________________________________________________
+"Show Score"
+This is the opposite effect of the effect "Hide Score"
+____________________________________________________________
+"Unit Set Stance" and
+"Unit Set Stance by Name"
+A selected unit / a unit by name will change their stance.
+____________________________________________________________
+"Units Create Multi" (by TwentyOneScore)
+Modification of the effect "Unit Create Multi", effect without the Original`s bug (the original effect doesn`t work). 
+Not for use Online!
+____________________________________________________________
+ "Unit Clear Selection"
+deselects all selected units
+____________________________________________________________
+With this modified effects it's possible to control the object with names or object ID number.
+-Effect "Change Unit Type By Name"
+-Effect "Convert By Name"
+-Effect "Destroy By Name" 
+-Effect "Flash Unit By Name"
+-Effect  "Kill By Name" 
+-Effect "Move To Unit by Name "
+-Effect "Move To Unit by Names"
+-Effect "Set Animation By Name" 
+-Effect "Set Current HP By Name"
+-Effect "Teleport By Name" 
+-Effect "Ungarrison by name"
+-Effecte "Unit Garrison By Name" and
+"Unit Immediate Garrison By Name"
+-Effect "Unit Work By Name"
+____________________________________________________________
+All effects, where You can set the player, are blank now for player 0=GAIA.
+____________________________________________________________
+ALSO INCLUDED THE NEWTRIGGER BY ENRIQUE ORDUNO (http://mods.dgdn.net)
+"Set Current HP"
+Set a unit's current HP. It can be no greater than the Unit's Max HP or less than 0.
+This can be used to heal or restory units, or to damage buildings or units in a scenario.
+____________________________________________________________
+REFERENCE: If a scenario with an older version of the "new triggers" is dealt with, then it can be that one or another trigger does not function, if that particular trigger was changed in the new version. The error will be fixed, as the newer trigger is selected, if necessary it must be created again. However, that has no influence on other triggers. For better emphasis of such triggers the names of the new conditions and effects are now partly largely written, in order to stand out against the original. 
+Only for creating Your own scenarios.
+____________________________________________________________
+CREDITS to CheeZy monkey and DarkAngel, www.dgdn.net, for helping with Read Me.
+Thanks to Larmir, Alexandergreat3 and TwentyOneScore for creating some effects.
+Special thank to TwentyOneScore for the discovery of the USER DEFINED Triggers and create the working effect "Units Create Multi".
+reyk, www.nocheineaoe.de/aom.htm
+reyk@nocheineaoe.de

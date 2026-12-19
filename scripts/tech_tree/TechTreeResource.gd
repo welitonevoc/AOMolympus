@@ -55,7 +55,7 @@ func are_prereqs_met(researched_tech_ids: Array[int]) -> bool:
 	return false
 
 func is_available(researched_tech_ids: Array[int], current_age: int, player_culture: int, player_god: int) -> bool:
-	if status == 2:
+	if status == 2 or status == 4:
 		return false
 	if current_age < age:
 		return false

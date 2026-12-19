@@ -1,0 +1,28 @@
+
+[config]
+passes=1
+
+[pass0]
+// "H" vector (in specular channel) dot bumpmap
+D3DTSS_COLORARG1[0]=D3DTA_TEXTURE
+D3DTSS_COLOROP[0]=D3DTOP_DOTPRODUCT3
+D3DTSS_COLORARG2[0]=D3DTA_SPECULAR 
+// Pass diffuse alpha through.
+D3DTSS_ALPHAARG1[0]=D3DTA_TEXTURE
+D3DTSS_ALPHAOP[0]=D3DTOP_SELECTARG2
+D3DTSS_ALPHAARG2[0]=D3DTA_CURRENT
+// Modulate by light color in tfactor.
+D3DTSS_COLORARG1[1]=D3DTA_CURRENT
+D3DTSS_COLOROP[1]=D3DTOP_MODULATE
+D3DTSS_COLORARG2[1]=D3DTA_TFACTOR
+// jce 5/8/2001 -- This really wants to be disabled, but for some reason, GF3 is extending the
+// above DOT3 to the alpha channel.  This should replace the extended DOT3 result with diffuse.
+// Also, for some reason it has to be DIFFUSE in arg1 with selectarg1 and not the reverse.
+//D3DTSS_ALPHAOP[1]=D3DTOP_DISABLE
+D3DTSS_ALPHAARG1[1]=D3DTA_DIFFUSE
+D3DTSS_ALPHAOP[1]=D3DTOP_SELECTARG1
+D3DTSS_ALPHAARG2[1]=D3DTA_CURRENT
+D3DTSS_COLOROP[2]=D3DTOP_DISABLE
+
+
+

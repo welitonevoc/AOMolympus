@@ -493,6 +493,10 @@ func command_stop() -> void:
 
 
 func command_attack(target: Node3D) -> void:
+	if GameState.nomad_ceasefire_timer > 0.0:
+		combat_target = null
+		state = State.IDLE
+		return
 	if not is_instance_valid(target):
 		return
 	target_resource = null
@@ -728,6 +732,8 @@ func apply_freeze(seconds: float) -> void:
 func take_damage(amount: float, attacker_faction: String, attacker_pantheon: String = "", damage_type: String = "hack") -> void:
 	if _dead or attacker_faction == faction:
 		return
+	if GameState.nomad_ceasefire_timer > 0.0 and attacker_faction in ["player", "enemy"]:
+		return
 	var dmg: int = maxi(1, int(round(amount)))
 	current_hp = maxi(0, current_hp - dmg)
 	if has_meta("is_immortal_dummy") and current_hp <= 0:
@@ -816,6 +822,10 @@ func get_status_text() -> String:
 
 
 func _process_attacking(delta: float) -> void:
+	if GameState.nomad_ceasefire_timer > 0.0:
+		combat_target = null
+		state = State.IDLE
+		return
 	if not is_instance_valid(combat_target) or (combat_target.has_method("is_dead") and combat_target.is_dead()):
 		combat_target = _find_nearest_enemy(float(PantheonCatalog.get_stance(stance_id)["aggro_radius"]))
 		if combat_target == null:
@@ -1086,7 +1096,10 @@ func _process_building(delta: float) -> void:
 			_build_sfx_timer = 1.4
 			AudioDirector.play_sfx_3d("build_step", global_position, pantheon_id)
 
-	if target_building.advance_construction(delta):
+	var work_rate: float = 1.0
+	if target_building.building_kind == "town_center":
+		work_rate = maxf(work_rate, GameState.nomad_tc_build_work_rate)
+	if target_building.advance_construction(delta * work_rate):
 		var finished_bldg: BuildingActor = target_building
 		target_building = null
 		if finished_bldg.building_kind == "farm" and command_farm(finished_bldg):

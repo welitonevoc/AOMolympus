@@ -242,6 +242,17 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 		collider = _pick_nearest_entity_on_screen(screen_pos)
 
 	if collider != null:
+		if collider is Node3D:
+			var touched: Node3D = collider as Node3D
+			var settlement: Node3D = touched if touched.is_in_group("neutral_settlements") else touched.get_parent() as Node3D
+			if settlement != null and settlement.is_in_group("neutral_settlements") and settlement.visible:
+				selected_villagers = _get_selected_villagers()
+				if not selected_villagers.is_empty():
+					_try_build_tc_on_settlement(settlement, selected_villagers)
+				else:
+					GameState.set_selection([settlement])
+					_spawn_ring_marker(settlement.global_position, Color("#d4af37"), Color("#f6e08b"), CursorManager.CursorType.BUILD)
+				return
 		if collider is UnitActor and not collider.is_dead() and collider.visible:
 			if collider.faction == "enemy":
 				if selected_units.size() > 0:
@@ -305,6 +316,17 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 				GameState.notify("Pescando %s." % r_tap.get_display_name() if is_aquatic_tap else "Coletando %s." % r_tap.get_display_name(), false)
 				return
 			GameState.set_selection([r_tap])
+			return
+	var ground_tap: Variant = _project_to_ground(screen_pos)
+	if ground_tap is Vector3:
+		var nearby_empty: Node3D = _find_neutral_settlement_near(ground_tap, 7.5)
+		if nearby_empty != null:
+			selected_villagers = _get_selected_villagers()
+			if not selected_villagers.is_empty():
+				_try_build_tc_on_settlement(nearby_empty, selected_villagers)
+			else:
+				GameState.set_selection([nearby_empty])
+				_spawn_ring_marker(nearby_empty.global_position, Color("#d4af37"), Color("#f6e08b"), CursorManager.CursorType.BUILD)
 			return
 
 	if selected_units.size() > 0:
@@ -787,7 +809,9 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		if claimed_settlement != null:
 			pos = claimed_settlement.global_position
 	if not _can_place_at(pos, kind):
-		if kind == "town_center":
+		if GameState.is_nomad_attack_building_blocked(kind):
+			GameState.notify("Nômade: construções de ataque ficam bloqueadas durante o cessar-fogo.", true)
+		elif kind == "town_center":
 			GameState.notify("Centro Urbano deve ser fundado sobre um Assentamento Neutro livre.", true)
 		else:
 			GameState.notify("Local obstruido ou fora do terreno jogavel.", true)
@@ -892,6 +916,9 @@ func _find_neutral_settlement_near(pos: Vector3, max_radius: float) -> Node3D:
 
 
 func _try_build_tc_on_settlement(settlement: Node3D, villagers: Array) -> void:
+	if GameState.is_nomad_attack_building_blocked("town_center"):
+		GameState.notify("Nômade: construções de ataque ficam bloqueadas durante o cessar-fogo.", true)
+		return
 	if bool(RmsBridge.get_active_map_rules().get("is_sudden_death", false)):
 		GameState.notify("Morte Súbita: não é permitido construir novos Centros da Cidade!", true)
 		return
@@ -929,6 +956,8 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 		if RmsBridge._pass_grid_w > 0 and not RmsBridge.is_buildable_at(pos.x, pos.z):
 			return false
 	var spec: Dictionary = PantheonCatalog.get_building_spec(kind)
+	if GameState.is_nomad_attack_building_blocked(kind):
+		return false
 	var fp_new: float = float(spec.get("footprint", 2.2))
 	var preset: Dictionary = OlympusRandomMapPresets.get_preset(GameState.active_random_map_preset)
 	var no_build_ratio: float = float(preset.get("no_build_center_ratio", 0.0))

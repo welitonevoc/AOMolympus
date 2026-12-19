@@ -1,0 +1,23 @@
+
+[config]
+Vendor=3Dfx
+defaultdevice=voodoo5.gfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x0009=Voodoo 5000 or 5500 or 6000,voodoo5.gfx
+0x0007=Voodoo 4 4500,voodoo4.gfx
+0x0005=Voodoo 3,voodoo3.gfx
+0x0003=Voodoo Banshee,<nosupport>
+0x0002=Voodoo 2,<nosupport>
+0x0001=Voodoo 1,<nosupport>
+
+

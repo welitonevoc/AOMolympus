@@ -1,0 +1,19 @@
+// 3D Labs parts fabbed by Texas Instruments
+
+[config]
+Vendor=Texas Instruments(3D Labs)
+defaultdevice=permedia2.gfx
+
+[knownGoodDriver]
+Month=0
+Day=0
+Year=0
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x3D04=Permedia1,<nosupport>
+0x3D07=Permidia2C,permedia2.gfx
+

@@ -188,11 +188,12 @@ func _build_titans_scenario_view() -> bool:
 		var x: Array = cut[3]
 		var y: Array = cut[2]
 		var z: Array = cut[1]
-		camera.transform = Transform3D(Basis(Vector3(x[0], x[1], x[2]), Vector3(y[0], y[1], y[2]), Vector3(z[0], z[1], z[2])), Vector3(p[0], p[1], p[2]))
+		camera.transform = Transform3D(Basis(-Vector3(x[0], x[1], x[2]), Vector3(y[0], y[1], y[2]), -Vector3(z[0], z[1], z[2])), Vector3(p[0], p[1], p[2]))
 	camera.current = true
 	var light := DirectionalLight3D.new()
 	light.rotation_degrees = Vector3(-55.0, -30.0, 0.0)
 	world.add_child(light)
+	_build_titans_terrain(world)
 	var paths: Dictionary = {
 		"Swordsman": "res://models/civilizations/atlantean/swordsman/swordsman_base.glb",
 		"Archer Atlantean": "res://models/civilizations/atlantean/archer_atlantean/archer_atlantean_base.glb",
@@ -207,7 +208,7 @@ func _build_titans_scenario_view() -> bool:
 		var kind: String = str(entry.get("type", ""))
 		var model: Node3D
 		if kind == "Tundra Tree":
-			model = ModelLibrary.get_nature_flora_mesh("tree", "tundra")
+			model = ModelLibrary.get_nature_flora_mesh("tree", "nordic_tundra")
 		elif paths.has(kind):
 			var path: String = paths[kind]
 			if not cache.has(path):
@@ -228,6 +229,43 @@ func _build_titans_scenario_view() -> bool:
 		if rot.size() == 9 and scl.size() == 3:
 			model.basis = Basis(Vector3(rot[0], rot[1], rot[2]), Vector3(rot[3], rot[4], rot[5]), Vector3(rot[6], rot[7], rot[8])).scaled(Vector3(scl[0], scl[1], scl[2]))
 	return true
+
+
+func _build_titans_terrain(world: Node3D) -> void:
+	var terrain: Dictionary = _titans_menu_scenario.get("terrain", {})
+	var width: int = int(terrain.get("width", 0))
+	var height: int = int(terrain.get("height", 0))
+	var elevations: Array = terrain.get("elevations", [])
+	var cell_size: float = float(terrain.get("cell_size", 2.0))
+	if width <= 0 or height <= 0 or elevations.size() != (width + 1) * (height + 1):
+		push_warning("Titans: dados de terreno ausentes ou incompletos")
+		return
+	var vertices := PackedVector3Array()
+	var indices := PackedInt32Array()
+	for row in range(height + 1):
+		for col in range(width + 1):
+			vertices.append(Vector3(float(col) * cell_size, float(elevations[row * (width + 1) + col]), float(row) * cell_size))
+	for row in range(height):
+		for col in range(width):
+			var a: int = row * (width + 1) + col
+			var b: int = a + 1
+			var c: int = a + width + 1
+			var d: int = c + 1
+			indices.append_array(PackedInt32Array([a, c, b, b, c, d]))
+	var arrays: Array = []
+	arrays.resize(Mesh.ARRAY_MAX)
+	arrays[Mesh.ARRAY_VERTEX] = vertices
+	arrays[Mesh.ARRAY_INDEX] = indices
+	var mesh := ArrayMesh.new()
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	var material := StandardMaterial3D.new()
+	material.albedo_color = Color(0.62, 0.67, 0.68)
+	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mesh.surface_set_material(0, material)
+	var terrain_instance := MeshInstance3D.new()
+	terrain_instance.name = "TitansTerrain"
+	terrain_instance.mesh = mesh
+	world.add_child(terrain_instance)
 
 
 # ── Fundo Visual Mitológico Dinâmico ──────────────────────────────────────────
@@ -337,12 +375,6 @@ func _build_main_menu_hub() -> void:
 func _build_original_aom_menu() -> bool:
 	# Layout MainMenuOptions da definição original data2/uipregamenew.xmb (1024x768).
 	# The Titans (data2) takes precedence over the base data, just like AoM.
-	var logo_path: String = "res://extraido/textures2/png/ui_x_title_titan.png"
-	if not ResourceLoader.exists(logo_path):
-		logo_path = "res://extraido/textures/png/ui_x_title_titan.png"
-	if not ResourceLoader.exists(logo_path):
-		logo_path = "res://assets/textures/ui/ui_x_title_titan.png"
-
 	var canvas := Control.new()
 	canvas.name = "OriginalAoMMenuCanvas"
 	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -390,21 +422,6 @@ func _build_original_aom_menu() -> bool:
 	original_menu_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(original_menu_background)
 
-	if ResourceLoader.exists(logo_path):
-		# O Native desenha as duas referências do XMB sobre a mesma faixa
-		# superior. O PNG extraído já é o atlas completo do título; dividir a
-		# imagem ao meio duplica/oculta o texto AGE OF MYTHOLOGY.
-		var logo := TextureRect.new()
-		logo.name = "TitansLogo"
-		logo.texture = load(logo_path) as Texture2D
-		logo.anchor_left = 0.25
-		logo.anchor_top = 0.025
-		logo.anchor_right = 0.75
-		logo.anchor_bottom = 0.19
-		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-		logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		canvas.add_child(logo)
 	# O arquivo ui_x_title_titan é uma peça de moldura, não o logotipo
 	# legível. O Native compõe o título sobre essa faixa; aqui mantemos o
 	# mesmo retângulo 256..768 e garantimos que AGE OF MYTHOLOGY apareça.

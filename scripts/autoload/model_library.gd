@@ -429,6 +429,30 @@ static func create_building_visual(
 	return Node3D.new()
 
 
+static func create_neutral_settlement_visual() -> Node3D:
+	var glb_path: String = "res://models/neutral/empty_settlement.glb"
+	var loaded: Node3D = _try_instantiate_glb(glb_path)
+	if loaded == null:
+		push_error("ModelLibrary: nao foi possivel carregar o assentamento neutro: %s" % glb_path)
+		return Node3D.new()
+	# settlement_anim.txt conecta seis instâncias Grass aos hotspots do Settlement.
+	# Os BRGs originais têm origem no hotspot e foram convertidos para estes GLBs;
+	# o anel usa o raio da malha neutra (aprox. 5,3 m) para manter as folhas fora das paredes.
+	var grass_variants: Array[String] = ["a", "c", "e", "g", "b", "h"]
+	var grass_angles: Array[float] = [0.0, 1.0472, 2.0944, 3.1416, 4.1888, 5.2360]
+	for grass_idx in range(grass_variants.size()):
+		var grass_path: String = "res://models/neutral/grass/grass_%s.glb" % grass_variants[grass_idx]
+		var grass: Node3D = _try_instantiate_glb(grass_path)
+		if grass == null:
+			continue
+		var angle: float = grass_angles[grass_idx]
+		grass.name = "SettlementGrass_%s" % grass_variants[grass_idx].to_upper()
+		grass.position = Vector3(cos(angle) * 4.25, 0.0, sin(angle) * 4.25)
+		grass.rotation.y = -angle + PI * 0.5
+		loaded.add_child(grass)
+	return loaded
+
+
 static func create_farm_stage_visual(stage: int) -> Node3D:
 	## Estágios oficiais da Fazenda AoM (farm_anim.txt: ConstructionLogic 0 33 66 -> Cabbage01..04).
 	var bundle_dir: String = "res://models/civilizations/greek/cidade/farm"

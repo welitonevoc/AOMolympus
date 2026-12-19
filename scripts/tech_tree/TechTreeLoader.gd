@@ -6,6 +6,7 @@ var _techs_by_name: Dictionary = {}
 var _is_loaded: bool = false
 
 var researched_techs: Array[int] = []
+var _map_tech_statuses: Dictionary = {}
 
 var _registered_units: Dictionary = {}
 var _active_modifiers: Dictionary = {}
@@ -134,9 +135,27 @@ func get_techs_by_culture_and_age(culture_id: int, age: int) -> Array[TechTreeRe
 func get_available_techs(current_age: int, player_culture: int, player_god: int) -> Array[TechTreeResource]:
 	var result: Array[TechTreeResource] = []
 	for tech in _techs_by_dbid.values():
+		if int(_map_tech_statuses.get(tech.dbid, -1)) == 0:
+			continue
 		if tech.is_available(researched_techs, current_age, player_culture, player_god):
 			result.append(tech)
 	return result
+
+func set_map_tech_status(dbid: int, status: int) -> void:
+	if dbid < 0:
+		return
+	_map_tech_statuses[dbid] = status
+	var tech: TechTreeResource = get_tech(dbid)
+	if tech == null:
+		return
+	tech.status = status
+	if status == 4:
+		if dbid not in researched_techs:
+			researched_techs.append(dbid)
+		apply_tech_effects_to_registered_units(tech)
+	elif status == 0:
+		researched_techs.erase(dbid)
+		clear_tech_modifiers(dbid)
 
 func get_researched_techs() -> Array[int]:
 	return researched_techs.duplicate()
@@ -152,7 +171,7 @@ func research_tech(dbid: int, player_culture: int, player_god: int, current_age:
 	if tech == null:
 		push_warning("[TechTreeLoader] Tech não encontrada: %d" % dbid)
 		return false
-	if not tech.is_available(researched_techs, current_age, player_culture, player_god):
+	if int(_map_tech_statuses.get(dbid, -1)) == 0 or int(_map_tech_statuses.get(dbid, -1)) == 4 or not tech.is_available(researched_techs, current_age, player_culture, player_god):
 		push_warning("[TechTreeLoader] Tech não disponível: %s" % tech.name)
 		return false
 	# Agrega entradas repetidas antes de cobrar: nenhuma pesquisa pode ficar gratuita.

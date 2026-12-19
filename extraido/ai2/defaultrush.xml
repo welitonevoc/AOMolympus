@@ -1,0 +1,22 @@
+<AI>
+   <script>AOMDefaultAI</script>
+   <nameID>19267</nameID>
+   <playerNames>
+      <nameID>20759<culture>Egyptian</culture></nameID>
+      <nameID>19258<culture>Egyptian</culture></nameID>
+      <nameID>20761<culture>Egyptian</culture></nameID>
+      <nameID>20780<culture>Egyptian</culture></nameID>
+      <nameID>20729<culture>Greek</culture></nameID>
+      <nameID>20736<culture>Greek</culture></nameID>
+      <nameID>20756<culture>Greek</culture></nameID>
+      <nameID>20755<culture>Greek</culture></nameID>
+      <nameID>20752<culture>Greek</culture></nameID>
+      <nameID>20751<culture>Greek</culture></nameID>
+      <nameID>19263<culture>Norse</culture></nameID>
+      <nameID>19264<culture>Norse</culture></nameID>
+      <nameID>19265<culture>Norse</culture></nameID>
+      <nameID>20565<culture>Norse</culture></nameID>
+      <nameID>20566<culture>Norse</culture></nameID>
+      <nameID>20567<culture>Norse</culture></nameID>
+   </playerNames>
+</AI>

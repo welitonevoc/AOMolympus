@@ -790,7 +790,7 @@ static func _build_river_divide(root: Node3D, arena_size: float, water_color: Co
 
 
 static func _build_neutral_settlements(
-	root: Node3D,
+	_root: Node3D,
 	arena_size: float,
 	rock_color: Color,
 	player_base: Vector3,
@@ -798,8 +798,6 @@ static func _build_neutral_settlements(
 ) -> Array[Vector3]:
 	var result_positions: Array[Vector3] = []
 	var ext: float = arena_size * 0.28
-	var glb_path: String = "res://models/neutral/empty_settlement.glb"
-	var ps: PackedScene = ResourceLoader.load(glb_path) as PackedScene if ResourceLoader.exists(glb_path) else null
 
 	# Dinâmica oficial de expansão do AoM (rm2/*.xs):
 	# Em 1v1: 2 TCs iniciais + 4 Assentamentos Neutros (2 naturais de expansão + 2 disputados nos flancos) = 6 no mapa
@@ -832,19 +830,6 @@ static func _build_neutral_settlements(
 			if not placed_ok:
 				continue  # pula se nao achou firme fora da agua
 		result_positions.append(spos)
-
-		var holder := Node3D.new()
-		holder.name = "NeutralSettlement_%d" % idx
-		holder.position = spos
-		holder.add_to_group("neutral_settlements")
-		root.add_child(holder)
-
-		# Modelo GLB real do assentamento (texturas oficiais: building_settlement.png etc.)
-		if ps != null:
-			var inst := ps.instantiate() as Node3D
-			if inst != null:
-				inst.position = Vector3(0.0, 0.0, 0.0)
-				holder.add_child(inst)
 
 	return result_positions
 

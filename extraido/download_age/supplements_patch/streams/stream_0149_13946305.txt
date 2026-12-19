@@ -1,0 +1,700 @@
+
+<body bgcolor="#084142">
+
+<p class="MsoNormal">
+
+<i style='mso-bidi-font-style:normal'>
+<span lang=EN-GB
+style='font-size:26.0pt;mso-bidi-font-size:10.0pt;font-family:Georgia;
+color:#ADAEFF;mso-ansi-language:EN-GB'>New X Editor</span></i><span style='mso-spacerun:yes; mso-ansi-language:EN-GB' lang="EN-GB"><font color="#ADAEFF">  </font> 
+<span style="font-size: 26pt; color: #ADAEFF">3.0</span></span><span lang=EN-GB style='font-size:20.0pt;
+mso-bidi-font-size:10.0pt;mso-ansi-language:EN-GB'><o:p></o:p></span></p>
+<p class="MsoNormal"><i><span style="color: #adaeff; font-family: Georgia">
+<font size="5">Copy Modes and New Editor Help</font></span></i></p>
+<div align="center">
+  <table border="0" width="1153" height="31" style="border-collapse: collapse" cellpadding="0">
+    <tr>
+      <td height="29" bgcolor="#D7D5C8" style="border-left-style: solid; border-left-width: 1px; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-right-style:solid; border-right-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="191">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a style="text-decoration: none" href="#Copycam"><font color="#000000">Camera Track 
+      Copy Mode</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-left-style:solid; border-left-width:1; border-right-style:solid; border-right-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="191">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+      <a style="text-decoration: none" href="#Campaign"><font color="#000000">Campaign Script Maker</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-left-style:solid; border-left-width:1; border-right-style:solid; border-right-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="162">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a style="text-decoration: none">&nbsp;<a href="#Change"><font color="#000000"><span style="text-decoration: none">Change 
+      Terrain</span></font></a></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-left-style:solid; border-left-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="206">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+      <a style="text-decoration: none" href="#Console"><font color="#000000">Console Commands</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="208" colspan="2">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a style="text-decoration: none" href="#Options"><font color="#000000">Options</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1px; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="193">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a style="text-decoration: none" href="#Pitch"><font color="#000000">Pitch Editor</font></a></font></td>
+    </tr>
+    <tr>
+      <td height="29" bgcolor="#D7D5C8" style="border-left-style: solid; border-left-width: 1px; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-right-style:solid; border-right-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="191">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+      <a href="#Buffer" style="text-decoration: none"><font color="#000000">Save 
+      Clipboard</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-left-style:solid; border-left-width:1; border-right-style:solid; border-right-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="191">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a href="#Copy"><font color="#000000">
+		<span style="text-decoration: none">Scenario 
+      Copy Mode</span></font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-left-style:solid; border-left-width:1; border-right-style:solid; border-right-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="162">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a href="#Screenshot"><font color="#000000">
+		<span style="text-decoration: none">Screenshot</span></font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2; border-left-style:solid; border-left-width:1" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="206">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a href="#Lighting"><font color="#000000">
+		<span style="text-decoration: none">Set and Save 
+      Lighting (Colors:</span></font></a>)</font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="112">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+      <a href="#Camera" style="text-decoration: none"><font color="#000000">Set 
+      Cut</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="96">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+      <a href="#Soundset" style="text-decoration: none"><font color="#000000">
+      Soundset</font></a></font></td>
+      <td height="29" bgcolor="#D7D5C8" style="border-right-style: solid; border-right-width: 1px; border-top-style: outset; border-top-width: 2; border-bottom-style: outset; border-bottom-width: 2" bordercolorlight="#C0C0C0" bordercolordark="#808080" width="193">
+      <p align="center"><font face="Arial" size="2" color="#000000">
+		<a href="#Trigger"><span style="text-decoration: none">
+		<font color="#000000">Triggers 
+      Copy Mode</font></span></a></font></td>
+    </tr>
+  </table>
+</div>
+<p align="left">&nbsp;</p>
+<table border="1" cellpadding="0" cellspacing="0" style="border-collapse: collapse" bordercolor="#FFCC00" width="100%">
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00">
+	<font size="5" face="Georgia"><a name="Copycam">Copy</a> Camera Track </font>
+	<br>
+	<br>
+	</font><font face="Georgia"><font color="#ADAEFF">Camera Track Save As:</font><font color="#FFCC00"><br>
+	It brings up a browser window and you simply type the name of the (</font></font><font face="Georgia" color="#FFFFFF">TRK</font><font color="#FFCC00" face="Georgia">) 
+	file you want to create (it's created in the &quot;Camera Tracks&quot; directory).<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Load Camera Track:</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the Camera Track Browser, You can load a </font>
+	<font face="Georgia" color="#FFFFFF">TRK</font><font color="#FFCC00" face="Georgia"> 
+	file. </font><font color="#FFCCCC" face="Georgia">Does not work with TT.</font><font color="#FFCC00" face="Georgia"><br>
+	<br>
+	[icon] </font><font face="Georgia" color="#ADAEFF">Copy Track: </font>
+	<font color="#FFCC00" face="Georgia"><br>
+	Copies the selected track in the clipboard and it will create the None(.</font><font face="Georgia" color="#FFFFFF">TRK</font><font color="#FFCC00" face="Georgia">) 
+	file in the Camera Tracks folder.<br>
+	<br>
+	[icon] </font><font face="Georgia" color="#ADAEFF">Paste Track: </font>
+	<font color="#FFCC00" face="Georgia"><br>
+	Pastes the track from the clipboard (from the </font>
+	<font face="Georgia" color="#FFFFFF">None.trk</font><font color="#FFCC00" face="Georgia"> 
+	file).<br>
+	<br>
+	It`s the same procedure as the Triggers Copy Mode, one (selected) camera 
+	track will get saved/copied and load/pasted. </font><br>
+	<font color="#FFCC00" face="Georgia">AoM creates a new folder &quot;Camera 
+	Tracks&quot;.</font><p style="margin-left: 5">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00">
+	<font size="5" face="Georgia"><a name="Campaign">Campaign</a> Script Maker</font><br>
+	<br>
+	<font face="Georgia">One can make a simple campaign script:<br>
+	<br>
+	</font></font><font face="Georgia"><font color="#ADAEFF">New Campaign</font><font color="#FFCC00"><br>
+	Press the button to create a new campaign.<br>
+	<br>
+	</font><font color="#ADAEFF">Add Scenario Number</font><font color="#FFCC00"><br>
+	Add the number of scenario the campaign will contents. Each time will add a 
+	SCN NAME text to the script.<br>
+	<br>
+	</font><font color="#ADAEFF">Save Campaign</font><font color="#FFCC00"><br>
+	Press the button to save the &quot;new&quot; campaign. The file will be saved in the 
+	data folder as </font><font color="#FFFFFF">new.cpn</font><font color="#FFCC00">.<br>
+	<br>
+	</font><font color="#FFFF00">Mem</font><font color="#FFCC00"><br>
+	The textfield serve as marker, You can copy the text with </font></font>
+    <font color="#FFFFFF" face="Arial">Ctrl+C</font><font face="Georgia"><font color="#FFCC00">.<br>
+	<br>
+	<i><b>Edit the Script</b></i><br>
+	Open the file </font><font color="#FFFFFF">new.cpn</font><font color="#FFCC00"> 
+	with a Text Editor (Notepad) and rename <br>
+	</font><font color="#C0C0C0">campaign name=&quot;new&quot; </font><font color="#FFCC00"> 
+	to<br>
+	</font><font color="#99FF33">campaign name=&quot;REAL NAME of this campaign&quot;</font><font color="#FFCC00">,<br>
+	<br>
+	</font><font color="#C0C0C0">Scenario dispName=&quot;SCN NAME&quot;</font><font color="#FFCC00"> 
+	to<br>
+	</font><font color="#99FF33">Scenario dispName=&quot;1. NAME of the First 
+	Campaign-Scenario&quot;</font><font color="#FFCC00">,<br>
+	<br>
+	</font><font color="#C0C0C0">filename=&quot;&quot;</font><font color="#FFCC00"> to<br>
+	</font><font color="#99FF33">filename=&quot;REAL scenario FILENAME&quot;</font><font color="#FFCC00"><br>
+	<br>
+	and save the file as <br>
+	</font><font color="#FFFFFF">CAMPAIGN NAME.cpn (cpx)</font><font color="#FFCC00"><br>
+	Then delete the </font><font color="#FFFFFF">new.cpn</font><font color="#FFCC00"> 
+	file, otherwise one cannot create a new campaign.<br>
+	<br>
+	<i>Scenario Short Information</i><br>
+	To insert a short scenario description can added a text<br>
+	</font><font color="#C0C0C0">filename=&quot;&quot; /&gt;</font><font color="#FFCC00"><br>
+	</font><font color="#00FF00">f</font><font color="#99FF33">ilename=&quot;X.scn&quot; /&gt;SHORT TEXT</font><font color="#FFCC00"><br>
+	<br>
+	</font><font color="#FF00FF">Caution: do not use any forbitten letters/signs 
+	like</font><font color="#FFCC00"> </font><font color="#FFFFFF">&quot;</font><font color="#FFCC00">,</font><font color="#FFFFFF">ö</font><font color="#FFCC00">,</font><font color="#FFFFFF">ä</font><font color="#FFCC00">,</font><font color="#FFFFFF">\</font><font color="#FFCC00">,</font><font color="#FFFFFF">ß</font><font color="#FFCC00">,</font><font color="#FFFFFF">&gt;</font><font color="#FFCC00"> 
+	etc., <br>
+	AoM will not load!</font></font><p style="margin-left: 5">
+	<font color="#FFCC00" face="Georgia"><b><i>Console Commands</i></b><br>
+	One can create a new campaign with this Console Commands:<br>
+	</font><font face="Georgia" color="#FF0000">campaignCreate(&quot;CPN NAME&quot;)<br>
+	campaignAddScenario(&quot;SCN NAME&quot;,&quot;REAL NAME.SCN&quot;,&quot;SHORT TEXT&quot;)<br>
+	campaignAddScenario(&quot;SCN NAME 2&quot;,&quot;REAL NAME 2.SCX&quot;,&quot;SHORT TEXT 2&quot;) </font>
+	<font color="#FFCC00" face="Georgia">etc.<br>
+	campaignSave</font><p style="margin-left: 5">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00" face="Georgia">
+	<a name="Change"><font size="5">Change</font></a><br>
+	<br>
+	In this menu one can change the terrain of the entire map.<br>
+	On the left three Dropdown menues are the land terrains, on the right ones 
+	the waterbodies. <br>
+	Select one, and the entire map is filled with the chosen terrain/water.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Paint Water Low: </font>
+	<font color="#FFCC00" face="Georgia"><br>
+	The entire map will get flattened and covered with the groundterrain of a 
+	waterbody. The &quot;water&quot; is passable for land units.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Paint Water Medium/High:</font><font color="#FFCC00" face="Georgia">
+	<br>
+	The entire map will get flattened and covered with the waterbody in a medium/bigger 
+	depth. The &quot;water&quot; is not passable, only water units can move.<br>
+	<br>
+	To define your own height/depth, put in the Console the command<br>
+	</font><font face="Georgia" color="#FF0000">
+	uiCoverTerrainWithWater(Height,Depth,&quot;Water Name&quot;)</font><font color="#FFCC00" face="Georgia"><br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Smooth Fast</font><font color="#FFCC00" face="Georgia"><br>
+	Button for flatten all the terrain quick: the entire map get flattened.<br>
+	Caution on maps with waterbodies: they will flatten too!<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Smooth Slow</font><font color="#FFCC00" face="Georgia"><br>
+	Button for smoothing all the terrain: each left mouse click will flatten the 
+	entire map a little bit.<br>
+	<br>
+	</font><font face="Georgia" color="#FFFF00">Selection</font><font color="#FFCC00" face="Georgia"><br>
+	</font><font face="Georgia" color="#ADAEFF">Smooth Fast</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the “Modify Terrain” mode: paint a half (invisible) square with the 
+	cursor (left mouse key) and press the button &quot;Smooth Fast&quot; again, the 
+	selected area will get flattened quick.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Smooth Slow</font><font color="#FFCC00" face="Georgia"><br>
+	The same, but the selected area will flatten slowly.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Done</font><font color="#FFCC00" face="Georgia"><br>
+	For leaving the “Modify Terrain” mode when one has finished. </font>
+	<p style="margin-left: 5">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00" face="Georgia">
+	<font size="5"><a name="Console">Console</a> Commands</font><br>
+	<br>
+	In the menu Dropdown under &quot;Options&quot; choose the option &quot;Console&quot;.<br>
+	Type the commands in the command line or copy this (example) lines and paste 
+	them into the Console (in the Editor) with
+	</font><font color="#FFFFFF" face="Georgia">
+	Ctrl</font><font color="#FFCC00" face="Georgia">
+	+
+	</font><font color="#FFFFFF" face="Georgia">
+	V</font><font color="#FFCC00" face="Georgia">.<br>
+	To get a complete listing and explanation of commands =&gt; type <br>
+	</font><font face="Georgia" color="#00FF00">helptext(&quot;:&quot;)</font><font color="#FFCC00" face="Georgia"><br>
+	<br>
+	In this help the Example commands are </font>
+	<font face="Georgia" color="#99FF33">green</font><font color="#FFCC00" face="Georgia"><br>
+	<br>
+	<br>
+	<b>Blank Map</b><br>
+	<br>
+	configSetInt(&quot;WorldSizeX&quot;,x) configSetInt(&quot;WorldSizeZ&quot;,y) uinewscenario<br>
+	</font><font face="Georgia" color="#99FF33">configSetInt(&quot;WorldSizeX&quot;,623) 
+	configSetInt(&quot;WorldSizeZ&quot;,543) uinewscenario</font><font color="#FFCC00" face="Georgia"><br>
+	___________________<br>
+	<b>Campaign</b><br>
+	<br>
+	campaignCreate(&quot;CPN NAME&quot;)<br>
+	campaignAddScenario(&quot;SCN NAME&quot;,&quot;REAL NAME.SCN&quot;,&quot;SHORT TEXT&quot;)<br>
+	for each scenario more the same command text<br>
+	campaignSave<br>
+	___________________ <br>
+	<b>Cover Terrain With Water:</b></font><p style="margin-left: 5">
+	<font color="#FFCC00" face="Georgia">
+	uiCoverTerrainWithWater(Height,Depth,&quot;WaterName&quot;)<br>
+	</font><font face="Georgia" color="#99FF33">
+	uiCoverTerrainWithWater(5,1.7,&quot;Aegean Sea&quot;)</font><font color="#FFCC00" face="Georgia"><br>
+	___________________<br>
+	</font><b><font face="Georgia" color="#FFCC00">Set Lighting... </font></b>
+	<font color="#FFCC00" face="Georgia">R=Red, G=Green, B=Blue 0-255<br>
+	<br>
+	fakeSpecularSunColor(R,G,B) <br>
+	sunColor(R,G,B) <br>
+	ambientColor(R,G,B) <br>
+	terrainAmbient(R,G,B)</font><p style="margin-left: 5">
+	<font face="Georgia" color="#99FF33">sunColor(130,0,200)</font><font color="#FFCC00" face="Georgia"> 
+	makes this </font><font face="Georgia" color="#8200C8">color</font><font color="#FFCC00" face="Georgia"><br>
+	___________________<br>
+	<b>Save Lighting</b><br>
+	<br>
+	saveLightingSet(&quot;Name&quot;)<br>
+	___________________<br>
+	<b>Play Music:</b><br>
+	<br>
+	musicPlaySong(&quot;Folder/MusicName.typ&quot;)<br>
+	</font><font face="Georgia" color="#99FF33">musicPlaySong(&quot;cinematics/23_out/music 
+	2.mp3&quot;)</font><font color="#FFCC00" face="Georgia"><br>
+	___________________<br>
+	<b>Trigger Save/Load</b><br>
+	<br>
+	uiSaveTriggers(&quot;Name&quot;)<br>
+	uiLoadTriggers(&quot;Name&quot;)</font><p style="margin-left: 5">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00">
+	<font size="5" face="Georgia"><a name="Options">Options</a></font> <br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Detailed Help</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the Detailed Unit Help if one object is selected. <br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Player Options</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the Options screen. The most important values can be set.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">View the Online Civilization 
+	Chart.</font><font color="#FFCC00" face="Georgia"><br>
+	View the Improvements Tree. One can get informations about the possible 
+	technologies of a civilation. <br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">History</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the History.<br>
+	Informations about the background of the game and the history of the 
+	civilisations.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">View Postgame</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the Postgame screen.<br>
+	Information about the Score, Economy, Military, Resources, Units etc.<br>
+	Improvements will only shown in-game.
+	</font>
+    <p style="margin-left: 5"><font color="#FF0000" face="Georgia">CAUTION:</font><font color="#FFCCCC" face="Georgia">
+	</font><font face="Georgia" color="#FF6666">The <b>Timeline</b> may not be 
+    opened in AOMTT. It will cause AOMTT to crash if you try!! - but it do work 
+    with AoM (Vanilla)</font><font color="#FFCCCC" face="Georgia"><br>
+	</font><font color="#FFCC00" face="Georgia">
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Screen</font><font color="#FFCC00" face="Georgia"><br>
+	</font><font face="Georgia" color="#FFFF00">Window Screen</font><font color="#FFCC00" face="Georgia">: 
+	play Age of Mythology in a window rather than fullscreen.<br>
+	</font><font face="Georgia" color="#FFFF00">Full Screen</font><font color="#FFCC00" face="Georgia">: 
+	play Age of Mythology in fullscreen.</font><p style="margin-left: 5">
+	<font face="Georgia" color="#ADAEFF">Graphic Options</font><font color="#FFCC00" face="Georgia"><br>
+	Opens a small menu for setting some graphic options like </font>
+	<font face="Georgia" color="#FFFF00">Screen Size</font><font color="#FFCC00" face="Georgia">,
+	</font><font face="Georgia" color="#FFFF00">Graphics Detail</font><font color="#FFCC00" face="Georgia"> 
+	and </font><font face="Georgia" color="#FFFF00">Screen mode</font><font color="#FFCC00" face="Georgia"><br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Console</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the <a href="#Console"><font color="#FFCC00">Console</font></a>: one 
+	get the possibility to type in directly some play commands.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">XS Debugger</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the XS Debugger. One can debug the RM scripts, look for errors in the 
+	script.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">AI Debug Info</font><font color="#FFCC00" face="Georgia"><br>
+	Opens the AI Debug Menu and the Second Tool Bar: close the AI Debug Menu 
+	again with the Icon button (flashing).</font><p style="margin-left: 5">
+	<font face="Georgia" color="#ADAEFF">AI Debug Info Object</font><font color="#FFCC00" face="Georgia"><br>
+	Shows the AI Info with a selected unit.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Animation</font><font color="#FFCC00" face="Georgia"><br>
+	Dropdown lists with the animation names, necessary for the input of an 
+	animation name for the trigger effects </font>
+	<font face="Georgia" color="#FFFFFF">(Army) Set Animation</font><font color="#FFCC00" face="Georgia">.
+	<br>
+	Completely lists, another anim names do not work (exept mods).<br>
+	The textfield serve as marker. <br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Gadget</font><font color="#FFCC00" face="Georgia"><br>
+	Dropdown lists with the gadget/ui/sky names, necessary for the input of the 
+	right name for the trigger condition </font>
+	<font face="Georgia" color="#FFFFFF">Gadget Visible</font><font color="#FFCC00" face="Georgia"> 
+	and the effects </font><font face="Georgia" color="#FFFFFF">UI Flash</font><font color="#FFCC00" face="Georgia"> 
+	and </font><font face="Georgia" color="#FFFFFF">Render Sky</font><font color="#FFCC00" face="Georgia">. 
+	Another names are possible.<br>
+	The textfield serve as marker. <br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Portrait</font><font color="#FFCC00" face="Georgia"><br>
+	Dropdown lists with the icon names, necessary for the Portrait input for the 
+	trigger effects </font><font face="Georgia" color="#FFFFFF">Play Dialog</font><font color="#FFCC00" face="Georgia">,
+	</font><font face="Georgia" color="#FFFFFF">Sound Filename</font><font color="#FFCC00" face="Georgia"> 
+	and </font><font face="Georgia" color="#FFFFFF">Sound Play Paused</font><font color="#FFCC00" face="Georgia">. 
+	Another names are possible.<br>
+	The textfield serve as marker. </font>
+	<p style="margin-left: 5">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    &nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00" face="Georgia">
+    <font size="5">Save Terrain Paste <a name="Buffer">Buffer</a></font><br>
+    <br>
+    Possibility to save 5 copied terrain buffers and load again in the paste 
+    clipboard. <br>
+    This function is important, if You want to Cover Terrain With Water (see 
+    menu &quot;ChangeTerrain&quot;).<br>
+    <br>
+    <i>
+    <b>First step:</b></i><br>
+    click on the&nbsp; [icon] </font><font color="#ADAEFF" face="Georgia">
+    Terrain Copy</font><font color="#FFCC00" face="Georgia">
+    button and select the terrain.<br>
+    <i>
+    <b>Second step: </b></i><br>
+    click on </font><font face="Georgia" color="#FFFF00">Save</font><font color="#FFCC00" face="Georgia"> 
+    1-5<br>
+    <br>
+    If You want to load the terrain buffers, click on </font>
+    <font face="Georgia" color="#FFFF00">Load</font><font color="#FFCC00" face="Georgia"> 
+    1-5 and paste the terrain buffer. You can use&nbsp; [icon] the </font>
+	<font color="#ADAEFF" face="Georgia"> 
+    Undo</font><font color="#FFCC00" face="Georgia"> 
+    button for removing this 
+    terrain again.<br>
+    <br>
+    The terrain buffers will be saved in the data folder as </font>
+    <font face="Georgia" color="#FFFFFF">*.TLB</font><font color="#FFCC00" face="Georgia"> 
+    files.<br>
+&nbsp;</font></td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font face="Georgia" color="#FFCC00">
+	<font size="5"><a name="Copy">Copy</a> Maps</font><font size="4"> (Scenario 
+    Copy Mode)</font><br>
+	<br>
+	<b>Copy Scenario:</b><br>
+	In the menu </font><font color="#FFFFFF" face="Arial">File</font><font face="Georgia"><font color="#FFCC00"> 
+	are the submenus <i>Copy Scenario</i> and <i>Load Scenario</i>. The scenario 
+	will be copied in the clipboard / paste from the clipboard.<br>
+	AoM creates the new file </font><font color="#FFFFFF">None.scn/scx</font><font color="#FFCC00"> 
+	who contains the last copied scenario.<br>
+	<br>
+	<b>Copy Save Game:</b><br>
+	In the Playtest Leave Menu is the S - button : it will copy the game to the 
+	clipboard (saved as the file </font><font color="#FFFFFF">None.sav/svx</font><font color="#FFCC00">). 
+	You can paste the Savegame into the editor with the icon button in the
+	</font></font><font color="#FFFFFF" face="Arial">Second Toolbar</font><font face="Georgia" color="#FFCC00">&nbsp; 
+	or open in the menu </font><font color="#FFFFFF" face="Arial">File/Load 
+	Saved Game/None</font><font face="Georgia" color="#FFCC00">.</font><font color="#FFCC00"><br>
+&nbsp;</font></td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00" face="Georgia">
+	<font size="5"><a name="Screenshot">Screenshot</a></font><br>
+	<br>
+	</font><b><font face="Georgia" color="#ADAEFF">Scenario Small</font></b><font color="#FFCC00" face="Georgia"><br>
+	Button for shoot the whole small scenario (200m) in one little picture (immediately).
+	<br>
+	<br>
+	</font><b><font face="Georgia" color="#ADAEFF">Scenario Large</font></b><font color="#FFCC00" face="Georgia"><br>
+	Button for shoot the whole large scenario (500m) (immediately).<br>
+	<br>
+	</font><b><font face="Georgia" color="#ADAEFF">Scenario</font></b><font color="#FFCC00" face="Georgia"><br>
+	Button &quot;Scenario will do the &quot;Supascreenshot&quot;; takes a Screenshot of the 
+	entire map (immediately).<br>
+	</font><font face="Georgia" color="#FF6666">
+    <span style="text-transform: uppercase">Caution</span></font><font face="Georgia" color="#FFCCCC">:  </font>
+    <font face="Georgia" color="#FF6666">This process will 
+	continue for a while. So wait patiently, this process can’t stop. <br>
+	When the &quot;Supascreenshot&quot; is done, you will return to the editor! It is 
+	recommended to choose the &quot;low&quot; quality setting for faster processing/lower 
+	Screenshot size.</font><font color="#FFCC00" face="Georgia"><br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Interface</font><font color="#FFCC00" face="Georgia"><br>
+	If is clicked, the editor surface will be hidden.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Cursor</font><font color="#FFCC00" face="Georgia"><br>
+	If is clicked, the cursor will be hidden.<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF">Tooltip</font><font color="#FFCC00" face="Georgia"><br>
+	When is clicked, the Tooltip help will shown (eventually).</font></td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font color="#FFCC00">
+	<font size="5" face="Georgia">Set <a name="Lighting">Lighting</a></font><br>
+	<br>
+	<font face="Georgia"><b>Set Lighting:</b><br>
+	<br>
+	There are four existing, different lighting types:<br>
+	Sun Specular, Sun Color, Ambient Color and Terrain Ambient.<br>
+	Sun Specular you can see only on the surface of a waterbody.<br>
+	Open the &quot;Color:&quot;menu at &quot;World&quot; or &quot;Lighting...&quot; and choose the wanted 
+	colors for each lighting type.<br>
+	The save buttons on each gadget save the complete lighting you´ve set, but 
+	each button has another lighting file name, which can be seen at the Tooltip 
+	Help.<br>
+	<br>
+	For insert this lighting one must exit and restart AoM again. <br>
+	Then you must click on the </font><font color="#FFFFFF">+</font><font face="Georgia"> 
+	button beside the save button, on the lighting type you´ve saved, or search 
+	for it in the &quot;Preset Lighting&quot; 
+	Dropdown list.<br>
+	<br>
+	With the <a href="#Console">Console Commands</a> 
+	You can also create Your own color mix: <br>
+	type in the command-line the follow commands:<br>
+	fakeSpecularSunColor(x,x,x) <br>
+	sunColor(x,x,x) <br>
+	ambientColor(x,x,x) <br>
+	terrainAmbient(x,x,x)<br>
+	x is the value for the RGB colors 0-255 </font> <br>
+	</font><font face="Georgia"><font color="#000000">
+	<span style="background-color: #FFFFFF">0,0,0 = black </span></font>
+	<font color="#FFCC00"><br>
+	</font><font color="#FFFFFF">255,255,255 = white</font><font color="#FFCC00"><br>
+	</font><font color="#FF0000">255,0,0 = red</font><font color="#FFCC00"><br>
+	</font><font color="#00FF00">0,255,0 = green</font><font color="#FFCC00"><br>
+	</font><span style="background-color: #FFFFFF"><font color="#0000FF">0,0,255 
+	= blue</font></span><font color="#FFCC00"><br>
+	------------------------------------------------------<br>
+	</font></font><font color="#FFCC00"><br>
+	<font face="Georgia"><b>Save Lighting:</b><br>
+	<br>
+	In the menu &quot;World Lighting&quot; You can save the lighting you set. This file 
+	will be saved as &quot;</font></font><font face="Georgia"><font color="#FFFFFF">~None.LGT</font><font color="#FFCC00">&quot; 
+	in the data folder. You can load this file in the next time You start AoM 
+	after saving. <br>
+	<br>
+	You will have to change the file &quot;</font><font color="#FFFFFF">~None.LGT</font><font color="#FFCC00">&quot; 
+	in the following manor. Lets say we want our saved Lighting to be named
+	</font><font color="#FFFFFF">TestLight</font><font color="#FFCC00">.<br>
+	<br>
+	You will have to load the file &quot;</font><font color="#FFFFFF">~None</font><font color="#FFCC00">&quot; 
+	in a text editor such as Notepad and change the second line from </font>
+	<font color="#C0C0C0">LightingSet &quot;~None&quot;</font><font color="#FFCC00"> to
+	</font><font color="#00FF00">LightingSet &quot;TestLight&quot;</font><font color="#FFCC00">.<br>
+	<br>
+	Now you must rename this file, (necessary for using in a scenario) in the 
+	data folder with the same name as you used in the second line above. So you 
+	must save it as &quot;</font><font color="#FFFFFF">TestLight.lgt</font><font color="#FFCC00">&quot;<br>
+	</font><font color="#FF6666">IMPORTANT NOTE:<br>
+	Make sure you save it with the extension of &quot;LGT&quot; 
+	or the lighting file will not show up!<br>
+	</font><font color="#FFCC00">
+	<br>
+	The same procedure must be applied to the files &quot;</font><font color="#FFFFFF">~AmbientColor.lgt</font><font color="#FFCC00">&quot;, 
+	&quot;</font><font color="#FFFFFF">~SunColor.lgt</font><font color="#FFCC00">&quot; , 
+	&quot;</font><font color="#FFFFFF">~SpecularSunColor.lgt</font><font color="#FFCC00">&quot; 
+	and &quot;</font><font color="#FFFFFF">~TerrainAmbient.lgt</font><font color="#FFCC00">&quot; 
+	in the menu &quot;Color:&quot;.<br>
+	AoM don`t save the &quot;<i>TerrainAmbient</i>&quot; Color. If You will use the value 
+	You had set, look for the Tool Tip Text, it will show the value (for example 
+	190 0 255) and change it in the saved file with the text editor<br>
+	</font><font color="#C0C0C0">[] terrainambientcolor 255.000000 130.000007 
+	0.000000[][]</font><font color="#FFCC00"><br>
+	=&gt; </font><font color="#00FF00">[][] terrainambientcolor 190 0 255[][]</font><font color="#FFCC00"><br>
+	<br>
+	So it`s possible, to save (at the same time) five lightings altogether for 
+	use in a scenario. <br>
+	You must give along the lighting files, used in a scenario, if you publish 
+	it.<br>
+	<br>
+	If You want to use the <a href="#Console"><font color="#FFCC00">Console</font></a> 
+	for saving a lighting file:<br>
+	</font><font color="#FF0000">saveLightingSet(&quot;LIGHTING NAME&quot;)</font></font><p style="margin-left: 5">&nbsp;</td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font face="Georgia" color="#FFCC00">
+    <font size="5">Save <a name="Camera">Camera</a></font> <b>(Set Cut)</b><br>
+    <br>
+    <font size="4">Camera Cut</font><br>
+    <br>
+    It`s possible to save and show 11 camera cuts in the menu &quot;Set Cut&quot;. The 
+    cuts will be saved as </font><font face="Georgia" color="#FFFFFF">*.cam</font><font face="Georgia" color="#FFCC00"> 
+    files in the AoM/scenario folder. <br>
+    <br>
+    The Icon buttons &quot;Save camera&quot; and &quot;Load camera&quot; above the minimap do save 
+    (and open) a quick cut. If one need more possibilities for saving different 
+    cuts, open the menu &quot;Set Cut&quot; in the menu &quot;Cinematics&quot; or press the icon 
+    buttons in the Second Iconbar, in the Camera Editor or in the Pitch Editor.<br>
+    <br>
+    The left buttons A-K will save the camera cut, the right ones will show it. 
+    The &quot;Mem&quot; textfields serve as marker. <br>
+&nbsp;</font></td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font face="Georgia" color="#FFCC00"><br>
+    <font size="5"><a name="Soundset">Soundset</a> </font><font size="4">(only 
+    TT)</font><br>
+    <br>
+    <br>
+    For setting a sound during the execution of animation of an object one 
+    selects the concerned object, opens the <b>Animation View</b>, &quot;</font><font face="Georgia" color="#FFFFFF">ALT+A</font><font face="Georgia" color="#FFCC00">,&quot; 
+    and picks out procedure by clicking on the &quot;</font><font face="Georgia" color="#FFFF00">Type</font><font face="Georgia" color="#FFCC00">&quot; 
+    button. <br>
+    <br>
+    In order to be able to set a sound, one must click on the button &quot;</font><font face="Georgia" color="#FFFF00">Tag 
+    Type</font><font face="Georgia" color="#FFCC00">&quot; and then select the 
+    CheckButton &quot;</font><font face="Georgia" color="#FFFF00">Sound Set</font><font face="Georgia" color="#FFCC00">&quot;. 
+    After confirmation appears with &quot;SET:&lt;none&gt;(0.00) in the left field. <br>
+    Click on that text line, (the writing becomes </font>
+    <font face="Georgia" color="#0000FF">blue</font><font face="Georgia" color="#FFCC00">), 
+    and it opens the right field with the Sound Set Dialogue and the drop down 
+    list (Set:).<br>
+    <br>
+    After selecting a suitable sound (the Sound Name appears in the left field 
+    in place of &quot;SET:&lt;none&gt;0.00&quot;) the marking will be changed to whatever you 
+    have chosen in the SET: Dropdown list. <br>
+    <br>
+    Then select your checkbox choices from the following:<br>
+    - </font><font face="Georgia" color="#FFFF00">CheckVisible</font><font face="Georgia" color="#FFCC00">: 
+    the sound is played only if the object is visible.<br>
+    - </font><font face="Georgia" color="#FFFF00">CheckOwner</font><font face="Georgia" color="#FFCC00">: 
+    the sound is played only if the object is in player's own possession.<br>
+    - </font><font face="Georgia" color="#FFFF00">Loop</font><font face="Georgia" color="#FFCC00">: 
+    a sound loop is produced, the sound constantly repeats themselves. <br>
+    - </font><font face="Georgia" color="#FFFF00">SendToAction</font><font face="Georgia" color="#FFCC00">: 
+    doesn't function probably?<br>
+    <br>
+    </font><font face="Georgia" color="#ADAEFF">TAG</font><font face="Georgia" color="#FFCC00"><br>
+    The Tag appears after setting a sound underneath the slider bar (a small +) 
+    and indicates the beginning of an existing sound, if this was selected (writing 
+    becomes blue in the Tag Type gray box.). If the time is set to 0.00, then 
+    the sound starts with the beginning of the animation and the tag stands 
+    completely left. One can change this value, in which one <br>
+    - Either presses the key &quot;Tag&quot; at the correct time <br>
+    - And/or the time slowly adjusts with the keys + and/or -. <br>
+    If the animation is individually moved forward (with the &quot;+&quot; button), the 
+    marking can set to be accurate with the correct picture. <br>
+    In each case SET must be selected (blue writing).<br>
+    <br>
+    Also you can set several sounds per animation (ADD) or be removed again (REMOVE). 
+    Several sounds run off parallel.<br>
+    <br>
+    With </font><font face="Georgia" color="#ADAEFF">PROPAGATE</font><font face="Georgia" color="#FFCC00"> 
+    a marking attitude can get transferred on a variation of this animation (if 
+    available). Then the message <br>
+    &quot;Propagated x tags to y potential animation nodes&quot; <br>
+    appears. Otherwise you will get an error message.<br>
+    <br>
+    </font><font face="Georgia" color="#ADAEFF">SAVE</font><font face="Georgia" color="#FFCC00"><br>
+    For storing the sounds in the animation text file (for example the &quot;Villager 
+    Greek_anim.txt&quot; example file that came with this zipfile) press the button 
+    &quot;Save Tags &quot;. If the text file of this animation is not in the folder AoM/anim, 
+    then a message<br>
+    &quot;Could not save tag data....&quot; <br>
+    appears and the changed animation is buffered in the file &lt;temporary_anim.txt&gt; 
+    in the folder AoM/anim.<br>
+    It is advisable to check the &quot;Window&quot; CheckButton, to open this file and to 
+    save as &quot;Villager Greek_anim.txt&quot; for example. If the text file concerned is 
+    under the file name of the object in the folder AoM/anim/ the message <br>
+    &quot;Tags successfully updated&quot; <br>
+    appears and a backup text file (*.bak) is also created. <br>
+    In other words: you must have the text file in the anim folder. To retrieve 
+    any of the AOM animated text files just extract them from the &quot;anim2.bar&quot; 
+    file, with a program such as <i><b>Aomed</b></i> and put them in the anim 
+    folder. Then it will be available for changes. To use <i><b>Aomed</b></i> 
+    look at the readme that comes with <i><b>Aomed</b></i>.<br>
+    <br>
+    </font><font face="Georgia" color="#ADAEFF">ATK</font><font face="Georgia" color="#FFCC00">: 
+    Attack, an additional sound SET can be added. <br>
+    <br>
+    </font><font face="Georgia" color="#ADAEFF">SND</font><font face="Georgia" color="#FFCC00">: 
+    Sound, to open the sound Browser the text field select and press the input 
+    key and/or any key. No further data. Probably doesn't function. <br>
+&nbsp;</font></td>
+  </tr>
+  <tr>
+    <td width="100%">
+    <p style="margin-left: 5"><font face="Georgia" color="#FFCC00">
+	<font size="5"><a name="Trigger">Trigger</a> Copy Mode</font><br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF"><b>Save All Triggers As:</b></font><font face="Georgia" color="#FFCC00"><br>
+	It brings up a browser window and you simply type the name of the </font>
+	<font face="Georgia" color="#FFFFFF">TRG</font><font face="Georgia" color="#FFCC00"> 
+	file you want to create (it's created in the trigger directory).<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF"><b>L: </b></font>
+	<font face="Georgia" color="#FFCC00"><br>
+	Opens the Load Triggers Browser, but &quot;Load All Triggers&quot; doesn`t work.<br>
+	If You want to load a </font><font face="Georgia" color="#FFFFFF">TRG</font><font face="Georgia" color="#FFCC00"> 
+	file, use the Console command </font><font face="Georgia" color="#FF0000">
+	uiLoadTriggers(&quot;FILENAME&quot;)</font><font face="Georgia" color="#FFCC00"><br>
+	<br>
+	</font><b><font face="Georgia" color="#ADAEFF">Copy All Triggers:</font></b><font face="Georgia" color="#FFCC00">
+	<br>
+	Copy all the triggers in the clipboard and it will create the </font>
+	<font face="Georgia" color="#FFFFFF">None(.TRG)</font><font face="Georgia" color="#FFCC00"> 
+	file in the trigger folder.<br>
+	<br>
+	</font><b><font face="Georgia" color="#ADAEFF">Paste All Triggers: </font>
+	</b><font face="Georgia" color="#FFCC00"><br>
+	That one will magically load the </font>
+	<font face="Georgia" color="#FFFFFF">None(.TRG)</font><font face="Georgia" color="#FFCC00"> 
+	file into your scenario,replacing all the current triggers with the ones 
+	from the &quot;</font><font face="Georgia" color="#FFFFFF">None.TRG</font><font face="Georgia" color="#FFCC00">&quot;.
+	<br>
+	<br>
+	</font><font face="Georgia" color="#ADAEFF"><b>CL: </b></font>
+	<font face="Georgia" color="#FFCC00"><br>
+	Clear All Triggers, the actually trigger list will be deleted.<br>
+	The deleted triggers was saved as </font>
+	<font face="Georgia" color="#FFFFFF">backup.trg</font><font face="Georgia" color="#FFCC00">. 
+	To reload use the Console command </font>
+	<font face="Georgia" color="#00FF00">uiLoadTriggers(&quot;backup&quot;)</font><font face="Georgia" color="#FFCC00">.<br>
+	<br>
+	</font><b><font face="Georgia" color="#FFFF00">A-E buttons: </font></b>
+	<font face="Georgia" color="#FFCC00"><br>
+	Save triggers with the left buttons, load it with the right ones.<br>
+	You can save and load altogether six trg files.<br>
+	<br>
+	<b>Folder AoM/triggers: </b><br>
+	If You want to insert the triggers from a SaveAs (*.TRG) file, than You must 
+	rename it to </font><font face="Georgia" color="#FFFFFF">None(.TRG)</font><font face="Georgia" color="#FFCC00">&nbsp; 
+	file (loading then with Paste All Triggers)<br>
+	or </font><font face="Georgia" color="#FFFFFF">A.trg-E.trg</font><font face="Georgia" color="#FFCC00"> 
+	(loading then with A-E blue),<br>
+	or You use the <a href="#Console"><font color="#FFCC00">Console</font></a> 
+	command </font><font face="Georgia" color="#FF0000">uiLoadTriggers(&quot;FILENAME&quot;)</font><font face="Georgia" color="#FFCC00">.<br>
+    If You want to use an old </font><font face="Georgia" color="#FFFFFF">*.trg</font><font face="Georgia" color="#FFCC00"> 
+    file from a AoM scenario in a scenario from the Expansion The Titans, copy 
+    the </font><font face="Georgia" color="#FFFFFF">*.trg</font><font face="Georgia" color="#FFCC00"> 
+    file from the <b>AoM/trigger</b> folder into the <b>trigger2</b> folder, 
+    because TT only works with files in this folder.</font></td>
+  </tr>
+</table>
+<pre><b><font color="#FFCC00" face="Arial">More help ingame with the &quot;New Editor Help&quot;.</font></b></pre>
+<pre><span lang=EN-GB
+style='mso-bidi-font-size:10.0pt;font-family:Georgia;
+color:#ADAEFF;mso-ansi-language:EN-GB'><span style='mso-bidi-font-style:normal'><font color="#FFFFFF" size="4"><a href="First%20Read%20New%20Editor.htm"><font color="#FFCC00">New Editor First Read</font></a></font></span><a href="First%20Read%20New%20Editor.htm"><font color="#FFCC00" size="4"><span style='mso-bidi-font-style:normal'> </span></font></a></span><mso-bidi-font-size:10.0pt; font-family:Georgia; color:#00FF00; mso-bidi-font-style:normal'></pre>
+<pre>&nbsp;</pre>
+<p>&nbsp;</p>

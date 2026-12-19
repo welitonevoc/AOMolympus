@@ -95,13 +95,44 @@ def decode_ddt(blob: bytes):
     fmt, mips = blob[6], blob[7]
     w, h = struct.unpack_from('<II', blob, 8)
     if fmt == 3:
-        pal_count, pal_off = struct.unpack_from('<II', blob, 16)
+        # RTS3 fmt 3 stores the palette count at 16 and the palette itself
+        # immediately after the 48 byte header. The old decoder treated the
+        # offset field at 20 as an absolute offset (zero), which decoded the
+        # header bytes as colors and produced broken UI textures.
+        pal_count = struct.unpack_from('<I', blob, 16)[0]
+        pal_off = 48
         mip_off, mip_len = struct.unpack_from('<II', blob, 40)
-        pal = blob[pal_off:pal_off + pal_count * 4]
-        lut = [(pal[i * 4 + 2], pal[i * 4 + 1], pal[i * 4], 255) for i in range(pal_count)]
+        # BT8 possui offsets separados para RGB8, RGB565, R5G5B5, A1R5G5B5
+        # e A4R4G4B4. Escolha a paleta que existe no arquivo.
+        mip_off, mip_len = struct.unpack_from('<II', blob, 40)
+        offsets = struct.unpack_from('<IIIII', blob, 20)
+        if offsets[3]:  # A1R5G5B5
+            pal_off = offsets[3]
+            lut = []
+            for i in range(pal_count):
+                c = struct.unpack_from('<H', blob, pal_off + i * 2)[0]
+                a = 255 if (c & 0x8000) else 0
+                r = ((c >> 10) & 0x1F) * 255 // 31
+                g = ((c >> 5) & 0x1F) * 255 // 31
+                b = (c & 0x1F) * 255 // 31
+                lut.append((r, g, b, a))
+        elif offsets[1]:  # RGB565
+            pal_off = offsets[1]
+            lut = []
+            for i in range(pal_count):
+                c = struct.unpack_from('<H', blob, pal_off + i * 2)[0]
+                lut.append((((c >> 11) & 0x1F) * 255 // 31,
+                            ((c >> 5) & 0x3F) * 255 // 63,
+                            (c & 0x1F) * 255 // 31, 255))
+        elif offsets[0]:  # RGB8
+            pal_off = offsets[0]
+            lut = [(blob[pal_off + i * 3], blob[pal_off + i * 3 + 1], blob[pal_off + i * 3 + 2], 255) for i in range(pal_count)]
+        else:
+            return None
         idx = blob[mip_off:mip_off + w * h]
         img = Image.new('RGBA', (w, h))
-        img.putdata([lut[i] if i < pal_count else (0, 0, 0, 255) for i in idx])
+        img.putdata([lut[i] if i < pal_count else (0, 0, 0, 0) for i in idx])
+        img = img.transpose(Image.Transpose.FLIP_TOP_BOTTOM)
         return img.convert('RGB'), 'indexed'
     if fmt == 7:
         mip_off, _ = struct.unpack_from('<II', blob, 16)

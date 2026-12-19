@@ -1,0 +1,46 @@
+{
+  "unit": "avatar_zeus",
+  "civ": "greek",
+  "category": "gods",
+  "source_anim_txt": "titan gaia_anim.txt",
+  "base": "avatar_zeus_base.glb",
+  "sockets": [
+    "ATTACHPOINT",
+    "LEFTHAND",
+    "RIGHTHAND",
+    "TOPOFHEAD",
+    "FRONTCHEST",
+    "BACKCHEST",
+    "FRONTABDOMEN",
+    "LEFTFOOT",
+    "RIGHTFOOT",
+    "LEFTFOREARM",
+    "RIGHTFOREARM",
+    "HITPOINTBAR",
+    "DECAL"
+  ],
+  "animations": {
+    "idle": "animations/idle.glb",
+    "attack": "animations/attack.glb",
+    "death": "animations/death.glb",
+    "walk": "animations/walk.glb",
+    "bored": "animations/bored.glb",
+    "birth": "animations/birth.glb"
+  },
+  "accessories": {
+    "head": "Zeus_Head",
+    "righthand": "Zeus_lightning_bolt",
+    "topofhead": "Zeus_laurel_crown",
+    "backchest": "Zeus_royal_cape"
+  },
+  "textures": [
+    "zeus_avatar_albedo_v1.png",
+    "zeus_avatar_emission_v1.png"
+  ],
+  "provenance": "work/avatars/zeus_avatar/provenance.json",
+  "budget": {
+    "triangles": 1760,
+    "materials": 5,
+    "size_mb": 0.15
+  }
+}

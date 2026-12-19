@@ -38,6 +38,9 @@ func get_tech_by_name(name: String) -> TechTreeResource:
 func is_tech_researched(dbid: int) -> bool:
 	return loader.is_tech_researched(dbid)
 
+func set_map_tech_status(dbid: int, status: int) -> void:
+	loader.set_map_tech_status(dbid, status)
+
 func get_available_techs(current_age: int, player_culture: int, player_god: int) -> Array[TechTreeResource]:
 	return loader.get_available_techs(current_age, player_culture, player_god)
 

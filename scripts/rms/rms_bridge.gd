@@ -206,6 +206,7 @@ static func build_from_xs(
 		ground_mat.albedo_color = Color.WHITE
 		ground_inst.material_override = ground_mat
 	terrain_root.add_child(ground_inst)
+	_add_exact_road_overlay(terrain_root, rt)
 
 	# Colisor físico do terreno
 	var terrain_body := StaticBody3D.new()
@@ -228,9 +229,12 @@ static func build_from_xs(
 		if water_mesh != null:
 			terrain_root.add_child(water_mesh)
 
-	# Neve atmosférica se o `.xs` tiver trigger "Render Snow" (ex.: Tundra)
+	# O trigger RMS controla quando a neve começa; a malha fica pronta, sem emissão inicial.
 	if bool(rt.map_rules.get("has_snow_weather", false)):
 		_spawn_snow_particles(terrain_root, arena_size)
+		var snow := terrain_root.get_node_or_null("TundraSnowParticles") as CPUParticles3D
+		if snow != null:
+			snow.emitting = false
 
 	# Converte TODOS os 125 tipos de objetos do `.xs` para BattleWorld + MultiMesh de decorações
 	var resources: Array = []
@@ -303,10 +307,11 @@ static func build_from_xs(
 		elif otype.contains("relic"):
 			relics.append(pos)
 		elif otype.contains("gold"):
-			var gold_amt: float = 3000.0
-			if otype.contains("tiny"): gold_amt = 1000.0
-			elif otype.contains("small"): gold_amt = 1500.0
-			elif otype.contains("medium"): gold_amt = 2250.0
+			# Quantidades dos protótipos oficiais: Gold Mine = 6000,
+			# Gold Mine Small = 3000 e Gold Mine Tiny = 1500.
+			var gold_amt: float = 6000.0
+			if otype.contains("tiny"): gold_amt = 1500.0
+			elif otype.contains("small"): gold_amt = 3000.0
 			resources.append({"kind": "gold", "pos": pos, "amount": gold_amt, "variant": ""})
 		elif otype.contains("tree") or otype.contains("pine") or otype.contains("palm") or otype.contains("oak") or otype.contains("gaia forest"):
 			var tstyle: String = "oak"
@@ -318,13 +323,16 @@ static func build_from_xs(
 			elif otype.contains("jungle") or otype.contains("marsh"): tstyle = "jungle"
 			resources.append({"kind": "wood", "pos": pos, "amount": 300.0, "variant": tstyle})
 		elif otype.contains("berry"):
-			resources.append({"kind": "food", "pos": pos, "amount": 200.0, "variant": "berry"})
+			resources.append({"kind": "food", "pos": pos, "amount": 100.0, "variant": "berry"})
 		elif otype.contains("pig") or otype.contains("cow") or otype.contains("goat") or otype.contains("water buffalo") or otype.contains("yak"):
 			var herd_v: String = "pig"
 			if otype.contains("buffalo"): herd_v = "water_buffalo"
-			elif otype.contains("cow") or otype.contains("yak"): herd_v = "cow"
+			elif otype.contains("yak"): herd_v = "yak"
+			elif otype.contains("cow"): herd_v = "cow"
 			elif otype.contains("goat"): herd_v = "goat"
-			resources.append({"kind": "food", "pos": pos, "amount": 300.0 if herd_v in ["cow", "water_buffalo"] else 200.0, "variant": herd_v})
+			var herd_amount: float = 300.0 if herd_v in ["cow", "yak", "water_buffalo"] else 200.0
+			if herd_v == "goat": herd_amount = 50.0
+			resources.append({"kind": "food", "pos": pos, "amount": herd_amount, "variant": herd_v})
 		elif otype.contains("chicken") or otype.contains("crane"):
 			var bird_v: String = "crowned_crane" if otype.contains("crane") else "chicken"
 			resources.append({"kind": "food", "pos": pos, "amount": 50.0, "variant": bird_v})
@@ -332,7 +340,8 @@ static func build_from_xs(
 			var v: String = "deer"
 			var amt: float = 150.0
 			if otype.contains("elk"): v = "elk"; amt = 150.0
-			elif otype.contains("boar") or otype.contains("walrus"): v = "boar"; amt = 300.0
+			elif otype.contains("walrus"): v = "walrus"; amt = 400.0
+			elif otype.contains("boar"): v = "boar"; amt = 300.0
 			elif otype.contains("gazelle"): v = "gazelle"; amt = 150.0
 			elif otype.contains("aurochs"): v = "aurochs"; amt = 300.0
 			elif otype.contains("zebra"): v = "zebra"; amt = 200.0
@@ -406,6 +415,7 @@ static func build_from_xs(
 		"player_bonus_resources": rt.player_bonus_resources,
 		"lighting_set": rt.lighting_set,
 		"map_rules": rt.map_rules,
+		"rms_triggers": rt._triggers.duplicate(true),
 		"plenty_vault_pos": plenty_vault_pos if has_plenty_vault else Vector3.ZERO,
 		"preset": {"relic_count": maxi(2, relics.size())},
 	}
@@ -460,6 +470,54 @@ static func _build_localized_water_mesh(rt: RmsRuntime, half: float, step: float
 	water_mesh.mesh = st.commit()
 	water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, rt.sea_type)
 	return water_mesh
+
+
+static func _add_exact_road_overlay(terrain_root: Node3D, rt: RmsRuntime) -> void:
+	var road_tex: Texture2D = AomTerrain.load_texture("greekroada")
+	if road_tex == null:
+		return
+	var row: int = rt.grid_w + 1
+	var step: float = rt.map_size_x / float(maxi(1, rt.grid_w))
+	var half: float = rt.map_size_x * 0.5
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var quad_count: int = 0
+	for gz in range(rt.grid_h):
+		for gx in range(rt.grid_w):
+			var center_idx: int = (gz + 0) * row + gx
+			var terrain_name: String = String(rt.terrain_grid[center_idx]).to_lower()
+			if not terrain_name.contains("greekroada"):
+				continue
+			var x0: float = -half + float(gx) * step
+			var z0: float = -half + float(gz) * step
+			var x1: float = x0 + step
+			var z1: float = z0 + step
+			var h00: float = rt.heights[center_idx] + 0.035
+			var h10: float = rt.heights[center_idx + 1] + 0.035
+			var h01: float = rt.heights[center_idx + row] + 0.035
+			var h11: float = rt.heights[center_idx + row + 1] + 0.035
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(x0 / 4.0, z0 / 4.0)); st.add_vertex(Vector3(x0, h00, z0))
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(x1 / 4.0, z0 / 4.0)); st.add_vertex(Vector3(x1, h10, z0))
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(x1 / 4.0, z1 / 4.0)); st.add_vertex(Vector3(x1, h11, z1))
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(x0 / 4.0, z0 / 4.0)); st.add_vertex(Vector3(x0, h00, z0))
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(x1 / 4.0, z1 / 4.0)); st.add_vertex(Vector3(x1, h11, z1))
+			st.set_normal(Vector3.UP); st.set_uv(Vector2(x0 / 4.0, z1 / 4.0)); st.add_vertex(Vector3(x0, h01, z1))
+			quad_count += 1
+	if quad_count == 0:
+		return
+	var mesh: ArrayMesh = st.commit()
+	var mat := StandardMaterial3D.new()
+	mat.albedo_texture = road_tex
+	mat.texture_filter = BaseMaterial3D.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS_ANISOTROPIC
+	mat.texture_repeat = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 1.0
+	mesh.surface_set_material(0, mat)
+	var road := MeshInstance3D.new()
+	road.name = "AcropolisGreekRoadOverlay"
+	road.mesh = mesh
+	road.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	terrain_root.add_child(road)
 
 
 static func _commit_multimesh_custom(parent: Node3D, node_name: String, positions: Array[Vector3], mesh: Mesh, y_offset: float) -> void:

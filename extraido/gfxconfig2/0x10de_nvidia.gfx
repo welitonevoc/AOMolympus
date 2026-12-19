@@ -1,0 +1,55 @@
+// Geforce cards >= GeForce3 default to the GeForce3 configuration
+
+[config]
+Vendor=nVidia
+defaultDevice=geforce3.gfx
+
+[knownGoodDriver]
+Month=10
+Day=26
+Year=2001
+Product=0
+Version=0
+SubVersion=0
+Build=0
+
+[device]
+0x0020=TNT1,tnt1and2.gfx
+0x0028=TNT2/TNT2 Pro,tnt1and2.gfx
+0x0029=TNT2 Ultra,tnt1and2.gfx
+0x002A=TNT2 Variant,tnt1and2.gfx
+0x002B=TNT2 Variant,tnt1and2.gfx
+0x002C=TNT2 Variant,tnt1and2.gfx
+0x002D=TNT2 Variant,tnt1and2.gfx
+0x002E=TNT2 Variant,tnt1and2.gfx
+0x002F=TNT2 Variant,tnt1and2.gfx
+0x002C=Vanta/Vanta LT,tnt1and2.gfx
+0x002D=TNT2 Model 64/ Model 64 Pro,tnt1and2.gfx
+0x00A0=Aladdin TNT2,tnt1and2.gfx
+0x0100=GeForce SDR,geforce1and2.gfx
+0x0101=GeForce DDR,geforce1and2.gfx
+0x0102=GeForce (Variant),geforce1and2.gfx
+0x0103=Quadro,geforce1and2.gfx 
+0x0110=GeForce2 MX,geforce1and2.gfx
+0x0111=GeForce2 MX,geforce1and2.gfx
+0x0112=GeForce2 Go,geforce1and2.gfx
+0x0113=Quadro2 MXR / EX / Go,geforce1and2.gfx
+0x0150=GeForce2 GTS,geforce1and2.gfx
+0x0151=GeForce2 GTS,geforce1and2.gfx
+0x0152=GeForce2 Ultra,geforce1and2.gfx
+0x0153=Quadro2 Pro,geforce1and2.gfx
+0x01A0=GeForce2 Integrated GPU,geforce1and2.gfx
+0x0200=GeForce3,geforce3.gfx
+0x0201=GeForce3 Ti 200,geforce3.gfx
+0x0202=GeForce3 Ti 500,geforce3.gfx
+0x0203=Quadro DCC (GF3),geforce3.gfx
+0x0170=GeForce4 MX 460,geforce3.gfx
+0x0171=GeForce4 MX 440,geforce3.gfx
+0x0172=GeForce4 MX 420,geforce3.gfx
+0x0250=GeForce4 Ti 4600,geforce3.gfx
+0x0251=GeForce4 Ti 4400,geforce3.gfx
+0x0253=GeForce4 Ti 4200,geforce3.gfx
+0x0174=GeForce4 440 Go,geforce3.gfx
+0x0175=GeForce4 420 Go,geforce3.gfx
+0x0176=GeForce4 420 Go 32M,geforce3.gfx
+0x0179=GeForce4 440 Go 64M,geforce3.gfx

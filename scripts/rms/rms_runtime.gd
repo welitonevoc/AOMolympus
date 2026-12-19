@@ -258,18 +258,36 @@ func rmPlacePlayersCircular(min_frac: Variant, max_frac: Variant, angle_var: Var
 		_record_class_pos(rmClassID("player"), _frac_to_world(px, pz))
 
 func rmPlacePlayersSquare(dist: Variant, dist_var: Variant = 0.05, spacing_var: Variant = 0.05) -> void:
-	# Assinatura oficial AoM XS: rmPlacePlayersSquare(float distFraction, float distVariation, float spacingVariation)
-	var base_r: float = float(dist)
-	if base_r > 1.0:
-		base_r = base_r / maxf(1.0, map_size_x)
-	base_r = clampf(base_r, 0.18, 0.44)
-	var dv: float = float(dist_var)
-	if dv > 0.5:
-		dv = dv / maxf(1.0, map_size_x)
-	dv = clampf(dv, 0.0, 0.08)
-	var sv: float = float(spacing_var)
-	var ang_var: float = clampf(sv if sv <= 0.5 else 0.12, 0.02, 0.25)
-	rmPlacePlayersCircular(maxf(0.16, base_r - dv), minf(0.45, base_r + dv), ang_var)
+	# O percurso começa no meio da borda inferior: 0.25 esquerda, 0.5 cima, 0.75 direita.
+	var pids: Array[int] = _target_players_for_placement()
+	var span: float = _placement_sec_max - _placement_sec_min
+	if span <= 0.01:
+		span = 1.0
+	var base_dist: float = clampf(float(dist), 0.05, 0.44)
+	var distance_var: float = clampf(absf(float(dist_var)), 0.0, 0.15)
+	var spacing: float = clampf(absf(float(spacing_var)), 0.0, 0.15)
+	var start: float = _placement_sec_min
+	for idx in range(pids.size()):
+		var pid: int = pids[idx]
+		var part: float = float(idx) / float(maxi(1, pids.size())) if span >= 0.99 else (float(idx) + 0.5) / float(maxi(1, pids.size()))
+		var t: float = fposmod(start + part * span + rng.randf_range(-spacing, spacing) / float(maxi(1, pids.size())), 1.0)
+		var r: float = clampf(base_dist + rng.randf_range(-distance_var, distance_var), 0.05, 0.44)
+		var edge: float = t * 4.0
+		var offset: Vector2
+		if edge < 1.0:
+			offset = Vector2(-minf(edge * 2.0, 1.0) * r, (-1.0 + maxf(0.0, edge - 0.5) * 2.0) * r)
+		elif edge < 2.0:
+			var e: float = edge - 1.0
+			offset = Vector2((-1.0 + maxf(0.0, e - 0.5) * 2.0) * r, minf(e * 2.0, 1.0) * r)
+		elif edge < 3.0:
+			var e: float = edge - 2.0
+			offset = Vector2(minf(e * 2.0, 1.0) * r, (1.0 - maxf(0.0, e - 0.5) * 2.0) * r)
+		else:
+			var e: float = edge - 3.0
+			offset = Vector2((1.0 - maxf(0.0, e - 0.5) * 2.0) * r, -minf(e * 2.0, 1.0) * r)
+		var loc: Vector2 = Vector2(clampf(0.5 + offset.x, 0.06, 0.94), clampf(0.5 + offset.y, 0.06, 0.94))
+		player_locs[pid] = loc
+		_record_class_pos(rmClassID("player"), _frac_to_world(loc.x, loc.y))
 
 func rmPlacePlayersLine(x1: Variant, z1: Variant, x2: Variant, z2: Variant, _dist: Variant = 0.0, _var: Variant = 0.0) -> void:
 	var pids: Array[int] = _target_players_for_placement()
@@ -548,7 +566,6 @@ func rmBuildArea(aid_v: Variant) -> bool:
 	if aid < 0 or aid >= _areas.size() or _areas[aid]["built"]:
 		return false
 	var area: Dictionary = _areas[aid]
-	area["built"] = true
 
 	var center_frac: Vector2 = area["loc"]
 	if not area["has_loc"]:
@@ -589,6 +606,7 @@ func rmBuildArea(aid_v: Variant) -> bool:
 		var is_core_player: bool = aname_l.begins_with("player") or aname_l.begins_with("team") or aname_l.begins_with("core") or aname_l.begins_with("forest one") or aname_l.begins_with("forest two")
 		if not is_core_player and not _check_constraints(center_w, area["constraints"], 1.0, true):
 			return false
+	area["built"] = true
 	var area_frac: float = rng.randf_range(float(area["size_min"]), float(area["size_max"]))
 	var radius_m: float = sqrt(maxf(0.0001, area_frac) * map_size_x * map_size_z / PI)
 	# Em mapas como Watering Hole / Marsh / Archipelago, rmSetAreaSize(id, 1.0, 1.0) significa
@@ -656,7 +674,7 @@ func rmBuildArea(aid_v: Variant) -> bool:
 			centers_to_paint.append({"pos": center_w, "r_tiles": sub_r_tiles})
 			for _b in range(n_blobs - 1):
 				var b_ang: float = rng.randf_range(0.0, TAU)
-				var b_dist: float = rng.randf_range(min_bd, max_bd) * (0.55 if max_bd > radius_m else 1.0)
+				var b_dist: float = rng.randf_range(min_bd, max_bd)
 				var bp: Vector2 = center_w + Vector2(cos(b_ang) * b_dist, sin(b_ang) * b_dist)
 				centers_to_paint.append({"pos": bp, "r_tiles": maxi(2, int(float(sub_r_tiles) * rng.randf_range(0.80, 1.12)))})
 			for ip in pts_arr:
@@ -856,6 +874,11 @@ func rmAddObjectDefConstraint(oid: Variant, cid: Variant) -> void:
 	if oid == null or cid == null:
 		return
 	var o: int = int(oid)
+	if o < 0:
+		var fair_idx: int = -o - 1
+		if fair_idx < _fair_locs.size():
+			_fair_locs[fair_idx]["constraints"].append(int(cid))
+		return
 	if o >= 0 and o < _object_defs.size(): _object_defs[o]["constraints"].append(int(cid))
 
 func rmPlaceObjectDefPerPlayer(oid: Variant, use_player_owner: Variant, count: Variant = 1) -> void:
@@ -965,17 +988,27 @@ func _terrain_ok_for_type(t: String, pos: Vector2) -> bool:
 	var kind: int = _placement_kind(t)
 	if kind == 2 or water_grid.is_empty():
 		return true
-	var gx: int = clampi(int((pos.x + map_size_x * 0.5) / TILE_METERS), 0, grid_w)
-	var gz: int = clampi(int((pos.y + map_size_z * 0.5) / TILE_METERS), 0, grid_h)
+	var gx: int = clampi(int(round((pos.x + map_size_x * 0.5) / TILE_METERS)), 0, grid_w)
+	var gz: int = clampi(int(round((pos.y + map_size_z * 0.5) / TILE_METERS)), 0, grid_h)
 	var idx: int = gz * (grid_w + 1) + gx
 	if idx < 0 or idx >= water_grid.size():
 		return true
 	var is_w: bool = water_grid[idx] == 1
 	if kind == 1:
 		return is_w
-	if is_w:
+	if is_w or heights[idx] < sea_level - 0.20:
 		return false
-	return cliff_grid.is_empty() or cliff_grid[idx] != 1
+	if not cliff_grid.is_empty() and cliff_grid[idx] == 1:
+		return false
+	if t == "settlement" or t == "settlement level 1" or t == "citadel center":
+		for dz in range(-2, 3):
+			for dx in range(-2, 3):
+				var nx: int = clampi(gx + dx, 0, grid_w)
+				var nz: int = clampi(gz + dz, 0, grid_h)
+				var nidx: int = nz * (grid_w + 1) + nx
+				if water_grid[nidx] == 1 or heights[nidx] < sea_level - 0.20 or (not cliff_grid.is_empty() and cliff_grid[nidx] == 1):
+					return false
+	return true
 
 func _def_is_critical(odef: Dictionary, owner: int, origin: Vector2, random_loc: bool) -> bool:
 	if random_loc:
@@ -1004,6 +1037,16 @@ func _random_point_in_area(aid: int) -> Vector2:
 	var rr: float = sqrt(rng.randf()) * maxf(1.0, d.z)
 	return Vector2(d.x + cos(ang) * rr, d.y + sin(ang) * rr)
 
+func _point_in_area(aid: int, pos: Vector2) -> bool:
+	if aid < 0 or aid >= _areas.size():
+		return false
+	var discs: Array = _areas[aid].get("discs", [])
+	for disc in discs:
+		var d: Vector3 = disc
+		if pos.distance_squared_to(Vector2(d.x, d.y)) <= d.z * d.z:
+			return true
+	return false
+
 ## Núcleo de colocação fiel ao motor do AoM:
 ##  - min/max padrão = 0; fx/fz < 0 => local aleatório do mapa; aid >= 0 => dentro da área
 ##  - restrições valem para cada item; falha => objeto NÃO é colocado (sem empilhar na origem)
@@ -1020,7 +1063,7 @@ func _place_def(oid: int, owner: int, count: int, fx: float, fz: float, aid: int
 	var half_x: float = map_size_x * 0.5 - 3.0
 	var half_z: float = map_size_z * 0.5 - 3.0
 	var critical: bool = _def_is_critical(odef, owner, origin_fixed, random_loc or aid >= 0)
-	var stages: Array = [[1.0, 72]]
+	var stages: Array = [[1.0, 192 if aid >= 0 else 72]]
 	if critical:
 		stages.append([0.5, 48])
 		stages.append([0.0, 48])
@@ -1045,6 +1088,8 @@ func _place_def(oid: int, owner: int, count: int, fx: float, fz: float, aid: int
 					dist = sqrt(rng.randf_range(min_d * min_d, max_d * max_d))
 				var cand: Vector2 = origin + Vector2(cos(ang) * dist, sin(ang) * dist)
 				if absf(cand.x) > half_x or absf(cand.y) > half_z:
+					continue
+				if aid >= 0 and not _point_in_area(aid, cand):
 					continue
 				if not _terrain_ok_for_def(odef, cand):
 					continue
@@ -1239,23 +1284,27 @@ func rmAddFairLoc(name: Variant, forward: Variant, inside: Variant, min_d: Varia
 		"min": float(min_d), "max": float(max_d), "between": float(dist_between), "edge": float(edge_dist),
 		"constraints": []
 	})
-	return _fair_locs.size() - 1
+	# IDs separados dos object defs: alguns RMS usam rmAddObjectDefConstraint no FairLoc.
+	return -_fair_locs.size()
 
 func rmAddFairLocConstraint(fid: Variant, cid: Variant) -> void:
-	var f: int = int(fid)
+	var f: int = -int(fid) - 1 if int(fid) < 0 else int(fid)
 	if f >= 0 and f < _fair_locs.size():
 		_fair_locs[f]["constraints"].append(int(cid))
 
-func rmPlaceFairLocs() -> void:
+func rmPlaceFairLocs() -> bool:
 	_placed_fair_locs.clear()
+	if _fair_locs.is_empty():
+		return false
 	for pid in range(1, num_players + 1):
 		var list: Array[Vector2] = []
 		var p_w: Vector2 = _frac_to_world(player_locs[pid].x, player_locs[pid].y)
 		var to_center: Vector2 = (Vector2.ZERO - p_w)
 		var base_ang: float = to_center.angle() if to_center.length() > 1.0 else 0.0
 		for fl in _fair_locs:
-			var chosen: Vector2 = p_w + Vector2(cos(base_ang), sin(base_ang)) * ((float(fl["min"]) + float(fl["max"])) * 0.5)
-			for _try in range(36):
+			var chosen: Vector2 = Vector2.ZERO
+			var found: bool = false
+			for _try in range(96):
 				var spread: float = PI * 0.45 if bool(fl["forward"]) else PI
 				var ang: float = base_ang + rng.randf_range(-spread, spread)
 				if not bool(fl["forward"]):
@@ -1265,13 +1314,37 @@ func rmPlaceFairLocs() -> void:
 				var edge_m: float = maxf(10.0, float(fl["edge"]))
 				if absf(cand.x) > map_size_x * 0.5 - edge_m or absf(cand.y) > map_size_z * 0.5 - edge_m:
 					continue
-				if _check_constraints(cand, fl["constraints"]):
-					chosen = cand
-					break
+				if not _terrain_ok_for_type(String(fl["name"]).to_lower(), cand):
+					continue
+				if not _check_constraints(cand, fl["constraints"]):
+					continue
+				var too_close: bool = false
+				for placed in list:
+					if cand.distance_to(_frac_to_world(placed.x, placed.y)) < float(fl["between"]):
+						too_close = true
+						break
+				if too_close:
+					continue
+				for other_list in _placed_fair_locs.values():
+					for placed in other_list:
+						if cand.distance_to(_frac_to_world(placed.x, placed.y)) < float(fl["between"]):
+							too_close = true
+							break
+					if too_close:
+						break
+				if too_close:
+					continue
+				chosen = cand
+				found = true
+				break
+			if not found:
+				_placed_fair_locs.clear()
+				return false
 			var fx: float = clampf((chosen.x + map_size_x * 0.5) / maxf(1.0, map_size_x), 0.06, 0.94)
 			var fz: float = clampf((chosen.y + map_size_z * 0.5) / maxf(1.0, map_size_z), 0.06, 0.94)
 			list.append(Vector2(fx, fz))
 		_placed_fair_locs[pid] = list
+	return true
 
 func rmGetNumberFairLocs(pid: Variant = 1) -> int:
 	var list: Array = _placed_fair_locs.get(int(pid), [])
@@ -1297,7 +1370,8 @@ func rmCreateConnection(cname: Variant) -> int:
 	_connections.append({
 		"name": String(cname), "type": 0, "width": 10.0, "base_height": 0.0, "has_height": false,
 		"height_blend": 2, "smooth_dist": 2, "pos_variance": 0.15,
-		"areas": [], "classes": [], "replacements": [], "terrain": ""
+		"areas": [], "classes": [], "replacements": [], "terrain": "",
+		"start_constraints": [], "end_constraints": [], "terrain_costs": {}
 	})
 	return _connections.size() - 1
 
@@ -1326,8 +1400,10 @@ func rmSetConnectionSmoothDistance(id: Variant, d: Variant) -> void:
 func rmSetConnectionWarnFailure(_id: Variant, _w: Variant) -> void:
 	pass
 
-func rmSetConnectionTerrainCost(_id: Variant, _t: Variant, _c: Variant) -> void:
-	pass
+func rmSetConnectionTerrainCost(id: Variant, terrain: Variant, cost: Variant) -> void:
+	var i: int = int(id)
+	if i >= 0 and i < _connections.size():
+		_connections[i]["terrain_costs"][String(terrain).to_lower()] = maxf(0.0, float(cost))
 
 func rmSetConnectionPositionVariance(id: Variant, v: Variant) -> void:
 	var i: int = int(id)
@@ -1341,11 +1417,15 @@ func rmAddConnectionToClass(id: Variant, cid: Variant) -> void:
 	var i: int = int(id)
 	if i >= 0 and i < _connections.size(): _connections[i]["classes"].append(int(cid))
 
-func rmAddConnectionStartConstraint(_id: Variant, _cid: Variant) -> void:
-	pass
+func rmAddConnectionStartConstraint(id: Variant, cid: Variant) -> void:
+	var i: int = int(id)
+	if i >= 0 and i < _connections.size():
+		_connections[i]["start_constraints"].append(int(cid))
 
-func rmAddConnectionEndConstraint(_id: Variant, _cid: Variant) -> void:
-	pass
+func rmAddConnectionEndConstraint(id: Variant, cid: Variant) -> void:
+	var i: int = int(id)
+	if i >= 0 and i < _connections.size():
+		_connections[i]["end_constraints"].append(int(cid))
 
 func rmAddConnectionTerrainReplacement(id: Variant, from_t: Variant, to_t: Variant) -> void:
 	var i: int = int(id)
@@ -1370,6 +1450,8 @@ func rmBuildConnection(id_v: Variant) -> void:
 			pts.append(_frac_to_world(player_locs[pid].x, player_locs[pid].y))
 	if pts.size() < 2:
 		return
+	pts[0] = _connection_valid_endpoint(pts[0], conn["start_constraints"])
+	pts[pts.size() - 1] = _connection_valid_endpoint(pts[pts.size() - 1], conn["end_constraints"])
 
 	var r_tiles: int = maxi(2, int((float(conn["width"]) * 0.5) / TILE_METERS))
 	var blend_r: float = float(r_tiles) + clampf(float(conn.get("height_blend", 2)), 1.0, 4.0)
@@ -1382,6 +1464,14 @@ func rmBuildConnection(id_v: Variant) -> void:
 		var b: Vector2 = pts[i + 1]
 		var perp: Vector2 = (b - a).rotated(PI * 0.5).normalized()
 		var bend: float = rng.randf_range(-1.0, 1.0) * a.distance_to(b) * var_amp * 0.35
+		if not conn["terrain_costs"].is_empty():
+			var best_cost: float = INF
+			for bend_idx in range(-3, 4):
+				var candidate_bend: float = float(bend_idx) * a.distance_to(b) * var_amp * 0.12
+				var candidate_cost: float = _connection_route_cost(a, b, perp, candidate_bend, conn["terrain_costs"])
+				if candidate_cost < best_cost:
+					best_cost = candidate_cost
+					bend = candidate_bend
 		var steps: int = maxi(10, int(a.distance_to(b) / TILE_METERS))
 		for s in range(steps + 1):
 			var st: float = float(s) / float(steps)
@@ -1425,13 +1515,48 @@ func rmBuildConnection(id_v: Variant) -> void:
 							terrain_grid[idx] = tname
 
 
+func _connection_valid_endpoint(origin: Vector2, constraints: Array) -> Vector2:
+	if constraints.is_empty() or _check_constraints(origin, constraints):
+		return origin
+	var best: Vector2 = origin
+	var best_distance: float = INF
+	for radius in [6.0, 12.0, 20.0, 32.0]:
+		for angle_idx in range(16):
+			var angle: float = TAU * float(angle_idx) / 16.0
+			var candidate: Vector2 = origin + Vector2(cos(angle), sin(angle)) * radius
+			if absf(candidate.x) > map_size_x * 0.5 or absf(candidate.y) > map_size_z * 0.5:
+				continue
+			if _check_constraints(candidate, constraints) and radius < best_distance:
+				best = candidate
+				best_distance = radius
+		if best_distance < INF:
+			break
+	return best
+
+
+func _connection_route_cost(a: Vector2, b: Vector2, perp: Vector2, bend: float, costs: Dictionary) -> float:
+	var total: float = 0.0
+	for sample_idx in range(1, 20):
+		var fraction: float = float(sample_idx) / 20.0
+		var pos: Vector2 = a.lerp(b, fraction) + perp * sin(fraction * PI) * bend
+		var gx: int = clampi(int((pos.x + map_size_x * 0.5) / TILE_METERS), 0, grid_w)
+		var gz: int = clampi(int((pos.y + map_size_z * 0.5) / TILE_METERS), 0, grid_h)
+		var terrain: String = terrain_grid[gz * (grid_w + 1) + gx].to_lower()
+		var terrain_cost: float = 1.0
+		for cost_name in costs:
+			if terrain.contains(String(cost_name)):
+				terrain_cost = maxf(terrain_cost, float(costs[cost_name]))
+		total += terrain_cost
+	return total + absf(bend) * 0.01
+
+
 # ── Triggers, Vitória & Metadados ────────────────────────────────────────────
 
 func rmCreateTrigger(tname: Variant) -> int:
 	var n: String = String(tname)
 	var tid: int = _triggers.size()
 	_trigger_names[n] = tid
-	_triggers.append({"name": n, "active": false, "loop": false, "priority": 1, "conditions": [], "effects": []})
+	_triggers.append({"name": n, "active": true, "loop": false, "priority": 1, "conditions": [], "effects": []})
 	_active_trigger_id = tid
 	return tid
 
