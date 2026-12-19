@@ -131,7 +131,7 @@ func _montar_botoes_principais() -> void:
 		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_MINIMA) / CANVAS_ALTURA
 		_aplicar_estilo_botao_original(btn)
 		btn.pressed.connect(b["sinal"])
-		btn.pressed.connect(menu_opcao_selecionada.bind(b["rotulo"]))
+			btn.pressed.connect(func(): menu_opcao_selecionada.emit(b["rotulo"]))
 		_painel_botoes.add_child(btn)
 
 func _montar_submenus() -> void:
@@ -186,7 +186,7 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> PanelCo
 		btn.custom_minimum_size = Vector2(520.0, BOTAO_ALTURA_MINIMA)
 		_aplicar_estilo_botao_original(btn)
 		btn.pressed.connect(e["sinal"])
-		btn.pressed.connect(menu_opcao_selecionada.bind(e["rotulo"]))
+			btn.pressed.connect(func(): menu_opcao_selecionada.emit(e["rotulo"]))
 		content.add_child(btn)
 	var separador := HSeparator.new()
 	content.add_child(separador)
