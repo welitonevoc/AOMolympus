@@ -934,7 +934,7 @@ func _open_original_single_player_menu() -> void:
 
 
 func _open_original_multiplayer_menu() -> void:
-	_open_original_submenu("multiplayer")
+	get_tree().change_scene_to_file("res://scenes/mp_lobby.tscn")
 
 
 func _open_original_more_menu() -> void:

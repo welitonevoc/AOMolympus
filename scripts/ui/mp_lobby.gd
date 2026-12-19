@@ -61,10 +61,69 @@ var size_opt: OptionButton
 
 func _ready() -> void:
 	_build_ui()
+	_aplicar_visual_aom_original()
 	multiplayer.peer_connected.connect(_on_peer_connected)
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected_to_server)
 	multiplayer.connection_failed.connect(_on_connection_failed)
+
+func _aplicar_visual_aom_original() -> void:
+	var bg_tex_path := "res://assets/textures/ui/aom_original/ui_pregame_transparency_background.png"
+	if ResourceLoader.exists(bg_tex_path):
+		var bg_tex := load(bg_tex_path) as Texture2D
+		if bg_tex != null:
+			var bg_rect := TextureRect.new()
+			bg_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+			bg_rect.texture = bg_tex
+			bg_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			bg_rect.stretch_mode = TextureRect.STRETCH_SCALE
+			bg_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			add_child(bg_rect)
+			move_child(bg_rect, 1)
+	var normal := _estilo_botao_aom("ui_pregame_button.png")
+	var hover := _estilo_botao_aom("ui_pregame_button_rollover.png")
+	var pressed := _estilo_botao_aom("ui_pregame_button_clicked.png")
+	_estilizar_botoes_recursivo(self, normal, hover, pressed)
+
+func _estilizar_botoes_recursivo(node: Node, normal: StyleBox, hover: StyleBox, pressed: StyleBox) -> void:
+	if node is Button:
+		var btn := node as Button
+		btn.add_theme_color_override("font_color", Color8(18, 44, 66))
+		btn.add_theme_color_override("font_hover_color", Color8(10, 28, 48))
+		btn.add_theme_color_override("font_pressed_color", Color8(8, 22, 38))
+		btn.add_theme_constant_override("outline_size", 0)
+		if normal != null:
+			btn.add_theme_stylebox_override("normal", normal)
+			btn.add_theme_stylebox_override("focus", normal)
+			btn.add_theme_stylebox_override("disabled", normal)
+		if hover != null:
+			btn.add_theme_stylebox_override("hover", hover)
+		if pressed != null:
+			btn.add_theme_stylebox_override("pressed", pressed)
+	for child in node.get_children():
+		_estilizar_botoes_recursivo(child, normal, hover, pressed)
+
+func _estilo_botao_aom(arquivo: String) -> StyleBox:
+	var path := "res://assets/textures/ui/aom_original/" + arquivo
+	if not ResourceLoader.exists(path):
+		return null
+	var tex := load(path) as Texture2D
+	if tex == null:
+		return null
+	var atlas := AtlasTexture.new()
+	atlas.atlas = tex
+	atlas.region = Rect2(0.0, 0.0, tex.get_width() * 0.68, tex.get_height() * 0.5)
+	var style := StyleBoxTexture.new()
+	style.texture = atlas
+	style.texture_margin_left = 10.0
+	style.texture_margin_right = 10.0
+	style.texture_margin_top = 4.0
+	style.texture_margin_bottom = 4.0
+	style.content_margin_left = 12.0
+	style.content_margin_right = 12.0
+	style.content_margin_top = 4.0
+	style.content_margin_bottom = 4.0
+	return style
 
 func _build_ui() -> void:
 	var bg := ColorRect.new()

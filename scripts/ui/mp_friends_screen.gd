@@ -1,0 +1,101 @@
+class_name MPFriendsScreen
+extends Control
+
+## Tela original de Lista de Amigos ESO (extraido/data2/uimpfriendslist.xmb).
+
+signal adicionar_amigo_solicitado(nome: String)
+signal remover_amigo_solicitado(nome: String)
+signal fechar_solicitado()
+
+var _lista: ItemList
+var _nome_input: LineEdit
+
+func _ready() -> void:
+	set_anchors_preset(Control.PRESET_FULL_RECT)
+	_montar_ui()
+
+func _montar_ui() -> void:
+	var bg := TextureRect.new()
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg.stretch_mode = TextureRect.STRETCH_SCALE
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg_tex := load("res://assets/textures/ui/aom_original/ui_pregame_transparency_background.png") as Texture2D
+	if bg_tex != null:
+		bg.texture = bg_tex
+	add_child(bg)
+
+	var root := VBoxContainer.new()
+	root.set_anchors_preset(Control.PRESET_CENTER)
+	root.custom_minimum_size = Vector2(400.0, 340.0)
+	root.offset_left = -200.0
+	root.offset_top = -170.0
+	root.offset_right = 200.0
+	root.offset_bottom = 170.0
+	root.add_theme_constant_override("separation", 10)
+	add_child(root)
+
+	var titulo := Label.new()
+	titulo.text = "LISTA DE AMIGOS"
+	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	titulo.add_theme_font_size_override("font_size", 18)
+	titulo.add_theme_color_override("font_color", Color("#f3e5bd"))
+	root.add_child(titulo)
+
+	_lista = ItemList.new()
+	_lista.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	root.add_child(_lista)
+
+	_nome_input = LineEdit.new()
+	_nome_input.placeholder_text = "Nome do jogador..."
+	root.add_child(_nome_input)
+
+	var botoes := HBoxContainer.new()
+	botoes.alignment = BoxContainer.ALIGNMENT_CENTER
+	botoes.add_theme_constant_override("separation", 8)
+	root.add_child(botoes)
+
+	_add_btn(botoes, "ADICIONAR", _on_adicionar)
+	_add_btn(botoes, "REMOVER", _on_remover)
+	_add_btn(botoes, "FECHAR", func() -> void: fechar_solicitado.emit())
+
+func _on_adicionar() -> void:
+	var nome := _nome_input.text.strip_edges()
+	if nome.is_empty():
+		return
+	_lista.add_item(nome)
+	_nome_input.text = ""
+	adicionar_amigo_solicitado.emit(nome)
+
+func _on_remover() -> void:
+	var sel := _lista.get_selected_items()
+	if sel.size() == 0:
+		return
+	var idx: int = int(sel[0])
+	var nome := _lista.get_item_text(idx)
+	_lista.remove_item(idx)
+	remover_amigo_solicitado.emit(nome)
+
+func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
+	var btn := Button.new()
+	btn.text = texto
+	btn.custom_minimum_size = Vector2(116.0, 36.0)
+	btn.add_theme_font_size_override("font_size", 11)
+	btn.add_theme_color_override("font_color", Color8(18, 44, 66))
+	btn.add_theme_constant_override("outline_size", 0)
+	btn.focus_mode = Control.FOCUS_NONE
+	var tex := load("res://assets/textures/ui/aom_original/ui_pregame_button.png") as Texture2D
+	if tex != null:
+		var atlas := AtlasTexture.new()
+		atlas.atlas = tex
+		atlas.region = Rect2(0.0, 0.0, tex.get_width() * 0.68, tex.get_height() * 0.5)
+		var style := StyleBoxTexture.new()
+		style.texture = atlas
+		style.texture_margin_left = 10.0
+		style.texture_margin_right = 10.0
+		style.texture_margin_top = 4.0
+		style.texture_margin_bottom = 4.0
+		btn.add_theme_stylebox_override("normal", style)
+		btn.add_theme_stylebox_override("focus", style)
+	btn.pressed.connect(acao)
+	parent.add_child(btn)
