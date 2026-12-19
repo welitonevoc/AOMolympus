@@ -159,6 +159,20 @@ func _ready() -> void:
 		_titans_menu_overlay.opcoes_solicitada.connect(_open_settings_modal)
 		_titans_menu_overlay.mais_solicitado.connect(_open_original_more_menu)
 		_titans_menu_overlay.sair_solicitado.connect(_open_quit_dialog)
+		_set_main_menu_visible(true)
+
+
+func _set_main_menu_visible(visivel: bool) -> void:
+	if _titans_menu_overlay != null:
+		if visivel:
+			_titans_menu_overlay.mostrar_menu_principal()
+		else:
+			_titans_menu_overlay.esconder_tudo()
+		if _main_menu_panel != null:
+			_main_menu_panel.visible = false
+		return
+	if _main_menu_panel != null:
+		_main_menu_panel.visible = visivel
 
 
 func _load_titans_menu_scenario() -> void:
@@ -892,7 +906,7 @@ func _make_original_submenu(title_text: String, entries: Array, back_method: Str
 
 
 func _open_original_submenu(name: String) -> void:
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	for key in _original_submenus:
 		(_original_submenus[key] as PanelContainer).visible = (key == name)
 
@@ -904,7 +918,7 @@ func _hide_original_submenus() -> void:
 
 func _open_original_main_menu() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = true
+	_set_main_menu_visible(true)
 
 
 func _open_original_learn_menu() -> void:
@@ -1270,7 +1284,7 @@ func _build_skirmish_modal() -> void:
 
 	back_menu_btn.pressed.connect(func() -> void:
 		_skirmish_modal.visible = false
-		_main_menu_panel.visible = true
+		_set_main_menu_visible(true)
 	)
 	next_page_btn.pressed.connect(func() -> void:
 		page1.visible = false
@@ -1639,7 +1653,7 @@ func _build_campaign_modal() -> void:
 	action_row.add_child(play_cap_btn)
 
 	var back_btn := _make_action_button("VOLTAR", false, 150, 50)
-	back_btn.pressed.connect(func() -> void: _campaign_modal.visible = false; _main_menu_panel.visible = true)
+	back_btn.pressed.connect(func() -> void: _campaign_modal.visible = false; _set_main_menu_visible(true))
 	action_row.add_child(back_btn)
 
 	_select_chapter(_selected_chapter)
@@ -1744,7 +1758,7 @@ func _build_multiplayer_modal() -> void:
 	list_scroll.add_child(_mp_server_list_vbox)
 
 	var back_btn := _make_action_button("VOLTAR AO MENU", false, 180, 46)
-	back_btn.pressed.connect(func() -> void: _multiplayer_modal.visible = false; _main_menu_panel.visible = true)
+	back_btn.pressed.connect(func() -> void: _multiplayer_modal.visible = false; _set_main_menu_visible(true))
 	content.add_child(back_btn)
 
 
@@ -1871,7 +1885,7 @@ func _build_compendium_modal() -> void:
 
 	# Botão Voltar
 	var back_btn := _make_action_button("VOLTAR AO MENU PRINCIPAL", false, 240, 42)
-	back_btn.pressed.connect(func() -> void: _compendium_modal.visible = false; _main_menu_panel.visible = true)
+	back_btn.pressed.connect(func() -> void: _compendium_modal.visible = false; _set_main_menu_visible(true))
 	content.add_child(back_btn)
 
 	_select_compendium_tab("gods")
@@ -2191,7 +2205,7 @@ func _build_settings_modal() -> void:
 	content.add_child(spacer)
 
 	var back_btn := _make_action_button("SALVAR & CONCLUÍDO", true, 220, 48)
-	back_btn.pressed.connect(func() -> void: _settings_modal.visible = false; _main_menu_panel.visible = true)
+	back_btn.pressed.connect(func() -> void: _settings_modal.visible = false; _set_main_menu_visible(true))
 	content.add_child(back_btn)
 
 
@@ -2229,7 +2243,7 @@ func _build_quit_dialog() -> void:
 	btn_row.add_child(confirm_btn)
 
 	var cancel_btn := _make_action_button("CANCELAR", false, 140, 46)
-	cancel_btn.pressed.connect(func() -> void: _quit_modal.visible = false; _main_menu_panel.visible = true)
+	cancel_btn.pressed.connect(func() -> void: _quit_modal.visible = false; _set_main_menu_visible(true))
 	btn_row.add_child(cancel_btn)
 
 
@@ -2247,37 +2261,37 @@ func _build_version_footer() -> void:
 # ── Ações e Transições de Telas ─────────────────────────────────────────────
 func _open_skirmish_modal() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	_skirmish_modal.visible = true
 
 
 func _open_campaign_modal() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	_campaign_modal.visible = true
 
 
 func _open_multiplayer_modal() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	_multiplayer_modal.visible = true
 
 
 func _open_compendium_modal() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	_compendium_modal.visible = true
 
 
 func _open_settings_modal() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	_settings_modal.visible = true
 
 
 func _open_quit_dialog() -> void:
 	_hide_original_submenus()
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	_quit_modal.visible = true
 
 
@@ -2293,7 +2307,7 @@ func _build_galeria_olympus() -> void:
 	_galeria_olympus.name = "GaleriaOlympus"
 	_galeria_olympus.visible = false
 	_galeria_olympus.gallery_closed.connect(func() -> void:
-		_main_menu_panel.visible = true
+		_set_main_menu_visible(true)
 	)
 	add_child(_galeria_olympus)
 
@@ -2301,7 +2315,7 @@ func _build_galeria_olympus() -> void:
 func _open_galeria_olympus() -> void:
 		if _galeria_olympus != null and is_instance_valid(_galeria_olympus):
 			_hide_original_submenus()
-			_main_menu_panel.visible = false
+			_set_main_menu_visible(false)
 			_galeria_olympus.visible = true
 			_galeria_olympus.open_gallery()
 		else:
@@ -2312,7 +2326,7 @@ func _build_rewards_modal() -> void:
 	_rewards_modal = RewardsModalScript.new()
 	_rewards_modal.name = "OlympusRewardsModal"
 	_rewards_modal.closed.connect(func() -> void:
-		_main_menu_panel.visible = true
+		_set_main_menu_visible(true)
 		_refresh_rewards_badge()
 	)
 	add_child(_rewards_modal)
@@ -2320,7 +2334,7 @@ func _build_rewards_modal() -> void:
 
 func _open_rewards_modal() -> void:
 	if _rewards_modal != null and is_instance_valid(_rewards_modal):
-		_main_menu_panel.visible = false
+		_set_main_menu_visible(false)
 		_rewards_modal.open_modal()
 
 
@@ -2364,7 +2378,7 @@ func _open_training_arena() -> void:
 		pantheon = "greek"
 	if GameState != null:
 		GameState.active_pantheon = pantheon
-	_main_menu_panel.visible = false
+	_set_main_menu_visible(false)
 	var err: Error = get_tree().change_scene_to_file(MAIN_SCENE_PATH)
 	if err != OK:
 		push_error("Falha ao abrir a arena de treino: %d" % err)
@@ -2511,7 +2525,7 @@ func _create_base_modal(title_text: String, w: float, h: float) -> PanelContaine
 	close_btn.pressed.connect(func() -> void:
 		AudioDirector.play_ui_sfx("click")
 		pc.visible = false
-		_main_menu_panel.visible = true
+		_set_main_menu_visible(true)
 	)
 	top.add_child(close_btn)
 
