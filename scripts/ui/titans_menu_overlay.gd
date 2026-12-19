@@ -130,8 +130,11 @@ func _montar_botoes_principais() -> void:
 		btn.anchor_right = (417.0 + BOTAO_LARGURA) / CANVAS_LARGURA
 		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_MINIMA) / CANVAS_ALTURA
 		_aplicar_estilo_botao_original(btn)
-		btn.pressed.connect(b["sinal"])
-		var cb := func() -> void: menu_opcao_selecionada.emit(String(b["rotulo"]))
+		var sinal: Signal = b["sinal"] as Signal
+		var cb_sinal := func() -> void: sinal.emit()
+		btn.pressed.connect(cb_sinal)
+		var rotulo: String = String(b["rotulo"])
+		var cb := func() -> void: menu_opcao_selecionada.emit(rotulo)
 		btn.pressed.connect(cb)
 		_painel_botoes.add_child(btn)
 
@@ -186,8 +189,11 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> PanelCo
 		btn.text = e["rotulo"]
 		btn.custom_minimum_size = Vector2(520.0, BOTAO_ALTURA_MINIMA)
 		_aplicar_estilo_botao_original(btn)
-		btn.pressed.connect(e["sinal"])
-		var cb := func() -> void: menu_opcao_selecionada.emit(String(e["rotulo"]))
+		var sinal: Signal = e["sinal"] as Signal
+		var cb_sinal := func() -> void: sinal.emit()
+		btn.pressed.connect(cb_sinal)
+		var rotulo: String = String(e["rotulo"])
+		var cb := func() -> void: menu_opcao_selecionada.emit(rotulo)
 		btn.pressed.connect(cb)
 		content.add_child(btn)
 	var separador := HSeparator.new()
