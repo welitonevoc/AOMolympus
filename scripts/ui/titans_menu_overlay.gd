@@ -11,13 +11,13 @@ extends Control
 ## desativado independentemente do menu existente em title_screen.gd.
 
 signal menu_opcao_selecionada(opcao: String)
-signal sair_solicitado()
 signal tutorial_solicitado()
 signal campanha_solicitada()
 signal um_jogador_solicitado()
 signal multiplayer_solicitado()
 signal opcoes_solicitada()
 signal mais_solicitado()
+signal sair_solicitado()
 
 const CANVAS_LARGURA: float = 1024.0
 const CANVAS_ALTURA: float = 768.0
@@ -98,13 +98,13 @@ func _montar_canvas() -> void:
 
 func _montar_botoes_principais() -> void:
 	var botoes: Array[Dictionary] = [
-		{"rotulo": "APRENDER A JOGAR", "sinal": menu_opcao_selecionada.bind("APRENDER A JOGAR"), "acao": tutorial_solicitado, "y": 325.0},
-		{"rotulo": "CAMPANHA", "sinal": menu_opcao_selecionada.bind("CAMPANHA"), "acao": campanha_solicitada, "y": 365.0},
-		{"rotulo": "UM JOGADOR", "sinal": menu_opcao_selecionada.bind("UM JOGADOR"), "acao": um_jogador_solicitado, "y": 405.0},
-		{"rotulo": "MULTIJOGADOR", "sinal": menu_opcao_selecionada.bind("MULTIJOGADOR"), "acao": multiplayer_solicitado, "y": 445.0},
-		{"rotulo": "OPÇÕES", "sinal": menu_opcao_selecionada.bind("OPÇÕES"), "acao": opcoes_solicitada, "y": 485.0},
-		{"rotulo": "MAIS", "sinal": menu_opcao_selecionada.bind("MAIS"), "acao": mais_solicitado, "y": 525.0},
-		{"rotulo": "SAIR", "sinal": menu_opcao_selecionada.bind("SAIR"), "acao": sair_solicitado, "y": 573.0},
+		{"rotulo": "APRENDER A JOGAR", "y": 325.0},
+		{"rotulo": "CAMPANHA", "y": 365.0},
+		{"rotulo": "UM JOGADOR", "y": 405.0},
+		{"rotulo": "MULTIJOGADOR", "y": 445.0},
+		{"rotulo": "OPÇÕES", "y": 485.0},
+		{"rotulo": "MAIS", "y": 525.0},
+		{"rotulo": "SAIR", "y": 573.0},
 	]
 
 	for b in botoes:
@@ -116,46 +116,45 @@ func _montar_botoes_principais() -> void:
 		btn.anchor_right = (417.0 + BOTAO_LARGURA) / CANVAS_LARGURA
 		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_MINIMA) / CANVAS_ALTURA
 		_aplicar_estilo_botao_original(btn)
-		btn.pressed.connect(b["acao"])
-		btn.pressed.connect(b["sinal"])
+		btn.pressed.connect(Callable(self, "_on_botao_principal").bind(b["rotulo"]))
 		_painel_botoes.add_child(btn)
 
 func _montar_submenus() -> void:
 	_submenus["aprender"] = _criar_submenu("APRENDER A JOGAR", [
-		{"rotulo": "TUTORIAL", "acao": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA NÓRDICA", "acao": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA EGÍPCIA", "acao": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA ATLANTE", "acao": tutorial_solicitado},
+		{"rotulo": "TUTORIAL"},
+		{"rotulo": "CINEMÁTICA NÓRDICA"},
+		{"rotulo": "CINEMÁTICA EGÍPCIA"},
+		{"rotulo": "CINEMÁTICA ATLANTE"},
 	])
 	_submenus["campanha"] = _criar_submenu("CAMPANHA", [
-		{"rotulo": "CAMPANHA DE AGE OF MYTHOLOGY", "acao": campanha_solicitada},
-		{"rotulo": "CAMPANHA DE THE TITANS", "acao": campanha_solicitada},
-		{"rotulo": "CARREGAR JOGO SALVO", "acao": sair_solicitado},
+		{"rotulo": "CAMPANHA DE AGE OF MYTHOLOGY"},
+		{"rotulo": "CAMPANHA DE THE TITANS"},
+		{"rotulo": "CARREGAR JOGO SALVO"},
 	])
 	_submenus["um_jogador"] = _criar_submenu("UM JOGADOR", [
-		{"rotulo": "MAPA ALEATÓRIO", "acao": um_jogador_solicitado},
-		{"rotulo": "CAMPANHA", "acao": campanha_solicitada},
-		{"rotulo": "CARREGAR CENÁRIO", "acao": tutorial_solicitado},
-		{"rotulo": "JOGOS GRAVADOS", "acao": tutorial_solicitado},
+		{"rotulo": "MAPA ALEATÓRIO"},
+		{"rotulo": "CAMPANHA"},
+		{"rotulo": "CARREGAR CENÁRIO"},
+		{"rotulo": "JOGOS GRAVADOS"},
 	])
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
-		{"rotulo": "ONLINE", "acao": tutorial_solicitado},
-		{"rotulo": "LAN / IP DIRETO", "acao": multiplayer_solicitado},
-		{"rotulo": "CONFIGURAÇÃO RÁPIDA", "acao": multiplayer_solicitado},
-		{"rotulo": "CONFIGURAÇÃO AVANÇADA", "acao": multiplayer_solicitado},
+		{"rotulo": "ONLINE"},
+		{"rotulo": "LAN / IP DIRETO"},
+		{"rotulo": "CONFIGURAÇÃO RÁPIDA"},
+		{"rotulo": "CONFIGURAÇÃO AVANÇADA"},
 	])
 	_submenus["mais"] = _criar_submenu("MAIS", [
-		{"rotulo": "EDITOR", "acao": tutorial_solicitado},
-		{"rotulo": "HISTÓRIA", "acao": tutorial_solicitado},
-		{"rotulo": "FILMES", "acao": mais_solicitado},
-		{"rotulo": "SOBRE AGE OF MYTHOLOGY", "acao": tutorial_solicitado},
-		{"rotulo": "ATUALIZAR AoM", "acao": tutorial_solicitado},
+		{"rotulo": "EDITOR"},
+		{"rotulo": "HISTÓRIA"},
+		{"rotulo": "FILMES"},
+		{"rotulo": "SOBRE AGE OF MYTHOLOGY"},
+		{"rotulo": "ATUALIZAR AoM"},
 	])
 	_submenus["filmes"] = _criar_submenu("FILMES", [
-		{"rotulo": "CINEMÁTICA DE AGE OF MYTHOLOGY", "acao": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA DE THE TITANS", "acao": tutorial_solicitado},
-		{"rotulo": "CRÉDITOS DE AGE OF MYTHOLOGY", "acao": tutorial_solicitado},
-		{"rotulo": "CRÉDITOS DE THE TITANS", "acao": tutorial_solicitado},
+		{"rotulo": "CINEMÁTICA DE AGE OF MYTHOLOGY"},
+		{"rotulo": "CINEMÁTICA DE THE TITANS"},
+		{"rotulo": "CRÉDITOS DE AGE OF MYTHOLOGY"},
+		{"rotulo": "CRÉDITOS DE THE TITANS"},
 	])
 
 	for chave in _submenus:
@@ -171,8 +170,7 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> PanelCo
 		btn.text = e["rotulo"]
 		btn.custom_minimum_size = Vector2(520.0, BOTAO_ALTURA_MINIMA)
 		_aplicar_estilo_botao_original(btn)
-		btn.pressed.connect(e["acao"])
-		btn.pressed.connect(menu_opcao_selecionada.bind(e["rotulo"]))
+		btn.pressed.connect(Callable(self, "_on_submenu_opcao").bind(e["rotulo"]))
 		content.add_child(btn)
 	var separador := HSeparator.new()
 	content.add_child(separador)
@@ -249,15 +247,53 @@ func _estilo_botao(arquivo: String) -> StyleBox:
 func _aplicar_area_segura() -> void:
 	var safe := DisplayServer.get_display_safe_area()
 	if safe.size.x > 0 and safe.size.y > 0:
-		var escala_x := safe.size.x / CANVAS_LARGURA
-		var escala_y := safe.size.y / CANVAS_ALTURA
-		var escala := min(escala_x, escala_y)
-		var offset_x := (safe.size.x - CANVAS_LARGURA * escala) * 0.5 + safe.position.x
-		var offset_y := (safe.size.y - CANVAS_ALTURA * escala) * 0.5 + safe.position.y
-		_anchor_left = offset_x / safe.size.x if safe.size.x > 0 else 0.0
-		_anchor_top = offset_y / safe.size.y if safe.size.y > 0 else 0.0
-		_anchor_right = (offset_x + CANVAS_LARGURA * escala) / safe.size.x if safe.size.x > 0 else 1.0
-		_anchor_bottom = (offset_y + CANVAS_ALTURA * escala) / safe.size.y if safe.size.y > 0 else 1.0
+		var escala_x: float = safe.size.x / CANVAS_LARGURA
+		var escala_y: float = safe.size.y / CANVAS_ALTURA
+		var escala: float = min(escala_x, escala_y)
+		var offset_x: float = (safe.size.x - CANVAS_LARGURA * escala) * 0.5 + safe.position.x
+		var offset_y: float = (safe.size.y - CANVAS_ALTURA * escala) * 0.5 + safe.position.y
+		anchor_left = offset_x / safe.size.x if safe.size.x > 0 else 0.0
+		anchor_top = offset_y / safe.size.y if safe.size.y > 0 else 0.0
+		anchor_right = (offset_x + CANVAS_LARGURA * escala) / safe.size.x if safe.size.x > 0 else 1.0
+		anchor_bottom = (offset_y + CANVAS_ALTURA * escala) / safe.size.y if safe.size.y > 0 else 1.0
+
+func _on_botao_principal(rotulo: String) -> void:
+	menu_opcao_selecionada.emit(rotulo)
+	match rotulo:
+		"APRENDER A JOGAR": tutorial_solicitado.emit()
+		"CAMPANHA": campanha_solicitada.emit()
+		"UM JOGADOR": um_jogador_solicitado.emit()
+		"MULTIJOGADOR": multiplayer_solicitado.emit()
+		"OPÇÕES": opcoes_solicitada.emit()
+		"MAIS": mais_solicitado.emit()
+		"SAIR": sair_solicitado.emit()
+
+func _on_submenu_opcao(rotulo: String) -> void:
+	menu_opcao_selecionada.emit(rotulo)
+	match rotulo:
+		"TUTORIAL": tutorial_solicitado.emit()
+		"CINEMÁTICA NÓRDICA": tutorial_solicitado.emit()
+		"CINEMÁTICA EGÍPCIA": tutorial_solicitado.emit()
+		"CINEMÁTICA ATLANTE": tutorial_solicitado.emit()
+		"CAMPANHA DE AGE OF MYTHOLOGY": campanha_solicitada.emit()
+		"CAMPANHA DE THE TITANS": campanha_solicitada.emit()
+		"CARREGAR JOGO SALVO": sair_solicitado.emit()
+		"MAPA ALEATÓRIO": um_jogador_solicitado.emit()
+		"CARREGAR CENÁRIO": tutorial_solicitado.emit()
+		"JOGOS GRAVADOS": tutorial_solicitado.emit()
+		"ONLINE": tutorial_solicitado.emit()
+		"LAN / IP DIRETO": multiplayer_solicitado.emit()
+		"CONFIGURAÇÃO RÁPIDA": multiplayer_solicitado.emit()
+		"CONFIGURAÇÃO AVANÇADA": multiplayer_solicitado.emit()
+		"EDITOR": tutorial_solicitado.emit()
+		"HISTÓRIA": tutorial_solicitado.emit()
+		"FILMES": mais_solicitado.emit()
+		"SOBRE AGE OF MYTHOLOGY": tutorial_solicitado.emit()
+		"ATUALIZAR AoM": tutorial_solicitado.emit()
+		"CINEMÁTICA DE AGE OF MYTHOLOGY": tutorial_solicitado.emit()
+		"CINEMÁTICA DE THE TITANS": tutorial_solicitado.emit()
+		"CRÉDITOS DE AGE OF MYTHOLOGY": tutorial_solicitado.emit()
+		"CRÉDITOS DE THE TITANS": tutorial_solicitado.emit()
 
 func esconder_submenus() -> void:
 	for chave in _submenus:

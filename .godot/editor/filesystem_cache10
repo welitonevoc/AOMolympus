@@ -5419,8 +5419,9 @@ waterbodies.json::JSON::-1::1796215829::0::1::::<><><>0<>0<><>::
 ::res://data/codex/::1796008318
 olympus_codex_database.json::JSON::-1::1796044129::0::1::::<><><>0<>0<><>::
 README_CODEX.md::TextFile::-1::1796044129::0::1::::<><><>0<>0<><>::
-::res://data/menu/::1797647364
+::res://data/menu/::1797682645
 titans_atlantis.json::JSON::-1::1797647364::0::1::::<><><>0<>0<><>::
+titans_menu_layout.json::JSON::-1::1797682645::0::1::::<><><>0<>0<><>::
 ::res://data/proto_real/::1796086910
 ::res://data/proto_real/data/::1796086911
 armybanner.json::JSON::-1::1796131829::0::1::::<><><>0<>0<><>::
@@ -5942,7 +5943,7 @@ titan_aztec.recipe.json::JSON::-1::1796649802::0::1::::<><><>0<>0<><>::
 titan_gaia.recipe.json::JSON::-1::1796649802::0::1::::<><><>0<>0<><>::
 titan_norse.recipe.json::JSON::-1::1796649802::0::1::::<><><>0<>0<><>::
 zeus_avatar.recipe.json::JSON::-1::1796649802::0::1::::<><><>0<>0<><>::
-::res://scenes/::1797627510
+::res://scenes/::1797682782
 animation_test_gym.tscn::PackedScene::-1::1796472771::0::1::::<><><>0<>0<><>::res://scripts/world/animation_test_gym.gd
 battle_screen.tscn::PackedScene::-1::1796215830::0::1::::<><><>0<>0<><>::res://scripts/ui/battle_hud.gd
 battle_world.tscn::PackedScene::-1::1796215830::0::1::::<><><>0<>0<><>::res://scripts/world/battle_world.gd
@@ -5953,7 +5954,7 @@ main.tscn::PackedScene::6117981895275864416::1797333044::0::1::::<><><>0<>0<><>:
 mp_lobby.tscn::PackedScene::-1::1796131858::0::1::::<><><>0<>0<><>::res://scripts/ui/mp_lobby.gd
 pre_game_menu.tscn::PackedScene::-1::1796215830::0::1::::<><><>0<>0<><>::res://scripts/ui/pre_game_menu.gd
 test_minimal.tscn::PackedScene::-1::1796131858::0::1::::<><><>0<>0<><>::
-title_screen.tscn::PackedScene::3139738399415653238::1797627510::0::1::::<><><>0<>0<><>::res://scripts/ui/title_screen.gd<>res://themes/rts_fantasy_theme.tres
+title_screen.tscn::PackedScene::3139738399415653238::1797682782::0::1::::<><><>0<>0<><>::res://scripts/ui/title_screen.gd<>res://themes/rts_fantasy_theme.tres<>res://scripts/ui/titans_menu_overlay.gd
 ::res://scripts/::1797640081
 ::res://scripts/ai/::1797283107
 ai_economy_manager.gd::GDScript::7815874835747659901::1797333044::0::1::::AIEconomyManager<>RefCounted<><>0<>0<><>::
@@ -6036,7 +6037,7 @@ TechTreeLoader.gd::GDScript::5561334378360512551::1797631820::0::1::::TechTreeLo
 TechTreeResource.gd::GDScript::5244152432017293484::1797631804::0::1::::TechTreeResource<>Resource<><>0<>0<><>::
 tech_tree.gd::GDScript::4181693447245098458::1797631826::0::1::::<>Node<><>0<>0<><>::
 ::res://scripts/tests/::1797642052
-::res://scripts/ui/::1797627510
+::res://scripts/ui/::1797682747
 aom_ui_theme_loader.gd::GDScript::2829155721281184970::1797333044::0::1::::AomUiThemeLoader<>RefCounted<><>0<>0<><>::
 battle_hud.gd::GDScript::7242261724315812096::1796215831::0::1::::<>Control<><>0<>0<><>::
 civilization_select.gd::GDScript::54387305146616649::1796215831::0::1::::<>Control<><>0<>0<><>::
@@ -6062,6 +6063,7 @@ post_game_menu.gd::GDScript::8669223385121632300::1796215831::0::1::::<>Control<
 pre_game_menu.gd::GDScript::8540181436439979452::1796215831::0::1::::<>Control<><>0<>0<><>::
 tactical_minimap.gd::GDScript::4031204611578590563::1797333044::0::1::::TacticalMinimap<>Control<><>0<>0<><>::
 tech_tree_menu.gd::GDScript::2765900972534058699::1796215831::0::1::::<>Control<><>0<>0<><>::
+titans_menu_overlay.gd::GDScript::8437900671290303459::1797682747::0::1::::TitansMenuOverlay<>Control<><>0<>0<><>::
 title_screen.gd::GDScript::5473354449089649475::1797648627::0::1::::TitleScreen<>Control<><>0<>0<><>::
 ::res://scripts/vfx/::1796617778
 olympus_mythic_vfx.gd::GDScript::7720180764277572281::1796732270::0::1::::OlympusMythicVFX<>RefCounted<><>0<>0<><>::

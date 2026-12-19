@@ -4,6 +4,16 @@
 [ext_resource type="Theme" path="res://themes/rts_fantasy_theme.tres" id="2_theme"]
 [ext_resource type="Script" path="res://scripts/ui/titans_menu_overlay.gd" id="3_overlay"]
 
+[node name="TitleScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("2_theme")
+script = ExtResource("1_title")
+
 [node name="TitansMenuOverlay" type="TitansMenuOverlay" parent="."]
 script = ExtResource("3_overlay")
 visible = false
