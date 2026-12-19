@@ -17,7 +17,7 @@ const GaleriaOlympusScript = preload("res://scripts/ui/galeria_olympus.gd")
 const RewardsModalScript = preload("res://scripts/ui/olympus_rewards_modal.gd")
 
 # ── Painéis Principais ───────────────────────────────────────────────────────
-var _main_menu_panel: VBoxContainer
+var _main_menu_panel: Control
 var _continue_btn: Button
 var _rewards_btn: Button
 var _top_rewards_btn: Button
@@ -30,6 +30,7 @@ var _multiplayer_modal: PanelContainer
 var _compendium_modal: PanelContainer
 var _settings_modal: PanelContainer
 var _quit_modal: PanelContainer
+var _original_submenus: Dictionary = {}
 var _galeria_olympus: CanvasLayer
 var _rewards_modal: CanvasLayer
 
@@ -86,6 +87,7 @@ var _mp_player_name_edit: LineEdit
 var _mp_ip_edit: LineEdit
 var _mp_server_list_vbox: VBoxContainer
 var _discovered_servers: Dictionary = {}
+var _titans_menu_scenario: Dictionary = {}
 
 # ── Controles de Compêndio (Enciclopédia) ───────────────────────────────────
 var _compendium_tab: String = "gods"
@@ -123,8 +125,10 @@ func _ready() -> void:
 	theme = AomUiThemeLoader.build_olympus_theme()
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 
+	_load_titans_menu_scenario()
 	_build_background_backdrop()
 	_build_main_menu_hub()
+	_build_original_submenus()
 	_build_skirmish_modal()
 	_build_campaign_modal()
 	_build_multiplayer_modal()
@@ -146,17 +150,129 @@ func _ready() -> void:
 		MultiplayerManager.connection_failed.connect(_on_connection_failed)
 
 
+func _load_titans_menu_scenario() -> void:
+	var scenario_path := "res://data/menu/titans_atlantis.json"
+	if not FileAccess.file_exists(scenario_path):
+		return
+	var file := FileAccess.open(scenario_path, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary:
+		_titans_menu_scenario = parsed
+		set_meta("titans_menu_scenario", _titans_menu_scenario)
+
+
+func _build_titans_scenario_view() -> bool:
+	var objects: Array = _titans_menu_scenario.get("objects", [])
+	var cuts: Array = _titans_menu_scenario.get("camera_cuts", [])
+	if objects.is_empty() or cuts.is_empty():
+		return false
+	var container := SubViewportContainer.new()
+	container.name = "TitansScenarioView"
+	container.set_anchors_preset(Control.PRESET_FULL_RECT)
+	container.stretch = true
+	container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(container)
+	var viewport := SubViewport.new()
+	viewport.own_world_3d = true
+	viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	container.add_child(viewport)
+	var world := Node3D.new()
+	viewport.add_child(world)
+	var camera := Camera3D.new()
+	world.add_child(camera)
+	var cut: Array = cuts[0]
+	if cut.size() >= 4:
+		var p: Array = cut[0]
+		var x: Array = cut[3]
+		var y: Array = cut[2]
+		var z: Array = cut[1]
+		camera.transform = Transform3D(Basis(Vector3(x[0], x[1], x[2]), Vector3(y[0], y[1], y[2]), Vector3(z[0], z[1], z[2])), Vector3(p[0], p[1], p[2]))
+	camera.current = true
+	var light := DirectionalLight3D.new()
+	light.rotation_degrees = Vector3(-55.0, -30.0, 0.0)
+	world.add_child(light)
+	var paths: Dictionary = {
+		"Swordsman": "res://models/civilizations/atlantean/swordsman/swordsman_base.glb",
+		"Archer Atlantean": "res://models/civilizations/atlantean/archer_atlantean/archer_atlantean_base.glb",
+		"Flying Medic": "res://models/civilizations/atlantean/flying_medic/flying_medic_base.glb",
+		"Guild": "res://models/civilizations/atlantean/cidade/guild/guild_base.glb",
+		"Settlement Level 1": "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb",
+	}
+	var cache: Dictionary = {}
+	for entry: Variant in objects:
+		if not entry is Dictionary:
+			continue
+		var kind: String = str(entry.get("type", ""))
+		var model: Node3D
+		if kind == "Tundra Tree":
+			model = ModelLibrary.get_nature_flora_mesh("tree", "tundra")
+		elif paths.has(kind):
+			var path: String = paths[kind]
+			if not cache.has(path):
+				cache[path] = load(path) if ResourceLoader.exists(path) else null
+			var scene: PackedScene = cache[path] as PackedScene
+			if scene != null:
+				model = scene.instantiate() as Node3D
+		if model == null:
+			continue
+		var pos: Array = entry.get("position", [])
+		if pos.size() < 3:
+			model.queue_free()
+			continue
+		world.add_child(model)
+		model.position = Vector3(pos[0], pos[1], pos[2])
+		var rot: Array = entry.get("rotation", [])
+		var scl: Array = entry.get("scale", [])
+		if rot.size() == 9 and scl.size() == 3:
+			model.basis = Basis(Vector3(rot[0], rot[1], rot[2]), Vector3(rot[3], rot[4], rot[5]), Vector3(rot[6], rot[7], rot[8])).scaled(Vector3(scl[0], scl[1], scl[2]))
+	return true
+
+
 # ── Fundo Visual Mitológico Dinâmico ──────────────────────────────────────────
 func _build_background_backdrop() -> void:
+	if _build_titans_scenario_view():
+		_build_original_aom_frame()
+		return
+	# Usa o fundo do menu de The Titans: o original é composto por blocos
+	# 1024x768 descritos em uipregame.xmb.
+	var classic_bg_path: String = "res://extraido/textures/png/ui_generic_pregame_background.png"
+	if ResourceLoader.exists(classic_bg_path):
+		var classic_bg := TextureRect.new()
+		classic_bg.name = "OriginalAoMPreGameBackground"
+		classic_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+		classic_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		classic_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		classic_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		classic_bg.texture = load(classic_bg_path) as Texture2D
+		add_child(classic_bg)
+		var shade := ColorRect.new()
+		shade.set_anchors_preset(Control.PRESET_FULL_RECT)
+		shade.color = Color(0.02, 0.025, 0.04, 0.25)
+		shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		add_child(shade)
+		_build_original_aom_frame()
+		return
 	# Fundo base de obsidiana profunda
 	var bg_base := ColorRect.new()
 	bg_base.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg_base.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_base.color = Color(0.02, 0.03, 0.06, 1.0)
+	if not _titans_menu_scenario.is_empty():
+		bg_base.set_meta("scenario_source", String(_titans_menu_scenario.get("source", "")))
+		bg_base.set_meta("scenario_map_size", _titans_menu_scenario.get("map_size", []))
+		bg_base.set_meta("scenario_terrain", _titans_menu_scenario.get("terrain", []))
 	add_child(bg_base)
+	_build_original_aom_frame()
+	# O menu original não possui os efeitos animados do layout antigo.
+	return
 
 	# Arte Heroica Ilustrada: Cidadela do Monte Olimpo em Alta Resolução (Padrão Olympus)
 	var hero_rect := TextureRect.new()
+	# A arte conceitual antiga contém a moldura vermelha; o menu original usa
+	# fundo neutro atrás das peças XMB.
+	hero_rect.visible = false
 	hero_rect.set_anchors_preset(Control.PRESET_FULL_RECT)
 	hero_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	hero_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
@@ -212,113 +328,253 @@ func _build_background_backdrop() -> void:
 
 # ── Hub Principal do Menu (Layout Widescreen Épico estilo AAA RTS) ───────────
 func _build_main_menu_hub() -> void:
-	var root_margin := MarginContainer.new()
-	root_margin.set_anchors_preset(Control.PRESET_FULL_RECT)
-	root_margin.add_theme_constant_override("margin_left", 40)
-	root_margin.add_theme_constant_override("margin_right", 40)
-	root_margin.add_theme_constant_override("margin_top", 26)
-	root_margin.add_theme_constant_override("margin_bottom", 26)
-	add_child(root_margin)
+	# O menu principal usa exclusivamente o layout original do AoM.
+	_build_original_aom_menu()
+	return
 
-	_main_menu_panel = VBoxContainer.new()
-	_main_menu_panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_main_menu_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_main_menu_panel.add_theme_constant_override("separation", 18)
-	root_margin.add_child(_main_menu_panel)
 
-	# ── 1. CABEÇALHO CLÁSSICO AGE OF MYTHOLOGY (Pedra & Ouro) ──────────────
-	var title_box := VBoxContainer.new()
-	title_box.alignment = BoxContainer.ALIGNMENT_CENTER
-	title_box.add_theme_constant_override("separation", 2)
-	_main_menu_panel.add_child(title_box)
 
-	var title_lbl := Label.new()
-	title_lbl.text = "AGE OF MYTHOLOGY"
-	title_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title_lbl.add_theme_font_size_override("font_size", 42)
-	title_lbl.add_theme_color_override("font_color", Color("#f6e08b"))
-	title_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.95))
-	title_lbl.add_theme_constant_override("shadow_offset_y", 3)
-	title_lbl.add_theme_color_override("font_outline_color", Color(0.24, 0.14, 0.04, 0.98))
-	title_lbl.add_theme_constant_override("outline_size", 4)
-	title_box.add_child(title_lbl)
+func _build_original_aom_menu() -> bool:
+	# Layout MainMenuOptions da definição original data2/uipregamenew.xmb (1024x768).
+	# The Titans (data2) takes precedence over the base data, just like AoM.
+	var logo_path: String = "res://extraido/textures2/png/ui_x_title_titan.png"
+	if not ResourceLoader.exists(logo_path):
+		logo_path = "res://extraido/textures/png/ui_x_title_titan.png"
+	if not ResourceLoader.exists(logo_path):
+		logo_path = "res://assets/textures/ui/ui_x_title_titan.png"
 
-	var sub_lbl := Label.new()
-	sub_lbl.text = "THE TITANS  •  OLYMPUS"
-	sub_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub_lbl.add_theme_font_size_override("font_size", 14)
-	sub_lbl.add_theme_color_override("font_color", Color("#d4af37"))
-	sub_lbl.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
-	sub_lbl.add_theme_constant_override("shadow_offset_y", 2)
-	title_box.add_child(sub_lbl)
+	var canvas := Control.new()
+	canvas.name = "OriginalAoMMenuCanvas"
+	canvas.set_anchors_preset(Control.PRESET_FULL_RECT)
+	canvas.z_index = 20
+	canvas.visible = true
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not _titans_menu_scenario.is_empty():
+		canvas.set_meta("scenario_source", String(_titans_menu_scenario.get("source", "")))
+		canvas.set_meta("scenario_sha256", String(_titans_menu_scenario.get("sha256", "")))
+		canvas.set_meta("scenario_camera_cuts", _titans_menu_scenario.get("camera_cuts", []))
+		canvas.set_meta("scenario_objects", _titans_menu_scenario.get("objects", []))
+	add_child(canvas)
+	if not _titans_menu_scenario.is_empty():
+		var scenario_data := Node.new()
+		scenario_data.name = "OriginalTitansScenarioData"
+		scenario_data.set_meta("source", String(_titans_menu_scenario.get("source", "")))
+		scenario_data.set_meta("map_size", _titans_menu_scenario.get("map_size", []))
+		scenario_data.set_meta("terrain", _titans_menu_scenario.get("terrain", []))
+		scenario_data.set_meta("water", _titans_menu_scenario.get("water", []))
+		scenario_data.set_meta("elevations", _titans_menu_scenario.get("elevations", []))
+		scenario_data.set_meta("objects", _titans_menu_scenario.get("objects", []))
+		scenario_data.set_meta("camera_cuts", _titans_menu_scenario.get("camera_cuts", []))
+		canvas.add_child(scenario_data)
+	_main_menu_panel = canvas
 
-	# ── 2. COLUNA CLÁSSICA DO MENU ORIGINAL (uimain.xmb) ───────────────────
-	var body_row := HBoxContainer.new()
-	body_row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	body_row.alignment = BoxContainer.ALIGNMENT_BEGIN
-	_main_menu_panel.add_child(body_row)
+	# O layout original ocupa 1024x768. Anchors normalizados preservam as
+	# coordenadas de XMB em telas de outras proporções.
+	var frame := Panel.new()
+	frame.name = "MainMenuFrame"
+	frame.anchor_left = 395.0 / 1024.0
+	frame.anchor_top = 300.0 / 768.0
+	frame.anchor_right = 620.0 / 1024.0
+	frame.anchor_bottom = 680.0 / 768.0
+	frame.add_theme_stylebox_override("panel", _make_original_aom_panel_style())
+	canvas.add_child(frame)
+	var original_menu_background := TextureRect.new()
+	original_menu_background.name = "OriginalAoMMenuBackground"
+	original_menu_background.anchor_left = 395.0 / 1024.0
+	original_menu_background.anchor_top = 300.0 / 768.0
+	original_menu_background.anchor_right = 620.0 / 1024.0
+	original_menu_background.anchor_bottom = 680.0 / 768.0
+	original_menu_background.texture = load("res://assets/textures/ui/aom_original/ui_ui_background_dark_blue_transparent.png") as Texture2D
+	original_menu_background.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	original_menu_background.stretch_mode = TextureRect.STRETCH_TILE
+	original_menu_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(original_menu_background)
 
-	var classic_tablet := PanelContainer.new()
-	classic_tablet.custom_minimum_size = Vector2(360, 0)
-	classic_tablet.size_flags_vertical = Control.SIZE_SHRINK_CENTER
-	var tablet_style := StyleBoxFlat.new()
-	tablet_style.bg_color = Color(0.08, 0.06, 0.04, 0.90)
-	tablet_style.border_color = Color("#c9a227")
-	tablet_style.set_border_width_all(2)
-	tablet_style.set_corner_radius_all(6)
-	tablet_style.set_content_margin_all(18)
-	classic_tablet.add_theme_stylebox_override("panel", tablet_style)
-	body_row.add_child(classic_tablet)
+	if ResourceLoader.exists(logo_path):
+		# O Native desenha as duas referências do XMB sobre a mesma faixa
+		# superior. O PNG extraído já é o atlas completo do título; dividir a
+		# imagem ao meio duplica/oculta o texto AGE OF MYTHOLOGY.
+		var logo := TextureRect.new()
+		logo.name = "TitansLogo"
+		logo.texture = load(logo_path) as Texture2D
+		logo.anchor_left = 0.25
+		logo.anchor_top = 0.025
+		logo.anchor_right = 0.75
+		logo.anchor_bottom = 0.19
+		logo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		logo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		logo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(logo)
+	# O arquivo ui_x_title_titan é uma peça de moldura, não o logotipo
+	# legível. O Native compõe o título sobre essa faixa; aqui mantemos o
+	# mesmo retângulo 256..768 e garantimos que AGE OF MYTHOLOGY apareça.
+	var title := Label.new()
+	title.name = "AoMTitle"
+	title.z_index = 30
+	title.text = "AGE OF MYTHOLOGY"
+	title.anchor_left = 0.25
+	title.anchor_top = 0.055
+	title.anchor_right = 0.75
+	title.anchor_bottom = 0.19
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 32)
+	title.add_theme_color_override("font_color", Color("#f3e5bd"))
+	title.add_theme_color_override("font_outline_color", Color("#24180d"))
+	title.add_theme_constant_override("outline_size", 4)
+	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(title)
 
-	var menu_col := VBoxContainer.new()
-	menu_col.add_theme_constant_override("separation", 10)
-	classic_tablet.add_child(menu_col)
+	# Identifica a expansão enquanto as duas texturas do logotipo Titans
+	# referenciadas pelo XMB não estiverem disponíveis.
+	var expansion_title := Label.new()
+	expansion_title.name = "TitansExpansionTitle"
+	expansion_title.text = "THE TITANS"
+	expansion_title.anchor_left = 0.25
+	expansion_title.anchor_top = 0.19
+	expansion_title.anchor_right = 0.75
+	expansion_title.anchor_bottom = 0.25
+	expansion_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	expansion_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	expansion_title.add_theme_font_size_override("font_size", 20)
+	expansion_title.add_theme_color_override("font_color", Color("#f3e5bd"))
+	expansion_title.add_theme_color_override("font_outline_color", Color("#24180d"))
+	expansion_title.add_theme_constant_override("outline_size", 3)
+	expansion_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(expansion_title)
 
-	var sp_btn := _make_menu_button("UM JOGADOR", true)
-	sp_btn.custom_minimum_size = Vector2(320, 46)
-	sp_btn.pressed.connect(_open_skirmish_modal)
-	menu_col.add_child(sp_btn)
+	var panel := Panel.new()
+	panel.name = "MainMenuOptions"
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	panel.anchor_left = 400.0 / 1024.0
+	panel.anchor_top = 310.0 / 768.0
+	panel.anchor_right = 620.0 / 1024.0
+	panel.anchor_bottom = 620.0 / 768.0
+	panel.add_theme_stylebox_override("panel", _make_original_aom_menu_panel_style())
+	canvas.add_child(panel)
 
-	var camp_btn := _make_menu_button("CAMPANHA", false)
-	camp_btn.custom_minimum_size = Vector2(320, 44)
-	camp_btn.pressed.connect(_open_campaign_modal)
-	menu_col.add_child(camp_btn)
+	var labels: Array[String] = ["APRENDER A JOGAR", "CAMPANHA", "UM JOGADOR", "MULTIJOGADOR", "OPÇÕES", "MAIS", "SAIR"]
+	var actions: Array[Callable] = [_open_original_learn_menu, _open_original_campaign_menu, _open_original_single_player_menu, _open_original_multiplayer_menu, _open_settings_modal, _open_original_more_menu, _open_quit_dialog]
+	var top_positions: Array[float] = [325.0, 365.0, 405.0, 445.0, 485.0, 525.0, 573.0]
+	for index in range(labels.size()):
+		_add_original_menu_button(canvas, labels[index], actions[index], top_positions[index])
+	return true
 
-	var mp_btn := _make_menu_button("MULTIJOGADOR", false)
-	mp_btn.custom_minimum_size = Vector2(320, 44)
-	mp_btn.pressed.connect(_open_multiplayer_modal)
-	menu_col.add_child(mp_btn)
 
-	_continue_btn = _make_menu_button("CARREGAR JOGO", false)
-	_continue_btn.custom_minimum_size = Vector2(320, 42)
-	_continue_btn.pressed.connect(_on_continue_pressed)
-	menu_col.add_child(_continue_btn)
-	_update_continue_button()
+func _build_original_aom_frame() -> void:
+	var frame := Control.new()
+	frame.name = "OriginalAoMGreekFrame"
+	frame.set_anchors_preset(Control.PRESET_FULL_RECT)
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(frame)
+	_add_frame_piece(frame, "ui_ui_border_greek_top_left_corner.png", 0.0, 0.0, 32.0, 32.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_top_right_corner.png", 992.0, 0.0, 32.0, 32.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_bottom_left_corner.png", 0.0, 736.0, 32.0, 32.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_bottom_right_corner.png", 992.0, 736.0, 32.0, 32.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_top_middle.png", 32.0, 0.0, 960.0, 16.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_bottom_middle.png", 32.0, 752.0, 960.0, 16.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_left_middle.png", 0.0, 32.0, 8.0, 704.0)
+	_add_frame_piece(frame, "ui_ui_border_greek_right_middle.png", 1016.0, 32.0, 8.0, 704.0)
 
-	if SaveLoadSystem != null:
-		SaveLoadSystem.save_state_changed.connect(func(_has_save: bool) -> void:
-			_update_continue_button()
-		)
 
-	var sep := ColorRect.new()
-	sep.custom_minimum_size = Vector2(0, 1)
-	sep.color = Color(0.79, 0.64, 0.15, 0.45)
-	menu_col.add_child(sep)
+func _add_frame_piece(parent: Control, file_name: String, x: float, y: float, w: float, h: float) -> void:
+	var path := "res://assets/textures/ui/aom_original/" + file_name
+	if not ResourceLoader.exists(path):
+		return
+	var piece := TextureRect.new()
+	piece.texture = load(path) as Texture2D
+	piece.anchor_left = x / 1024.0
+	piece.anchor_top = y / 768.0
+	piece.anchor_right = (x + w) / 1024.0
+	piece.anchor_bottom = (y + h) / 768.0
+	piece.offset_left = 0.0
+	piece.offset_top = 0.0
+	piece.offset_right = 0.0
+	piece.offset_bottom = 0.0
+	piece.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	piece.stretch_mode = TextureRect.STRETCH_TILE
+	piece.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(piece)
 
-	var learn_btn := _make_menu_button("APRENDER A JOGAR / COMPÊNDIO", false)
-	learn_btn.custom_minimum_size = Vector2(320, 40)
-	learn_btn.pressed.connect(_open_compendium_modal)
-	menu_col.add_child(learn_btn)
 
-	var opt_btn := _make_menu_button("OPÇÕES", false)
-	opt_btn.custom_minimum_size = Vector2(320, 40)
-	opt_btn.pressed.connect(_open_settings_modal)
-	menu_col.add_child(opt_btn)
+func _add_original_menu_button(parent: Control, label_text: String, callback: Callable, top: float) -> void:
+	var btn := Button.new()
+	btn.text = label_text
+	btn.name = "AoMMenuButton_" + label_text.replace(" ", "")
+	btn.anchor_left = 417.0 / 1024.0
+	btn.anchor_top = top / 768.0
+	btn.anchor_right = 591.0 / 1024.0
+	btn.anchor_bottom = (top + 32.0) / 768.0
+	_apply_original_menu_button_style(btn)
+	btn.pressed.connect(callback)
+	parent.add_child(btn)
 
-	var quit_btn := _make_menu_button("SAIR", false)
-	quit_btn.custom_minimum_size = Vector2(320, 40)
-	quit_btn.pressed.connect(_open_quit_dialog)
-	menu_col.add_child(quit_btn)
+
+func _apply_original_menu_button_style(btn: Button) -> void:
+	btn.add_theme_font_size_override("font_size", 14)
+	btn.add_theme_color_override("font_color", Color("#fef3c7"))
+	btn.add_theme_color_override("font_hover_color", Color("#fef3c7"))
+	btn.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.65))
+	btn.add_theme_constant_override("outline_size", 2)
+	btn.add_theme_stylebox_override("normal", _make_original_aom_button_style(0))
+	btn.add_theme_stylebox_override("hover", _make_original_aom_button_style(1))
+	btn.add_theme_stylebox_override("pressed", _make_original_aom_button_style(2))
+	btn.add_theme_stylebox_override("focus", _make_original_aom_button_style(0))
+	btn.add_theme_stylebox_override("disabled", _make_original_aom_button_style(0))
+	btn.focus_mode = Control.FOCUS_NONE
+
+
+func _make_original_aom_button_style(state: int) -> StyleBox:
+	var state_name: String = "ui_button_main.png"
+	if state == 1:
+		state_name = "ui_button_main_rollover.png"
+	elif state == 2:
+		state_name = "ui_button_main_clicked.png"
+	var texture_path: String = "res://assets/textures/ui/aom_original/" + state_name
+	if not ResourceLoader.exists(texture_path):
+		texture_path = "res://assets/textures/ui/ui_generic_button.png"
+	if ResourceLoader.exists(texture_path):
+		var texture := load(texture_path) as Texture2D
+		if texture != null:
+			var style := StyleBoxTexture.new()
+			style.texture = texture
+			style.texture_margin_left = 32.0
+			style.texture_margin_right = 32.0
+			style.texture_margin_top = 8.0
+			style.texture_margin_bottom = 8.0
+			style.content_margin_left = 12.0
+			style.content_margin_right = 12.0
+			style.content_margin_top = 2.0
+			style.content_margin_bottom = 2.0
+			return style
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.14, 0.12, 0.10, 0.96) if state != 1 else Color(0.32, 0.25, 0.13, 0.98)
+	style.border_color = Color(0.55, 0.42, 0.22, 0.85)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(0)
+	return style
+
+
+func _make_original_aom_menu_panel_style() -> StyleBox:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#101c2d")
+	style.border_color = Color(0.60, 0.49, 0.29, 0.72)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(0)
+	style.content_margin_left = 0
+	style.content_margin_right = 0
+	style.content_margin_top = 0
+	style.content_margin_bottom = 0
+	return style
+
+
+func _make_original_aom_panel_style() -> StyleBox:
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.015, 0.02, 0.03, 0.18)
+	style.border_color = Color(0.46, 0.38, 0.24, 0.50)
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(0)
+	return style
 
 
 func _on_watch_cinematic_pressed() -> void:
@@ -531,6 +787,120 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 		"power": "Grande Safra (Preenche instantaneamente os celeiros da cidade)"
 	}
 }
+
+## Submenus originais do AoM (uipregamenew.xmb).
+## Estes painéis substituem os modais Olympus que antes eram acessados diretamente
+## no menu principal. Os modais de jogo existentes continuam sendo destinos finais.
+func _build_original_submenus() -> void:
+	_original_submenus["learn"] = _make_original_submenu("APRENDER A JOGAR", [
+		["TUTORIAL", Callable(self, "_show_original_notice").bind("Tutorial", "O tutorial original será carregado quando os cenários de tutorial estiverem disponíveis." )],
+		["CINEMÁTICA NÓRDICA", Callable(self, "_show_original_notice").bind("Cinemática nórdica", "aomspno.scn" )],
+		["CINEMÁTICA EGÍPCIA", Callable(self, "_show_original_notice").bind("Cinemática egípcia", "aomspeg.scn" )],
+		["CINEMÁTICA ATLANTE", Callable(self, "_show_original_notice").bind("Cinemática atlante", "aomxtutorial.scx" )]
+	], "_open_original_main_menu")
+
+	_original_submenus["campaign"] = _make_original_submenu("CAMPANHA", [
+		["CAMPANHA DE AGE OF MYTHOLOGY", Callable(self, "_open_campaign_modal")],
+		["CAMPANHA DE THE TITANS", Callable(self, "_open_campaign_modal")],
+		["CARREGAR JOGO SALVO", Callable(self, "_on_continue_pressed")]
+	], "_open_original_main_menu")
+
+	_original_submenus["single_player"] = _make_original_submenu("UM JOGADOR", [
+		["MAPA ALEATÓRIO", Callable(self, "_open_skirmish_modal")],
+		["CAMPANHA", Callable(self, "_open_original_campaign_menu")],
+		["CARREGAR CENÁRIO", Callable(self, "_show_original_notice").bind("Carregar cenário", "O navegador de cenários será conectado aos arquivos .scn/.scx do AoM." )],
+		["JOGOS GRAVADOS", Callable(self, "_show_original_notice").bind("Jogos gravados", "O navegador de jogos gravados será conectado aos arquivos de replay do AoM." )]
+	], "_open_original_main_menu")
+
+	_original_submenus["multiplayer"] = _make_original_submenu("MULTIJOGADOR", [
+		["ONLINE", Callable(self, "_show_original_notice").bind("Online", "O serviço ESO original não está disponível neste dispositivo." )],
+		["LAN / IP DIRETO", Callable(self, "_open_multiplayer_modal")],
+		["CONFIGURAÇÃO RÁPIDA", Callable(self, "_open_multiplayer_modal")],
+		["CONFIGURAÇÃO AVANÇADA", Callable(self, "_open_multiplayer_modal")]
+	], "_open_original_main_menu")
+
+	_original_submenus["more"] = _make_original_submenu("MAIS", [
+		["EDITOR", Callable(self, "_show_original_notice").bind("Editor", "O editor de cenários será conectado ao modo Editor do AoM." )],
+		["HISTÓRIA", Callable(self, "_open_compendium_modal")],
+		["FILMES", Callable(self, "_open_original_movies_menu")],
+		["SOBRE AGE OF MYTHOLOGY", Callable(self, "_show_original_notice").bind("Sobre Age of Mythology", "Age of Mythology: Olympus\nBaseado na estrutura de menus do AoM original." )],
+		["ATUALIZAR AoM", Callable(self, "_show_original_notice").bind("Atualizar AoM", "A atualização automática original não está disponível no Android." )]
+	], "_open_original_main_menu")
+
+	_original_submenus["movies"] = _make_original_submenu("FILMES", [
+		["CINEMÁTICA DE AGE OF MYTHOLOGY", Callable(self, "_show_original_notice").bind("Cinemática AoM", "AOMCinematic.aom" )],
+		["CINEMÁTICA DE THE TITANS", Callable(self, "_show_original_notice").bind("Cinemática Titans", "AOMXCinematic.aom" )],
+		["CRÉDITOS DE AGE OF MYTHOLOGY", Callable(self, "_show_original_notice").bind("Créditos AoM", "credits.aom" )],
+		["CRÉDITOS DE THE TITANS", Callable(self, "_show_original_notice").bind("Créditos Titans", "XCredits.aom" )]
+	], "_open_original_more_menu")
+
+
+func _make_original_submenu(title_text: String, entries: Array, back_method: String) -> PanelContainer:
+	var modal := _create_base_modal(title_text, 620.0, 500.0)
+	var content := modal.get_node("VBox/Content") as VBoxContainer
+	for entry in entries:
+		var button := _make_action_button(String(entry[0]), false, 520.0, 44.0)
+		_apply_original_menu_button_style(button)
+		var action: Callable = entry[1] as Callable
+		button.pressed.connect(action)
+		content.add_child(button)
+	var separator := HSeparator.new()
+	content.add_child(separator)
+	var back_button := _make_action_button("VOLTAR", false, 520.0, 44.0)
+	_apply_original_menu_button_style(back_button)
+	back_button.pressed.connect(Callable(self, back_method))
+	content.add_child(back_button)
+	return modal
+
+
+func _open_original_submenu(name: String) -> void:
+	_main_menu_panel.visible = false
+	for key in _original_submenus:
+		(_original_submenus[key] as PanelContainer).visible = (key == name)
+
+
+func _hide_original_submenus() -> void:
+	for key in _original_submenus:
+		(_original_submenus[key] as PanelContainer).visible = false
+
+
+func _open_original_main_menu() -> void:
+	_hide_original_submenus()
+	_main_menu_panel.visible = true
+
+
+func _open_original_learn_menu() -> void:
+	_open_original_submenu("learn")
+
+
+func _open_original_campaign_menu() -> void:
+	_open_original_submenu("campaign")
+
+
+func _open_original_single_player_menu() -> void:
+	_open_original_submenu("single_player")
+
+
+func _open_original_multiplayer_menu() -> void:
+	_open_original_submenu("multiplayer")
+
+
+func _open_original_more_menu() -> void:
+	_open_original_submenu("more")
+
+
+func _open_original_movies_menu() -> void:
+	_open_original_submenu("movies")
+
+
+func _show_original_notice(title_text: String, message: String) -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = title_text
+	dialog.dialog_text = message
+	add_child(dialog)
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+	dialog.popup_centered(Vector2i(520, 220))
 
 
 # ── Submenu 1: Batalha Rápida (Skirmish) — Layout em 2 Colunas RTS ──────────
@@ -1838,31 +2208,37 @@ func _build_version_footer() -> void:
 
 # ── Ações e Transições de Telas ─────────────────────────────────────────────
 func _open_skirmish_modal() -> void:
+	_hide_original_submenus()
 	_main_menu_panel.visible = false
 	_skirmish_modal.visible = true
 
 
 func _open_campaign_modal() -> void:
+	_hide_original_submenus()
 	_main_menu_panel.visible = false
 	_campaign_modal.visible = true
 
 
 func _open_multiplayer_modal() -> void:
+	_hide_original_submenus()
 	_main_menu_panel.visible = false
 	_multiplayer_modal.visible = true
 
 
 func _open_compendium_modal() -> void:
+	_hide_original_submenus()
 	_main_menu_panel.visible = false
 	_compendium_modal.visible = true
 
 
 func _open_settings_modal() -> void:
+	_hide_original_submenus()
 	_main_menu_panel.visible = false
 	_settings_modal.visible = true
 
 
 func _open_quit_dialog() -> void:
+	_hide_original_submenus()
 	_main_menu_panel.visible = false
 	_quit_modal.visible = true
 
@@ -1886,6 +2262,7 @@ func _build_galeria_olympus() -> void:
 
 func _open_galeria_olympus() -> void:
 		if _galeria_olympus != null and is_instance_valid(_galeria_olympus):
+			_hide_original_submenus()
 			_main_menu_panel.visible = false
 			_galeria_olympus.visible = true
 			_galeria_olympus.open_gallery()
