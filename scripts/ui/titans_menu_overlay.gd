@@ -23,6 +23,7 @@ const CANVAS_LARGURA: float = 1024.0
 const CANVAS_ALTURA: float = 768.0
 const BOTAO_LARGURA: float = 174.0
 const BOTAO_ALTURA_MINIMA: float = 48.0
+const BOTAO_ALTURA_PRINCIPAL: float = 36.0
 
 var _canvas: Control
 var _painel_botoes: Control
@@ -31,6 +32,9 @@ var _visivel: bool = true
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
+	var viewport: Viewport = get_viewport()
+	if viewport != null:
+		viewport.size_changed.connect(_aplicar_area_segura)
 	_montar_canvas()
 	_montar_botoes_principais()
 	_montar_submenus()
@@ -46,22 +50,17 @@ func _montar_canvas() -> void:
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_canvas)
 
-	var fundo := TextureRect.new()
-	fundo.name = "TitansMenuBackground"
-	fundo.set_anchors_preset(Control.PRESET_FULL_RECT)
-	fundo.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	fundo.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_canvas.add_child(fundo)
+	# Sem fundo proprio: no original o fundo e o cenario 3D do attract mode,
+	# desenhado pelo title_screen atras do overlay.
 
 	# Logotipo Titans usando textura original (duas peças: Left + Right)
 	var logo_left := TextureRect.new()
 	logo_left.name = "TitansLogoLeft"
 	logo_left.z_index = 30
-	logo_left.anchor_left = 0.25
-	logo_left.anchor_top = 0.025
-	logo_left.anchor_right = 0.50
-	logo_left.anchor_bottom = 0.19
+	logo_left.anchor_left = 256.0 / CANVAS_LARGURA
+	logo_left.anchor_top = 0.0
+	logo_left.anchor_right = 512.0 / CANVAS_LARGURA
+	logo_left.anchor_bottom = 64.0 / CANVAS_ALTURA
 	logo_left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -73,10 +72,10 @@ func _montar_canvas() -> void:
 	var logo_right := TextureRect.new()
 	logo_right.name = "TitansLogoRight"
 	logo_right.z_index = 30
-	logo_right.anchor_left = 0.50
-	logo_right.anchor_top = 0.025
-	logo_right.anchor_right = 0.75
-	logo_right.anchor_bottom = 0.19
+	logo_right.anchor_left = 512.0 / CANVAS_LARGURA
+	logo_right.anchor_top = 0.0
+	logo_right.anchor_right = 640.0 / CANVAS_LARGURA
+	logo_right.anchor_bottom = 64.0 / CANVAS_ALTURA
 	logo_right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	logo_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	logo_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -85,28 +84,13 @@ func _montar_canvas() -> void:
 		logo_right.texture = tex_right
 	_canvas.add_child(logo_right)
 
-	# Faixa de expansao "THE TITANS" abaixo do logo
-	var expansao := TextureRect.new()
-	expansao.name = "TitansMenuExpansion"
-	expansao.z_index = 30
-	expansao.anchor_left = 0.25
-	expansao.anchor_top = 0.19
-	expansao.anchor_right = 0.75
-	expansao.anchor_bottom = 0.25
-	expansao.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	expansao.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	expansao.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var tex_exp := load("res://assets/textures/ui/aom_original/ui_x_title_titan.png") as Texture2D
-	if tex_exp != null:
-		expansao.texture = tex_exp
-	_canvas.add_child(expansao)
 
 	_painel_botoes = Control.new()
 	_painel_botoes.name = "TitansMenuOptionsPanel"
-	_painel_botoes.anchor_left = 400.0 / CANVAS_LARGURA
-	_painel_botoes.anchor_top = 310.0 / CANVAS_ALTURA
-	_painel_botoes.anchor_right = 620.0 / CANVAS_LARGURA
-	_painel_botoes.anchor_bottom = 620.0 / CANVAS_ALTURA
+	_painel_botoes.anchor_left = 0.0
+	_painel_botoes.anchor_top = 0.0
+	_painel_botoes.anchor_right = 1.0
+	_painel_botoes.anchor_bottom = 1.0
 	_painel_botoes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.add_child(_painel_botoes)
 
@@ -128,7 +112,7 @@ func _montar_botoes_principais() -> void:
 		btn.anchor_left = 417.0 / CANVAS_LARGURA
 		btn.anchor_top = b["y"] / CANVAS_ALTURA
 		btn.anchor_right = (417.0 + BOTAO_LARGURA) / CANVAS_LARGURA
-		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_MINIMA) / CANVAS_ALTURA
+		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_PRINCIPAL) / CANVAS_ALTURA
 		_aplicar_estilo_botao_original(btn)
 		var sinal: Signal = b["sinal"] as Signal
 		var cb_sinal := func() -> void: sinal.emit()
@@ -269,17 +253,22 @@ func _estilo_botao(arquivo: String) -> StyleBox:
 	return style
 
 func _aplicar_area_segura() -> void:
+	var viewport_size: Vector2 = get_viewport_rect().size
+	if viewport_size.x <= 0.0 or viewport_size.y <= 0.0:
+		return
 	var safe := DisplayServer.get_display_safe_area()
-	if safe.size.x > 0 and safe.size.y > 0:
-		var escala_x: float = safe.size.x / CANVAS_LARGURA
-		var escala_y: float = safe.size.y / CANVAS_ALTURA
-		var escala: float = min(escala_x, escala_y)
-		var offset_x: float = (safe.size.x - CANVAS_LARGURA * escala) * 0.5 + safe.position.x
-		var offset_y: float = (safe.size.y - CANVAS_ALTURA * escala) * 0.5 + safe.position.y
-		anchor_left = offset_x / safe.size.x if safe.size.x > 0 else 0.0
-		anchor_top = offset_y / safe.size.y if safe.size.y > 0 else 0.0
-		anchor_right = (offset_x + CANVAS_LARGURA * escala) / safe.size.x if safe.size.x > 0 else 1.0
-		anchor_bottom = (offset_y + CANVAS_ALTURA * escala) / safe.size.y if safe.size.y > 0 else 1.0
+	var area: Rect2 = Rect2(Vector2.ZERO, viewport_size)
+	if safe.size.x > 0.0 and safe.size.y > 0.0:
+		area = safe
+	var escala: float = min(area.size.x / CANVAS_LARGURA, area.size.y / CANVAS_ALTURA)
+	var largura_conteudo: float = CANVAS_LARGURA * escala
+	var altura_conteudo: float = CANVAS_ALTURA * escala
+	var offset_x: float = area.position.x + (area.size.x - largura_conteudo) * 0.5
+	var offset_y: float = area.position.y + (area.size.y - altura_conteudo) * 0.5
+	anchor_left = offset_x / viewport_size.x
+	anchor_top = offset_y / viewport_size.y
+	anchor_right = (offset_x + largura_conteudo) / viewport_size.x
+	anchor_bottom = (offset_y + altura_conteudo) / viewport_size.y
 
 func esconder_submenus() -> void:
 	for chave in _submenus:
