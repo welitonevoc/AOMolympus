@@ -33,6 +33,7 @@ var _quit_modal: PanelContainer
 var _original_submenus: Dictionary = {}
 var _galeria_olympus: CanvasLayer
 var _rewards_modal: CanvasLayer
+var _titans_menu_overlay: TitansMenuOverlay
 
 # ── Seleções de Skirmish ────────────────────────────────────────────────────
 var _selected_pantheon: String = "greek"
@@ -148,6 +149,16 @@ func _ready() -> void:
 		MultiplayerManager.server_created.connect(_on_server_created)
 		MultiplayerManager.connection_succeeded.connect(_on_connection_succeeded)
 		MultiplayerManager.connection_failed.connect(_on_connection_failed)
+
+	_titans_menu_overlay = get_node_or_null("TitansMenuOverlay") as TitansMenuOverlay
+	if _titans_menu_overlay != null:
+		_titans_menu_overlay.tutorial_solicitado.connect(_open_original_learn_menu)
+		_titans_menu_overlay.campanha_solicitada.connect(_open_original_campaign_menu)
+		_titans_menu_overlay.um_jogador_solicitado.connect(_open_original_single_player_menu)
+		_titans_menu_overlay.multiplayer_solicitado.connect(_open_original_multiplayer_menu)
+		_titans_menu_overlay.opcoes_solicitada.connect(_open_settings_modal)
+		_titans_menu_overlay.mais_solicitado.connect(_open_original_more_menu)
+		_titans_menu_overlay.sair_solicitado.connect(_open_quit_dialog)
 
 
 func _load_titans_menu_scenario() -> void:
@@ -422,43 +433,53 @@ func _build_original_aom_menu() -> bool:
 	original_menu_background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.add_child(original_menu_background)
 
-	# O arquivo ui_x_title_titan é uma peça de moldura, não o logotipo
-	# legível. O Native compõe o título sobre essa faixa; aqui mantemos o
-	# mesmo retângulo 256..768 e garantimos que AGE OF MYTHOLOGY apareça.
-	var title := Label.new()
-	title.name = "AoMTitle"
-	title.z_index = 30
-	title.text = "AGE OF MYTHOLOGY"
-	title.anchor_left = 0.25
-	title.anchor_top = 0.055
-	title.anchor_right = 0.75
-	title.anchor_bottom = 0.19
-	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	title.add_theme_font_size_override("font_size", 32)
-	title.add_theme_color_override("font_color", Color("#f3e5bd"))
-	title.add_theme_color_override("font_outline_color", Color("#24180d"))
-	title.add_theme_constant_override("outline_size", 4)
-	title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	canvas.add_child(title)
+	# Logotipo Titans usando texturas originais (duas peças: Left + Right)
+	# conforme definido no uipregamenew.xmb do AoM original.
+	var logo_left := TextureRect.new()
+	logo_left.name = "AoMTitanLogoLeft"
+	logo_left.z_index = 30
+	logo_left.anchor_left = 0.25
+	logo_left.anchor_top = 0.025
+	logo_left.anchor_right = 0.50
+	logo_left.anchor_bottom = 0.19
+	logo_left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex_left := load("res://assets/textures/ui/aom_original/ui_x_title_.png") as Texture2D
+	if tex_left != null:
+		logo_left.texture = tex_left
+	canvas.add_child(logo_left)
 
-	# Identifica a expansão enquanto as duas texturas do logotipo Titans
-	# referenciadas pelo XMB não estiverem disponíveis.
-	var expansion_title := Label.new()
-	expansion_title.name = "TitansExpansionTitle"
-	expansion_title.text = "THE TITANS"
-	expansion_title.anchor_left = 0.25
-	expansion_title.anchor_top = 0.19
-	expansion_title.anchor_right = 0.75
-	expansion_title.anchor_bottom = 0.25
-	expansion_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	expansion_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	expansion_title.add_theme_font_size_override("font_size", 20)
-	expansion_title.add_theme_color_override("font_color", Color("#f3e5bd"))
-	expansion_title.add_theme_color_override("font_outline_color", Color("#24180d"))
-	expansion_title.add_theme_constant_override("outline_size", 3)
-	expansion_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	canvas.add_child(expansion_title)
+	var logo_right := TextureRect.new()
+	logo_right.name = "AoMTitanLogoRight"
+	logo_right.z_index = 30
+	logo_right.anchor_left = 0.50
+	logo_right.anchor_top = 0.025
+	logo_right.anchor_right = 0.75
+	logo_right.anchor_bottom = 0.19
+	logo_right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex_right := load("res://assets/textures/ui/aom_original/ui_x_title_titan.png") as Texture2D
+	if tex_right != null:
+		logo_right.texture = tex_right
+	canvas.add_child(logo_right)
+
+	# Faixa de expansao "THE TITANS" abaixo do logo
+	var expansao := TextureRect.new()
+	expansao.name = "TitansExpansion"
+	expansao.z_index = 30
+	expansao.anchor_left = 0.25
+	expansao.anchor_top = 0.19
+	expansao.anchor_right = 0.75
+	expansao.anchor_bottom = 0.25
+	expansao.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	expansao.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	expansao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex_exp := load("res://assets/textures/ui/aom_original/ui_x_title_titan.png") as Texture2D
+	if tex_exp != null:
+		expansao.texture = tex_exp
+	canvas.add_child(expansao)
 
 	var panel := Panel.new()
 	panel.name = "MainMenuOptions"

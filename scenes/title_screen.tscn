@@ -14,7 +14,7 @@ grow_vertical = 2
 theme = ExtResource("2_theme")
 script = ExtResource("1_title")
 
-[node name="TitansMenuOverlay" type="TitansMenuOverlay" parent="."]
+[node name="TitansMenuOverlay" type="Control" parent="."]
 script = ExtResource("3_overlay")
 visible = false
 anchors_preset = 15

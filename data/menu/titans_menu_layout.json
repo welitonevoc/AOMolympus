@@ -62,14 +62,23 @@
     {
       "nome": "TitansLogoLeft",
       "asset_original": "ui\\ui pregame AOM Titan Logo Left",
+      "asset_local": "res://assets/textures/ui/aom_original/ui_x_title_.png",
       "retangulo_original": [256, 0, 512, 256]
     },
     {
       "nome": "TitansLogoRight",
       "asset_original": "ui\\ui pregame AOM Titan Logo Right",
+      "asset_local": "res://assets/textures/ui/aom_original/ui_x_title_titan.png",
       "retangulo_original": [512, 0, 768, 256]
     }
   ],
+  "texturas_botao": {
+    "normal": "res://assets/textures/ui/aom_original/ui_pregame_button.png",
+    "rollover": "res://assets/textures/ui/aom_original/ui_pregame_button_rollover.png",
+    "clicked": "res://assets/textures/ui/aom_original/ui_pregame_button_clicked.png",
+    "glow": "res://assets/textures/ui/aom_original/ui_pregame_button_glow.png"
+  },
+  "textura_fundo_menu": "res://assets/textures/ui/aom_original/ui_pregame_transparency_background.png",
   "acoes_principais": [
     {
       "botao": "LearnToPlayButton",

@@ -54,37 +54,51 @@ func _montar_canvas() -> void:
 	fundo.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.add_child(fundo)
 
-	var titulo := Label.new()
-	titulo.name = "TitansMenuTitle"
-	titulo.text = "AGE OF MYTHOLOGY"
-	titulo.z_index = 30
-	titulo.anchor_left = 0.25
-	titulo.anchor_top = 0.055
-	titulo.anchor_right = 0.75
-	titulo.anchor_bottom = 0.19
-	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titulo.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	titulo.add_theme_font_size_override("font_size", 32)
-	titulo.add_theme_color_override("font_color", Color("#f3e5bd"))
-	titulo.add_theme_color_override("font_outline_color", Color("#24180d"))
-	titulo.add_theme_constant_override("outline_size", 4)
-	titulo.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_canvas.add_child(titulo)
+	# Logotipo Titans usando textura original (duas peças: Left + Right)
+	var logo_left := TextureRect.new()
+	logo_left.name = "TitansLogoLeft"
+	logo_left.z_index = 30
+	logo_left.anchor_left = 0.25
+	logo_left.anchor_top = 0.025
+	logo_left.anchor_right = 0.50
+	logo_left.anchor_bottom = 0.19
+	logo_left.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo_left.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo_left.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex_left := load("res://assets/textures/ui/aom_original/ui_x_title_.png") as Texture2D
+	if tex_left != null:
+		logo_left.texture = tex_left
+	_canvas.add_child(logo_left)
 
-	var expansao := Label.new()
+	var logo_right := TextureRect.new()
+	logo_right.name = "TitansLogoRight"
+	logo_right.z_index = 30
+	logo_right.anchor_left = 0.50
+	logo_right.anchor_top = 0.025
+	logo_right.anchor_right = 0.75
+	logo_right.anchor_bottom = 0.19
+	logo_right.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	logo_right.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	logo_right.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex_right := load("res://assets/textures/ui/aom_original/ui_x_title_titan.png") as Texture2D
+	if tex_right != null:
+		logo_right.texture = tex_right
+	_canvas.add_child(logo_right)
+
+	# Faixa de expansao "THE TITANS" abaixo do logo
+	var expansao := TextureRect.new()
 	expansao.name = "TitansMenuExpansion"
-	expansao.text = "THE TITANS"
+	expansao.z_index = 30
 	expansao.anchor_left = 0.25
 	expansao.anchor_top = 0.19
 	expansao.anchor_right = 0.75
 	expansao.anchor_bottom = 0.25
-	expansao.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	expansao.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	expansao.add_theme_font_size_override("font_size", 20)
-	expansao.add_theme_color_override("font_color", Color("#f3e5bd"))
-	expansao.add_theme_color_override("font_outline_color", Color("#24180d"))
-	expansao.add_theme_constant_override("outline_size", 3)
+	expansao.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	expansao.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 	expansao.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex_exp := load("res://assets/textures/ui/aom_original/ui_x_title_titan.png") as Texture2D
+	if tex_exp != null:
+		expansao.texture = tex_exp
 	_canvas.add_child(expansao)
 
 	_painel_botoes = Control.new()
@@ -98,13 +112,13 @@ func _montar_canvas() -> void:
 
 func _montar_botoes_principais() -> void:
 	var botoes: Array[Dictionary] = [
-		{"rotulo": "APRENDER A JOGAR", "y": 325.0},
-		{"rotulo": "CAMPANHA", "y": 365.0},
-		{"rotulo": "UM JOGADOR", "y": 405.0},
-		{"rotulo": "MULTIJOGADOR", "y": 445.0},
-		{"rotulo": "OPÇÕES", "y": 485.0},
-		{"rotulo": "MAIS", "y": 525.0},
-		{"rotulo": "SAIR", "y": 573.0},
+		{"rotulo": "APRENDER A JOGAR", "y": 325.0, "sinal": tutorial_solicitado},
+		{"rotulo": "CAMPANHA", "y": 365.0, "sinal": campanha_solicitada},
+		{"rotulo": "UM JOGADOR", "y": 405.0, "sinal": um_jogador_solicitado},
+		{"rotulo": "MULTIJOGADOR", "y": 445.0, "sinal": multiplayer_solicitado},
+		{"rotulo": "OPÇÕES", "y": 485.0, "sinal": opcoes_solicitada},
+		{"rotulo": "MAIS", "y": 525.0, "sinal": mais_solicitado},
+		{"rotulo": "SAIR", "y": 573.0, "sinal": sair_solicitado},
 	]
 
 	for b in botoes:
@@ -116,45 +130,46 @@ func _montar_botoes_principais() -> void:
 		btn.anchor_right = (417.0 + BOTAO_LARGURA) / CANVAS_LARGURA
 		btn.anchor_bottom = (b["y"] + BOTAO_ALTURA_MINIMA) / CANVAS_ALTURA
 		_aplicar_estilo_botao_original(btn)
-		btn.pressed.connect(Callable(self, "_on_botao_principal").bind(b["rotulo"]))
+		btn.pressed.connect(b["sinal"])
+		btn.pressed.connect(menu_opcao_selecionada.bind(b["rotulo"]))
 		_painel_botoes.add_child(btn)
 
 func _montar_submenus() -> void:
 	_submenus["aprender"] = _criar_submenu("APRENDER A JOGAR", [
-		{"rotulo": "TUTORIAL"},
-		{"rotulo": "CINEMÁTICA NÓRDICA"},
-		{"rotulo": "CINEMÁTICA EGÍPCIA"},
-		{"rotulo": "CINEMÁTICA ATLANTE"},
+		{"rotulo": "TUTORIAL", "sinal": tutorial_solicitado},
+		{"rotulo": "CINEMÁTICA NÓRDICA", "sinal": tutorial_solicitado},
+		{"rotulo": "CINEMÁTICA EGÍPCIA", "sinal": tutorial_solicitado},
+		{"rotulo": "CINEMÁTICA ATLANTE", "sinal": tutorial_solicitado},
 	])
 	_submenus["campanha"] = _criar_submenu("CAMPANHA", [
-		{"rotulo": "CAMPANHA DE AGE OF MYTHOLOGY"},
-		{"rotulo": "CAMPANHA DE THE TITANS"},
-		{"rotulo": "CARREGAR JOGO SALVO"},
+		{"rotulo": "CAMPANHA DE AGE OF MYTHOLOGY", "sinal": campanha_solicitada},
+		{"rotulo": "CAMPANHA DE THE TITANS", "sinal": campanha_solicitada},
+		{"rotulo": "CARREGAR JOGO SALVO", "sinal": sair_solicitado},
 	])
 	_submenus["um_jogador"] = _criar_submenu("UM JOGADOR", [
-		{"rotulo": "MAPA ALEATÓRIO"},
-		{"rotulo": "CAMPANHA"},
-		{"rotulo": "CARREGAR CENÁRIO"},
-		{"rotulo": "JOGOS GRAVADOS"},
+		{"rotulo": "MAPA ALEATÓRIO", "sinal": um_jogador_solicitado},
+		{"rotulo": "CAMPANHA", "sinal": campanha_solicitada},
+		{"rotulo": "CARREGAR CENÁRIO", "sinal": tutorial_solicitado},
+		{"rotulo": "JOGOS GRAVADOS", "sinal": tutorial_solicitado},
 	])
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
-		{"rotulo": "ONLINE"},
-		{"rotulo": "LAN / IP DIRETO"},
-		{"rotulo": "CONFIGURAÇÃO RÁPIDA"},
-		{"rotulo": "CONFIGURAÇÃO AVANÇADA"},
+		{"rotulo": "ONLINE", "sinal": tutorial_solicitado},
+		{"rotulo": "LAN / IP DIRETO", "sinal": multiplayer_solicitado},
+		{"rotulo": "CONFIGURAÇÃO RÁPIDA", "sinal": multiplayer_solicitado},
+		{"rotulo": "CONFIGURAÇÃO AVANÇADA", "sinal": multiplayer_solicitado},
 	])
 	_submenus["mais"] = _criar_submenu("MAIS", [
-		{"rotulo": "EDITOR"},
-		{"rotulo": "HISTÓRIA"},
-		{"rotulo": "FILMES"},
-		{"rotulo": "SOBRE AGE OF MYTHOLOGY"},
-		{"rotulo": "ATUALIZAR AoM"},
+		{"rotulo": "EDITOR", "sinal": tutorial_solicitado},
+		{"rotulo": "HISTÓRIA", "sinal": tutorial_solicitado},
+		{"rotulo": "FILMES", "sinal": mais_solicitado},
+		{"rotulo": "SOBRE AGE OF MYTHOLOGY", "sinal": tutorial_solicitado},
+		{"rotulo": "ATUALIZAR AoM", "sinal": tutorial_solicitado},
 	])
 	_submenus["filmes"] = _criar_submenu("FILMES", [
-		{"rotulo": "CINEMÁTICA DE AGE OF MYTHOLOGY"},
-		{"rotulo": "CINEMÁTICA DE THE TITANS"},
-		{"rotulo": "CRÉDITOS DE AGE OF MYTHOLOGY"},
-		{"rotulo": "CRÉDITOS DE THE TITANS"},
+		{"rotulo": "CINEMÁTICA DE AGE OF MYTHOLOGY", "sinal": tutorial_solicitado},
+		{"rotulo": "CINEMÁTICA DE THE TITANS", "sinal": tutorial_solicitado},
+		{"rotulo": "CRÉDITOS DE AGE OF MYTHOLOGY", "sinal": tutorial_solicitado},
+		{"rotulo": "CRÉDITOS DE THE TITANS", "sinal": tutorial_solicitado},
 	])
 
 	for chave in _submenus:
@@ -170,7 +185,8 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> PanelCo
 		btn.text = e["rotulo"]
 		btn.custom_minimum_size = Vector2(520.0, BOTAO_ALTURA_MINIMA)
 		_aplicar_estilo_botao_original(btn)
-		btn.pressed.connect(Callable(self, "_on_submenu_opcao").bind(e["rotulo"]))
+		btn.pressed.connect(e["sinal"])
+		btn.pressed.connect(menu_opcao_selecionada.bind(e["rotulo"]))
 		content.add_child(btn)
 	var separador := HSeparator.new()
 	content.add_child(separador)
@@ -212,9 +228,9 @@ func _aplicar_estilo_botao_original(btn: Button) -> void:
 	btn.add_theme_color_override("font_outline_color", Color(0.0, 0.0, 0.0, 0.65))
 	btn.add_theme_constant_override("outline_size", 2)
 	btn.focus_mode = Control.FOCUS_NONE
-	var normal := _estilo_botao("ui_button_main.png")
-	var hover := _estilo_botao("ui_button_main_rollover.png")
-	var pressed := _estilo_botao("ui_button_main_clicked.png")
+	var normal := _estilo_botao("ui_pregame_button.png")
+	var hover := _estilo_botao("ui_pregame_button_rollover.png")
+	var pressed := _estilo_botao("ui_pregame_button_clicked.png")
 	btn.add_theme_stylebox_override("normal", normal)
 	btn.add_theme_stylebox_override("hover", hover)
 	btn.add_theme_stylebox_override("pressed", pressed)
@@ -256,44 +272,6 @@ func _aplicar_area_segura() -> void:
 		anchor_top = offset_y / safe.size.y if safe.size.y > 0 else 0.0
 		anchor_right = (offset_x + CANVAS_LARGURA * escala) / safe.size.x if safe.size.x > 0 else 1.0
 		anchor_bottom = (offset_y + CANVAS_ALTURA * escala) / safe.size.y if safe.size.y > 0 else 1.0
-
-func _on_botao_principal(rotulo: String) -> void:
-	menu_opcao_selecionada.emit(rotulo)
-	match rotulo:
-		"APRENDER A JOGAR": tutorial_solicitado.emit()
-		"CAMPANHA": campanha_solicitada.emit()
-		"UM JOGADOR": um_jogador_solicitado.emit()
-		"MULTIJOGADOR": multiplayer_solicitado.emit()
-		"OPÇÕES": opcoes_solicitada.emit()
-		"MAIS": mais_solicitado.emit()
-		"SAIR": sair_solicitado.emit()
-
-func _on_submenu_opcao(rotulo: String) -> void:
-	menu_opcao_selecionada.emit(rotulo)
-	match rotulo:
-		"TUTORIAL": tutorial_solicitado.emit()
-		"CINEMÁTICA NÓRDICA": tutorial_solicitado.emit()
-		"CINEMÁTICA EGÍPCIA": tutorial_solicitado.emit()
-		"CINEMÁTICA ATLANTE": tutorial_solicitado.emit()
-		"CAMPANHA DE AGE OF MYTHOLOGY": campanha_solicitada.emit()
-		"CAMPANHA DE THE TITANS": campanha_solicitada.emit()
-		"CARREGAR JOGO SALVO": sair_solicitado.emit()
-		"MAPA ALEATÓRIO": um_jogador_solicitado.emit()
-		"CARREGAR CENÁRIO": tutorial_solicitado.emit()
-		"JOGOS GRAVADOS": tutorial_solicitado.emit()
-		"ONLINE": tutorial_solicitado.emit()
-		"LAN / IP DIRETO": multiplayer_solicitado.emit()
-		"CONFIGURAÇÃO RÁPIDA": multiplayer_solicitado.emit()
-		"CONFIGURAÇÃO AVANÇADA": multiplayer_solicitado.emit()
-		"EDITOR": tutorial_solicitado.emit()
-		"HISTÓRIA": tutorial_solicitado.emit()
-		"FILMES": mais_solicitado.emit()
-		"SOBRE AGE OF MYTHOLOGY": tutorial_solicitado.emit()
-		"ATUALIZAR AoM": tutorial_solicitado.emit()
-		"CINEMÁTICA DE AGE OF MYTHOLOGY": tutorial_solicitado.emit()
-		"CINEMÁTICA DE THE TITANS": tutorial_solicitado.emit()
-		"CRÉDITOS DE AGE OF MYTHOLOGY": tutorial_solicitado.emit()
-		"CRÉDITOS DE THE TITANS": tutorial_solicitado.emit()
 
 func esconder_submenus() -> void:
 	for chave in _submenus:
