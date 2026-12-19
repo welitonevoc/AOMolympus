@@ -764,23 +764,30 @@ func _refresh_players_ui() -> void:
 		var row := HBoxContainer.new()
 		row.add_theme_constant_override("separation", 8)
 		var state_color := Color("#44df74") if is_ready else Color("#e64a4a")
-		var state_dot := ColorRect.new()
-		state_dot.custom_minimum_size = Vector2(18.0, 18.0)
-		state_dot.color = state_color
-		row.add_child(state_dot)
+		var local_row: bool = MultiplayerManager.is_multiplayer_active and players.get(multiplayer.get_unique_id(), {}).get("slot_id", -1) == slot
 		var swatch := ColorRect.new()
 		swatch.custom_minimum_size = Vector2(16, 16)
 		swatch.color = MultiplayerManager.PLAYER_COLORS[clampi(int(info.get("color_id", 0)), 0, 11)]
 		row.add_child(swatch)
 		var lbl := Label.new()
 		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lbl.text = "%s  |  %s  |  Time %d" % ["%02d  %s" % [slot, info.get("name", "Jogador")], god_name, team_num]
-		lbl.add_theme_color_override("font_color", state_color)
+		lbl.text = "%02d  %s · Time %d" % [slot, info.get("name", "Jogador"), team_num]
+		lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		row.add_child(lbl)
-		var ready_label := Label.new()
-		ready_label.text = "PRONTO" if is_ready else "NÃO PRONTO"
-		ready_label.add_theme_color_override("font_color", state_color)
-		row.add_child(ready_label)
+		var god_button := Button.new()
+		god_button.text = god_name.get_slice(" (", 0)
+		god_button.custom_minimum_size.y = 48
+		god_button.disabled = not local_row
+		god_button.pressed.connect(_open_god_picker)
+		row.add_child(god_button)
+		var ready_button := Button.new()
+		ready_button.text = "✓ Pronto" if is_ready else "○ Aguardando"
+		ready_button.custom_minimum_size.y = 48
+		ready_button.add_theme_color_override("font_color", state_color)
+		ready_button.add_theme_color_override("font_disabled_color", state_color)
+		ready_button.disabled = not local_row
+		ready_button.pressed.connect(func() -> void: ready_btn.button_pressed = not ready_btn.button_pressed)
+		row.add_child(ready_button)
 		players_vbox.add_child(row)
 
 func _on_start_pressed() -> void:
