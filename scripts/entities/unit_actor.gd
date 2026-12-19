@@ -257,7 +257,7 @@ func _ready() -> void:
 	add_child(_visual_holder)
 	_rebuild_visual()
 
-	var ring_col: Color = Color("#38bdf8") if faction == "player" else Color("#ef4444")
+	var ring_col: Color = MultiplayerManager.get_faction_color(faction) if MultiplayerManager.is_multiplayer_active else (Color("#38bdf8") if faction == "player" else Color("#ef4444"))
 	var ring_rad: float = 2.1 if role == "titan" else (0.92 if unit_kind in ["cavalry", "myth", "siege"] else 0.72)
 	_selection_ring = _create_ring(ring_rad, ring_col)
 	_selection_ring.visible = false

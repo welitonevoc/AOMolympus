@@ -2,7 +2,7 @@ class_name OlympusVictoryRules
 extends Node
 ## Motor de Regras e Condicoes de Vitoria do Age of Mythology: Olympus.
 ## Inspirado nas especificacoes originais de scripts XS do AoM:
-## - basicvcnomain.xs (BasicVC1: Conquista Militar; BasicVC2: Cronometro de Maravilha 600s)
+## - basicvcnomain.xs (BasicVC1: Conquista Militar; BasicVC2: verifica conquista; checkWonderVictory: 600s)
 ## - rmsuddendeathvc.xs (lostCitadel: Morte Subita por perda do Centro da Vila)
 
 signal wonder_countdown_started(faction: String, duration_seconds: float)
@@ -15,9 +15,11 @@ enum VictoryMode {
 	SUDDEN_DEATH,  ## Sem assentamentos por 150 segundos encerra a partida
 	WONDER,        ## Construir e defender Maravilha por 600 segundos
 	LIGHTNING,     ## Conquista acelerada
-	REGICIDE       ## Perda do heroi/rei encerra a partida
+	REGICIDE,      ## Perda do heroi/rei encerra a partida
+	SUPREMACY      ## Conquista, Maravilha ou controle dos assentamentos
 }
 
+const SETTLEMENT_COUNTDOWN: float = 120.0 # extraido/trigger2/basicvcnomain.xs
 const WONDER_DEFAULT_COUNTDOWN: float = 600.0  ## 10 minutos classicos do AoM
 const GRACE_PERIOD_SECONDS: float = 10.0       ## 10s iniciais de carencia (como no AoM XS)
 const SUDDEN_DEATH_RECOVERY_SECONDS: float = 150.0
@@ -25,6 +27,9 @@ const SUDDEN_DEATH_RECOVERY_SECONDS: float = 150.0
 @export var mode: VictoryMode = VictoryMode.CONQUEST
 @export var grace_period: float = GRACE_PERIOD_SECONDS
 @export var wonder_duration: float = WONDER_DEFAULT_COUNTDOWN
+
+var _settlement_owner: String = ""
+var _settlement_remaining: float = SETTLEMENT_COUNTDOWN
 
 var _elapsed_match_time: float = 0.0
 var _eval_accumulator: float = 0.0
@@ -47,6 +52,8 @@ func _ready() -> void:
 
 func _sync_mode_from_gamestate() -> void:
 	match GameState.victory_condition.to_lower():
+		"supremacy":
+			mode = VictoryMode.SUPREMACY
 		"sudden_death":
 			mode = VictoryMode.SUDDEN_DEATH
 		"wonder":
@@ -61,6 +68,8 @@ func _sync_mode_from_gamestate() -> void:
 
 func _on_match_started(_p: String, _e: String) -> void:
 	_sync_mode_from_gamestate()
+	_settlement_owner = ""
+	_settlement_remaining = SETTLEMENT_COUNTDOWN
 	_elapsed_match_time = 0.0
 	_eval_accumulator = 0.0
 	_wonder_timers["player"] = -1.0
@@ -80,7 +89,8 @@ func _process(delta: float) -> void:
 	_elapsed_match_time += delta
 
 	# Processa cronometros regressivos de Maravilha (ativo em qualquer modo que permita Maravilha ou modo WONDER)
-	_process_wonder_timers(delta)
+	if mode in [VictoryMode.SUPREMACY, VictoryMode.LIGHTNING, VictoryMode.WONDER]:
+		_process_wonder_timers(delta)
 	if mode == VictoryMode.SUDDEN_DEATH:
 		_process_sudden_death_timers(delta)
 
@@ -90,10 +100,21 @@ func _process(delta: float) -> void:
 		_eval_accumulator = 0.0
 		if _elapsed_match_time >= grace_period:
 			evaluate_victory_conditions()
+			if GameState.match_result.is_empty() and mode in [VictoryMode.SUPREMACY, VictoryMode.LIGHTNING]:
+				_evaluate_settlement_control()
+	if not _settlement_owner.is_empty() and GameState.match_result.is_empty():
+		_settlement_remaining = maxf(0.0, _settlement_remaining - delta)
+		if _settlement_remaining <= 0.0:
+			_evaluate_settlement_control()
+			if not _settlement_owner.is_empty():
+				victory_evaluated.emit(GameState.victory_condition, _settlement_owner, "Controle dos assentamentos por 120 segundos")
+				GameState.finish_match("victory" if _settlement_owner == "player" else "defeat")
 
 
 ## Inicia a contagem de protecao da Maravilha quando concluida
 func register_wonder_built(faction: String) -> void:
+	if mode not in [VictoryMode.SUPREMACY, VictoryMode.LIGHTNING, VictoryMode.WONDER]:
+		return
 	_wonder_timers[faction] = wonder_duration
 	_wonder_notified_milestones[faction].clear()
 	wonder_countdown_started.emit(faction, wonder_duration)
@@ -253,3 +274,27 @@ func _faction_has_vital_entities(faction: String) -> bool:
 
 func get_wonder_remaining_time(faction: String) -> float:
 	return float(_wonder_timers.get(faction, -1.0))
+
+
+func _evaluate_settlement_control() -> void:
+	var owner: String = ""
+	var sites: Array[Node] = get_tree().get_nodes_in_group("victory_settlement_sites")
+	for site: Node in sites:
+		var center: BuildingActor = site.get_meta("occupying_center", null) as BuildingActor
+		if not is_instance_valid(center) or center.is_queued_for_deletion() or center.is_dead() or not center.is_constructed:
+			owner = ""
+			break
+		if owner.is_empty():
+			owner = center.faction
+		elif owner != center.faction:
+			owner = ""
+			break
+	if sites.is_empty():
+		owner = ""
+	if owner != _settlement_owner:
+		if not _settlement_owner.is_empty():
+			GameState.notify("Controle dos assentamentos perdido. Contagem cancelada.", true)
+		_settlement_owner = owner
+		_settlement_remaining = SETTLEMENT_COUNTDOWN
+		if not owner.is_empty():
+			GameState.notify("%s controla todos os assentamentos. Vitória em 120 segundos." % ("Você" if owner == "player" else "O inimigo"), owner != "player")

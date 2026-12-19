@@ -61,7 +61,7 @@ func _process(delta: float) -> void:
 		if Input.is_key_pressed(KEY_D) or Input.is_key_pressed(KEY_RIGHT):
 			key_pan.x += 1.0
 		if key_pan.length_squared() > 0.0:
-			_pan_by_local(key_pan.normalized() * 20.0 * delta)
+			_pan_by_local(key_pan.normalized() * 20.0 * delta * GameState.camera_scroll_speed)
 	# Unlock Pitch (CheeZy/Supplements Patch): R/F ou Shift+A/Z inclina a camera livremente
 	if Input.is_key_pressed(KEY_R) or (shift_held and Input.is_key_pressed(KEY_A)):
 		adjust_pitch(-32.0 * delta)
@@ -96,7 +96,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventScreenDrag:
 		_touches[event.index] = event.position
 		if _touches.size() == 1 and not drag_command_lock and not GameState.box_select_mode and GameState.pending_build_kind.is_empty():
-			var drag_pan_scale: float = _current_distance * 0.0022
+			var drag_pan_scale: float = _current_distance * 0.0022 * GameState.camera_scroll_speed
 			_pan_by_local(Vector2(-event.relative.x * drag_pan_scale, -event.relative.y * drag_pan_scale))
 		elif _touches.size() >= 2:
 			_handle_two_finger_gesture()
@@ -117,7 +117,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.button_index == MOUSE_BUTTON_MIDDLE:
 			_mouse_dragging = event.pressed
 	elif event is InputEventMouseMotion and _mouse_dragging:
-		var mouse_pan_scale: float = _current_distance * 0.0022
+		var mouse_pan_scale: float = _current_distance * 0.0022 * GameState.camera_scroll_speed
 		_pan_by_local(Vector2(-event.relative.x * mouse_pan_scale, -event.relative.y * mouse_pan_scale))
 
 
@@ -181,7 +181,7 @@ func adjust_pitch(delta_deg: float) -> void:
 func edge_pan(screen_dir: Vector2, delta: float) -> void:
 	if screen_dir.length_squared() < 0.001:
 		return
-	var speed: float = clampf(_current_distance * 0.65, 16.0, 44.0)
+	var speed: float = clampf(_current_distance * 0.65, 16.0, 44.0) * GameState.camera_scroll_speed
 	_pan_by_local(screen_dir * speed * delta)
 
 

@@ -92,6 +92,11 @@ func is_world_pos_explored(world_pos: Vector3) -> bool:
 
 
 func _on_match_started(_p: String, _e: String) -> void:
+	var settings: Dictionary = GameState.match_settings
+	var visibility: String = String(settings.get("visibility", "normal"))
+	GameState.fog_enabled = not bool(settings.get("revealed_map", false))
+	if visibility == "revealed":
+		GameState.fog_enabled = false
 	reset_fog()
 
 

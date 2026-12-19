@@ -156,7 +156,7 @@ func _ready() -> void:
 	_visual_holder.name = "VisualHolder"
 	add_child(_visual_holder)
 
-	var ring_col: Color = Color("#38bdf8") if faction == "player" else Color("#ef4444")
+	var ring_col: Color = MultiplayerManager.get_faction_color(faction) if MultiplayerManager.is_multiplayer_active else (Color("#38bdf8") if faction == "player" else Color("#ef4444"))
 	_selection_ring = _create_ring(fp * 0.92, ring_col)
 	_selection_ring.visible = false
 	add_child(_selection_ring)

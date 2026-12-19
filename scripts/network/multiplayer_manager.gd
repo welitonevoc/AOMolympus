@@ -12,6 +12,8 @@ signal server_disconnected
 signal player_connected(peer_id: int, player_info: Dictionary)
 signal player_disconnected(peer_id: int)
 signal lobby_updated(players: Dictionary)
+signal match_config_updated(config: Dictionary)
+signal match_starting(config: Dictionary, players: Dictionary)
 signal lan_server_found(server_info: Dictionary)
 signal rts_command_received(command_name: String, data: Dictionary)
 signal state_snapshot_received(snapshot: Dictionary)
@@ -21,9 +23,9 @@ signal match_pause_changed(is_paused: bool, by_player: String)
 signal full_state_reconnect_received(state_data: Dictionary)
 signal version_mismatch(expected_version: String, received_version: String)
 
-const PROTOCOL_VERSION: String = "olympus-mp-1.0"
+const PROTOCOL_VERSION: String = "olympus-mp-1.1"
 const DEFAULT_PORT: int = 7777
-const MAX_PLAYERS: int = 4
+const MAX_PLAYERS: int = 12
 const BROADCAST_PORT: int = 7778
 const BROADCAST_INTERVAL: float = 1.5
 const PING_INTERVAL: float = 2.0
@@ -34,14 +36,25 @@ var is_host: bool = false
 var is_match_paused: bool = false
 var ping_ms: int = 0
 var room_code: String = ""
+var active_port: int = DEFAULT_PORT
 var relay_address: String = ""
 var relay_port: int = 0
 var session_token: String = ""
+
+# color1, jogadores 1–12, extraido/data2/playercolors.xmb.
+const PLAYER_COLORS: Array[Color] = [
+	Color8(50, 50, 255), Color8(255, 50, 50), Color8(0, 150, 0),
+	Color8(50, 235, 255), Color8(223, 52, 238), Color8(255, 255, 0),
+	Color8(255, 102, 0), Color8(128, 0, 64), Color8(50, 255, 50),
+	Color8(179, 251, 186), Color8(80, 80, 80), Color8(255, 0, 102),
+]
 
 var local_player_info: Dictionary = {
 	"name": "Jogador",
 	"pantheon": "greek",
 	"faction": "player",
+	"team_id": 1,
+	"locale": "",
 	"color": "#3b82f6",
 	"ready": false,
 	"version": PROTOCOL_VERSION,
@@ -53,6 +66,20 @@ var match_config: Dictionary = {
 	"map_size": "standard",
 	"map_seed": 1337,
 }
+
+
+func set_local_team(team_id: int) -> bool:
+	if GameState != null and GameState.locked_teams and is_multiplayer_active:
+		GameState.notify("As equipes estão bloqueadas para esta partida.", true)
+		return false
+	var normalized_team: int = clampi(team_id, 1, 8)
+	local_player_info["team_id"] = normalized_team
+	if GameState != null:
+		GameState.local_team_id = normalized_team
+	if is_host:
+		connected_players[1] = local_player_info.duplicate(true)
+		lobby_updated.emit(connected_players)
+	return true
 var connected_players: Dictionary = {}
 var disconnected_slots: Dictionary = {} # token -> {info, expire_msec}
 
@@ -129,21 +156,27 @@ func allocate_net_id() -> int:
 ## Cria um servidor Host na porta especificada (LAN / IP Direto)
 func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon: String = "greek") -> Error:
 	cleanup_network()
+	local_player_info["locale"] = String(OlympusProfileManager.locale_code) if OlympusProfileManager != null else OS.get_locale_language()
 
 	local_player_info["name"] = player_name
 	local_player_info["pantheon"] = pantheon
 	local_player_info["faction"] = "player"
+	local_player_info["slot_id"] = 1
+	local_player_info["color_id"] = 0
+	local_player_info["team_id"] = 1
+	GameState.local_team_id = 1
 	local_player_info["ready"] = true
 	local_player_info["version"] = PROTOCOL_VERSION
 	local_player_info["token"] = session_token
 
 	_peer = ENetMultiplayerPeer.new()
-	var err: Error = _peer.create_server(port, MAX_PLAYERS)
+	var err: Error = _peer.create_server(port, MAX_PLAYERS - 1)
 	if err != OK:
 		push_error("MultiplayerManager: Falha ao criar servidor na porta %d. Erro: %d" % [port, err])
 		return err
 
 	multiplayer.multiplayer_peer = _peer
+	active_port = port
 	is_multiplayer_active = true
 	is_host = true
 	room_code = _generate_room_code()
@@ -162,10 +195,13 @@ func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon:
 ## Conecta como cliente a um servidor via IP (LAN / IP Direto)
 func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_name: String = "Cliente", pantheon: String = "egyptian") -> Error:
 	cleanup_network()
+	local_player_info["locale"] = String(OlympusProfileManager.locale_code) if OlympusProfileManager != null else OS.get_locale_language()
 
 	local_player_info["name"] = player_name
 	local_player_info["pantheon"] = pantheon
 	local_player_info["faction"] = "enemy"
+	local_player_info["team_id"] = 2
+	GameState.local_team_id = 2
 	local_player_info["ready"] = false
 	local_player_info["version"] = PROTOCOL_VERSION
 	local_player_info["token"] = session_token
@@ -177,6 +213,7 @@ func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_n
 		return err
 
 	multiplayer.multiplayer_peer = _peer
+	active_port = port
 	is_multiplayer_active = true
 	is_host = false
 
@@ -223,6 +260,7 @@ func cleanup_network() -> void:
 	is_host = false
 	is_match_paused = false
 	ping_ms = 0
+	active_port = DEFAULT_PORT
 	connected_players.clear()
 	disconnected_slots.clear()
 	reset_net_ids()
@@ -353,12 +391,17 @@ func are_all_players_ready() -> bool:
 
 
 func update_match_config(biome_id: String, map_preset: String, map_size: String, map_seed: int) -> void:
-	match_config = {
+	var room_name: String = String(match_config.get("room_name", local_player_info.get("name", "Host")))
+	var game_mode: String = String(match_config.get("game_mode", "conquest"))
+	match_config.merge({
+		"room_name": room_name,
 		"biome_id": biome_id,
 		"map_preset": map_preset,
 		"map_size": map_size,
 		"map_seed": map_seed,
-	}
+		"game_mode": game_mode,
+	}, true)
+	match_config_updated.emit(match_config)
 	if is_multiplayer_active and is_host:
 		rpc("rpc_sync_lobby", connected_players, match_config)
 
@@ -368,7 +411,10 @@ func start_multiplayer_match(biome_id: String, map_seed: int, map_preset: String
 		return
 	var preset: String = map_preset if not map_preset.is_empty() else GameState.active_random_map_preset
 	var msize: String = map_size if not map_size.is_empty() else GameState.active_map_size
-	update_match_config(biome_id, preset, msize, map_seed)
+	var selected_biome: String = biome_id
+	if not preset.is_empty():
+		selected_biome = String(OlympusRandomMapPresets.get_preset(preset).get("default_biome", biome_id))
+	update_match_config(selected_biome, preset, msize, map_seed)
 	reset_net_ids()
 	rpc("rpc_start_match", match_config, connected_players)
 
@@ -383,6 +429,8 @@ func send_chat_message(text: String) -> void:
 
 func set_match_paused(paused: bool) -> void:
 	if not is_multiplayer_active:
+		return
+	if paused and GameState != null and not GameState.register_pause():
 		return
 	var who: String = String(local_player_info.get("name", "Jogador"))
 	if is_host:
@@ -402,16 +450,23 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 	match_config = config
 	connected_players = players_data
 	reset_net_ids()
+	match_starting.emit(match_config, connected_players)
 
-	var biome_id: String = String(config.get("biome_id", "mediterranean"))
 	var map_seed: int = int(config.get("map_seed", 1337))
 	var map_preset: String = String(config.get("map_preset", "acropolis"))
 	var map_size: String = String(config.get("map_size", "standard"))
+	var biome_id: String = String(OlympusRandomMapPresets.get_preset(map_preset).get("default_biome", config.get("biome_id", "mediterranean")))
 
 	GameState.active_biome = biome_id
 	GameState.active_random_map_preset = map_preset
 	GameState.active_map_size = map_size
 	GameState.map_seed = map_seed
+	var player_info: Dictionary = connected_players.get(multiplayer.get_unique_id(), local_player_info)
+	var pantheon: String = String(player_info.get("pantheon", "greek"))
+	var major_god: String = String(player_info.get("major_god", "%s_major" % pantheon))
+	var victory_mode: String = String(config.get("game_mode", "conquest"))
+	var starting_resources: String = "deathmatch" if victory_mode == "deathmatch" else "standard"
+	GameState.local_team_id = int(player_info.get("team_id", 1))
 
 	var opponent_pantheon: String = "egyptian"
 	for pid in connected_players:
@@ -419,7 +474,8 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 			opponent_pantheon = String(connected_players[pid].get("pantheon", "egyptian"))
 			break
 
-	GameState.start_new_match(String(local_player_info.get("pantheon", "greek")), biome_id, "normal", map_seed)
+	GameState.match_settings = config.duplicate(true)
+	GameState.start_new_match(pantheon, biome_id, "normal", map_seed, "", opponent_pantheon, major_god, victory_mode, starting_resources, 1, map_size, map_preset)
 	print_rich("[color=yellow]⚔️ MultiplayerManager: Partida iniciada (%s / %s / seed %d) contra %s![/color]" % [map_preset, biome_id, map_seed, opponent_pantheon])
 
 
@@ -433,6 +489,12 @@ func rpc_register_player(info: Dictionary) -> void:
 		rpc_id(sender_id, "rpc_reject_version", PROTOCOL_VERSION, client_ver)
 		version_mismatch.emit(PROTOCOL_VERSION, client_ver)
 		return
+	if GameState.default_common_language:
+		var host_locale: String = String(local_player_info.get("locale", ""))
+		var client_locale: String = String(info.get("locale", ""))
+		if not host_locale.is_empty() and not client_locale.is_empty() and host_locale != client_locale:
+			rpc_id(sender_id, "rpc_reject_version", "common language: " + host_locale, client_locale)
+			return
 
 	# Reconexao por session_token se a vaga ainda estiver aberta
 	var tok: String = String(info.get("token", ""))
@@ -442,9 +504,39 @@ func rpc_register_player(info: Dictionary) -> void:
 		connected_players[sender_id] = saved_info
 		print("MultiplayerManager: Jogador reconectado com token %s (peer %d)." % [tok, sender_id])
 	else:
-		connected_players[sender_id] = info
+		if connected_players.size() >= MAX_PLAYERS:
+			_peer.disconnect_peer(sender_id)
+			return
+		var assigned: Dictionary = info.duplicate(true)
+		var used_slots: Array[int] = []
+		for existing: Dictionary in connected_players.values():
+			used_slots.append(int(existing.get("slot_id", 1)))
+		for slot: int in range(1, MAX_PLAYERS + 1):
+			if not used_slots.has(slot):
+				assigned["slot_id"] = slot
+				assigned["color_id"] = _available_color(slot - 1)
+				assigned["faction"] = "enemy"
+				assigned["ready"] = false
+				break
+		connected_players[sender_id] = assigned
 
 	player_connected.emit(sender_id, connected_players[sender_id])
+	lobby_updated.emit(connected_players)
+	rpc("rpc_sync_lobby", connected_players, match_config)
+
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_update_player_options(pantheon: String, major_god: String, team_id: int) -> void:
+	if not is_host:
+		return
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if not connected_players.has(sender_id):
+		return
+	var player_info: Dictionary = connected_players[sender_id]
+	player_info["pantheon"] = pantheon
+	player_info["major_god"] = major_god
+	player_info["team_id"] = clampi(team_id, 1, 8)
+	connected_players[sender_id] = player_info
 	lobby_updated.emit(connected_players)
 	rpc("rpc_sync_lobby", connected_players, match_config)
 
@@ -586,9 +678,10 @@ func _send_lan_broadcast() -> void:
 		"version": PROTOCOL_VERSION,
 		"room_code": room_code,
 		"host_name": local_player_info.get("name", "Host"),
+		"room_name": match_config.get("room_name", local_player_info.get("name", "Host")),
 		"pantheon": local_player_info.get("pantheon", "greek"),
 		"map_preset": match_config.get("map_preset", "acropolis"),
-		"port": DEFAULT_PORT,
+		"port": active_port,
 		"players": connected_players.size(),
 		"max": MAX_PLAYERS,
 	}
@@ -608,3 +701,49 @@ func _check_lan_broadcasts() -> void:
 		if parsed is Dictionary and parsed.get("game", "") == "aom_olympus":
 			parsed["ip"] = sender_ip
 			lan_server_found.emit(parsed)
+
+
+func _available_color(preferred: int) -> int:
+	var used: Array[int] = []
+	for player: Dictionary in connected_players.values():
+		used.append(int(player.get("color_id", 0)))
+	if not used.has(preferred):
+		return preferred
+	for index: int in range(PLAYER_COLORS.size()):
+		if not used.has(index):
+			return index
+	return 0
+
+func set_local_color(color_id: int) -> void:
+	if not is_multiplayer_active:
+		return
+	if is_host:
+		_apply_player_color(1, color_id)
+	else:
+		rpc_id(1, "rpc_set_player_color", color_id)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_set_player_color(color_id: int) -> void:
+	if is_host:
+		_apply_player_color(multiplayer.get_remote_sender_id(), color_id)
+
+func _apply_player_color(peer_id: int, color_id: int) -> void:
+	if not connected_players.has(peer_id) or color_id < 0 or color_id >= PLAYER_COLORS.size():
+		return
+	for other: Variant in connected_players:
+		if int(other) != peer_id and int(connected_players[other].get("color_id", 0)) == color_id:
+			rpc("rpc_sync_lobby", connected_players, match_config)
+			lobby_updated.emit(connected_players)
+			return
+	connected_players[peer_id]["color_id"] = color_id
+	connected_players[peer_id]["ready"] = false
+	if peer_id == 1:
+		local_player_info = connected_players[peer_id].duplicate(true)
+	rpc("rpc_sync_lobby", connected_players, match_config)
+	lobby_updated.emit(connected_players)
+
+func get_faction_color(faction: String) -> Color:
+	for player: Dictionary in connected_players.values():
+		if String(player.get("faction", "")) == faction:
+			return PLAYER_COLORS[clampi(int(player.get("color_id", 0)), 0, PLAYER_COLORS.size() - 1)]
+	return Color("38bdf8") if faction == "player" else Color("ef4444")

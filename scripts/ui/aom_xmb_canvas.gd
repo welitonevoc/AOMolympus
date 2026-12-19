@@ -119,7 +119,7 @@ func botao(texto: String, rect: Rect2, acao: Callable, arte: String = "ui_button
 	b.text = texto
 	b.position = rect.position
 	b.size = rect.size
-	b.focus_mode = Control.FOCUS_NONE
+	b.focus_mode = Control.FOCUS_ALL
 	b.clip_text = true
 	b.add_theme_font_size_override("font_size", tamanho)
 	for estado in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
@@ -127,7 +127,12 @@ func botao(texto: String, rect: Rect2, acao: Callable, arte: String = "ui_button
 	b.add_theme_constant_override("outline_size", 0)
 	var n := _estilo(tex(arte), u2)
 	b.add_theme_stylebox_override("normal", n)
-	b.add_theme_stylebox_override("focus", n)
+	var focus_style := StyleBoxFlat.new()
+	focus_style.bg_color = Color(0.88, 0.68, 0.22, 0.22)
+	focus_style.border_color = Color8(255, 208, 0)
+	focus_style.set_border_width_all(2)
+	focus_style.set_corner_radius_all(2)
+	b.add_theme_stylebox_override("focus", focus_style)
 	b.add_theme_stylebox_override("disabled", n)
 	b.add_theme_stylebox_override("hover", _estilo(tex(arte + "_rollover"), u2))
 	b.add_theme_stylebox_override("pressed", _estilo(tex(arte + "_clicked"), u2))

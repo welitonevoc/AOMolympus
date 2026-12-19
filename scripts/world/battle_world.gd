@@ -163,7 +163,12 @@ func _setup_match_initialization() -> void:
 			GameState.ai_difficulty,
 			-1,
 			"",
-			GameState.enemy_pantheon
+			GameState.enemy_pantheon,
+			"",
+			"conquest",
+			GameState.starting_resources_mode,
+			1,
+			GameState.active_map_size
 		)
 	if Engine.get_meta("arena_test_mode", false):
 		call_deferred("_setup_arena_test_dummy")
@@ -786,6 +791,8 @@ func spawn_building(
 	if MultiplayerManager != null:
 		b.net_id = MultiplayerManager.allocate_net_id()
 	b.setup(pid, kind, age, starts_complete, p_faction)
+	var building_team: int = GameState.local_team_id if p_faction == "player" else 2
+	b.set_meta("team_id", building_team)
 	if kind == "town_center":
 		var claimed_settlement: Node3D = null
 		if not starts_complete:
@@ -796,8 +803,17 @@ func spawn_building(
 					claimed_settlement.visible = false
 					claimed_settlement.remove_from_group("neutral_settlements")
 					break
+		if claimed_settlement == null:
+			var victory_site := Node3D.new()
+			victory_site.name = "VictorySettlementSite"
+			victory_site.position = world_pos
+			victory_site.add_to_group("victory_settlement_sites")
+			_entities_root.add_child(victory_site)
+			claimed_settlement = victory_site
+		claimed_settlement.set_meta("occupying_center", b)
 		b.building_destroyed.connect(func(_destroyed: Node) -> void:
 			if claimed_settlement != null and is_instance_valid(claimed_settlement):
+				claimed_settlement.set_meta("occupying_center", null)
 				claimed_settlement.visible = true
 				if not claimed_settlement.is_in_group("neutral_settlements"):
 					claimed_settlement.add_to_group("neutral_settlements")
@@ -820,6 +836,13 @@ func spawn_building(
 	elif kind == "titan_gate":
 		b.construction_finished.connect(_on_titan_gate_finished)
 	_entities_root.add_child(b)
+	GameState.record_game_event("building_spawned", {
+		"kind": kind,
+		"faction": p_faction,
+		"pantheon": pid,
+		"position": [b.global_position.x, b.global_position.y, b.global_position.z],
+		"completed": starts_complete,
+	})
 	return b
 
 
@@ -834,10 +857,18 @@ func spawn_unit(
 	if MultiplayerManager != null:
 		u.net_id = MultiplayerManager.allocate_net_id()
 	u.setup(pid, unit_kind, p_faction)
+	var unit_team: int = GameState.local_team_id if p_faction == "player" else 2
+	u.set_meta("team_id", unit_team)
 	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else BiomeMapGenerator.get_height(world_pos.x, world_pos.z)
 	u.position = Vector3(world_pos.x, spawn_y, world_pos.z)
 	u.projectile_requested.connect(_on_projectile_requested)
 	_entities_root.add_child(u)
+	GameState.record_game_event("unit_spawned", {
+		"kind": unit_kind,
+		"faction": p_faction,
+		"pantheon": pid,
+		"position": [u.global_position.x, u.global_position.y, u.global_position.z],
+	})
 	return u
 
 
@@ -1223,6 +1254,7 @@ func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
 	holder.name = "NeutralSettlement_%d" % idx
 	holder.position = spos
 	holder.add_to_group("neutral_settlements")
+	holder.add_to_group("victory_settlement_sites")
 	_entities_root.add_child(holder)
 
 	var inst: Node3D = ModelLibrary.create_neutral_settlement_visual()
@@ -1665,12 +1697,26 @@ func _send_mp_state_snapshot() -> void:
 			var b: BuildingActor = n as BuildingActor
 			if b.net_id > 0:
 				bld_snap.append([b.net_id, b.current_hp, int(b.build_progress * 100.0)])
-	MultiplayerManager.send_state_snapshot({"u": units_snap, "b": bld_snap})
+	MultiplayerManager.send_state_snapshot({"u": units_snap, "b": bld_snap, "shared": {
+		"enabled": GameState.shared_resources or GameState.shared_population,
+		"resources": GameState.resources.duplicate(true),
+		"population_used": GameState.population_used,
+		"population_cap": GameState.population_cap,
+	}})
 
 
 func _on_mp_state_snapshot_received(snapshot: Dictionary) -> void:
 	if MultiplayerManager != null and MultiplayerManager.is_host:
 		return
+	var shared_state: Dictionary = snapshot.get("shared", {})
+	if not shared_state.is_empty():
+		if GameState.shared_resources and shared_state.get("resources", {}) is Dictionary:
+			GameState.resources = shared_state["resources"].duplicate(true)
+			GameState.resources_changed.emit(GameState.resources.duplicate())
+		if GameState.shared_population:
+			GameState.population_used = int(shared_state.get("population_used", GameState.population_used))
+			GameState.population_cap = int(shared_state.get("population_cap", GameState.population_cap))
+			GameState.population_changed.emit(GameState.population_used, GameState.population_cap)
 	var units_snap: Array = snapshot.get("u", [])
 	for item in units_snap:
 		if item is Array and item.size() >= 4:

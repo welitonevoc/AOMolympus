@@ -28,6 +28,8 @@ var gpu_renderer: String = "Unknown"
 var gpu_api_version: String = "Unknown"
 var is_mobile_soc: bool = true
 var target_refresh_rate: int = 60
+var low_detail_units: bool = false
+var low_detail_textures: bool = false
 
 static var instance: OlympusGfxManager = null
 
@@ -150,6 +152,13 @@ func set_quality_preset(tier: QualityTier, save: bool = true) -> void:
 		save_settings()
 
 
+func set_detail_options(units_low: bool, textures_low: bool, save: bool = true) -> void:
+	low_detail_units = units_low
+	low_detail_textures = textures_low
+	if save:
+		save_settings()
+
+
 ## Retorna dados completos do perfil gráfico para exibição na UI
 func get_preset_info(tier: QualityTier) -> Dictionary:
 	match tier:
@@ -212,6 +221,8 @@ func get_system_gfx_report() -> Dictionary:
 func save_settings() -> void:
 	var data := {
 		"quality_tier": int(current_tier),
+		"low_detail_units": low_detail_units,
+		"low_detail_textures": low_detail_textures,
 		"saved_at": Time.get_datetime_string_from_system()
 	}
 	var f := FileAccess.open(SETTINGS_FILE_PATH, FileAccess.WRITE)
@@ -229,6 +240,8 @@ func load_saved_settings_or_autodetect() -> void:
 			f.close()
 			var parsed = JSON.parse_string(txt)
 			if parsed is Dictionary and parsed.has("quality_tier"):
+				low_detail_units = bool(parsed.get("low_detail_units", false))
+				low_detail_textures = bool(parsed.get("low_detail_textures", false))
 				var saved_tier: int = int(parsed["quality_tier"])
 				if saved_tier in [QualityTier.BATTERY_SAVER, QualityTier.BALANCED, QualityTier.OLYMPUS_HIGH, QualityTier.DIVINE_ULTRA]:
 					set_quality_preset(saved_tier as QualityTier, false)

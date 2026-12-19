@@ -865,7 +865,7 @@ func _build_original_submenus() -> void:
 	], "_open_original_main_menu")
 
 	_original_submenus["multiplayer"] = _make_original_submenu("MULTIJOGADOR", [
-		["ONLINE", Callable(self, "_show_original_notice").bind("Online", "O serviço ESO original não está disponível neste dispositivo." )],
+		["PVP / PARTIDAS RANQUEADAS", Callable(self, "_show_original_notice").bind("PVP online", "A página de login e as partidas ranqueadas serão implementadas depois." )],
 		["LAN / IP DIRETO", Callable(self, "_open_multiplayer_modal")],
 		["CONFIGURAÇÃO RÁPIDA", Callable(self, "_open_multiplayer_modal")],
 		["CONFIGURAÇÃO AVANÇADA", Callable(self, "_open_multiplayer_modal")]

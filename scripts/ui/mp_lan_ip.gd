@@ -6,18 +6,22 @@ extends Control
 signal host_solicitado()
 signal entrar_solicitado(ip: String)
 signal atualizar_solicitado()
+signal navegador_solicitado()
 signal cancelar_solicitado()
 
+var _room_name: LineEdit
+var _join_button: Button
+var _selected_ip: String = ""
 var _ip_input: LineEdit
 var _lista_salas: ItemList
+var _status_label: Label
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_montar_ui()
 
 func _montar_ui() -> void:
 	var bg := TextureRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_SCALE
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -25,58 +29,109 @@ func _montar_ui() -> void:
 	if bg_tex != null:
 		bg.texture = bg_tex
 	add_child(bg)
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 
+	var margin := MarginContainer.new()
+	add_child(margin)
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	for edge: String in ["left", "top", "right", "bottom"]:
+		margin.add_theme_constant_override("margin_" + edge, 24)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	margin.add_child(scroll)
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
 	var root := VBoxContainer.new()
-	root.set_anchors_preset(Control.PRESET_CENTER)
-	root.custom_minimum_size = Vector2(560.0, 380.0)
-	root.offset_left = -280.0
-	root.offset_top = -190.0
-	root.offset_right = 280.0
-	root.offset_bottom = 190.0
 	root.add_theme_constant_override("separation", 10)
-	add_child(root)
+	center.add_child(root)
 
 	var titulo := Label.new()
-	titulo.text = "LAN / IP DIRETO"
+	titulo.text = "LAN / DIRECT IP"
 	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	titulo.add_theme_font_size_override("font_size", 20)
 	titulo.add_theme_color_override("font_color", Color("#f3e5bd"))
 	root.add_child(titulo)
 
+	var host_row := HBoxContainer.new()
+	host_row.add_theme_constant_override("separation", 8)
+	root.add_child(host_row)
+	_room_name = LineEdit.new()
+	_room_name.placeholder_text = "Nome da sala LAN"
+	_room_name.max_length = 48
+	_room_name.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	host_row.add_child(_room_name)
+	_add_btn(host_row, "Hospedar", _request_host)
+	var games_label := Label.new()
+	games_label.text = "PARTIDAS NA REDE LOCAL"
+	root.add_child(games_label)
+	var games_row := HBoxContainer.new()
+	games_row.add_theme_constant_override("separation", 12)
+	root.add_child(games_row)
 	_lista_salas = ItemList.new()
-	_lista_salas.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_lista_salas.custom_minimum_size = Vector2(560.0, 180.0)
-	root.add_child(_lista_salas)
-
+	_lista_salas.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_lista_salas.custom_minimum_size = Vector2(280.0, 228.0)
+	_lista_salas.item_selected.connect(_on_room_selected)
+	_lista_salas.item_activated.connect(func(index: int) -> void:
+		_on_room_selected(index)
+		_request_selected_room()
+	)
+	games_row.add_child(_lista_salas)
+	var actions := VBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	games_row.add_child(actions)
+	_join_button = _add_btn(actions, "Entrar", _request_selected_room)
+	_join_button.disabled = true
+	_add_btn(actions, "Atualizar", func() -> void: atualizar_solicitado.emit())
+	var ip_label := Label.new()
+	ip_label.text = "CONECTAR POR IP DIRETO"
+	root.add_child(ip_label)
 	var ip_row := HBoxContainer.new()
 	ip_row.add_theme_constant_override("separation", 8)
 	root.add_child(ip_row)
-
-	var ip_lbl := Label.new()
-	ip_lbl.text = "IP:"
-	ip_lbl.add_theme_color_override("font_color", Color("#f3e5bd"))
-	ip_row.add_child(ip_lbl)
-
 	_ip_input = LineEdit.new()
-	_ip_input.placeholder_text = "127.0.0.1"
+	_ip_input.placeholder_text = "Endereço IP do anfitrião"
 	_ip_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_ip_input.text_submitted.connect(func(_text: String) -> void: _request_direct_ip())
 	ip_row.add_child(_ip_input)
+	_add_btn(ip_row, "Conectar", _request_direct_ip)
+	_status_label = Label.new()
+	_status_label.text = "Selecione uma sala ou informe um IP direto."
+	_status_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_status_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	root.add_child(_status_label)
+	var footer := HFlowContainer.new()
+	footer.alignment = FlowContainer.ALIGNMENT_CENTER
+	root.add_child(footer)
+	_add_btn(footer, "Navegador", func() -> void: navegador_solicitado.emit())
+	_add_btn(footer, "Voltar", func() -> void: cancelar_solicitado.emit())
 
-	var botoes := HBoxContainer.new()
-	botoes.alignment = BoxContainer.ALIGNMENT_CENTER
-	botoes.add_theme_constant_override("separation", 8)
-	root.add_child(botoes)
+func _request_host() -> void:
+	var room_name: String = _room_name.text.strip_edges()
+	if room_name.is_empty():
+		show_status("Informe um nome para hospedar a sala.")
+		_room_name.grab_focus()
+		return
+	MultiplayerManager.match_config["room_name"] = room_name
+	host_solicitado.emit()
 
-	_add_btn(botoes, "HOST", func() -> void: host_solicitado.emit())
-	_add_btn(botoes, "ENTRAR", func() -> void: entrar_solicitado.emit(_ip_input.text.strip_edges()))
-	_add_btn(botoes, "ATUALIZAR", func() -> void: atualizar_solicitado.emit())
-	_add_btn(botoes, "CONECTAR", func() -> void: entrar_solicitado.emit(_ip_input.text.strip_edges()))
-	_add_btn(botoes, "CANCELAR", func() -> void: cancelar_solicitado.emit())
+func _request_selected_room() -> void:
+	if not _selected_ip.is_empty():
+		entrar_solicitado.emit(_selected_ip)
 
-func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
+func _request_direct_ip() -> void:
+	var address: String = _ip_input.text.strip_edges()
+	if address.is_empty():
+		show_status("Informe o endereço IP do anfitrião.")
+		_ip_input.grab_focus()
+		return
+	entrar_solicitado.emit(address)
+
+func _add_btn(parent: Container, texto: String, acao: Callable) -> Button:
 	var btn := Button.new()
 	btn.text = texto
-	btn.custom_minimum_size = Vector2(102.0, 36.0)
+	btn.custom_minimum_size = Vector2(102.0, 48.0)
 	btn.add_theme_font_size_override("font_size", 11)
 	btn.add_theme_color_override("font_color", Color8(18, 44, 66))
 	btn.add_theme_color_override("font_hover_color", Color8(10, 28, 48))
@@ -94,6 +149,7 @@ func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
 		btn.add_theme_stylebox_override("pressed", p)
 	btn.pressed.connect(acao)
 	parent.add_child(btn)
+	return btn
 
 func _estilo_botao(arquivo: String) -> StyleBox:
 	var path := "res://assets/textures/ui/aom_original/" + arquivo
@@ -112,3 +168,48 @@ func _estilo_botao(arquivo: String) -> StyleBox:
 	style.texture_margin_top = 4.0
 	style.texture_margin_bottom = 4.0
 	return style
+
+
+func add_lan_room(server_info: Dictionary) -> void:
+	var ip: String = String(server_info.get("ip", ""))
+	if ip.is_empty():
+		return
+	for index in _lista_salas.item_count:
+		var room_metadata: Variant = _lista_salas.get_item_metadata(index)
+		if room_metadata is Dictionary and String(room_metadata.get("ip", "")) == ip:
+			return
+	var host_name: String = String(server_info.get("room_name", server_info.get("host_name", "Host")))
+	var room_code: String = String(server_info.get("room_code", "LAN"))
+	var map_name: String = String(server_info.get("map_preset", "Mapa desconhecido"))
+	var players: int = int(server_info.get("players", 1))
+	var max_players: int = int(server_info.get("max", 4))
+	var index: int = _lista_salas.add_item("%s · %s · %s · %d/%d" % [host_name, room_code, map_name, players, max_players])
+	_lista_salas.set_item_metadata(index, server_info.duplicate(true))
+
+
+func clear_lan_rooms() -> void:
+	_lista_salas.clear()
+	_selected_ip = ""
+	_join_button.disabled = true
+
+
+func show_status(message: String) -> void:
+	if _status_label != null:
+		_status_label.text = message
+
+
+func _on_room_selected(index: int) -> void:
+	if index >= 0 and index < _lista_salas.item_count:
+		var room_metadata: Variant = _lista_salas.get_item_metadata(index)
+		if room_metadata is Dictionary:
+			_selected_ip = String(room_metadata.get("ip", ""))
+			_join_button.disabled = _selected_ip.is_empty()
+			_status_label.text = "%s:%s · %s jogadores · mapa %s" % [
+				String(room_metadata.get("ip", "")),
+				String(room_metadata.get("port", MultiplayerManager.DEFAULT_PORT)),
+				String(room_metadata.get("players", 1)),
+				String(room_metadata.get("map_preset", "desconhecido")),
+			]
+		else:
+			_selected_ip = String(room_metadata)
+			_join_button.disabled = _selected_ip.is_empty()

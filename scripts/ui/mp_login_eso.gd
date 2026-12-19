@@ -1,99 +1,164 @@
 class_name MPLoginESOScreen
 extends Control
 
-## Tela original Login Online / ESO (baseada em extraido/data2/uimplogin.xmb).
-
+## Acesso de demonstração local; não autentica contas em servidor.
 signal login_solicitado(usuario: String)
 signal cancelar_solicitado()
 
 var _usuario_input: LineEdit
 var _senha_input: LineEdit
+var _status_label: Label
+var _form: VBoxContainer
+var _profile: VBoxContainer
+var _margin: MarginContainer
 
 func _ready() -> void:
-	set_anchors_preset(Control.PRESET_FULL_RECT)
-	_montar_ui()
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_ui()
+	get_viewport().size_changed.connect(_update_safe_area)
+	visibility_changed.connect(_on_visibility_changed)
+	_update_safe_area()
 
-func _montar_ui() -> void:
-	var bg := TextureRect.new()
-	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bg.stretch_mode = TextureRect.STRETCH_SCALE
-	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	var bg_tex := load("res://assets/textures/ui/aom_original/ui_pregame_transparency_background.png") as Texture2D
-	if bg_tex != null:
-		bg.texture = bg_tex
-	add_child(bg)
-
-	var root := VBoxContainer.new()
-	root.set_anchors_preset(Control.PRESET_CENTER)
-	root.custom_minimum_size = Vector2(360.0, 220.0)
-	root.offset_left = -180.0
-	root.offset_top = -110.0
-	root.offset_right = 180.0
-	root.offset_bottom = 110.0
-	root.add_theme_constant_override("separation", 10)
-	add_child(root)
-
-	var titulo := Label.new()
-	titulo.text = "ONLINE (ESO)"
-	titulo.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	titulo.add_theme_font_size_override("font_size", 20)
-	titulo.add_theme_color_override("font_color", Color("#f3e5bd"))
-	root.add_child(titulo)
-
-	_usuario_input = LineEdit.new()
-	_usuario_input.placeholder_text = "Usuário"
-	root.add_child(_usuario_input)
-
-	_senha_input = LineEdit.new()
-	_senha_input.placeholder_text = "Senha"
-	_senha_input.secret = true
-	root.add_child(_senha_input)
-
-	var botoes := HBoxContainer.new()
-	botoes.alignment = BoxContainer.ALIGNMENT_CENTER
-	botoes.add_theme_constant_override("separation", 12)
-	root.add_child(botoes)
-
-	_add_btn(botoes, "ENTRAR", func() -> void: login_solicitado.emit(_usuario_input.text.strip_edges()))
-	_add_btn(botoes, "CANCELAR", func() -> void: cancelar_solicitado.emit())
-
-func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
-	var btn := Button.new()
-	btn.text = texto
-	btn.custom_minimum_size = Vector2(140.0, 38.0)
-	btn.add_theme_font_size_override("font_size", 12)
-	btn.add_theme_color_override("font_color", Color8(18, 44, 66))
-	btn.add_theme_color_override("font_hover_color", Color8(10, 28, 48))
-	btn.add_theme_constant_override("outline_size", 0)
-	btn.focus_mode = Control.FOCUS_NONE
-	var n := _estilo_botao("ui_pregame_button.png")
-	var h := _estilo_botao("ui_pregame_button_rollover.png")
-	var p := _estilo_botao("ui_pregame_button_clicked.png")
-	if n != null:
-		btn.add_theme_stylebox_override("normal", n)
-		btn.add_theme_stylebox_override("focus", n)
-	if h != null:
-		btn.add_theme_stylebox_override("hover", h)
-	if p != null:
-		btn.add_theme_stylebox_override("pressed", p)
-	btn.pressed.connect(acao)
-	parent.add_child(btn)
-
-func _estilo_botao(arquivo: String) -> StyleBox:
-	var path := "res://assets/textures/ui/aom_original/" + arquivo
-	if not ResourceLoader.exists(path):
-		return null
-	var tex := load(path) as Texture2D
-	if tex == null:
-		return null
-	var atlas := AtlasTexture.new()
-	atlas.atlas = tex
-	atlas.region = Rect2(0.0, 0.0, tex.get_width() * 0.68, tex.get_height() * 0.5)
-	var style := StyleBoxTexture.new()
-	style.texture = atlas
-	style.texture_margin_left = 10.0
-	style.texture_margin_right = 10.0
-	style.texture_margin_top = 4.0
-	style.texture_margin_bottom = 4.0
+func _style(color: Color, border: Color) -> StyleBoxFlat:
+	var style := StyleBoxFlat.new()
+	style.bg_color = color
+	style.border_color = border
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(14)
+	style.content_margin_left = 20
+	style.content_margin_right = 20
+	style.content_margin_top = 14
+	style.content_margin_bottom = 14
 	return style
+
+func _build_ui() -> void:
+	var palette := Theme.new()
+	palette.default_font_size = 18
+	palette.set_color("font_color", "Label", Color("e6eaf2"))
+	palette.set_color("font_color", "Button", Color("f3d69b"))
+	palette.set_stylebox("normal", "Button", _style(Color("192d47"), Color("546582")))
+	palette.set_stylebox("hover", "Button", _style(Color("294462"), Color("dfbd79")))
+	palette.set_stylebox("pressed", "Button", _style(Color("354961"), Color("dfbd79")))
+	palette.set_stylebox("focus", "Button", _style(Color("294462"), Color("f9d18c")))
+	palette.set_stylebox("normal", "LineEdit", _style(Color("0b1424"), Color("354860")))
+	palette.set_stylebox("focus", "LineEdit", _style(Color("111e30"), Color("dfbd79")))
+	theme = palette
+	var background := ColorRect.new()
+	background.color = Color("080f1d")
+	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(background)
+	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_margin = MarginContainer.new()
+	add_child(_margin)
+	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var scroll := ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	_margin.add_child(scroll)
+	var center := CenterContainer.new()
+	center.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(center)
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _style(Color("101e32"), Color("44516b")))
+	center.add_child(panel)
+	var content := VBoxContainer.new()
+	content.add_theme_constant_override("separation", 16)
+	panel.add_child(content)
+	_label(content, "O L Y M P U S", 30)
+	_label(content, "PVP  /  ARENA DOS DEUSES", 16)
+	_form = VBoxContainer.new()
+	_form.add_theme_constant_override("separation", 12)
+	content.add_child(_form)
+	_label(_form, "Sua próxima conquista começa aqui.", 16)
+	_label(_form, "Usuário", 16)
+	_usuario_input = LineEdit.new()
+	_usuario_input.placeholder_text = "Nome de usuário"
+	_usuario_input.custom_minimum_size.y = 56
+	_form.add_child(_usuario_input)
+	_label(_form, "Senha", 16)
+	_senha_input = LineEdit.new()
+	_senha_input.placeholder_text = "Sua senha"
+	_senha_input.secret = true
+	_senha_input.custom_minimum_size.y = 56
+	_form.add_child(_senha_input)
+	_usuario_input.text_submitted.connect(func(_text: String) -> void: _senha_input.grab_focus())
+	_senha_input.text_submitted.connect(func(_text: String) -> void: _request_login())
+	var reveal := CheckButton.new()
+	reveal.text = "Mostrar senha"
+	reveal.custom_minimum_size.y = 48
+	reveal.toggled.connect(func(enabled: bool) -> void: _senha_input.secret = not enabled)
+	_form.add_child(reveal)
+	_button(_form, "ENTRAR NA ARENA", _request_login)
+	_label(_form, "Acesso local de teste: admin / admin", 14)
+	_profile = VBoxContainer.new()
+	_profile.add_theme_constant_override("separation", 16)
+	_profile.visible = false
+	content.add_child(_profile)
+	_label(_profile, "Bem-vindo, admin", 24)
+	_label(_profile, "PERFIL DE DEMONSTRAÇÃO", 14)
+	_label(_profile, "Partidas online e ranqueadas\nem desenvolvimento.", 16)
+	_button(_profile, "SAIR DA CONTA", _logout)
+	_status_label = _label(content, "", 16)
+	_button(content, "VOLTAR", _back)
+
+func _label(parent: Control, text: String, font_size: int) -> Label:
+	var label := Label.new()
+	label.text = text
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", font_size)
+	parent.add_child(label)
+	return label
+
+func _button(parent: Control, text: String, callback: Callable) -> void:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size.y = 56
+	button.pressed.connect(callback)
+	parent.add_child(button)
+
+func _request_login() -> void:
+	if _usuario_input.text.strip_edges() != "admin" or _senha_input.text != "admin":
+		_status_label.text = "Usuário ou senha incorretos."
+		_senha_input.clear()
+		_senha_input.grab_focus()
+		return
+	_senha_input.clear()
+	_form.hide()
+	_profile.show()
+	_status_label.text = "Sessão local iniciada."
+	login_solicitado.emit("admin")
+
+func _logout() -> void:
+	_profile.hide()
+	_form.show()
+	_senha_input.clear()
+	_status_label.text = ""
+	_usuario_input.grab_focus()
+
+func _back() -> void:
+	_logout()
+	cancelar_solicitado.emit()
+
+func _on_visibility_changed() -> void:
+	if is_visible_in_tree() and is_instance_valid(_usuario_input):
+		_usuario_input.grab_focus()
+
+func _update_safe_area() -> void:
+	var inset := Vector4(20, 20, 20, 20)
+	if OS.get_name() == "Android":
+		var safe: Rect2i = DisplayServer.get_display_safe_area()
+		var screen: Vector2i = DisplayServer.screen_get_size()
+		var viewport_size: Vector2 = get_viewport_rect().size
+		if screen.x > 0 and screen.y > 0 and safe.size.x > 0:
+			var ratio: Vector2 = viewport_size / Vector2(screen)
+			inset.x += safe.position.x * ratio.x
+			inset.y += safe.position.y * ratio.y
+			inset.z += maxf(0, screen.x - safe.end.x) * ratio.x
+			inset.w += maxf(0, screen.y - safe.end.y) * ratio.y
+	_margin.add_theme_constant_override("margin_left", int(inset.x))
+	_margin.add_theme_constant_override("margin_top", int(inset.y))
+	_margin.add_theme_constant_override("margin_right", int(inset.z))
+	_margin.add_theme_constant_override("margin_bottom", int(inset.w))
+
+func show_status(message: String) -> void:
+	_status_label.text = message

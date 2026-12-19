@@ -383,7 +383,7 @@ func _handle_single_tap(screen_pos: Vector2) -> void:
 				return
 		var selected_buildings: Array = []
 		for e in GameState.selected_entities:
-			if is_instance_valid(e) and e is BuildingActor and (e as BuildingActor).faction == "player":
+			if is_instance_valid(e) and e is BuildingActor and _is_selectable_ally(e):
 				selected_buildings.append(e)
 		if selected_buildings.size() > 0:
 			var ground_pos: Variant = _project_to_ground(screen_pos)
@@ -409,7 +409,7 @@ func _issue_context_order(screen_pos: Vector2) -> void:
 		if collider is BuildingActor and collider.faction == "enemy" and collider.visible:
 			_command_units_attack(selected_units, collider)
 			return
-		if collider is UnitActor and collider.faction == "player" and collider.unit_kind == "transport_ship" and not collider.is_dead():
+		if collider is UnitActor and _is_selectable_ally(collider) and collider.unit_kind == "transport_ship" and not collider.is_dead():
 			var boarded: int = 0
 			for u in selected_units:
 				if u != collider and not u.is_naval_unit():
@@ -438,7 +438,7 @@ func _issue_context_order(screen_pos: Vector2) -> void:
 				var c_type: int = _cursor_for_resource(r_node.resource_kind)
 				_spawn_ring_marker(collider.global_position, Color("#eab308"), Color("#fef08a"), c_type)
 				return
-		if collider is BuildingActor and collider.faction == "player":
+		if collider is BuildingActor and _is_selectable_ally(collider):
 			if not collider.is_constructed and villagers.size() > 0:
 				for v in villagers:
 					v.command_build(collider)
@@ -1057,9 +1057,17 @@ func _pick_nearest_entity_on_screen(screen_pos: Vector2) -> Object:
 func _get_selected_units() -> Array:
 	var out: Array = []
 	for e in GameState.selected_entities:
-		if is_instance_valid(e) and e is UnitActor and e.faction == "player" and not e.is_dead():
+		if is_instance_valid(e) and e is UnitActor and _is_selectable_ally(e) and not e.is_dead():
 			out.append(e)
 	return out
+
+
+func _is_selectable_ally(entity: Node) -> bool:
+	if entity == null:
+		return false
+	if entity.faction == "player":
+		return true
+	return GameState.can_control_ally(int(entity.get_meta("team_id", -1)))
 
 
 func _get_selected_villagers() -> Array:

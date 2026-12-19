@@ -141,6 +141,7 @@ func cast_power(power_id: String, world_pos: Vector3, caster_faction: String = "
 			return false
 		GameState.cancel_power_target_mode()
 		GameState.record_power_cast(power_id, world_pos)
+		GameState.record_game_event("divine_power_cast", {"power_id": power_id, "position": [world_pos.x, world_pos.y, world_pos.z]})
 		_cooldowns_player[power_id] = float(spec["cooldown"])
 		_cast_counts_player[power_id] = _cast_counts_player.get(power_id, 0) + 1
 	else:

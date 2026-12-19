@@ -14,6 +14,14 @@ var _last_idle_villager_idx: int = -1
 var _last_town_center_idx: int = -1
 var _last_hero_idx: int = -1
 
+const HOTKEYS_PATH: String = "user://aom_options.json"
+var hotkeys: Dictionary = {
+	"idle_villager": "TAB",
+	"town_center": "H",
+	"quick_save": "F8",
+	"quick_load": "F9",
+}
+
 var _world: Node = null
 var _camera: Node = null
 
@@ -21,6 +29,30 @@ var _camera: Node = null
 func _ready() -> void:
 	for i in range(1, 10):
 		_control_groups[i] = []
+	_load_hotkeys()
+
+
+func _load_hotkeys() -> void:
+	if not FileAccess.file_exists(HOTKEYS_PATH):
+		return
+	var file := FileAccess.open(HOTKEYS_PATH, FileAccess.READ)
+	if file == null:
+		return
+	var parsed: Variant = JSON.parse_string(file.get_as_text())
+	if parsed is Dictionary and parsed.get("hotkeys", {}) is Dictionary:
+		hotkeys.merge(parsed.get("hotkeys", {}), true)
+	elif parsed is Dictionary and parsed.get("profiles", {}) is Dictionary:
+		var active_name: String = String(parsed.get("active_profile", "Padrão"))
+		var profiles: Dictionary = parsed.get("profiles", {})
+		var profile_config: Dictionary = profiles.get(active_name, {})
+		hotkeys.merge(profile_config.get("hotkeys", {}), true)
+
+
+func _key_matches(key: Key, action_name: String, fallback: Key) -> bool:
+	var configured: String = String(hotkeys.get(action_name, ""))
+	if configured.is_empty():
+		return key == fallback
+	return OS.get_keycode_string(key) == configured.to_upper()
 
 
 func bind(world_node: Node, camera_node: Node) -> void:
@@ -179,19 +211,19 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Tecla . ou , ou Tab para Aldeao Ocioso
-	if key == KEY_PERIOD or key == KEY_COMMA or key == KEY_TAB:
+	if _key_matches(key, "idle_villager", KEY_TAB) or key == KEY_PERIOD or key == KEY_COMMA:
 		find_idle_villager()
 		get_viewport().set_input_as_handled()
 		return
 
 	# Tecla H ou Espaço para Centro Urbano
-	if key == KEY_H:
+	if _key_matches(key, "town_center", KEY_H):
 		find_town_center()
 		get_viewport().set_input_as_handled()
 		return
 
 	# Tecla F8: Salvamento rapido
-	if key == KEY_F8:
+	if _key_matches(key, "quick_save", KEY_F8):
 		if SaveLoadSystem != null:
 			SaveLoadSystem.save_game(_world as BattleWorld, _camera as TouchRTSCamera)
 			GameState.notify("💾 QuickSave realizado com sucesso!", false)
@@ -199,7 +231,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 
 	# Tecla F9: Carregamento rapido
-	if key == KEY_F9:
+	if _key_matches(key, "quick_load", KEY_F9):
 		if SaveLoadSystem != null:
 			SaveLoadSystem.load_game()
 			GameState.notify("📂 Carregando QuickSave...", false)

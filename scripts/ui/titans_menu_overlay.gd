@@ -1,6 +1,8 @@
 class_name TitansMenuOverlay
 extends Control
 
+const MPGameBrowserScript = preload("res://scripts/ui/mp_game_browser.gd")
+
 ## Overlay do menu original de Age of Mythology: The Titans.
 ##
 ## Componente de UI independente: canvas 1024x768 com escala uniforme,
@@ -30,7 +32,9 @@ var _painel_botoes: VBoxContainer
 var _submenus: Dictionary = {}
 var _visivel: bool = true
 var _lan_screen: MPLanIPScreen
+var _game_browser: Control
 var _login_screen: MPLoginESOScreen
+var _pvp_notice: AcceptDialog
 var _eso_screen: MPESOLobbyScreen
 var _campaign_screen: CampaignScreen
 var _campaign_setup_screen: CampaignSetupScreen
@@ -121,7 +125,7 @@ func _montar_botoes_principais() -> void:
 		{"rotulo": "APRENDER A JOGAR", "y": 325.0, "sinal": tutorial_solicitado, "submenu": "aprender"},
 		{"rotulo": "CAMPANHA", "y": 365.0, "sinal": campanha_solicitada, "submenu": "campanha"},
 		{"rotulo": "UM JOGADOR", "y": 405.0, "sinal": um_jogador_solicitado, "submenu": "um_jogador"},
-		{"rotulo": "MULTIJOGADOR", "y": 445.0, "sinal": multiplayer_solicitado, "submenu": "multiplayer"},
+		{"rotulo": "MULTIJOGADOR", "y": 445.0, "sinal": multiplayer_solicitado, "submenu": ""},
 		{"rotulo": "OPÇÕES", "y": 485.0, "sinal": opcoes_solicitada, "submenu": "options_screen"},
 		{"rotulo": "MAIS", "y": 525.0, "sinal": mais_solicitado, "submenu": "mais"},
 		{"rotulo": "SAIR", "y": 573.0, "sinal": sair_solicitado, "submenu": ""},
@@ -141,8 +145,10 @@ func _montar_botoes_principais() -> void:
 		var sub_key: String = String(b["submenu"])
 		var sinal: Signal = b["sinal"] as Signal
 		var rotulo: String = String(b["rotulo"])
-		if not sub_key.is_empty():
-			var cb_sub := func() -> void: mostrar_submenu(sub_key)
+		if rotulo == "MULTIJOGADOR":
+			btn.pressed.connect(_open_submenu_from_main.bind("multiplayer"))
+		elif not sub_key.is_empty():
+			var cb_sub := func() -> void: _open_submenu_from_main(sub_key)
 			btn.pressed.connect(cb_sub)
 		else:
 			var cb_sinal := func() -> void: sinal.emit()
@@ -199,25 +205,50 @@ func _montar_submenus() -> void:
 	_options_screen = options_script.new()
 	_options_screen.visible = false
 	_options_screen.z_index = 40
-	_options_screen.confirmado.connect(func(_c: Dictionary) -> void: _options_screen.visible = false; mostrar_menu_principal())
+	_options_screen.confirmado.connect(func(config: Dictionary) -> void:
+		_apply_options_config(config)
+		_options_screen.visible = false
+		mostrar_menu_principal()
+	)
 	_options_screen.cancelado.connect(func() -> void: _options_screen.visible = false; mostrar_menu_principal())
 	add_child(_options_screen)
+
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
-		{"rotulo": "ONLINE", "sinal": multiplayer_solicitado, "submenu": "online_login"},
-		{"rotulo": "LAN / IP DIRETO", "sinal": multiplayer_solicitado, "submenu": "lan_ip"},
+		{"rotulo": "PVP / PARTIDAS RANQUEADAS", "sinal": multiplayer_solicitado, "submenu": "online_login"},
+		{"rotulo": "LAN / DIRECT IP", "sinal": multiplayer_solicitado, "submenu": "lan_ip"},
 	])
+	_pvp_notice = AcceptDialog.new()
+	_pvp_notice.title = "PVP ONLINE"
+	_pvp_notice.dialog_text = "O PVP online terá uma página de login e partidas ranqueadas. Essa área será implementada depois."
+	_pvp_notice.confirmed.connect(_return_to_multiplayer_menu)
+	_pvp_notice.close_requested.connect(_return_to_multiplayer_menu)
+	add_child(_pvp_notice)
 	_lan_screen = MPLanIPScreen.new()
 	_lan_screen.visible = false
 	_lan_screen.z_index = 40
-	_lan_screen.host_solicitado.connect(func() -> void: multiplayer_solicitado.emit())
-	_lan_screen.entrar_solicitado.connect(func(_ip: String) -> void: multiplayer_solicitado.emit())
+	_lan_screen.host_solicitado.connect(_on_lan_host_requested)
+	_lan_screen.entrar_solicitado.connect(_on_lan_join_requested)
+	_lan_screen.atualizar_solicitado.connect(_on_lan_refresh_requested)
+	_lan_screen.navegador_solicitado.connect(_open_game_browser)
 	_lan_screen.cancelar_solicitado.connect(func() -> void: _lan_screen.visible = false; mostrar_submenu("multiplayer"))
 	add_child(_lan_screen)
+	MultiplayerManager.lan_server_found.connect(_lan_screen.add_lan_room)
+	MultiplayerManager.server_created.connect(func() -> void: _lan_screen.show_status("LAN host started. Waiting for players."))
+	MultiplayerManager.connection_succeeded.connect(func() -> void: _lan_screen.show_status("Connected to the LAN game."))
+	MultiplayerManager.connection_failed.connect(func() -> void: _lan_screen.show_status("Connection failed. Check the IP and try again."))
+
+	_game_browser = MPGameBrowserScript.new()
+	_game_browser.visible = false
+	_game_browser.z_index = 41
+	_game_browser.host_solicitado.connect(_on_game_browser_host_requested)
+	_game_browser.entrar_solicitado.connect(_on_game_browser_join_requested)
+	_game_browser.voltar_solicitado.connect(_on_game_browser_back_requested)
+	add_child(_game_browser)
 
 	_login_screen = MPLoginESOScreen.new()
 	_login_screen.visible = false
 	_login_screen.z_index = 40
-	_login_screen.login_solicitado.connect(func(_u: String) -> void: _login_screen.visible = false; _eso_screen.visible = true)
+	_login_screen.login_solicitado.connect(_on_eso_login_requested)
 	_login_screen.cancelar_solicitado.connect(func() -> void: _login_screen.visible = false; mostrar_submenu("multiplayer"))
 	add_child(_login_screen)
 
@@ -242,11 +273,132 @@ func _montar_submenus() -> void:
 		{"rotulo": "CRÉDITOS AoM", "sinal": tutorial_solicitado},
 		{"rotulo": "CRÉDITOS TITANS", "sinal": tutorial_solicitado},
 	])
-
 	for chave in _submenus:
 		var sub: Control = _submenus[chave] as Control
 		_canvas.add_child(sub)
 		sub.visible = false
+	MultiplayerManager.connection_succeeded.connect(func() -> void:
+		if _login_screen.visible:
+			_login_screen.show_status("Connected to multiplayer relay.")
+	)
+
+
+func _apply_options_config(config: Dictionary) -> void:
+	if OlympusGfxManager != null:
+		OlympusGfxManager.set_detail_options(bool(config.get("low_units", false)), bool(config.get("low_textures", false)))
+		var tier: OlympusGfxManager.QualityTier = OlympusGfxManager.QualityTier.OLYMPUS_HIGH if bool(config.get("detail_high", true)) else OlympusGfxManager.QualityTier.BATTERY_SAVER
+		OlympusGfxManager.set_preset(tier)
+	if AudioDirector != null and AudioDirector.has_method("set_sound_quality"):
+		AudioDirector.set_sound_quality(bool(config.get("sound_quality_high", true)))
+	if GameState != null:
+		GameState.camera_scroll_speed = lerpf(0.5, 1.5, clampf(float(config.get("scroll_speed", 50.0)) / 100.0, 0.0, 1.0))
+		var option_checks: Dictionary = config.get("checks", {})
+		GameState.default_record_game = bool(option_checks.get("Gravar Jogo", GameState.default_record_game))
+		GameState.default_common_language = bool(option_checks.get("Filtro de Idioma", GameState.default_common_language))
+	var screen_size: String = String(config.get("screen_size", ""))
+	var size_parts: PackedStringArray = screen_size.replace(" ", "").split("x")
+	if size_parts.size() == 2 and OS.get_name() != "Android":
+		var width: int = int(size_parts[0])
+		var height: int = int(size_parts[1])
+		if width > 0 and height > 0:
+			DisplayServer.window_set_size(Vector2i(width, height))
+	var brightness: float = clampf(float(config.get("brightness", 50.0)) / 100.0, 0.0, 1.0)
+	RenderingServer.global_shader_parameter_set("olympus_brightness", brightness)
+	var world_env: WorldEnvironment = get_tree().get_first_node_in_group("world_environment") as WorldEnvironment
+	if world_env == null:
+		world_env = get_tree().current_scene.get_node_or_null("WorldEnvironment") as WorldEnvironment
+	if world_env != null and world_env.environment != null:
+		world_env.environment.adjustment_enabled = true
+		world_env.environment.adjustment_brightness = lerpf(0.75, 1.25, brightness)
+	var master_db: float = linear_to_db(maxf(float(config.get("sound_volume", 85.0)) / 100.0, 0.001))
+	var music_db: float = linear_to_db(maxf(float(config.get("music_volume", 70.0)) / 100.0, 0.001))
+	var master_bus: int = AudioServer.get_bus_index("Master")
+	if master_bus >= 0:
+		AudioServer.set_bus_volume_db(master_bus, master_db)
+		AudioServer.set_bus_mute(master_bus, not bool(config.get("sound_on", true)))
+	var music_bus: int = AudioServer.get_bus_index("Music")
+	if music_bus >= 0:
+		AudioServer.set_bus_volume_db(music_bus, music_db)
+		AudioServer.set_bus_mute(music_bus, not bool(config.get("music_on", true)))
+
+
+func _on_lan_host_requested() -> void:
+	var player_name: String = "Host"
+	if OlympusProfileManager != null:
+		player_name = String(OlympusProfileManager.player_name)
+	var error_code: Error = MultiplayerManager.host_game(MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
+	if error_code != OK:
+		_lan_screen.show_status("Could not host LAN game (error %d)." % error_code)
+	else:
+		MultiplayerManager.local_player_info["ready"] = false
+		MultiplayerManager.connected_players[1] = MultiplayerManager.local_player_info.duplicate(true)
+		_open_multiplayer_lobby()
+
+
+func _on_lan_join_requested(ip: String) -> void:
+	if ip.is_empty():
+		_lan_screen.show_status("Select a LAN room or enter a Direct IP first.")
+		return
+	var player_name: String = "Player"
+	if OlympusProfileManager != null:
+		player_name = String(OlympusProfileManager.player_name)
+	var error_code: Error = MultiplayerManager.join_game(ip, MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
+	if error_code != OK:
+		_lan_screen.show_status("Could not connect (error %d)." % error_code)
+	else:
+		_open_multiplayer_lobby()
+
+
+func _open_multiplayer_lobby() -> void:
+	var error_code: Error = get_tree().change_scene_to_file("res://scenes/mp_lobby.tscn")
+	if error_code != OK:
+		_lan_screen.show_status("Could not open the room setup (error %d)." % error_code)
+
+
+func _on_lan_refresh_requested() -> void:
+	_lan_screen.clear_lan_rooms()
+	_lan_screen.show_status("Searching for LAN games…")
+	MultiplayerManager.start_lan_discovery()
+
+func _open_game_browser() -> void:
+	mostrar_submenu("game_browser")
+
+func _on_game_browser_back_requested() -> void:
+	mostrar_submenu("lan_ip")
+
+func _on_game_browser_host_requested() -> void:
+	var player_name: String = _get_multiplayer_player_name("Host")
+	var error_code: Error = MultiplayerManager.host_game(MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
+	if error_code != OK:
+		_game_browser.set_status("Não foi possível criar a sala (erro %d)." % error_code)
+		return
+	MultiplayerManager.local_player_info["ready"] = false
+	MultiplayerManager.connected_players[1] = MultiplayerManager.local_player_info.duplicate(true)
+	_open_multiplayer_lobby()
+
+func _on_game_browser_join_requested(room_info: Dictionary) -> void:
+	var ip: String = String(room_info.get("ip", ""))
+	var port: int = int(room_info.get("port", MultiplayerManager.DEFAULT_PORT))
+	if ip.is_empty():
+		_game_browser.set_status("A sala selecionada não tem um endereço IP válido.")
+		return
+	var player_name: String = _get_multiplayer_player_name("Jogador")
+	var error_code: Error = MultiplayerManager.join_game(ip, port, player_name, GameState.active_pantheon)
+	if error_code != OK:
+		_game_browser.set_status("Não foi possível entrar na sala (erro %d)." % error_code)
+		return
+	_open_multiplayer_lobby()
+
+func _get_multiplayer_player_name(fallback: String) -> String:
+	if OlympusProfileManager != null:
+		return String(OlympusProfileManager.player_name)
+	return fallback
+
+
+func _on_eso_login_requested(username: String) -> void:
+	if username == "admin":
+		_login_screen.show_status("Sessão local iniciada.")
+
 
 func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> Control:
 	var modal := _criar_modal_base(titulo_texto, 172.0, 290.0)
@@ -410,9 +562,13 @@ func esconder_submenus() -> void:
 		(_submenus[chave] as Control).visible = false
 
 func mostrar_submenu(chave: String) -> void:
+	visible = true
+	_canvas.visible = true
 	esconder_submenus()
 	if _lan_screen != null:
 		_lan_screen.visible = false
+	if _game_browser != null:
+		_game_browser.visible = false
 	if _login_screen != null:
 		_login_screen.visible = false
 	if _eso_screen != null:
@@ -435,16 +591,45 @@ func mostrar_submenu(chave: String) -> void:
 		return
 	if chave == "lan_ip" and _lan_screen != null:
 		_painel_botoes.visible = false
+		_canvas.visible = false
+		_lan_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_lan_screen.visible = true
+		_on_lan_refresh_requested()
+		return
+	if chave == "game_browser" and _game_browser != null:
+		_game_browser.visible = true
+		_game_browser.refresh_rooms()
+		return
+	if chave == "pvp_notice" and _pvp_notice != null:
+		_pvp_notice.popup_centered(Vector2i(480, 180))
 		return
 	if chave == "online_login" and _login_screen != null:
 		_painel_botoes.visible = false
+		_canvas.visible = false
+		_login_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_login_screen.visible = true
 		return
 	if _submenus.has(chave):
 		_painel_botoes.visible = false
 		var sub := _submenus[chave] as Control
+		_canvas.visible = true
+		visible = true
+		_visivel = true
+		sub.z_index = 40
 		sub.visible = true
+		print("[TitansMenuOverlay] Submenu aberto: ", chave)
+
+
+func _open_submenu_from_main(chave: String) -> void:
+	mostrar_submenu(chave)
+
+func _return_to_multiplayer_menu() -> void:
+	mostrar_submenu("multiplayer")
+
+func _abrir_lobby_multiplayer() -> void:
+	var erro: Error = get_tree().change_scene_to_file("res://scenes/mp_lobby.tscn")
+	if erro != OK:
+		push_error("Não foi possível abrir a sala multiplayer (erro %d)." % erro)
 
 func mostrar_menu_principal() -> void:
 	esconder_submenus()

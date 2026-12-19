@@ -49,6 +49,47 @@ var audio_muted: bool = false
 var match_started: bool = false
 var match_result: String = ""
 var is_night: bool = false
+var match_settings: Dictionary = {}
+var allow_cheats: bool = false
+var record_game: bool = false
+var coop_game: bool = false
+var shared_resources: bool = false
+var shared_population: bool = false
+var locked_teams: bool = false
+var restrict_pauses: bool = false
+var common_language_only: bool = false
+var local_team_id: int = 1
+var camera_scroll_speed: float = 1.0
+var default_record_game: bool = false
+var default_common_language: bool = false
+var _record_file: FileAccess
+var _record_start_msec: int = 0
+var pause_count: int = 0
+const MAX_RESTRICTED_PAUSES: int = 3
+
+
+func can_pause_match() -> bool:
+	return not restrict_pauses or pause_count < MAX_RESTRICTED_PAUSES
+
+
+func register_pause() -> bool:
+	if not can_pause_match():
+		notify("Limite de pausas atingido.", true)
+		return false
+	pause_count += 1
+	return true
+
+
+func is_coop_enabled() -> bool:
+	return coop_game
+
+
+func is_same_team(team_id: int) -> bool:
+	return coop_game and team_id == local_team_id
+
+
+func can_control_ally(team_id: int) -> bool:
+	return coop_game and is_same_team(team_id)
 
 var resources: Dictionary = {
 	"food": 350.0,
@@ -56,6 +97,9 @@ var resources: Dictionary = {
 	"gold": 250.0,
 	"favor": 20.0
 }
+var team_resources: Dictionary = {}
+var team_population_used: Dictionary = {}
+var team_population_cap: Dictionary = {}
 
 var population_used: int = 0
 var population_cap: int = 15
@@ -156,6 +200,14 @@ func start_new_match(
 	active_major_god = major_god_id if major_god_id != "" else "%s_major" % active_pantheon
 	victory_condition = victory_mode
 	starting_resources_mode = start_res_mode
+	allow_cheats = bool(match_settings.get("cheats", false))
+	record_game = bool(match_settings.get("record_game", false))
+	coop_game = bool(match_settings.get("coop_game", false))
+	shared_resources = bool(match_settings.get("shared_resources", false))
+	shared_population = bool(match_settings.get("shared_population", false))
+	locked_teams = bool(match_settings.get("locked_teams", false))
+	restrict_pauses = bool(match_settings.get("restrict_pauses", false))
+	common_language_only = bool(match_settings.get("common_language", false))
 	map_seed = int(Time.get_ticks_msec() % 999983) + 17 if p_seed < 0 else p_seed
 
 	var p: Dictionary = PantheonCatalog.get_pantheon(active_pantheon)
@@ -183,6 +235,9 @@ func start_new_match(
 		"gold": base_gold + float(bonus.get("gold", 0)),
 		"favor": base_favor + float(bonus.get("favor", 0)),
 	}
+	team_resources[local_team_id] = resources.duplicate(true)
+	team_population_used[local_team_id] = 0
+	team_population_cap[local_team_id] = 0
 	current_age = clampi(start_age, 1, 5)
 	enemy_age = clampi(start_age, 1, 5)
 	if current_age >= 5:
@@ -213,6 +268,7 @@ func start_new_match(
 	titan_active = false
 	match_result = ""
 	match_started = true
+	_start_match_recording()
 
 	match_started_signal.emit(active_pantheon, enemy_pantheon)
 	resources_changed.emit(resources.duplicate())
@@ -309,6 +365,8 @@ func finish_match(result: String) -> void:
 	if not match_result.is_empty():
 		return
 	match_result = result
+	_record_event("match_finished", {"result": result})
+	_stop_match_recording()
 	cancel_build_mode()
 	cancel_power_target_mode()
 
@@ -319,6 +377,43 @@ func finish_match(result: String) -> void:
 	match_ended.emit(result)
 
 
+func _start_match_recording() -> void:
+	_stop_match_recording()
+	if not record_game:
+		return
+	var stamp: String = Time.get_datetime_string_from_system().replace(":", "-")
+	_record_file = FileAccess.open("user://recording_%s.jsonl" % stamp, FileAccess.WRITE)
+	_record_start_msec = Time.get_ticks_msec()
+	_record_event("match_started", {
+		"pantheon": active_pantheon,
+		"enemy_pantheon": enemy_pantheon,
+		"biome": active_biome,
+		"map_size": active_map_size,
+		"seed": map_seed,
+	})
+
+
+func _record_event(event_name: String, data: Dictionary) -> void:
+	if _record_file == null:
+		return
+	_record_file.store_line(JSON.stringify({
+		"time_ms": Time.get_ticks_msec() - _record_start_msec,
+		"event": event_name,
+		"data": data,
+	}))
+	_record_file.flush()
+
+
+func record_game_event(event_name: String, data: Dictionary = {}) -> void:
+	_record_event(event_name, data)
+
+
+func _stop_match_recording() -> void:
+	if _record_file != null:
+		_record_file.close()
+		_record_file = null
+
+
 func can_afford(cost: Dictionary) -> bool:
 	for key in cost.keys():
 		if float(resources.get(key, 0.0)) < float(cost[key]):
@@ -327,11 +422,20 @@ func can_afford(cost: Dictionary) -> bool:
 
 
 func spend_resources(cost: Dictionary) -> bool:
-	if not can_afford(cost):
+	var pool: Dictionary = team_resources.get(local_team_id, resources) if shared_resources else resources
+	for key in cost.keys():
+		if float(pool.get(key, 0.0)) < float(cost[key]):
+			notify("Recursos insuficientes (%s)." % PantheonCatalog.format_cost(cost), true)
+			return false
+	if not can_afford(cost) and not shared_resources:
 		notify("Recursos insuficientes (%s)." % PantheonCatalog.format_cost(cost), true)
 		return false
 	for key in cost.keys():
-		resources[key] = maxf(0.0, float(resources.get(key, 0.0)) - float(cost[key]))
+		pool[key] = maxf(0.0, float(pool.get(key, 0.0)) - float(cost[key]))
+	if shared_resources:
+		team_resources[local_team_id] = pool
+		resources = pool.duplicate(true)
+	_record_event("resources_spent", {"cost": cost})
 	resources_changed.emit(resources.duplicate())
 	return true
 
@@ -339,21 +443,34 @@ func spend_resources(cost: Dictionary) -> bool:
 func add_resource(kind: String, amount: float) -> void:
 	if amount <= 0.0 or not resources.has(kind):
 		return
-	resources[kind] = float(resources[kind]) + amount
+	if shared_resources:
+		var pool: Dictionary = team_resources.get(local_team_id, resources)
+		pool[kind] = float(pool.get(kind, 0.0)) + amount
+		team_resources[local_team_id] = pool
+		resources = pool.duplicate(true)
+	else:
+		resources[kind] = float(resources[kind]) + amount
+	_record_event("resource_gained", {"kind": kind, "amount": amount})
 	resources_changed.emit(resources.duplicate())
 
 
 func add_population_cap(delta_cap: int) -> void:
 	population_cap = maxi(0, population_cap + delta_cap)
+	if shared_population:
+		team_population_cap[local_team_id] = population_cap
 	population_changed.emit(population_used, population_cap)
 
 
 func add_population_used(delta_used: int) -> void:
 	population_used = maxi(0, population_used + delta_used)
+	if shared_population:
+		team_population_used[local_team_id] = population_used
 	population_changed.emit(population_used, population_cap)
 
 
 func has_population_room(needed: int = 1) -> bool:
+	if shared_population:
+		return int(team_population_used.get(local_team_id, population_used)) + needed <= int(team_population_cap.get(local_team_id, population_cap))
 	return population_used + needed <= population_cap
 
 
@@ -384,6 +501,7 @@ func begin_age_advance(minor_god_spec: Dictionary = {}) -> bool:
 func _complete_age_advance() -> void:
 	is_advancing_age = false
 	current_age = mini(5, current_age + 1)
+	_record_event("age_advanced", {"age": current_age})
 	_age_elapsed = 0.0
 	if not advancing_minor_god.is_empty():
 		chosen_minor_gods[current_age] = advancing_minor_god

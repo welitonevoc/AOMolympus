@@ -41,6 +41,16 @@ var biome_opt: OptionButton
 var size_opt: OptionButton
 var mode_opt: OptionButton
 var fog_chk: CheckButton
+var revealed_map_chk: CheckButton
+var shared_resources_chk: CheckButton
+var shared_population_chk: CheckButton
+var locked_teams_chk: CheckButton
+var cheats_chk: CheckButton
+var record_game_chk: CheckButton
+var coop_game_chk: CheckButton
+var restrict_pauses_chk: CheckButton
+var common_language_chk: CheckButton
+var resources_opt: OptionButton
 
 func _ready() -> void:
 	_build_ui()
@@ -164,6 +174,31 @@ func _build_ui() -> void:
 	fog_chk.button_pressed = true
 	s_vbox.add_child(fog_chk)
 
+	resources_opt = OptionButton.new()
+	resources_opt.add_item("Recursos escassos")
+	resources_opt.add_item("Recursos normais")
+	resources_opt.add_item("Recursos abundantes")
+	resources_opt.select(1)
+	s_vbox.add_child(resources_opt)
+	for item in [["Mapa revelado", "revealed_map"], ["Recursos compartilhados", "shared_resources"], ["População compartilhada", "shared_population"], ["Equipes bloqueadas", "locked_teams"], ["Permitir cheats", "cheats"], ["Gravar partida", "record_game"], ["Partida cooperativa", "coop_game"], ["Limitar pausas", "restrict_pauses"], ["Restringir ao idioma comum", "common_language"]]:
+		var check := CheckButton.new()
+		check.text = String(item[0])
+		s_vbox.add_child(check)
+		match String(item[1]):
+			"revealed_map": revealed_map_chk = check
+			"shared_resources": shared_resources_chk = check
+			"shared_population": shared_population_chk = check
+			"locked_teams": locked_teams_chk = check
+			"cheats": cheats_chk = check
+			"record_game":
+				record_game_chk = check
+				check.button_pressed = GameState.default_record_game
+			"coop_game": coop_game_chk = check
+			"restrict_pauses": restrict_pauses_chk = check
+			"common_language":
+				common_language_chk = check
+				check.button_pressed = GameState.default_common_language
+
 	var res_lbl := Label.new()
 	res_lbl.text = "Recursos Iniciais (AoM Padrão):\nMadeira: 300 | Comida: 250 | Ouro: 100"
 	res_lbl.add_theme_color_override("font_color", Color(0.75, 0.75, 0.7))
@@ -201,15 +236,29 @@ func _make_panel(heading: String) -> PanelContainer:
 func _on_start_game() -> void:
 	var p1: Dictionary = MAJOR_GODS[player_god_idx]
 	var ai: Dictionary = MAJOR_GODS[enemy_god_idx]
-	game_starting.emit(MAP_SIZES[selected_size], p1["pantheon"], ai["pantheon"], {
+	var match_settings: Dictionary = {
 		"difficulty": DIFFICULTIES[selected_difficulty],
 		"mode": GAME_MODES[selected_mode],
 		"fog_of_war": fog_chk.button_pressed,
-	})
+		"visibility": "revealed" if revealed_map_chk.button_pressed else "normal",
+		"world_resources": resources_opt.get_item_text(resources_opt.selected),
+		"shared_resources": shared_resources_chk.button_pressed,
+		"shared_population": shared_population_chk.button_pressed,
+		"locked_teams": locked_teams_chk.button_pressed,
+		"cheats": cheats_chk.button_pressed,
+		"record_game": record_game_chk.button_pressed,
+		"coop_game": coop_game_chk.button_pressed,
+		"restrict_pauses": restrict_pauses_chk.button_pressed,
+		"common_language": common_language_chk.button_pressed,
+	}
+	GameState.match_settings = match_settings.duplicate(true)
+	game_starting.emit(MAP_SIZES[selected_size], p1["pantheon"], ai["pantheon"], match_settings)
 	GameState.active_campaign_id = ""
 	GameState.active_pantheon = p1["pantheon"]
 	GameState.active_major_god = p1["id"]
 	GameState.active_biome = selected_biome
+	var resource_label: String = resources_opt.get_item_text(resources_opt.selected)
+	GameState.starting_resources_mode = "abundant" if resource_label == "Recursos abundantes" else ("scarce" if resource_label == "Recursos escassos" else "standard")
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 func _on_back_pressed() -> void:

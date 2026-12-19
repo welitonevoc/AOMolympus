@@ -14,6 +14,7 @@ var _music_phase: float = 0.0
 var _music_state: String = "peace"
 var _combat_scan_accum: float = 0.0
 var _active_3d_voices: int = 0
+var max_3d_voices: int = 6
 var _last_voice_tick_ms: int = 0
 var _aom_catalog: Dictionary = {}
 var _stream_cache: Dictionary = {}
@@ -35,6 +36,10 @@ func _ready() -> void:
 	GameState.match_ended.connect(_on_match_ended)
 	GameState.age_changed.connect(func(_age: int) -> void: play_ui_sfx("age_up"))
 	GameState.audio_muted_changed.connect(_on_muted_changed)
+
+
+func set_sound_quality(high_quality: bool) -> void:
+	max_3d_voices = 12 if high_quality else 4
 
 
 func _load_aom_catalog() -> void:
@@ -170,7 +175,7 @@ func play_ui_sfx(kind: String) -> void:
 
 
 func play_sfx_3d(kind: String, world_pos: Vector3, pantheon_id: String = "greek") -> void:
-	if GameState.audio_muted or _active_3d_voices >= 6:
+	if GameState.audio_muted or _active_3d_voices >= max_3d_voices:
 		return
 	var player := AudioStreamPlayer3D.new()
 	player.position = world_pos
@@ -304,7 +309,7 @@ func play_sfx_3d(kind: String, world_pos: Vector3, pantheon_id: String = "greek"
 
 
 func play_voice(pantheon: String, unit_role: String, action_type: String, world_pos: Vector3) -> void:
-	if GameState.audio_muted or _active_3d_voices >= 6:
+	if GameState.audio_muted or _active_3d_voices >= max_3d_voices:
 		return
 	var now: int = Time.get_ticks_msec()
 	if now - _last_voice_tick_ms < 280:
