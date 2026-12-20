@@ -786,6 +786,7 @@ func _on_manager_room_settings_changed(config: Dictionary) -> void:
 	var synced_size: String = String(config.get("map_size", "standard"))
 	selected_size_idx = maxi(MAP_SIZE_IDS.find(synced_size), 0)
 	size_opt.select(clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1))
+	_refresh_players_ui()
 	if not is_host:
 		var map_name: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("name", _selected_map_id))
 		status_label.text = "Configuração da sala: %s · %s · %s" % [map_name, MODE_LABELS[selected_mode_idx], MAP_SIZE_LABELS[selected_size_idx]]
