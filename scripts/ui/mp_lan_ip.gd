@@ -83,7 +83,11 @@ func _montar_ui() -> void:
 	games_row.add_child(actions)
 	_join_button = _add_btn(actions, "Entrar", _request_selected_room)
 	_join_button.disabled = true
-	_add_btn(actions, "Atualizar", func() -> void: atualizar_solicitado.emit())
+	_add_btn(actions, "Atualizar", func() -> void:
+		clear_lan_rooms()
+		show_status("Procurando salas na rede local...")
+		atualizar_solicitado.emit()
+	)
 	var ip_label := Label.new()
 	ip_label.text = "CONECTAR POR IP DIRETO"
 	root.add_child(ip_label)
