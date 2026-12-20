@@ -97,6 +97,7 @@ func _build_ui() -> void:
 	content.add_child(_profile)
 	_label(_profile, "Bem-vindo, admin", 24)
 	_label(_profile, "PERFIL DE DEMONSTRAÇÃO", 14)
+	_label(_profile, "Rating: —    Vitórias: —    Partidas: —", 15)
 	_label(_profile, "Partidas online e ranqueadas\nem desenvolvimento.", 16)
 	var pvp_actions := HBoxContainer.new()
 	pvp_actions.alignment = BoxContainer.ALIGNMENT_CENTER
