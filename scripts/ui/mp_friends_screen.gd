@@ -5,10 +5,14 @@ extends Control
 
 signal adicionar_amigo_solicitado(nome: String)
 signal remover_amigo_solicitado(nome: String)
+signal convidar_amigo_solicitado(nome: String)
+signal mensagem_amigo_solicitada(nome: String)
 signal fechar_solicitado()
 
 var _lista: ItemList
 var _nome_input: LineEdit
+var _convidar_btn: Button
+var _mensagem_btn: Button
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -47,6 +51,8 @@ func _montar_ui() -> void:
 
 	_lista = ItemList.new()
 	_lista.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_lista.select_mode = ItemList.SELECT_SINGLE
+	_lista.item_selected.connect(_on_friend_selected)
 	root.add_child(_lista)
 
 	_nome_input = LineEdit.new()
@@ -60,7 +66,15 @@ func _montar_ui() -> void:
 
 	_add_btn(botoes, "ADICIONAR", _on_adicionar)
 	_add_btn(botoes, "REMOVER", _on_remover)
+	_convidar_btn = _add_btn(botoes, "CONVIDAR", _on_convidar)
+	_mensagem_btn = _add_btn(botoes, "MENSAGEM", _on_mensagem)
 	_add_btn(botoes, "FECHAR", func() -> void: fechar_solicitado.emit())
+	_convidar_btn.disabled = true
+	_mensagem_btn.disabled = true
+
+func _on_friend_selected(_index: int) -> void:
+	_convidar_btn.disabled = false
+	_mensagem_btn.disabled = false
 
 func _on_adicionar() -> void:
 	var nome := _nome_input.text.strip_edges()
@@ -82,8 +96,24 @@ func _on_remover() -> void:
 	if OlympusProfileManager != null:
 		OlympusProfileManager.remove_multiplayer_friend(nome)
 	remover_amigo_solicitado.emit(nome)
+	_convidar_btn.disabled = true
+	_mensagem_btn.disabled = true
 
-func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
+func _selected_friend_name() -> String:
+	var sel := _lista.get_selected_items()
+	return _lista.get_item_text(int(sel[0])) if sel.size() > 0 else ""
+
+func _on_convidar() -> void:
+	var nome: String = _selected_friend_name()
+	if not nome.is_empty():
+		convidar_amigo_solicitado.emit(nome)
+
+func _on_mensagem() -> void:
+	var nome: String = _selected_friend_name()
+	if not nome.is_empty():
+		mensagem_amigo_solicitada.emit(nome)
+
+func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> Button:
 	var btn := Button.new()
 	btn.text = texto
 	btn.custom_minimum_size = Vector2(116.0, 36.0)
@@ -106,3 +136,4 @@ func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
 		btn.add_theme_stylebox_override("focus", style)
 	btn.pressed.connect(acao)
 	parent.add_child(btn)
+	return btn
