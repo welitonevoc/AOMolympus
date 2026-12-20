@@ -1199,7 +1199,7 @@ func _on_start_pressed() -> void:
 			_show_room_error("Escolha uma cor diferente para cada jogador.")
 			return
 		occupied_colors[human_color] = true
-		if int(human_info.get("team_id", 1)) < 1:
+		if int(human_info.get("team_id", 1)) < 1 or int(human_info.get("team_id", 1)) > MAX_PLAYERS:
 			_show_room_error("Escolha uma equipe válida para todos os jogadores.")
 			return
 		if int(pid) != 1 and not bool(human_info.get("ready", false)):
@@ -1212,7 +1212,7 @@ func _on_start_pressed() -> void:
 		if ai_slot_id < 1 or ai_slot_id > 12 or occupied_slots.has(ai_slot_id):
 			_show_room_error("Há um slot de IA inválido ou ocupado.")
 			return
-		if int(ai_info.get("team_id", ai_slot_id)) < 1:
+		if int(ai_info.get("team_id", ai_slot_id)) < 1 or int(ai_info.get("team_id", ai_slot_id)) > MAX_PLAYERS:
 			_show_room_error("Escolha uma equipe válida para todas as IAs.")
 			return
 		occupied_slots[ai_slot_id] = true
