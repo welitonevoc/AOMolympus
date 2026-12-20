@@ -105,6 +105,8 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 func _process(delta: float) -> void:
 	if not GameState.match_started or not GameState.match_result.is_empty() or world == null:
 		return
+	if _scenario_adapter.is_trigger_controlled():
+		return
 
 	var diff: Dictionary = PantheonCatalog.get_ai_difficulty(GameState.ai_difficulty)
 
