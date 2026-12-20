@@ -170,6 +170,8 @@ func _on_match_ended(result: String) -> void:
 	}
 	if not _match_end_reason.is_empty():
 		stats["Motivo"] = _match_end_reason
+	if result == "victory" and not GameState.active_campaign_id.is_empty() and OlympusCampaignSystem.instance != null:
+		stats["Estrelas"] = OlympusCampaignSystem.instance.get_mission_stars(GameState.active_campaign_id)
 	_post_game_menu.set_match_summary(result, stats)
 	var campaign_index: int = CampaignManager.CHAPTER_ORDER.find(GameState.active_campaign_id)
 	var has_next_chapter: bool = result == "victory" and campaign_index >= 0 and campaign_index + 1 < CampaignManager.CHAPTER_ORDER.size()
