@@ -46,6 +46,8 @@ func _build_ui() -> void:
 	_add_button(buttons, "Menu principal", func() -> void: _emit_action(main_menu))
 	_add_button(buttons, "Repetir", func() -> void: _emit_action(replay_requested))
 	_next_button = _add_button(buttons, "Menu principal", func() -> void: _emit_action(campaign_next))
+	if not _action_buttons.is_empty():
+		_action_buttons[0].call_deferred("grab_focus")
 
 func set_match_summary(result: String, stats: Dictionary = {}) -> void:
 	if _result_label == null:
