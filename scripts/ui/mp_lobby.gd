@@ -1199,6 +1199,10 @@ func _on_start_pressed() -> void:
 			_show_room_error("Escolha uma cor diferente para cada jogador.")
 			return
 		occupied_colors[human_color] = true
+		var human_handicap: int = int(human_info.get("handicap_percent", 100))
+		if human_handicap < 0 or human_handicap > 500:
+			_show_room_error("O handicap de um jogador é inválido.")
+			return
 		if int(human_info.get("team_id", 1)) < 1 or int(human_info.get("team_id", 1)) > MAX_PLAYERS:
 			_show_room_error("Escolha uma equipe válida para todos os jogadores.")
 			return
