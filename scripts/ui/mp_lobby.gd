@@ -58,6 +58,7 @@ var selected_size_idx: int = 0
 var ip_input: LineEdit
 var port_input: LineEdit
 var status_label: Label
+var _ping_label: Label
 var players_vbox: VBoxContainer
 var chat_log: RichTextLabel
 var chat_input: LineEdit
@@ -108,6 +109,8 @@ func _ready() -> void:
 			MultiplayerManager.connection_succeeded.connect(_on_manager_connection_succeeded)
 		if not MultiplayerManager.connection_failed.is_connected(_on_manager_connection_failed):
 			MultiplayerManager.connection_failed.connect(_on_manager_connection_failed)
+		if not MultiplayerManager.ping_updated.is_connected(_on_manager_ping_updated):
+			MultiplayerManager.ping_updated.connect(_on_manager_ping_updated)
 		if not MultiplayerManager.server_disconnected.is_connected(_on_manager_server_disconnected):
 			MultiplayerManager.server_disconnected.connect(_on_manager_server_disconnected)
 		if not MultiplayerManager.player_connected.is_connected(_on_manager_player_connected):
@@ -253,6 +256,11 @@ func _build_ui() -> void:
 	status_label.text = "Escolha Criar Sala ou Entrar para conectar."
 	status_label.add_theme_color_override("font_color", Color(0.85, 0.82, 0.72))
 	root.add_child(status_label)
+	_ping_label = Label.new()
+	_ping_label.text = "Ping: --"
+	_ping_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	_ping_label.add_theme_color_override("font_color", Color("#94a3b8"))
+	root.add_child(_ping_label)
 
 	# Body (Left: Players + Chat | Right: My Setup + Game Settings)
 	var body := HBoxContainer.new()
@@ -611,6 +619,13 @@ func _on_manager_connection_failed() -> void:
 	join_btn.disabled = false
 	ready_btn.disabled = true
 	start_btn.disabled = true
+
+
+func _on_manager_ping_updated(ms: int) -> void:
+	if _ping_label == null:
+		return
+	_ping_label.text = "Ping: %d ms" % ms
+	_ping_label.add_theme_color_override("font_color", Color("#4ade80") if ms < 100 else (Color("#facc15") if ms < 200 else Color("#f87171")))
 
 
 func _on_manager_server_disconnected() -> void:
@@ -1131,6 +1146,7 @@ func _exit_tree() -> void:
 		_on_manager_chat_message,
 		_on_manager_match_starting,
 		_on_manager_room_settings_changed,
+		_on_manager_ping_updated,
 	]
 	var signals: Array[Signal] = [
 		MultiplayerManager.server_created,
@@ -1143,6 +1159,7 @@ func _exit_tree() -> void:
 		MultiplayerManager.chat_message_received,
 		MultiplayerManager.match_starting,
 		MultiplayerManager.match_config_updated,
+		MultiplayerManager.ping_updated,
 	]
 	for index: int in signals.size():
 		if signals[index].is_connected(callbacks[index]):
