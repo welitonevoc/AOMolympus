@@ -98,6 +98,12 @@ func _build_ui() -> void:
 	_label(_profile, "Bem-vindo, admin", 24)
 	_label(_profile, "PERFIL DE DEMONSTRAÇÃO", 14)
 	_label(_profile, "Rating: —    Vitórias: —    Partidas: —", 15)
+	var service_status := Label.new()
+	service_status.text = "● MODO LOCAL  ·  SERVIÇO PVP OFFLINE"
+	service_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	service_status.add_theme_color_override("font_color", Color("#e9a45b"))
+	service_status.add_theme_font_size_override("font_size", 14)
+	_profile.add_child(service_status)
 	_label(_profile, "Partidas online e ranqueadas\nem desenvolvimento.", 16)
 	var pvp_actions := HBoxContainer.new()
 	pvp_actions.alignment = BoxContainer.ALIGNMENT_CENTER
