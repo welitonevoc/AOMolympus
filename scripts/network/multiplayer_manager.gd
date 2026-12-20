@@ -524,6 +524,8 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 			break
 
 	GameState.match_settings = config.duplicate(true)
+	if String(GameState.match_settings.get("handicap_mode", "normal")) == "free":
+		GameState.match_settings["handicap_percent"] = clampi(int(player_info.get("handicap_percent", 100)), 0, 500)
 	GameState.start_new_match(pantheon, biome_id, "normal", map_seed, "", opponent_pantheon, major_god, victory_mode, starting_resources, 1, map_size, map_preset)
 	print_rich("[color=yellow]⚔️ MultiplayerManager: Partida iniciada (%s / %s / seed %d) contra %s![/color]" % [map_preset, biome_id, map_seed, opponent_pantheon])
 
