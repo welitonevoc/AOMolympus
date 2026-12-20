@@ -596,6 +596,7 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 			break
 
 	GameState.match_settings = config.duplicate(true)
+	GameState.match_settings["revealed_map"] = String(config.get("visibility", "normal")) == "revealed" or bool(config.get("revealed_map", false))
 	if String(GameState.match_settings.get("handicap_mode", "normal")) == "free":
 		GameState.match_settings["handicap_percent"] = clampi(int(player_info.get("handicap_percent", 100)), 0, 500)
 	GameState.start_new_match(pantheon, biome_id, "normal", map_seed, "", opponent_pantheon, major_god, victory_mode, starting_resources, 1, map_size, map_preset)
