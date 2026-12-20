@@ -127,6 +127,9 @@ func _apply_code() -> void:
 	if _connection == null:
 		_status.text = "Escolha criar ou receber uma oferta primeiro."
 		return
+	if _input.text.length() > 262144:
+		_status.text = "Código muito grande. Confira o conteúdo copiado."
+		return
 	var parsed: Variant = JSON.parse_string(_input.text)
 	if not parsed is Dictionary or parsed.get("version") != 1:
 		_status.text = "Código inválido."
@@ -136,6 +139,13 @@ func _apply_code() -> void:
 	if not description is Dictionary or not candidates is Array or description.get("type") != ("answer" if _host else "offer") or not description.get("sdp") is String:
 		_status.text = "O código recebido não corresponde a esta etapa."
 		return
+	if description.sdp.is_empty() or candidates.is_empty() or candidates.size() > 256:
+		_status.text = "Código incompleto. Peça ao jogador para copiar novamente."
+		return
+	for entry: Variant in candidates:
+		if not entry is Dictionary or not entry.get("media") is String or not (entry.get("index") is int or entry.get("index") is float) or not entry.get("candidate") is String or entry.candidate.is_empty() or float(entry.index) < 0 or float(entry.index) != float(int(entry.index)):
+			_status.text = "Candidato de conexão inválido. Peça um novo código."
+			return
 	if _received.is_empty():
 		var error: Error = _connection.set_remote_description(description.type, description.sdp)
 		if error != OK:
@@ -146,11 +156,12 @@ func _apply_code() -> void:
 		_status.text = "O código pertence a outra conexão."
 		return
 	for entry: Variant in candidates:
-		if entry is Dictionary and entry.get("media") is String and (entry.get("index") is int or entry.get("index") is float) and entry.get("candidate") is String:
-			var key: String = JSON.stringify(entry)
-			if not _seen_candidates.has(key):
-				if _connection.add_ice_candidate(entry.media, int(entry.index), entry.candidate) == OK:
-					_seen_candidates[key] = true
+		var key: String = JSON.stringify(entry)
+		if not _seen_candidates.has(key):
+			if _connection.add_ice_candidate(entry.media, int(entry.index), entry.candidate) != OK:
+				_status.text = "Candidato recusado. Tente aplicar o código novamente."
+				return
+			_seen_candidates[key] = true
 	_status.text = "Dados aplicados. Envie seu código atualizado ao outro jogador."
 
 func _player_connected(_id: int, _info: Dictionary) -> void:
