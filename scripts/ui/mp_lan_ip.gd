@@ -126,6 +126,10 @@ func _request_direct_ip() -> void:
 		show_status("Informe o endereço IP do anfitrião.")
 		_ip_input.grab_focus()
 		return
+	if not IP.is_valid_address(address):
+		show_status("Endereço IP inválido. Use IPv4 ou IPv6 válido.")
+		_ip_input.grab_focus()
+		return
 	entrar_solicitado.emit(address)
 
 func _add_btn(parent: Container, texto: String, acao: Callable) -> Button:
