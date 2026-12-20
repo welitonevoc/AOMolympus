@@ -295,6 +295,7 @@ func _build_ui() -> void:
 	chat_vbox.add_child(chat_row)
 	chat_input = LineEdit.new()
 	chat_input.placeholder_text = "Digite uma mensagem..."
+	chat_input.max_length = 256
 	chat_input.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	chat_input.text_submitted.connect(_on_chat_submitted)
 	chat_row.add_child(chat_input)
@@ -831,10 +832,13 @@ func _broadcast_settings() -> void:
 func _on_chat_submitted(text: String) -> void:
 	var msg := text.strip_edges()
 	if msg.is_empty():
+		status_label.text = "Digite uma mensagem antes de enviar."
 		return
 	chat_input.clear()
 	if multiplayer.multiplayer_peer != null and MultiplayerManager != null:
 		MultiplayerManager.send_chat_message(msg)
+	else:
+		status_label.text = "Conecte-se a uma sala para enviar mensagens."
 
 func _open_other_settings() -> void:
 	if not is_host:
