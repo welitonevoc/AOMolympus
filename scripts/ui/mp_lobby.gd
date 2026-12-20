@@ -1117,6 +1117,38 @@ func _leave_room_confirmed() -> void:
 	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
 
 
+func _exit_tree() -> void:
+	if MultiplayerManager == null:
+		return
+	var callbacks: Array[Callable] = [
+		_on_manager_server_created,
+		_on_manager_connection_succeeded,
+		_on_manager_connection_failed,
+		_on_manager_server_disconnected,
+		_on_manager_player_connected,
+		_on_manager_player_disconnected,
+		_on_manager_lobby_updated,
+		_on_manager_chat_message,
+		_on_manager_match_starting,
+		_on_manager_room_settings_changed,
+	]
+	var signals: Array[Signal] = [
+		MultiplayerManager.server_created,
+		MultiplayerManager.connection_succeeded,
+		MultiplayerManager.connection_failed,
+		MultiplayerManager.server_disconnected,
+		MultiplayerManager.player_connected,
+		MultiplayerManager.player_disconnected,
+		MultiplayerManager.lobby_updated,
+		MultiplayerManager.chat_message_received,
+		MultiplayerManager.match_starting,
+		MultiplayerManager.match_config_updated,
+	]
+	for index: int in signals.size():
+		if signals[index].is_connected(callbacks[index]):
+			signals[index].disconnect(callbacks[index])
+
+
 func _open_god_picker() -> void:
 	var entries: Array[Dictionary] = []
 	for god: Dictionary in MAJOR_GODS:
