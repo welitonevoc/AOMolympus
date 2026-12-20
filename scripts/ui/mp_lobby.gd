@@ -910,6 +910,11 @@ func _on_handicap_percent_selected(index: int) -> void:
 
 func _broadcast_settings() -> void:
 	if is_host and multiplayer.multiplayer_peer != null:
+		for peer_id: Variant in MultiplayerManager.connected_players:
+			if int(peer_id) != 1:
+				MultiplayerManager.connected_players[peer_id]["ready"] = false
+				if players.has(int(peer_id)):
+					players[int(peer_id)]["ready"] = false
 		var map_size: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
 		var biome_id: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("default_biome", "mediterranean"))
 		MultiplayerManager.update_match_config(biome_id, _selected_map_id, map_size, GameState.map_seed)
