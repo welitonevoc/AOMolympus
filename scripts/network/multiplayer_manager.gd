@@ -1039,10 +1039,13 @@ func set_local_color(color_id: int) -> void:
 
 ## Remove um participante da sala. A autoridade fica sempre no host.
 func kick_player(peer_id: int, reason: String = "Removido pelo anfitrião.") -> bool:
-	if not is_host or _peer == null or peer_id == 1 or not connected_players.has(peer_id):
+	if not is_host or (_peer == null and _rtc_peer == null) or peer_id == 1 or not connected_players.has(peer_id):
 		return false
 	rpc_id(peer_id, "rpc_player_kicked", reason)
-	_peer.disconnect_peer(peer_id)
+	if _peer != null:
+		_peer.disconnect_peer(peer_id)
+	else:
+		_rtc_peer.remove_peer(peer_id)
 	connected_players.erase(peer_id)
 	player_disconnected.emit(peer_id)
 	lobby_updated.emit(connected_players)
