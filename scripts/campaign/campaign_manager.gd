@@ -196,6 +196,8 @@ func _on_match_ended(result: String) -> void:
 	if _active_chapter_id.is_empty():
 		return
 	if result == "victory":
+		if OlympusCampaignSystem.instance != null:
+			OlympusCampaignSystem.instance.complete_mission(_active_chapter_id, 3)
 		var profile: Node = get_node_or_null("/root/OlympusProfileManager")
 		if profile != null:
 			var saved: Variant = profile.get("completed_campaign_chapters")
