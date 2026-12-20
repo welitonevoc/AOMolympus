@@ -197,7 +197,7 @@ func _join_direct_ip() -> void:
 		if parsed_port > 0:
 			host = address.substr(0, separator)
 			port = parsed_port
-	if host.is_empty() or not IP.is_valid_address(host) or port < 1 or port > 65535:
+	if host.is_empty() or not IP.is_valid_ip_address(host) or port < 1 or port > 65535:
 		set_status("Informe um IP direto válido.")
 		return
 	ip_direto_solicitado.emit("[%s]:%d" % [host, port] if address.begins_with("[") else ("%s:%d" % [host, port]))
