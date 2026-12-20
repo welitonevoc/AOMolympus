@@ -1684,9 +1684,13 @@ func _select_chapter(cid: String) -> void:
 		btn.add_theme_color_override("font_color", Color("#86efac") if bool(btn.get_meta("completed", false)) else Color("#e2e8f0"))
 
 	var ch: Dictionary = CampaignManager.get_chapter(cid)
-	_chapter_title_lbl.text = ch.get("title", cid)
+	var profile: Node = get_node_or_null("/root/OlympusProfileManager")
+	var completed: bool = profile != null and profile.get("completed_campaign_chapters") is Array and profile.get("completed_campaign_chapters").has(cid)
+	_chapter_title_lbl.text = "%s  ✓ CONCLUÍDA" % ch.get("title", cid) if completed else ch.get("title", cid)
 	_chapter_title_lbl.label_settings = OlympusTypography.get_label_settings(OlympusTypography.Style.HEADING, 16, Color("#f6e08b"), 2)
 	_chapter_briefing_lbl.text = ch.get("briefing", "")
+	if completed:
+		_chapter_briefing_lbl.text += "\n\nCampanha concluída — disponível para rejogar."
 	_chapter_briefing_lbl.label_settings = OlympusTypography.get_label_settings(OlympusTypography.Style.LORE, 13, Color("#e2e8f0"))
 
 	for child in _chapter_objectives_vbox.get_children():
