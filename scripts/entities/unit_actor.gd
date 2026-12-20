@@ -594,7 +594,7 @@ func _process_farming(delta: float) -> void:
 			AudioDirector.play_sfx_3d("gather_forage", global_position, pantheon_id)
 	var p: Dictionary = PantheonCatalog.get_pantheon(pantheon_id)
 	var mult: float = float(p.get("gather_multiplier", 1.0))
-	var taken: float = gather_rate * 0.85 * mult * delta
+	var taken: float = gather_rate * 0.85 * mult * delta * _get_handicap_multiplier()
 	carried_kind = "food"
 	if bool(p.get("autonomous_gather", false)):
 		if faction == "player":
@@ -777,6 +777,16 @@ func set_selected(selected: bool) -> void:
 	_selected = selected
 	if _selection_ring != null:
 		_selection_ring.visible = selected
+
+
+func set_slot_color(color: Color) -> void:
+	if _selection_ring == null:
+		return
+	var ring_material: StandardMaterial3D = _selection_ring.get_surface_override_material(0) as StandardMaterial3D
+	if ring_material == null:
+		ring_material = _selection_ring.mesh.surface_get_material(0) as StandardMaterial3D
+	if ring_material != null:
+		ring_material.albedo_color = color
 	if selected and faction == "player":
 		AudioDirector.play_voice(pantheon_id, role, "select", global_position)
 
@@ -980,7 +990,7 @@ func _process_gathering(delta: float) -> void:
 
 	var p: Dictionary = PantheonCatalog.get_pantheon(pantheon_id)
 	var mult: float = float(p.get("gather_multiplier", 1.0))
-	var taken: float = target_resource.harvest(gather_rate * mult * delta)
+	var taken: float = target_resource.harvest(gather_rate * mult * delta * _get_handicap_multiplier())
 	if taken <= 0.0:
 		return
 
@@ -2220,3 +2230,12 @@ func _attach_zeus_god_head_and_armor(visual_root: Node3D) -> void:
 		seg.rotation_degrees = Vector3(0.0, 0.0, 28.0 if i % 2 == 0 else -28.0)
 		seg.material_override = eye_mat
 		weapon.add_child(seg)
+
+
+func _get_handicap_multiplier() -> float:
+	if faction != "player" or not MultiplayerManager.is_multiplayer_active:
+		return 1.0
+	if String(GameState.match_settings.get("handicap_mode", "normal")) != "free":
+		return 1.0
+	var player_data: Dictionary = MultiplayerManager.connected_players.get(multiplayer.get_unique_id(), MultiplayerManager.local_player_info)
+	return clampf(float(player_data.get("handicap_percent", 100.0)) / 100.0, 0.0, 5.0)

@@ -841,6 +841,7 @@ func spawn_building(
 				break
 	b.set_meta("team_id", building_team)
 	b.set_meta("slot_id", owner_slot)
+	_apply_slot_color(b, owner_slot)
 	if kind == "town_center":
 		var claimed_settlement: Node3D = null
 		if not starts_complete:
@@ -916,6 +917,7 @@ func spawn_unit(
 				break
 	u.set_meta("team_id", unit_team)
 	u.set_meta("slot_id", owner_slot)
+	_apply_slot_color(u, owner_slot)
 	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else BiomeMapGenerator.get_height(world_pos.x, world_pos.z)
 	u.position = Vector3(world_pos.x, spawn_y, world_pos.z)
 	u.projectile_requested.connect(_on_projectile_requested)
@@ -927,6 +929,15 @@ func spawn_unit(
 		"position": [u.global_position.x, u.global_position.y, u.global_position.z],
 	})
 	return u
+
+
+func _apply_slot_color(entity: Node, slot_id: int) -> void:
+	if MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active:
+		return
+	if slot_id < 1 or slot_id > MultiplayerManager.PLAYER_COLORS.size():
+		return
+	if entity.has_method("set_slot_color"):
+		entity.set_slot_color(MultiplayerManager.PLAYER_COLORS[slot_id - 1])
 
 
 func spawn_villager(world_pos: Vector3) -> UnitActor:

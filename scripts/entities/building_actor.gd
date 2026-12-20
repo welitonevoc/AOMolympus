@@ -462,6 +462,16 @@ func set_selected(selected: bool) -> void:
 		_selection_ring.visible = selected
 
 
+func set_slot_color(color: Color) -> void:
+	if _selection_ring == null:
+		return
+	var ring_material: StandardMaterial3D = _selection_ring.get_surface_override_material(0) as StandardMaterial3D
+	if ring_material == null:
+		ring_material = _selection_ring.mesh.surface_get_material(0) as StandardMaterial3D
+	if ring_material != null:
+		ring_material.albedo_color = color
+
+
 func get_display_name() -> String:
 	var spec: Dictionary = PantheonCatalog.get_building_spec(building_kind)
 	var prefix: String = "[Inimigo] " if faction == "enemy" else ""
