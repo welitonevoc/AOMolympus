@@ -152,10 +152,18 @@ func _build_ui() -> void:
 
 func _join_direct_ip() -> void:
 	var address: String = _direct_ip_input.text.strip_edges()
-	if address.is_empty() or not IP.is_valid_address(address):
+	var host: String = address
+	var port: int = MultiplayerManager.DEFAULT_PORT
+	var separator: int = address.rfind(":")
+	if separator > 0 and address.count(":") == 1:
+		var parsed_port: int = int(address.substr(separator + 1))
+		if parsed_port > 0:
+			host = address.substr(0, separator)
+			port = parsed_port
+	if host.is_empty() or not IP.is_valid_address(host) or port > 65535:
 		set_status("Informe um IP direto válido.")
 		return
-	ip_direto_solicitado.emit(address)
+	ip_direto_solicitado.emit("%s:%d" % [host, port])
 
 func _make_panel(heading: String) -> VBoxContainer:
 	var panel := VBoxContainer.new()

@@ -393,7 +393,13 @@ func _on_game_browser_join_requested(room_info: Dictionary) -> void:
 
 func _on_game_browser_direct_ip_requested(ip: String) -> void:
 	var player_name: String = _get_multiplayer_player_name("Jogador")
-	var error_code: Error = MultiplayerManager.join_game(ip, MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
+	var host: String = ip
+	var port: int = MultiplayerManager.DEFAULT_PORT
+	var separator: int = ip.rfind(":")
+	if separator > 0 and ip.count(":") == 1:
+		host = ip.substr(0, separator)
+		port = int(ip.substr(separator + 1))
+	var error_code: Error = MultiplayerManager.join_game(host, port, player_name, GameState.active_pantheon)
 	if error_code != OK:
 		_game_browser.set_status("Não foi possível entrar no IP informado (erro %d)." % error_code)
 		return
