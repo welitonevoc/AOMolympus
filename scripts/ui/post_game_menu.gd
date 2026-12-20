@@ -3,6 +3,8 @@ extends Control
 var _result_label: Label
 var _stats_label: Label
 var _next_button: Button
+var _action_buttons: Array[Button] = []
+var _action_taken: bool = false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -31,9 +33,9 @@ func _build_ui() -> void:
 	var buttons := HBoxContainer.new()
 	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
 	panel.add_child(buttons)
-	_add_button(buttons, "Menu principal", func() -> void: main_menu.emit())
-	_add_button(buttons, "Repetir", func() -> void: replay_requested.emit())
-	_next_button = _add_button(buttons, "Menu principal", func() -> void: campaign_next.emit())
+	_add_button(buttons, "Menu principal", func() -> void: _emit_action(main_menu))
+	_add_button(buttons, "Repetir", func() -> void: _emit_action(replay_requested))
+	_next_button = _add_button(buttons, "Menu principal", func() -> void: _emit_action(campaign_next))
 
 func set_match_summary(result: String, stats: Dictionary = {}) -> void:
 	if _result_label == null:
@@ -61,7 +63,17 @@ func _add_button(parent: HBoxContainer, text: String, action: Callable) -> Butto
 	button.custom_minimum_size = Vector2(140, 48)
 	button.pressed.connect(action)
 	parent.add_child(button)
+	_action_buttons.append(button)
 	return button
+
+
+func _emit_action(action: Signal) -> void:
+	if _action_taken:
+		return
+	_action_taken = true
+	for button: Button in _action_buttons:
+		button.disabled = true
+	action.emit()
 
 signal main_menu()
 signal replay_requested()
