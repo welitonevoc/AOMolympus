@@ -92,12 +92,22 @@ func _on_friend_selected(_index: int) -> void:
 func _on_adicionar() -> void:
 	var nome := _nome_input.text.strip_edges()
 	if nome.is_empty():
+		_status_label.text = "Digite o nome do jogador."
 		return
+	var own_name: String = String(OlympusProfileManager.player_name) if OlympusProfileManager != null else ""
+	if not own_name.is_empty() and nome.to_lower() == own_name.to_lower():
+		_status_label.text = "Você não pode adicionar a si mesmo."
+		return
+	for index in _lista.item_count:
+		if _lista.get_item_text(index).to_lower() == nome.to_lower():
+			_status_label.text = "%s já está na sua lista de amigos." % nome
+			return
 	_lista.add_item(nome)
 	_nome_input.text = ""
 	if OlympusProfileManager != null:
 		OlympusProfileManager.add_multiplayer_friend(nome)
 	adicionar_amigo_solicitado.emit(nome)
+	_status_label.text = "%s foi adicionado à sua lista de amigos." % nome
 
 func _on_remover() -> void:
 	var sel := _lista.get_selected_items()
