@@ -20,6 +20,19 @@ func login(username: String, password: String) -> bool:
 	_active_user = user
 	return true
 
+func create_account(username: String, password: String) -> bool:
+	var user: String = username.strip_edges().to_lower()
+	if user.length() < 3 or user.length() > 24 or password.length() < 8 or password.length() > 128:
+		return false
+	for character: String in user:
+		if not character in "abcdefghijklmnopqrstuvwxyz0123456789_":
+			return false
+	if _data["accounts"].has(user):
+		return false
+	_data["accounts"][user] = {"password": password, "rating": 1000, "wins": 0, "losses": 0, "friends": [], "history": []}
+	_save()
+	return true
+
 func logout() -> void:
 	_active_user = ""
 
