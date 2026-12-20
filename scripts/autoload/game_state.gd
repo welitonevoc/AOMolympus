@@ -301,6 +301,9 @@ func start_campaign_chapter(chapter_id: String, difficulty_override: String = ""
 	var ch: Dictionary = CampaignManager.get_chapter(chapter_id)
 	if ch.is_empty():
 		return
+	if OlympusCampaignSystem.instance != null and not OlympusCampaignSystem.instance.is_mission_unlocked(chapter_id):
+		notify("Este capítulo ainda está bloqueado.", true)
+		return
 	var chapter_difficulty: String = difficulty_override if not difficulty_override.is_empty() else String(ch["difficulty"])
 	match_settings["campaign_difficulty"] = chapter_difficulty
 	start_new_match(
