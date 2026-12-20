@@ -18,6 +18,7 @@ var _remove_dialog: ConfirmationDialog
 var _pending_remove_name: String = ""
 var _message_dialog: ConfirmationDialog
 var _message_input: LineEdit
+var _invite_dialog: ConfirmationDialog
 var _page_label: Label
 var _privacy_check: CheckBox
 
@@ -123,6 +124,10 @@ func _montar_ui() -> void:
 	_message_dialog.add_child(_message_input)
 	_message_dialog.confirmed.connect(_confirm_message)
 	add_child(_message_dialog)
+	_invite_dialog = ConfirmationDialog.new()
+	_invite_dialog.title = "CONVIDAR AMIGO"
+	_invite_dialog.confirmed.connect(_confirm_invite)
+	add_child(_invite_dialog)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
@@ -193,8 +198,16 @@ func _selected_friend_name() -> String:
 func _on_convidar() -> void:
 	var nome: String = _selected_friend_name()
 	if not nome.is_empty():
-		convidar_amigo_solicitado.emit(nome)
-		_status_label.text = "Convite preparado para %s. Serviço PVP ainda não conectado." % nome
+		_invite_dialog.set_meta("friend_name", nome)
+		_invite_dialog.dialog_text = "Convidar %s para a partida?" % nome
+		_invite_dialog.popup_centered(Vector2i(380, 150))
+
+func _confirm_invite() -> void:
+	var nome: String = String(_invite_dialog.get_meta("friend_name", ""))
+	if nome.is_empty():
+		return
+	convidar_amigo_solicitado.emit(nome)
+	_status_label.text = "Convite para %s preparado. Serviço PVP ainda não conectado." % nome
 
 func _on_mensagem() -> void:
 	var nome: String = _selected_friend_name()
