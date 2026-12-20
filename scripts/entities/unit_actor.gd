@@ -338,7 +338,7 @@ func _physics_process(delta: float) -> void:
 				for sib in get_parent().get_children():
 					if sib is UnitActor and sib != self and String((sib as UnitActor).faction) != faction and (sib as UnitActor).current_hp > 0:
 						if global_position.distance_to((sib as Node3D).global_position) <= 11.0:
-							(sib as UnitActor).take_damage(220.0, faction, pantheon_id, "divine")
+							(sib as UnitActor).take_damage(220.0, faction, pantheon_id, "divine", int(get_meta("team_id", -1)))
 							_spawn_zeus_bolt_fx((sib as Node3D).global_position)
 							storm_hits = true
 				if storm_hits:
@@ -355,7 +355,7 @@ func _physics_process(delta: float) -> void:
 							best_d = d
 							nearest = sib as UnitActor
 				if nearest != null:
-					nearest.take_damage(160.0, faction, pantheon_id, "divine")
+					nearest.take_damage(160.0, faction, pantheon_id, "divine", int(get_meta("team_id", -1)))
 					_spawn_zeus_bolt_fx(nearest.global_position)
 					_play_named_anim("attack")
 					bolt_cd = 4.0
@@ -1953,7 +1953,7 @@ func cast_special_ability() -> bool:
 				GameState.notify("Minotauro desferiu Investida Taurina com Dano Divino!", false)
 		"jackal_leap":
 			if is_instance_valid(combat_target) and combat_target.has_method("take_damage"):
-				combat_target.take_damage(special_ability_damage, faction, pantheon_id, "divine")
+				combat_target.take_damage(special_ability_damage, faction, pantheon_id, "divine", int(get_meta("team_id", -1)))
 			if faction == "player":
 				GameState.notify("Anubita desferiu Salto Letal Divino!", false)
 		"valkyrie_heal":
@@ -1991,7 +1991,7 @@ func _area_divine_damage(epicenter: Vector3, radius: float, amount: float) -> vo
 			continue
 		var d2: float = epicenter.distance_squared_to(node.global_position)
 		if d2 <= r2 and node.has_method("take_damage"):
-			node.take_damage(amount, faction, pantheon_id, "divine")
+			node.take_damage(amount, faction, pantheon_id, "divine", int(get_meta("team_id", -1)))
 
 
 func _area_heal_allies(epicenter: Vector3, radius: float, heal_amount: int) -> void:
