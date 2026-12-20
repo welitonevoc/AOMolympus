@@ -203,6 +203,8 @@ func refresh_rooms() -> void:
 		MultiplayerManager.start_lan_discovery()
 
 func add_lan_room(room_info: Dictionary) -> void:
+	if String(room_info.get("version", "")) != MultiplayerManager.PROTOCOL_VERSION:
+		return
 	var ip: String = String(room_info.get("ip", ""))
 	var port: int = int(room_info.get("port", MultiplayerManager.DEFAULT_PORT))
 	if ip.is_empty():

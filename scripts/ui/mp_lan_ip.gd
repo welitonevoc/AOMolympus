@@ -122,7 +122,12 @@ func _request_host() -> void:
 
 func _request_selected_room() -> void:
 	if not _selected_ip.is_empty():
-		entrar_solicitado.emit(_selected_ip)
+		var port: int = MultiplayerManager.DEFAULT_PORT
+		if _lista_salas.selected.size() > 0:
+			var metadata: Variant = _lista_salas.get_item_metadata(_lista_salas.selected[0])
+			if metadata is Dictionary:
+				port = int(metadata.get("port", port))
+		entrar_solicitado.emit("%s:%d" % [_selected_ip, port])
 
 func _request_direct_ip() -> void:
 	var address: String = _ip_input.text.strip_edges()
