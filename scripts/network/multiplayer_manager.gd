@@ -14,6 +14,7 @@ signal player_disconnected(peer_id: int)
 signal lobby_updated(players: Dictionary)
 signal match_config_updated(config: Dictionary)
 signal match_starting(config: Dictionary, players: Dictionary)
+signal match_start_rejected(reason: String)
 signal lan_server_found(server_info: Dictionary)
 signal rts_command_received(command_name: String, data: Dictionary)
 signal state_snapshot_received(snapshot: Dictionary)
@@ -40,6 +41,8 @@ var room_code: String = ""
 var active_port: int = DEFAULT_PORT
 var relay_address: String = ""
 var relay_port: int = 0
+var is_relay_server: bool = false
+var relay_room_code: String = ""
 var session_token: String = ""
 var _connection_elapsed: float = 0.0
 var _connection_established: bool = false
@@ -281,6 +284,24 @@ func join_via_relay(p_relay_host: String, p_relay_port: int, p_room_code: String
 	return join_game(relay_address, relay_port, player_name, pantheon)
 
 
+## Inicia um servidor ENet que atua como relay para atravessar CGNAT (4G/5G).
+func start_relay_server(port: int = DEFAULT_PORT, player_name: String = "Host") -> Error:
+	var err: Error = host_game(port, player_name)
+	if err != OK:
+		return err
+	is_relay_server = true
+	print_rich("[color=yellow]🔄 Servidor relay ativo. Código: %s[/color]" % [room_code])
+	return OK
+
+## Retorna o código de sala atual do relay (ex.: OLYM-4821).
+func get_relay_room_code() -> String:
+	return relay_room_code if not relay_room_code.is_empty() else room_code
+
+## Indica se esta instância está atuando como servidor relay.
+func is_relay_active() -> bool:
+	return is_relay_server
+
+
 ## Inicia escuta passiva por salas na mesma rede Wi-Fi/LAN
 func start_lan_discovery() -> void:
 	if _udp_listen_peer != null:
@@ -476,6 +497,13 @@ func update_match_config(biome_id: String, map_preset: String, map_size: String,
 
 func start_multiplayer_match(biome_id: String, map_seed: int, map_preset: String = "", map_size: String = "") -> void:
 	if not is_host:
+		return
+	if not are_all_players_ready():
+		match_start_rejected.emit("Aguardando todos os jogadores marcarem PRONTO.")
+		return
+	var total_players: int = connected_players.size() + int(match_config.get("ai_slots", {}).size())
+	if total_players < 2:
+		match_start_rejected.emit("Adicione pelo menos um adversário humano ou IA.")
 		return
 	var preset: String = map_preset if not map_preset.is_empty() else GameState.active_random_map_preset
 	var msize: String = map_size if not map_size.is_empty() else GameState.active_map_size

@@ -75,8 +75,10 @@ var visibility_opt: OptionButton
 var handicap_mode_opt: OptionButton
 var handicap_percent_opt: OptionButton
 var population_limit_opt: OptionButton
-var starting_resources_opt: OptionButton
-var _other_settings: MPOtherSettingsScreen
+	var starting_resources_opt: OptionButton
+	var _connect_btn: Button
+	var _code_input: LineEdit
+	var _other_settings: MPOtherSettingsScreen
 var _leave_room_dialog: ConfirmationDialog
 var _room_error_dialog: AcceptDialog
 var _local_handicap_percent: int = 100
@@ -123,6 +125,8 @@ func _ready() -> void:
 			MultiplayerManager.chat_message_received.connect(_on_manager_chat_message)
 		if not MultiplayerManager.match_starting.is_connected(_on_manager_match_starting):
 			MultiplayerManager.match_starting.connect(_on_manager_match_starting)
+		if not MultiplayerManager.match_start_rejected.is_connected(_on_manager_match_start_rejected):
+			MultiplayerManager.match_start_rejected.connect(_on_manager_match_start_rejected)
 		if not MultiplayerManager.match_config_updated.is_connected(_on_manager_room_settings_changed):
 			MultiplayerManager.match_config_updated.connect(_on_manager_room_settings_changed)
 		for chat_item: Dictionary in MultiplayerManager.chat_history:
@@ -251,6 +255,24 @@ func _build_ui() -> void:
 	join_btn.text = "Entrar (Cliente)"
 	join_btn.pressed.connect(_on_join_pressed)
 	conn_bar.add_child(join_btn)
+
+	# Nova UI para conexão por código de sala
+	_connect_btn = Button.new()
+	_connect_btn.text = "CONECTAR"
+	_connect_btn.custom_minimum_size = Vector2(120, 38)
+	_connect_btn.add_theme_font_size_override("font_size", 12)
+	_connect_btn.add_theme_color_override("font_color", Color8(18, 44, 66))
+	_connect_btn.add_theme_constant_override("outline_size", 0)
+	_connect_btn.focus_mode = Control.FOCUS_NONE
+	_connect_btn.pressed.connect(_on_connect_pressed)
+	conn_bar.add_child(_connect_btn)
+
+	_code_input = LineEdit.new()
+	_code_input.custom_minimum_size = Vector2(150, 36)
+	_code_input.add_theme_font_size_override("font_size", 12)
+	_code_input.add_theme_color_override("font_color", Color("#f3e5bd"))
+	_code_input.placeholder_text = "Digite o código da sala (ex: OLYM-4821)"
+	conn_bar.add_child(_code_input)
 
 	status_label = Label.new()
 	status_label.text = "Escolha Criar Sala ou Entrar para conectar."
@@ -588,6 +610,25 @@ func _on_manager_server_created() -> void:
 	status_label.text = "Sala %s criada na porta %d. Aguardando jogadores..." % [MultiplayerManager.room_code, MultiplayerManager.active_port]
 	_apply_room_authority(true)
 
+func _on_connect_pressed() -> void:
+	var code := _code_input.text.strip_edges()
+	if code.is_empty():
+		return
+	var parts: Array[String] = code.split(" ")
+	if len(parts) != 2 or not parts[0].is_alpha():
+		return
+	var host: String = parts[0]
+	var port: int = int(parts[1])
+	var room_code: String = parts[2].strip_edges().to_upper()
+	local_player_info["room_code"] = room_code
+	multiplayer_peer = multiplayer.multiplayer_peer as ENetMultiplayerPeer
+	is_host = false
+	biome_opt.disabled = true
+	mode_opt.disabled = true
+	size_opt.disabled = true
+	status_label.text = "Conectando a %s:%d... Código da sala: %s" % [host, port, room_code]
+
+
 func _on_lan_server_found(server_info: Dictionary) -> void:
 	var address: String = String(server_info.get("ip", ""))
 	var port: int = int(server_info.get("port", MultiplayerManager.DEFAULT_PORT))
@@ -619,6 +660,11 @@ func _on_manager_connection_failed() -> void:
 	join_btn.disabled = false
 	ready_btn.disabled = true
 	start_btn.disabled = true
+
+
+func _on_manager_match_start_rejected(reason: String) -> void:
+	_show_room_error(reason)
+	_apply_room_authority(is_host)
 
 
 func _on_manager_ping_updated(ms: int) -> void:
@@ -1145,6 +1191,7 @@ func _exit_tree() -> void:
 		_on_manager_lobby_updated,
 		_on_manager_chat_message,
 		_on_manager_match_starting,
+		_on_manager_match_start_rejected,
 		_on_manager_room_settings_changed,
 		_on_manager_ping_updated,
 	]
@@ -1158,6 +1205,7 @@ func _exit_tree() -> void:
 		MultiplayerManager.lobby_updated,
 		MultiplayerManager.chat_message_received,
 		MultiplayerManager.match_starting,
+		MultiplayerManager.match_start_rejected,
 		MultiplayerManager.match_config_updated,
 		MultiplayerManager.ping_updated,
 	]
