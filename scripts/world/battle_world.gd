@@ -393,9 +393,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	if MultiplayerManager != null:
 		MultiplayerManager.reset_net_ids()
 		if _ai_controller != null:
-			var has_ai_opponent: bool = not Dictionary(MultiplayerManager.match_config.get("ai_slots", {})).is_empty()
-			var has_human_opponent: bool = MultiplayerManager.has_human_opponent()
-			var ai_enabled: bool = not has_human_opponent or has_ai_opponent
+			var ai_enabled: bool = not MultiplayerManager.is_multiplayer_active or MultiplayerManager.has_ai_slots()
 			_ai_controller.set_process(ai_enabled)
 			_ai_controller.set_physics_process(ai_enabled)
 

@@ -123,6 +123,11 @@ func get_slot_info(slot_id: int) -> Dictionary:
 	return {}
 
 
+func has_ai_slots() -> bool:
+	var ai_slots: Dictionary = match_config.get("ai_slots", {})
+	return not ai_slots.is_empty()
+
+
 func _ready() -> void:
 	session_token = _generate_session_token()
 	local_player_info["token"] = session_token
