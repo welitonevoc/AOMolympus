@@ -777,6 +777,8 @@ func set_selected(selected: bool) -> void:
 	_selected = selected
 	if _selection_ring != null:
 		_selection_ring.visible = selected
+	if selected and faction == "player":
+		AudioDirector.play_voice(pantheon_id, role, "select", global_position)
 
 
 func set_slot_color(color: Color) -> void:
@@ -787,8 +789,6 @@ func set_slot_color(color: Color) -> void:
 		ring_material = _selection_ring.mesh.surface_get_material(0) as StandardMaterial3D
 	if ring_material != null:
 		ring_material.albedo_color = color
-	if selected and faction == "player":
-		AudioDirector.play_voice(pantheon_id, role, "select", global_position)
 
 
 func get_display_name() -> String:
