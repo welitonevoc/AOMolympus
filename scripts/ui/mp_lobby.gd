@@ -942,8 +942,9 @@ func _refresh_players_ui() -> void:
 		team_select.select(0 if displayed_team == slot_id else clampi(displayed_team, 1, 4))
 		team_select.disabled = not (local_row or (is_host and not ai_info.is_empty()))
 		var ready_label: Label = row["ready"] as Label
-		ready_label.text = ("● Pronto" if bool(entry.get("ready", false)) else "● Aguardando") if occupied else "—"
-		ready_label.add_theme_color_override("font_color", Color("#38d878") if bool(entry.get("ready", false)) else Color("#e85c58"))
+		var slot_ready: bool = bool(ai_info.get("ready", true)) if not ai_info.is_empty() else bool(entry.get("ready", false))
+		ready_label.text = ("● Pronto" if slot_ready else "● Aguardando") if occupied else "—"
+		ready_label.add_theme_color_override("font_color", Color("#38d878") if slot_ready else Color("#e85c58"))
 		var ai_button: Button = row["ai"] as Button
 		ai_button.text = "IA %s" % String(ai_info.get("difficulty", "normal")).capitalize() if not ai_info.is_empty() else "+ IA"
 		ai_button.visible = is_host
