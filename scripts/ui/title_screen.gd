@@ -1595,6 +1595,7 @@ func _build_campaign_modal() -> void:
 		elif cid == "erebus_reckoning": chapter_text = "Cap. V\n(Érebo)"
 		ch_btn.text = chapter_text + ("\n✓ CONCLUÍDO" if completed_chapters.has(cid) else "")
 		ch_btn.tooltip_text = "Capítulo concluído — jogar novamente" if completed_chapters.has(cid) else "Selecionar capítulo"
+		ch_btn.set_meta("completed", completed_chapters.has(cid))
 		ch_btn.custom_minimum_size = Vector2(150, 48)
 		ch_btn.add_theme_font_size_override("font_size", 12)
 		ch_btn.pressed.connect(func() -> void: _select_chapter(cid))
@@ -1680,6 +1681,7 @@ func _select_chapter(cid: String) -> void:
 	for k in _chapter_buttons:
 		var btn: Button = _chapter_buttons[k]
 		btn.add_theme_stylebox_override("normal", _make_btn_style(k == cid))
+		btn.add_theme_color_override("font_color", Color("#86efac") if bool(btn.get_meta("completed", false)) else Color("#e2e8f0"))
 
 	var ch: Dictionary = CampaignManager.get_chapter(cid)
 	_chapter_title_lbl.text = ch.get("title", cid)
