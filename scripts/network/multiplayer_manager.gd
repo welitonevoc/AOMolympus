@@ -302,6 +302,14 @@ func cleanup_network() -> void:
 	active_port = DEFAULT_PORT
 	connected_players.clear()
 	disconnected_slots.clear()
+	chat_history.clear()
+	match_config = {
+		"biome_id": "mediterranean",
+		"map_preset": "acropolis",
+		"map_size": "standard",
+		"map_seed": 1337,
+		"population_limit": 300,
+	}
 	reset_net_ids()
 
 
