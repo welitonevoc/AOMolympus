@@ -33,6 +33,7 @@ var _submenus: Dictionary = {}
 var _visivel: bool = true
 var _lan_screen: MPLanIPScreen
 var _game_browser: Control
+var _pending_network_lobby: bool = false
 var _login_screen: MPLoginESOScreen
 var _friends_screen: MPFriendsScreen
 var _pvp_notice: AcceptDialog
@@ -241,8 +242,16 @@ func _montar_submenus() -> void:
 	add_child(_lan_screen)
 	MultiplayerManager.lan_server_found.connect(_lan_screen.add_lan_room)
 	MultiplayerManager.server_created.connect(func() -> void: _lan_screen.show_status("LAN host started. Waiting for players."))
-	MultiplayerManager.connection_succeeded.connect(func() -> void: _lan_screen.show_status("Connected to the LAN game."))
-	MultiplayerManager.connection_failed.connect(func() -> void: _lan_screen.show_status("Connection failed. Check the IP and try again."))
+	MultiplayerManager.connection_succeeded.connect(func() -> void:
+		_lan_screen.show_status("Connected to the LAN game.")
+		if _pending_network_lobby:
+			_pending_network_lobby = false
+			_open_multiplayer_lobby()
+	)
+	MultiplayerManager.connection_failed.connect(func() -> void:
+		_pending_network_lobby = false
+		_lan_screen.show_status("Connection failed. Check the IP and try again.")
+	)
 
 	_game_browser = MPGameBrowserScript.new()
 	_game_browser.visible = false
@@ -360,7 +369,8 @@ func _on_lan_join_requested(ip: String) -> void:
 	if error_code != OK:
 		_lan_screen.show_status("Could not connect (error %d)." % error_code)
 	else:
-		_open_multiplayer_lobby()
+		_pending_network_lobby = true
+		_lan_screen.show_status("Connecting to %s:%d..." % [host, port])
 
 
 func _open_multiplayer_lobby() -> void:
@@ -404,7 +414,8 @@ func _on_game_browser_join_requested(room_info: Dictionary) -> void:
 	if error_code != OK:
 		_game_browser.set_status("Não foi possível entrar na sala (erro %d)." % error_code)
 		return
-	_open_multiplayer_lobby()
+	_pending_network_lobby = true
+	_game_browser.set_status("Conectando à sala %s:%d..." % [ip, port])
 
 
 func _on_game_browser_direct_ip_requested(ip: String) -> void:
@@ -419,7 +430,8 @@ func _on_game_browser_direct_ip_requested(ip: String) -> void:
 	if error_code != OK:
 		_game_browser.set_status("Não foi possível entrar no IP informado (erro %d)." % error_code)
 		return
-	_open_multiplayer_lobby()
+	_pending_network_lobby = true
+	_game_browser.set_status("Conectando ao IP %s:%d..." % [host, port])
 
 func _get_multiplayer_player_name(fallback: String) -> String:
 	if OlympusProfileManager != null:
