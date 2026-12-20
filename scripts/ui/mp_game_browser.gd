@@ -6,6 +6,7 @@ extends Control
 
 signal host_solicitado()
 signal entrar_solicitado(room_info: Dictionary)
+signal ip_direto_solicitado(address: String)
 signal voltar_solicitado()
 
 var _rooms: Dictionary = {}
@@ -16,6 +17,7 @@ var _details_label: Label
 var _sort_option: OptionButton
 var _open_rooms_only: CheckButton
 var _join_button: Button
+var _direct_ip_input: LineEdit
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -130,6 +132,13 @@ func _build_ui() -> void:
 	footer.alignment = BoxContainer.ALIGNMENT_END
 	footer.add_theme_constant_override("separation", 10)
 	root.add_child(footer)
+	_direct_ip_input = LineEdit.new()
+	_direct_ip_input.placeholder_text = "IP direto"
+	_direct_ip_input.custom_minimum_size.x = 150.0
+	footer.add_child(_direct_ip_input)
+	var direct_button := _make_button("Conectar IP")
+	direct_button.pressed.connect(_join_direct_ip)
+	footer.add_child(direct_button)
 	var host_button := _make_button("Hospedar")
 	host_button.pressed.connect(func() -> void: host_solicitado.emit())
 	footer.add_child(host_button)
@@ -140,6 +149,13 @@ func _build_ui() -> void:
 	var quit_button := _make_button("Sair")
 	quit_button.pressed.connect(func() -> void: voltar_solicitado.emit())
 	footer.add_child(quit_button)
+
+func _join_direct_ip() -> void:
+	var address: String = _direct_ip_input.text.strip_edges()
+	if address.is_empty() or not IP.is_valid_address(address):
+		set_status("Informe um IP direto válido.")
+		return
+	ip_direto_solicitado.emit(address)
 
 func _make_panel(heading: String) -> VBoxContainer:
 	var panel := VBoxContainer.new()

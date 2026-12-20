@@ -242,6 +242,7 @@ func _montar_submenus() -> void:
 	_game_browser.z_index = 41
 	_game_browser.host_solicitado.connect(_on_game_browser_host_requested)
 	_game_browser.entrar_solicitado.connect(_on_game_browser_join_requested)
+	_game_browser.ip_direto_solicitado.connect(_on_game_browser_direct_ip_requested)
 	_game_browser.voltar_solicitado.connect(_on_game_browser_back_requested)
 	add_child(_game_browser)
 
@@ -386,6 +387,15 @@ func _on_game_browser_join_requested(room_info: Dictionary) -> void:
 	var error_code: Error = MultiplayerManager.join_game(ip, port, player_name, GameState.active_pantheon)
 	if error_code != OK:
 		_game_browser.set_status("Não foi possível entrar na sala (erro %d)." % error_code)
+		return
+	_open_multiplayer_lobby()
+
+
+func _on_game_browser_direct_ip_requested(ip: String) -> void:
+	var player_name: String = _get_multiplayer_player_name("Jogador")
+	var error_code: Error = MultiplayerManager.join_game(ip, MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
+	if error_code != OK:
+		_game_browser.set_status("Não foi possível entrar no IP informado (erro %d)." % error_code)
 		return
 	_open_multiplayer_lobby()
 
