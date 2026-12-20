@@ -795,6 +795,15 @@ func _on_slot_god_pressed(slot_id: int) -> void:
 		_open_god_picker()
 
 func _on_slot_team_selected(index: int, slot_id: int) -> void:
+	if is_host:
+		var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+		if ai_slots.has(slot_id):
+			var ai_info: Dictionary = ai_slots[slot_id]
+			ai_info["team_id"] = index + 1
+			ai_slots[slot_id] = ai_info
+			MultiplayerManager.match_config["ai_slots"] = ai_slots
+			_broadcast_settings()
+			return
 	if slot_id != _local_slot_id:
 		return
 	my_team = index + 1
@@ -900,7 +909,7 @@ func _refresh_players_ui() -> void:
 		god_button.disabled = not local_row
 		var team_select: OptionButton = row["team"] as OptionButton
 		team_select.select(clampi(int(entry.get("team", 1)) - 1, 0, 7))
-		team_select.disabled = not local_row
+		team_select.disabled = not (local_row or (is_host and not ai_info.is_empty()))
 		var ready_label: Label = row["ready"] as Label
 		ready_label.text = ("● Pronto" if bool(entry.get("ready", false)) else "● Aguardando") if occupied else "—"
 		ready_label.add_theme_color_override("font_color", Color("#38d878") if bool(entry.get("ready", false)) else Color("#e85c58"))
