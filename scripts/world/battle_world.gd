@@ -23,6 +23,7 @@ var _camera_rig: Node3D
 var _fog_system: Node3D
 var _ai_controller: Node
 var _power_system: Node3D
+var _post_game_menu: Control
 var _battle_hud: Node = null  # Referência ao BattleScreen (Painel H)
 var _victory_rules: OlympusVictoryRules = null
 var _trigger_engine: OlympusTriggerEngine = null
@@ -134,6 +135,7 @@ func _ready() -> void:
 		_battle_hud.unit_command.connect(_on_hud_unit_command)
 
 	GameState.match_started_signal.connect(_on_match_started)
+	GameState.match_ended.connect(_on_match_ended)
 	GameState.lighting_changed.connect(_apply_day_night_lighting)
 	GameState.divine_summoned_signal.connect(_on_divine_summoned)
 	if MultiplayerManager != null:
@@ -144,6 +146,37 @@ func _ready() -> void:
 	_apply_day_night_lighting(GameState.is_night)
 
 	call_deferred("_setup_match_initialization")
+
+
+func _on_match_ended(result: String) -> void:
+	if _post_game_menu != null and is_instance_valid(_post_game_menu):
+		return
+	get_tree().paused = true
+	var menu_script: Script = preload("res://scripts/ui/post_game_menu.gd")
+	_post_game_menu = menu_script.new() as Control
+	_post_game_menu.process_mode = Node.PROCESS_MODE_ALWAYS
+	_post_game_menu.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_post_game_menu)
+	var stats: Dictionary = {
+		"Condição": GameState.victory_condition,
+		"Deus": GameState.active_major_god,
+		"Mapa": GameState.active_biome,
+		"Poderes usados": GameState.powers_cast_count,
+	}
+	_post_game_menu.set_match_summary(result, stats)
+	_post_game_menu.main_menu.connect(_return_to_main_menu)
+	_post_game_menu.replay_requested.connect(_replay_match)
+	_post_game_menu.campaign_next.connect(_return_to_main_menu)
+
+
+func _return_to_main_menu() -> void:
+	get_tree().paused = false
+	get_tree().change_scene_to_file("res://scenes/title_screen.tscn")
+
+
+func _replay_match() -> void:
+	get_tree().paused = false
+	get_tree().reload_current_scene()
 
 
 func _setup_match_initialization() -> void:
