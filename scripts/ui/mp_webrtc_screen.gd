@@ -75,6 +75,16 @@ func _begin_guest() -> void:
 		_status.text = "Cole a oferta do anfitrião e toque em aplicar."
 
 func _prepare(host: bool) -> bool:
+	# Desconecta os callbacks antes de descartar a tentativa anterior.
+	if _connection != null:
+		if _connection.session_description_created.is_connected(_description_created):
+			_connection.session_description_created.disconnect(_description_created)
+		if _connection.ice_candidate_created.is_connected(_candidate_created):
+			_connection.ice_candidate_created.disconnect(_candidate_created)
+		_connection.close()
+		_connection = null
+	MultiplayerManager.cleanup_network()
+	_output.clear()
 	_description.clear()
 	_candidates.clear()
 	_received.clear()
@@ -92,6 +102,8 @@ func _prepare(host: bool) -> bool:
 	var error: Error = _connection.initialize({"iceServers":[{"urls":["stun:stun.l.google.com:19302"]}]})
 	if error != OK:
 		_status.text = "WebRTC indisponível (%d). Confira a extensão nativa." % error
+		_connection.close()
+		_connection = null
 		return false
 	_connection.session_description_created.connect(_description_created)
 	_connection.ice_candidate_created.connect(_candidate_created)
@@ -99,6 +111,8 @@ func _prepare(host: bool) -> bool:
 	error = MultiplayerManager.prepare_webrtc(host, _connection, username if not username.is_empty() else "Jogador")
 	if error != OK:
 		_status.text = "Não foi possível preparar a conexão (%d)." % error
+		_connection.close()
+		_connection = null
 		return false
 	_status.text = "Preparando dados de conexão. Aguarde alguns segundos."
 	return true
