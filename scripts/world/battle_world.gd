@@ -1853,6 +1853,16 @@ func _on_mp_command_received(command_name: String, data: Dictionary) -> void:
 			var fac: String = String(data.get("faction", "player"))
 			var pan: String = String(data.get("pantheon", GameState.active_pantheon))
 			var b: BuildingActor = spawn_building(kind, bpos, false, fac, pan)
+			var builder: UnitActor = null
+			for raw_builder_id in data.get("unit_ids", []):
+				builder = _find_unit_by_net_id(int(raw_builder_id))
+				if builder != null:
+					break
+			if b != null and builder != null:
+				var inherited_slot: int = int(builder.get_meta("slot_id", 1 if fac == "player" else 2))
+				b.set_meta("slot_id", inherited_slot)
+				b.set_meta("team_id", int(builder.get_meta("team_id", GameState.local_team_id if fac == "player" else 2)))
+				_apply_slot_color(b, inherited_slot)
 			for raw_id in data.get("unit_ids", []):
 				var u: UnitActor = _find_unit_by_net_id(int(raw_id))
 				if u != null:
