@@ -1185,6 +1185,7 @@ func _on_start_pressed() -> void:
 		status_label.text = "Gerenciador de multiplayer indisponível."
 		return
 	var occupied_slots: Dictionary = {}
+	var occupied_colors: Dictionary = {}
 	for pid in players:
 		var human_info: Dictionary = players[pid]
 		var human_slot: int = int(human_info.get("slot_id", -1))
@@ -1192,6 +1193,11 @@ func _on_start_pressed() -> void:
 			_show_room_error("Há um slot de jogador inválido ou duplicado.")
 			return
 		occupied_slots[human_slot] = true
+		var human_color: int = int(human_info.get("color_id", int(pid) - 1))
+		if occupied_colors.has(human_color):
+			_show_room_error("Escolha uma cor diferente para cada jogador.")
+			return
+		occupied_colors[human_color] = true
 		if int(human_info.get("team_id", 1)) < 1:
 			_show_room_error("Escolha uma equipe válida para todos os jogadores.")
 			return
@@ -1209,6 +1215,11 @@ func _on_start_pressed() -> void:
 			_show_room_error("Escolha uma equipe válida para todas as IAs.")
 			return
 		occupied_slots[ai_slot_id] = true
+		var ai_color: int = int(ai_info.get("color_id", ai_slot_id - 1))
+		if occupied_colors.has(ai_color):
+			_show_room_error("Escolha uma cor diferente para cada jogador.")
+			return
+		occupied_colors[ai_color] = true
 		ai_info["ready"] = true
 		ai_slots[ai_slot] = ai_info
 	MultiplayerManager.match_config["ai_slots"] = ai_slots
@@ -1235,6 +1246,7 @@ func _players_to_network() -> Dictionary:
 			"pantheon": String(MAJOR_GODS[god_index]["pantheon"]),
 			"major_god": String(MAJOR_GODS[god_index]["id"]),
 			"team_id": int(entry.get("team", 1)),
+			"color_id": int(entry.get("color_id", peer_id - 1)),
 			"handicap_percent": int(entry.get("handicap_percent", 100)),
 			"ready": bool(entry.get("ready", false)),
 			"faction": "player" if peer_id == 1 else "enemy",
