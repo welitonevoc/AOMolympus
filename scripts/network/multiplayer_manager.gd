@@ -66,6 +66,7 @@ var match_config: Dictionary = {
 	"map_preset": "acropolis",
 	"map_size": "standard",
 	"map_seed": 1337,
+	"population_limit": 300,
 }
 
 

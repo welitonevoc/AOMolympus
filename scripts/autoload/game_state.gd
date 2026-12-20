@@ -229,6 +229,14 @@ func start_new_match(
 		base_gold = 10000.0
 		base_favor = 500.0
 
+	var handicap_mode: String = String(match_settings.get("handicap_mode", "normal"))
+	var handicap_percent: float = clampf(float(match_settings.get("handicap_percent", 100.0)), 0.0, 500.0)
+	var economy_multiplier: float = handicap_percent / 100.0 if handicap_mode == "free" else 1.0
+	base_food *= economy_multiplier
+	base_wood *= economy_multiplier
+	base_gold *= economy_multiplier
+	base_favor *= economy_multiplier
+
 	resources = {
 		"food": base_food + float(bonus.get("food", 0)),
 		"wood": base_wood + float(bonus.get("wood", 0)),
@@ -455,7 +463,8 @@ func add_resource(kind: String, amount: float) -> void:
 
 
 func add_population_cap(delta_cap: int) -> void:
-	population_cap = maxi(0, population_cap + delta_cap)
+	var configured_limit: int = clampi(int(match_settings.get("population_limit", 300)), 0, 1000)
+	population_cap = mini(configured_limit, maxi(0, population_cap + delta_cap)) if configured_limit > 0 else maxi(0, population_cap + delta_cap)
 	if shared_population:
 		team_population_cap[local_team_id] = population_cap
 	population_changed.emit(population_used, population_cap)
