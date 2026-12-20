@@ -1012,12 +1012,34 @@ func _create_player_row(slot_id: int) -> Dictionary:
 	ai_button.custom_minimum_size = Vector2(64, 48)
 	ai_button.pressed.connect(_on_slot_ai_pressed.bind(slot_id))
 	row.add_child(ai_button)
+	var handicap_button := Button.new()
+	handicap_button.text = "100%"
+	handicap_button.custom_minimum_size = Vector2(64, 48)
+	handicap_button.pressed.connect(_on_slot_handicap_pressed.bind(slot_id))
+	row.add_child(handicap_button)
 	var kick_button := Button.new()
 	kick_button.text = "Remover"
 	kick_button.custom_minimum_size = Vector2(80, 48)
 	kick_button.pressed.connect(_on_slot_kick_pressed.bind(slot_id))
 	row.add_child(kick_button)
-	return {"root": row, "color": color_swatch, "color_button": color_button, "name": name_label, "god": god_button, "team": team_select, "ready": ready_indicator, "ai": ai_button, "kick": kick_button}
+	return {"root": row, "color": color_swatch, "color_button": color_button, "name": name_label, "god": god_button, "team": team_select, "ready": ready_indicator, "ai": ai_button, "handicap": handicap_button, "kick": kick_button}
+
+
+func _on_slot_handicap_pressed(slot_id: int) -> void:
+	if not is_host or MultiplayerManager == null:
+		return
+	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	if not ai_slots.has(slot_id):
+		return
+	var ai_info: Dictionary = ai_slots[slot_id]
+	var values: Array[int] = [50, 75, 100, 125, 150, 200]
+	var current: int = int(ai_info.get("handicap_percent", 100))
+	var next_index: int = (values.find(current) + 1) % values.size()
+	ai_info["handicap_percent"] = values[next_index]
+	ai_slots[slot_id] = ai_info
+	MultiplayerManager.match_config["ai_slots"] = ai_slots
+	_broadcast_settings()
+	_refresh_players_ui()
 
 
 func _on_slot_color_pressed(slot_id: int) -> void:
@@ -1118,6 +1140,9 @@ func _refresh_players_ui() -> void:
 		var color_button: Button = row["color_button"] as Button
 		color_button.visible = is_host and not ai_info.is_empty()
 		color_button.modulate = MultiplayerManager.PLAYER_COLORS[clampi(int(ai_info.get("color_id", slot_id - 1)), 0, 11)]
+		var handicap_button: Button = row["handicap"] as Button
+		handicap_button.visible = is_host and not ai_info.is_empty()
+		handicap_button.text = "%d%%" % int(ai_info.get("handicap_percent", 100))
 		var kick_button: Button = row["kick"] as Button
 		kick_button.visible = is_host and occupied and (not local_row)
 
