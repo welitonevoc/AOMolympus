@@ -75,10 +75,10 @@ var visibility_opt: OptionButton
 var handicap_mode_opt: OptionButton
 var handicap_percent_opt: OptionButton
 var population_limit_opt: OptionButton
-	var starting_resources_opt: OptionButton
-	var _connect_btn: Button
-	var _code_input: LineEdit
-	var _other_settings: MPOtherSettingsScreen
+var starting_resources_opt: OptionButton
+var _connect_btn: Button
+var _code_input: LineEdit
+var _other_settings: MPOtherSettingsScreen
 var _leave_room_dialog: ConfirmationDialog
 var _kick_player_dialog: ConfirmationDialog
 var _room_error_dialog: AcceptDialog
@@ -627,7 +627,7 @@ func _on_connect_pressed() -> void:
 	var host: String = parts[0]
 	var port: int = int(parts[1])
 	var room_code: String = parts[2].strip_edges().to_upper() if len(parts) > 2 else ""
-	local_player_info["room_code"] = room_code
+	MultiplayerManager.local_player_info["room_code"] = room_code
 	multiplayer_peer = multiplayer.multiplayer_peer as ENetMultiplayerPeer
 	is_host = false
 	biome_opt.disabled = true
