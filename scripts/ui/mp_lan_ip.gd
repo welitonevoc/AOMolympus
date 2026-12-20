@@ -190,6 +190,8 @@ func _estilo_botao(arquivo: String) -> StyleBox:
 
 
 func add_lan_room(server_info: Dictionary) -> void:
+	if String(server_info.get("version", "")) != MultiplayerManager.PROTOCOL_VERSION:
+		return
 	var ip: String = String(server_info.get("ip", ""))
 	if ip.is_empty():
 		return
