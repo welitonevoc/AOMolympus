@@ -55,10 +55,18 @@ func set_match_summary(result: String, stats: Dictionary = {}) -> void:
 	_result_label.add_theme_color_override("font_color", Color("#f6d365") if won else Color("#ef6a6a"))
 	var lines: Array[String] = ["Partida encerrada"]
 	for key: Variant in stats.keys():
-		lines.append("%s: %s" % [String(key), String(stats[key])])
+		lines.append("%s: %s" % [String(key), _format_stat_value(String(key), stats[key])])
 	if stats.is_empty():
 		lines.append("Estatísticas detalhadas serão exibidas aqui.")
 	_stats_label.text = "\n".join(lines)
+
+
+func _format_stat_value(key: String, value: Variant) -> String:
+	if key == "Dificuldade":
+		return {"easy": "Modo História", "normal": "Moderado", "hard": "Heroico", "titan": "Titã"}.get(String(value), String(value))
+	if key == "Condição":
+		return {"conquest": "Conquista", "supremacy": "Supremacia", "wonder": "Maravilha", "relics": "Relíquias", "sudden_death": "Morte súbita"}.get(String(value), String(value))
+	return String(value)
 
 
 func set_campaign_next_available(available: bool) -> void:
