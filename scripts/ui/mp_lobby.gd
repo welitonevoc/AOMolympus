@@ -1259,6 +1259,10 @@ func _on_start_pressed() -> void:
 	if not MAP_PRESET_IDS.has(_selected_map_id):
 		_show_room_error("O mapa selecionado não é válido.")
 		return
+	var selected_preset: Dictionary = OlympusRandomMapPresets.get_preset(_selected_map_id)
+	if selected_preset.is_empty() or String(selected_preset.get("default_biome", "")).is_empty():
+		_show_room_error("Os dados do mapa selecionado não estão disponíveis.")
+		return
 	if selected_mode_idx < 0 or selected_mode_idx >= MODE_IDS.size():
 		_show_room_error("O modo de jogo selecionado não é válido.")
 		return
@@ -1282,7 +1286,7 @@ func _on_start_pressed() -> void:
 	MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
 	# O estado validado pelo anfitrião preserva token, slot e cor.
 	MultiplayerManager.connected_players = _players_to_network()
-	var biome_id: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("default_biome", "mediterranean"))
+	var biome_id: String = String(selected_preset.get("default_biome", "mediterranean"))
 	MultiplayerManager.start_multiplayer_match(biome_id, shared_seed, _selected_map_id, size_id)
 
 func _players_to_network() -> Dictionary:
