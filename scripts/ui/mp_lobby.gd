@@ -75,6 +75,7 @@ var handicap_mode_opt: OptionButton
 var handicap_percent_opt: OptionButton
 var population_limit_opt: OptionButton
 var starting_resources_opt: OptionButton
+var _other_settings: MPOtherSettingsScreen
 var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
@@ -412,6 +413,10 @@ func _build_ui() -> void:
 			_broadcast_settings()
 	)
 	s_vbox.add_child(visibility_opt)
+	var other_settings_btn := Button.new()
+	other_settings_btn.text = "OUTRAS CONFIGURAÇÕES"
+	other_settings_btn.pressed.connect(_open_other_settings)
+	s_vbox.add_child(other_settings_btn)
 	var handicap_label := Label.new()
 	handicap_label.text = "HANDICAP"
 	s_vbox.add_child(handicap_label)
@@ -819,6 +824,27 @@ func _on_chat_submitted(text: String) -> void:
 	chat_input.clear()
 	if multiplayer.multiplayer_peer != null and MultiplayerManager != null:
 		MultiplayerManager.send_chat_message(msg)
+
+func _open_other_settings() -> void:
+	if not is_host:
+		return
+	if _other_settings == null:
+		_other_settings = MPOtherSettingsScreen.new()
+		_other_settings.confirmado.connect(_on_other_settings_confirmed)
+		_other_settings.cancelado.connect(func() -> void: _other_settings.queue_free(); _other_settings = null)
+		add_child(_other_settings)
+	_other_settings.visible = true
+
+func _on_other_settings_confirmed(config: Dictionary) -> void:
+	MultiplayerManager.match_config.merge({
+		"cheats": bool(config.get("cheats", false)),
+		"revealed_map": bool(config.get("revelar_mapa", false)),
+		"locked_teams": bool(config.get("equipes_travadas", true)),
+		"visibility": "revealed" if bool(config.get("revelar_mapa", false)) else "normal",
+	}, true)
+	_broadcast_settings()
+	_other_settings.queue_free()
+	_other_settings = null
 
 func _on_slot_god_pressed(slot_id: int) -> void:
 	if is_host:
