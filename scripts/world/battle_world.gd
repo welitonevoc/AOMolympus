@@ -1121,6 +1121,12 @@ func _on_building_training_completed(building: BuildingActor, unit_kind: String,
 	if unit_kind in ["fishing_ship", "transport_ship", "trireme"]:
 		final_pos = _find_water_spawn_near(building.global_position, spawn_pos)
 	var u: UnitActor = spawn_unit(unit_kind, final_pos, building.faction, building.pantheon_id)
+	if u != null:
+		var inherited_slot: int = int(building.get_meta("slot_id", 1 if building.faction == "player" else 2))
+		var inherited_team: int = int(building.get_meta("team_id", GameState.local_team_id if building.faction == "player" else 2))
+		u.set_meta("slot_id", inherited_slot)
+		u.set_meta("team_id", inherited_team)
+		_apply_slot_color(u, inherited_slot)
 	if u != null and building.has_rally_point:
 		u.command_move(building.rally_point)
 	if building.faction == "player":
