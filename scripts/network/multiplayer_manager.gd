@@ -30,6 +30,7 @@ const BROADCAST_PORT: int = 7778
 const BROADCAST_INTERVAL: float = 1.5
 const PING_INTERVAL: float = 2.0
 const RECONNECT_GRACE_SECONDS: float = 35.0
+const CONNECTION_TIMEOUT_SECONDS: float = 10.0
 
 var is_multiplayer_active: bool = false
 var is_host: bool = false
@@ -40,6 +41,8 @@ var active_port: int = DEFAULT_PORT
 var relay_address: String = ""
 var relay_port: int = 0
 var session_token: String = ""
+var _connection_elapsed: float = 0.0
+var _connection_established: bool = false
 
 # color1, jogadores 1–12, extraido/data2/playercolors.xmb.
 const PLAYER_COLORS: Array[Color] = [
@@ -147,6 +150,13 @@ func _process(delta: float) -> void:
 
 	if not is_multiplayer_active:
 		return
+	if not is_host and not _connection_established:
+		_connection_elapsed += delta
+		if _connection_elapsed >= CONNECTION_TIMEOUT_SECONDS:
+			push_error("MultiplayerManager: Tempo limite ao conectar ao host.")
+			cleanup_network()
+			connection_failed.emit()
+			return
 
 	if is_host and _udp_broadcast_peer != null:
 		_broadcast_timer += delta
@@ -255,6 +265,8 @@ func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_n
 	active_port = port
 	is_multiplayer_active = true
 	is_host = false
+	_connection_elapsed = 0.0
+	_connection_established = false
 
 	print_rich("[color=cyan]⚡ MultiplayerManager: Conectando em %s:%d...[/color]" % [address, port])
 	return OK
@@ -297,6 +309,8 @@ func cleanup_network() -> void:
 	multiplayer.multiplayer_peer = null
 	is_multiplayer_active = false
 	is_host = false
+	_connection_elapsed = 0.0
+	_connection_established = false
 	is_match_paused = false
 	ping_ms = 0
 	active_port = DEFAULT_PORT
@@ -725,6 +739,8 @@ func _on_peer_disconnected(id: int) -> void:
 
 func _on_connected_to_server() -> void:
 	print("MultiplayerManager: Conectado com sucesso ao Host!")
+	_connection_established = true
+	_connection_elapsed = 0.0
 	connection_succeeded.emit()
 	rpc_id(1, "rpc_register_player", local_player_info)
 
