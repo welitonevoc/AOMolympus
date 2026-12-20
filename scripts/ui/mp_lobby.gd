@@ -819,6 +819,16 @@ func _on_chat_submitted(text: String) -> void:
 		MultiplayerManager.send_chat_message(msg)
 
 func _on_slot_god_pressed(slot_id: int) -> void:
+	if is_host:
+		var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+		if ai_slots.has(slot_id):
+			var ai_info: Dictionary = ai_slots[slot_id]
+			ai_info["god_idx"] = (int(ai_info.get("god_idx", 0)) + 1) % MAJOR_GODS.size()
+			ai_slots[slot_id] = ai_info
+			MultiplayerManager.match_config["ai_slots"] = ai_slots
+			_broadcast_settings()
+			_refresh_players_ui()
+			return
 	if slot_id == _local_slot_id:
 		_open_god_picker()
 
@@ -934,9 +944,9 @@ func _refresh_players_ui() -> void:
 		var name_label: Label = row["name"] as Label
 		name_label.text = "%02d  %s" % [slot_id, String(ai_info.get("name", "Computador")) if not ai_info.is_empty() else (String(entry.get("name", "Vaga aberta")) if not entry.is_empty() else "Vaga aberta")]
 		var god_button: Button = row["god"] as Button
-		var god_index: int = clampi(int(entry.get("god_idx", 0)), 0, MAJOR_GODS.size() - 1)
+		var god_index: int = clampi(int(ai_info.get("god_idx", entry.get("god_idx", 0))), 0, MAJOR_GODS.size() - 1)
 		god_button.text = String(MAJOR_GODS[god_index]["label"]).get_slice(" (", 0) if occupied else "Deus"
-		god_button.disabled = not local_row
+		god_button.disabled = not (local_row or (is_host and not ai_info.is_empty()))
 		var team_select: OptionButton = row["team"] as OptionButton
 		var displayed_team: int = int(entry.get("team", 1))
 		team_select.select(0 if displayed_team == slot_id else clampi(displayed_team, 1, 4))
