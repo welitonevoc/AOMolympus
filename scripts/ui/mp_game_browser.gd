@@ -19,6 +19,8 @@ var _open_rooms_only: CheckButton
 var _join_button: Button
 var _direct_ip_input: LineEdit
 const ROOM_TIMEOUT_MS: int = 5000
+var _discovery_started_ms: int = 0
+var _discovery_feedback_shown: bool = false
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -34,6 +36,9 @@ func _exit_tree() -> void:
 
 func _process(_delta: float) -> void:
 	var now: int = Time.get_ticks_msec()
+	if not _discovery_feedback_shown and _rooms.is_empty() and _discovery_started_ms > 0 and now - _discovery_started_ms > 3000:
+		_discovery_feedback_shown = true
+		set_status("Nenhuma sala LAN encontrada. Verifique a rede ou use IP direto.")
 	var changed: bool = false
 	for room_key: Variant in _rooms.keys():
 		var info: Dictionary = _rooms[room_key]
@@ -212,6 +217,8 @@ func _make_button(label: String) -> Button:
 func refresh_rooms() -> void:
 	_rooms.clear()
 	_selected_room_key = ""
+	_discovery_started_ms = Time.get_ticks_msec()
+	_discovery_feedback_shown = false
 	_refresh_room_list()
 	set_status("Buscando salas na rede local...")
 	if MultiplayerManager != null:
@@ -228,6 +235,7 @@ func add_lan_room(room_info: Dictionary) -> void:
 	var updated_info: Dictionary = room_info.duplicate(true)
 	updated_info["_last_seen_ms"] = Time.get_ticks_msec()
 	_rooms[room_key] = updated_info
+	_discovery_feedback_shown = false
 	_refresh_room_list()
 	set_status("%d sala(s) LAN encontrada(s)." % _visible_room_count())
 
