@@ -193,17 +193,24 @@ func add_lan_room(server_info: Dictionary) -> void:
 	var ip: String = String(server_info.get("ip", ""))
 	if ip.is_empty():
 		return
+	var existing_index: int = -1
 	for index in _lista_salas.item_count:
 		var room_metadata: Variant = _lista_salas.get_item_metadata(index)
 		if room_metadata is Dictionary and String(room_metadata.get("ip", "")) == ip:
-			return
+			existing_index = index
+			break
 	var host_name: String = String(server_info.get("room_name", server_info.get("host_name", "Host")))
 	var room_code: String = String(server_info.get("room_code", "LAN"))
 	var map_name: String = String(server_info.get("map_preset", "Mapa desconhecido"))
 	var players: int = int(server_info.get("players", 1))
 	var max_players: int = int(server_info.get("max", 4))
-	var index: int = _lista_salas.add_item("%s · %s · %s · %d/%d" % [host_name, room_code, map_name, players, max_players])
-	_lista_salas.set_item_metadata(index, server_info.duplicate(true))
+	var label: String = "%s · %s · %s · %d/%d" % [host_name, room_code, map_name, players, max_players]
+	if existing_index >= 0:
+		_lista_salas.set_item_text(existing_index, label)
+		_lista_salas.set_item_metadata(existing_index, server_info.duplicate(true))
+	else:
+		var index: int = _lista_salas.add_item(label)
+		_lista_salas.set_item_metadata(index, server_info.duplicate(true))
 
 
 func clear_lan_rooms() -> void:
