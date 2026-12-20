@@ -1257,6 +1257,18 @@ func _on_start_pressed() -> void:
 	if selected_size_idx < 0 or selected_size_idx >= MAP_SIZE_IDS.size():
 		_show_room_error("O tamanho do mapa selecionado não é válido.")
 		return
+	var visibility: String = String(MultiplayerManager.match_config.get("visibility", "normal"))
+	if not ["normal", "revealed"].has(visibility):
+		_show_room_error("A visibilidade do mapa é inválida.")
+		return
+	var starting_resources: String = String(MultiplayerManager.match_config.get("starting_resources", "standard"))
+	if not ["standard", "abundant", "deathmatch"].has(starting_resources):
+		_show_room_error("Os recursos iniciais são inválidos.")
+		return
+	var population_limit: int = int(MultiplayerManager.match_config.get("population_limit", 300))
+	if population_limit < 100 or population_limit > 500 or population_limit % 100 != 0:
+		_show_room_error("O limite populacional é inválido.")
+		return
 	var shared_seed: int = randi() % 900000 + 100000
 	var size_id: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
 	MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
