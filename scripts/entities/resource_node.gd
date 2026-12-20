@@ -387,7 +387,6 @@ func _create_ring(radius: float, col: Color) -> MeshInstance3D:
 	mat.albedo_color = col
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.depth_draw_alpha = 1.0
 	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 	var inst := MeshInstance3D.new()
 	inst.mesh = plane
