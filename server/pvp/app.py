@@ -1,0 +1,154 @@
+"""Development-only PVP account API. Bind to loopback; do not expose publicly."""
+import hashlib
+import hmac
+import json
+import os
+import secrets
+import sqlite3
+import time
+import arena
+from contextlib import closing
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+DB = os.environ.get("OLYMPUS_PVP_DB", os.path.join(os.path.dirname(__file__), "pvp_dev.sqlite3"))
+
+
+def connect():
+    db = sqlite3.connect(DB, timeout=10)
+    db.row_factory = sqlite3.Row
+    db.execute("CREATE TABLE IF NOT EXISTS accounts (name TEXT PRIMARY KEY COLLATE NOCASE, salt BLOB NOT NULL, password BLOB NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS sessions (token_hash BLOB PRIMARY KEY, name TEXT NOT NULL, expires INTEGER NOT NULL)")
+    db.execute("CREATE TABLE IF NOT EXISTS player_stats (name TEXT PRIMARY KEY COLLATE NOCASE, rating INTEGER NOT NULL DEFAULT 1000, wins INTEGER NOT NULL DEFAULT 0, losses INTEGER NOT NULL DEFAULT 0)")
+    db.execute("CREATE TABLE IF NOT EXISTS presence (name TEXT PRIMARY KEY COLLATE NOCASE, last_seen INTEGER NOT NULL)")
+    return db
+
+
+def digest(password, salt):
+    return hashlib.scrypt(password.encode(), salt=salt, n=16384, r=8, p=1)
+
+
+class Handler(BaseHTTPRequestHandler):
+    timeout = 10
+
+    def session_hash(self):
+        auth = self.headers.get("Authorization", "")
+        token = auth[7:] if auth.startswith("Bearer ") else ""
+        return hashlib.sha256(token.encode()).digest()
+
+    def respond(self, status, data):
+        body = json.dumps(data).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Cache-Control", "no-store")
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
+    def do_POST(self):
+        if self.path == "/arena":
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError()
+                data = json.loads(self.rfile.read(length))
+                if not isinstance(data, dict) or not isinstance(data.get("id", ""), str):
+                    raise ValueError()
+                with closing(connect()) as db, db:
+                    db.execute("BEGIN IMMEDIATE")
+                    row = db.execute("SELECT name FROM sessions WHERE token_hash=? AND expires>?",
+                                     (self.session_hash(), int(time.time()))).fetchone()
+                    if not row:
+                        return self.respond(401, {"error": "unauthorized"})
+                    state = arena.command(db, row[0], data)
+            except ValueError:
+                return self.respond(400, {"error": "invalid_request"})
+            except arena.Refused as error:
+                return self.respond(409, {"error": str(error)})
+            return self.respond(200, state)
+        if self.path == "/heartbeat":
+            auth = self.headers.get("Authorization", "")
+            token = auth[7:] if auth.startswith("Bearer ") else ""
+            now = int(time.time())
+            with connect() as db:
+                row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), now)).fetchone()
+                if row:
+                    db.execute("INSERT INTO presence VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET last_seen = excluded.last_seen", (row[0], now))
+            return self.respond(200, {"ok": True}) if row else self.respond(401, {"error": "unauthorized"})
+        if self.path == "/logout":
+            auth = self.headers.get("Authorization", "")
+            token = auth[7:] if auth.startswith("Bearer ") else ""
+            with connect() as db:
+                row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).fetchone()
+                deleted = db.execute("DELETE FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).rowcount
+                if row and not db.execute("SELECT 1 FROM sessions WHERE name = ? AND expires > ?", (row[0], int(time.time()))).fetchone():
+                    db.execute("DELETE FROM waiting WHERE name=?", (row[0],))
+                    db.execute("DELETE FROM invitations WHERE sender=? OR recipient=?", (row[0], row[0]))
+                    game = arena.active(db, row[0])
+                    if game and not game["started"]:
+                        arena.finish(db, game, "cancelled", int(time.time()))
+                    db.execute("DELETE FROM presence WHERE name = ?", (row[0],))
+            return self.respond(200, {"ok": True}) if deleted else self.respond(401, {"error": "unauthorized"})
+        try:
+            length = int(self.headers.get("Content-Length", "0"))
+            if length < 1 or length > 4096:
+                raise ValueError()
+            data = json.loads(self.rfile.read(length))
+            name, password = data["username"], data["password"]
+            if not isinstance(name, str) or not isinstance(password, str):
+                raise ValueError()
+            if not 3 <= len(name) <= 24 or not name.isascii() or not all(c.isalnum() or c == "_" for c in name) or not 8 <= len(password) <= 128:
+                raise ValueError()
+        except (ValueError, KeyError, TypeError, json.JSONDecodeError):
+            return self.respond(400, {"error": "invalid_request"})
+        if self.path not in ("/register", "/login"):
+            return self.respond(404, {"error": "not_found"})
+        with closing(connect()) as db, db:
+            if self.path == "/register":
+                salt = secrets.token_bytes(16)
+                try:
+                    db.execute("INSERT INTO accounts VALUES (?, ?, ?)", (name, salt, digest(password, salt)))
+                    db.execute("INSERT INTO player_stats (name) VALUES (?)", (name,))
+                except sqlite3.IntegrityError:
+                    db.rollback()
+                    return self.respond(409, {"error": "username_taken"})
+                db.commit()
+                return self.respond(201, {"username": name})
+            row = db.execute("SELECT name, salt, password FROM accounts WHERE name = ?", (name,)).fetchone()
+            if row is None or not hmac.compare_digest(digest(password, row[1]), row[2]):
+                return self.respond(401, {"error": "invalid_credentials"})
+            token = secrets.token_urlsafe(32)
+            db.execute("INSERT INTO sessions VALUES (?, ?, ?)", (hashlib.sha256(token.encode()).digest(), row[0], int(time.time()) + 86400))
+            db.commit()
+            return self.respond(200, {"token": token, "username": row[0]})
+
+    def do_GET(self):
+        if self.path not in ("/session", "/profile", "/ranking", "/friends", "/history"):
+            return self.respond(404, {"error": "not_found"})
+        auth = self.headers.get("Authorization", "")
+        token = auth[7:] if auth.startswith("Bearer ") else ""
+        with connect() as db:
+            row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).fetchone()
+            if row and self.path in ("/friends", "/history"):
+                return self.respond(200, arena.listing(db, row[0], self.path))
+            if row and self.path == "/ranking":
+                rows = db.execute("SELECT a.name, COALESCE(s.rating, 1000), COALESCE(s.wins, 0), COALESCE(s.losses, 0) FROM accounts a LEFT JOIN player_stats s ON a.name = s.name ORDER BY COALESCE(s.rating, 1000) DESC, a.name COLLATE NOCASE ASC LIMIT 100").fetchall()
+                return self.respond(200, {"players": [{"username": r[0], "rating": r[1], "wins": r[2], "losses": r[3]} for r in rows]})
+            if row and self.path == "/profile":
+                db.execute("INSERT OR IGNORE INTO player_stats (name) VALUES (?)", (row[0],))
+                stats = db.execute("SELECT rating, wins, losses FROM player_stats WHERE name = ?", (row[0],)).fetchone()
+                presence = db.execute("SELECT last_seen FROM presence WHERE name = ?", (row[0],)).fetchone()
+                return self.respond(200, {"username": row[0], "rating": stats[0], "wins": stats[1], "losses": stats[2], "online": bool(presence and presence[0] > int(time.time()) - 60)})
+        if not row:
+            return self.respond(401, {"error": "unauthorized"})
+        self.respond(200, {"username": row[0]})
+
+
+def make_server(port=8765):
+    with closing(connect()) as db:
+        arena.initialize(db)
+    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+
+
+if __name__ == "__main__":
+    with make_server() as server:
+        server.serve_forever()
