@@ -1187,8 +1187,15 @@ func _on_start_pressed() -> void:
 		return
 	var occupied_slots: Dictionary = {}
 	var occupied_colors: Dictionary = {}
+	var occupied_names: Dictionary = {}
 	for pid in players:
 		var human_info: Dictionary = players[pid]
+		var human_name: String = String(human_info.get("name", "")).strip_edges()
+		var name_key: String = human_name.to_lower()
+		if human_name.is_empty() or occupied_names.has(name_key):
+			_show_room_error("Cada participante precisa ter um nome único.")
+			return
+		occupied_names[name_key] = true
 		var human_slot: int = int(human_info.get("slot_id", -1))
 		if human_slot < 1 or human_slot > 12 or occupied_slots.has(human_slot):
 			_show_room_error("Há um slot de jogador inválido ou duplicado.")
@@ -1229,6 +1236,12 @@ func _on_start_pressed() -> void:
 			_show_room_error("Escolha uma cor diferente para cada jogador.")
 			return
 		occupied_colors[ai_color] = true
+		var ai_name: String = String(ai_info.get("name", "Computador %d" % ai_slot_id)).strip_edges()
+		var ai_name_key: String = ai_name.to_lower()
+		if ai_name.is_empty() or occupied_names.has(ai_name_key):
+			_show_room_error("Cada participante precisa ter um nome único.")
+			return
+		occupied_names[ai_name_key] = true
 		ai_info["ready"] = true
 		ai_slots[ai_slot] = ai_info
 	MultiplayerManager.match_config["ai_slots"] = ai_slots
