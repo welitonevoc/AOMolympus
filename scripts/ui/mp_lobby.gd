@@ -715,7 +715,8 @@ func _on_manager_lobby_updated(updated_players: Dictionary) -> void:
 		color_opt.select(clampi(int(updated_players[self_id].get("color_id", 0)), 0, 11))
 		my_ready = bool(updated_players[self_id].get("ready", false))
 		ready_btn.set_pressed_no_signal(my_ready)
-		_set_own_ready_visual(my_ready)
+		if not is_host:
+			_set_own_ready_visual(my_ready)
 	_refresh_players_ui()
 	if not is_host:
 		_on_manager_room_settings_changed(MultiplayerManager.match_config)
@@ -725,7 +726,8 @@ func _on_manager_lobby_updated(updated_players: Dictionary) -> void:
 		my_ready = ready
 		if ready_btn != null:
 			ready_btn.set_pressed_no_signal(ready)
-			_set_own_ready_visual(ready)
+			if not is_host:
+				_set_own_ready_visual(ready)
 		if start_btn != null:
 			start_btn.disabled = not MultiplayerManager.are_all_players_ready()
 
