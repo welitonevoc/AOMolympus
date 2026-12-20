@@ -8,7 +8,7 @@ func configure(active_id: String) -> void:
 	scenario_id = active_id.to_lower()
 
 func is_scripted() -> bool:
-	return scenario_id in ["aomx01p3", "aomx01p6", "aomx01p7", "aomx02p2", "aomx02p5", "aomx02p8", "aomx03p2", "aomx03p6", "aomx04p2", "aomx04p3", "aomx04p4", "aomx05p2", "aomx05p3", "aomx06p2", "aomx06p4", "aomx06p5"]
+	return scenario_id in ["aomx01p3", "aomx01p6", "aomx01p7", "aomx02p2", "aomx02p5", "aomx02p8", "aomx03p2", "aomx03p6", "aomx04p2", "aomx04p3", "aomx04p4", "aomx05p2", "aomx05p3", "aomx06p2", "aomx06p4", "aomx06p5", "aomx07p2", "aomx07p3", "aomx07p4", "aomx07p6", "aomx08p3", "aomx08p4", "aomx08p6"]
 
 func military_population_limit(difficulty: String) -> int:
 	if not is_scripted():
@@ -75,7 +75,7 @@ func attack_interval(difficulty: String) -> float:
 
 
 func is_defensive_only() -> bool:
-	return scenario_id in ["aomx01p7", "aomx03p2", "aomx03p6", "aomx06p2", "aomx06p4", "aomx06p5"]
+	return scenario_id in ["aomx01p7", "aomx03p2", "aomx03p6", "aomx06p2", "aomx06p4", "aomx06p5", "aomx07p3", "aomx07p4", "aomx07p6", "aomx08p4", "aomx08p6"]
 
 
 func requires_naval_pressure() -> bool:
@@ -88,3 +88,7 @@ func prefers_defensive_rush() -> bool:
 
 func prefers_rush() -> bool:
 	return scenario_id == "aomx05p2"
+
+
+func prefers_boom() -> bool:
+	return scenario_id in ["aomx07p2", "aomx08p3"]

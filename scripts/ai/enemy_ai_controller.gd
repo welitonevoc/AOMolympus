@@ -55,6 +55,8 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 		_profile = AIPersonalityProfiles.get_profile(AIPersonalityProfiles.ProfileType.DEFENSE)
 	elif _scenario_adapter.prefers_rush():
 		_profile = AIPersonalityProfiles.get_profile(AIPersonalityProfiles.ProfileType.RUSH)
+	elif _scenario_adapter.prefers_boom():
+		_profile = AIPersonalityProfiles.get_profile(AIPersonalityProfiles.ProfileType.BOOM)
 	_economy_mgr.init_economy(_profile, GameState.enemy_pantheon)
 	_god_power_evaluator.init_evaluator(GameState.map_seed + 888)
 
