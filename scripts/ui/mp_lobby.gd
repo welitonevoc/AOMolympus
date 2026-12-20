@@ -1215,6 +1215,10 @@ func _on_start_pressed() -> void:
 		if int(ai_info.get("team_id", ai_slot_id)) < 1 or int(ai_info.get("team_id", ai_slot_id)) > MAX_PLAYERS:
 			_show_room_error("Escolha uma equipe válida para todas as IAs.")
 			return
+		var ai_difficulty: String = String(ai_info.get("difficulty", "normal"))
+		if not ["normal", "moderate", "hard", "titan"].has(ai_difficulty):
+			_show_room_error("A dificuldade de uma IA é inválida.")
+			return
 		occupied_slots[ai_slot_id] = true
 		var ai_color: int = int(ai_info.get("color_id", ai_slot_id - 1))
 		if occupied_colors.has(ai_color):
