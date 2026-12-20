@@ -613,16 +613,22 @@ func _damage_enemies_in_area(center: Vector3, radius: float, unit_dmg: float, bu
 			continue
 		if node.global_position.distance_to(center) <= radius:
 			if node is UnitActor and not node.is_dead() and unit_dmg > 0.0:
-				node.take_damage(unit_dmg, attacker_faction, attacker_pantheon)
+				node.take_damage(unit_dmg, attacker_faction, attacker_pantheon, "divine", _team_for_faction(attacker_faction))
 			elif node is BuildingActor and not node.is_dead() and building_dmg > 0.0:
-				node.take_damage(building_dmg, attacker_faction, attacker_pantheon)
+				node.take_damage(building_dmg, attacker_faction, attacker_pantheon, "divine", _team_for_faction(attacker_faction))
+
+
+func _team_for_faction(attacker_faction: String) -> int:
+	if attacker_faction == "player" and GameState != null:
+		return GameState.local_team_id
+	return 2
 
 
 func _damage_and_freeze_enemies(center: Vector3, radius: float, dmg: float, freeze_sec: float, enemy_group: String = "faction_enemy", attacker_faction: String = "player", attacker_pantheon: String = "") -> void:
 	for node in get_tree().get_nodes_in_group(enemy_group):
 		if is_instance_valid(node) and node is UnitActor and not node.is_dead():
 			if node.global_position.distance_to(center) <= radius:
-				node.take_damage(dmg, attacker_faction, attacker_pantheon)
+				node.take_damage(dmg, attacker_faction, attacker_pantheon, "divine", _team_for_faction(attacker_faction))
 				if node.has_method("apply_freeze"):
 					node.apply_freeze(freeze_sec)
 
@@ -635,9 +641,9 @@ func _pull_and_damage_enemies(center: Vector3, radius: float, unit_dmg: float, b
 			if node is UnitActor and not node.is_dead():
 				var pulled: Vector3 = node.global_position.lerp(center, 0.55)
 				node.global_position = Vector3(pulled.x, 0.0, pulled.z)
-				node.take_damage(unit_dmg, attacker_faction, attacker_pantheon)
+				node.take_damage(unit_dmg, attacker_faction, attacker_pantheon, "divine", _team_for_faction(attacker_faction))
 			elif node is BuildingActor and not node.is_dead():
-				node.take_damage(building_dmg, attacker_faction, attacker_pantheon)
+				node.take_damage(building_dmg, attacker_faction, attacker_pantheon, "divine", _team_for_faction(attacker_faction))
 
 
 func _convert_nearest_enemy(center: Vector3, radius: float, enemy_group: String = "faction_enemy", converter_faction: String = "player", converter_pantheon: String = "") -> void:
