@@ -13,6 +13,7 @@ var _lista: ItemList
 var _nome_input: LineEdit
 var _convidar_btn: Button
 var _mensagem_btn: Button
+var _status_label: Label
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -54,6 +55,10 @@ func _montar_ui() -> void:
 	_lista.select_mode = ItemList.SELECT_SINGLE
 	_lista.item_selected.connect(_on_friend_selected)
 	root.add_child(_lista)
+	_status_label = Label.new()
+	_status_label.text = "Nenhum amigo selecionado."
+	_status_label.add_theme_color_override("font_color", Color("#cbbf9f"))
+	root.add_child(_status_label)
 
 	_nome_input = LineEdit.new()
 	_nome_input.placeholder_text = "Nome do jogador..."
@@ -75,6 +80,7 @@ func _montar_ui() -> void:
 func _on_friend_selected(_index: int) -> void:
 	_convidar_btn.disabled = false
 	_mensagem_btn.disabled = false
+	_status_label.text = "Amigo selecionado. Convites e mensagens serão ativados no PVP."
 
 func _on_adicionar() -> void:
 	var nome := _nome_input.text.strip_edges()
@@ -107,11 +113,13 @@ func _on_convidar() -> void:
 	var nome: String = _selected_friend_name()
 	if not nome.is_empty():
 		convidar_amigo_solicitado.emit(nome)
+		_status_label.text = "Convite preparado para %s. Serviço PVP ainda não conectado." % nome
 
 func _on_mensagem() -> void:
 	var nome: String = _selected_friend_name()
 	if not nome.is_empty():
 		mensagem_amigo_solicitada.emit(nome)
+		_status_label.text = "Mensagem preparada para %s. Serviço PVP ainda não conectado." % nome
 
 func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> Button:
 	var btn := Button.new()
