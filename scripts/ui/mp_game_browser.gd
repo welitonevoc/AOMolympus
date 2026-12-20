@@ -18,6 +18,7 @@ var _sort_option: OptionButton
 var _open_rooms_only: CheckButton
 var _join_button: Button
 var _direct_ip_input: LineEdit
+var _host_room_name: LineEdit
 const ROOM_TIMEOUT_MS: int = 5000
 var _discovery_started_ms: int = 0
 var _discovery_feedback_shown: bool = false
@@ -159,6 +160,11 @@ func _build_ui() -> void:
 	var direct_button := _make_button("Conectar IP")
 	direct_button.pressed.connect(_join_direct_ip)
 	footer.add_child(direct_button)
+	_host_room_name = LineEdit.new()
+	_host_room_name.placeholder_text = "Nome da sala"
+	_host_room_name.custom_minimum_size.x = 150.0
+	_host_room_name.max_length = 48
+	footer.add_child(_host_room_name)
 	var host_button := _make_button("Hospedar")
 	host_button.pressed.connect(func() -> void: host_solicitado.emit())
 	footer.add_child(host_button)
@@ -169,6 +175,12 @@ func _build_ui() -> void:
 	var quit_button := _make_button("Sair")
 	quit_button.pressed.connect(func() -> void: voltar_solicitado.emit())
 	footer.add_child(quit_button)
+
+func get_host_room_name() -> String:
+	if _host_room_name == null:
+		return "Sala LAN"
+	var room_name: String = _host_room_name.text.strip_edges()
+	return room_name if not room_name.is_empty() else "Sala LAN"
 
 func _join_direct_ip() -> void:
 	var address: String = _direct_ip_input.text.strip_edges()

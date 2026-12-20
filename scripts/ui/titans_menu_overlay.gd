@@ -391,6 +391,7 @@ func _on_game_browser_back_requested() -> void:
 
 func _on_game_browser_host_requested() -> void:
 	var player_name: String = _get_multiplayer_player_name("Host")
+	MultiplayerManager.match_config["room_name"] = _game_browser.get_host_room_name()
 	var error_code: Error = MultiplayerManager.host_game(MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
 	if error_code != OK:
 		_game_browser.set_status("Não foi possível criar a sala (erro %d)." % error_code)
