@@ -77,6 +77,7 @@ var population_limit_opt: OptionButton
 var starting_resources_opt: OptionButton
 var _other_settings: MPOtherSettingsScreen
 var _leave_room_dialog: ConfirmationDialog
+var _room_error_dialog: AcceptDialog
 var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
@@ -554,11 +555,11 @@ func _on_join_pressed() -> void:
 	var ip := ip_input.text.strip_edges()
 	var port: int = int(port_input.text) if port_input.text.is_valid_int() else DEFAULT_PORT
 	if ip.is_empty() or MultiplayerManager == null:
-		status_label.text = "Informe o IP do host e tente novamente."
+		_show_room_error("Informe o IP do host e tente novamente.")
 		return
 	var error_code: Error = MultiplayerManager.join_game(ip, port, _get_local_player_name(), MAJOR_GODS[my_god_idx]["pantheon"])
 	if error_code != OK:
-		status_label.text = "Falha ao conectar em %s:%d (código %d)." % [ip, port, error_code]
+		_show_room_error("Falha ao conectar em %s:%d (código %d)." % [ip, port, error_code])
 		return
 	multiplayer_peer = multiplayer.multiplayer_peer as ENetMultiplayerPeer
 	is_host = false
@@ -602,11 +603,20 @@ func _on_manager_connection_succeeded() -> void:
 	_send_my_state()
 
 func _on_manager_connection_failed() -> void:
-	status_label.text = "Falha na conexão com o Host. Confira IP e porta."
+	_show_room_error("Falha na conexão com o Host. Confira IP e porta.")
 	host_btn.disabled = false
 	join_btn.disabled = false
 	ready_btn.disabled = true
 	start_btn.disabled = true
+
+func _show_room_error(message: String) -> void:
+	status_label.text = message
+	if _room_error_dialog == null:
+		_room_error_dialog = AcceptDialog.new()
+		_room_error_dialog.title = "ERRO DA SALA"
+		add_child(_room_error_dialog)
+	_room_error_dialog.dialog_text = message
+	_room_error_dialog.popup_centered(Vector2i(380, 160))
 
 func _on_manager_player_connected(peer_id: int, player_info: Dictionary) -> void:
 	players[peer_id] = _make_lobby_player(player_info)
