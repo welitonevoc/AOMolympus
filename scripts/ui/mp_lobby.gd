@@ -916,13 +916,31 @@ func _on_start_pressed() -> void:
 	if MultiplayerManager == null:
 		status_label.text = "Gerenciador de multiplayer indisponível."
 		return
+	var occupied_slots: Dictionary = {}
 	for pid in players:
-		if not bool(players[pid].get("ready", false)):
+		var human_info: Dictionary = players[pid]
+		var human_slot: int = int(human_info.get("slot_id", -1))
+		if human_slot < 1 or human_slot > 12 or occupied_slots.has(human_slot):
+			status_label.text = "Há um slot de jogador inválido ou duplicado."
+			return
+		occupied_slots[human_slot] = true
+		if int(human_info.get("team_id", 1)) < 1:
+			status_label.text = "Escolha uma equipe válida para todos os jogadores."
+			return
+		if not bool(human_info.get("ready", false)):
 			status_label.text = "Aguardando todos os jogadores marcarem PRONTO."
 			return
 	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
 	for ai_slot: Variant in ai_slots:
 		var ai_info: Dictionary = ai_slots[ai_slot]
+		var ai_slot_id: int = int(ai_slot)
+		if ai_slot_id < 1 or ai_slot_id > 12 or occupied_slots.has(ai_slot_id):
+			status_label.text = "Há um slot de IA inválido ou ocupado."
+			return
+		if int(ai_info.get("team_id", ai_slot_id)) < 1:
+			status_label.text = "Escolha uma equipe válida para todas as IAs."
+			return
+		occupied_slots[ai_slot_id] = true
 		ai_info["ready"] = true
 		ai_slots[ai_slot] = ai_info
 	MultiplayerManager.match_config["ai_slots"] = ai_slots
