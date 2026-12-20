@@ -196,8 +196,19 @@ func _on_match_ended(result: String) -> void:
 	if _active_chapter_id.is_empty():
 		return
 	if result == "victory":
+		var chapter: Dictionary = get_chapter(_active_chapter_id)
+		var objectives: Array = chapter.get("objectives", [])
+		var completed_objectives: int = 0
+		for objective: Dictionary in objectives:
+			if _completed_ids.has(String(objective.get("id", ""))) or String(objective.get("type", "")) == "victory":
+				completed_objectives += 1
+		var stars: int = 3
+		if not objectives.is_empty() and completed_objectives * 3 < objectives.size():
+			stars = 1
+		elif not objectives.is_empty() and completed_objectives < objectives.size():
+			stars = 2
 		if OlympusCampaignSystem.instance != null:
-			OlympusCampaignSystem.instance.complete_mission(_active_chapter_id, 3)
+			OlympusCampaignSystem.instance.complete_mission(_active_chapter_id, stars)
 		var profile: Node = get_node_or_null("/root/OlympusProfileManager")
 		if profile != null:
 			var saved: Variant = profile.get("completed_campaign_chapters")
