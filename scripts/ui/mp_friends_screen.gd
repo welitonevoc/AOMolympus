@@ -97,6 +97,13 @@ func _montar_ui() -> void:
 	_privacy_check = CheckBox.new()
 	_privacy_check.text = "Privacidade"
 	_privacy_check.button_pressed = true
+	if OlympusProfileManager != null:
+		_privacy_check.button_pressed = OlympusProfileManager.multiplayer_friends_private
+	_privacy_check.toggled.connect(func(enabled: bool) -> void:
+		if OlympusProfileManager != null:
+			OlympusProfileManager.multiplayer_friends_private = enabled
+			OlympusProfileManager.save_profile()
+	)
 	root.add_child(_privacy_check)
 	_convidar_btn.disabled = true
 	_mensagem_btn.disabled = true

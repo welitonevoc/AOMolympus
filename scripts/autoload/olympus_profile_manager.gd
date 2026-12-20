@@ -46,6 +46,7 @@ var pantheon_wins: Dictionary = {}
 var settlements_founded: int = 0
 var last_match_rewards: Dictionary = {}
 var multiplayer_friends: Array[String] = []
+var multiplayer_friends_private: bool = true
 
 func add_multiplayer_friend(friend_name: String) -> void:
 	var clean_name: String = friend_name.strip_edges()
@@ -110,6 +111,7 @@ func get_profile_summary() -> Dictionary:
 		"titans": titans_summoned,
 		"settlements_founded": settlements_founded,
 		"multiplayer_friends": multiplayer_friends,
+		"multiplayer_friends_private": multiplayer_friends_private,
 		"pending_rewards": get_pending_reward_count(),
 	}
 
@@ -474,6 +476,7 @@ func load_profile() -> bool:
 		for friend_name: Variant in d.get("multiplayer_friends"):
 			if String(friend_name).strip_edges() != "":
 				multiplayer_friends.append(String(friend_name).strip_edges())
+	multiplayer_friends_private = bool(d.get("multiplayer_friends_private", multiplayer_friends_private))
 	return true
 
 
