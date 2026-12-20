@@ -2,6 +2,7 @@ extends Control
 
 var _result_label: Label
 var _stats_label: Label
+var _next_button: Button
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -32,7 +33,7 @@ func _build_ui() -> void:
 	panel.add_child(buttons)
 	_add_button(buttons, "Menu principal", func() -> void: main_menu.emit())
 	_add_button(buttons, "Repetir", func() -> void: replay_requested.emit())
-	_add_button(buttons, "Próximo", func() -> void: campaign_next.emit())
+	_next_button = _add_button(buttons, "Menu principal", func() -> void: campaign_next.emit())
 
 func set_match_summary(result: String, stats: Dictionary = {}) -> void:
 	if _result_label == null:
@@ -42,12 +43,20 @@ func set_match_summary(result: String, stats: Dictionary = {}) -> void:
 	_result_label.add_theme_color_override("font_color", Color("#f6d365") if won else Color("#ef6a6a"))
 	_stats_label.text = "Partida encerrada\n%s" % (JSON.stringify(stats) if not stats.is_empty() else "Estatísticas detalhadas serão exibidas aqui.")
 
-func _add_button(parent: HBoxContainer, text: String, action: Callable) -> void:
+
+func set_campaign_next_available(available: bool) -> void:
+	if _next_button == null:
+		return
+	_next_button.text = "Próximo capítulo" if available else "Menu principal"
+
+
+func _add_button(parent: HBoxContainer, text: String, action: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size = Vector2(140, 48)
 	button.pressed.connect(action)
 	parent.add_child(button)
+	return button
 
 signal main_menu()
 signal replay_requested()

@@ -166,6 +166,9 @@ func _on_match_ended(result: String) -> void:
 		"Poderes usados": GameState.powers_cast_count,
 	}
 	_post_game_menu.set_match_summary(result, stats)
+	var campaign_index: int = CampaignManager.CHAPTER_ORDER.find(GameState.active_campaign_id)
+	var has_next_chapter: bool = result == "victory" and campaign_index >= 0 and campaign_index + 1 < CampaignManager.CHAPTER_ORDER.size()
+	_post_game_menu.set_campaign_next_available(has_next_chapter)
 	_post_game_menu.main_menu.connect(_return_to_main_menu)
 	_post_game_menu.replay_requested.connect(_replay_match)
 	_post_game_menu.campaign_next.connect(_continue_campaign)
