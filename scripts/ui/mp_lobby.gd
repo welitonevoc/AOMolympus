@@ -1243,12 +1243,12 @@ func _players_to_network() -> Dictionary:
 		var god_index: int = clampi(int(entry.get("god_idx", 0)), 0, MAJOR_GODS.size() - 1)
 		network_players[peer_id] = {
 			"slot_id": int(entry.get("slot_id", 1)),
-		"name": String(entry.get("name", "Jogador")),
+			"name": String(entry.get("name", "Jogador")),
 			"pantheon": String(MAJOR_GODS[god_index]["pantheon"]),
 			"major_god": String(MAJOR_GODS[god_index]["id"]),
-			"team_id": int(entry.get("team", 1)),
-			"color_id": int(entry.get("color_id", peer_id - 1)),
-			"handicap_percent": int(entry.get("handicap_percent", 100)),
+			"team_id": clampi(int(entry.get("team", 1)), 1, MAX_PLAYERS),
+			"color_id": clampi(int(entry.get("color_id", peer_id - 1)), 0, 11),
+			"handicap_percent": clampi(int(entry.get("handicap_percent", 100)), 0, 500),
 			"ready": bool(entry.get("ready", false)),
 			"faction": "player" if peer_id == 1 else "enemy",
 		}
@@ -1261,8 +1261,9 @@ func _players_to_network() -> Dictionary:
 			"name": String(ai_info.get("name", "Computador")),
 			"pantheon": String(MAJOR_GODS[god_index]["pantheon"]),
 			"major_god": String(MAJOR_GODS[god_index]["id"]),
-			"team_id": int(ai_info.get("team_id", int(slot_key))),
-			"color_id": int(ai_info.get("color_id", int(slot_key) - 1)),
+			"team_id": clampi(int(ai_info.get("team_id", int(slot_key))), 1, MAX_PLAYERS),
+			"color_id": clampi(int(ai_info.get("color_id", int(slot_key) - 1)), 0, 11),
+			"handicap_percent": clampi(int(ai_info.get("handicap_percent", 100)), 0, 500),
 			"ready": true,
 			"is_ai": true,
 			"difficulty": String(ai_info.get("difficulty", "normal")),
