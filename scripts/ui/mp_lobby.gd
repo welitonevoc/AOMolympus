@@ -1109,6 +1109,7 @@ func _on_slot_kick_pressed(slot_id: int) -> void:
 	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
 	ai_slots.erase(slot_id)
 	MultiplayerManager.match_config["ai_slots"] = ai_slots
+	_broadcast_settings()
 	_refresh_players_ui()
 
 func _confirm_kick_player() -> void:
