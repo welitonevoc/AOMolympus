@@ -18,6 +18,7 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_update_safe_area)
 	visibility_changed.connect(_on_visibility_changed)
 	_update_safe_area()
+	_load_demo_session()
 
 func _style(color: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
@@ -123,12 +124,14 @@ func _request_login() -> void:
 		_senha_input.grab_focus()
 		return
 	_senha_input.clear()
+	_save_demo_session()
 	_form.hide()
 	_profile.show()
 	_status_label.text = "Sessão local iniciada."
 	login_solicitado.emit("admin")
 
 func _logout() -> void:
+	_remove_demo_session()
 	_profile.hide()
 	_form.show()
 	_senha_input.clear()
@@ -162,3 +165,22 @@ func _update_safe_area() -> void:
 
 func show_status(message: String) -> void:
 	_status_label.text = message
+
+func _save_demo_session() -> void:
+	var session := ConfigFile.new()
+	session.set_value("pvp_demo", "username", "admin")
+	session.save("user://pvp_demo_session.cfg")
+
+func _load_demo_session() -> void:
+	var session := ConfigFile.new()
+	if session.load("user://pvp_demo_session.cfg") != OK:
+		return
+	if String(session.get_value("pvp_demo", "username", "")) != "admin":
+		return
+	if _form != null and _profile != null:
+		_form.hide()
+		_profile.show()
+		_status_label.text = "Sessão local restaurada."
+
+func _remove_demo_session() -> void:
+	DirAccess.remove_absolute("user://pvp_demo_session.cfg")
