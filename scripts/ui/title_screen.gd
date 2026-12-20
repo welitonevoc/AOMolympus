@@ -922,7 +922,14 @@ func _open_original_main_menu() -> void:
 
 
 func _open_original_learn_menu() -> void:
-	_open_original_submenu("learn")
+	var help_dialog := AcceptDialog.new()
+	help_dialog.title = "AJUDA — APRENDER A JOGAR"
+	help_dialog.dialog_text = "ECONOMIA\nColete comida, madeira e ouro. Construa casas para aumentar a população.\n\nCOMBATE\nSelecione unidades e toque no destino ou em um inimigo para atacar. Use formações e posturas no painel de comando.\n\nDEUSES E PODERES\nAvance de Era, construa templos e acumule Favor para usar Poderes Divinos.\n\nMULTIJOGADOR\nUse LAN / Direct IP para hospedar ou entrar em uma sala. Na sala, escolha deus, mapa, equipes e marque Pronto.\n\nOBJETIVOS\nConsulte o painel de objetivos no HUD durante campanhas e cenários."
+	help_dialog.min_size = Vector2i(560, 420)
+	add_child(help_dialog)
+	help_dialog.confirmed.connect(help_dialog.queue_free)
+	help_dialog.canceled.connect(help_dialog.queue_free)
+	help_dialog.popup_centered()
 
 
 func _open_original_campaign_menu() -> void:
