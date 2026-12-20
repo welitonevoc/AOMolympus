@@ -8,6 +8,7 @@ signal voltar_solicitado()
 
 var _lista_missoes: ItemList
 var _campanha_atual: String = "aom"
+const MISSION_IDS: Array[String] = ["act1_m1", "act1_m2", "act1_m3"]
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -43,9 +44,13 @@ func _montar_ui() -> void:
 
 	_lista_missoes = ItemList.new()
 	_lista_missoes.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_lista_missoes.add_item("1. Omens")
-	_lista_missoes.add_item("2. Consequences")
-	_lista_missoes.add_item("3. Scratching the Surface")
+	var mission_names: Array[String] = ["Omens", "Consequences", "Scratching the Surface"]
+	for index: int in range(MISSION_IDS.size()):
+		var mission_id: String = MISSION_IDS[index]
+		var unlocked: bool = OlympusCampaignSystem.instance == null or OlympusCampaignSystem.instance.is_mission_unlocked(mission_id)
+		_lista_missoes.add_item("%d. %s%s" % [index + 1, mission_names[index], "" if unlocked else " — BLOQUEADA"])
+		if not unlocked:
+			_lista_missoes.set_item_disabled(index, true)
 	_lista_missoes.select(0)
 	root.add_child(_lista_missoes)
 
@@ -60,6 +65,8 @@ func _montar_ui() -> void:
 func _on_jogar() -> void:
 	var sel := _lista_missoes.get_selected_items()
 	var idx: int = int(sel[0]) if sel.size() > 0 else 0
+	if idx < 0 or idx >= MISSION_IDS.size() or _lista_missoes.is_item_disabled(idx):
+		return
 	missao_selecionada.emit(_campanha_atual, idx)
 
 func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:
