@@ -502,6 +502,15 @@ func update_match_config(biome_id: String, map_preset: String, map_size: String,
 func start_multiplayer_match(biome_id: String, map_seed: int, map_preset: String = "", map_size: String = "") -> void:
 	if not is_host:
 		return
+	var visibility: String = String(match_config.get("visibility", "normal"))
+	var resources: String = String(match_config.get("starting_resources", "standard"))
+	var population: int = int(match_config.get("population_limit", 300))
+	if not ["normal", "revealed"].has(visibility) or not ["standard", "abundant", "deathmatch"].has(resources) or population < 100 or population > 500 or population % 100 != 0:
+		match_start_rejected.emit("As regras globais da partida são inválidas.")
+		return
+	if map_seed <= 0:
+		match_start_rejected.emit("A semente do mapa é inválida.")
+		return
 	if not are_all_players_ready():
 		match_start_rejected.emit("Aguardando todos os jogadores marcarem PRONTO.")
 		return
