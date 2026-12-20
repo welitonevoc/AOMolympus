@@ -823,18 +823,19 @@ func _on_slot_god_pressed(slot_id: int) -> void:
 		_open_god_picker()
 
 func _on_slot_team_selected(index: int, slot_id: int) -> void:
+	var selected_team: int = slot_id if index == 0 else index
 	if is_host:
 		var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
 		if ai_slots.has(slot_id):
 			var ai_info: Dictionary = ai_slots[slot_id]
-			ai_info["team_id"] = index + 1
+			ai_info["team_id"] = selected_team
 			ai_slots[slot_id] = ai_info
 			MultiplayerManager.match_config["ai_slots"] = ai_slots
 			_broadcast_settings()
 			return
 	if slot_id != _local_slot_id:
 		return
-	my_team = index + 1
+	my_team = selected_team
 	_send_my_state()
 
 func _create_player_row(slot_id: int) -> Dictionary:
@@ -854,7 +855,8 @@ func _create_player_row(slot_id: int) -> Dictionary:
 	row.add_child(god_button)
 	var team_select := OptionButton.new()
 	team_select.custom_minimum_size = Vector2(95, 48)
-	for team_id: int in range(1, 9):
+	team_select.add_item("Sem time")
+	for team_id: int in range(1, 5):
 		team_select.add_item("Equipe %d" % team_id)
 	team_select.item_selected.connect(_on_slot_team_selected.bind(slot_id))
 	row.add_child(team_select)
@@ -936,7 +938,8 @@ func _refresh_players_ui() -> void:
 		god_button.text = String(MAJOR_GODS[god_index]["label"]).get_slice(" (", 0) if occupied else "Deus"
 		god_button.disabled = not local_row
 		var team_select: OptionButton = row["team"] as OptionButton
-		team_select.select(clampi(int(entry.get("team", 1)) - 1, 0, 7))
+		var displayed_team: int = int(entry.get("team", 1))
+		team_select.select(0 if displayed_team == slot_id else clampi(displayed_team, 1, 4))
 		team_select.disabled = not (local_row or (is_host and not ai_info.is_empty()))
 		var ready_label: Label = row["ready"] as Label
 		ready_label.text = ("● Pronto" if bool(entry.get("ready", false)) else "● Aguardando") if occupied else "—"
