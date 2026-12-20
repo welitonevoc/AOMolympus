@@ -1581,13 +1581,20 @@ func _build_campaign_modal() -> void:
 	content.add_child(c_row)
 
 	var chapter_order: Array = ["olympus_dawn", "nile_eclipse", "midgard_frost", "atlantis_rise", "erebus_reckoning"]
+	var completed_chapters: Array = []
+	var profile: Node = get_node_or_null("/root/OlympusProfileManager")
+	if profile != null and profile.get("completed_campaign_chapters") is Array:
+		completed_chapters = profile.get("completed_campaign_chapters")
 	for cid in chapter_order:
 		var ch_btn := Button.new()
-		if cid == "olympus_dawn": ch_btn.text = "Cap. I\n(Olimpo)"
-		elif cid == "nile_eclipse": ch_btn.text = "Cap. II\n(Nilo)"
-		elif cid == "midgard_frost": ch_btn.text = "Cap. III\n(Midgard)"
-		elif cid == "atlantis_rise": ch_btn.text = "Cap. IV\n(Atlântida)"
-		elif cid == "erebus_reckoning": ch_btn.text = "Cap. V\n(Érebo)"
+		var chapter_text: String = ""
+		if cid == "olympus_dawn": chapter_text = "Cap. I\n(Olimpo)"
+		elif cid == "nile_eclipse": chapter_text = "Cap. II\n(Nilo)"
+		elif cid == "midgard_frost": chapter_text = "Cap. III\n(Midgard)"
+		elif cid == "atlantis_rise": chapter_text = "Cap. IV\n(Atlântida)"
+		elif cid == "erebus_reckoning": chapter_text = "Cap. V\n(Érebo)"
+		ch_btn.text = chapter_text + ("\n✓ CONCLUÍDO" if completed_chapters.has(cid) else "")
+		ch_btn.tooltip_text = "Capítulo concluído — jogar novamente" if completed_chapters.has(cid) else "Selecionar capítulo"
 		ch_btn.custom_minimum_size = Vector2(150, 48)
 		ch_btn.add_theme_font_size_override("font_size", 12)
 		ch_btn.pressed.connect(func() -> void: _select_chapter(cid))
