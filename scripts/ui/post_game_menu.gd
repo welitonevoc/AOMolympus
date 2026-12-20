@@ -1,5 +1,54 @@
 extends Control
 
+var _result_label: Label
+var _stats_label: Label
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_build_ui()
+
+func _build_ui() -> void:
+	var bg := ColorRect.new()
+	bg.color = Color("#08111f")
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(bg)
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(center)
+	var panel := VBoxContainer.new()
+	panel.custom_minimum_size = Vector2(520, 360)
+	panel.add_theme_constant_override("separation", 14)
+	center.add_child(panel)
+	_result_label = Label.new()
+	_result_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_result_label.add_theme_font_size_override("font_size", 32)
+	panel.add_child(_result_label)
+	_stats_label = Label.new()
+	_stats_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_stats_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	panel.add_child(_stats_label)
+	var buttons := HBoxContainer.new()
+	buttons.alignment = BoxContainer.ALIGNMENT_CENTER
+	panel.add_child(buttons)
+	_add_button(buttons, "Menu principal", func() -> void: main_menu.emit())
+	_add_button(buttons, "Repetir", func() -> void: replay_requested.emit())
+	_add_button(buttons, "Próximo", func() -> void: campaign_next.emit())
+
+func set_match_summary(result: String, stats: Dictionary = {}) -> void:
+	if _result_label == null:
+		return
+	var won: bool = result.to_lower() in ["victory", "victória", "win"]
+	_result_label.text = "VITÓRIA" if won else "DERROTA"
+	_result_label.add_theme_color_override("font_color", Color("#f6d365") if won else Color("#ef6a6a"))
+	_stats_label.text = "Partida encerrada\n%s" % (JSON.stringify(stats) if not stats.is_empty() else "Estatísticas detalhadas serão exibidas aqui.")
+
+func _add_button(parent: HBoxContainer, text: String, action: Callable) -> void:
+	var button := Button.new()
+	button.text = text
+	button.custom_minimum_size = Vector2(140, 48)
+	button.pressed.connect(action)
+	parent.add_child(button)
+
 signal main_menu()
 signal replay_requested()
 signal campaign_next()
