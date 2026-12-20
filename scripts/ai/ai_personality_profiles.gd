@@ -268,5 +268,13 @@ static func pick_profile_for_pantheon(pantheon_id: String, difficulty: String, r
 		# Dificil (Tita) favorece ofensivas pesadas: converte posturas passivas em RUSH ou BOOM tardio
 		if chosen_type == ProfileType.DEFENSE and rng.randf() < 0.60:
 			chosen_type = ProfileType.RUSH if pantheon_id in ["norse", "greek"] else ProfileType.BOOM
+	elif difficulty == "moderate":
+		if chosen_type == ProfileType.TITANIC and rng.randf() < 0.50:
+			chosen_type = ProfileType.BALANCED
+	elif difficulty == "titan":
+		if chosen_type == ProfileType.DEFENSE and rng.randf() < 0.75:
+			chosen_type = ProfileType.RUSH
+		elif chosen_type == ProfileType.BALANCED and rng.randf() < 0.45:
+			chosen_type = ProfileType.BOOM
 
 	return get_profile(chosen_type)
