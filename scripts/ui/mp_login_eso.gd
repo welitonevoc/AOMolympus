@@ -205,7 +205,7 @@ func _build_ui() -> void:
 	_modes = VBoxContainer.new()
 	_profile.add_child(_modes)
 	_button(_modes, "PARTIDA RÁPIDA", _arena.bind("queue", {"mode":"quick"}))
-	_button(_modes, "RANQUEADA", _arena.bind("queue", {"mode":"ranked"}))
+	_button(_modes, "RANQUEADA", _show_ranked_create_dialog)
 	_confirm = _button(_profile, "PRONTO", _arena.bind("ready"))
 	_cancel = _button(_profile, "CANCELAR", _cancel_search)
 	_confirm.hide()
@@ -239,6 +239,20 @@ func _button(parent: Control, text: String, callback: Callable) -> Button:
 	button.pressed.connect(callback)
 	parent.add_child(button)
 	return button
+
+func _show_ranked_create_dialog() -> void:
+	var dialog := ConfirmationDialog.new()
+	dialog.title = "PARTIDA RANQUEADA"
+	dialog.dialog_text = "Criar uma partida ranqueada?\n\nVocê será colocado na fila de matchmaking e seu ELO será atualizado ao final."
+	dialog.ok_button_text = "CRIAR PARTIDA RANQUEADA"
+	dialog.cancel_button_text = "CANCELAR"
+	dialog.confirmed.connect(func() -> void:
+		dialog.queue_free()
+		_arena("queue", {"mode":"ranked"})
+	)
+	dialog.canceled.connect(dialog.queue_free)
+	add_child(dialog)
+	dialog.popup_centered()
 
 func _request_login() -> void:
 	_send_credentials("login")
