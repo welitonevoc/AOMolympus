@@ -393,9 +393,11 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	if MultiplayerManager != null:
 		MultiplayerManager.reset_net_ids()
 		if _ai_controller != null:
-			var is_pvp: bool = MultiplayerManager.has_human_opponent()
-			_ai_controller.set_process(not is_pvp)
-			_ai_controller.set_physics_process(not is_pvp)
+			var has_ai_opponent: bool = not Dictionary(MultiplayerManager.match_config.get("ai_slots", {})).is_empty()
+			var has_human_opponent: bool = MultiplayerManager.has_human_opponent()
+			var ai_enabled: bool = not has_human_opponent or has_ai_opponent
+			_ai_controller.set_process(ai_enabled)
+			_ai_controller.set_physics_process(ai_enabled)
 
 	# 1. Obtem tamanho dinamico da arena conforme o tamanho do mapa configurado
 	arena_size = GameState.get_active_arena_size()
@@ -792,7 +794,16 @@ func spawn_building(
 		b.net_id = MultiplayerManager.allocate_net_id()
 	b.setup(pid, kind, age, starts_complete, p_faction)
 	var building_team: int = GameState.local_team_id if p_faction == "player" else 2
+	var owner_slot: int = 1 if p_faction == "player" else 2
+	if MultiplayerManager != null and MultiplayerManager.has_method("get_match_roster"):
+		var roster: Array[Dictionary] = MultiplayerManager.get_match_roster()
+		for slot_info in roster:
+			if (p_faction == "player" and int(slot_info.get("peer_id", -1)) == multiplayer.get_unique_id()) or (p_faction == "enemy" and int(slot_info.get("peer_id", -1)) != multiplayer.get_unique_id()):
+				owner_slot = int(slot_info.get("slot_id", owner_slot))
+				building_team = int(slot_info.get("team_id", building_team))
+				break
 	b.set_meta("team_id", building_team)
+	b.set_meta("slot_id", owner_slot)
 	if kind == "town_center":
 		var claimed_settlement: Node3D = null
 		if not starts_complete:
@@ -858,7 +869,16 @@ func spawn_unit(
 		u.net_id = MultiplayerManager.allocate_net_id()
 	u.setup(pid, unit_kind, p_faction)
 	var unit_team: int = GameState.local_team_id if p_faction == "player" else 2
+	var owner_slot: int = 1 if p_faction == "player" else 2
+	if MultiplayerManager != null and MultiplayerManager.has_method("get_match_roster"):
+		var roster: Array[Dictionary] = MultiplayerManager.get_match_roster()
+		for slot_info in roster:
+			if (p_faction == "player" and int(slot_info.get("peer_id", -1)) == multiplayer.get_unique_id()) or (p_faction == "enemy" and int(slot_info.get("peer_id", -1)) != multiplayer.get_unique_id()):
+				owner_slot = int(slot_info.get("slot_id", owner_slot))
+				unit_team = int(slot_info.get("team_id", unit_team))
+				break
 	u.set_meta("team_id", unit_team)
+	u.set_meta("slot_id", owner_slot)
 	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else BiomeMapGenerator.get_height(world_pos.x, world_pos.z)
 	u.position = Vector3(world_pos.x, spawn_y, world_pos.z)
 	u.projectile_requested.connect(_on_projectile_requested)

@@ -56,6 +56,7 @@ var local_player_info: Dictionary = {
 	"team_id": 1,
 	"locale": "",
 	"color": "#3b82f6",
+	"handicap_percent": 100,
 	"ready": false,
 	"version": PROTOCOL_VERSION,
 	"token": "",
@@ -89,6 +90,37 @@ var _udp_listen_peer: PacketPeerUDP = null
 var _broadcast_timer: float = 0.0
 var _ping_timer: float = 0.0
 var _next_net_id: int = 1
+
+
+## Retorna a configuração completa dos slots da sala em ordem de jogo.
+## O runtime ainda mantém as facções legadas player/enemy, mas todo objeto
+## criado a partir daqui já pode identificar o slot real que o possui.
+func get_match_roster() -> Array[Dictionary]:
+	var roster: Array[Dictionary] = []
+	var source: Dictionary = connected_players if not connected_players.is_empty() else {1: local_player_info}
+	for raw_id in source.keys():
+		var info: Dictionary = source[raw_id] if source[raw_id] is Dictionary else {}
+		var slot_id: int = clampi(int(info.get("slot_id", int(raw_id))), 1, MAX_PLAYERS)
+		var entry: Dictionary = info.duplicate(true)
+		entry["peer_id"] = int(raw_id)
+		entry["slot_id"] = slot_id
+		entry["team_id"] = clampi(int(entry.get("team_id", slot_id)), 1, 8)
+		entry["pantheon"] = String(entry.get("pantheon", "greek"))
+		entry["color_id"] = clampi(int(entry.get("color_id", slot_id - 1)), 0, PLAYER_COLORS.size() - 1)
+		entry["handicap_percent"] = clampi(int(entry.get("handicap_percent", 100)), 0, 500)
+		entry["is_ai"] = bool(entry.get("is_ai", false))
+		roster.append(entry)
+	roster.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		return int(a.get("slot_id", 0)) < int(b.get("slot_id", 0))
+	)
+	return roster
+
+
+func get_slot_info(slot_id: int) -> Dictionary:
+	for info in get_match_roster():
+		if int(info.get("slot_id", -1)) == slot_id:
+			return info
+	return {}
 
 
 func _ready() -> void:
@@ -466,6 +498,11 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 	var major_god: String = String(player_info.get("major_god", "%s_major" % pantheon))
 	var victory_mode: String = String(config.get("game_mode", "conquest"))
 	var starting_resources: String = "deathmatch" if victory_mode == "deathmatch" else "standard"
+	var ai_slots: Dictionary = config.get("ai_slots", {})
+	for slot_key: Variant in ai_slots:
+		var ai_slot: Dictionary = ai_slots[slot_key]
+		GameState.ai_difficulty = String(ai_slot.get("difficulty", "normal"))
+		break
 	GameState.local_team_id = int(player_info.get("team_id", 1))
 
 	var opponent_pantheon: String = "egyptian"
@@ -533,10 +570,33 @@ func rpc_update_player_options(pantheon: String, major_god: String, team_id: int
 	if not connected_players.has(sender_id):
 		return
 	var player_info: Dictionary = connected_players[sender_id]
+	_update_player_options(sender_id, pantheon, major_god, team_id)
+
+func _update_player_options(peer_id: int, pantheon: String, major_god: String, team_id: int) -> void:
+	var player_info: Dictionary = connected_players[peer_id]
 	player_info["pantheon"] = pantheon
 	player_info["major_god"] = major_god
 	player_info["team_id"] = clampi(team_id, 1, 8)
+	player_info["ready"] = false
 	connected_players[sender_id] = player_info
+	lobby_updated.emit(connected_players)
+	rpc("rpc_sync_lobby", connected_players, match_config)
+
+func update_local_player_options(pantheon: String, major_god: String, team_id: int) -> void:
+	if is_host:
+		_update_player_options(1, pantheon, major_god, team_id)
+	elif is_multiplayer_active:
+		rpc_id(1, "rpc_update_player_options", pantheon, major_god, team_id)
+
+@rpc("any_peer", "call_remote", "reliable")
+func rpc_update_player_handicap(percent: int) -> void:
+	if not is_host:
+		return
+	var sender_id: int = multiplayer.get_remote_sender_id()
+	if not connected_players.has(sender_id):
+		return
+	connected_players[sender_id]["handicap_percent"] = clampi(percent, 0, 500)
+	connected_players[sender_id]["ready"] = false
 	lobby_updated.emit(connected_players)
 	rpc("rpc_sync_lobby", connected_players, match_config)
 
