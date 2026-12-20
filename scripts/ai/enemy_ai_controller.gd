@@ -51,6 +51,8 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 	_scenario_adapter.configure(String(GameState.active_campaign_id))
 	_rng.seed = GameState.map_seed + 777
 	_profile = AIPersonalityProfiles.pick_profile_for_pantheon(GameState.enemy_pantheon, GameState.ai_difficulty, _rng)
+	if _scenario_adapter.prefers_defensive_rush():
+		_profile = AIPersonalityProfiles.get_profile(AIPersonalityProfiles.ProfileType.DEFENSE)
 	_economy_mgr.init_economy(_profile, GameState.enemy_pantheon)
 	_god_power_evaluator.init_evaluator(GameState.map_seed + 888)
 

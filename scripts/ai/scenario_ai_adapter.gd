@@ -8,7 +8,7 @@ func configure(active_id: String) -> void:
 	scenario_id = active_id.to_lower()
 
 func is_scripted() -> bool:
-	return scenario_id in ["aomx01p3", "aomx01p6", "aomx01p7", "aomx02p2", "aomx02p5", "aomx02p8", "aomx03p2", "aomx03p6"]
+	return scenario_id in ["aomx01p3", "aomx01p6", "aomx01p7", "aomx02p2", "aomx02p5", "aomx02p8", "aomx03p2", "aomx03p6", "aomx04p2", "aomx04p3", "aomx04p4"]
 
 func military_population_limit(difficulty: String) -> int:
 	if not is_scripted():
@@ -73,3 +73,7 @@ func is_defensive_only() -> bool:
 
 func requires_naval_pressure() -> bool:
 	return scenario_id in ["aomx02p2", "aomx02p5"]
+
+
+func prefers_defensive_rush() -> bool:
+	return scenario_id in ["aomx04p2", "aomx04p3", "aomx04p4"]
