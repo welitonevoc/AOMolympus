@@ -13,6 +13,9 @@ var _nome_input: LineEdit
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_montar_ui()
+	if OlympusProfileManager != null:
+		for friend_name: String in OlympusProfileManager.multiplayer_friends:
+			_lista.add_item(friend_name)
 
 func _montar_ui() -> void:
 	var bg := TextureRect.new()
@@ -65,6 +68,8 @@ func _on_adicionar() -> void:
 		return
 	_lista.add_item(nome)
 	_nome_input.text = ""
+	if OlympusProfileManager != null:
+		OlympusProfileManager.add_multiplayer_friend(nome)
 	adicionar_amigo_solicitado.emit(nome)
 
 func _on_remover() -> void:
@@ -74,6 +79,8 @@ func _on_remover() -> void:
 	var idx: int = int(sel[0])
 	var nome := _lista.get_item_text(idx)
 	_lista.remove_item(idx)
+	if OlympusProfileManager != null:
+		OlympusProfileManager.remove_multiplayer_friend(nome)
 	remover_amigo_solicitado.emit(nome)
 
 func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> void:

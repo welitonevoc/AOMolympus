@@ -34,6 +34,7 @@ var _visivel: bool = true
 var _lan_screen: MPLanIPScreen
 var _game_browser: Control
 var _login_screen: MPLoginESOScreen
+var _friends_screen: MPFriendsScreen
 var _pvp_notice: AcceptDialog
 var _eso_screen: MPESOLobbyScreen
 var _campaign_screen: CampaignScreen
@@ -216,7 +217,13 @@ func _montar_submenus() -> void:
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
 		{"rotulo": "PVP / PARTIDAS RANQUEADAS", "sinal": multiplayer_solicitado, "submenu": "online_login"},
 		{"rotulo": "LAN / DIRECT IP", "sinal": multiplayer_solicitado, "submenu": "lan_ip"},
+		{"rotulo": "LISTA DE AMIGOS", "sinal": multiplayer_solicitado, "submenu": "friends"},
 	])
+	_friends_screen = MPFriendsScreen.new()
+	_friends_screen.visible = false
+	_friends_screen.z_index = 40
+	_friends_screen.fechar_solicitado.connect(func() -> void: _friends_screen.visible = false; mostrar_submenu("multiplayer"))
+	add_child(_friends_screen)
 	_pvp_notice = AcceptDialog.new()
 	_pvp_notice.title = "PVP ONLINE"
 	_pvp_notice.dialog_text = "O PVP online terá uma página de login e partidas ranqueadas. Essa área será implementada depois."
@@ -633,6 +640,12 @@ func mostrar_submenu(chave: String) -> void:
 		_canvas.visible = false
 		_login_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_login_screen.visible = true
+		return
+	if chave == "friends" and _friends_screen != null:
+		_painel_botoes.visible = false
+		_canvas.visible = false
+		_friends_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_friends_screen.visible = true
 		return
 	if _submenus.has(chave):
 		_painel_botoes.visible = false

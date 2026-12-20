@@ -45,6 +45,21 @@ var pantheon_mastery_xp: Dictionary = {}
 var pantheon_wins: Dictionary = {}
 var settlements_founded: int = 0
 var last_match_rewards: Dictionary = {}
+var multiplayer_friends: Array[String] = []
+
+func add_multiplayer_friend(friend_name: String) -> void:
+	var clean_name: String = friend_name.strip_edges()
+	if clean_name.is_empty() or multiplayer_friends.has(clean_name):
+		return
+	multiplayer_friends.append(clean_name)
+	multiplayer_friends.sort()
+	save_profile()
+	profile_changed.emit()
+
+func remove_multiplayer_friend(friend_name: String) -> void:
+	multiplayer_friends.erase(friend_name)
+	save_profile()
+	profile_changed.emit()
 
 
 func _ready() -> void:
@@ -94,6 +109,7 @@ func get_profile_summary() -> Dictionary:
 		"powers_cast": god_powers_cast,
 		"titans": titans_summoned,
 		"settlements_founded": settlements_founded,
+		"multiplayer_friends": multiplayer_friends,
 		"pending_rewards": get_pending_reward_count(),
 	}
 
@@ -453,6 +469,11 @@ func load_profile() -> bool:
 	if d.get("pantheon_wins") is Dictionary:
 		pantheon_wins = d.get("pantheon_wins")
 	settlements_founded = maxi(0, int(d.get("settlements_founded", 0)))
+	if d.get("multiplayer_friends") is Array:
+		multiplayer_friends.clear()
+		for friend_name: Variant in d.get("multiplayer_friends"):
+			if String(friend_name).strip_edges() != "":
+				multiplayer_friends.append(String(friend_name).strip_edges())
 	return true
 
 
