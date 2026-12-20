@@ -138,7 +138,85 @@ func has_ai_slots() -> bool:
 	return not ai_slots.is_empty()
 
 
+var _arena_id: String = ""
+var _arena_guest: String = ""
+var _arena_token: String = ""
+var _arena_url: String = ""
+var _arena_running: bool = false
+var _arena_timer: Timer
+
+func prepare_arena(game: Dictionary, username: String, token: String, url: String) -> int:
+	if is_multiplayer_active:
+		return active_port if _arena_id == game.id else 0
+	var host: bool = username == game.host
+	var port: int = int(game.port)
+	if host and port == 0:
+		port = randi_range(49152, 65535)
+	var err: Error
+	if host:
+		err = host_game(port, username, "greek", game)
+	else:
+		err = join_game("127.0.0.1", port, username, "egyptian", game)
+	if err != OK:
+		cleanup_network()
+		return 0
+	_arena_token = token
+	_arena_url = url
+	return port
+
+func close_arena(id: String) -> void:
+	if not id.is_empty() and id == _arena_id and not _arena_running:
+		cleanup_network()
+
+func launch_arena(game: Dictionary) -> void:
+	if _arena_id == game.id and is_host and not _arena_running and connected_players.size() == 2:
+		start_multiplayer_match("mediterranean", int(game.seed), "acropolis", "standard")
+
+func _arena_finished(result: String) -> void:
+	if not _arena_running:
+		return
+	_arena_running = false
+	_arena_timer.stop()
+	if result in ["victory", "defeat", "draw"]:
+		_arena_request(result)
+
+func _arena_request(result: String = "") -> void:
+	if _arena_id.is_empty():
+		return
+	var request: HTTPRequest = HTTPRequest.new()
+	request.process_mode = Node.PROCESS_MODE_ALWAYS
+	request.timeout = 8
+	add_child(request)
+	var payload: Dictionary = {"action":"status", "id":_arena_id}
+	if not result.is_empty():
+		payload.action = "report"
+		payload.result = result
+	var headers: PackedStringArray = ["Authorization: Bearer " + _arena_token, "Content-Type: application/json"]
+	request.request_completed.connect(_arena_reply.bind(request, _arena_id, result))
+	if request.request(_arena_url + "/arena", headers, HTTPClient.METHOD_POST, JSON.stringify(payload)) != OK:
+		request.queue_free()
+		push_warning("PVP indisponível. Não foi possível atualizar a partida.")
+
+func _arena_reply(status: int, code: int, _headers: PackedStringArray, body: PackedByteArray, request: HTTPRequest, id: String, result: String) -> void:
+	request.queue_free()
+	if status != HTTPRequest.RESULT_SUCCESS or code != 200:
+		push_warning("Falha ao sincronizar partida PVP (%d)." % code)
+		return
+	if id != _arena_id or not _arena_running or not result.is_empty():
+		return
+	var response: Variant = JSON.parse_string(body.get_string_from_utf8())
+	if response is Dictionary and response.get("outcome") in ["host", "guest"]:
+		_arena_running = false
+		_arena_timer.stop()
+		GameState.finish_match("victory" if (response.outcome == "host") == is_host else "defeat")
+
 func _ready() -> void:
+	_arena_timer = Timer.new()
+	_arena_timer.wait_time = 15
+	_arena_timer.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(_arena_timer)
+	_arena_timer.timeout.connect(_arena_request)
+	GameState.match_ended.connect(_arena_finished)
 	session_token = _generate_session_token()
 	local_player_info["token"] = session_token
 	multiplayer.peer_connected.connect(_on_peer_connected)
@@ -208,8 +286,13 @@ func allocate_net_id() -> int:
 
 
 ## Cria um servidor Host na porta especificada (LAN / IP Direto)
-func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon: String = "greek") -> Error:
+func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon: String = "greek", arena: Dictionary = {}) -> Error:
 	cleanup_network()
+	if not arena.is_empty():
+		_arena_id = arena.id
+		_arena_guest = arena.guest
+		local_player_info["arena_id"] = _arena_id
+		local_player_info.erase("major_god")
 	local_player_info["locale"] = String(OlympusProfileManager.locale_code) if OlympusProfileManager != null else OS.get_locale_language()
 
 	local_player_info["name"] = player_name
@@ -224,7 +307,9 @@ func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon:
 	local_player_info["token"] = session_token
 
 	_peer = ENetMultiplayerPeer.new()
-	var err: Error = _peer.create_server(port, MAX_PLAYERS - 1)
+	if not arena.is_empty():
+		_peer.set_bind_ip("127.0.0.1")
+	var err: Error = _peer.create_server(port, MAX_PLAYERS - 1 if arena.is_empty() else 1)
 	if err != OK:
 		push_error("MultiplayerManager: Falha ao criar servidor na porta %d. Erro: %d" % [port, err])
 		return err
@@ -238,17 +323,24 @@ func host_game(port: int = DEFAULT_PORT, player_name: String = "Host", pantheon:
 	connected_players.clear()
 	connected_players[1] = local_player_info.duplicate(true)
 
-	_setup_lan_broadcast()
+	if arena.is_empty():
+		_setup_lan_broadcast()
 
 	print_rich("[color=green]⚡ MultiplayerManager: Servidor criado na porta %d (Sala %s)![/color]" % [port, room_code])
-	server_created.emit()
+	if arena.is_empty():
+		server_created.emit()
 	lobby_updated.emit(connected_players)
 	return OK
 
 
 ## Conecta como cliente a um servidor via IP (LAN / IP Direto)
-func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_name: String = "Cliente", pantheon: String = "egyptian") -> Error:
+func join_game(address: String = "127.0.0.1", port: int = DEFAULT_PORT, player_name: String = "Cliente", pantheon: String = "egyptian", arena: Dictionary = {}) -> Error:
 	cleanup_network()
+	if not arena.is_empty():
+		_arena_id = arena.id
+		_arena_guest = arena.guest
+		local_player_info["arena_id"] = _arena_id
+		local_player_info.erase("major_god")
 	local_player_info["locale"] = String(OlympusProfileManager.locale_code) if OlympusProfileManager != null else OS.get_locale_language()
 
 	local_player_info["name"] = player_name
@@ -321,6 +413,12 @@ func stop_lan_discovery() -> void:
 
 
 func cleanup_network() -> void:
+	_arena_timer.stop()
+	_arena_running = false
+	_arena_id = ""
+	_arena_guest = ""
+	_arena_token = ""
+	local_player_info.erase("arena_id")
 	if _peer != null:
 		_peer.close()
 		_peer = null
@@ -600,6 +698,10 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 	if String(GameState.match_settings.get("handicap_mode", "normal")) == "free":
 		GameState.match_settings["handicap_percent"] = clampi(int(player_info.get("handicap_percent", 100)), 0, 500)
 	GameState.start_new_match(pantheon, biome_id, "normal", map_seed, "", opponent_pantheon, major_god, victory_mode, starting_resources, 1, map_size, map_preset)
+	if not _arena_id.is_empty():
+		_arena_running = true
+		_arena_timer.start()
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/main.tscn")
 	print_rich("[color=yellow]⚔️ MultiplayerManager: Partida iniciada (%s / %s / seed %d) contra %s![/color]" % [map_preset, biome_id, map_seed, opponent_pantheon])
 
 
@@ -619,6 +721,12 @@ func rpc_register_player(info: Dictionary) -> void:
 		if not host_locale.is_empty() and not client_locale.is_empty() and host_locale != client_locale:
 			rpc_id(sender_id, "rpc_reject_version", "common language: " + host_locale, client_locale)
 			return
+
+	if not _arena_id.is_empty():
+		if info.get("arena_id") != _arena_id or info.get("name") != _arena_guest or connected_players.size() != 1:
+			_peer.disconnect_peer(sender_id)
+			return
+		info = {"name":_arena_guest, "pantheon":"egyptian", "team_id":2, "version":PROTOCOL_VERSION}
 
 	# Reconexao por session_token se a vaga ainda estiver aberta
 	var tok: String = String(info.get("token", ""))
@@ -640,7 +748,7 @@ func rpc_register_player(info: Dictionary) -> void:
 				assigned["slot_id"] = slot
 				assigned["color_id"] = _available_color(slot - 1)
 				assigned["faction"] = "enemy"
-				assigned["ready"] = false
+				assigned["ready"] = not _arena_id.is_empty()
 				break
 		connected_players[sender_id] = assigned
 
@@ -774,7 +882,7 @@ func rpc_receive_reconnect_snapshot(full_state: Dictionary) -> void:
 
 func _on_peer_connected(id: int) -> void:
 	print("MultiplayerManager: Peer conectado com ID: ", id)
-	if not is_host:
+	if not is_host and _arena_id.is_empty():
 		rpc_id(1, "rpc_register_player", local_player_info)
 
 
@@ -797,7 +905,8 @@ func _on_connected_to_server() -> void:
 	print("MultiplayerManager: Conectado com sucesso ao Host!")
 	_connection_established = true
 	_connection_elapsed = 0.0
-	connection_succeeded.emit()
+	if _arena_id.is_empty():
+		connection_succeeded.emit()
 	rpc_id(1, "rpc_register_player", local_player_info)
 
 

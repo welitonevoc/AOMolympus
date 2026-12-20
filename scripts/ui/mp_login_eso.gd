@@ -1,10 +1,24 @@
 class_name MPLoginESOScreen
 extends Control
 
-const LocalService = preload("res://scripts/pvp/local_pvp_service.gd")
-var _pvp_service: LocalPVPService = LocalService.new()
+var api_url: String = "http://127.0.0.1:8765"
+var _api_request: HTTPRequest
+var _pending_action: String = ""
+var _token: String = ""
+var _profile_name: Label
+var _profile_stats: Label
+var _presence_timer: Timer
 
-## Acesso de demonstração local; não autentica contas em servidor.
+var _game: Dictionary = {}
+var _name: String = ""
+var _command: String = ""
+var _state: Label
+var _modes: VBoxContainer
+var _details: VBoxContainer
+var _confirm: Button
+var _cancel: Button
+var _resign_dialog: ConfirmationDialog
+
 signal login_solicitado(usuario: String)
 signal cancelar_solicitado()
 
@@ -21,29 +35,63 @@ func _ready() -> void:
 	get_viewport().size_changed.connect(_update_safe_area)
 	visibility_changed.connect(_on_visibility_changed)
 	_update_safe_area()
-	_load_demo_session()
+	_api_request = HTTPRequest.new()
+	_api_request.timeout = 10.0
+	add_child(_api_request)
+	_api_request.request_completed.connect(_on_api_completed)
+	_presence_timer = Timer.new()
+	_presence_timer.wait_time = 3.0
+	_presence_timer.timeout.connect(_send_presence)
+	add_child(_presence_timer)
 
 func _style(color: Color, border: Color) -> StyleBoxFlat:
 	var style := StyleBoxFlat.new()
 	style.bg_color = color
 	style.border_color = border
 	style.set_border_width_all(1)
-	style.set_corner_radius_all(14)
+	style.set_corner_radius_all(2)
 	style.content_margin_left = 20
 	style.content_margin_right = 20
 	style.content_margin_top = 14
 	style.content_margin_bottom = 14
 	return style
 
+func _classic_button_style(filename: String) -> StyleBox:
+	var path: String = "res://assets/textures/ui/aom_original/" + filename
+	if not ResourceLoader.exists(path):
+		return null
+	var texture: Texture2D = load(path) as Texture2D
+	if texture == null:
+		return null
+	var atlas: AtlasTexture = AtlasTexture.new()
+	atlas.atlas = texture
+	atlas.region = Rect2(0.0, 0.0, texture.get_width() * 0.68, texture.get_height() * 0.5)
+	var style: StyleBoxTexture = StyleBoxTexture.new()
+	style.texture = atlas
+	style.texture_margin_left = 10.0
+	style.texture_margin_right = 10.0
+	style.texture_margin_top = 4.0
+	style.texture_margin_bottom = 4.0
+	return style
+
 func _build_ui() -> void:
 	var palette := Theme.new()
 	palette.default_font_size = 18
-	palette.set_color("font_color", "Label", Color("e6eaf2"))
-	palette.set_color("font_color", "Button", Color("f3d69b"))
+	palette.set_color("font_color", "Label", Color("f3e5bd"))
+	palette.set_color("font_color", "Button", Color("122c42"))
 	palette.set_stylebox("normal", "Button", _style(Color("192d47"), Color("546582")))
 	palette.set_stylebox("hover", "Button", _style(Color("294462"), Color("dfbd79")))
 	palette.set_stylebox("pressed", "Button", _style(Color("354961"), Color("dfbd79")))
 	palette.set_stylebox("focus", "Button", _style(Color("294462"), Color("f9d18c")))
+	var normal_style: StyleBox = _classic_button_style("ui_pregame_button.png")
+	var hover_style: StyleBox = _classic_button_style("ui_pregame_button_rollover.png")
+	var pressed_style: StyleBox = _classic_button_style("ui_pregame_button_clicked.png")
+	if normal_style != null:
+		palette.set_stylebox("normal", "Button", normal_style)
+	if hover_style != null:
+		palette.set_stylebox("hover", "Button", hover_style)
+	if pressed_style != null:
+		palette.set_stylebox("pressed", "Button", pressed_style)
 	palette.set_stylebox("normal", "LineEdit", _style(Color("0b1424"), Color("354860")))
 	palette.set_stylebox("focus", "LineEdit", _style(Color("111e30"), Color("dfbd79")))
 	theme = palette
@@ -52,6 +100,15 @@ func _build_ui() -> void:
 	background.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(background)
 	background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var artwork: TextureRect = TextureRect.new()
+	var background_path: String = "res://assets/textures/ui/aom_original/ui_pregame_transparency_background.png"
+	if ResourceLoader.exists(background_path):
+		artwork.texture = load(background_path) as Texture2D
+	artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	artwork.stretch_mode = TextureRect.STRETCH_SCALE
+	artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(artwork)
+	artwork.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_margin = MarginContainer.new()
 	add_child(_margin)
 	_margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -63,13 +120,13 @@ func _build_ui() -> void:
 	center.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(center)
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _style(Color("101e32"), Color("44516b")))
+	panel.add_theme_stylebox_override("panel", _style(Color("12283ce6"), Color("b69a61")))
 	center.add_child(panel)
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 16)
 	panel.add_child(content)
-	_label(content, "O L Y M P U S", 30)
-	_label(content, "PVP  /  ARENA DOS DEUSES", 16)
+	_label(content, "AGE OF MYTHOLOGY: OLYMPUS", 24)
+	_label(content, "MULTIJOGADOR  ·  PVP", 18)
 	_form = VBoxContainer.new()
 	_form.add_theme_constant_override("separation", 12)
 	content.add_child(_form)
@@ -93,38 +150,39 @@ func _build_ui() -> void:
 	reveal.toggled.connect(func(enabled: bool) -> void: _senha_input.secret = not enabled)
 	_form.add_child(reveal)
 	_button(_form, "ENTRAR NA ARENA", _request_login)
-	_label(_form, "Acesso local de teste: admin / admin", 14)
+	_button(_form, "CRIAR CONTA", _request_register)
+	_label(_form, "Usuário: 3 a 24 letras ASCII, números ou _. Senha: 8 a 128 caracteres.", 14)
 	_profile = VBoxContainer.new()
 	_profile.add_theme_constant_override("separation", 16)
 	_profile.visible = false
 	content.add_child(_profile)
-	_label(_profile, "Bem-vindo, admin", 24)
-	_label(_profile, "PERFIL DE DEMONSTRAÇÃO", 14)
-	_label(_profile, "Rating: —    Vitórias: —    Partidas: —", 15)
+	_profile_name = _label(_profile, "", 24)
+	_label(_profile, "PERFIL LOCAL DE DESENVOLVIMENTO", 14)
+	_profile_stats = _label(_profile, "", 15)
 	var service_status := Label.new()
-	service_status.text = "● MODO LOCAL  ·  SERVIÇO PVP OFFLINE"
+	service_status.text = "● SERVIDOR LOCAL DE DESENVOLVIMENTO"
 	service_status.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	service_status.add_theme_color_override("font_color", Color("#e9a45b"))
 	service_status.add_theme_font_size_override("font_size", 14)
 	_profile.add_child(service_status)
-	_label(_profile, "Partidas online e ranqueadas\nem desenvolvimento.", 16)
-	var pvp_actions := HBoxContainer.new()
-	pvp_actions.alignment = BoxContainer.ALIGNMENT_CENTER
-	pvp_actions.add_theme_constant_override("separation", 8)
-	_profile.add_child(pvp_actions)
-	for action_name: String in ["PARTIDA RÁPIDA", "RANQUEADA", "AMIGOS"]:
-		var action_button := Button.new()
-		action_button.text = action_name
-		action_button.disabled = true
-		action_button.custom_minimum_size = Vector2(130, 52)
-		action_button.tooltip_text = "Disponível quando o serviço PVP estiver conectado."
-		pvp_actions.add_child(action_button)
-	var account_button := Button.new()
-	account_button.text = "CONFIGURAÇÕES DA CONTA"
-	account_button.disabled = true
-	account_button.custom_minimum_size.y = 52
-	account_button.tooltip_text = "Disponível quando o serviço de contas estiver conectado."
-	_profile.add_child(account_button)
+	_state = _label(_profile, "", 17)
+	_modes = VBoxContainer.new()
+	_profile.add_child(_modes)
+	_button(_modes, "PARTIDA RÁPIDA", _arena.bind("queue", {"mode":"quick"}))
+	_button(_modes, "RANQUEADA", _arena.bind("queue", {"mode":"ranked"}))
+	_confirm = _button(_profile, "PRONTO", _arena.bind("ready"))
+	_cancel = _button(_profile, "CANCELAR", _cancel_search)
+	_confirm.hide()
+	_cancel.hide()
+	_resign_dialog = ConfirmationDialog.new()
+	_resign_dialog.dialog_text = "Desistir da partida conta como derrota. Continuar?"
+	_resign_dialog.confirmed.connect(_arena.bind("resign"))
+	add_child(_resign_dialog)
+	_button(_profile, "AMIGOS E CONVITES", _list.bind("friends"))
+	_button(_profile, "CLASSIFICAÇÃO", _list.bind("ranking"))
+	_button(_profile, "HISTÓRICO", _list.bind("history"))
+	_details = VBoxContainer.new()
+	_profile.add_child(_details)
 	_button(_profile, "SAIR DA CONTA", _logout)
 	_status_label = _label(content, "", 16)
 	_button(content, "VOLTAR", _back)
@@ -137,29 +195,241 @@ func _label(parent: Control, text: String, font_size: int) -> Label:
 	parent.add_child(label)
 	return label
 
-func _button(parent: Control, text: String, callback: Callable) -> void:
+func _button(parent: Control, text: String, callback: Callable) -> Button:
 	var button := Button.new()
 	button.text = text
 	button.custom_minimum_size.y = 56
 	button.pressed.connect(callback)
 	parent.add_child(button)
+	return button
 
 func _request_login() -> void:
-	if not _pvp_service.login(_usuario_input.text, _senha_input.text):
-		_status_label.text = "Usuário ou senha incorretos."
-		_senha_input.clear()
-		_senha_input.grab_focus()
+	_send_credentials("login")
+
+func _request_register() -> void:
+	_send_credentials("register")
+
+func _send_credentials(action: String) -> void:
+	if not _pending_action.is_empty():
 		return
-	_senha_input.clear()
-	_save_demo_session()
-	_form.hide()
-	_profile.show()
-	_status_label.text = "Sessão local iniciada."
-	login_solicitado.emit("admin")
+	var username: String = _usuario_input.text.strip_edges()
+	var valid_name: bool = username.length() >= 3 and username.length() <= 24
+	for character: String in username:
+		if not character in "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789_":
+			valid_name = false
+	if not valid_name:
+		_status_label.text = "Usuário inválido: use 3 a 24 letras sem acento, números ou _."
+		return
+	if _senha_input.text.length() < 8 or _senha_input.text.length() > 128:
+		_status_label.text = "A senha deve ter entre 8 e 128 caracteres."
+		return
+	var payload: String = JSON.stringify({"username": username, "password": _senha_input.text})
+	_start_request(action, HTTPClient.METHOD_POST, payload)
+
+func _start_request(action: String, method: HTTPClient.Method, payload: String = "") -> void:
+	if not _pending_action.is_empty():
+		return
+	_pending_action = action
+	var headers: PackedStringArray = ["Content-Type: application/json"]
+	if not _token.is_empty():
+		headers.append("Authorization: Bearer " + _token)
+	var error: Error = _api_request.request(api_url + "/" + action, headers, method, payload)
+	if error != OK:
+		_pending_action = ""
+		_status_label.text = "Não foi possível iniciar a conexão com o servidor local."
+
+func _on_api_completed(result: int, code: int, _headers: PackedStringArray, body: PackedByteArray) -> void:
+	var action: String = _pending_action
+	_pending_action = ""
+	if result != HTTPRequest.RESULT_SUCCESS:
+		_status_label.text = "Servidor local indisponível. Inicie a API PVP neste aparelho."
+		return
+	if code < 200 or code >= 300:
+		if not _token.is_empty() and code == 401:
+			_clear_details()
+			MultiplayerManager.close_arena(str(_game.get("id","")))
+			_game = {}
+			_presence_timer.stop()
+			_token = ""
+			_profile.hide()
+			_form.show()
+			_status_label.text = "Sessão expirada. Entre novamente."
+			return
+		if action == "arena":
+			var failure: Variant = JSON.parse_string(body.get_string_from_utf8())
+			var reason: String = str(failure.get("error","")) if failure is Dictionary else ""
+			var errors: Dictionary = {"unknown_player":"Jogador inválido ou inexistente.", "already_linked":"Amizade ou pedido já existe.", "expired":"Convite ou partida expirou.", "busy":"Um dos jogadores está ocupado."}
+			_status_label.text = str(errors.get(reason,"Ação indisponível. Atualize e tente novamente."))
+		elif code == 409:
+			_status_label.text = "Este nome de usuário já está em uso."
+		elif code == 401:
+			_status_label.text = "Usuário ou senha incorretos."
+		elif code == 400:
+			_status_label.text = "Dados inválidos. Confira o usuário e a senha."
+		else:
+			_status_label.text = "Falha do servidor (%d). Tente novamente." % code
+		return
+	var decoded: Variant = JSON.parse_string(body.get_string_from_utf8())
+	if not decoded is Dictionary:
+		_status_label.text = "Resposta inválida do servidor."
+		return
+	var data: Dictionary = decoded
+	if action == "arena":
+		_update_arena(data)
+	elif action in ["friends","history","ranking"]:
+		_show_list(action, data)
+	elif action == "register":
+		_senha_input.clear()
+		_status_label.text = "Conta criada. Entre com sua senha."
+	elif action == "login":
+		_senha_input.clear()
+		_token = String(data.get("token", ""))
+		if _token.is_empty():
+			_status_label.text = "Resposta de login incompleta."
+			return
+		_start_request("profile", HTTPClient.METHOD_GET)
+	elif action == "profile":
+		var username: String = String(data.get("username", ""))
+		_name = username
+		_profile_name.text = "Bem-vindo, " + username
+		_profile_stats.text = "Rating: %d    Vitórias: %d    Derrotas: %d" % [int(data.get("rating", 0)), int(data.get("wins", 0)), int(data.get("losses", 0))]
+		_form.hide()
+		_profile.show()
+		_status_label.text = "Conectado ao servidor local de desenvolvimento."
+		login_solicitado.emit(username)
+		_presence_timer.start()
+		_send_presence()
+
+func _arena(action: String, fields: Dictionary = {}) -> void:
+	if not _pending_action.is_empty() or _token.is_empty():
+		return
+	_command = action
+	var payload: Dictionary = fields.duplicate()
+	payload.action = action
+	if not _game.is_empty():
+		payload.id = _game.id
+	_start_request("arena", HTTPClient.METHOD_POST, JSON.stringify(payload))
+
+func _send_presence() -> void:
+	_arena("status")
+
+func _cancel_search() -> void:
+	if _game.get("started") != null:
+		_resign_dialog.popup_centered()
+	else:
+		_arena("cancel")
+
+func _update_arena(data: Dictionary) -> void:
+	var previous: String = str(_game.get("id", ""))
+	_game = data.get("game", {})
+	var queue: String = str(data.get("queue", ""))
+	var idle: bool = queue.is_empty() and _game.is_empty()
+	_modes.visible = idle
+	_cancel.visible = not idle
+	_cancel.text = "CANCELAR BUSCA" if _game.is_empty() else "CANCELAR PARTIDA"
+	_confirm.hide()
+	if previous != str(_game.get("id", "")) and not previous.is_empty():
+		MultiplayerManager.close_arena(previous)
+	if _game.is_empty():
+		_state.text = "Escolha uma modalidade" if idle else "Buscando adversário · " + _mode_name(queue)
+		if data.has("outcome"):
+			_status_label.text = "Partida encerrada. Confira o histórico."
+			_start_request("profile", HTTPClient.METHOD_GET)
+		elif _command in ["add", "remove", "accept", "invite", "decline"]:
+			_status_label.text = "Convite enviado." if _command == "invite" else "Lista atualizada."
+			_start_request("friends", HTTPClient.METHOD_GET)
+		return
+	var host: bool = _game.host == _name
+	var opponent: String = _game.guest if host else _game.host
+	_state.text = "%s · %s × %s" % [_mode_name(_game.mode), _name, opponent]
+	if _game.started != null:
+		_cancel.text = "DESISTIR"
+		_state.text += "\nPartida em andamento"
+		MultiplayerManager.launch_arena(_game)
+		return
+	_confirm.visible = not bool(_game.host_ready if host else _game.guest_ready)
+	if not _game.host_ready or not _game.guest_ready:
+		_state.text += "\nConfirme sua presença" if _confirm.visible else "\nAguardando " + opponent
+		return
+	_state.text += "\nConectando ao adversário…"
+	if host or int(_game.port) != 0:
+		var port: int = MultiplayerManager.prepare_arena(_game, _name, _token, api_url)
+		if port <= 0:
+			_status_label.text = "Falha ao preparar a partida. Cancele e tente de novo."
+		elif host and not _game.port:
+			_arena("listen", {"port": port})
+		elif host and MultiplayerManager.connected_players.size() == 2:
+			_arena("start")
+
+func _mode_name(mode: String) -> String:
+	return str({"quick":"Rápida", "ranked":"Ranqueada", "friendly":"Amistosa"}.get(mode, mode))
+
+func _list(path: String) -> void:
+	_start_request(path, HTTPClient.METHOD_GET)
+
+func _clear_details() -> void:
+	for child: Node in _details.get_children():
+		_details.remove_child(child)
+		child.queue_free()
+
+func _show_list(path: String, data: Dictionary) -> void:
+	_clear_details()
+	var title: String = {"ranking":"Classificação", "friends":"Amigos", "history":"Histórico"}[path]
+	_label(_details, title, 20)
+	if path == "friends":
+		var input: LineEdit = LineEdit.new()
+		input.placeholder_text = "Nome do jogador"
+		input.max_length = 24
+		input.custom_minimum_size.y = 48
+		_details.add_child(input)
+		_button(_details, "ADICIONAR", func() -> void: _arena("add", {"username":input.text.strip_edges()}))
+	var rows: Array = data.get("players" if path == "ranking" else path, [])
+	if rows.is_empty():
+		_label(_details, "Nenhum registro.", 16)
+	var rank: int = 0
+	for row: Dictionary in rows:
+		rank += 1
+		if path == "ranking":
+			_label(_details, "%d. %s · %d Elo · %d V / %d D" % [rank,row.username,row.rating,row.wins,row.losses], 16)
+		elif path == "history":
+			var results: Dictionary = {"victory":"Vitória","defeat":"Derrota","draw":"Empate","abandoned":"Interrompida","disputed":"Em disputa"}
+			_label(_details, "%s · %s · %s · %+d Elo" % [_mode_name(row.mode), row.opponent, results.get(row.result,row.result),row.delta], 16)
+		else:
+			_friend_row(row)
+	_button(_details, "ATUALIZAR", _list.bind(path))
+	_button(_details, "FECHAR", _clear_details)
+
+func _friend_row(row: Dictionary) -> void:
+	var player: String = row.username
+	var target: Dictionary = {"username":player}
+	var state: String = "Pedido enviado" if row.kind == "sent" else "Pedido recebido"
+	if row.kind == "friend":
+		state = "Em partida" if row.playing else ("Online" if row.online else "Offline")
+	_label(_details, player + " · " + state, 17)
+	if row.kind == "received":
+		_button(_details, "ACEITAR", _arena.bind("accept",target))
+	elif row.get("invite",false):
+		_button(_details, "JOGAR AMISTOSA", _arena.bind("join",target))
+		_button(_details, "RECUSAR CONVITE", _arena.bind("decline",target))
+	elif row.get("online",false) and not row.get("playing",false):
+		_button(_details, "CONVIDAR", _arena.bind("invite",target))
+	_button(_details, "REMOVER" if row.kind == "friend" else "CANCELAR PEDIDO", _arena.bind("remove",target))
 
 func _logout() -> void:
-	_pvp_service.logout()
-	_remove_demo_session()
+	_clear_details()
+	MultiplayerManager.close_arena(str(_game.get("id","")))
+	_game = {}
+	_state.text = ""
+	_modes.show()
+	_cancel.hide()
+	_confirm.hide()
+	_presence_timer.stop()
+	if not _pending_action.is_empty():
+		_api_request.cancel_request()
+		_pending_action = ""
+	if not _token.is_empty() and _pending_action.is_empty():
+		_start_request("logout", HTTPClient.METHOD_POST)
+	_token = ""
 	_profile.hide()
 	_form.show()
 	_senha_input.clear()
@@ -193,22 +463,3 @@ func _update_safe_area() -> void:
 
 func show_status(message: String) -> void:
 	_status_label.text = message
-
-func _save_demo_session() -> void:
-	var session := ConfigFile.new()
-	session.set_value("pvp_demo", "username", "admin")
-	session.save("user://pvp_demo_session.cfg")
-
-func _load_demo_session() -> void:
-	var session := ConfigFile.new()
-	if session.load("user://pvp_demo_session.cfg") != OK:
-		return
-	if String(session.get_value("pvp_demo", "username", "")) != "admin":
-		return
-	if _form != null and _profile != null:
-		_form.hide()
-		_profile.show()
-		_status_label.text = "Sessão local restaurada."
-
-func _remove_demo_session() -> void:
-	DirAccess.remove_absolute("user://pvp_demo_session.cfg")
