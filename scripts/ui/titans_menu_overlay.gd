@@ -343,7 +343,13 @@ func _on_lan_join_requested(ip: String) -> void:
 	var player_name: String = "Player"
 	if OlympusProfileManager != null:
 		player_name = String(OlympusProfileManager.player_name)
-	var error_code: Error = MultiplayerManager.join_game(ip, MultiplayerManager.DEFAULT_PORT, player_name, GameState.active_pantheon)
+	var host: String = ip
+	var port: int = MultiplayerManager.DEFAULT_PORT
+	var separator: int = ip.rfind(":")
+	if separator > 0 and ip.count(":") == 1:
+		host = ip.substr(0, separator)
+		port = int(ip.substr(separator + 1))
+	var error_code: Error = MultiplayerManager.join_game(host, port, player_name, GameState.active_pantheon)
 	if error_code != OK:
 		_lan_screen.show_status("Could not connect (error %d)." % error_code)
 	else:
