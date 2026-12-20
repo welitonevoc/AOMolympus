@@ -983,6 +983,11 @@ func _create_player_row(slot_id: int) -> Dictionary:
 	var color_swatch := ColorRect.new()
 	color_swatch.custom_minimum_size = Vector2(22, 22)
 	row.add_child(color_swatch)
+	var color_button := Button.new()
+	color_button.text = "●"
+	color_button.custom_minimum_size = Vector2(34, 48)
+	color_button.pressed.connect(_on_slot_color_pressed.bind(slot_id))
+	row.add_child(color_button)
 	var name_label := Label.new()
 	name_label.custom_minimum_size.x = 120
 	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -1012,7 +1017,21 @@ func _create_player_row(slot_id: int) -> Dictionary:
 	kick_button.custom_minimum_size = Vector2(80, 48)
 	kick_button.pressed.connect(_on_slot_kick_pressed.bind(slot_id))
 	row.add_child(kick_button)
-	return {"root": row, "color": color_swatch, "name": name_label, "god": god_button, "team": team_select, "ready": ready_indicator, "ai": ai_button, "kick": kick_button}
+	return {"root": row, "color": color_swatch, "color_button": color_button, "name": name_label, "god": god_button, "team": team_select, "ready": ready_indicator, "ai": ai_button, "kick": kick_button}
+
+
+func _on_slot_color_pressed(slot_id: int) -> void:
+	if not is_host or MultiplayerManager == null:
+		return
+	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	if not ai_slots.has(slot_id):
+		return
+	var ai_info: Dictionary = ai_slots[slot_id]
+	ai_info["color_id"] = (int(ai_info.get("color_id", slot_id - 1)) + 1) % MultiplayerManager.PLAYER_COLORS.size()
+	ai_slots[slot_id] = ai_info
+	MultiplayerManager.match_config["ai_slots"] = ai_slots
+	_broadcast_settings()
+	_refresh_players_ui()
 
 func _on_slot_ai_pressed(slot_id: int) -> void:
 	if not is_host or MultiplayerManager == null:
@@ -1096,6 +1115,9 @@ func _refresh_players_ui() -> void:
 		var ai_button: Button = row["ai"] as Button
 		ai_button.text = "IA %s" % String(ai_info.get("difficulty", "normal")).capitalize() if not ai_info.is_empty() else "+ IA"
 		ai_button.visible = is_host
+		var color_button: Button = row["color_button"] as Button
+		color_button.visible = is_host and not ai_info.is_empty()
+		color_button.modulate = MultiplayerManager.PLAYER_COLORS[clampi(int(ai_info.get("color_id", slot_id - 1)), 0, 11)]
 		var kick_button: Button = row["kick"] as Button
 		kick_button.visible = is_host and occupied and (not local_row)
 
