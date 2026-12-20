@@ -1210,7 +1210,8 @@ func _on_projectile_requested(
 	kind: String
 ) -> void:
 	var proj := ProjectileActor.new()
-	proj.launch(start_pos, target, damage, p_faction, p_pantheon, kind)
+	var attacker_team_id: int = GameState.local_team_id if p_faction == "player" else 2
+	proj.launch(start_pos, target, damage, p_faction, p_pantheon, kind, attacker_team_id)
 	_projectiles_root.add_child(proj)
 
 

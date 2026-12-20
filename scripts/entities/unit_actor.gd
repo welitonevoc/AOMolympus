@@ -729,8 +729,8 @@ func apply_freeze(seconds: float) -> void:
 	_freeze_timer = maxf(_freeze_timer, seconds)
 
 
-func take_damage(amount: float, attacker_faction: String, attacker_pantheon: String = "", damage_type: String = "hack") -> void:
-	if _dead or attacker_faction == faction:
+func take_damage(amount: float, attacker_faction: String, attacker_pantheon: String = "", damage_type: String = "hack", attacker_team_id: int = -1) -> void:
+	if _dead or attacker_faction == faction or (attacker_team_id > 0 and int(get_meta("team_id", -1)) == attacker_team_id):
 		return
 	if GameState.nomad_ceasefire_timer > 0.0 and attacker_faction in ["player", "enemy"]:
 		return

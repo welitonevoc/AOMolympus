@@ -8,6 +8,7 @@ var _target: Node3D = null
 var _damage: float = 10.0
 var _attacker_faction: String = "player"
 var _attacker_pantheon: String = "greek"
+var _attacker_team_id: int = -1
 var _flight_time: float = 0.45
 var _elapsed: float = 0.0
 var _arc_height: float = 2.4
@@ -19,7 +20,8 @@ func launch(
 	damage: float,
 	attacker_faction: String,
 	attacker_pantheon: String,
-	kind: String = "arrow"
+	kind: String = "arrow",
+	attacker_team_id: int = -1
 ) -> void:
 	_start_pos = start_pos
 	_target = target
@@ -27,6 +29,7 @@ func launch(
 	_damage = damage
 	_attacker_faction = attacker_faction
 	_attacker_pantheon = attacker_pantheon
+	_attacker_team_id = attacker_team_id
 
 	var dist: float = start_pos.distance_to(_last_target_pos)
 	_flight_time = clampf(dist / 26.0, 0.18, 0.72)
@@ -74,5 +77,5 @@ func _process(delta: float) -> void:
 
 	if t >= 1.0:
 		if is_instance_valid(_target) and _target.has_method("take_damage"):
-			_target.take_damage(_damage, _attacker_faction, _attacker_pantheon)
+			_target.take_damage(_damage, _attacker_faction, _attacker_pantheon, "hack", _attacker_team_id)
 		queue_free()
