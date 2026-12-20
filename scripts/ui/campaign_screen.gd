@@ -8,7 +8,7 @@ signal voltar_solicitado()
 
 var _lista_missoes: ItemList
 var _campanha_atual: String = "aom"
-const MISSION_IDS: Array[String] = ["act1_m1", "act1_m2", "act1_m3"]
+var _mission_ids: Array[String] = []
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -44,9 +44,14 @@ func _montar_ui() -> void:
 
 	_lista_missoes = ItemList.new()
 	_lista_missoes.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	var mission_names: Array[String] = ["Omens", "Consequences", "Scratching the Surface"]
-	for index: int in range(MISSION_IDS.size()):
-		var mission_id: String = MISSION_IDS[index]
+	var missions: Array = OlympusCampaignSystem.MISSIONS if OlympusCampaignSystem != null else []
+	for mission: Dictionary in missions:
+		_mission_ids.append(String(mission.get("id", "")))
+	var mission_names: Array[String] = []
+	for mission: Dictionary in missions:
+		mission_names.append(String(mission.get("title", mission.get("name", mission.get("id", "Missão")))))
+	for index: int in range(_mission_ids.size()):
+		var mission_id: String = _mission_ids[index]
 		var unlocked: bool = OlympusCampaignSystem.instance == null or OlympusCampaignSystem.instance.is_mission_unlocked(mission_id)
 		var completed: bool = OlympusCampaignSystem.instance != null and OlympusCampaignSystem.instance.is_mission_completed(mission_id)
 		var suffix: String = " — CONCLUÍDA (rejogar)" if completed else (" — BLOQUEADA" if not unlocked else "")
@@ -69,7 +74,7 @@ func _montar_ui() -> void:
 func _on_jogar() -> void:
 	var sel := _lista_missoes.get_selected_items()
 	var idx: int = int(sel[0]) if sel.size() > 0 else 0
-	if idx < 0 or idx >= MISSION_IDS.size() or _lista_missoes.is_item_disabled(idx):
+	if idx < 0 or idx >= _mission_ids.size() or _lista_missoes.is_item_disabled(idx):
 		return
 	missao_selecionada.emit(_campanha_atual, idx)
 
