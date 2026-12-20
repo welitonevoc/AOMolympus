@@ -311,6 +311,8 @@ func _dispatch_command(command_name: String, payload: Dictionary) -> void:
 	if not is_multiplayer_active:
 		return
 	payload["sender_faction"] = get_local_faction()
+	payload["sender_slot_id"] = int(local_player_info.get("slot_id", 1))
+	payload["sender_team_id"] = int(local_player_info.get("team_id", 1))
 	if is_host:
 		rpc("rpc_receive_command", command_name, payload)
 	else:
@@ -386,7 +388,10 @@ func rpc_submit_command(command_name: String, data: Dictionary) -> void:
 		return
 	var sender_id: int = multiplayer.get_remote_sender_id()
 	if connected_players.has(sender_id):
-		data["sender_faction"] = String(connected_players[sender_id].get("faction", "enemy"))
+		var sender_info: Dictionary = connected_players[sender_id]
+		data["sender_faction"] = String(sender_info.get("faction", "enemy"))
+		data["sender_slot_id"] = int(sender_info.get("slot_id", 2))
+		data["sender_team_id"] = int(sender_info.get("team_id", 2))
 	# Host autoritativo retransmite o comando validado para todos (incluindo ele mesmo)
 	rpc("rpc_receive_command", command_name, data)
 

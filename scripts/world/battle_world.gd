@@ -1869,7 +1869,11 @@ func _on_mp_command_received(command_name: String, data: Dictionary) -> void:
 					u.command_build(b)
 		"spawn_unit":
 			var spos: Vector3 = _parse_pos_safe(data.get("pos", []))
-			spawn_unit(String(data.get("kind", "villager")), spos, String(data.get("faction", "player")), String(data.get("pantheon", GameState.active_pantheon)))
+			var spawned_unit: UnitActor = spawn_unit(String(data.get("kind", "villager")), spos, String(data.get("faction", "player")), String(data.get("pantheon", GameState.active_pantheon)))
+			if spawned_unit != null:
+				spawned_unit.set_meta("slot_id", int(data.get("sender_slot_id", spawned_unit.get_meta("slot_id", 1))))
+				spawned_unit.set_meta("team_id", int(data.get("sender_team_id", spawned_unit.get_meta("team_id", 1))))
+				_apply_slot_color(spawned_unit, int(spawned_unit.get_meta("slot_id", 1)))
 		"cast_divine_power":
 			var ppos: Vector3 = _parse_pos_safe(data.get("pos", []))
 			if _power_system != null and _power_system.has_method("cast_power"):
