@@ -41,7 +41,12 @@ func set_match_summary(result: String, stats: Dictionary = {}) -> void:
 	var won: bool = result.to_lower() in ["victory", "victória", "win"]
 	_result_label.text = "VITÓRIA" if won else "DERROTA"
 	_result_label.add_theme_color_override("font_color", Color("#f6d365") if won else Color("#ef6a6a"))
-	_stats_label.text = "Partida encerrada\n%s" % (JSON.stringify(stats) if not stats.is_empty() else "Estatísticas detalhadas serão exibidas aqui.")
+	var lines: Array[String] = ["Partida encerrada"]
+	for key: Variant in stats.keys():
+		lines.append("%s: %s" % [String(key), String(stats[key])])
+	if stats.is_empty():
+		lines.append("Estatísticas detalhadas serão exibidas aqui.")
+	_stats_label.text = "\n".join(lines)
 
 
 func set_campaign_next_available(available: bool) -> void:
