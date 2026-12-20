@@ -1585,7 +1585,8 @@ func _build_campaign_modal() -> void:
 	var profile: Node = get_node_or_null("/root/OlympusProfileManager")
 	if profile != null and profile.get("completed_campaign_chapters") is Array:
 		completed_chapters = profile.get("completed_campaign_chapters")
-	for cid in chapter_order:
+	for chapter_index: int in chapter_order.size():
+		var cid: String = chapter_order[chapter_index]
 		var ch_btn := Button.new()
 		var chapter_text: String = ""
 		if cid == "olympus_dawn": chapter_text = "Cap. I\n(Olimpo)"
@@ -1594,7 +1595,9 @@ func _build_campaign_modal() -> void:
 		elif cid == "atlantis_rise": chapter_text = "Cap. IV\n(Atlântida)"
 		elif cid == "erebus_reckoning": chapter_text = "Cap. V\n(Érebo)"
 		ch_btn.text = chapter_text + ("\n✓ CONCLUÍDO" if completed_chapters.has(cid) else "")
-		ch_btn.tooltip_text = "Capítulo concluído — jogar novamente" if completed_chapters.has(cid) else "Selecionar capítulo"
+		var locked: bool = chapter_index > 0 and not completed_chapters.has(chapter_order[chapter_index - 1])
+		ch_btn.disabled = locked
+		ch_btn.tooltip_text = "Concluído — jogar novamente" if completed_chapters.has(cid) else ("Bloqueado — conclua o capítulo anterior" if locked else "Selecionar capítulo")
 		ch_btn.set_meta("completed", completed_chapters.has(cid))
 		ch_btn.custom_minimum_size = Vector2(150, 48)
 		ch_btn.add_theme_font_size_override("font_size", 12)
