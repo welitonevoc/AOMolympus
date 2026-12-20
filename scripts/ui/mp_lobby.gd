@@ -90,6 +90,7 @@ var _local_slot_id: int = 1
 var _room_config_controls: Array[Control] = []
 var _selected_map_id: String = "mediterranean"
 var _ready_guard: bool = false
+var _slots_summary_label: Label
 
 func _ready() -> void:
 	_build_ui()
@@ -301,6 +302,10 @@ func _build_ui() -> void:
 	players_panel.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	left_col.add_child(players_panel)
 	var players_content: VBoxContainer = players_panel.get_node("InnerVBox") as VBoxContainer
+	_slots_summary_label = Label.new()
+	_slots_summary_label.text = "0/12 participantes · 12 slots disponíveis"
+	_slots_summary_label.add_theme_color_override("font_color", Color("#94a3b8"))
+	players_content.add_child(_slots_summary_label)
 	var player_scroll := ScrollContainer.new()
 	player_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	player_scroll.custom_minimum_size.y = 160
@@ -615,11 +620,11 @@ func _on_connect_pressed() -> void:
 	if code.is_empty():
 		return
 	var parts: Array[String] = code.split(" ")
-	if len(parts) != 2 or not parts[0].is_alpha():
+	if len(parts) < 2:
 		return
 	var host: String = parts[0]
 	var port: int = int(parts[1])
-	var room_code: String = parts[2].strip_edges().to_upper()
+	var room_code: String = parts[2].strip_edges().to_upper() if len(parts) > 2 else ""
 	local_player_info["room_code"] = room_code
 	multiplayer_peer = multiplayer.multiplayer_peer as ENetMultiplayerPeer
 	is_host = false
@@ -1050,6 +1055,16 @@ func _refresh_players_ui() -> void:
 		_local_slot_id = int(MultiplayerManager.local_player_info.get("slot_id", 1))
 	else:
 		_local_slot_id = 1
+	var occupied_count: int = 0
+	var ai_slots_summary: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	for candidate: Dictionary in players.values():
+		if not candidate.is_empty():
+			occupied_count += 1
+	for slot_key: Variant in ai_slots_summary:
+		if not players.values().any(func(candidate: Dictionary) -> bool: return int(candidate.get("slot_id", -1)) == int(slot_key)):
+			occupied_count += 1
+	if _slots_summary_label != null:
+		_slots_summary_label.text = "%d/%d participantes · %d slots disponíveis" % [occupied_count, MAX_PLAYERS, MAX_PLAYERS - occupied_count]
 	for slot_id: int in range(1, MAX_PLAYERS + 1):
 		var row: Dictionary = _player_rows[slot_id]
 		var entry: Dictionary = {}
