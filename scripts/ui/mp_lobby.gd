@@ -919,8 +919,8 @@ func _broadcast_settings() -> void:
 					players[int(peer_id)]["ready"] = false
 		var map_size: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
 		var biome_id: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("default_biome", "mediterranean"))
-		MultiplayerManager.update_match_config(biome_id, _selected_map_id, map_size, GameState.map_seed)
 		MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
+		MultiplayerManager.update_match_config(biome_id, _selected_map_id, map_size, GameState.map_seed)
 		MultiplayerManager.rpc("rpc_sync_lobby", MultiplayerManager.connected_players, MultiplayerManager.match_config)
 
 func _on_chat_submitted(text: String) -> void:
