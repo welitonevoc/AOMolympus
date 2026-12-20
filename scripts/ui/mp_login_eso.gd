@@ -98,6 +98,17 @@ func _build_ui() -> void:
 	_label(_profile, "Bem-vindo, admin", 24)
 	_label(_profile, "PERFIL DE DEMONSTRAÇÃO", 14)
 	_label(_profile, "Partidas online e ranqueadas\nem desenvolvimento.", 16)
+	var pvp_actions := HBoxContainer.new()
+	pvp_actions.alignment = BoxContainer.ALIGNMENT_CENTER
+	pvp_actions.add_theme_constant_override("separation", 8)
+	_profile.add_child(pvp_actions)
+	for action_name: String in ["PARTIDA RÁPIDA", "RANQUEADA", "AMIGOS"]:
+		var action_button := Button.new()
+		action_button.text = action_name
+		action_button.disabled = true
+		action_button.custom_minimum_size = Vector2(130, 52)
+		action_button.tooltip_text = "Disponível quando o serviço PVP estiver conectado."
+		pvp_actions.add_child(action_button)
 	_button(_profile, "SAIR DA CONTA", _logout)
 	_status_label = _label(content, "", 16)
 	_button(content, "VOLTAR", _back)
