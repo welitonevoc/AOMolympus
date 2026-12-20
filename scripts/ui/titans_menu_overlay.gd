@@ -383,6 +383,9 @@ func _on_game_browser_join_requested(room_info: Dictionary) -> void:
 	if ip.is_empty():
 		_game_browser.set_status("A sala selecionada não tem um endereço IP válido.")
 		return
+	if int(room_info.get("players", 0)) >= int(room_info.get("max", MultiplayerManager.MAX_PLAYERS)):
+		_game_browser.set_status("Esta sala está cheia.")
+		return
 	var player_name: String = _get_multiplayer_player_name("Jogador")
 	var error_code: Error = MultiplayerManager.join_game(ip, port, player_name, GameState.active_pantheon)
 	if error_code != OK:
