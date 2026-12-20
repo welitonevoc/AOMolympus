@@ -66,6 +66,10 @@ func _format_stat_value(key: String, value: Variant) -> String:
 		return {"easy": "Modo História", "normal": "Moderado", "hard": "Heroico", "titan": "Titã"}.get(String(value), String(value))
 	if key == "Condição":
 		return {"conquest": "Conquista", "supremacy": "Supremacia", "wonder": "Maravilha", "relics": "Relíquias", "sudden_death": "Morte súbita"}.get(String(value), String(value))
+	if key == "Deus":
+		return {"zeus_major": "Zeus", "poseidon_major": "Poseidon", "hades_major": "Hades", "ra_major": "Rá", "isis_major": "Ísis", "set_major": "Set", "thor_major": "Thor", "odin_major": "Odin", "loki_major": "Loki", "cronus_major": "Cronos", "oranos_major": "Urano", "gaia_major": "Gaia"}.get(String(value), String(value))
+	if key == "Mapa":
+		return {"mediterranean": "Mediterrâneo", "nile_desert": "Deserto do Nilo", "nordic_tundra": "Tundra Nórdica", "erebus_volcanic": "Érebo Vulcânico"}.get(String(value), String(value).replace("_", " ").capitalize())
 	return String(value)
 
 
