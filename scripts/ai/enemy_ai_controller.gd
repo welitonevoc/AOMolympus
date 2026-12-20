@@ -21,6 +21,7 @@ var _profile: Dictionary = {}
 var _economy_mgr := AIEconomyManager.new()
 var _god_power_evaluator := AIGodPowerEvaluator.new()
 var _military_mgr := AIMilitaryManager.new()
+var _scenario_adapter := ScenarioAIAdapter.new()
 
 var _think_timer: float = 0.0
 var _wave_timer: float = 0.0
@@ -47,6 +48,7 @@ func _ready() -> void:
 
 
 func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
+	_scenario_adapter.configure(String(GameState.active_campaign_id))
 	_rng.seed = GameState.map_seed + 777
 	_profile = AIPersonalityProfiles.pick_profile_for_pantheon(GameState.enemy_pantheon, GameState.ai_difficulty, _rng)
 	_economy_mgr.init_economy(_profile, GameState.enemy_pantheon)
@@ -82,6 +84,9 @@ func _on_match_started(_player_pid: String, _enemy_pid: String) -> void:
 	current_state = AIState.OPENING
 	_think_timer = float(diff["think_interval"]) + _rng.randf_range(0.05, 0.35)
 	_wave_timer = float(diff["wave_interval"]) * wave_mult + _rng.randf_range(0.2, 0.8)
+	var scripted_interval: float = _scenario_adapter.attack_interval(GameState.ai_difficulty)
+	if scripted_interval > 0.0:
+		_wave_timer = scripted_interval
 	_power_timer = 4.5 + _rng.randf_range(0.1, 0.5)
 
 	print("[EnemyAI] Partida iniciada contra %s (%s). Doutrina Tática: %s." % [
@@ -294,6 +299,8 @@ func _try_promote_atlantean_hero(army: Array) -> bool:
 
 
 func _recruit_tactical_unit(origin_pos: Vector3, smartness: float, emergency_local: bool = false) -> void:
+	if _get_enemy_military().size() >= _scenario_adapter.military_population_limit(GameState.ai_difficulty):
+		return
 	var chosen_kind: String = _choose_tactical_unit_kind(smartness)
 	var u_spec: Dictionary = PantheonCatalog.get_unit_spec(GameState.enemy_pantheon, chosen_kind)
 	var cost: Dictionary = u_spec.get("cost", {})
