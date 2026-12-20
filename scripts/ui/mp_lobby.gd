@@ -108,6 +108,8 @@ func _ready() -> void:
 			MultiplayerManager.connection_succeeded.connect(_on_manager_connection_succeeded)
 		if not MultiplayerManager.connection_failed.is_connected(_on_manager_connection_failed):
 			MultiplayerManager.connection_failed.connect(_on_manager_connection_failed)
+		if not MultiplayerManager.server_disconnected.is_connected(_on_manager_server_disconnected):
+			MultiplayerManager.server_disconnected.connect(_on_manager_server_disconnected)
 		if not MultiplayerManager.player_connected.is_connected(_on_manager_player_connected):
 			MultiplayerManager.player_connected.connect(_on_manager_player_connected)
 		if not MultiplayerManager.player_disconnected.is_connected(_on_manager_player_disconnected):
@@ -605,6 +607,16 @@ func _on_manager_connection_succeeded() -> void:
 
 func _on_manager_connection_failed() -> void:
 	_show_room_error("Falha na conexão com o Host. Confira IP e porta.")
+	host_btn.disabled = false
+	join_btn.disabled = false
+	ready_btn.disabled = true
+	start_btn.disabled = true
+
+
+func _on_manager_server_disconnected() -> void:
+	if is_host:
+		return
+	_show_room_error("O anfitrião encerrou a sala ou a conexão foi perdida.")
 	host_btn.disabled = false
 	join_btn.disabled = false
 	ready_btn.disabled = true
