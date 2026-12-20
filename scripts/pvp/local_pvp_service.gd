@@ -48,7 +48,16 @@ func record_match(won: bool, mode: String, opponent: String) -> void:
 	if not is_logged_in():
 		return
 	var profile: Dictionary = _data["accounts"][_active_user]
-	var delta: int = 25 if won else -20
+	var opponent_key: String = opponent.strip_edges().to_lower()
+	var opponent_rating: int = 1000
+	if _data["accounts"].has(opponent_key):
+		opponent_rating = int(_data["accounts"][opponent_key].get("rating", 1000))
+	var own_rating: int = int(profile.get("rating", 1000))
+	var expected: float = 1.0 / (1.0 + pow(10.0, float(opponent_rating - own_rating) / 400.0))
+	var actual: float = 1.0 if won else 0.0
+	var delta: int = int(roundf(32.0 * (actual - expected)))
+	if delta == 0:
+		delta = 1 if won else -1
 	profile["rating"] = maxi(0, int(profile.get("rating", 1000)) + delta)
 	profile["wins"] = int(profile.get("wins", 0)) + (1 if won else 0)
 	profile["losses"] = int(profile.get("losses", 0)) + (0 if won else 1)
