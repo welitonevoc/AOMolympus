@@ -25,6 +25,7 @@ var _ai_controller: Node
 var _power_system: Node3D
 var _post_game_menu: Control
 var _post_game_result: String = ""
+var _match_end_reason: String = ""
 var _battle_hud: Node = null  # Referência ao BattleScreen (Painel H)
 var _victory_rules: OlympusVictoryRules = null
 var _trigger_engine: OlympusTriggerEngine = null
@@ -90,6 +91,7 @@ func _ready() -> void:
 	_victory_rules = OlympusVictoryRules.new()
 	_victory_rules.name = "VictoryRules"
 	add_child(_victory_rules)
+	_victory_rules.victory_evaluated.connect(_on_victory_evaluated)
 
 	_trigger_engine = OlympusTriggerEngine.new()
 	_trigger_engine.name = "TriggerEngine"
@@ -165,6 +167,8 @@ func _on_match_ended(result: String) -> void:
 		"Mapa": GameState.active_biome,
 		"Poderes usados": GameState.powers_cast_count,
 	}
+	if not _match_end_reason.is_empty():
+		stats["Motivo"] = _match_end_reason
 	_post_game_menu.set_match_summary(result, stats)
 	var campaign_index: int = CampaignManager.CHAPTER_ORDER.find(GameState.active_campaign_id)
 	var has_next_chapter: bool = result == "victory" and campaign_index >= 0 and campaign_index + 1 < CampaignManager.CHAPTER_ORDER.size()
@@ -172,6 +176,10 @@ func _on_match_ended(result: String) -> void:
 	_post_game_menu.main_menu.connect(_return_to_main_menu)
 	_post_game_menu.replay_requested.connect(_replay_match)
 	_post_game_menu.campaign_next.connect(_continue_campaign)
+
+
+func _on_victory_evaluated(_mode: String, _winner_faction: String, reason: String) -> void:
+	_match_end_reason = reason
 
 
 func _return_to_main_menu() -> void:
