@@ -14,6 +14,8 @@ var _nome_input: LineEdit
 var _convidar_btn: Button
 var _mensagem_btn: Button
 var _status_label: Label
+var _remove_dialog: ConfirmationDialog
+var _pending_remove_name: String = ""
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -76,6 +78,11 @@ func _montar_ui() -> void:
 	_add_btn(botoes, "FECHAR", func() -> void: fechar_solicitado.emit())
 	_convidar_btn.disabled = true
 	_mensagem_btn.disabled = true
+	_remove_dialog = ConfirmationDialog.new()
+	_remove_dialog.title = "REMOVER AMIGO"
+	_remove_dialog.dialog_text = "Tem certeza de que deseja remover este amigo?"
+	_remove_dialog.confirmed.connect(_confirm_remove_friend)
+	add_child(_remove_dialog)
 
 func _on_friend_selected(_index: int) -> void:
 	_convidar_btn.disabled = false
@@ -98,12 +105,25 @@ func _on_remover() -> void:
 		return
 	var idx: int = int(sel[0])
 	var nome := _lista.get_item_text(idx)
-	_lista.remove_item(idx)
+	_pending_remove_name = nome
+	_remove_dialog.dialog_text = "Tem certeza de que deseja remover %s?" % nome
+	_remove_dialog.popup_centered(Vector2i(360, 150))
+
+func _confirm_remove_friend() -> void:
+	if _pending_remove_name.is_empty():
+		return
+	var nome: String = _pending_remove_name
+	_pending_remove_name = ""
+	for index in _lista.item_count:
+		if _lista.get_item_text(index) == nome:
+			_lista.remove_item(index)
+			break
 	if OlympusProfileManager != null:
 		OlympusProfileManager.remove_multiplayer_friend(nome)
 	remover_amigo_solicitado.emit(nome)
 	_convidar_btn.disabled = true
 	_mensagem_btn.disabled = true
+	_status_label.text = "%s foi removido da lista." % nome
 
 func _selected_friend_name() -> String:
 	var sel := _lista.get_selected_items()
