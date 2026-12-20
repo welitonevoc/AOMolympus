@@ -37,6 +37,11 @@ func _ready() -> void:
 	_status.text = "WebRTC direto · copie os códigos por um canal de confiança"
 	_status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	box.add_child(_status)
+	var help: Label = Label.new()
+	help.text = "1. Anfitrião cria a oferta e envia o código. 2. Convidado recebe a oferta, aplica e envia a resposta. 3. Anfitrião aplica a resposta. Se aparecerem novos candidatos, copie o código atualizado novamente."
+	help.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	help.add_theme_font_size_override("font_size", 14)
+	box.add_child(help)
 	_player = LineEdit.new()
 	_player.placeholder_text = "Nome do jogador"
 	_player.custom_minimum_size.y = 48
@@ -142,7 +147,7 @@ func _description_created(kind: String, sdp: String) -> void:
 		_status.text = "Não foi possível preparar a descrição local."
 		return
 	_description = {"type":kind, "sdp":sdp}
-	_status.text = "Aguarde os candidatos e copie seu código."
+	_status.text = "Resposta pronta. Copie seu código e envie ao outro jogador." if kind == "answer" else "Oferta pronta. Copie seu código e envie ao convidado."
 	_refresh_code()
 
 func _candidate_created(media: String, index: int, candidate: String) -> void:
@@ -213,7 +218,7 @@ func _apply_code() -> void:
 				_status.text = "Candidato recusado. Tente aplicar o código novamente."
 				return
 			_seen_candidates[key] = true
-	_status.text = "Dados aplicados. Envie seu código atualizado ao outro jogador."
+	_status.text = "Dados aplicados. " + ("Aguarde a conexão." if _host else "Copie sua resposta e envie ao anfitrião.")
 
 func _player_connected(_id: int, _info: Dictionary) -> void:
 	if _host and is_visible_in_tree():
