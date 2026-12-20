@@ -76,6 +76,7 @@ var handicap_percent_opt: OptionButton
 var population_limit_opt: OptionButton
 var starting_resources_opt: OptionButton
 var _other_settings: MPOtherSettingsScreen
+var _leave_room_dialog: ConfirmationDialog
 var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
@@ -1069,6 +1070,18 @@ func _players_to_network() -> Dictionary:
 	return network_players
 
 func _on_back_pressed() -> void:
+	if MultiplayerManager != null and MultiplayerManager.is_multiplayer_active:
+		if _leave_room_dialog == null:
+			_leave_room_dialog = ConfirmationDialog.new()
+			_leave_room_dialog.title = "SAIR DA SALA"
+			_leave_room_dialog.dialog_text = "Tem certeza de que deseja sair desta sala?"
+			_leave_room_dialog.confirmed.connect(_leave_room_confirmed)
+			add_child(_leave_room_dialog)
+		_leave_room_dialog.popup_centered(Vector2i(380, 160))
+		return
+	_leave_room_confirmed()
+
+func _leave_room_confirmed() -> void:
 	if MultiplayerManager != null:
 		MultiplayerManager.cleanup_network()
 		if MultiplayerManager.lan_server_found.is_connected(_on_lan_server_found):
