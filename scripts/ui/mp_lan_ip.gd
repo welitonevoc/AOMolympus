@@ -130,11 +130,17 @@ func _request_direct_ip() -> void:
 		show_status("Informe o endereço IP do anfitrião.")
 		_ip_input.grab_focus()
 		return
-	if not IP.is_valid_address(address):
+	var host: String = address
+	var port: int = MultiplayerManager.DEFAULT_PORT
+	var separator: int = address.rfind(":")
+	if separator > 0 and address.count(":") == 1:
+		host = address.substr(0, separator)
+		port = int(address.substr(separator + 1))
+	if not IP.is_valid_address(host) or port < 1 or port > 65535:
 		show_status("Endereço IP inválido. Use IPv4 ou IPv6 válido.")
 		_ip_input.grab_focus()
 		return
-	entrar_solicitado.emit(address)
+	entrar_solicitado.emit("%s:%d" % [host, port] if separator > 0 else host)
 
 func _add_btn(parent: Container, texto: String, acao: Callable) -> Button:
 	var btn := Button.new()
