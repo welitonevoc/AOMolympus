@@ -2233,9 +2233,22 @@ func _attach_zeus_god_head_and_armor(visual_root: Node3D) -> void:
 
 
 func _get_handicap_multiplier() -> float:
-	if faction != "player" or not MultiplayerManager.is_multiplayer_active:
+	if not MultiplayerManager.is_multiplayer_active:
 		return 1.0
 	if String(GameState.match_settings.get("handicap_mode", "normal")) != "free":
 		return 1.0
-	var player_data: Dictionary = MultiplayerManager.connected_players.get(multiplayer.get_unique_id(), MultiplayerManager.local_player_info)
+	var team_id: int = int(get_meta("team_id", GameState.local_team_id if faction == "player" else -1))
+	var player_data: Dictionary = {}
+	for candidate: Dictionary in MultiplayerManager.connected_players.values():
+		if int(candidate.get("team_id", -1)) == team_id:
+			player_data = candidate
+			break
+	if player_data.is_empty() and faction == "player":
+		player_data = MultiplayerManager.local_player_info
+	if player_data.is_empty():
+		var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+		for ai_info: Dictionary in ai_slots.values():
+			if int(ai_info.get("team_id", -1)) == team_id:
+				player_data = ai_info
+				break
 	return clampf(float(player_data.get("handicap_percent", 100.0)) / 100.0, 0.0, 5.0)
