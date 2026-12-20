@@ -432,7 +432,10 @@ func _update_arena(data: Dictionary) -> void:
 	var current_match_id: String = String(_game.get("id", ""))
 	if not current_match_id.is_empty() and current_match_id != _ledger_match_id:
 		_ledger_match_id = current_match_id
-		_ranked_ledger.create_match(_ledger_match_id, {"mode": String(_game.get("mode", "ranked")), "players": [_name, String(_game.get("host", "")), String(_game.get("guest", ""))]})
+		var replay_hash: String = RankedMatchLedgerScript.sha256_hex("pending|" + _ledger_match_id)
+		var sig1: String = RankedMatchLedgerScript.make_simulated_signature(1, _ledger_match_id, replay_hash)
+		var sig2: String = RankedMatchLedgerScript.make_simulated_signature(2, _ledger_match_id, replay_hash)
+		_ranked_ledger.append_provisional(_ledger_match_id, 1, String(_game.get("map", "unknown")), 0, 1, 2, -1, -1, replay_hash, sig1, sig2, Time.get_ticks_msec())
 	if previous != str(_game.get("id", "")) and not previous.is_empty():
 		_pvp_match_active = false
 		_match_recorded = false
@@ -488,8 +491,9 @@ func _on_local_match_ended(result: String) -> void:
 	var mode: String = String(_game.get("mode", "ranked"))
 	_local_service.record_match(result == "victory", mode, opponent)
 	if not _ledger_match_id.is_empty():
-		var replay_hash: String = String(_game.get("replay_hash", "pending"))
-		_ranked_ledger.submit_result(_ledger_match_id, _name, result, replay_hash)
+		var winner_id: int = 1 if result == "victory" else 2
+		var elo: Dictionary = RankedMatchLedgerScript.calculate_elo_deltas(1000, 1000, 1, 2, winner_id)
+		_ranked_ledger.append_resolved(_ledger_match_id, winner_id, int(elo.get("p1_delta", 0)), int(elo.get("p2_delta", 0)), 1, 100, Time.get_ticks_msec())
 	_match_recorded = true
 	_pvp_match_active = false
 
