@@ -24,6 +24,7 @@ var _fog_system: Node3D
 var _ai_controller: Node
 var _power_system: Node3D
 var _post_game_menu: Control
+var _post_game_result: String = ""
 var _battle_hud: Node = null  # Referência ao BattleScreen (Painel H)
 var _victory_rules: OlympusVictoryRules = null
 var _trigger_engine: OlympusTriggerEngine = null
@@ -152,6 +153,7 @@ func _on_match_ended(result: String) -> void:
 	if _post_game_menu != null and is_instance_valid(_post_game_menu):
 		return
 	get_tree().paused = true
+	_post_game_result = result
 	var menu_script: Script = preload("res://scripts/ui/post_game_menu.gd")
 	_post_game_menu = menu_script.new() as Control
 	_post_game_menu.process_mode = Node.PROCESS_MODE_ALWAYS
@@ -166,7 +168,7 @@ func _on_match_ended(result: String) -> void:
 	_post_game_menu.set_match_summary(result, stats)
 	_post_game_menu.main_menu.connect(_return_to_main_menu)
 	_post_game_menu.replay_requested.connect(_replay_match)
-	_post_game_menu.campaign_next.connect(_return_to_main_menu)
+	_post_game_menu.campaign_next.connect(_continue_campaign)
 
 
 func _return_to_main_menu() -> void:
@@ -177,6 +179,22 @@ func _return_to_main_menu() -> void:
 func _replay_match() -> void:
 	get_tree().paused = false
 	get_tree().reload_current_scene()
+
+
+func _continue_campaign() -> void:
+	get_tree().paused = false
+	if _post_game_result != "victory" or GameState.active_campaign_id.is_empty():
+		_return_to_main_menu()
+		return
+	var current_index: int = CampaignManager.CHAPTER_ORDER.find(GameState.active_campaign_id)
+	var next_id: String = ""
+	if current_index >= 0 and current_index + 1 < CampaignManager.CHAPTER_ORDER.size():
+		next_id = CampaignManager.CHAPTER_ORDER[current_index + 1]
+	if next_id.is_empty():
+		_return_to_main_menu()
+		return
+	GameState.start_campaign_chapter(next_id)
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
 func _setup_match_initialization() -> void:
