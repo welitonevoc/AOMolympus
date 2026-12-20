@@ -8,7 +8,17 @@ var _action_taken: bool = false
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	process_mode = Node.PROCESS_MODE_ALWAYS
+	set_process_unhandled_input(true)
 	_build_ui()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _action_taken:
+		return
+	if event.is_action_pressed("ui_cancel"):
+		get_viewport().set_input_as_handled()
+		_emit_action(main_menu)
 
 func _build_ui() -> void:
 	var bg := ColorRect.new()
