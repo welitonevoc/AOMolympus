@@ -28,6 +28,11 @@ var _status_label: Label
 var _form: VBoxContainer
 var _profile: VBoxContainer
 var _margin: MarginContainer
+var _register_form: VBoxContainer
+var _register_username: LineEdit
+var _register_password: LineEdit
+var _register_confirmation: LineEdit
+var _heading: Label
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -125,13 +130,13 @@ func _build_ui() -> void:
 	var content := VBoxContainer.new()
 	content.add_theme_constant_override("separation", 16)
 	panel.add_child(content)
-	_label(content, "AGE OF MYTHOLOGY: OLYMPUS", 24)
-	_label(content, "MULTIJOGADOR  ·  PVP", 18)
+	_heading = _label(content, "LOGIN ONLINE", 24)
+	var separator: HSeparator = HSeparator.new()
+	content.add_child(separator)
 	_form = VBoxContainer.new()
 	_form.add_theme_constant_override("separation", 12)
 	content.add_child(_form)
-	_label(_form, "Sua próxima conquista começa aqui.", 16)
-	_label(_form, "Usuário", 16)
+	_label(_form, "Nome", 16)
 	_usuario_input = LineEdit.new()
 	_usuario_input.placeholder_text = "Nome de usuário"
 	_usuario_input.custom_minimum_size.y = 56
@@ -149,9 +154,33 @@ func _build_ui() -> void:
 	reveal.custom_minimum_size.y = 48
 	reveal.toggled.connect(func(enabled: bool) -> void: _senha_input.secret = not enabled)
 	_form.add_child(reveal)
-	_button(_form, "ENTRAR NA ARENA", _request_login)
-	_button(_form, "CRIAR CONTA", _request_register)
-	_label(_form, "Usuário: 3 a 24 letras ASCII, números ou _. Senha: 8 a 128 caracteres.", 14)
+	_button(_form, "OK", _request_login)
+	_button(_form, "PRECISA DE UMA CONTA?", _show_register)
+	_button(_form, "ESQUECEU A SENHA?", _show_recovery)
+	_register_form = VBoxContainer.new()
+	_register_form.add_theme_constant_override("separation", 10)
+	content.add_child(_register_form)
+	_register_form.hide()
+	_label(_register_form, "Informações de login", 17)
+	_label(_register_form, "Apelido", 16)
+	_register_username = LineEdit.new()
+	_register_username.placeholder_text = "Nome de usuário"
+	_register_username.max_length = 24
+	_register_username.custom_minimum_size.y = 56
+	_register_form.add_child(_register_username)
+	_label(_register_form, "Senha", 16)
+	_register_password = LineEdit.new()
+	_register_password.secret = true
+	_register_password.custom_minimum_size.y = 56
+	_register_form.add_child(_register_password)
+	_label(_register_form, "Confirmar senha", 16)
+	_register_confirmation = LineEdit.new()
+	_register_confirmation.secret = true
+	_register_confirmation.custom_minimum_size.y = 56
+	_register_form.add_child(_register_confirmation)
+	_button(_register_form, "OK", _request_register)
+	_button(_register_form, "CANCELAR", _show_login)
+	_label(_register_form, "Usuário com 3 a 24 letras sem acento, números ou _.\nSenha com 8 a 128 caracteres.", 14)
 	_profile = VBoxContainer.new()
 	_profile.add_theme_constant_override("separation", 16)
 	_profile.visible = false
@@ -185,11 +214,12 @@ func _build_ui() -> void:
 	_profile.add_child(_details)
 	_button(_profile, "SAIR DA CONTA", _logout)
 	_status_label = _label(content, "", 16)
-	_button(content, "VOLTAR", _back)
+	_button(content, "CANCELAR", _back)
 
 func _label(parent: Control, text: String, font_size: int) -> Label:
 	var label := Label.new()
 	label.text = text
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", font_size)
 	parent.add_child(label)
@@ -207,7 +237,33 @@ func _request_login() -> void:
 	_send_credentials("login")
 
 func _request_register() -> void:
+	if _register_password.text != _register_confirmation.text:
+		_status_label.text = "As senhas não coincidem."
+		return
+	_usuario_input.text = _register_username.text
+	_senha_input.text = _register_password.text
 	_send_credentials("register")
+
+func _show_register() -> void:
+	_heading.text = "CRIAR NOVA CONTA PVP"
+	_register_username.text = _usuario_input.text
+	_form.hide()
+	_register_form.show()
+	_status_label.text = ""
+	_register_username.grab_focus()
+
+func _show_login() -> void:
+	_heading.text = "LOGIN ONLINE"
+	_register_form.hide()
+	_register_password.clear()
+	_register_confirmation.clear()
+	_senha_input.clear()
+	_form.show()
+	_status_label.text = ""
+	_usuario_input.grab_focus()
+
+func _show_recovery() -> void:
+	_status_label.text = "Recuperação de senha ainda não está disponível."
 
 func _send_credentials(action: String) -> void:
 	if not _pending_action.is_empty():
@@ -279,7 +335,7 @@ func _on_api_completed(result: int, code: int, _headers: PackedStringArray, body
 	elif action in ["friends","history","ranking"]:
 		_show_list(action, data)
 	elif action == "register":
-		_senha_input.clear()
+		_show_login()
 		_status_label.text = "Conta criada. Entre com sua senha."
 	elif action == "login":
 		_senha_input.clear()
@@ -294,6 +350,8 @@ func _on_api_completed(result: int, code: int, _headers: PackedStringArray, body
 		_profile_name.text = "Bem-vindo, " + username
 		_profile_stats.text = "Rating: %d    Vitórias: %d    Derrotas: %d" % [int(data.get("rating", 0)), int(data.get("wins", 0)), int(data.get("losses", 0))]
 		_form.hide()
+		_register_form.hide()
+		_heading.text = "PVP"
 		_profile.show()
 		_status_label.text = "Conectado ao servidor local de desenvolvimento."
 		login_solicitado.emit(username)
@@ -431,10 +489,7 @@ func _logout() -> void:
 		_start_request("logout", HTTPClient.METHOD_POST)
 	_token = ""
 	_profile.hide()
-	_form.show()
-	_senha_input.clear()
-	_status_label.text = ""
-	_usuario_input.grab_focus()
+	_show_login()
 
 func _back() -> void:
 	_logout()
