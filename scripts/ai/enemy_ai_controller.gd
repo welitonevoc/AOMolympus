@@ -375,6 +375,8 @@ func _defend_threatened_base(threat: Node3D, _base_pos: Vector3) -> void:
 
 
 func _launch_attack_wave(diff: Dictionary) -> void:
+	if _scenario_adapter.is_defensive_only():
+		return
 	var army: Array = _get_enemy_military()
 	var base_needed: int = int(diff["wave_size"])
 

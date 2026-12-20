@@ -8,11 +8,15 @@ func configure(active_id: String) -> void:
 	scenario_id = active_id.to_lower()
 
 func is_scripted() -> bool:
-	return scenario_id == "aomx01p3"
+	return scenario_id in ["aomx01p3", "aomx01p6", "aomx01p7"]
 
 func military_population_limit(difficulty: String) -> int:
 	if not is_scripted():
 		return 999
+	if scenario_id == "aomx01p7":
+		return 100
+	if scenario_id in ["aomx01p3", "aomx01p6"]:
+		return 30
 	match difficulty:
 		"easy": return 18
 		"moderate": return 24
@@ -23,9 +27,22 @@ func military_population_limit(difficulty: String) -> int:
 func attack_interval(difficulty: String) -> float:
 	if not is_scripted():
 		return -1.0
+	if scenario_id == "aomx01p7":
+		return -1.0
+	if scenario_id == "aomx01p6":
+		match difficulty:
+			"easy": return 48.0
+			"moderate": return 40.0
+			"hard": return 32.0
+			"titan": return 25.0
+			_: return 40.0
 	match difficulty:
 		"easy": return 42.0
 		"moderate": return 34.0
 		"hard": return 27.0
 		"titan": return 20.0
 		_: return 34.0
+
+
+func is_defensive_only() -> bool:
+	return scenario_id == "aomx01p7"
