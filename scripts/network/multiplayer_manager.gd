@@ -510,7 +510,7 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 	var pantheon: String = String(player_info.get("pantheon", "greek"))
 	var major_god: String = String(player_info.get("major_god", "%s_major" % pantheon))
 	var victory_mode: String = String(config.get("game_mode", "conquest"))
-	var starting_resources: String = "deathmatch" if victory_mode == "deathmatch" else "standard"
+	var starting_resources: String = String(config.get("starting_resources", "deathmatch" if victory_mode == "deathmatch" else "standard"))
 	var ai_slots: Dictionary = config.get("ai_slots", {})
 	var difficulty_rank: Dictionary = {"easy": 0, "normal": 1, "moderate": 2, "hard": 3, "titan": 4}
 	var selected_ai_difficulty: String = "normal"

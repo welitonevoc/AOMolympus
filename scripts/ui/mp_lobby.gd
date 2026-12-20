@@ -74,6 +74,7 @@ var visibility_opt: OptionButton
 var handicap_mode_opt: OptionButton
 var handicap_percent_opt: OptionButton
 var population_limit_opt: OptionButton
+var starting_resources_opt: OptionButton
 var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
@@ -439,8 +440,18 @@ func _build_ui() -> void:
 	)
 	s_vbox.add_child(population_limit_opt)
 	var res_lbl := Label.new()
-	res_lbl.text = "Recursos iniciais conforme configuração AoM"
-	res_lbl.add_theme_color_override("font_color", Color(0.75, 0.75, 0.7))
+	res_lbl.text = "RECURSOS INICIAIS"
+	s_vbox.add_child(res_lbl)
+	starting_resources_opt = OptionButton.new()
+	starting_resources_opt.add_item("Padrão")
+	starting_resources_opt.add_item("Abundante")
+	starting_resources_opt.add_item("Deathmatch")
+	starting_resources_opt.item_selected.connect(func(index: int) -> void:
+		if is_host:
+			MultiplayerManager.match_config["starting_resources"] = ["standard", "abundant", "deathmatch"][index]
+			_broadcast_settings()
+	)
+	s_vbox.add_child(starting_resources_opt)
 	s_vbox.add_child(res_lbl)
 
 	# Footer
@@ -664,6 +675,8 @@ func _on_manager_room_settings_changed(config: Dictionary) -> void:
 	handicap_percent_opt.disabled = not is_host or handicap_index != 1
 	population_limit_opt.select(clampi(int(config.get("population_limit", 300)) / 100 - 1, 0, 4))
 	population_limit_opt.disabled = not is_host
+	starting_resources_opt.select(["standard", "abundant", "deathmatch"].find(String(config.get("starting_resources", "standard"))))
+	starting_resources_opt.disabled = not is_host
 	_selected_map_id = String(config.get("map_preset", _selected_map_id))
 	var biome_index: int = MAP_PRESET_IDS.find(_selected_map_id)
 	if biome_index >= 0:
