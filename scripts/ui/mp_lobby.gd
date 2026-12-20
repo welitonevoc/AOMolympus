@@ -117,6 +117,8 @@ func _ready() -> void:
 			MultiplayerManager.match_starting.connect(_on_manager_match_starting)
 		if not MultiplayerManager.match_config_updated.is_connected(_on_manager_room_settings_changed):
 			MultiplayerManager.match_config_updated.connect(_on_manager_room_settings_changed)
+		for chat_item: Dictionary in MultiplayerManager.chat_history:
+			chat_log.append_text("[b]%s:[/b] %s\n" % [String(chat_item.get("sender", "")), String(chat_item.get("message", ""))])
 		_on_manager_lobby_updated(MultiplayerManager.connected_players)
 		_apply_room_authority(MultiplayerManager.is_multiplayer_active and MultiplayerManager.is_host)
 		if MultiplayerManager.is_multiplayer_active and not MultiplayerManager.is_host:

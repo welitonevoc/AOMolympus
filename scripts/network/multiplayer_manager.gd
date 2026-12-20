@@ -83,6 +83,7 @@ func set_local_team(team_id: int) -> bool:
 		lobby_updated.emit(connected_players)
 	return true
 var connected_players: Dictionary = {}
+var chat_history: Array[Dictionary] = []
 var disconnected_slots: Dictionary = {} # token -> {info, expire_msec}
 
 var _peer: ENetMultiplayerPeer = null
@@ -652,6 +653,9 @@ func rpc_sync_lobby(all_players: Dictionary, config: Dictionary) -> void:
 
 @rpc("any_peer", "call_local", "reliable")
 func rpc_receive_chat(sender_name: String, message: String) -> void:
+	chat_history.append({"sender": sender_name, "message": message})
+	if chat_history.size() > 40:
+		chat_history.pop_front()
 	chat_message_received.emit(sender_name, message)
 
 
