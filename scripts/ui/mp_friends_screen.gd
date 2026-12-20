@@ -24,7 +24,7 @@ func _ready() -> void:
 	_montar_ui()
 	if OlympusProfileManager != null:
 		for friend_name: String in OlympusProfileManager.multiplayer_friends:
-			_lista.add_item(friend_name)
+			_add_friend_row(friend_name)
 
 func _montar_ui() -> void:
 	var bg := TextureRect.new()
@@ -135,12 +135,19 @@ func _on_adicionar() -> void:
 		if _lista.get_item_text(index).to_lower() == nome.to_lower():
 			_status_label.text = "%s já está na sua lista de amigos." % nome
 			return
-	_lista.add_item(nome)
+	_add_friend_row(nome)
 	_nome_input.text = ""
 	if OlympusProfileManager != null:
 		OlympusProfileManager.add_multiplayer_friend(nome)
 	adicionar_amigo_solicitado.emit(nome)
 	_status_label.text = "%s foi adicionado à sua lista de amigos." % nome
+
+func _add_friend_row(friend_name: String) -> void:
+	var row_index: int = _lista.add_item(friend_name)
+	var offline_icon := load("res://assets/textures/ui/aom_original/ui_eso_friends_unknown_16x16.png") as Texture2D
+	if offline_icon != null:
+		_lista.set_item_icon(row_index, offline_icon)
+	_lista.set_item_tooltip(row_index, "Offline — serviço PVP ainda não conectado")
 
 func _on_remover() -> void:
 	var sel := _lista.get_selected_items()
