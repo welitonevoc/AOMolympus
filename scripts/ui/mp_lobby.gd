@@ -80,7 +80,9 @@ var population_limit_opt: OptionButton
 	var _code_input: LineEdit
 	var _other_settings: MPOtherSettingsScreen
 var _leave_room_dialog: ConfirmationDialog
+var _kick_player_dialog: ConfirmationDialog
 var _room_error_dialog: AcceptDialog
+var _pending_kick_slot: int = -1
 var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
@@ -1096,12 +1098,29 @@ func _on_slot_kick_pressed(slot_id: int) -> void:
 	for peer_key: Variant in MultiplayerManager.connected_players:
 		var player_info: Dictionary = MultiplayerManager.connected_players[peer_key]
 		if int(player_info.get("slot_id", -1)) == slot_id and int(peer_key) != 1:
-			MultiplayerManager.kick_player(int(peer_key))
+			_pending_kick_slot = slot_id
+			if _kick_player_dialog == null:
+				_kick_player_dialog = ConfirmationDialog.new()
+				_kick_player_dialog.confirmed.connect(_confirm_kick_player)
+				add_child(_kick_player_dialog)
+			_kick_player_dialog.dialog_text = "Remover %s da sala?" % String(player_info.get("name", "este jogador"))
+			_kick_player_dialog.popup_centered()
 			return
 	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
 	ai_slots.erase(slot_id)
 	MultiplayerManager.match_config["ai_slots"] = ai_slots
 	_refresh_players_ui()
+
+func _confirm_kick_player() -> void:
+	var target_slot: int = _pending_kick_slot
+	_pending_kick_slot = -1
+	if target_slot < 0 or MultiplayerManager == null or not is_host:
+		return
+	for peer_key: Variant in MultiplayerManager.connected_players:
+		var player_info: Dictionary = MultiplayerManager.connected_players[peer_key]
+		if int(player_info.get("slot_id", -1)) == target_slot and int(peer_key) != 1:
+			MultiplayerManager.kick_player(int(peer_key))
+			return
 
 func _refresh_players_ui() -> void:
 	if MultiplayerManager.is_multiplayer_active:
