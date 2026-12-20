@@ -302,6 +302,7 @@ func start_campaign_chapter(chapter_id: String, difficulty_override: String = ""
 	if ch.is_empty():
 		return
 	var chapter_difficulty: String = difficulty_override if not difficulty_override.is_empty() else String(ch["difficulty"])
+	match_settings["campaign_difficulty"] = chapter_difficulty
 	start_new_match(
 		String(ch["pantheon"]),
 		String(ch["biome"]),

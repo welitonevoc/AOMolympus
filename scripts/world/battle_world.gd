@@ -204,7 +204,8 @@ func _continue_campaign() -> void:
 	if next_id.is_empty():
 		_return_to_main_menu()
 		return
-	GameState.start_campaign_chapter(next_id)
+	var campaign_difficulty: String = String(GameState.match_settings.get("campaign_difficulty", ""))
+	GameState.start_campaign_chapter(next_id, campaign_difficulty)
 	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
