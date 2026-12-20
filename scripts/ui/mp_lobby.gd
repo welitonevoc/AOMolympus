@@ -1095,7 +1095,7 @@ func _on_start_pressed() -> void:
 		if int(human_info.get("team_id", 1)) < 1:
 			_show_room_error("Escolha uma equipe válida para todos os jogadores.")
 			return
-		if not bool(human_info.get("ready", false)):
+		if int(pid) != 1 and not bool(human_info.get("ready", false)):
 			_show_room_error("Aguardando todos os jogadores marcarem PRONTO.")
 			return
 	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})

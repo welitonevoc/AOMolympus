@@ -474,6 +474,8 @@ func are_all_players_ready() -> bool:
 	if connected_players.is_empty():
 		return false
 	for pid in connected_players:
+		if is_host and int(pid) == 1:
+			continue
 		if not bool(connected_players[pid].get("ready", false)):
 			return false
 	return true
