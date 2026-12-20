@@ -330,6 +330,10 @@ func is_mission_unlocked(mission_id: String) -> bool:
 	var prev_id: String = String(MISSIONS[m_idx - 1].get("id"))
 	return _progress_data["completed_missions"].has(prev_id)
 
+## Retorna se a missão já foi concluída pelo perfil atual.
+func is_mission_completed(mission_id: String) -> bool:
+	return _progress_data["completed_missions"].has(mission_id)
+
 
 ## Conclui uma missão salvando estrelas obtidas (1 a 3)
 func complete_mission(mission_id: String, stars: int = 3) -> void:

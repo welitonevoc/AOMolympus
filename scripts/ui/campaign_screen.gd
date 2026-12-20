@@ -48,7 +48,11 @@ func _montar_ui() -> void:
 	for index: int in range(MISSION_IDS.size()):
 		var mission_id: String = MISSION_IDS[index]
 		var unlocked: bool = OlympusCampaignSystem.instance == null or OlympusCampaignSystem.instance.is_mission_unlocked(mission_id)
-		_lista_missoes.add_item("%d. %s%s" % [index + 1, mission_names[index], "" if unlocked else " — BLOQUEADA"])
+		var completed: bool = OlympusCampaignSystem.instance != null and OlympusCampaignSystem.instance.is_mission_completed(mission_id)
+		var suffix: String = " — CONCLUÍDA (rejogar)" if completed else (" — BLOQUEADA" if not unlocked else "")
+		_lista_missoes.add_item("%d. %s%s" % [index + 1, mission_names[index], suffix])
+		if completed:
+			_lista_missoes.set_item_custom_fg_color(index, Color("#55d98a"))
 		if not unlocked:
 			_lista_missoes.set_item_disabled(index, true)
 	_lista_missoes.select(0)
