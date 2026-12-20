@@ -12,6 +12,8 @@ var _input: TextEdit
 var _output: TextEdit
 var _status: Label
 var _player: LineEdit
+var _last_state: int = -1
+var _state_elapsed: float = 0.0
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -78,6 +80,8 @@ func _prepare(host: bool) -> bool:
 	_received.clear()
 	_seen_candidates.clear()
 	_host = host
+	_last_state = -1
+	_state_elapsed = 0.0
 	var extension_path: String = "res://addons/webrtc_native/webrtc_native.gdextension"
 	if not GDExtensionManager.is_extension_loaded(extension_path):
 		var load_status: GDExtensionManager.LoadStatus = GDExtensionManager.load_extension(extension_path)
@@ -98,6 +102,24 @@ func _prepare(host: bool) -> bool:
 		return false
 	_status.text = "Preparando dados de conexão. Aguarde alguns segundos."
 	return true
+
+func _process(delta: float) -> void:
+	if _connection == null or not visible:
+		return
+	_state_elapsed += delta
+	if _state_elapsed < 1.0:
+		return
+	_state_elapsed = 0.0
+	var state: int = _connection.get_connection_state()
+	if state == _last_state:
+		return
+	_last_state = state
+	if state == WebRTCPeerConnection.STATE_FAILED:
+		_status.text = "Conexão falhou. Confira os códigos e tente novamente. Algumas redes exigem TURN."
+	elif state == WebRTCPeerConnection.STATE_DISCONNECTED:
+		_status.text = "Conexão interrompida. Confira a rede e tente novamente."
+	elif state == WebRTCPeerConnection.STATE_CLOSED:
+		_status.text = "Conexão encerrada. Crie ou receba uma nova oferta."
 
 func _description_created(kind: String, sdp: String) -> void:
 	if _connection.set_local_description(kind, sdp) != OK:
@@ -174,6 +196,7 @@ func _client_connected() -> void:
 
 func _back() -> void:
 	MultiplayerManager.cleanup_network()
+	_connection = null
 	hide()
 	closed.emit()
 
