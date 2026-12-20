@@ -815,7 +815,13 @@ func _apply_room_authority(host: bool) -> void:
 	visibility_opt.disabled = not host
 	handicap_mode_opt.disabled = not host
 	handicap_percent_opt.disabled = not host or handicap_mode_opt.selected != 1
-	ready_btn.disabled = MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active
+	ready_btn.disabled = host or MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active
+	if host:
+		ready_btn.button_pressed = false
+		ready_btn.text = "ANFITRIÃO — INICIAR"
+		ready_btn.add_theme_color_override("font_color", Color("#f6d365"))
+	else:
+		_set_own_ready_visual(my_ready)
 	start_btn.visible = host
 	start_btn.disabled = not host or not MultiplayerManager.are_all_players_ready()
 
