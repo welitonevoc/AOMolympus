@@ -276,10 +276,12 @@ func _on_room_selected(index: int) -> void:
 	_selected_room_key = key
 	_join_button.disabled = false
 	var info: Dictionary = _rooms[key]
-	_details_label.text = "Anfitrião: %s\nSala: %s\nMapa: %s\nJogadores: %d/%d\nRede: LAN\nEndereço: %s:%d" % [
+	_details_label.text = "Anfitrião: %s\nSala: %s\nMapa: %s\nModo: %s\nVisibilidade: %s\nJogadores: %d/%d\nRede: LAN\nEndereço: %s:%d" % [
 		String(info.get("host_name", "Host")),
 		String(info.get("room_code", "LAN")),
 		String(info.get("map_preset", "Mapa desconhecido")),
+		String(info.get("game_mode", "conquest")).capitalize(),
+		String(info.get("visibility", "normal")).capitalize(),
 		int(info.get("players", 1)),
 		int(info.get("max", 4)),
 		String(info.get("ip", "")),
