@@ -609,7 +609,7 @@ func _update_player_options(peer_id: int, pantheon: String, major_god: String, t
 	player_info["major_god"] = major_god
 	player_info["team_id"] = clampi(team_id, 1, 8)
 	player_info["ready"] = false
-	connected_players[sender_id] = player_info
+	connected_players[peer_id] = player_info
 	lobby_updated.emit(connected_players)
 	rpc("rpc_sync_lobby", connected_players, match_config)
 
