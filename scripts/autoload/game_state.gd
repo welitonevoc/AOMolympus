@@ -297,14 +297,15 @@ func start_new_match(
 	notify("%s vs %s · %s (%s)" % [p_current["name"], ep["name"], bm["name"], diff["name"]], false)
 
 
-func start_campaign_chapter(chapter_id: String) -> void:
+func start_campaign_chapter(chapter_id: String, difficulty_override: String = "") -> void:
 	var ch: Dictionary = CampaignManager.get_chapter(chapter_id)
 	if ch.is_empty():
 		return
+	var chapter_difficulty: String = difficulty_override if not difficulty_override.is_empty() else String(ch["difficulty"])
 	start_new_match(
 		String(ch["pantheon"]),
 		String(ch["biome"]),
-		String(ch["difficulty"]),
+		chapter_difficulty,
 		int(ch["seed"]),
 		chapter_id
 	)
