@@ -121,6 +121,12 @@ func _ready() -> void:
 func _on_match_started(_p: String, _e: String) -> void:
 	_active_chapter_id = GameState.active_campaign_id
 	_completed_ids.clear()
+	var profile: Node = get_node_or_null("/root/OlympusProfileManager")
+	if profile != null:
+		var saved: Variant = profile.get("completed_campaign_chapters")
+		if saved is Array:
+			for chapter_id: Variant in saved:
+				_completed_ids[String(chapter_id)] = true
 	_check_accum = 0.0
 	_emit_snapshot()
 	_setup_chapter_triggers()
@@ -190,6 +196,12 @@ func _on_match_ended(result: String) -> void:
 	if _active_chapter_id.is_empty():
 		return
 	if result == "victory":
+		var profile: Node = get_node_or_null("/root/OlympusProfileManager")
+		if profile != null:
+			var saved: Variant = profile.get("completed_campaign_chapters")
+			if saved is Array and not saved.has(_active_chapter_id):
+				saved.append(_active_chapter_id)
+				profile.save_profile()
 		var ch: Dictionary = get_chapter(_active_chapter_id)
 		for obj in ch.get("objectives", []):
 			if String(obj["type"]) == "victory":

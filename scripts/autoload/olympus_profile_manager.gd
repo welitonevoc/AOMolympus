@@ -47,6 +47,7 @@ var settlements_founded: int = 0
 var last_match_rewards: Dictionary = {}
 var multiplayer_friends: Array[String] = []
 var multiplayer_friends_private: bool = true
+var completed_campaign_chapters: Array[String] = []
 
 func add_multiplayer_friend(friend_name: String) -> void:
 	var clean_name: String = friend_name.strip_edges()
@@ -110,6 +111,7 @@ func get_profile_summary() -> Dictionary:
 		"powers_cast": god_powers_cast,
 		"titans": titans_summoned,
 		"settlements_founded": settlements_founded,
+		"completed_campaign_chapters": completed_campaign_chapters,
 		"multiplayer_friends": multiplayer_friends,
 		"multiplayer_friends_private": multiplayer_friends_private,
 		"pending_rewards": get_pending_reward_count(),
@@ -471,6 +473,11 @@ func load_profile() -> bool:
 	if d.get("pantheon_wins") is Dictionary:
 		pantheon_wins = d.get("pantheon_wins")
 	settlements_founded = maxi(0, int(d.get("settlements_founded", 0)))
+	if d.get("completed_campaign_chapters") is Array:
+		completed_campaign_chapters.clear()
+		for chapter_id: Variant in d.get("completed_campaign_chapters"):
+			if not completed_campaign_chapters.has(String(chapter_id)):
+				completed_campaign_chapters.append(String(chapter_id))
 	if d.get("multiplayer_friends") is Array:
 		multiplayer_friends.clear()
 		for friend_name: Variant in d.get("multiplayer_friends"):
@@ -509,6 +516,7 @@ func reset_profile() -> void:
 	pantheon_mastery_xp.clear()
 	pantheon_wins.clear()
 	settlements_founded = 0
+	completed_campaign_chapters.clear()
 	last_match_rewards.clear()
 	ensure_daily_quests_current()
 	save_profile()
