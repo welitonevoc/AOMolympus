@@ -504,10 +504,17 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 	var victory_mode: String = String(config.get("game_mode", "conquest"))
 	var starting_resources: String = "deathmatch" if victory_mode == "deathmatch" else "standard"
 	var ai_slots: Dictionary = config.get("ai_slots", {})
+	var difficulty_rank: Dictionary = {"easy": 0, "normal": 1, "moderate": 2, "hard": 3, "titan": 4}
+	var selected_ai_difficulty: String = "normal"
+	var selected_ai_rank: int = 1
 	for slot_key: Variant in ai_slots:
 		var ai_slot: Dictionary = ai_slots[slot_key]
-		GameState.ai_difficulty = String(ai_slot.get("difficulty", "normal"))
-		break
+		var slot_difficulty: String = String(ai_slot.get("difficulty", "normal"))
+		var slot_rank: int = int(difficulty_rank.get(slot_difficulty, 1))
+		if slot_rank > selected_ai_rank:
+			selected_ai_rank = slot_rank
+			selected_ai_difficulty = slot_difficulty
+	GameState.ai_difficulty = selected_ai_difficulty
 	GameState.local_team_id = int(player_info.get("team_id", 1))
 
 	var opponent_pantheon: String = "egyptian"

@@ -71,10 +71,14 @@ var biome_opt: OptionButton
 var mode_opt: OptionButton
 var color_opt: OptionButton
 var visibility_opt: OptionButton
+var handicap_mode_opt: OptionButton
+var handicap_percent_opt: OptionButton
+var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
 var _map_description: Label
 var _player_rows: Dictionary = {}
+var _local_slot_id: int = 1
 var _room_config_controls: Array[Control] = []
 var _selected_map_id: String = "mediterranean"
 var _ready_guard: bool = false
@@ -211,7 +215,7 @@ func _build_ui() -> void:
 	# Connection Bar
 	var conn_bar := HBoxContainer.new()
 	conn_bar.add_theme_constant_override("separation", 8)
-	conn_bar.visible = not MultiplayerManager.is_multiplayer_active
+	conn_bar.visible = MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active
 	root.add_child(conn_bar)
 
 	ip_input = LineEdit.new()
@@ -265,9 +269,9 @@ func _build_ui() -> void:
 	players_vbox = VBoxContainer.new()
 	players_vbox.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	player_scroll.add_child(players_vbox)
-	var columns := Label.new()
-	columns.text = "JOGADOR / DEUS MAIOR / EQUIPE / ESTADO"
-	players_vbox.add_child(columns)
+	for slot_id: int in range(1, MAX_PLAYERS + 1):
+		_player_rows[slot_id] = _create_player_row(slot_id)
+		players_vbox.add_child(_player_rows[slot_id]["root"])
 
 	# Chat Panel
 	var chat_panel := _make_panel("Chat da Sala")
@@ -404,6 +408,23 @@ func _build_ui() -> void:
 			_broadcast_settings()
 	)
 	s_vbox.add_child(visibility_opt)
+	var handicap_label := Label.new()
+	handicap_label.text = "HANDICAP"
+	s_vbox.add_child(handicap_label)
+	handicap_mode_opt = OptionButton.new()
+	handicap_mode_opt.add_item("Normal")
+	handicap_mode_opt.add_item("Free")
+	handicap_mode_opt.add_item("Fairest · requer rating")
+	handicap_mode_opt.set_item_disabled(2, true)
+	handicap_mode_opt.add_item("Practice")
+	handicap_mode_opt.item_selected.connect(_on_handicap_mode_selected)
+	s_vbox.add_child(handicap_mode_opt)
+	handicap_percent_opt = OptionButton.new()
+	for percent: int in range(0, 501, 25):
+		handicap_percent_opt.add_item("%d%%" % percent)
+	handicap_percent_opt.select(4)
+	handicap_percent_opt.item_selected.connect(_on_handicap_percent_selected)
+	s_vbox.add_child(handicap_percent_opt)
 	var res_lbl := Label.new()
 	res_lbl.text = "Recursos iniciais conforme configuração AoM"
 	res_lbl.add_theme_color_override("font_color", Color(0.75, 0.75, 0.7))
@@ -567,7 +588,7 @@ func _on_manager_lobby_updated(updated_players: Dictionary) -> void:
 	players.clear()
 	for peer_id: Variant in updated_players:
 		players[int(peer_id)] = _make_lobby_player(updated_players[peer_id])
-	var self_id: int = multiplayer.get_unique_id()
+	var self_id: int = multiplayer.get_unique_id() if MultiplayerManager.is_multiplayer_active else 1
 	if updated_players.has(self_id):
 		MultiplayerManager.local_player_info = updated_players[self_id].duplicate(true)
 		color_opt.select(clampi(int(updated_players[self_id].get("color_id", 0)), 0, 11))
@@ -614,6 +635,7 @@ func _make_lobby_player(player_info: Dictionary) -> Dictionary:
 	return {
 		"slot_id": int(player_info.get("slot_id", 1)),
 		"color_id": int(player_info.get("color_id", 0)),
+		"handicap_percent": int(player_info.get("handicap_percent", 100)),
 		"name": String(player_info.get("name", "Jogador")),
 		"god_idx": _god_index_for_player(player_info),
 		"team": int(player_info.get("team_id", 1)),
@@ -622,6 +644,11 @@ func _make_lobby_player(player_info: Dictionary) -> Dictionary:
 
 func _on_manager_room_settings_changed(config: Dictionary) -> void:
 	visibility_opt.select(1 if String(config.get("visibility", "normal")) == "revealed" else 0)
+	var handicap_modes: Array[String] = ["normal", "free", "fairest", "practice"]
+	var handicap_index: int = handicap_modes.find(String(config.get("handicap_mode", "normal")))
+	handicap_mode_opt.select(maxi(handicap_index, 0))
+	handicap_percent_opt.select(clampi(int(config.get("handicap_percent", 100)) / 25, 0, 20))
+	handicap_percent_opt.disabled = not is_host or handicap_index != 1
 	_selected_map_id = String(config.get("map_preset", _selected_map_id))
 	var biome_index: int = MAP_PRESET_IDS.find(_selected_map_id)
 	if biome_index >= 0:
@@ -638,6 +665,7 @@ func _on_manager_room_settings_changed(config: Dictionary) -> void:
 
 func _on_god_selected(idx: int) -> void:
 	my_god_idx = idx
+	_god_button.text = String(MAJOR_GODS[idx]["label"]).get_slice(" (", 0)
 	_send_my_state()
 
 func _on_team_selected(idx: int) -> void:
@@ -665,6 +693,8 @@ func _apply_room_authority(host: bool) -> void:
 	mode_opt.disabled = not host
 	size_opt.disabled = not host
 	visibility_opt.disabled = not host
+	handicap_mode_opt.disabled = not host
+	handicap_percent_opt.disabled = not host or handicap_mode_opt.selected != 1
 	ready_btn.disabled = MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active
 	start_btn.visible = host
 	start_btn.disabled = not host or not MultiplayerManager.are_all_players_ready()
@@ -682,7 +712,7 @@ func _send_my_state() -> void:
 		_refresh_players_ui()
 	elif MultiplayerManager.is_multiplayer_active:
 		MultiplayerManager.local_player_info["ready"] = my_ready
-		MultiplayerManager.rpc_id(1, "rpc_update_player_options", MAJOR_GODS[my_god_idx]["pantheon"], MAJOR_GODS[my_god_idx]["id"], my_team)
+		MultiplayerManager.update_local_player_options(MAJOR_GODS[my_god_idx]["pantheon"], MAJOR_GODS[my_god_idx]["id"], my_team)
 		MultiplayerManager.set_local_ready(my_ready)
 
 func _on_biome_selected(idx: int) -> void:
@@ -725,6 +755,25 @@ func _on_size_selected(idx: int) -> void:
 	selected_size_idx = idx
 	_broadcast_settings()
 
+func _on_handicap_mode_selected(idx: int) -> void:
+	if not is_host:
+		return
+	var modes: Array[String] = ["normal", "free", "fairest", "practice"]
+	MultiplayerManager.match_config["handicap_mode"] = modes[idx]
+	handicap_percent_opt.disabled = idx != 1
+	_broadcast_settings()
+
+func _on_handicap_percent_selected(index: int) -> void:
+	_local_handicap_percent = index * 25
+	if MultiplayerManager == null:
+		return
+	MultiplayerManager.local_player_info["handicap_percent"] = _local_handicap_percent
+	if is_host:
+		MultiplayerManager.connected_players[1] = MultiplayerManager.local_player_info.duplicate(true)
+		MultiplayerManager.lobby_updated.emit(MultiplayerManager.connected_players)
+	elif MultiplayerManager.is_multiplayer_active:
+		MultiplayerManager.rpc_id(1, "rpc_update_player_handicap", _local_handicap_percent)
+
 func _broadcast_settings() -> void:
 	if is_host and multiplayer.multiplayer_peer != null:
 		var map_size: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
@@ -741,54 +790,125 @@ func _on_chat_submitted(text: String) -> void:
 	if multiplayer.multiplayer_peer != null and MultiplayerManager != null:
 		MultiplayerManager.send_chat_message(msg)
 
+func _on_slot_god_pressed(slot_id: int) -> void:
+	if slot_id == _local_slot_id:
+		_open_god_picker()
+
+func _on_slot_team_selected(index: int, slot_id: int) -> void:
+	if slot_id != _local_slot_id:
+		return
+	my_team = index + 1
+	_send_my_state()
+
+func _create_player_row(slot_id: int) -> Dictionary:
+	var row := HBoxContainer.new()
+	row.custom_minimum_size.y = 54
+	row.add_theme_constant_override("separation", 8)
+	var color_swatch := ColorRect.new()
+	color_swatch.custom_minimum_size = Vector2(22, 22)
+	row.add_child(color_swatch)
+	var name_label := Label.new()
+	name_label.custom_minimum_size.x = 120
+	name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(name_label)
+	var god_button := Button.new()
+	god_button.custom_minimum_size = Vector2(102, 48)
+	god_button.pressed.connect(_on_slot_god_pressed.bind(slot_id))
+	row.add_child(god_button)
+	var team_select := OptionButton.new()
+	team_select.custom_minimum_size = Vector2(95, 48)
+	for team_id: int in range(1, 9):
+		team_select.add_item("Equipe %d" % team_id)
+	team_select.item_selected.connect(_on_slot_team_selected.bind(slot_id))
+	row.add_child(team_select)
+	var ready_indicator := Label.new()
+	ready_indicator.custom_minimum_size = Vector2(104, 48)
+	ready_indicator.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	row.add_child(ready_indicator)
+	var ai_button := Button.new()
+	ai_button.text = "IA"
+	ai_button.custom_minimum_size = Vector2(64, 48)
+	ai_button.pressed.connect(_on_slot_ai_pressed.bind(slot_id))
+	row.add_child(ai_button)
+	var kick_button := Button.new()
+	kick_button.text = "Remover"
+	kick_button.custom_minimum_size = Vector2(80, 48)
+	kick_button.pressed.connect(_on_slot_kick_pressed.bind(slot_id))
+	row.add_child(kick_button)
+	return {"root": row, "color": color_swatch, "name": name_label, "god": god_button, "team": team_select, "ready": ready_indicator, "ai": ai_button, "kick": kick_button}
+
+func _on_slot_ai_pressed(slot_id: int) -> void:
+	if not is_host or MultiplayerManager == null:
+		return
+	for player_info: Dictionary in MultiplayerManager.connected_players.values():
+		if int(player_info.get("slot_id", -1)) == slot_id:
+			status_label.text = "Desconecte o jogador do slot antes de adicionar IA."
+			return
+	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	if ai_slots.has(slot_id):
+		var ai_info: Dictionary = ai_slots[slot_id]
+		var levels: Array[String] = ["normal", "moderate", "hard", "titan"]
+		var current_level: int = levels.find(String(ai_info.get("difficulty", "normal")))
+		if current_level < 0 or current_level >= levels.size() - 1:
+			ai_slots.erase(slot_id)
+		else:
+			ai_info["difficulty"] = levels[current_level + 1]
+			ai_slots[slot_id] = ai_info
+	else:
+		ai_slots[slot_id] = {"name": "Computador %d" % slot_id, "difficulty": "normal", "team_id": slot_id}
+	MultiplayerManager.match_config["ai_slots"] = ai_slots
+	_broadcast_settings()
+	_refresh_players_ui()
+
+func _on_slot_kick_pressed(slot_id: int) -> void:
+	if not is_host or MultiplayerManager == null:
+		return
+	for peer_key: Variant in MultiplayerManager.connected_players:
+		var player_info: Dictionary = MultiplayerManager.connected_players[peer_key]
+		if int(player_info.get("slot_id", -1)) == slot_id and int(peer_key) != 1:
+			MultiplayerManager._peer.disconnect_peer(int(peer_key))
+			return
+	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	ai_slots.erase(slot_id)
+	MultiplayerManager.match_config["ai_slots"] = ai_slots
+	_refresh_players_ui()
+
 func _refresh_players_ui() -> void:
-	for child in players_vbox.get_children():
-		if child != players_vbox.get_child(0):
-			child.queue_free()
-	for slot: int in range(1, MAX_PLAYERS + 1):
-		var info: Dictionary = {}
+	if MultiplayerManager.is_multiplayer_active:
+		_local_slot_id = int(MultiplayerManager.local_player_info.get("slot_id", 1))
+	else:
+		_local_slot_id = 1
+	for slot_id: int in range(1, MAX_PLAYERS + 1):
+		var row: Dictionary = _player_rows[slot_id]
+		var entry: Dictionary = {}
 		for candidate: Dictionary in players.values():
-			if int(candidate.get("slot_id", 1)) == slot:
-				info = candidate
+			if int(candidate.get("slot_id", 1)) == slot_id:
+				entry = candidate
 				break
-		if info.is_empty():
-			var vacant := Label.new()
-			vacant.text = "%02d  •  Vaga aberta" % slot
-			vacant.custom_minimum_size.y = 36
-			players_vbox.add_child(vacant)
-			continue
-		var g_idx: int = clampi(int(info.get("god_idx", 0)), 0, MAJOR_GODS.size() - 1)
-		var god_name: String = MAJOR_GODS[g_idx]["label"]
-		var team_num: int = int(info.get("team", 1))
-		var is_ready: bool = bool(info.get("ready", false))
-		var row := HBoxContainer.new()
-		row.add_theme_constant_override("separation", 8)
-		var state_color := Color("#44df74") if is_ready else Color("#e64a4a")
-		var local_row: bool = MultiplayerManager.is_multiplayer_active and players.get(multiplayer.get_unique_id(), {}).get("slot_id", -1) == slot
-		var swatch := ColorRect.new()
-		swatch.custom_minimum_size = Vector2(16, 16)
-		swatch.color = MultiplayerManager.PLAYER_COLORS[clampi(int(info.get("color_id", 0)), 0, 11)]
-		row.add_child(swatch)
-		var lbl := Label.new()
-		lbl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		lbl.text = "%02d  %s · Time %d" % [slot, info.get("name", "Jogador"), team_num]
-		lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		row.add_child(lbl)
-		var god_button := Button.new()
-		god_button.text = god_name.get_slice(" (", 0)
-		god_button.custom_minimum_size.y = 48
+		var occupied: bool = not entry.is_empty()
+		var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+		var ai_info: Dictionary = ai_slots.get(slot_id, {})
+		occupied = occupied or not ai_info.is_empty()
+		var local_row: bool = occupied and slot_id == _local_slot_id
+		(row["root"] as Control).visible = true
+		(row["color"] as ColorRect).color = MultiplayerManager.PLAYER_COLORS[clampi(int(entry.get("color_id", slot_id - 1)), 0, 11)]
+		var name_label: Label = row["name"] as Label
+		name_label.text = "%02d  %s" % [slot_id, String(ai_info.get("name", "Computador")) if not ai_info.is_empty() else (String(entry.get("name", "Vaga aberta")) if not entry.is_empty() else "Vaga aberta")]
+		var god_button: Button = row["god"] as Button
+		var god_index: int = clampi(int(entry.get("god_idx", 0)), 0, MAJOR_GODS.size() - 1)
+		god_button.text = String(MAJOR_GODS[god_index]["label"]).get_slice(" (", 0) if occupied else "Deus"
 		god_button.disabled = not local_row
-		god_button.pressed.connect(_open_god_picker)
-		row.add_child(god_button)
-		var ready_button := Button.new()
-		ready_button.text = "✓ Pronto" if is_ready else "○ Aguardando"
-		ready_button.custom_minimum_size.y = 48
-		ready_button.add_theme_color_override("font_color", state_color)
-		ready_button.add_theme_color_override("font_disabled_color", state_color)
-		ready_button.disabled = not local_row
-		ready_button.pressed.connect(func() -> void: ready_btn.button_pressed = not ready_btn.button_pressed)
-		row.add_child(ready_button)
-		players_vbox.add_child(row)
+		var team_select: OptionButton = row["team"] as OptionButton
+		team_select.select(clampi(int(entry.get("team", 1)) - 1, 0, 7))
+		team_select.disabled = not local_row
+		var ready_label: Label = row["ready"] as Label
+		ready_label.text = ("● Pronto" if bool(entry.get("ready", false)) else "● Aguardando") if occupied else "—"
+		ready_label.add_theme_color_override("font_color", Color("#38d878") if bool(entry.get("ready", false)) else Color("#e85c58"))
+		var ai_button: Button = row["ai"] as Button
+		ai_button.text = "IA %s" % String(ai_info.get("difficulty", "normal")).capitalize() if not ai_info.is_empty() else "+ IA"
+		ai_button.visible = is_host
+		var kick_button: Button = row["kick"] as Button
+		kick_button.visible = is_host and occupied and (not local_row)
 
 func _on_start_pressed() -> void:
 	if not is_host:
@@ -800,10 +920,20 @@ func _on_start_pressed() -> void:
 		if not bool(players[pid].get("ready", false)):
 			status_label.text = "Aguardando todos os jogadores marcarem PRONTO."
 			return
+	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	for ai_slot: Variant in ai_slots:
+		var ai_info: Dictionary = ai_slots[ai_slot]
+		ai_info["ready"] = true
+		ai_slots[ai_slot] = ai_info
+	MultiplayerManager.match_config["ai_slots"] = ai_slots
+	if players.size() + ai_slots.size() < 2:
+		status_label.text = "Adicione pelo menos um adversário humano ou IA."
+		return
 	var shared_seed: int = randi() % 900000 + 100000
 	var size_id: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
 	MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
 	# O estado validado pelo anfitrião preserva token, slot e cor.
+	MultiplayerManager.connected_players = _players_to_network()
 	var biome_id: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("default_biome", "mediterranean"))
 	MultiplayerManager.start_multiplayer_match(biome_id, shared_seed, _selected_map_id, size_id)
 
@@ -819,8 +949,24 @@ func _players_to_network() -> Dictionary:
 			"pantheon": String(MAJOR_GODS[god_index]["pantheon"]),
 			"major_god": String(MAJOR_GODS[god_index]["id"]),
 			"team_id": int(entry.get("team", 1)),
+			"handicap_percent": int(entry.get("handicap_percent", 100)),
 			"ready": bool(entry.get("ready", false)),
 			"faction": "player" if peer_id == 1 else "enemy",
+		}
+	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
+	for slot_key: Variant in ai_slots:
+		var ai_info: Dictionary = ai_slots[slot_key]
+		var god_index: int = clampi(int(ai_info.get("god_idx", 0)), 0, MAJOR_GODS.size() - 1)
+		network_players[-int(slot_key)] = {
+			"slot_id": int(slot_key),
+			"name": String(ai_info.get("name", "Computador")),
+			"pantheon": String(MAJOR_GODS[god_index]["pantheon"]),
+			"major_god": String(MAJOR_GODS[god_index]["id"]),
+			"team_id": int(ai_info.get("team_id", int(slot_key))),
+			"color_id": int(ai_info.get("color_id", int(slot_key) - 1)),
+			"ready": true,
+			"is_ai": true,
+			"difficulty": String(ai_info.get("difficulty", "normal")),
 		}
 	return network_players
 
