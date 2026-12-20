@@ -2,10 +2,13 @@ class_name MPLoginESOScreen
 extends Control
 
 const LocalPVPServiceScript = preload("res://scripts/pvp/local_pvp_service.gd")
+const RankedMatchLedgerScript = preload("res://scripts/pvp/ranked_match_ledger.gd")
 var api_url: String = "http://127.0.0.1:8765"
 var _local_service: LocalPVPService
+var _ranked_ledger: RankedMatchLedger
 var _pvp_match_active: bool = false
 var _match_recorded: bool = false
+var _ledger_match_id: String = ""
 var _api_request: HTTPRequest
 var _pending_action: String = ""
 var _token: String = ""
@@ -40,6 +43,7 @@ var _heading: Label
 
 func _ready() -> void:
 	_local_service = LocalPVPServiceScript.new()
+	_ranked_ledger = RankedMatchLedgerScript.new()
 	GameState.match_ended.connect(_on_local_match_ended)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
@@ -425,6 +429,10 @@ func _cancel_search() -> void:
 func _update_arena(data: Dictionary) -> void:
 	var previous: String = str(_game.get("id", ""))
 	_game = data.get("game", {})
+	var current_match_id: String = String(_game.get("id", ""))
+	if not current_match_id.is_empty() and current_match_id != _ledger_match_id:
+		_ledger_match_id = current_match_id
+		_ranked_ledger.create_match(_ledger_match_id, {"mode": String(_game.get("mode", "ranked")), "players": [_name, String(_game.get("host", "")), String(_game.get("guest", ""))]})
 	if previous != str(_game.get("id", "")) and not previous.is_empty():
 		_pvp_match_active = false
 		_match_recorded = false
@@ -479,6 +487,9 @@ func _on_local_match_ended(result: String) -> void:
 		opponent = String(_game.get("host", "Adversário"))
 	var mode: String = String(_game.get("mode", "ranked"))
 	_local_service.record_match(result == "victory", mode, opponent)
+	if not _ledger_match_id.is_empty():
+		var replay_hash: String = String(_game.get("replay_hash", "pending"))
+		_ranked_ledger.submit_result(_ledger_match_id, _name, result, replay_hash)
 	_match_recorded = true
 	_pvp_match_active = false
 
