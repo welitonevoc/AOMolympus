@@ -1,6 +1,9 @@
 class_name MPLoginESOScreen
 extends Control
 
+const LocalService = preload("res://scripts/pvp/local_pvp_service.gd")
+var _pvp_service: LocalPVPService = LocalService.new()
+
 ## Acesso de demonstração local; não autentica contas em servidor.
 signal login_solicitado(usuario: String)
 signal cancelar_solicitado()
@@ -142,7 +145,7 @@ func _button(parent: Control, text: String, callback: Callable) -> void:
 	parent.add_child(button)
 
 func _request_login() -> void:
-	if _usuario_input.text.strip_edges() != "admin" or _senha_input.text != "admin":
+	if not _pvp_service.login(_usuario_input.text, _senha_input.text):
 		_status_label.text = "Usuário ou senha incorretos."
 		_senha_input.clear()
 		_senha_input.grab_focus()
@@ -155,6 +158,7 @@ func _request_login() -> void:
 	login_solicitado.emit("admin")
 
 func _logout() -> void:
+	_pvp_service.logout()
 	_remove_demo_session()
 	_profile.hide()
 	_form.show()
