@@ -723,6 +723,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			var e_angle: float = -0.9 + (float(i) / maxf(1.0, float(enemy_roster.size() - 1))) * 1.8
 			var e_offset := Vector3(sin(e_angle) * 8.0, 0.0, -cos(e_angle) * 8.0)
 			spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
+	_spawn_additional_multiplayer_slots()
 
 	# 6. Sincroniza Fog of War e limites da câmera com o tamanho da arena
 	if _fog_system != null:
@@ -739,6 +740,44 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			_camera_rig.focus_on(target_pos, true)
 	if is_instance_valid(tc):
 		GameState.set_selection([tc])
+
+
+func _spawn_additional_multiplayer_slots() -> void:
+	if MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active:
+		return
+	if not MultiplayerManager.has_method("get_match_roster"):
+		return
+	var roster: Array[Dictionary] = MultiplayerManager.get_match_roster()
+	var local_id: int = multiplayer.get_unique_id()
+	var first_opponent_slot: int = -1
+	for info in roster:
+		if int(info.get("peer_id", -1)) != local_id:
+			first_opponent_slot = int(info.get("slot_id", -1))
+			break
+	if first_opponent_slot < 0:
+		return
+	var extra_index: int = 0
+	for info in roster:
+		var slot_id: int = int(info.get("slot_id", -1))
+		if int(info.get("peer_id", -1)) == local_id or slot_id == first_opponent_slot:
+			continue
+		var angle: float = (TAU * float(extra_index) / maxf(1.0, float(roster.size() - 2))) + 0.35
+		var radius: float = arena_size * 0.30
+		var slot_pos := Vector3(cos(angle) * radius, 0.0, sin(angle) * radius)
+		var slot_pantheon: String = String(info.get("pantheon", "greek"))
+		var slot_tc: BuildingActor = spawn_building("town_center", slot_pos, true, "enemy", slot_pantheon, 1)
+		if slot_tc != null:
+			slot_tc.set_meta("slot_id", slot_id)
+			slot_tc.set_meta("team_id", int(info.get("team_id", 2)))
+		var slot_roster: Array = AomOfficialTables.get_starting_units(slot_pantheon)
+		for unit_index in range(slot_roster.size()):
+			var unit_angle: float = -0.9 + (float(unit_index) / maxf(1.0, float(slot_roster.size() - 1))) * 1.8
+			var unit_offset := Vector3(sin(unit_angle) * 8.0, 0.0, cos(unit_angle) * 8.0)
+			var spawned: UnitActor = spawn_unit(String(slot_roster[unit_index]), slot_pos + unit_offset, "enemy", slot_pantheon)
+			if spawned != null:
+				spawned.set_meta("slot_id", slot_id)
+				spawned.set_meta("team_id", int(info.get("team_id", 2)))
+		extra_index += 1
 
 
 ## ============================================================================
