@@ -909,7 +909,7 @@ func _process_attacking(delta: float) -> void:
 		else:
 			if combat_target.has_method("take_damage"):
 				AudioDirector.play_sfx_3d("combat_hit", global_position, pantheon_id)
-				combat_target.take_damage(dmg, faction, pantheon_id)
+				combat_target.take_damage(dmg, faction, pantheon_id, "hack", int(get_meta("team_id", -1)))
 
 
 func _scan_for_enemies(delta: float) -> void:
