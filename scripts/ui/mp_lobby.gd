@@ -1196,6 +1196,10 @@ func _on_start_pressed() -> void:
 			_show_room_error("Cada participante precisa ter um nome único.")
 			return
 		occupied_names[name_key] = true
+		var human_god_idx: int = int(human_info.get("god_idx", 0))
+		if human_god_idx < 0 or human_god_idx >= MAJOR_GODS.size():
+			_show_room_error("O deus maior de um jogador é inválido.")
+			return
 		var human_slot: int = int(human_info.get("slot_id", -1))
 		if human_slot < 1 or human_slot > 12 or occupied_slots.has(human_slot):
 			_show_room_error("Há um slot de jogador inválido ou duplicado.")
@@ -1229,6 +1233,10 @@ func _on_start_pressed() -> void:
 		var ai_difficulty: String = String(ai_info.get("difficulty", "normal"))
 		if not ["normal", "moderate", "hard", "titan"].has(ai_difficulty):
 			_show_room_error("A dificuldade de uma IA é inválida.")
+			return
+		var ai_god_idx: int = int(ai_info.get("god_idx", 0))
+		if ai_god_idx < 0 or ai_god_idx >= MAJOR_GODS.size():
+			_show_room_error("O deus maior de uma IA é inválido.")
 			return
 		occupied_slots[ai_slot_id] = true
 		var ai_color: int = int(ai_info.get("color_id", ai_slot_id - 1))
