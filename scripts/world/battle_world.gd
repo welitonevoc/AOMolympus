@@ -1588,6 +1588,8 @@ func serialize_entities() -> Dictionary:
 				"kind": child.building_kind,
 				"pos": [child.position.x, child.position.y, child.position.z],
 				"faction": child.faction,
+				"slot_id": int(child.get_meta("slot_id", 1 if child.faction == "player" else 2)),
+				"team_id": int(child.get_meta("team_id", GameState.local_team_id if child.faction == "player" else 2)),
 				"pantheon_id": child.pantheon_id,
 				"age_tier": child.age_tier,
 				"is_constructed": child.is_constructed,
@@ -1601,6 +1603,8 @@ func serialize_entities() -> Dictionary:
 				"kind": child.unit_kind,
 				"pos": [child.position.x, child.position.y, child.position.z],
 				"faction": child.faction,
+				"slot_id": int(child.get_meta("slot_id", 1 if child.faction == "player" else 2)),
+				"team_id": int(child.get_meta("team_id", GameState.local_team_id if child.faction == "player" else 2)),
 				"pantheon_id": child.pantheon_id,
 				"current_hp": child.current_hp,
 				"max_hp": child.max_hp,
@@ -1684,6 +1688,9 @@ func restore_entities(data: Dictionary) -> void:
 		b_actor.current_hp = int(b_item.get("current_hp", b_actor.max_hp))
 		b_actor.max_hp = int(b_item.get("max_hp", b_actor.max_hp))
 		b_actor.build_progress = float(b_item.get("build_progress", 1.0))
+		b_actor.set_meta("slot_id", int(b_item.get("slot_id", b_actor.get_meta("slot_id", 1))))
+		b_actor.set_meta("team_id", int(b_item.get("team_id", b_actor.get_meta("team_id", 1))))
+		_apply_slot_color(b_actor, int(b_actor.get_meta("slot_id", 1)))
 		b_actor._update_hp_bar()
 		b_actor._apply_construction_visual()
 		if b_item.has("training_queue") and b_item["training_queue"] is Array:
@@ -1706,6 +1713,9 @@ func restore_entities(data: Dictionary) -> void:
 		)
 		u_actor.current_hp = int(u_item.get("current_hp", u_actor.max_hp))
 		u_actor.max_hp = int(u_item.get("max_hp", u_actor.max_hp))
+		u_actor.set_meta("slot_id", int(u_item.get("slot_id", u_actor.get_meta("slot_id", 1))))
+		u_actor.set_meta("team_id", int(u_item.get("team_id", u_actor.get_meta("team_id", 1))))
+		_apply_slot_color(u_actor, int(u_actor.get_meta("slot_id", 1)))
 		var is_hero: bool = bool(u_item.get("is_promoted_hero", false))
 		if is_hero:
 			u_actor.is_promoted_hero = true
