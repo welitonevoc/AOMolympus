@@ -361,10 +361,9 @@ func _on_lan_join_requested(ip: String) -> void:
 		player_name = String(OlympusProfileManager.player_name)
 	var host: String = ip
 	var port: int = MultiplayerManager.DEFAULT_PORT
-	var separator: int = ip.rfind(":")
-	if separator > 0 and ip.count(":") == 1:
-		host = ip.substr(0, separator)
-		port = int(ip.substr(separator + 1))
+	var endpoint: Array = _parse_network_endpoint(ip)
+	host = String(endpoint[0])
+	port = int(endpoint[1])
 	var error_code: Error = MultiplayerManager.join_game(host, port, player_name, GameState.active_pantheon)
 	if error_code != OK:
 		_lan_screen.show_status("Could not connect (error %d)." % error_code)
@@ -422,10 +421,9 @@ func _on_game_browser_direct_ip_requested(ip: String) -> void:
 	var player_name: String = _get_multiplayer_player_name("Jogador")
 	var host: String = ip
 	var port: int = MultiplayerManager.DEFAULT_PORT
-	var separator: int = ip.rfind(":")
-	if separator > 0 and ip.count(":") == 1:
-		host = ip.substr(0, separator)
-		port = int(ip.substr(separator + 1))
+	var endpoint: Array = _parse_network_endpoint(ip)
+	host = String(endpoint[0])
+	port = int(endpoint[1])
 	var error_code: Error = MultiplayerManager.join_game(host, port, player_name, GameState.active_pantheon)
 	if error_code != OK:
 		_game_browser.set_status("Não foi possível entrar no IP informado (erro %d)." % error_code)
@@ -437,6 +435,22 @@ func _get_multiplayer_player_name(fallback: String) -> String:
 	if OlympusProfileManager != null:
 		return String(OlympusProfileManager.player_name)
 	return fallback
+
+
+func _parse_network_endpoint(address: String) -> Array:
+	var host: String = address.strip_edges()
+	var port: int = MultiplayerManager.DEFAULT_PORT
+	if host.begins_with("[") and host.find("]") > 0:
+		var close_bracket: int = host.find("]")
+		var parsed_host: String = host.substr(1, close_bracket - 1)
+		if host.length() > close_bracket + 1 and host[close_bracket + 1] == ":":
+			port = int(host.substr(close_bracket + 2))
+		return [parsed_host, port]
+	var separator: int = host.rfind(":")
+	if separator > 0 and host.count(":") == 1:
+		port = int(host.substr(separator + 1))
+		host = host.substr(0, separator)
+	return [host, port]
 
 
 func _on_eso_login_requested(username: String) -> void:
