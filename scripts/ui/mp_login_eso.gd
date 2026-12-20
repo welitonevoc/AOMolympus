@@ -116,6 +116,12 @@ func _build_ui() -> void:
 		action_button.custom_minimum_size = Vector2(130, 52)
 		action_button.tooltip_text = "Disponível quando o serviço PVP estiver conectado."
 		pvp_actions.add_child(action_button)
+	var account_button := Button.new()
+	account_button.text = "CONFIGURAÇÕES DA CONTA"
+	account_button.disabled = true
+	account_button.custom_minimum_size.y = 52
+	account_button.tooltip_text = "Disponível quando o serviço de contas estiver conectado."
+	_profile.add_child(account_button)
 	_button(_profile, "SAIR DA CONTA", _logout)
 	_status_label = _label(content, "", 16)
 	_button(content, "VOLTAR", _back)
