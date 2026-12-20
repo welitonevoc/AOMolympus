@@ -32,6 +32,7 @@ var _painel_botoes: VBoxContainer
 var _submenus: Dictionary = {}
 var _visivel: bool = true
 var _lan_screen: MPLanIPScreen
+var _webrtc_screen: Control
 var _game_browser: Control
 var _pending_network_lobby: bool = false
 var _login_screen: MPLoginESOScreen
@@ -218,8 +219,14 @@ func _montar_submenus() -> void:
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
 		{"rotulo": "PVP / PARTIDAS RANQUEADAS", "sinal": multiplayer_solicitado, "submenu": "online_login"},
 		{"rotulo": "LAN / DIRECT IP", "sinal": multiplayer_solicitado, "submenu": "lan_ip"},
+		{"rotulo": "CONEXÃO DIRETA WEBRTC", "sinal": multiplayer_solicitado, "submenu": "webrtc"},
 		{"rotulo": "LISTA DE AMIGOS", "sinal": multiplayer_solicitado, "submenu": "friends"},
 	])
+	_webrtc_screen = preload("res://scripts/ui/mp_webrtc_screen.gd").new()
+	_webrtc_screen.visible = false
+	_webrtc_screen.z_index = 40
+	_webrtc_screen.connect("closed", func() -> void: mostrar_submenu("multiplayer"))
+	add_child(_webrtc_screen)
 	_friends_screen = MPFriendsScreen.new()
 	_friends_screen.visible = false
 	_friends_screen.z_index = 40
@@ -626,6 +633,8 @@ func mostrar_submenu(chave: String) -> void:
 	esconder_submenus()
 	if _lan_screen != null:
 		_lan_screen.visible = false
+	if _webrtc_screen != null:
+		_webrtc_screen.visible = false
 	if _game_browser != null:
 		_game_browser.visible = false
 	if _login_screen != null:
@@ -654,6 +663,11 @@ func mostrar_submenu(chave: String) -> void:
 		_lan_screen.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		_lan_screen.visible = true
 		_on_lan_refresh_requested()
+		return
+	if chave == "webrtc" and _webrtc_screen != null:
+		_painel_botoes.visible = false
+		_canvas.visible = false
+		_webrtc_screen.visible = true
 		return
 	if chave == "game_browser" and _game_browser != null:
 		_game_browser.visible = true

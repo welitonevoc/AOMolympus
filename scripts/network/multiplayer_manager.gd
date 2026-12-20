@@ -95,6 +95,7 @@ var chat_history: Array[Dictionary] = []
 var disconnected_slots: Dictionary = {} # token -> {info, expire_msec}
 
 var _peer: ENetMultiplayerPeer = null
+var _rtc_peer: WebRTCMultiplayerPeer = null
 var _udp_broadcast_peer: PacketPeerUDP = null
 var _udp_listen_peer: PacketPeerUDP = null
 var _broadcast_timer: float = 0.0
@@ -233,7 +234,7 @@ func _process(delta: float) -> void:
 
 	if not is_multiplayer_active:
 		return
-	if not is_host and not _connection_established:
+	if not is_host and not _connection_established and _rtc_peer == null:
 		_connection_elapsed += delta
 		if _connection_elapsed >= CONNECTION_TIMEOUT_SECONDS:
 			push_error("MultiplayerManager: Tempo limite ao conectar ao host.")
@@ -419,6 +420,9 @@ func cleanup_network() -> void:
 	_arena_guest = ""
 	_arena_token = ""
 	local_player_info.erase("arena_id")
+	if _rtc_peer != null:
+		_rtc_peer.close()
+		_rtc_peer = null
 	if _peer != null:
 		_peer.close()
 		_peer = null
@@ -446,6 +450,37 @@ func cleanup_network() -> void:
 		"population_limit": 300,
 	}
 	reset_net_ids()
+
+func prepare_webrtc(host: bool, connection: WebRTCPeerConnection, player_name: String) -> Error:
+	cleanup_network()
+	_rtc_peer = WebRTCMultiplayerPeer.new()
+	var error: Error = _rtc_peer.create_server() if host else _rtc_peer.create_client(2)
+	if error != OK:
+		_rtc_peer = null
+		return error
+	error = _rtc_peer.add_peer(connection, 2 if host else 1)
+	if error != OK:
+		_rtc_peer.close()
+		_rtc_peer = null
+		return error
+	local_player_info["name"] = player_name
+	local_player_info["pantheon"] = "greek"
+	local_player_info["faction"] = "player" if host else "enemy"
+	local_player_info["slot_id"] = 1 if host else 2
+	local_player_info["team_id"] = 1 if host else 2
+	local_player_info["color_id"] = 0 if host else 1
+	local_player_info["ready"] = host
+	local_player_info["version"] = PROTOCOL_VERSION
+	local_player_info["locale"] = OS.get_locale_language()
+	local_player_info["token"] = session_token
+	GameState.local_team_id = int(local_player_info["team_id"])
+	is_host = host
+	is_multiplayer_active = true
+	_connection_established = host
+	if host:
+		connected_players[1] = local_player_info.duplicate(true)
+	multiplayer.multiplayer_peer = _rtc_peer
+	return OK
 
 
 # ==============================================================================
@@ -724,7 +759,8 @@ func rpc_register_player(info: Dictionary) -> void:
 
 	if not _arena_id.is_empty():
 		if info.get("arena_id") != _arena_id or info.get("name") != _arena_guest or connected_players.size() != 1:
-			_peer.disconnect_peer(sender_id)
+			if _peer != null:
+				_peer.disconnect_peer(sender_id)
 			return
 		info = {"name":_arena_guest, "pantheon":"egyptian", "team_id":2, "version":PROTOCOL_VERSION}
 
@@ -737,7 +773,8 @@ func rpc_register_player(info: Dictionary) -> void:
 		print("MultiplayerManager: Jogador reconectado com token %s (peer %d)." % [tok, sender_id])
 	else:
 		if connected_players.size() >= MAX_PLAYERS:
-			_peer.disconnect_peer(sender_id)
+			if _peer != null:
+				_peer.disconnect_peer(sender_id)
 			return
 		var assigned: Dictionary = info.duplicate(true)
 		var used_slots: Array[int] = []
