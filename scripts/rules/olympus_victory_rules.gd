@@ -29,6 +29,7 @@ const SUDDEN_DEATH_RECOVERY_SECONDS: float = 150.0
 @export var wonder_duration: float = WONDER_DEFAULT_COUNTDOWN
 
 var _settlement_owner: String = ""
+var _settlement_team: int = -1
 var _settlement_remaining: float = SETTLEMENT_COUNTDOWN
 
 var _elapsed_match_time: float = 0.0
@@ -69,6 +70,7 @@ func _sync_mode_from_gamestate() -> void:
 func _on_match_started(_p: String, _e: String) -> void:
 	_sync_mode_from_gamestate()
 	_settlement_owner = ""
+	_settlement_team = -1
 	_settlement_remaining = SETTLEMENT_COUNTDOWN
 	_elapsed_match_time = 0.0
 	_eval_accumulator = 0.0
@@ -278,6 +280,7 @@ func get_wonder_remaining_time(faction: String) -> float:
 
 func _evaluate_settlement_control() -> void:
 	var owner: String = ""
+	var owner_team: int = -1
 	var sites: Array[Node] = get_tree().get_nodes_in_group("victory_settlement_sites")
 	for site: Node in sites:
 		var center: BuildingActor = site.get_meta("occupying_center", null) as BuildingActor
@@ -286,15 +289,19 @@ func _evaluate_settlement_control() -> void:
 			break
 		if owner.is_empty():
 			owner = center.faction
-		elif owner != center.faction:
+			owner_team = int(center.get_meta("team_id", 1 if owner == "player" else 2))
+		elif owner != center.faction or owner_team != int(center.get_meta("team_id", owner_team)):
 			owner = ""
+			owner_team = -1
 			break
 	if sites.is_empty():
 		owner = ""
-	if owner != _settlement_owner:
+		owner_team = -1
+	if owner != _settlement_owner or owner_team != _settlement_team:
 		if not _settlement_owner.is_empty():
 			GameState.notify("Controle dos assentamentos perdido. Contagem cancelada.", true)
 		_settlement_owner = owner
+		_settlement_team = owner_team
 		_settlement_remaining = SETTLEMENT_COUNTDOWN
 		if not owner.is_empty():
 			GameState.notify("%s controla todos os assentamentos. Vitória em 120 segundos." % ("Você" if owner == "player" else "O inimigo"), owner != "player")
