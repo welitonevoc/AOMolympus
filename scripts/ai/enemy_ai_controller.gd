@@ -615,7 +615,7 @@ func _find_water_spot_near(origin: Vector3, max_radius: float = 28.0) -> Vector3
 func _try_manage_naval_and_water(tc_pos: Vector3, rules: Dictionary) -> bool:
 	var has_water: bool = bool(rules.get("has_water", false))
 	var is_island: bool = bool(rules.get("is_island_map", false))
-	if not has_water and not is_island:
+	if not has_water and not is_island and not _scenario_adapter.requires_naval_pressure():
 		return false
 
 	# 1. Constrói Doca na costa mais próxima
