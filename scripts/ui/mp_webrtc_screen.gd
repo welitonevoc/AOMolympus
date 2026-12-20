@@ -12,6 +12,7 @@ var _input: TextEdit
 var _output: TextEdit
 var _status: Label
 var _player: LineEdit
+var _session_id: String = ""
 var _last_state: int = -1
 var _state_elapsed: float = 0.0
 
@@ -89,6 +90,7 @@ func _prepare(host: bool) -> bool:
 	_candidates.clear()
 	_received.clear()
 	_seen_candidates.clear()
+	_session_id = "%s-%s" % [Time.get_ticks_msec(), randi()]
 	_host = host
 	_last_state = -1
 	_state_elapsed = 0.0
@@ -149,7 +151,13 @@ func _candidate_created(media: String, index: int, candidate: String) -> void:
 
 func _refresh_code() -> void:
 	if not _description.is_empty():
-		_output.text = JSON.stringify({"version":1, "description":_description, "candidates":_candidates})
+		_output.text = JSON.stringify({
+			"version": 1,
+			"session": _session_id,
+			"role": "host" if _host else "guest",
+			"description": _description,
+			"candidates": _candidates
+		})
 
 func _copy_code() -> void:
 	_refresh_code()
@@ -167,8 +175,14 @@ func _apply_code() -> void:
 		_status.text = "Código muito grande. Confira o conteúdo copiado."
 		return
 	var parsed: Variant = JSON.parse_string(_input.text)
-	if not parsed is Dictionary or parsed.get("version") != 1:
+	if not parsed is Dictionary or parsed.get("version") != 1 or not parsed.get("session") is String or parsed.get("session").is_empty():
 		_status.text = "Código inválido."
+		return
+	if parsed.get("role") != ("guest" if _host else "host"):
+		_status.text = "Use o código da outra etapa da conexão."
+		return
+	if not _received.is_empty() and parsed.get("session") != _received.get("_session", ""):
+		_status.text = "O código pertence a outra tentativa."
 		return
 	var description: Variant = parsed.get("description")
 	var candidates: Variant = parsed.get("candidates")
@@ -188,6 +202,7 @@ func _apply_code() -> void:
 			_status.text = "Descrição remota recusada (%d)." % error
 			return
 		_received = description.duplicate()
+		_received["_session"] = parsed.get("session")
 	elif _received != description:
 		_status.text = "O código pertence a outra conexão."
 		return
