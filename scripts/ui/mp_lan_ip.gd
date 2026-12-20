@@ -122,6 +122,11 @@ func _request_host() -> void:
 
 func _request_selected_room() -> void:
 	if not _selected_ip.is_empty():
+		if _lista_salas.selected.size() > 0:
+			var selected_metadata: Variant = _lista_salas.get_item_metadata(_lista_salas.selected[0])
+			if selected_metadata is Dictionary and int(selected_metadata.get("players", 1)) >= int(selected_metadata.get("max", MultiplayerManager.MAX_PLAYERS)):
+				show_status("Esta sala está cheia.")
+				return
 		var port: int = MultiplayerManager.DEFAULT_PORT
 		if _lista_salas.selected.size() > 0:
 			var metadata: Variant = _lista_salas.get_item_metadata(_lista_salas.selected[0])
