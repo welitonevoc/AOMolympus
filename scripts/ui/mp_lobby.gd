@@ -73,6 +73,7 @@ var color_opt: OptionButton
 var visibility_opt: OptionButton
 var handicap_mode_opt: OptionButton
 var handicap_percent_opt: OptionButton
+var population_limit_opt: OptionButton
 var _local_handicap_percent: int = 100
 var size_opt: OptionButton
 var _map_preview: TextureRect
@@ -425,6 +426,18 @@ func _build_ui() -> void:
 	handicap_percent_opt.select(4)
 	handicap_percent_opt.item_selected.connect(_on_handicap_percent_selected)
 	s_vbox.add_child(handicap_percent_opt)
+	var population_label := Label.new()
+	population_label.text = "LIMITE DE POPULAÇÃO"
+	s_vbox.add_child(population_label)
+	population_limit_opt = OptionButton.new()
+	for limit: int in [100, 200, 300, 400, 500]:
+		population_limit_opt.add_item("%d" % limit)
+	population_limit_opt.item_selected.connect(func(index: int) -> void:
+		if is_host:
+			MultiplayerManager.match_config["population_limit"] = [100, 200, 300, 400, 500][index]
+			_broadcast_settings()
+	)
+	s_vbox.add_child(population_limit_opt)
 	var res_lbl := Label.new()
 	res_lbl.text = "Recursos iniciais conforme configuração AoM"
 	res_lbl.add_theme_color_override("font_color", Color(0.75, 0.75, 0.7))
@@ -649,6 +662,8 @@ func _on_manager_room_settings_changed(config: Dictionary) -> void:
 	handicap_mode_opt.select(maxi(handicap_index, 0))
 	handicap_percent_opt.select(clampi(int(config.get("handicap_percent", 100)) / 25, 0, 20))
 	handicap_percent_opt.disabled = not is_host or handicap_index != 1
+	population_limit_opt.select(clampi(int(config.get("population_limit", 300)) / 100 - 1, 0, 4))
+	population_limit_opt.disabled = not is_host
 	_selected_map_id = String(config.get("map_preset", _selected_map_id))
 	var biome_index: int = MAP_PRESET_IDS.find(_selected_map_id)
 	if biome_index >= 0:
