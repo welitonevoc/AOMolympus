@@ -368,6 +368,18 @@ const AI_DIFFICULTIES: Dictionary = {
 		"max_army": 13,
 		"counter_smartness": 0.7,
 	},
+	"moderate": {
+		"id": "moderate",
+		"name": "Moderada",
+		"label": "Comandante",
+		"income_mult": 1.12,
+		"think_interval": 2.7,
+		"wave_interval": 27.0,
+		"wave_size": 7,
+		"max_age": 4,
+		"max_army": 15,
+		"counter_smartness": 0.82,
+	},
 	"hard": {
 		"id": "hard",
 		"name": "Dificil",
@@ -380,9 +392,21 @@ const AI_DIFFICULTIES: Dictionary = {
 		"max_army": 18,
 		"counter_smartness": 0.95,
 	},
+	"titan": {
+		"id": "titan",
+		"name": "Titã",
+		"label": "Ascendido",
+		"income_mult": 1.65,
+		"think_interval": 1.7,
+		"wave_interval": 15.0,
+		"wave_size": 11,
+		"max_age": 5,
+		"max_army": 26,
+		"counter_smartness": 1.0,
+	},
 }
 
-const DIFFICULTY_ORDER: Array[String] = ["easy", "normal", "hard"]
+const DIFFICULTY_ORDER: Array[String] = ["easy", "normal", "moderate", "hard", "titan"]
 
 const MAP_SIZES: Dictionary = {
 	"compact": {
