@@ -41,7 +41,8 @@ func _ready() -> void:
 	visibility_changed.connect(_on_visibility_changed)
 	_update_safe_area()
 	_api_request = HTTPRequest.new()
-	_api_request.timeout = 10.0
+	_api_request.use_threads = true
+	_api_request.timeout = 30.0
 	add_child(_api_request)
 	_api_request.request_completed.connect(_on_api_completed)
 	_presence_timer = Timer.new()
