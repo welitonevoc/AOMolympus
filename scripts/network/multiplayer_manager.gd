@@ -74,7 +74,7 @@ func set_local_team(team_id: int) -> bool:
 	if GameState != null and GameState.locked_teams and is_multiplayer_active:
 		GameState.notify("As equipes estão bloqueadas para esta partida.", true)
 		return false
-	var normalized_team: int = clampi(team_id, 1, 8)
+	var normalized_team: int = clampi(team_id, 1, MAX_PLAYERS)
 	local_player_info["team_id"] = normalized_team
 	if GameState != null:
 		GameState.local_team_id = normalized_team
