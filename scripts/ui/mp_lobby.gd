@@ -1248,6 +1248,15 @@ func _on_start_pressed() -> void:
 	if players.size() + ai_slots.size() < 2:
 		_show_room_error("Adicione pelo menos um adversário humano ou IA.")
 		return
+	if not MAP_PRESET_IDS.has(_selected_map_id):
+		_show_room_error("O mapa selecionado não é válido.")
+		return
+	if selected_mode_idx < 0 or selected_mode_idx >= MODE_IDS.size():
+		_show_room_error("O modo de jogo selecionado não é válido.")
+		return
+	if selected_size_idx < 0 or selected_size_idx >= MAP_SIZE_IDS.size():
+		_show_room_error("O tamanho do mapa selecionado não é válido.")
+		return
 	var shared_seed: int = randi() % 900000 + 100000
 	var size_id: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
 	MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
