@@ -16,6 +16,8 @@ var _mensagem_btn: Button
 var _status_label: Label
 var _remove_dialog: ConfirmationDialog
 var _pending_remove_name: String = ""
+var _message_dialog: ConfirmationDialog
+var _message_input: LineEdit
 var _page_label: Label
 var _privacy_check: CheckBox
 
@@ -112,6 +114,15 @@ func _montar_ui() -> void:
 	_remove_dialog.dialog_text = "Tem certeza de que deseja remover este amigo?"
 	_remove_dialog.confirmed.connect(_confirm_remove_friend)
 	add_child(_remove_dialog)
+	_message_dialog = ConfirmationDialog.new()
+	_message_dialog.title = "MENSAGEM AO AMIGO"
+	_message_dialog.dialog_text = "Digite a mensagem:"
+	_message_input = LineEdit.new()
+	_message_input.custom_minimum_size.x = 280.0
+	_message_input.placeholder_text = "Mensagem..."
+	_message_dialog.add_child(_message_input)
+	_message_dialog.confirmed.connect(_confirm_message)
+	add_child(_message_dialog)
 
 func _unhandled_key_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
@@ -188,8 +199,18 @@ func _on_convidar() -> void:
 func _on_mensagem() -> void:
 	var nome: String = _selected_friend_name()
 	if not nome.is_empty():
-		mensagem_amigo_solicitada.emit(nome)
-		_status_label.text = "Mensagem preparada para %s. Serviço PVP ainda não conectado." % nome
+		_message_dialog.set_meta("friend_name", nome)
+		_message_input.clear()
+		_message_dialog.popup_centered(Vector2i(420, 180))
+
+func _confirm_message() -> void:
+	var nome: String = String(_message_dialog.get_meta("friend_name", ""))
+	var message: String = _message_input.text.strip_edges()
+	if nome.is_empty() or message.is_empty():
+		_status_label.text = "Digite uma mensagem antes de confirmar."
+		return
+	mensagem_amigo_solicitada.emit(nome)
+	_status_label.text = "Mensagem para %s preparada. Serviço PVP ainda não conectado." % nome
 
 func _add_btn(parent: HBoxContainer, texto: String, acao: Callable) -> Button:
 	var btn := Button.new()
