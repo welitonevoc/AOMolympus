@@ -1137,7 +1137,8 @@ func _refresh_players_ui() -> void:
 		var team_select: OptionButton = row["team"] as OptionButton
 		var displayed_team: int = int(entry.get("team", 1))
 		team_select.select(0 if displayed_team == slot_id else clampi(displayed_team, 1, 4))
-		team_select.disabled = not (local_row or (is_host and not ai_info.is_empty()))
+		var teams_locked: bool = bool(MultiplayerManager.match_config.get("locked_teams", false))
+		team_select.disabled = not (local_row or (is_host and not ai_info.is_empty())) or (teams_locked and not is_host)
 		var ready_label: Label = row["ready"] as Label
 		var slot_ready: bool = bool(ai_info.get("ready", true)) if not ai_info.is_empty() else bool(entry.get("ready", false))
 		ready_label.text = ("● Pronto" if slot_ready else "● Aguardando") if occupied else "—"
