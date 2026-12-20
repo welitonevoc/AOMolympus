@@ -881,10 +881,28 @@ func set_local_color(color_id: int) -> void:
 	else:
 		rpc_id(1, "rpc_set_player_color", color_id)
 
+## Remove um participante da sala. A autoridade fica sempre no host.
+func kick_player(peer_id: int, reason: String = "Removido pelo anfitrião.") -> bool:
+	if not is_host or _peer == null or peer_id == 1 or not connected_players.has(peer_id):
+		return false
+	rpc_id(peer_id, "rpc_player_kicked", reason)
+	_peer.disconnect_peer(peer_id)
+	connected_players.erase(peer_id)
+	player_disconnected.emit(peer_id)
+	lobby_updated.emit(connected_players)
+	rpc("rpc_sync_lobby", connected_players, match_config)
+	return true
+
 @rpc("any_peer", "call_remote", "reliable")
 func rpc_set_player_color(color_id: int) -> void:
 	if is_host:
 		_apply_player_color(multiplayer.get_remote_sender_id(), color_id)
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_player_kicked(reason: String) -> void:
+	if GameState != null:
+		GameState.notify(reason, true)
+	cleanup_network()
 
 func _apply_player_color(peer_id: int, color_id: int) -> void:
 	if not connected_players.has(peer_id) or color_id < 0 or color_id >= PLAYER_COLORS.size():

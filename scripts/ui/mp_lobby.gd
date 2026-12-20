@@ -1096,7 +1096,7 @@ func _on_slot_kick_pressed(slot_id: int) -> void:
 	for peer_key: Variant in MultiplayerManager.connected_players:
 		var player_info: Dictionary = MultiplayerManager.connected_players[peer_key]
 		if int(player_info.get("slot_id", -1)) == slot_id and int(peer_key) != 1:
-			MultiplayerManager._peer.disconnect_peer(int(peer_key))
+			MultiplayerManager.kick_player(int(peer_key))
 			return
 	var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
 	ai_slots.erase(slot_id)
