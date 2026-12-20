@@ -4,6 +4,8 @@ extends Control
 const LocalPVPServiceScript = preload("res://scripts/pvp/local_pvp_service.gd")
 var api_url: String = "http://127.0.0.1:8765"
 var _local_service: LocalPVPService
+var _pvp_match_active: bool = false
+var _match_recorded: bool = false
 var _api_request: HTTPRequest
 var _pending_action: String = ""
 var _token: String = ""
@@ -38,6 +40,7 @@ var _heading: Label
 
 func _ready() -> void:
 	_local_service = LocalPVPServiceScript.new()
+	GameState.match_ended.connect(_on_local_match_ended)
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	_build_ui()
 	get_viewport().size_changed.connect(_update_safe_area)
@@ -408,6 +411,9 @@ func _cancel_search() -> void:
 func _update_arena(data: Dictionary) -> void:
 	var previous: String = str(_game.get("id", ""))
 	_game = data.get("game", {})
+	if previous != str(_game.get("id", "")) and not previous.is_empty():
+		_pvp_match_active = false
+		_match_recorded = false
 	var queue: String = str(data.get("queue", ""))
 	var idle: bool = queue.is_empty() and _game.is_empty()
 	_modes.visible = idle
@@ -429,10 +435,12 @@ func _update_arena(data: Dictionary) -> void:
 	var opponent: String = _game.guest if host else _game.host
 	_state.text = "%s · %s × %s" % [_mode_name(_game.mode), _name, opponent]
 	if _game.started != null:
+		_pvp_match_active = true
 		_cancel.text = "DESISTIR"
 		_state.text += "\nPartida em andamento"
 		MultiplayerManager.launch_arena(_game)
 		return
+
 	_confirm.visible = not bool(_game.host_ready if host else _game.guest_ready)
 	if not _game.host_ready or not _game.guest_ready:
 		_state.text += "\nConfirme sua presença" if _confirm.visible else "\nAguardando " + opponent
@@ -446,6 +454,19 @@ func _update_arena(data: Dictionary) -> void:
 			_arena("listen", {"port": port})
 		elif host and MultiplayerManager.connected_players.size() == 2:
 			_arena("start")
+
+func _on_local_match_ended(result: String) -> void:
+	if not _pvp_match_active or _match_recorded or not _local_service.is_logged_in():
+		return
+	if result not in ["victory", "defeat"]:
+		return
+	var opponent: String = String(_game.get("guest", "Adversário"))
+	if opponent == _name:
+		opponent = String(_game.get("host", "Adversário"))
+	var mode: String = String(_game.get("mode", "ranked"))
+	_local_service.record_match(result == "victory", mode, opponent)
+	_match_recorded = true
+	_pvp_match_active = false
 
 func _mode_name(mode: String) -> String:
 	return str({"quick":"Rápida", "ranked":"Ranqueada", "friendly":"Amistosa"}.get(mode, mode))
