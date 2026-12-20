@@ -16,6 +16,8 @@ var _mensagem_btn: Button
 var _status_label: Label
 var _remove_dialog: ConfirmationDialog
 var _pending_remove_name: String = ""
+var _page_label: Label
+var _privacy_check: CheckBox
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -51,6 +53,17 @@ func _montar_ui() -> void:
 	titulo.add_theme_font_size_override("font_size", 18)
 	titulo.add_theme_color_override("font_color", Color("#f3e5bd"))
 	root.add_child(titulo)
+	var tabs := HBoxContainer.new()
+	tabs.alignment = BoxContainer.ALIGNMENT_CENTER
+	var friends_tab := Button.new()
+	friends_tab.text = "Friends List"
+	friends_tab.disabled = true
+	tabs.add_child(friends_tab)
+	var pest_tab := Button.new()
+	pest_tab.text = "Pest List"
+	pest_tab.pressed.connect(func() -> void: _page_label.text = "Pest List ainda não está disponível nesta versão.")
+	tabs.add_child(pest_tab)
+	root.add_child(tabs)
 
 	_lista = ItemList.new()
 	_lista.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -61,6 +74,10 @@ func _montar_ui() -> void:
 	_status_label.text = "Nenhum amigo selecionado."
 	_status_label.add_theme_color_override("font_color", Color("#cbbf9f"))
 	root.add_child(_status_label)
+	_page_label = Label.new()
+	_page_label.text = "Friends List"
+	_page_label.add_theme_color_override("font_color", Color("#f3e5bd"))
+	root.add_child(_page_label)
 
 	_nome_input = LineEdit.new()
 	_nome_input.placeholder_text = "Nome do jogador..."
@@ -77,6 +94,10 @@ func _montar_ui() -> void:
 	_convidar_btn = _add_btn(botoes, "CONVIDAR", _on_convidar)
 	_mensagem_btn = _add_btn(botoes, "MENSAGEM", _on_mensagem)
 	_add_btn(botoes, "FECHAR", func() -> void: fechar_solicitado.emit())
+	_privacy_check = CheckBox.new()
+	_privacy_check.text = "Privacidade"
+	_privacy_check.button_pressed = true
+	root.add_child(_privacy_check)
 	_convidar_btn.disabled = true
 	_mensagem_btn.disabled = true
 	_remove_dialog = ConfirmationDialog.new()
