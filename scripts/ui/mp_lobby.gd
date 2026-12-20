@@ -1282,6 +1282,9 @@ func _on_start_pressed() -> void:
 		_show_room_error("O limite populacional é inválido.")
 		return
 	var shared_seed: int = randi() % 900000 + 100000
+	if shared_seed <= 0:
+		_show_room_error("A semente do mapa é inválida.")
+		return
 	var size_id: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
 	MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
 	# O estado validado pelo anfitrião preserva token, slot e cor.
