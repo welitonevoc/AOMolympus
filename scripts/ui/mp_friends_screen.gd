@@ -64,6 +64,7 @@ func _montar_ui() -> void:
 
 	_nome_input = LineEdit.new()
 	_nome_input.placeholder_text = "Nome do jogador..."
+	_nome_input.text_submitted.connect(func(_text: String) -> void: _on_adicionar())
 	root.add_child(_nome_input)
 
 	var botoes := HBoxContainer.new()
@@ -83,6 +84,10 @@ func _montar_ui() -> void:
 	_remove_dialog.dialog_text = "Tem certeza de que deseja remover este amigo?"
 	_remove_dialog.confirmed.connect(_confirm_remove_friend)
 	add_child(_remove_dialog)
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and event.keycode == KEY_ESCAPE:
+		fechar_solicitado.emit()
 
 func _on_friend_selected(_index: int) -> void:
 	_convidar_btn.disabled = false
