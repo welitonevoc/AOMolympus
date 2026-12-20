@@ -365,6 +365,8 @@ func send_divine_power_command(power_id: String, target_position: Vector3, caste
 		"power_id": power_id,
 		"pos": [target_position.x, target_position.y, target_position.z],
 		"faction": caster_faction,
+		"caster_slot_id": int(local_player_info.get("slot_id", 1)),
+		"caster_team_id": int(local_player_info.get("team_id", 1)),
 	})
 
 

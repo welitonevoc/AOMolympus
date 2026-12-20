@@ -619,6 +619,9 @@ func _damage_enemies_in_area(center: Vector3, radius: float, unit_dmg: float, bu
 
 
 func _team_for_faction(attacker_faction: String) -> int:
+	var commanded_team: int = int(get_meta("caster_team_id", -1))
+	if commanded_team > 0:
+		return commanded_team
 	if attacker_faction == "player" and GameState != null:
 		return GameState.local_team_id
 	return 2

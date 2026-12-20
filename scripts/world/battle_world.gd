@@ -1877,7 +1877,9 @@ func _on_mp_command_received(command_name: String, data: Dictionary) -> void:
 		"cast_divine_power":
 			var ppos: Vector3 = _parse_pos_safe(data.get("pos", []))
 			if _power_system != null and _power_system.has_method("cast_power"):
+				_power_system.set_meta("caster_team_id", int(data.get("caster_team_id", GameState.local_team_id)))
 				_power_system.cast_power(String(data.get("power_id", "")), ppos, String(data.get("faction", "player")))
+				_power_system.remove_meta("caster_team_id")
 
 
 func _on_mp_player_reconnected(peer_id: int, _info: Dictionary) -> void:
