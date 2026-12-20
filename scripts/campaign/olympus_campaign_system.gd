@@ -334,6 +334,10 @@ func is_mission_unlocked(mission_id: String) -> bool:
 func is_mission_completed(mission_id: String) -> bool:
 	return _progress_data["completed_missions"].has(mission_id)
 
+## Retorna a melhor pontuação salva para a missão.
+func get_mission_stars(mission_id: String) -> int:
+	return clampi(int(_progress_data["completed_missions"].get(mission_id, 0)), 0, 3)
+
 
 ## Conclui uma missão salvando estrelas obtidas (1 a 3)
 func complete_mission(mission_id: String, stars: int = 3) -> void:
