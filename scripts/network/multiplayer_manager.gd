@@ -919,7 +919,7 @@ func rpc_receive_reconnect_snapshot(full_state: Dictionary) -> void:
 
 func _on_peer_connected(id: int) -> void:
 	print("MultiplayerManager: Peer conectado com ID: ", id)
-	if not is_host and _arena_id.is_empty():
+	if not is_host and _arena_id.is_empty() and _rtc_peer == null:
 		rpc_id(1, "rpc_register_player", local_player_info)
 
 

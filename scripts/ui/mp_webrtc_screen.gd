@@ -155,7 +155,7 @@ func _apply_code() -> void:
 
 func _player_connected(_id: int, _info: Dictionary) -> void:
 	if _host and is_visible_in_tree():
-		get_tree().change_scene_to_file("res://scenes/mp_lobby.tscn")
+		get_tree().call_deferred("change_scene_to_file", "res://scenes/mp_lobby.tscn")
 
 func _client_connected() -> void:
 	if not _host and is_visible_in_tree():
