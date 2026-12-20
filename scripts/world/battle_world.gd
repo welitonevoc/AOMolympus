@@ -163,6 +163,7 @@ func _on_match_ended(result: String) -> void:
 	add_child(_post_game_menu)
 	var stats: Dictionary = {
 		"Condição": GameState.victory_condition,
+		"Dificuldade": GameState.ai_difficulty,
 		"Deus": GameState.active_major_god,
 		"Mapa": GameState.active_biome,
 		"Poderes usados": GameState.powers_cast_count,
