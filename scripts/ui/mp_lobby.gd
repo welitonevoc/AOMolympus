@@ -833,6 +833,7 @@ func _open_other_settings() -> void:
 		_other_settings.confirmado.connect(_on_other_settings_confirmed)
 		_other_settings.cancelado.connect(func() -> void: _other_settings.queue_free(); _other_settings = null)
 		add_child(_other_settings)
+	_other_settings.load_config(MultiplayerManager.match_config)
 	_other_settings.visible = true
 
 func _on_other_settings_confirmed(config: Dictionary) -> void:

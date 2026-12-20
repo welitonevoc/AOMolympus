@@ -10,6 +10,13 @@ var _permitir_cheats: CheckBox
 var _revelar_mapa: CheckBox
 var _equipes_travadas: CheckBox
 
+func load_config(config: Dictionary) -> void:
+	if _permitir_cheats == null:
+		return
+	_permitir_cheats.button_pressed = bool(config.get("cheats", false))
+	_revelar_mapa.button_pressed = bool(config.get("revealed_map", false)) or String(config.get("visibility", "normal")) == "revealed"
+	_equipes_travadas.button_pressed = bool(config.get("locked_teams", true))
+
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	_montar_ui()
