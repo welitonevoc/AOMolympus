@@ -77,8 +77,10 @@ var match_config: Dictionary = {
 
 
 func set_local_team(team_id: int) -> bool:
-	if GameState != null and GameState.locked_teams and is_multiplayer_active:
-		GameState.notify("As equipes estão bloqueadas para esta partida.", true)
+	var teams_locked: bool = bool(match_config.get("locked_teams", false))
+	if is_multiplayer_active and teams_locked and not is_host:
+		if GameState != null:
+			GameState.notify("As equipes estão bloqueadas para esta partida.", true)
 		return false
 	var normalized_team: int = clampi(team_id, 1, MAX_PLAYERS)
 	local_player_info["team_id"] = normalized_team
@@ -649,9 +651,18 @@ func rpc_update_player_options(pantheon: String, major_god: String, team_id: int
 
 func _update_player_options(peer_id: int, pantheon: String, major_god: String, team_id: int) -> void:
 	var player_info: Dictionary = connected_players[peer_id]
+	var requested_team: int = clampi(team_id, 1, 8)
+	var current_team: int = clampi(int(player_info.get("team_id", peer_id)), 1, 8)
+	var teams_locked: bool = bool(match_config.get("locked_teams", false))
+	if teams_locked and requested_team != current_team:
+		player_info["team_id"] = current_team
+		connected_players[peer_id] = player_info
+		if peer_id != 1:
+			rpc_id(peer_id, "rpc_team_change_rejected", "As equipes estão bloqueadas pelo anfitrião.")
+		return
 	player_info["pantheon"] = pantheon
 	player_info["major_god"] = major_god
-	player_info["team_id"] = clampi(team_id, 1, 8)
+	player_info["team_id"] = requested_team
 	player_info["ready"] = false
 	connected_players[peer_id] = player_info
 	lobby_updated.emit(connected_players)
@@ -674,6 +685,11 @@ func rpc_update_player_handicap(percent: int) -> void:
 	connected_players[sender_id]["ready"] = false
 	lobby_updated.emit(connected_players)
 	rpc("rpc_sync_lobby", connected_players, match_config)
+
+@rpc("authority", "call_remote", "reliable")
+func rpc_team_change_rejected(message: String) -> void:
+	if GameState != null:
+		GameState.notify(message, true)
 
 
 @rpc("authority", "call_remote", "reliable")

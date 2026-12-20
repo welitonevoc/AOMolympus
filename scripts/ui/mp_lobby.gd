@@ -970,6 +970,10 @@ func _on_slot_god_pressed(slot_id: int) -> void:
 
 func _on_slot_team_selected(index: int, slot_id: int) -> void:
 	var selected_team: int = slot_id if index == 0 else index
+	if slot_id == _local_slot_id and not is_host and bool(MultiplayerManager.match_config.get("locked_teams", false)):
+		team_opt.select(clampi(my_team - 1, 0, MAX_PLAYERS - 1))
+		status_label.text = "As equipes estão bloqueadas pelo anfitrião."
+		return
 	if is_host:
 		var ai_slots: Dictionary = MultiplayerManager.match_config.get("ai_slots", {})
 		if ai_slots.has(slot_id):
