@@ -1,16 +1,41 @@
-"""Development-only PVP account API. Bind to loopback; do not expose publicly."""
+"""PVP account & arena API. Configure host/port/TLS via OLYMPUS_PVP_* environment variables."""
+import collections
 import hashlib
 import hmac
 import json
 import os
 import secrets
 import sqlite3
+import ssl
+import threading
 import time
 import arena
 from contextlib import closing
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 DB = os.environ.get("OLYMPUS_PVP_DB", os.path.join(os.path.dirname(__file__), "pvp_dev.sqlite3"))
+DEFAULT_HOST = os.environ.get("OLYMPUS_PVP_HOST", "127.0.0.1")
+DEFAULT_PORT = int(os.environ.get("OLYMPUS_PVP_PORT", os.environ.get("PORT", "8765")))
+SESSION_TTL = max(300, int(os.environ.get("OLYMPUS_PVP_SESSION_TTL", "86400")))
+CORS_ORIGIN = os.environ.get("OLYMPUS_PVP_CORS_ORIGIN", "")
+TRUST_PROXY = os.environ.get("OLYMPUS_PVP_TRUST_PROXY", "0") == "1"
+RATE_LIMIT_MAX = max(1, int(os.environ.get("OLYMPUS_PVP_AUTH_RATE_LIMIT", "20")))
+RATE_LIMIT_WINDOW = max(10, int(os.environ.get("OLYMPUS_PVP_AUTH_RATE_WINDOW", "60")))
+
+_rate_lock = threading.Lock()
+_rate_buckets = collections.defaultdict(collections.deque)
+
+
+def _allow_auth_request(client_ip):
+    now = time.monotonic()
+    with _rate_lock:
+        bucket = _rate_buckets[client_ip]
+        while bucket and now - bucket[0] > RATE_LIMIT_WINDOW:
+            bucket.popleft()
+        if len(bucket) >= RATE_LIMIT_MAX:
+            return False
+        bucket.append(now)
+        return True
 
 
 def connect():
@@ -35,14 +60,30 @@ class Handler(BaseHTTPRequestHandler):
         token = auth[7:] if auth.startswith("Bearer ") else ""
         return hashlib.sha256(token.encode()).digest()
 
+    def client_ip(self):
+        if TRUST_PROXY:
+            forwarded = self.headers.get("X-Forwarded-For", "").split(",")[0].strip()
+            if forwarded:
+                return forwarded
+        return self.client_address[0] if self.client_address else "unknown"
+
     def respond(self, status, data):
         body = json.dumps(data).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
         self.send_header("Cache-Control", "no-store")
+        self.send_header("X-Content-Type-Options", "nosniff")
+        self.send_header("Referrer-Policy", "no-referrer")
+        if CORS_ORIGIN:
+            self.send_header("Access-Control-Allow-Origin", CORS_ORIGIN)
+            self.send_header("Access-Control-Allow-Headers", "Authorization, Content-Type")
+            self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Content-Length", str(len(body)))
         self.end_headers()
         self.wfile.write(body)
+
+    def do_OPTIONS(self):
+        self.respond(204 if CORS_ORIGIN else 404, {})
 
     def do_POST(self):
         if self.path == "/arena":
@@ -102,6 +143,8 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(400, {"error": "invalid_request"})
         if self.path not in ("/register", "/login"):
             return self.respond(404, {"error": "not_found"})
+        if not _allow_auth_request(self.client_ip()):
+            return self.respond(429, {"error": "rate_limited"})
         with closing(connect()) as db, db:
             if self.path == "/register":
                 salt = secrets.token_bytes(16)
@@ -117,18 +160,32 @@ class Handler(BaseHTTPRequestHandler):
             if row is None or not hmac.compare_digest(digest(password, row[1]), row[2]):
                 return self.respond(401, {"error": "invalid_credentials"})
             token = secrets.token_urlsafe(32)
-            db.execute("INSERT INTO sessions VALUES (?, ?, ?)", (hashlib.sha256(token.encode()).digest(), row[0], int(time.time()) + 86400))
+            db.execute("INSERT INTO sessions VALUES (?, ?, ?)", (hashlib.sha256(token.encode()).digest(), row[0], int(time.time()) + SESSION_TTL))
             db.commit()
             return self.respond(200, {"token": token, "username": row[0]})
 
     def do_GET(self):
-        if self.path not in ("/session", "/profile", "/ranking", "/friends", "/history"):
+        if self.path == "/health":
+            return self.respond(200, {"status": "ok"})
+        if self.path not in ("/session", "/profile", "/ranking", "/friends", "/history", "/ledger", "/ice-servers"):
             return self.respond(404, {"error": "not_found"})
         auth = self.headers.get("Authorization", "")
         token = auth[7:] if auth.startswith("Bearer ") else ""
         with connect() as db:
             row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).fetchone()
-            if row and self.path in ("/friends", "/history"):
+            if row and self.path == "/ice-servers":
+                stun = [u.strip() for u in os.environ.get("OLYMPUS_STUN_URLS", "stun:stun.l.google.com:19302").split(",") if u.strip()]
+                servers = [{"urls": stun}]
+                turn_url = os.environ.get("OLYMPUS_TURN_URL", "").strip()
+                if turn_url:
+                    entry = {"urls": [turn_url]}
+                    if os.environ.get("OLYMPUS_TURN_USER"):
+                        entry["username"] = os.environ["OLYMPUS_TURN_USER"]
+                    if os.environ.get("OLYMPUS_TURN_PASS"):
+                        entry["credential"] = os.environ["OLYMPUS_TURN_PASS"]
+                    servers.append(entry)
+                return self.respond(200, {"iceServers": servers})
+            if row and self.path in ("/friends", "/history", "/ledger"):
                 return self.respond(200, arena.listing(db, row[0], self.path))
             if row and self.path == "/ranking":
                 rows = db.execute("SELECT a.name, COALESCE(s.rating, 1000), COALESCE(s.wins, 0), COALESCE(s.losses, 0) FROM accounts a LEFT JOIN player_stats s ON a.name = s.name ORDER BY COALESCE(s.rating, 1000) DESC, a.name COLLATE NOCASE ASC LIMIT 100").fetchall()
@@ -143,10 +200,19 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(200, {"username": row[0]})
 
 
-def make_server(port=8765):
+def make_server(port=None, host=None):
+    bind_host = DEFAULT_HOST if host is None else host
+    bind_port = DEFAULT_PORT if port is None else port
     with closing(connect()) as db:
         arena.initialize(db)
-    return ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    server = ThreadingHTTPServer((bind_host, bind_port), Handler)
+    cert_path = os.environ.get("OLYMPUS_PVP_TLS_CERT", "")
+    key_path = os.environ.get("OLYMPUS_PVP_TLS_KEY", "")
+    if cert_path and key_path:
+        context = ssl.SSLContext(ssl.PROTOCOL_TLS_SERVER)
+        context.load_cert_chain(certfile=cert_path, keyfile=key_path)
+        server.socket = context.wrap_socket(server.socket, server_side=True)
+    return server
 
 
 if __name__ == "__main__":

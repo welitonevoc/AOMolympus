@@ -6,6 +6,8 @@ import threading
 import unittest
 
 import app
+import arena
+import ed25519
 
 
 class AccountFlowTest(unittest.TestCase):
@@ -28,6 +30,7 @@ class AccountFlowTest(unittest.TestCase):
                     return result
 
                 account = {"username": "Player1", "password": "test-password"}
+                self.assertEqual(request("GET", "/health"), (200, {"status": "ok"}))
                 self.assertEqual(request("POST", "/register", account)[0], 201)
                 self.assertEqual(request("POST", "/register", {"username": "Alpha", "password": "test-password"})[0], 201)
                 self.assertEqual(request("POST", "/register", account)[0], 409)
@@ -94,6 +97,57 @@ class AccountFlowTest(unittest.TestCase):
             self.assertEqual(request("GET", "/history", token=first)[1]["history"][0]["result"], result)
             self.assertEqual(request("GET", "/profile", token=first)[1]["rating"], 1016)
             self.assertEqual(request("GET", "/profile", token=second)[1]["rating"], 984)
+        ledger = request("GET", "/ledger", token=first)[1]
+        self.assertTrue(ledger["integrity"]["ok"])
+        self.assertGreaterEqual(ledger["integrity"]["entries_checked"], 4)
+        self.check_ed25519_dispute_resolution()
+        self.check_signaling_and_checkpoints(request, first)
+
+    def check_ed25519_dispute_resolution(self):
+        priv, pub = ed25519.generate_keypair()
+        msg = "match-x|host|val1"
+        sig = ed25519.sign(priv, msg)
+        self.assertTrue(ed25519.verify(pub, msg, sig))
+        self.assertFalse(ed25519.verify(pub, "match-x|guest|val1", sig))
+        with app.connect() as db:
+            arena.register_validator(db, "val1", pub)
+            row = db.execute("SELECT match_id FROM disputes WHERE status='open' LIMIT 1").fetchone()
+            self.assertIsNotNone(row)
+            mid = row[0]
+            with self.assertRaises(arena.Refused):
+                arena.resolve_dispute(db, mid, "val1", "host", "00" * 64)
+            valid_sig = ed25519.sign(priv, f"{mid}|host|val1")
+            res = arena.resolve_dispute(db, mid, "val1", "host", valid_sig)
+            self.assertEqual(res["outcome"], "host")
+            self.assertTrue(arena.verify_ledger(db)["ok"])
+
+    def check_signaling_and_checkpoints(self, request, first):
+        second = request("POST", "/login", {"username": "Alpha", "password": "test-password"})[1]["token"]
+        ice = request("GET", "/ice-servers", token=first)
+        self.assertEqual(ice[0], 200)
+        self.assertTrue(len(ice[1]["iceServers"]) >= 1)
+
+        def act(token, action, expected=200, **fields):
+            status, body = request("POST", "/arena", {"action": action, **fields}, token)
+            self.assertEqual(status, expected, body)
+            return body
+
+        act(first, "queue", mode="ranked")
+        match = act(second, "queue", mode="ranked")["game"]
+        mid = match["id"]
+        act(first, "signal", id=mid, kind="offer", payload="v=0-test-sdp")
+        sigs = act(second, "signals", id=mid, since=0)["signals"]
+        self.assertEqual(len(sigs), 1)
+        self.assertEqual(sigs[0]["kind"], "offer")
+        act(first, "ready", id=mid)
+        act(second, "ready", id=mid)
+        act(first, "listen", id=mid, port=55001)
+        act(first, "start", id=mid)
+        act(first, "checkpoint", id=mid, tick=60, state_hash="a" * 64)
+        act(second, "checkpoint", id=mid, tick=60, state_hash="b" * 64)
+        with app.connect() as db:
+            row = db.execute("SELECT outcome FROM games WHERE id=?", (mid,)).fetchone()
+            self.assertEqual(row[0], "disputed")
 
 
 if __name__ == "__main__":

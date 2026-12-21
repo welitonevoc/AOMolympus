@@ -3,7 +3,9 @@ extends Control
 
 const LocalPVPServiceScript = preload("res://scripts/pvp/local_pvp_service.gd")
 const RankedMatchLedgerScript = preload("res://scripts/pvp/ranked_match_ledger.gd")
-var api_url: String = "http://127.0.0.1:8765"
+const DEFAULT_API_URL: String = "http://127.0.0.1:8765"
+const PVP_CONFIG_PATH: String = "user://pvp_config.json"
+var api_url: String = DEFAULT_API_URL
 var _local_service: LocalPVPService
 var _ranked_ledger: RankedMatchLedger
 var _pvp_match_active: bool = false
@@ -41,7 +43,21 @@ var _register_password: LineEdit
 var _register_confirmation: LineEdit
 var _heading: Label
 
+func _resolve_api_url() -> String:
+	var env_url: String = OS.get_environment("OLYMPUS_PVP_URL").strip_edges()
+	if not env_url.is_empty():
+		return env_url.trim_suffix("/")
+	var file := FileAccess.open(PVP_CONFIG_PATH, FileAccess.READ)
+	if file != null:
+		var parsed: Variant = JSON.parse_string(file.get_as_text())
+		if parsed is Dictionary:
+			var cfg_url: String = String(parsed.get("api_url", "")).strip_edges()
+			if not cfg_url.is_empty():
+				return cfg_url.trim_suffix("/")
+	return DEFAULT_API_URL
+
 func _ready() -> void:
+	api_url = _resolve_api_url()
 	_local_service = LocalPVPServiceScript.new()
 	_ranked_ledger = RankedMatchLedgerScript.new()
 	GameState.match_ended.connect(_on_local_match_ended)
