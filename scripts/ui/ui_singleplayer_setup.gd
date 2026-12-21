@@ -122,7 +122,7 @@ func _load_official_maps() -> void:
 
 func _open_map_picker() -> void:
 	var picker_script := preload("res://scripts/ui/mp_choice_picker.gd")
-	var picker: Control = picker_script.new()
+	var picker := picker_script.new()
 	add_child(picker)
 	var entries: Array[Dictionary] = []
 	for i: int in range(_map_ids.size()):
@@ -145,7 +145,7 @@ func _open_map_picker() -> void:
 
 func _open_god_picker() -> void:
 	var picker_script := preload("res://scripts/ui/mp_choice_picker.gd")
-	var picker: Control = picker_script.new()
+	var picker := picker_script.new()
 	add_child(picker)
 	var entries: Array[Dictionary] = []
 	for g: String in GODS:
