@@ -249,6 +249,16 @@ func _open_map_picker() -> void:
 				btn.expand_icon = true
 				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 				btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var ring_path := "res://assets/textures/misc/minimap_border.png"
+			if ResourceLoader.exists(ring_path):
+				var ring := TextureRect.new()
+				ring.texture = load(ring_path) as Texture2D
+				ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				ring.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				ring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				ring.offset_bottom = -20.0
+				ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				btn.add_child(ring)
 			var empty_sb := StyleBoxEmpty.new()
 			btn.add_theme_stylebox_override("normal", empty_sb)
 			btn.add_theme_stylebox_override("hover", empty_sb)
