@@ -47,3 +47,7 @@ work/
 
 # Texturas de terreno extraidas de /sdcard/aom (scripts/pipeline/extract_aom_terrain_textures.py) - R9
 assets/textures/terrain/aom/
+
+# Copia local dos arquivos originais do AoM (nao enviar ao GitHub)
+AoM/
+AOM/
