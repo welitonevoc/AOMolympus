@@ -135,7 +135,7 @@ func _open_map_picker() -> void:
 			"label": _map_names[i],
 			"texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % mid,
 		})
-	picker.chosen.connect(func(idx: int) -> void:
+	picker.choice_confirmed.connect(func(idx: int) -> void:
 		_map_index = idx
 		_refresh_map()
 		picker.queue_free()
@@ -150,7 +150,7 @@ func _open_god_picker() -> void:
 	var entries: Array[Dictionary] = []
 	for g: String in GODS:
 		entries.append({"label": g, "texture": ""})
-	picker.chosen.connect(func(idx: int) -> void:
+	picker.choice_confirmed.connect(func(idx: int) -> void:
 		_god_index = idx
 		_refresh_god()
 		picker.queue_free()
