@@ -14,13 +14,26 @@ var _opponents_spin: SpinBox
 func _ready() -> void:
 	custom_minimum_size = Vector2(460.0, 360.0)
 	var style := StyleBoxFlat.new()
-	style.bg_color = Color(0.04, 0.07, 0.13, 0.94)
-	style.border_color = Color("#d4a843")
+	style.bg_color = Color("12283ce6")
+	style.border_color = Color("b69a61")
 	style.set_border_width_all(2)
 	style.set_corner_radius_all(8)
 	style.set_content_margin_all(18)
 	add_theme_stylebox_override("panel", style)
 	_build_ui()
+
+func _load_official_maps() -> Array[String]:
+	var names: Array[String] = ["Aleatório"]
+	var file := FileAccess.open("res://data/random_maps_catalog.json", FileAccess.READ)
+	if file != null:
+		var parsed: Variant = JSON.parse_string(file.get_as_text())
+		if parsed is Dictionary:
+			for m: Variant in parsed.get("maps", []):
+				if m is Dictionary:
+					names.append(String(m.get("name", "")))
+	if names.size() == 1:
+		names.append_array(["Acropolis", "Oasis", "Alfheim", "Mediterranean", "Tundra"])
+	return names
 
 func _build_ui() -> void:
 	var root := VBoxContainer.new()
@@ -28,15 +41,15 @@ func _build_ui() -> void:
 	add_child(root)
 
 	var title := Label.new()
-	title.text = "PARTIDA RÁPIDA (UM JOGADOR)"
+	title.text = "MAPA ALEATÓRIO (UM JOGADOR)"
 	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	title.add_theme_font_size_override("font_size", 18)
-	title.add_theme_color_override("font_color", Color("#f5ebd1"))
+	title.add_theme_color_override("font_color", Color("#f3e5bd"))
 	root.add_child(title)
 	root.add_child(HSeparator.new())
 
-	_map_opt = _add_opt(root, "Mapa", ["Acropolis", "Oasis", "Alfheim", "Mediterranean", "Tundra", "Aleatório"])
-	_god_opt = _add_opt(root, "Seu Deus", ["Zeus", "Rá", "Odin", "Oranos", "Aleatório"])
+	_map_opt = _add_opt(root, "Mapa", _load_official_maps())
+	_god_opt = _add_opt(root, "Seu Deus", ["Aleatório", "Zeus", "Poseidon", "Hades", "Rá", "Ísis", "Set", "Odin", "Thor", "Loki", "Oranos", "Cronos", "Gaia"])
 	_diff_opt = _add_opt(root, "Dificuldade IA", ["Fácil", "Moderada", "Difícil", "Titã"])
 
 	var opp_row := HBoxContainer.new()
