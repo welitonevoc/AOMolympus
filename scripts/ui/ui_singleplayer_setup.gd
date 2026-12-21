@@ -481,15 +481,62 @@ func _open_god_picker() -> void:
 	r_ages.add_theme_color_override("font_color", Color("#f3e5bd"))
 	r_vbox.add_child(r_ages)
 
+	var minor_portraits: Dictionary = {
+		"Zeus": [["greek athena", "greek hermes"], ["greek apollo", "greek dionysus"], ["greek hephaestus", "greek hera"]],
+		"Hades": [["greek athena", "greek ares"], ["greek apollo", "greek aphrodite"], ["greek hephaestus", "greek artemis"]],
+		"Poseidon": [["greek ares", "greek hermes"], ["greek aphrodite", "greek dionysus"], ["greek artemis", "greek hephaestus"]],
+		"Rá": [["egypt bast", "egypt ptah"], ["egypt hathor", "egypt sekhmet"], ["egypt horus", "egypt osiris"]],
+		"Ísis": [["egypt anubis", "egypt bast"], ["egypt hathor", "egypt nephthys"], ["egypt osiris", "egypt thoth"]],
+		"Set": [["egypt anubis", "egypt ptah"], ["egypt nephthys", "egypt sekhmet"], ["egypt horus", "egypt thoth"]],
+		"Thor": [["norse forseti", "norse freyja"], ["norse bragi", "norse skadi"], ["norse baldr", "norse tyr"]],
+		"Odin": [["norse freyja", "norse heimdall"], ["norse njord", "norse skadi"], ["norse baldr", "norse tyr"]],
+		"Loki": [["norse forseti", "norse heimdall"], ["norse bragi", "norse njord"], ["norse hel", "norse tyr"]],
+		"Cronos": [["atlantis leto", "atlantis prometheus"], ["atlantis hyperion", "atlantis rheia"], ["atlantis helios", "atlantis hekate"]],
+		"Oranos": [["atlantis okeanus", "atlantis prometheus"], ["atlantis hyperion", "atlantis theia"], ["atlantis hekate", "atlantis helios"]],
+		"Gaia": [["atlantis leto", "atlantis okeanus"], ["atlantis rheia", "atlantis theia"], ["atlantis atlas", "atlantis hekate"]],
+	}
+	var age_titles: Array[String] = ["Classical Age", "Heroic Age", "Mythic Age"]
+	var r_portraits_box := VBoxContainer.new()
+	r_portraits_box.add_theme_constant_override("separation", 8)
+	r_vbox.add_child(r_portraits_box)
+	r_ages.visible = false
+
 	var chosen_name: Array[String] = [GODS[_god_index]]
 	var update_info := func(gname: String) -> void:
 		chosen_name[0] = gname
 		r_name.text = gname
-		if minor_gods.has(gname):
-			var mg: Array = minor_gods[gname]
-			r_ages.text = "Classical Age:\n%s\n\nHeroic Age:\n%s\n\nMythic Age:\n%s" % [mg[0], mg[1], mg[2]]
+		for c: Node in r_portraits_box.get_children():
+			c.queue_free()
+		if minor_portraits.has(gname):
+			var age_lists: Array = minor_portraits[gname]
+			for ai: int in range(3):
+				var albl := Label.new()
+				albl.text = age_titles[ai]
+				albl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+				albl.add_theme_font_size_override("font_size", 13)
+				albl.add_theme_color_override("font_color", Color("#f3e5bd"))
+				r_portraits_box.add_child(albl)
+				var prow := HBoxContainer.new()
+				prow.alignment = BoxContainer.ALIGNMENT_CENTER
+				prow.add_theme_constant_override("separation", 12)
+				r_portraits_box.add_child(prow)
+				for pkey_v: Variant in age_lists[ai]:
+					var pkey: String = String(pkey_v)
+					var ppath: String = "res://assets/textures/misc/god minor portrait %s.png" % pkey
+					var ptex := TextureRect.new()
+					ptex.custom_minimum_size = Vector2(72.0, 72.0)
+					ptex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+					ptex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+					if ResourceLoader.exists(ppath):
+						ptex.texture = load(ppath) as Texture2D
+					prow.add_child(ptex)
 		else:
-			r_ages.text = "Escolhe um Deus Maior aleatoriamente ao iniciar."
+			var rand_lbl := Label.new()
+			rand_lbl.text = "Escolhe um Deus Maior aleatoriamente ao iniciar."
+			rand_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			rand_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			rand_lbl.add_theme_color_override("font_color", Color("#f3e5bd"))
+			r_portraits_box.add_child(rand_lbl)
 
 	for row_data: Dictionary in civ_rows:
 		var hbox := HBoxContainer.new()
