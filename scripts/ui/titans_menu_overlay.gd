@@ -105,10 +105,10 @@ func _montar_canvas() -> void:
 		logo_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		logo_rect.z_index = 4
 		logo_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_portal_root.add_child(logo_rect)
+		_canvas.add_child(logo_rect)
 	else:
-		partes.append({"name": "BordersLeftTopLogo", "arq": "ui_pregame_aom_titan_logo_left.png", "pos": Vector2(0.0, 0.0), "z": 4})
-		partes.append({"name": "BordersRightTopLogo", "arq": "ui_pregame_aom_titan_logo_right.png", "pos": Vector2(256.0, 0.0), "z": 4})
+		pecas_coluna.append({"name": "BordersLeftTopLogo", "arq": "ui_pregame_aom_titan_logo_left.png", "pos": Vector2(0.0, 0.0), "z": 4})
+		pecas_coluna.append({"name": "BordersRightTopLogo", "arq": "ui_pregame_aom_titan_logo_right.png", "pos": Vector2(256.0, 0.0), "z": 4})
 	for p in pecas_coluna:
 		var path := "res://assets/textures/ui/aom_original/" + String(p["arq"])
 		if not ResourceLoader.exists(path):
