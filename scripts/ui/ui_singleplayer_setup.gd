@@ -136,8 +136,12 @@ func _open_map_picker() -> void:
 	var total_pages: int = maxi(1, int(ceil(float(entries.size()) / float(PER_PAGE))))
 	var page_state: Array[int] = [0, _map_index]
 
-	var backdrop := ColorRect.new()
-	backdrop.color = Color("#0b2620")
+	var backdrop := TextureRect.new()
+	var bg_path := "res://assets/textures/ui/aom_original/ui_background_opaque_1.png"
+	if ResourceLoader.exists(bg_path):
+		backdrop.texture = load(bg_path) as Texture2D
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(backdrop)
 
@@ -220,6 +224,12 @@ func _open_map_picker() -> void:
 				btn.expand_icon = true
 				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 				btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var empty_sb := StyleBoxEmpty.new()
+			btn.add_theme_stylebox_override("normal", empty_sb)
+			btn.add_theme_stylebox_override("hover", empty_sb)
+			btn.add_theme_stylebox_override("pressed", empty_sb)
+			btn.add_theme_stylebox_override("focus", empty_sb)
+			btn.add_theme_color_override("font_color", Color("#f3e5bd"))
 			var idx: int = i
 			btn.pressed.connect(func() -> void:
 				page_state[1] = idx
@@ -274,8 +284,12 @@ func _open_god_picker() -> void:
 		"Oranos": ["Oceano / Prometeu", "Hipérion / Teia", "Hécate / Hélio"],
 		"Gaia": ["Leto / Oceano", "Reia / Teia", "Atlas / Hécate"],
 	}
-	var backdrop := ColorRect.new()
-	backdrop.color = Color("#0b2620")
+	var backdrop := TextureRect.new()
+	var bg_path := "res://assets/textures/ui/aom_original/ui_background_opaque_1.png"
+	if ResourceLoader.exists(bg_path):
+		backdrop.texture = load(bg_path) as Texture2D
+	backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	backdrop.stretch_mode = TextureRect.STRETCH_SCALE
 	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(backdrop)
 
