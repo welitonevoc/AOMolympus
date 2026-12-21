@@ -30,7 +30,7 @@ func _on_power_cast(power_id: String, target_pos: Vector3, player_id: int) -> vo
 	var active_time: float = clampf(float(str(fields.get("activetime", "1.5"))), 0.4, 8.0)
 
 	# VFX: anel/onda de choque escalada pelo raio real extraído de godpowers2/
-	_spawn_ring_vfx(target_pos, radius, _accent_color(power_id), minf(active_time, 2.0))
+	_spawn_ring_vfx(target_pos, radius, _accent_color(power_id), minf(active_time, 2.0), power_id)
 
 	# SFX: usa o primeiro som real do soundset do .xmb quando presente
 	var soundset: Variant = fields.get("soundset", null)
@@ -60,16 +60,34 @@ func _accent_color(power_id: String) -> Color:
 		return Color("#f97316")
 	return Color("#facc15")
 
-func _spawn_ring_vfx(pos: Vector3, radius: float, color: Color, duration: float) -> void:
+func _vfx_texture_path(power_id: String) -> String:
+	var pid: String = power_id.to_lower()
+	if "bolt" in pid or "lightning" in pid or "storm" in pid:
+		return "res://assets/textures/vfx/vfx_lightning.png"
+	if "meteor" in pid or "earthquake" in pid:
+		return "res://assets/textures/vfx/vfx_crater.png"
+	if "heal" in pid or "eclipse" in pid or "restor" in pid:
+		return "res://assets/textures/vfx/vfx_light_ray.png"
+	return "res://assets/textures/vfx/vfx_ring.png"
+
+func _spawn_ring_vfx(pos: Vector3, radius: float, color: Color, duration: float, power_id: String = "") -> void:
 	var mesh_inst := MeshInstance3D.new()
-	var torus := TorusMesh.new()
-	torus.inner_radius = 0.72
-	torus.outer_radius = 1.0
-	mesh_inst.mesh = torus
+	var tex_path: String = _vfx_texture_path(power_id)
 	var mat := StandardMaterial3D.new()
 	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
-	mat.albedo_color = Color(color.r, color.g, color.b, 0.85)
+	mat.albedo_color = Color(color.r, color.g, color.b, 0.9)
+	if ResourceLoader.exists(tex_path):
+		var plane := PlaneMesh.new()
+		plane.size = Vector2(2.0, 2.0)
+		mesh_inst.mesh = plane
+		mat.albedo_texture = load(tex_path) as Texture2D
+		mat.blend_mode = BaseMaterial3D.BLEND_MODE_ADD
+	else:
+		var torus := TorusMesh.new()
+		torus.inner_radius = 0.72
+		torus.outer_radius = 1.0
+		mesh_inst.mesh = torus
 	mesh_inst.material_override = mat
 	mesh_inst.position = pos + Vector3(0.0, 0.25, 0.0)
 	mesh_inst.scale = Vector3(0.5, 1.0, 0.5)
