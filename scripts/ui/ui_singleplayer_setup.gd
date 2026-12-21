@@ -32,21 +32,21 @@ func _montar() -> void:
 	imagem("ui_line_yellow", r(34, 52, 990, 54), true)
 
 	# Topo: Players, Opponents, Game Type, Visibility
-	rotulo("Players:", r(52, 80, 165, 105), 18)
+	rotulo("Players:", r(52, 78, 165, 102), 17)
 	var player_counts: Array[String] = []
 	for n: int in range(2, 13):
 		player_counts.append(str(n))
-	_players_opt = lista_rolagem(player_counts, r(168, 64, 259, 118), 0, 16)
-	botao("Opponents", r(369, 77, 593, 109), func() -> void:
+	_players_opt = lista_rolagem(player_counts, r(168, 74, 248, 106), 0, 15)
+	botao("Opponents", r(369, 76, 593, 106), func() -> void:
 		_rollover_label.text = "Oponentes controlados pela IA conforme a dificuldade e o número de jogadores."
 	)
-	rotulo("Game Type:", r(664, 80, 796, 105), 18)
-	_game_type_opt = lista_rolagem(GAME_TYPES, r(800, 64, 960, 118), 0, 15)
-	rotulo("Visibility:", r(664, 160, 796, 185), 18)
-	_visibility_opt = lista_rolagem(VISIBILITIES, r(800, 144, 960, 198), 0, 15)
+	rotulo("Game Type:", r(664, 78, 796, 102), 17)
+	_game_type_opt = lista_rolagem(GAME_TYPES, r(800, 74, 946, 106), 0, 14)
+	rotulo("Visibility:", r(664, 156, 796, 180), 17)
+	_visibility_opt = lista_rolagem(VISIBILITIES, r(800, 152, 946, 184), 0, 14)
 
 	# Centro esquerdo: Civilização / Deus (49..305, 189..445)
-	botao("Select Civ", r(66, 156, 290, 188), func() -> void: _cycle_god(1))
+	botao("Select Civ", r(66, 154, 290, 184), _open_god_picker)
 	var god_box := PanelContainer.new()
 	god_box.position = r(49, 189, 305, 445).position
 	god_box.size = r(49, 189, 305, 445).size
@@ -68,7 +68,7 @@ func _montar() -> void:
 	_god_name_label = rotulo("", r(37, 450, 317, 482), 20, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
 
 	# Centro direito: Mapa (351..607, 189..445)
-	botao("Select Map", r(368, 156, 592, 188), func() -> void: _cycle_map(1))
+	botao("Select Map", r(368, 154, 592, 184), _open_map_picker)
 	var map_frame := PanelContainer.new()
 	map_frame.position = r(351, 189, 607, 445).position
 	map_frame.size = r(351, 189, 607, 445).size
@@ -119,6 +119,44 @@ func _load_official_maps() -> void:
 				if m is Dictionary:
 					_map_ids.append(String(m.get("id", "")))
 					_map_names.append(String(m.get("name", "")))
+
+func _open_map_picker() -> void:
+	var picker_script := preload("res://scripts/ui/mp_choice_picker.gd")
+	var picker: Control = picker_script.new()
+	add_child(picker)
+	var entries: Array[Dictionary] = []
+	for i: int in range(_map_ids.size()):
+		var mid: String = _map_ids[i].replace(" ", "_")
+		if mid == "alfheim":
+			mid = "altheim"
+		elif mid == "megaopolis":
+			mid = "megalopolis"
+		entries.append({
+			"label": _map_names[i],
+			"texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % mid,
+		})
+	picker.chosen.connect(func(idx: int) -> void:
+		_map_index = idx
+		_refresh_map()
+		picker.queue_free()
+	)
+	picker.canceled.connect(picker.queue_free)
+	picker.open_picker("Escolha o Mapa", entries, _map_index)
+
+func _open_god_picker() -> void:
+	var picker_script := preload("res://scripts/ui/mp_choice_picker.gd")
+	var picker: Control = picker_script.new()
+	add_child(picker)
+	var entries: Array[Dictionary] = []
+	for g: String in GODS:
+		entries.append({"label": g, "texture": ""})
+	picker.chosen.connect(func(idx: int) -> void:
+		_god_index = idx
+		_refresh_god()
+		picker.queue_free()
+	)
+	picker.canceled.connect(picker.queue_free)
+	picker.open_picker("Escolha o Deus Maior", entries, _god_index)
 
 func _cycle_god(delta: int) -> void:
 	_god_index = (_god_index + delta + GODS.size()) % GODS.size()
