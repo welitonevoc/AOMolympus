@@ -3,6 +3,7 @@ extends Control
 
 const LocalPVPServiceScript = preload("res://scripts/pvp/local_pvp_service.gd")
 const RankedMatchLedgerScript = preload("res://scripts/pvp/ranked_match_ledger.gd")
+const MPHelpDialogScript = preload("res://scripts/ui/mp_help_dialog.gd")
 const DEFAULT_API_URL: String = "http://127.0.0.1:8765"
 const PVP_CONFIG_PATH: String = "user://pvp_config.json"
 var api_url: String = DEFAULT_API_URL
@@ -346,7 +347,13 @@ func _build_ui() -> void:
 	b_hist.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_details = VBoxContainer.new()
 	_profile.add_child(_details)
-	_button(_profile, "SAIR DA CONTA", _logout)
+	var footer_row := HBoxContainer.new()
+	footer_row.add_theme_constant_override("separation", 8)
+	_profile.add_child(footer_row)
+	var b_help := _button(footer_row, "AJUDA", _show_mp_help)
+	b_help.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var b_logout := _button(footer_row, "SAIR DA CONTA", _logout)
+	b_logout.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_status_label = _label(content, "", 16)
 	_button(content, "CANCELAR", _back)
 
@@ -598,6 +605,14 @@ func _show_login() -> void:
 	_form.show()
 	_status_label.text = ""
 	_usuario_input.grab_focus()
+
+func _show_mp_help() -> void:
+	var dlg: PanelContainer = MPHelpDialogScript.new()
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.add_child(dlg)
+	dlg.closed.connect(center.queue_free)
+	add_child(center)
 
 func _show_recovery() -> void:
 	_status_label.text = "Recuperação de senha ainda não está disponível."
