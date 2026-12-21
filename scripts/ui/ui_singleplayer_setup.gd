@@ -501,10 +501,31 @@ func _open_god_picker() -> void:
 	r_vbox.add_child(r_portraits_box)
 	r_ages.visible = false
 
+	var god_bonuses: Dictionary = {
+		"Zeus": "Worship ZEUS:\n+10 Favor inicial, limite 200\nHoplitas +12% vel.\nInfantaria +25% dano vs edifícios",
+		"Hades": "Worship HADES:\nUnidades humanas mortas têm 25% chance de virar Sombra\nArqueiros +10% dano, edifícios +25% HP",
+		"Poseidon": "Worship POSEIDON:\nMilícia surge ao destruir edifícios\nCavalaria mais barata, barcos mais rápidos",
+		"Rá": "Worship RA:\nMonumentos empoderam ao redor\nSacerdotes podem empoderar edifícios\nCarruagens/Elefantes +10% HP",
+		"Ísis": "Worship ISIS:\nMonumentos bloqueiam poderes divinos\nTecnologias 10% mais baratas\n+3 pop por Centro da Cidade",
+		"Set": "Worship SET:\nFaraó invoca animais selvagens\nSacerdotes convertem animais\nBarracas/Fortalezas mais baratas",
+		"Thor": "Worship THOR:\nAnões mais baratos e coletam ouro mais rápido\nAcesso imediato à Arsenal Anão",
+		"Odin": "Worship ODIN:\nHumanos regeneram HP lentamente\nCorvos batedores automáticos\nCaça 10% mais rápida",
+		"Loki": "Worship LOKI:\nHersir invocam unidades míticas em combate\nUnidades míticas 10% mais baratas\nHersir mais rápidos",
+		"Cronos": "Worship KRONOS:\nTime Shift em edifícios\nUnidades míticas/cerco mais baratas\n2 Oráculos iniciais",
+		"Oranos": "Worship ORANOS:\nSky Passage teletransporta tropas\nVisão ampliada nos edifícios\n+4% vel. de movimento",
+		"Gaia": "Worship GAIA:\nVegetação regenera HP e protege construção\nEconomia acelerada\nNavios de pesca/comércio mais baratos",
+	}
+	var r_bonus := Label.new()
+	r_bonus.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r_bonus.add_theme_font_size_override("font_size", 12)
+	r_bonus.add_theme_color_override("font_color", Color("#f0c96d"))
+	r_vbox.add_child(r_bonus)
+
 	var chosen_name: Array[String] = [GODS[_god_index]]
 	var update_info := func(gname: String) -> void:
 		chosen_name[0] = gname
 		r_name.text = gname
+		r_bonus.text = String(god_bonuses.get(gname, ""))
 		for c: Node in r_portraits_box.get_children():
 			c.queue_free()
 		if minor_portraits.has(gname):
@@ -586,14 +607,37 @@ func _open_god_picker() -> void:
 	footer.alignment = BoxContainer.ALIGNMENT_CENTER
 	footer.add_theme_constant_override("separation", 14)
 	root.add_child(footer)
+	var btn_tex_p := "res://assets/textures/ui/aom_original/ui_pregame_button.png"
+	var gb_style: StyleBoxTexture = null
+	if ResourceLoader.exists(btn_tex_p):
+		var at := AtlasTexture.new()
+		var bt := load(btn_tex_p) as Texture2D
+		at.atlas = bt
+		at.region = Rect2(0.0, 0.0, bt.get_width() * 0.68, bt.get_height() * 0.5)
+		gb_style = StyleBoxTexture.new()
+		gb_style.texture = at
+		gb_style.texture_margin_left = 10.0
+		gb_style.texture_margin_right = 10.0
+		gb_style.texture_margin_top = 4.0
+		gb_style.texture_margin_bottom = 4.0
+	var apply_gb := func(b: Button) -> void:
+		if gb_style != null:
+			b.add_theme_stylebox_override("normal", gb_style)
+			b.add_theme_stylebox_override("hover", gb_style)
+			b.add_theme_stylebox_override("pressed", gb_style)
+			b.add_theme_stylebox_override("focus", gb_style)
+			b.add_theme_color_override("font_color", Color8(18, 44, 66))
+
 	var btn_rand := Button.new()
 	btn_rand.text = "Random"
 	btn_rand.custom_minimum_size = Vector2(120.0, 38.0)
+	apply_gb.call(btn_rand)
 	btn_rand.pressed.connect(func() -> void: update_info.call("Aleatório"))
 	footer.add_child(btn_rand)
 	var btn_ok := Button.new()
 	btn_ok.text = "OK"
 	btn_ok.custom_minimum_size = Vector2(120.0, 38.0)
+	apply_gb.call(btn_ok)
 	btn_ok.pressed.connect(func() -> void:
 		var found: int = GODS.find(chosen_name[0])
 		if found >= 0:
@@ -605,6 +649,7 @@ func _open_god_picker() -> void:
 	var btn_cancel := Button.new()
 	btn_cancel.text = "Cancel"
 	btn_cancel.custom_minimum_size = Vector2(120.0, 38.0)
+	apply_gb.call(btn_cancel)
 	btn_cancel.pressed.connect(backdrop.queue_free)
 	footer.add_child(btn_cancel)
 
