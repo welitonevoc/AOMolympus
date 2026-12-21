@@ -189,9 +189,9 @@ func _montar_submenus() -> void:
 		{"rotulo": "MAPA ALEATÓRIO", "sinal": um_jogador_solicitado, "submenu": "skirmish_setup"},
 		{"rotulo": "CAMPANHA AoM", "sinal": campanha_solicitada, "submenu": "campaign_select"},
 		{"rotulo": "CAMPANHA TITANS", "sinal": campanha_solicitada, "submenu": "campaign_select"},
-		{"rotulo": "CARREGAR CENÁRIO", "sinal": um_jogador_solicitado},
-		{"rotulo": "CARREGAR JOGO", "sinal": um_jogador_solicitado},
-		{"rotulo": "JOGOS GRAVADOS", "sinal": um_jogador_solicitado},
+		{"rotulo": "CARREGAR CENÁRIO", "sinal": um_jogador_solicitado, "submenu": "load_scenario"},
+		{"rotulo": "CARREGAR JOGO", "sinal": um_jogador_solicitado, "submenu": "load_save"},
+		{"rotulo": "JOGOS GRAVADOS", "sinal": um_jogador_solicitado, "submenu": "load_replay"},
 	])
 	_campaign_screen = CampaignScreen.new()
 	_campaign_screen.visible = false
@@ -325,8 +325,23 @@ func _montar_submenus() -> void:
 	add_child(sp_setup_ctrl)
 	_submenus["skirmish_setup"] = sp_setup_ctrl
 
+	var fb_script := preload("res://scripts/ui/ui_file_browser_dialog.gd")
+	for pair: Array in [["load_scenario", "scenario"], ["load_save", "save"], ["load_replay", "replay"]]:
+		var fb_key: String = String(pair[0])
+		var fb_mode: String = String(pair[1])
+		var fb: PanelContainer = fb_script.new()
+		fb.visible = false
+		fb.canceled.connect(func() -> void: fb.visible = false; mostrar_submenu("um_jogador"))
+		fb.file_selected.connect(func(_m: String, _p: String) -> void: fb.visible = false; um_jogador_solicitado.emit())
+		fb.visibility_changed.connect(func() -> void:
+			if fb.visible:
+				fb.open_mode(fb_mode)
+		)
+		add_child(fb)
+		_submenus[fb_key] = fb
+
 	for chave in _submenus:
-		if chave in ["history_screen", "skirmish_setup"]:
+		if chave in ["history_screen", "skirmish_setup", "load_scenario", "load_save", "load_replay"]:
 			continue
 		var sub: Control = _submenus[chave] as Control
 		_canvas.add_child(sub)
