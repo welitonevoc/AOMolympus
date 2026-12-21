@@ -72,55 +72,80 @@ func _montar_canvas() -> void:
 
 	_canvas = Control.new()
 	_canvas.name = "TitansMenuCanvas"
-	_canvas.anchor_left = 0.0
+	_canvas.anchor_left = 0.5
 	_canvas.anchor_top = 0.5
-	_canvas.anchor_right = 0.0
+	_canvas.anchor_right = 0.5
 	_canvas.anchor_bottom = 0.5
-	_canvas.offset_left = 32.0
-	_canvas.offset_top = -360.0
-	_canvas.offset_right = 468.0
-	_canvas.offset_bottom = 360.0
+	_canvas.offset_left = -256.0
+	_canvas.offset_top = -384.0
+	_canvas.offset_right = 256.0
+	_canvas.offset_bottom = 384.0
 	_canvas.z_index = 25
 	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_canvas)
 
-	# Painel moderno estilo Retold (coluna esquerda limpa em azul-obsidiana + borda dourada)
-	var retold_bg := Panel.new()
-	retold_bg.name = "RetoldLeftPanel"
-	retold_bg.z_index = 1
-	retold_bg.position = Vector2(0.0, 24.0)
-	retold_bg.size = Vector2(400.0, 672.0)
-	var r_style := StyleBoxFlat.new()
-	r_style.bg_color = Color(0.04, 0.07, 0.13, 0.80)
-	r_style.border_color = Color("#d4a843")
-	r_style.border_width_left = 3
-	r_style.border_width_right = 1
-	r_style.border_width_top = 1
-	r_style.border_width_bottom = 1
-	r_style.set_corner_radius_all(10)
-	retold_bg.add_theme_stylebox_override("panel", r_style)
-	retold_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_canvas.add_child(retold_bg)
+	# Fundo semitransparente do menu original (uipregamenew.json: 395 300 620 680 -> relativo a x=256..768)
+	var bg_panel := TextureRect.new()
+	bg_panel.name = "BordersBackground"
+	bg_panel.z_index = 1
+	bg_panel.position = Vector2(395.0 - 256.0, 300.0)
+	bg_panel.size = Vector2(620.0 - 395.0, 680.0 - 300.0)
+	bg_panel.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bg_panel.stretch_mode = TextureRect.STRETCH_SCALE
+	bg_panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var bg_panel_tex := load("res://assets/textures/ui/aom_original/ui_pregame_transparency_background.png") as Texture2D
+	if bg_panel_tex != null:
+		bg_panel.texture = bg_panel_tex
+	_canvas.add_child(bg_panel)
 
+	# Coluna original de Age of Mythology: The Titans (6 peças + 2 metades do logotipo)
+	var pecas_coluna: Array[Dictionary] = [
+		{"name": "BordersLeftTop", "arq": "ui_pregame_left_top.png", "pos": Vector2(0.0, 0.0), "z": 3},
+		{"name": "BordersRightTop", "arq": "ui_pregame_right_top.png", "pos": Vector2(256.0, 0.0), "z": 3},
+		{"name": "BordersLeft", "arq": "ui_pregame_left_middle.png", "pos": Vector2(0.0, 256.0), "z": 3},
+		{"name": "BordersRight", "arq": "ui_pregame_right_middle.png", "pos": Vector2(256.0, 256.0), "z": 3},
+		{"name": "BordersLeftBottom", "arq": "ui_pregame_left_bottom.png", "pos": Vector2(0.0, 512.0), "z": 3},
+		{"name": "BordersRightBottom", "arq": "ui_pregame_right_bottom.png", "pos": Vector2(256.0, 512.0), "z": 3},
+	]
 	var olympus_logo_path := "res://assets/images/logo_olympus.png"
 	if ResourceLoader.exists(olympus_logo_path):
 		var logo_rect := TextureRect.new()
 		logo_rect.name = "OlympusTitleLogo"
 		logo_rect.texture = load(olympus_logo_path) as Texture2D
-		logo_rect.position = Vector2(18.0, 48.0)
+		logo_rect.position = Vector2(16.0, 96.0)
 		logo_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		logo_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		logo_rect.z_index = 4
 		logo_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_canvas.add_child(logo_rect)
-		logo_rect.size = Vector2(364.0, 88.0)
+		logo_rect.size = Vector2(480.0, 112.0)
+	else:
+		pecas_coluna.append({"name": "BordersLeftTopLogo", "arq": "ui_pregame_aom_titan_logo_left.png", "pos": Vector2(0.0, 0.0), "z": 4})
+		pecas_coluna.append({"name": "BordersRightTopLogo", "arq": "ui_pregame_aom_titan_logo_right.png", "pos": Vector2(256.0, 0.0), "z": 4})
+	for p in pecas_coluna:
+		var path := "res://assets/textures/ui/aom_original/" + String(p["arq"])
+		if not ResourceLoader.exists(path):
+			continue
+		var tex := load(path) as Texture2D
+		if tex == null:
+			continue
+		var tr := TextureRect.new()
+		tr.name = String(p["name"])
+		tr.z_index = int(p["z"])
+		tr.position = p["pos"] as Vector2
+		tr.size = Vector2(256.0, 256.0)
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tr.texture = tex
+		_canvas.add_child(tr)
 
 	_painel_botoes = VBoxContainer.new()
 	_painel_botoes.name = "TitansMenuOptionsPanel"
 	_painel_botoes.z_index = 10
-	_painel_botoes.position = Vector2(28.0, 178.0)
-	_painel_botoes.size = Vector2(344.0, 480.0)
-	_painel_botoes.add_theme_constant_override("separation", 10)
+	_painel_botoes.position = Vector2(162.0, 330.0)
+	_painel_botoes.size = Vector2(172.0, 290.0)
+	_painel_botoes.add_theme_constant_override("separation", 6)
 	_painel_botoes.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_canvas.add_child(_painel_botoes)
 
@@ -144,9 +169,8 @@ func _montar_botoes_principais() -> void:
 		var btn := Button.new()
 		btn.text = b["rotulo"]
 		btn.name = "TitansBtn_" + b["rotulo"].replace(" ", "_")
-		btn.custom_minimum_size = Vector2(344.0, 50.0)
-		btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
-		_aplicar_estilo_botao_retold(btn)
+		btn.custom_minimum_size = Vector2(172.0, 36.0)
+		_aplicar_estilo_botao_original(btn)
 		var sub_key: String = String(b["submenu"])
 		var sinal: Signal = b["sinal"] as Signal
 		var rotulo: String = String(b["rotulo"])
@@ -735,26 +759,3 @@ func alternar_visibilidade(visivel: bool) -> void:
 		mostrar_menu_principal()
 	else:
 		esconder_tudo()
-
-func _aplicar_estilo_botao_retold(btn: Button) -> void:
-	var normal := StyleBoxFlat.new()
-	normal.bg_color = Color(0.06, 0.11, 0.20, 0.72)
-	normal.border_color = Color(0.83, 0.66, 0.26, 0.45)
-	normal.border_width_left = 3
-	normal.border_width_bottom = 1
-	normal.content_margin_left = 18.0
-	normal.set_corner_radius_all(4)
-	var hover := normal.duplicate() as StyleBoxFlat
-	hover.bg_color = Color(0.11, 0.19, 0.33, 0.92)
-	hover.border_color = Color("#f0c96d")
-	hover.border_width_left = 5
-	var pressed := hover.duplicate() as StyleBoxFlat
-	pressed.bg_color = Color(0.04, 0.08, 0.15, 0.96)
-	btn.add_theme_stylebox_override("normal", normal)
-	btn.add_theme_stylebox_override("hover", hover)
-	btn.add_theme_stylebox_override("pressed", pressed)
-	btn.add_theme_stylebox_override("focus", hover)
-	btn.add_theme_color_override("font_color", Color("#f5ebd1"))
-	btn.add_theme_color_override("font_hover_color", Color("#ffffff"))
-	btn.add_theme_color_override("font_pressed_color", Color("#f0c96d"))
-	btn.add_theme_font_size_override("font_size", 16)
