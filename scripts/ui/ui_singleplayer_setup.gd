@@ -148,13 +148,152 @@ func _god_icon_path(god_name: String) -> String:
 	return ""
 
 func _open_god_picker() -> void:
-	var entries: Array[Dictionary] = []
-	for g: String in GODS:
-		entries.append({"label": g, "texture": _god_icon_path(g)})
-	_show_grid_picker("ESCOLHA O DEUS MAIOR", entries, 4, func(idx: int) -> void:
-		_god_index = idx
+	var civ_rows: Array[Dictionary] = [
+		{"civ": "Greek", "gods": ["Zeus", "Hades", "Poseidon"]},
+		{"civ": "Egyptian", "gods": ["Rá", "Ísis", "Set"]},
+		{"civ": "Norse", "gods": ["Thor", "Odin", "Loki"]},
+		{"civ": "Atlantean", "gods": ["Cronos", "Oranos", "Gaia"]},
+	]
+	var minor_gods: Dictionary = {
+		"Zeus": ["Atena / Hermes", "Apolo / Dionísio", "Hefesto / Hera"],
+		"Hades": ["Atena / Ares", "Apolo / Afrodite", "Hefesto / Ártemis"],
+		"Poseidon": ["Ares / Hermes", "Afrodite / Dionísio", "Ártemis / Hefesto"],
+		"Rá": ["Bast / Ptah", "Hathor / Sekhmet", "Hórus / Osíris"],
+		"Ísis": ["Anúbis / Bast", "Hathor / Néftis", "Osíris / Thoth"],
+		"Set": ["Anúbis / Ptah", "Néftis / Sekhmet", "Hórus / Thoth"],
+		"Thor": ["Forseti / Freyja", "Bragi / Skadi", "Baldr / Tyr"],
+		"Odin": ["Freyja / Heimdall", "Njord / Skadi", "Baldr / Tyr"],
+		"Loki": ["Forseti / Heimdall", "Bragi / Njord", "Hel / Tyr"],
+		"Cronos": ["Leto / Prometeu", "Hipérion / Reia", "Hélio / Hécate"],
+		"Oranos": ["Oceano / Prometeu", "Hipérion / Teia", "Hécate / Hélio"],
+		"Gaia": ["Leto / Oceano", "Reia / Teia", "Atlas / Hécate"],
+	}
+	var backdrop := ColorRect.new()
+	backdrop.color = Color("#0b2620")
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_top", 18)
+	margin.add_theme_constant_override("margin_bottom", 18)
+	backdrop.add_child(margin)
+
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 10)
+	margin.add_child(root)
+
+	var title := Label.new()
+	title.text = "Major God Selection"
+	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_color_override("font_color", Color("#f3e5bd"))
+	root.add_child(title)
+	root.add_child(HSeparator.new())
+
+	var split := HBoxContainer.new()
+	split.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	split.add_theme_constant_override("separation", 16)
+	root.add_child(split)
+
+	var left_col := VBoxContainer.new()
+	left_col.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	left_col.add_theme_constant_override("separation", 10)
+	split.add_child(left_col)
+
+	var right_panel := PanelContainer.new()
+	right_panel.custom_minimum_size.x = 280.0
+	var rp_style := StyleBoxFlat.new()
+	rp_style.bg_color = Color("12283ce6")
+	rp_style.border_color = Color("b69a61")
+	rp_style.set_border_width_all(2)
+	rp_style.set_content_margin_all(12)
+	right_panel.add_theme_stylebox_override("panel", rp_style)
+	split.add_child(right_panel)
+
+	var r_vbox := VBoxContainer.new()
+	r_vbox.add_theme_constant_override("separation", 8)
+	right_panel.add_child(r_vbox)
+	var r_name := Label.new()
+	r_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	r_name.add_theme_font_size_override("font_size", 20)
+	r_name.add_theme_color_override("font_color", Color("#f0c96d"))
+	r_vbox.add_child(r_name)
+	var r_sub := Label.new()
+	r_sub.text = "Minor Gods and God Powers"
+	r_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	r_sub.add_theme_font_size_override("font_size", 12)
+	r_sub.add_theme_color_override("font_color", Color("#cbd5e1"))
+	r_vbox.add_child(r_sub)
+	var r_ages := Label.new()
+	r_ages.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	r_ages.add_theme_color_override("font_color", Color("#f3e5bd"))
+	r_vbox.add_child(r_ages)
+
+	var chosen_name: Array[String] = [GODS[_god_index]]
+	var update_info := func(gname: String) -> void:
+		chosen_name[0] = gname
+		r_name.text = gname
+		if minor_gods.has(gname):
+			var mg: Array = minor_gods[gname]
+			r_ages.text = "Classical Age:\n%s\n\nHeroic Age:\n%s\n\nMythic Age:\n%s" % [mg[0], mg[1], mg[2]]
+		else:
+			r_ages.text = "Escolhe um Deus Maior aleatoriamente ao iniciar."
+
+	for row_data: Dictionary in civ_rows:
+		var hbox := HBoxContainer.new()
+		hbox.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		hbox.add_theme_constant_override("separation", 12)
+		left_col.add_child(hbox)
+		var civ_lbl := Label.new()
+		civ_lbl.text = String(row_data["civ"])
+		civ_lbl.custom_minimum_size.x = 96.0
+		civ_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		civ_lbl.add_theme_color_override("font_color", Color("#f3e5bd"))
+		hbox.add_child(civ_lbl)
+		for gname_v: Variant in row_data["gods"]:
+			var gname: String = String(gname_v)
+			var btn := Button.new()
+			btn.text = gname
+			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			var ipath: String = _god_icon_path(gname)
+			if not ipath.is_empty() and ResourceLoader.exists(ipath):
+				btn.icon = load(ipath) as Texture2D
+				btn.expand_icon = true
+				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+				btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			btn.pressed.connect(func() -> void: update_info.call(gname))
+			hbox.add_child(btn)
+
+	update_info.call(chosen_name[0])
+
+	var footer := HBoxContainer.new()
+	footer.alignment = BoxContainer.ALIGNMENT_CENTER
+	footer.add_theme_constant_override("separation", 14)
+	root.add_child(footer)
+	var btn_rand := Button.new()
+	btn_rand.text = "Random"
+	btn_rand.custom_minimum_size = Vector2(120.0, 38.0)
+	btn_rand.pressed.connect(func() -> void: update_info.call("Aleatório"))
+	footer.add_child(btn_rand)
+	var btn_ok := Button.new()
+	btn_ok.text = "OK"
+	btn_ok.custom_minimum_size = Vector2(120.0, 38.0)
+	btn_ok.pressed.connect(func() -> void:
+		var found: int = GODS.find(chosen_name[0])
+		if found >= 0:
+			_god_index = found
 		_refresh_god()
+		backdrop.queue_free()
 	)
+	footer.add_child(btn_ok)
+	var btn_cancel := Button.new()
+	btn_cancel.text = "Cancel"
+	btn_cancel.custom_minimum_size = Vector2(120.0, 38.0)
+	btn_cancel.pressed.connect(backdrop.queue_free)
+	footer.add_child(btn_cancel)
 
 func _show_grid_picker(title_text: String, entries: Array[Dictionary], columns: int, on_pick: Callable) -> void:
 	var backdrop := ColorRect.new()
