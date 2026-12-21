@@ -1,0 +1,222 @@
+{
+  "source": "extraido/rm2",
+  "unique_count": 27,
+  "maps": [
+    {
+      "id": "acropolis",
+      "name": "Acropolis",
+      "files": {
+        "xml": "extraido/rm2/acropolis.xml",
+        "xs": "extraido/rm2/acropolis.xs"
+      }
+    },
+    {
+      "id": "alfheim",
+      "name": "Alfheim",
+      "files": {
+        "xml": "extraido/rm2/alfheim.xml",
+        "xs": "extraido/rm2/alfheim.xs"
+      }
+    },
+    {
+      "id": "anatolia",
+      "name": "Anatolia",
+      "files": {
+        "xml": "extraido/rm2/anatolia.xml",
+        "xs": "extraido/rm2/anatolia.xs"
+      }
+    },
+    {
+      "id": "archipelago",
+      "name": "Archipelago",
+      "files": {
+        "xml": "extraido/rm2/archipelago.xml",
+        "xs": "extraido/rm2/archipelago.xs"
+      }
+    },
+    {
+      "id": "erebus",
+      "name": "Erebus",
+      "files": {
+        "xml": "extraido/rm2/erebus.xml",
+        "xs": "extraido/rm2/erebus.xs"
+      }
+    },
+    {
+      "id": "ghost lake",
+      "name": "Ghost Lake",
+      "files": {
+        "xml": "extraido/rm2/ghost lake.xml",
+        "xs": "extraido/rm2/ghost lake.xs"
+      }
+    },
+    {
+      "id": "highland",
+      "name": "Highland",
+      "files": {
+        "xml": "extraido/rm2/highland.xml",
+        "xs": "extraido/rm2/highland.xs"
+      }
+    },
+    {
+      "id": "islands",
+      "name": "Islands",
+      "files": {
+        "xml": "extraido/rm2/islands.xml",
+        "xs": "extraido/rm2/islands.xs"
+      }
+    },
+    {
+      "id": "jotunheim",
+      "name": "Jotunheim",
+      "files": {
+        "xml": "extraido/rm2/jotunheim.xml",
+        "xs": "extraido/rm2/jotunheim.xs"
+      }
+    },
+    {
+      "id": "king of the hill",
+      "name": "King Of The Hill",
+      "files": {
+        "xml": "extraido/rm2/king of the hill.xml",
+        "xs": "extraido/rm2/king of the hill.xs"
+      }
+    },
+    {
+      "id": "land unknown",
+      "name": "Land Unknown",
+      "files": {
+        "xml": "extraido/rm2/land unknown.xml",
+        "xs": "extraido/rm2/land unknown.xs"
+      }
+    },
+    {
+      "id": "marsh",
+      "name": "Marsh",
+      "files": {
+        "xml": "extraido/rm2/marsh.xml",
+        "xs": "extraido/rm2/marsh.xs"
+      }
+    },
+    {
+      "id": "mediterranean",
+      "name": "Mediterranean",
+      "files": {
+        "xml": "extraido/rm2/mediterranean.xml",
+        "xs": "extraido/rm2/mediterranean.xs"
+      }
+    },
+    {
+      "id": "megaopolis",
+      "name": "Megaopolis",
+      "files": {
+        "xml": "extraido/rm2/megaopolis.xml",
+        "xs": "extraido/rm2/megaopolis.xs"
+      }
+    },
+    {
+      "id": "midgard",
+      "name": "Midgard",
+      "files": {
+        "xml": "extraido/rm2/midgard.xml",
+        "xs": "extraido/rm2/midgard.xs"
+      }
+    },
+    {
+      "id": "nomad",
+      "name": "Nomad",
+      "files": {
+        "xml": "extraido/rm2/nomad.xml",
+        "xs": "extraido/rm2/nomad.xs"
+      }
+    },
+    {
+      "id": "oasis",
+      "name": "Oasis",
+      "files": {
+        "xml": "extraido/rm2/oasis.xml",
+        "xs": "extraido/rm2/oasis.xs"
+      }
+    },
+    {
+      "id": "river nile",
+      "name": "River Nile",
+      "files": {
+        "xml": "extraido/rm2/river nile.xml",
+        "xs": "extraido/rm2/river nile.xs"
+      }
+    },
+    {
+      "id": "savannah",
+      "name": "Savannah",
+      "files": {
+        "xml": "extraido/rm2/savannah.xml",
+        "xs": "extraido/rm2/savannah.xs"
+      }
+    },
+    {
+      "id": "sea of worms",
+      "name": "Sea Of Worms",
+      "files": {
+        "xml": "extraido/rm2/sea of worms.xml",
+        "xs": "extraido/rm2/sea of worms.xs"
+      }
+    },
+    {
+      "id": "sudden death",
+      "name": "Sudden Death",
+      "files": {
+        "xml": "extraido/rm2/sudden death.xml",
+        "xs": "extraido/rm2/sudden death.xs"
+      }
+    },
+    {
+      "id": "team migration",
+      "name": "Team Migration",
+      "files": {
+        "xml": "extraido/rm2/team migration.xml",
+        "xs": "extraido/rm2/team migration.xs"
+      }
+    },
+    {
+      "id": "the unknown",
+      "name": "The Unknown",
+      "files": {
+        "xml": "extraido/rm2/the unknown.xml",
+        "xs": "extraido/rm2/the unknown.xs"
+      }
+    },
+    {
+      "id": "tundra",
+      "name": "Tundra",
+      "files": {
+        "xml": "extraido/rm2/tundra.xml",
+        "xs": "extraido/rm2/tundra.xs"
+      }
+    },
+    {
+      "id": "valley of kings",
+      "name": "Valley Of Kings",
+      "files": {
+        "xml": "extraido/rm2/valley of kings.xml",
+        "xs": "extraido/rm2/valley of kings.xs"
+      }
+    },
+    {
+      "id": "vinlandsaga",
+      "name": "Vinlandsaga",
+      "files": {
+        "xml": "extraido/rm2/vinlandsaga.xml",
+        "xs": "extraido/rm2/vinlandsaga.xs"
+      }
+    },
+    {
+      "id": "watering hole",
+      "name": "Watering Hole",
+      "files": {
+        "xml": "extraido/rm2/watering hole.xml",
+        "xs": "extraido/rm2/watering hole.xs"
+      }
+    }
+  ]
+}
