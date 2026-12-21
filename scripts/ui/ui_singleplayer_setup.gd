@@ -161,7 +161,13 @@ func _show_grid_picker(title_text: String, entries: Array[Dictionary], columns: 
 	backdrop.add_child(margin)
 
 	var panel := PanelContainer.new()
-	panel.add_theme_stylebox_override("panel", _panel_style())
+	var p_style := StyleBoxFlat.new()
+	p_style.bg_color = Color("12283ce6")
+	p_style.border_color = Color("b69a61")
+	p_style.set_border_width_all(2)
+	p_style.set_corner_radius_all(6)
+	p_style.set_content_margin_all(14)
+	panel.add_theme_stylebox_override("panel", p_style)
 	margin.add_child(panel)
 
 	var vbox := VBoxContainer.new()
