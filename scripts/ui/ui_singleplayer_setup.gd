@@ -382,12 +382,15 @@ func _open_map_picker() -> void:
 
 func _god_icon_path(god_name: String) -> String:
 	var key: String = god_name.to_lower()
-	if key == "hades":
-		return "res://assets/textures/misc/god major hades icon 128.png"
-	if key == "rá" or key == "ra":
-		return "res://assets/textures/misc/god major ra icon 128.png"
-	if key == "loki":
-		return "res://assets/textures/misc/god major loki icon 128.png"
+	var map_names: Dictionary = {
+		"aleatório": "all_random", "random": "all_random",
+		"zeus": "zeus", "poseidon": "poseidon", "hades": "hades",
+		"rá": "ra", "ra": "ra", "ísis": "isis", "isis": "isis", "set": "set",
+		"odin": "odin", "thor": "thor", "loki": "loki",
+		"oranos": "oranos", "cronos": "kronos", "kronos": "kronos", "gaia": "gaia",
+	}
+	if map_names.has(key):
+		return "res://assets/textures/ui/aom_original/ui_god_%s_128x128.png" % String(map_names[key])
 	return ""
 
 func _open_god_picker() -> void:
