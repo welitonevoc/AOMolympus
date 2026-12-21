@@ -6,2751 +6,2277 @@
     {
       "id": "animal magnetism",
       "source_xmb": "extraido/godpowers2/animal magnetism.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "placementprotounitid",
-        "activetime",
-        "soundset",
-        "attractor",
-        "minrange",
-        "maxrange",
-        "attractrate",
-        "variance",
-        "maxfood",
-        "attractiondistancetocountagainstfoodcap",
-        "attracttype",
-        "minimapeventtime",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "losprotounit",
-        "listenertype",
-        "playdelay",
-        "positional",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1690
+      "root_attrs": {
+        "name": "Lure",
+        "type": "animalmagnet",
+        "techname": "animal magnetism"
+      },
+      "fields": {
+        "placement": "full",
+        "placementprotounitid": "Animal Attractor",
+        "activetime": "-1",
+        "soundset": [
+          "GodPowerStart",
+          "AnimalMagnet"
+        ],
+        "attractor": "Animal Attractor",
+        "minrange": "5.0",
+        "maxrange": "150.0",
+        "attractrate": "24.0",
+        "variance": "0.15",
+        "maxfood": "1000.0",
+        "attractiondistancetocountagainstfoodcap": "40.0f",
+        "attracttype": [
+          "Herdable",
+          "Huntable"
+        ],
+        "minimapeventtime": "10.0",
+        "icon": "god power animal magnet icon",
+        "usedicon": "god power animal magnet icon done"
+      }
     },
     {
       "id": "audrey",
       "source_xmb": "extraido/godpowers2/audrey.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "unitproto",
-        "unitbaseproto",
-        "unitwaterproto",
-        "unitwaterbaseproto",
-        "placement",
-        "soundset",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "listenertype"
-      ],
-      "bytes_decompressed": 982
+      "root_attrs": {
+        "name": "Carnivora",
+        "type": "Carnivora",
+        "techname": "audrey"
+      },
+      "fields": {
+        "activetime": "-1",
+        "unitproto": "Audrey",
+        "unitbaseproto": "Audrey Base",
+        "unitwaterproto": "Audrey Water",
+        "unitwaterbaseproto": "Audrey Water Base",
+        "placement": "full",
+        "soundset": [
+          "GodPowerStart",
+          "CarnivoraBirth"
+        ],
+        "recharges": "2",
+        "rechargetime": "120"
+      }
     },
     {
       "id": "blessing of zeus",
       "source_xmb": "extraido/godpowers2/blessing of zeus.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "placement",
-        "powerplayerrelation",
-        "minimapeventtime",
-        "soundset",
-        "overallchance",
-        "abstracttype",
-        "sfx",
-        "mutate",
-        "unittarget",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "ally",
-        "sendalertto",
-        "listenertype",
-        "swapto"
-      ],
-      "bytes_decompressed": 1394
+      "root_attrs": {
+        "name": "BlessingofZeus",
+        "type": "swapunit",
+        "techname": "Blessing of Zeus"
+      },
+      "fields": {
+        "activetime": "0.1",
+        "radius": "1.0",
+        "placement": "unit",
+        "powerplayerrelation": "player",
+        "minimapeventtime": "10.0",
+        "soundset": [
+          "GodPowerStart",
+          "SOOPBirth"
+        ],
+        "overallchance": "1.0",
+        "abstracttype": "Arkantos",
+        "sfx": "Osiris SFX",
+        "icon": "God Power Arkantosman Icon",
+        "usedicon": "God Power Arkantosman Icon done"
+      }
     },
     {
       "id": "bolt",
       "source_xmb": "extraido/godpowers2/bolt.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "unitaitype",
-        "soundset",
-        "strike",
-        "sparks",
-        "scorch",
-        "strikeheight",
-        "strikeminoffset",
-        "strikemaxoffset",
-        "minimapeventtime",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "matchtype",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1382
+      "root_attrs": {
+        "name": "Bolt",
+        "type": "bolt",
+        "techname": "bolt"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "0.10",
+        "unitaitype": "BoltGodPower",
+        "soundset": [
+          "LightningStrike",
+          "GodPowerStart"
+        ],
+        "strike": "bolt strike",
+        "sparks": "lightning sparks",
+        "scorch": "bolt scorch",
+        "strikeheight": "25.0",
+        "strikeminoffset": "2.0",
+        "strikemaxoffset": "5.0",
+        "minimapeventtime": "10.0",
+        "icon": "god power bolt icon",
+        "usedicon": "god power bolt icon done"
+      }
     },
     {
       "id": "bronze xp05",
       "source_xmb": "extraido/godpowers2/bronze xp05.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "armor",
-        "abstracttype",
-        "armortype",
-        "sfx",
-        "texture",
-        "damagesoundset",
-        "icon",
-        "usedicon",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "percent"
-      ],
-      "bytes_decompressed": 1934
+      "root_attrs": {
+        "name": "BronzeXP05",
+        "type": "Bronze",
+        "techname": "Bronze XP05"
+      },
+      "fields": {
+        "activetime": "90.0",
+        "radius": "30.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": [
+          "GodPowerStart",
+          "Bronze",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "damagesoundset": "HackBronze",
+        "icon": "god power bronze icon",
+        "usedicon": "god power bronze icon done",
+        "recharges": "2",
+        "rechargetime": "90"
+      }
     },
     {
       "id": "bronze",
       "source_xmb": "extraido/godpowers2/bronze.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "armor",
-        "abstracttype",
-        "armortype",
-        "sfx",
-        "texture",
-        "damagesoundset"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "percent"
-      ],
-      "bytes_decompressed": 1642
+      "root_attrs": {
+        "name": "Bronze",
+        "type": "Bronze",
+        "techname": "Bronze"
+      },
+      "fields": {
+        "activetime": "90.0",
+        "radius": "30.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": [
+          "GodPowerStart",
+          "Bronze",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "damagesoundset": "HackBronze"
+      }
     },
     {
       "id": "cease fire nomad",
       "source_xmb": "extraido/godpowers2/cease fire nomad.xmb",
-      "elements": [
-        "power",
-        "powerblocker",
-        "activetime",
-        "soundset",
-        "tech",
-        "placement",
-        "sfxattachment",
-        "sfxprotoid",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "playdelay",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 1238
+      "root_attrs": {
+        "name": "CeaseFireNomad",
+        "type": "Peace",
+        "techname": "Cease Fire Nomad"
+      },
+      "fields": {
+        "powerblocker": "-1",
+        "activetime": "180.0",
+        "soundset": [
+          "GodPowerStart",
+          "CeaseBirth",
+          "CeaseFireExist",
+          "GodPowerEnd"
+        ],
+        "tech": "Ceasefire Effect",
+        "placement": "skip",
+        "sfxattachment": "AbstractSettlement",
+        "icon": "god power cease fire icon",
+        "usedicon": "god power cease fire icon done"
+      }
     },
     {
       "id": "cease fire",
       "source_xmb": "extraido/godpowers2/cease fire.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "soundset",
-        "tech",
-        "placement",
-        "sfxattachment",
-        "sfxprotoid",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "playdelay",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 1182
+      "root_attrs": {
+        "name": "CeaseFire",
+        "type": "Peace",
+        "techname": "Cease Fire"
+      },
+      "fields": {
+        "activetime": "60.0",
+        "soundset": [
+          "GodPowerStart",
+          "CeaseBirth",
+          "CeaseFireExist",
+          "GodPowerEnd"
+        ],
+        "tech": "Ceasefire Effect",
+        "placement": "skip",
+        "sfxattachment": "AbstractSettlement",
+        "sfxprotoid": "Stop Combat",
+        "icon": "god power cease fire icon",
+        "usedicon": "god power cease fire icon done"
+      }
     },
     {
       "id": "change caladrius",
       "source_xmb": "extraido/godpowers2/change caladrius.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "retainhitpointratio",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2578
+      "root_attrs": {
+        "name": "ChangeCaladria",
+        "type": "swapunit",
+        "techname": "Change Caladria"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": "ChangeUnit",
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "20",
+          "maxswapamount": "25"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager",
+          "MythUnit",
+          "Pig"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "messagealertplayerrelation": "player",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "change chimera",
       "source_xmb": "extraido/godpowers2/change chimera.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "retainhitpointratio",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2566
+      "root_attrs": {
+        "name": "ChangeChimera",
+        "type": "swapunit",
+        "techname": "Change Chimera"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": "ChangeUnit",
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "20",
+          "maxswapamount": "25"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager",
+          "MythUnit",
+          "Pig"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "messagealertplayerrelation": "player",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "change cyclops",
       "source_xmb": "extraido/godpowers2/change cyclops.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "retainhitpointratio",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2562
+      "root_attrs": {
+        "name": "ChangeCyclops",
+        "type": "swapunit",
+        "techname": "Change Cyclops"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": "ChangeUnit",
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "20",
+          "maxswapamount": "25"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager",
+          "MythUnit",
+          "Pig"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "messagealertplayerrelation": "player",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "change hydra",
       "source_xmb": "extraido/godpowers2/change hydra.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "retainhitpointratio",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2542
+      "root_attrs": {
+        "name": "ChangeHydra",
+        "type": "swapunit",
+        "techname": "Change Hydra"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": "ChangeUnit",
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "20",
+          "maxswapamount": "25"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager",
+          "MythUnit",
+          "Pig"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "messagealertplayerrelation": "player",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "change manticore",
       "source_xmb": "extraido/godpowers2/change manticore.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "retainhitpointratio",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2590
+      "root_attrs": {
+        "name": "ChangeManticore",
+        "type": "swapunit",
+        "techname": "Change Manticore"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": "ChangeUnit",
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "20",
+          "maxswapamount": "25"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager",
+          "MythUnit",
+          "Pig"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "messagealertplayerrelation": "player",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "change nemean",
       "source_xmb": "extraido/godpowers2/change nemean.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "retainhitpointratio",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2594
+      "root_attrs": {
+        "name": "ChangeNemean",
+        "type": "swapunit",
+        "techname": "Change Nemean"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": "ChangeUnit",
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "20",
+          "maxswapamount": "25"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager",
+          "MythUnit",
+          "Pig"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "messagealertplayerrelation": "player",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "chaos",
       "source_xmb": "extraido/godpowers2/chaos.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "swapdelay",
-        "swapenemyonly",
-        "attachproto",
-        "abstractattacktargettype",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount"
-      ],
-      "bytes_decompressed": 1500
+      "root_attrs": {
+        "name": "Chaos",
+        "type": "chaos",
+        "techname": "Chaos"
+      },
+      "fields": {
+        "activetime": "-1",
+        "radius": "20.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "soundset": [
+          "Chaos",
+          "GodPowerStart"
+        ],
+        "placement": "full",
+        "convertusingminmax": [
+          "normal",
+          "myth"
+        ],
+        "powerplayerrelation": "enemy",
+        "swapdelay": "0.5",
+        "attachproto": "Chaos effect",
+        "abstractattacktargettype": "LogicalTypeAffectedByChaos",
+        "recharges": "1",
+        "rechargetime": "240"
+      }
     },
     {
       "id": "chicken storm",
       "source_xmb": "extraido/godpowers2/chicken storm.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "unitaitype",
-        "rangeindicatorprotoid",
-        "radius",
-        "placement",
-        "meteor",
-        "splashsfx",
-        "landsfx",
-        "soundset",
-        "firststrikesoundset",
-        "strikesoundset",
-        "firstapproachsound",
-        "approachsound",
-        "fasteststriketime",
-        "sloweststriketime",
-        "playsbattlemusic",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "accuracy",
-        "unitthrowchance",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "camerashake",
-        "powerblocker",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "forceonmap",
-        "listenertype",
-        "duration",
-        "strength"
-      ],
-      "bytes_decompressed": 3750
+      "root_attrs": {
+        "name": "ChickenStorm",
+        "type": "meteor",
+        "techname": "chicken storm"
+      },
+      "fields": {
+        "builduptime": "3.0",
+        "activetime": "10.0",
+        "unitaitype": "Meteor",
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "radius": "25.0",
+        "placement": "full",
+        "meteor": "chicken exploding",
+        "splashsfx": "Splash",
+        "landsfx": "Lightning Sparks",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "firststrikesoundset": "MeteorBigHit",
+        "strikesoundset": "MeteorSmallHit",
+        "firstapproachsound": "MeteorApproach",
+        "approachsound": "MeteorWhoosh",
+        "fasteststriketime": "0.03",
+        "sloweststriketime": "0.10",
+        "abstractattacktargettype": "LogicalTypeValidMeteorTarget",
+        "accuracy": "0.85",
+        "unitthrowchance": "0.85",
+        "minthrowdistance": "6.0",
+        "maxthrowdistance": "10.0",
+        "minthrowheight": "1.0",
+        "maxthrowheight": "2.0",
+        "minthrowvelocity": "10.0",
+        "maxthrowvelocity": "20.0",
+        "camerashake": {
+          "duration": "0.50",
+          "strength": "0.25"
+        },
+        "powerblocker": "30.0f",
+        "icon": "god power meteor icon",
+        "usedicon": "god power meteor icon done"
+      }
     },
     {
       "id": "citadel",
       "source_xmb": "extraido/godpowers2/citadel.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "placement",
-        "powerplayerrelation",
-        "minimapeventtime",
-        "soundset",
-        "overallchance",
-        "abstracttype",
-        "sfx",
-        "mutate",
-        "playbirthaftermutate",
-        "unittarget",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "ally",
-        "sendalertto",
-        "listenertype",
-        "swapto"
-      ],
-      "bytes_decompressed": 1450
+      "root_attrs": {
+        "name": "Citadel",
+        "type": "swapunit",
+        "techname": "Citadel"
+      },
+      "fields": {
+        "activetime": "0.1",
+        "radius": "3.0",
+        "placement": "unit",
+        "powerplayerrelation": "ally",
+        "minimapeventtime": "10.0",
+        "soundset": [
+          "GodPowerStart",
+          "CitadelBirth"
+        ],
+        "overallchance": "1.0",
+        "abstracttype": "Settlement Level 1",
+        "sfx": "Citadel SFX",
+        "icon": "god power citadel icon",
+        "usedicon": "god power citadel icon done"
+      }
     },
     {
       "id": "create gold",
       "source_xmb": "extraido/godpowers2/create gold.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "createunit",
-        "placement",
-        "placementprotounitid",
-        "soundset",
-        "minimapeventtime",
-        "ageinfo",
-        "age",
-        "resource",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "quantity",
-        "radius",
-        "delay",
-        "norotate",
-        "forceonmap",
-        "losprotounit",
-        "listenertype",
-        "sendalertto",
-        "amount"
-      ],
-      "bytes_decompressed": 1684
+      "root_attrs": {
+        "name": "DwarvenMine",
+        "type": "DwarvenMines",
+        "techname": "create gold"
+      },
+      "fields": {
+        "activetime": "-1",
+        "createunit": "Gold Mine Dwarven",
+        "placement": "full",
+        "placementprotounitid": "Gold Mine Dwarven",
+        "soundset": "GodPowerStart",
+        "minimapeventtime": "0.0f",
+        "icon": "god power create gold icon",
+        "usedicon": "god power create gold icon done"
+      }
     },
     {
       "id": "curse",
       "source_xmb": "extraido/godpowers2/curse.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "convertusingminmax",
-        "powerplayerrelation",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype",
-        "illegalabstracttype",
-        "swapdelay",
-        "sfx",
-        "swapenemyonly",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "swapto"
-      ],
-      "bytes_decompressed": 2360
+      "root_attrs": {
+        "name": "Curse",
+        "type": "swapunit",
+        "techname": "Curse"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "20.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": [
+          "GodPowerStart",
+          "Curse"
+        ],
+        "placement": "full",
+        "convertusingminmax": {
+          "minswapamount": "3",
+          "maxswapamount": "9"
+        },
+        "powerplayerrelation": "enemy",
+        "abstracttype": [
+          "HumanSoldier",
+          "AbstractVillager"
+        ],
+        "illegalabstracttype": "Hero",
+        "swapdelay": "0.5",
+        "sfx": "Curse SFX",
+        "icon": "god power curse icon",
+        "usedicon": "god power curse icon done"
+      }
     },
     {
       "id": "dwarven tunnel",
       "source_xmb": "extraido/godpowers2/dwarven tunnel.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "startsound",
-        "unitspersecond",
-        "inportal",
-        "outportal"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname"
-      ],
-      "bytes_decompressed": 514
+      "root_attrs": {
+        "name": "Dwarven Tunnel",
+        "type": "shifting sands",
+        "techname": "Dwarven Tunnel"
+      },
+      "fields": {
+        "activetime": "30.0",
+        "startsound": "tornadobirth.wav",
+        "unitspersecond": "0.3",
+        "inportal": "Tunnel",
+        "outportal": "Tunnel"
+      }
     },
     {
       "id": "earthquake",
       "source_xmb": "extraido/godpowers2/earthquake.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "rumbleheight",
-        "rumblewidth",
-        "rumblespeed",
-        "rumblefadetime",
-        "attackproto",
-        "attackinterval",
-        "attackunitaccuracy",
-        "attackbuildingaccuracy",
-        "playsbattlemusic",
-        "attacktreeaccuracy",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "dustsmallproto",
-        "dustmediumproto",
-        "dustlargeproto",
-        "powerblocker",
-        "soundset",
-        "placement",
-        "camerashake",
-        "reveallos",
-        "icon",
-        "usedicon",
-        "unitaitype"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "loop",
-        "forceonmap",
-        "duration",
-        "strength"
-      ],
-      "bytes_decompressed": 3578
+      "root_attrs": {
+        "name": "Earthquake",
+        "type": "Earthquake",
+        "techname": "Earthquake"
+      },
+      "fields": {
+        "activetime": "12.0",
+        "radius": "30.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "rumbleheight": "0.25",
+        "rumblewidth": "2.0",
+        "rumblespeed": "15.0",
+        "rumblefadetime": "2.0",
+        "attackproto": "Earthquake",
+        "attackinterval": "0.25",
+        "attackunitaccuracy": "0.25",
+        "attackbuildingaccuracy": "0.75",
+        "attacktreeaccuracy": "0.25",
+        "abstractattacktargettype": "LogicalTypeEarthquakeAttack",
+        "dustsmallproto": "Dust Small",
+        "dustmediumproto": "Dust Medium",
+        "dustlargeproto": "Dust Large",
+        "powerblocker": "30.0f",
+        "soundset": [
+          "GodPowerStart",
+          "EarthquakeExist",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "camerashake": {
+          "duration": "0.50",
+          "strength": "0.25"
+        },
+        "reveallos": "Revealer To Player",
+        "icon": "god power earthquake icon",
+        "usedicon": "god power earthquake icon done",
+        "unitaitype": "Earthquake"
+      }
     },
     {
       "id": "eclipse",
       "source_xmb": "extraido/godpowers2/eclipse.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "builduptime",
-        "shutdowntime",
-        "powerblocker",
-        "lightset",
-        "tech",
-        "cricketsound",
-        "soundset",
-        "placement",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 1170
+      "root_attrs": {
+        "name": "Eclipse",
+        "type": "Eclipse",
+        "techname": "Eclipse"
+      },
+      "fields": {
+        "activetime": "60.0",
+        "builduptime": "6.0",
+        "shutdowntime": "3.0",
+        "powerblocker": "-1",
+        "lightset": "Eclipse",
+        "tech": "Eclipse Active",
+        "cricketsound": "CricketLoop",
+        "soundset": [
+          "GodPowerStart",
+          "EclipseBirth",
+          "GodPowerEnd"
+        ],
+        "placement": "skip",
+        "icon": "god power eclipse icon",
+        "usedicon": "god power eclipse icon done"
+      }
     },
     {
       "id": "flaming weapons",
       "source_xmb": "extraido/godpowers2/flaming weapons.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "soundset",
-        "abstractattacktargettype",
-        "powerplayerrelation",
-        "playsbattlemusic",
-        "tech",
-        "particlesfxnode",
-        "unittype",
-        "sfx"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "listenertype"
-      ],
-      "bytes_decompressed": 5328
+      "root_attrs": {
+        "name": "FlamingWeapons",
+        "type": "flamingweapons",
+        "techname": "flaming weapons"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "60",
+        "soundset": [
+          "GodPowerStart",
+          "FlamingWeapons",
+          "GodPowerEnd"
+        ],
+        "abstractattacktargettype": "LogicalTypeValidFlamingWeaponsTarget",
+        "powerplayerrelation": "player",
+        "tech": "Flaming Weapons Active"
+      }
     },
     {
       "id": "forestfire",
       "source_xmb": "extraido/godpowers2/forestfire.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "minimapeventtime",
-        "icon",
-        "usedicon",
-        "soundset",
-        "minsearchradius",
-        "maxsearchradius",
-        "minnumtreestocatchonfire",
-        "maxnumtreestocatchonfire",
-        "burnlength",
-        "burnfadelength",
-        "maxnumtreesburnt",
-        "firesfx",
-        "radius",
-        "forestfireattack",
-        "forestfiretreesearchradius",
-        "fastesttreeattacktime",
-        "longesttreeattacktime",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "abstracttype"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "sendalertto",
-        "listenertype",
-        "loop",
-        "positional",
-        "swapto",
-        "blendtexture"
-      ],
-      "bytes_decompressed": 4454
+      "root_attrs": {
+        "name": "ForestFire",
+        "type": "ForestFire",
+        "techname": "Forest Fire"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "-1",
+        "minimapeventtime": "10.0",
+        "icon": "god power firestorm icon",
+        "usedicon": "god power firestorm icon done",
+        "soundset": [
+          "GodPowerStart",
+          "ForestFireBirth",
+          "ForestFireExist",
+          "GodPowerEnd"
+        ],
+        "minsearchradius": "3.0",
+        "maxsearchradius": "5.0",
+        "minnumtreestocatchonfire": "10",
+        "maxnumtreestocatchonfire": "15",
+        "burnlength": "15.0",
+        "burnfadelength": "15.0",
+        "maxnumtreesburnt": "100",
+        "firesfx": [
+          "SFX A generic fire medium",
+          "Forest Fire SFX"
+        ],
+        "radius": "30.0",
+        "forestfireattack": "Forest Fire Attack",
+        "forestfiretreesearchradius": "6.0",
+        "fastesttreeattacktime": "0.5",
+        "longesttreeattacktime": "2.0",
+        "abstractattacktargettype": "LogicalTypeValidForestFireTarget",
+        "abstracttype": [
+          "Oak Tree",
+          "Oak Autumn",
+          "Pine",
+          "Palm",
+          "Pine Snow",
+          "Pine Dead",
+          "Savannah Tree",
+          "Tundra Tree",
+          "Marsh Tree",
+          "Gaia Forest tree"
+        ]
+      }
     },
     {
       "id": "frost",
       "source_xmb": "extraido/godpowers2/frost.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "unitaitype",
-        "rangeindicatorprotoid",
-        "radius",
-        "accuracy",
-        "soundset",
-        "storm",
-        "drift",
-        "abstractattacktargettype",
-        "fastestfreezetime",
-        "slowestfreezetime",
-        "freezeexpansiontime",
-        "freezeholdtime",
-        "freezetransitiontime",
-        "fastestdrifttime",
-        "slowestdrifttime",
-        "armor",
-        "abstracttype",
-        "armortype",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "percent"
-      ],
-      "bytes_decompressed": 2106
+      "root_attrs": {
+        "name": "Frost",
+        "type": "frost",
+        "techname": "frost"
+      },
+      "fields": {
+        "activetime": "50.0",
+        "unitaitype": "HandCombative",
+        "rangeindicatorprotoid": "UI Range Indicator Norse SFX",
+        "radius": "24.0",
+        "accuracy": "0.9",
+        "soundset": [
+          "GodPowerStart",
+          "IceStereo",
+          "GodPowerEnd"
+        ],
+        "storm": "ice sheet",
+        "drift": "frost drift",
+        "abstractattacktargettype": "LogicalTypeValidFrostTarget",
+        "fastestfreezetime": "0.5",
+        "slowestfreezetime": "1.0",
+        "freezeexpansiontime": "3.0",
+        "freezeholdtime": "45.0",
+        "freezetransitiontime": "1.5",
+        "fastestdrifttime": "4.0",
+        "slowestdrifttime": "8.0",
+        "icon": "god power frost icon",
+        "usedicon": "god power frost icon done"
+      }
     },
     {
       "id": "gaia forest spc",
       "source_xmb": "extraido/godpowers2/gaia forest spc.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "radius",
-        "rangeindicatorprotoid",
-        "numbertocreate",
-        "treeproto",
-        "treeeffectproto",
-        "treespawnintervalmin",
-        "treespawnintervalmax",
-        "growthradiusincreaserate",
-        "growthradiusstart",
-        "soundset",
-        "minimapeventtime",
-        "messagealertplayerrelation",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1788
+      "root_attrs": {
+        "name": "GaiaForestSPC",
+        "type": "GaiaForest",
+        "techname": "gaia forest SPC"
+      },
+      "fields": {
+        "activetime": "-1",
+        "placement": "full",
+        "radius": "30.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "numbertocreate": "3",
+        "treeproto": "Gaia Forest tree",
+        "treeeffectproto": "Gaia Forest effect",
+        "treespawnintervalmin": "3.0f",
+        "treespawnintervalmax": "5.0f",
+        "growthradiusincreaserate": "0.05f",
+        "growthradiusstart": "2.0f",
+        "soundset": [
+          "GodPowerStart",
+          "GaiaForest",
+          "GodPowerEnd"
+        ],
+        "minimapeventtime": "0.0f",
+        "messagealertplayerrelation": "all",
+        "recharges": "3",
+        "rechargetime": "120"
+      }
     },
     {
       "id": "gaia forest",
       "source_xmb": "extraido/godpowers2/gaia forest.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "radius",
-        "rangeindicatorprotoid",
-        "numbertocreate",
-        "treeproto",
-        "treeeffectproto",
-        "treespawnintervalmin",
-        "treespawnintervalmax",
-        "growthradiusincreaserate",
-        "growthradiusstart",
-        "soundset",
-        "minimapeventtime",
-        "messagealertplayerrelation",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1776
+      "root_attrs": {
+        "name": "GaiaForest",
+        "type": "GaiaForest",
+        "techname": "gaia forest"
+      },
+      "fields": {
+        "activetime": "-1",
+        "placement": "full",
+        "radius": "30.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "numbertocreate": "20",
+        "treeproto": "Gaia Forest tree",
+        "treeeffectproto": "Gaia Forest effect",
+        "treespawnintervalmin": "3.0f",
+        "treespawnintervalmax": "5.0f",
+        "growthradiusincreaserate": "0.02f",
+        "growthradiusstart": "2.0f",
+        "soundset": [
+          "GodPowerStart",
+          "GaiaForest",
+          "GodPowerEnd"
+        ],
+        "minimapeventtime": "0.0f",
+        "messagealertplayerrelation": "all",
+        "recharges": "3",
+        "rechargetime": "120"
+      }
     },
     {
       "id": "goatunheim",
       "source_xmb": "extraido/godpowers2/goatunheim.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "soundset",
-        "placement",
-        "powerplayerrelation",
-        "overallchance",
-        "global",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapselfonly",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "forceonmap",
-        "swapto"
-      ],
-      "bytes_decompressed": 1336
+      "root_attrs": {
+        "name": "Goatunheim",
+        "type": "swapunit",
+        "techname": "goatunheim"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "20.0",
+        "soundset": [
+          "GodPowerStart",
+          "RagnarokBirth"
+        ],
+        "placement": "skip",
+        "powerplayerrelation": "all",
+        "overallchance": "1.0",
+        "abstracttype": [
+          "Military",
+          "AbstractVillager",
+          "Huntable"
+        ],
+        "swapdelay": "0.5",
+        "sfx": "Ragnorok SFX",
+        "icon": "Animal Goat icon 64",
+        "usedicon": "Animal Goat icon 64"
+      }
     },
     {
       "id": "great hunt",
       "source_xmb": "extraido/godpowers2/great hunt.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "overallchance",
-        "abstracttype",
-        "sfx",
-        "maxfood",
-        "minimapeventtime",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1402
+      "root_attrs": {
+        "name": "GreatHunt",
+        "type": "clone",
+        "techname": "Great Hunt"
+      },
+      "fields": {
+        "activetime": "3.0",
+        "radius": "10.0",
+        "rangeindicatorprotoid": "UI Range Indicator Norse SFX",
+        "soundset": [
+          "GodPowerStart",
+          "GreatHunt"
+        ],
+        "placement": "full",
+        "overallchance": "0.75",
+        "abstracttype": [
+          "Herdable",
+          "Huntable"
+        ],
+        "sfx": "Clone SFX",
+        "maxfood": "750.0",
+        "minimapeventtime": "10.0",
+        "icon": "god power great hunt icon",
+        "usedicon": "god power great hunt icon done"
+      }
     },
     {
       "id": "healing spring",
       "source_xmb": "extraido/godpowers2/healing spring.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "placementprotounitid",
-        "powerplayerrelation",
-        "expandcheckplacementhull",
-        "soundset",
-        "activetime",
-        "proto",
-        "protosfx",
-        "rate",
-        "healtype",
-        "range",
-        "scaninterval",
-        "minimapeventtime",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1560
+      "root_attrs": {
+        "name": "HealingSpring",
+        "type": "healingspring",
+        "techname": "healing spring"
+      },
+      "fields": {
+        "placement": "full",
+        "placementprotounitid": "Healing Spring Object",
+        "powerplayerrelation": "ally",
+        "soundset": [
+          "GodPowerStart",
+          "HealingSpring"
+        ],
+        "activetime": "-1",
+        "proto": "Healing Spring Object",
+        "protosfx": "Healing SFX",
+        "rate": "0.30",
+        "healtype": "LogicalTypeAffectedByHealingSpring",
+        "range": "22.0",
+        "scaninterval": "1.0",
+        "minimapeventtime": "10.0",
+        "icon": "god power healing spring icon",
+        "usedicon": "god power healing spring icon done"
+      }
     },
     {
       "id": "heroize",
       "source_xmb": "extraido/godpowers2/heroize.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "abstractplacementtargettype",
-        "effectproto",
-        "convertusingminmax",
-        "minimapeventtime",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "minswapamount",
-        "maxswapamount",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1550
+      "root_attrs": {
+        "name": "Heroize",
+        "type": "heroize",
+        "techname": "heroize"
+      },
+      "fields": {
+        "activetime": "-1",
+        "radius": "30.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "soundset": [
+          "GodPowerStart",
+          "HeroBirth",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "abstractplacementtargettype": "LogicalTypeAffectedByHeroize",
+        "effectproto": "Hero Birth",
+        "convertusingminmax": [
+          "normal",
+          "villager"
+        ],
+        "minimapeventtime": "10.0",
+        "recharges": "2",
+        "rechargetime": "120"
+      }
     },
     {
       "id": "hesperides",
       "source_xmb": "extraido/godpowers2/hesperides.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "createunit",
-        "placement",
-        "placementprotounitid",
-        "expandcheckplacementhull",
-        "soundset",
-        "attachproto",
-        "gatherrate",
-        "burstdelay",
-        "exclusionradius",
-        "minimapeventtime",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "quantity",
-        "radius",
-        "delay",
-        "norotate",
-        "forceonmap",
-        "losprotounit",
-        "listenertype",
-        "rate",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1500
+      "root_attrs": {
+        "name": "Hesperides",
+        "type": "Hesperides",
+        "techname": "hesperides"
+      },
+      "fields": {
+        "activetime": "-1",
+        "createunit": "Hesperides Tree",
+        "placement": "full",
+        "placementprotounitid": "Hesperides Tree",
+        "soundset": [
+          "GodPowerStart",
+          "HesperidesTree"
+        ],
+        "attachproto": "Plenty Flare",
+        "gatherrate": "favor",
+        "burstdelay": "5.0f",
+        "exclusionradius": "22.0",
+        "minimapeventtime": "0.0",
+        "recharges": "1",
+        "rechargetime": "120"
+      }
     },
     {
       "id": "implode",
       "source_xmb": "extraido/godpowers2/implode.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "pullradius",
-        "exploderadius",
-        "unitescaperadius",
-        "rangeindicatorprotoid",
-        "pullstrengthincrement",
-        "maximumpullstrength",
-        "pullstrengthoverkillincrement",
-        "pullstrengthadjustfactor",
-        "baseshearincrement",
-        "baseshearmax",
-        "unitacceleration",
-        "poweraccumulationincrement",
-        "maximumaccumulatedpower",
-        "spherescalemultiplier",
-        "shearmultiplier",
-        "unitimplodetimedelaymin",
-        "unitimplodetimedelaymax",
-        "unitimplodeendtimedelaymin",
-        "unitimplodeendtimedelaymax",
-        "spheretargetheight",
-        "sphereheightadjustfactor",
-        "unitfloatadjustfactor",
-        "spheremovementdelay",
-        "randomlightninglengthfractionmin",
-        "randomlightninglengthfractionmax",
-        "lightningtounitlengthfractionmin",
-        "lightningtounitlengthfractionmax",
-        "lightningprobability",
-        "mintimeinstagestarting",
-        "mintimeinstagepullingunits",
-        "mintimeinstageexploding",
-        "explosiondelay",
-        "shockwavevelocity",
-        "outerorbitradiussquared",
-        "middleorbitradiussquared",
-        "innerorbitradiussquared",
-        "outerorbitangularacceleration",
-        "middleorbitangularacceleration",
-        "innerorbitangularacceleration",
-        "sphereeffectrotationmultiplier",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "initialrumblecamerashakeduration",
-        "initialrumblecamerashakestrength",
-        "unitdeathcamerashakeduration",
-        "unitdeathcamerashakestrength",
-        "explosioncamerashakeduration",
-        "explosioncamerashakestrength",
-        "sphereproto",
-        "sphereeffectproto",
-        "lightningeffectproto",
-        "pulleffectproto",
-        "shockwaveproto",
-        "debrisproto",
-        "playsbattlemusic",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "powerblocker",
-        "placement",
-        "reveallos",
-        "soundset",
-        "implodestartsoundset",
-        "implodeexplodesoundset",
-        "implodeexplosionwindupsoundset",
-        "explosionwinduplength",
-        "implodehitsoundset",
-        "unitaitype"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "forceonmap",
-        "listenertype",
-        "loop"
-      ],
-      "bytes_decompressed": 6960
+      "root_attrs": {
+        "name": "Implode",
+        "type": "Implode",
+        "techname": "implode"
+      },
+      "fields": {
+        "activetime": "-1",
+        "pullradius": "25.0",
+        "exploderadius": "35.0",
+        "unitescaperadius": "35.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "pullstrengthincrement": "0.1",
+        "maximumpullstrength": "1.0",
+        "pullstrengthoverkillincrement": "0.1",
+        "pullstrengthadjustfactor": "0.06",
+        "baseshearincrement": "0.1",
+        "baseshearmax": "1.0",
+        "unitacceleration": "4.0",
+        "poweraccumulationincrement": "0.1",
+        "maximumaccumulatedpower": "1.0",
+        "spherescalemultiplier": "1.2",
+        "shearmultiplier": "0.2",
+        "unitimplodetimedelaymin": "0.3",
+        "unitimplodetimedelaymax": "0.7",
+        "unitimplodeendtimedelaymin": "0.01",
+        "unitimplodeendtimedelaymax": "0.1",
+        "spheretargetheight": "3.0",
+        "sphereheightadjustfactor": "2.0",
+        "unitfloatadjustfactor": "0.3",
+        "spheremovementdelay": "2.0",
+        "randomlightninglengthfractionmin": "0.3",
+        "randomlightninglengthfractionmax": "0.5",
+        "lightningtounitlengthfractionmin": "0.5",
+        "lightningtounitlengthfractionmax": "0.9",
+        "lightningprobability": "0.05",
+        "mintimeinstagestarting": "3.0",
+        "mintimeinstagepullingunits": "4.0",
+        "mintimeinstageexploding": "3.0",
+        "explosiondelay": "1.6",
+        "shockwavevelocity": "15.0",
+        "outerorbitradiussquared": "225.0",
+        "middleorbitradiussquared": "100.0",
+        "innerorbitradiussquared": "25.0",
+        "outerorbitangularacceleration": "0.5",
+        "middleorbitangularacceleration": "2.5",
+        "innerorbitangularacceleration": "14.0",
+        "sphereeffectrotationmultiplier": "0.0",
+        "minthrowdistance": "10",
+        "maxthrowdistance": "15",
+        "minthrowheight": "0.5",
+        "maxthrowheight": "1.5",
+        "minthrowvelocity": "15",
+        "maxthrowvelocity": "22",
+        "initialrumblecamerashakeduration": "3.0",
+        "initialrumblecamerashakestrength": "0.05",
+        "unitdeathcamerashakeduration": "0.1",
+        "unitdeathcamerashakestrength": "0.1",
+        "explosioncamerashakeduration": "0.8",
+        "explosioncamerashakestrength": "0.3",
+        "sphereproto": "Implode Sphere",
+        "sphereeffectproto": "Implode Sphere Effect",
+        "lightningeffectproto": "Implode Lightning Effect",
+        "pulleffectproto": "Implode Pull Effect",
+        "shockwaveproto": "Implode Shockwave",
+        "debrisproto": "Implode Debris",
+        "abstractattacktargettype": "LogicalTypeImplodeAttack",
+        "powerblocker": "30",
+        "placement": "full",
+        "reveallos": "Revealer To Player",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd",
+          "ImplodeWind",
+          "ImplodeLightning"
+        ],
+        "implodestartsoundset": "ImplodeStart",
+        "implodeexplodesoundset": "ImplodeExplode",
+        "implodeexplosionwindupsoundset": "ImplodeReverse",
+        "explosionwinduplength": "1.396",
+        "implodehitsoundset": "ImplodeHit",
+        "unitaitype": "Earthquake"
+      }
     },
     {
       "id": "lightning storm",
       "source_xmb": "extraido/godpowers2/lightning storm.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "rangeindicatorprotoid",
-        "powerblocker",
-        "reveallos",
-        "unitaitype",
-        "radius",
-        "accuracy",
-        "strikesoundset",
-        "soundset",
-        "playsbattlemusic",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "strike",
-        "sparks",
-        "groundsparks",
-        "scorch",
-        "cloud",
-        "rain",
-        "fasteststriketime",
-        "sloweststriketime",
-        "strikeheight",
-        "strikeminoffset",
-        "strikemaxoffset",
-        "cloudbuildupendtime",
-        "cloudfadeoutstarttime",
-        "cloudfadeoutendtime",
-        "rainbuildupstarttime",
-        "rainbuildupendtime",
-        "rainfadeoutstarttime",
-        "rainfadeoutendtime",
-        "abstractattacktargettype",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "soundset",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype"
-      ],
-      "bytes_decompressed": 3742
+      "root_attrs": {
+        "name": "LightningStorm",
+        "type": "lightning",
+        "techname": "lightning storm"
+      },
+      "fields": {
+        "builduptime": "1.3",
+        "activetime": "15.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "powerblocker": "45.0f",
+        "reveallos": "Revealer To Player",
+        "unitaitype": "HandUnitsAttack",
+        "radius": "45.0",
+        "accuracy": "0.66",
+        "strikesoundset": "LightningStrike",
+        "soundset": [
+          "GodPowerStart",
+          "LightThunder",
+          "GodPowerEnd"
+        ],
+        "strike": "lightning strike",
+        "sparks": "lightning sparks",
+        "groundsparks": "lightning sparks ground",
+        "scorch": "lightning scorch",
+        "cloud": "lightning cloud",
+        "rain": "lightning rain",
+        "fasteststriketime": "0.10",
+        "sloweststriketime": "0.20",
+        "strikeheight": "25.0",
+        "strikeminoffset": "2.0",
+        "strikemaxoffset": "5.0",
+        "cloudbuildupendtime": "1.0",
+        "cloudfadeoutstarttime": "40.0",
+        "cloudfadeoutendtime": "43.0",
+        "rainbuildupstarttime": "2.0",
+        "rainbuildupendtime": "7.0",
+        "rainfadeoutstarttime": "37.0",
+        "rainfadeoutendtime": "38.0",
+        "abstractattacktargettype": [
+          "unit",
+          "building"
+        ],
+        "icon": "god power lightning icon",
+        "usedicon": "god power lightning icon done"
+      }
     },
     {
       "id": "locust swarm",
       "source_xmb": "extraido/godpowers2/locust swarm.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "abstractattacktargettype",
-        "soundset",
-        "swarm",
-        "swarmcount",
-        "speed",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype"
-      ],
-      "bytes_decompressed": 1236
+      "root_attrs": {
+        "name": "LocustSwarm",
+        "type": "locust",
+        "techname": "locust swarm"
+      },
+      "fields": {
+        "activetime": "28.0",
+        "radius": "8.0",
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "abstractattacktargettype": "LogicalTypeValidLocustSwarmTarget",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "swarm": "locust swarm",
+        "swarmcount": "4",
+        "speed": "3.0",
+        "icon": "god power locust swarm icon",
+        "usedicon": "god power locust swarm icon done"
+      }
     },
     {
       "id": "meteor",
       "source_xmb": "extraido/godpowers2/meteor.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "unitaitype",
-        "rangeindicatorprotoid",
-        "radius",
-        "placement",
-        "meteor",
-        "splashsfx",
-        "landsfx",
-        "soundset",
-        "firststrikesoundset",
-        "strikesoundset",
-        "firstapproachsound",
-        "approachsound",
-        "fasteststriketime",
-        "sloweststriketime",
-        "playsbattlemusic",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "accuracy",
-        "unitthrowchance",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "camerashake",
-        "powerblocker",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "forceonmap",
-        "listenertype",
-        "duration",
-        "strength"
-      ],
-      "bytes_decompressed": 3736
+      "root_attrs": {
+        "name": "Meteor",
+        "type": "meteor",
+        "techname": "meteor"
+      },
+      "fields": {
+        "builduptime": "3.0",
+        "activetime": "15.0",
+        "unitaitype": "Meteor",
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "radius": "32.0",
+        "placement": "full",
+        "meteor": "meteor",
+        "splashsfx": "Meteor Impact Water",
+        "landsfx": "Meteor Impact Ground",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "firststrikesoundset": "MeteorBigHit",
+        "strikesoundset": "MeteorSmallHit",
+        "firstapproachsound": "MeteorApproach",
+        "approachsound": "MeteorWhoosh",
+        "fasteststriketime": "0.50",
+        "sloweststriketime": "2.0",
+        "abstractattacktargettype": "LogicalTypeValidMeteorTarget",
+        "accuracy": "0.85",
+        "unitthrowchance": "0.85",
+        "minthrowdistance": "6.0",
+        "maxthrowdistance": "10.0",
+        "minthrowheight": "1.0",
+        "maxthrowheight": "2.0",
+        "minthrowvelocity": "10.0",
+        "maxthrowvelocity": "20.0",
+        "camerashake": {
+          "duration": "0.50",
+          "strength": "0.25"
+        },
+        "powerblocker": "30.0f",
+        "icon": "god power meteor icon",
+        "usedicon": "god power meteor icon done"
+      }
     },
     {
       "id": "nidhogg",
       "source_xmb": "extraido/godpowers2/nidhogg.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "createunit",
-        "soundset",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "losprotounit",
-        "quantity",
-        "radius",
-        "delay",
-        "norotate",
-        "listenertype"
-      ],
-      "bytes_decompressed": 868
+      "root_attrs": {
+        "name": "Nidhogg",
+        "type": "tempunit",
+        "techname": "nidhogg"
+      },
+      "fields": {
+        "activetime": "-1",
+        "placement": "all",
+        "createunit": "Nidhogg",
+        "soundset": "GodPowerStart",
+        "icon": "god power nidhogg icon",
+        "usedicon": "god power nidhogg icon done"
+      }
     },
     {
       "id": "pestilence",
       "source_xmb": "extraido/godpowers2/pestilence.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "radius",
-        "reveallos",
-        "rangeindicatorprotoid",
-        "rescaninterval",
-        "soundset",
-        "minimapeventtime",
-        "powerplayerrelation",
-        "abstracttype",
-        "type",
-        "sfxtype1",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 2850
+      "root_attrs": {
+        "name": "Pestilence",
+        "type": "Pestilence",
+        "techname": "Pestilence"
+      },
+      "fields": {
+        "placement": "free",
+        "activetime": "50.0",
+        "radius": "30.0f",
+        "reveallos": "Revealer To Player",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "rescaninterval": "5.0f",
+        "soundset": [
+          "GodPowerStart",
+          "PestilenceBirth",
+          "GodPowerEnd"
+        ],
+        "minimapeventtime": "10.0",
+        "powerplayerrelation": "enemy",
+        "icon": "god power pestilence icon",
+        "usedicon": "god power pestilence icon done"
+      }
     },
     {
       "id": "plenty",
       "source_xmb": "extraido/godpowers2/plenty.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "createunit",
-        "placement",
-        "placementprotounitid",
-        "expandcheckplacementhull",
-        "soundset",
-        "attachproto",
-        "gatherrate",
-        "burstdelay",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "quantity",
-        "radius",
-        "delay",
-        "norotate",
-        "forceonmap",
-        "losprotounit",
-        "listenertype",
-        "rate"
-      ],
-      "bytes_decompressed": 1440
+      "root_attrs": {
+        "name": "Plenty",
+        "type": "Plenty",
+        "techname": "plenty"
+      },
+      "fields": {
+        "activetime": "-1",
+        "createunit": "Plenty Vault",
+        "placement": "full",
+        "placementprotounitid": "Plenty Vault",
+        "soundset": [
+          "GodPowerStart",
+          "PlentyBirth"
+        ],
+        "attachproto": "Plenty Flare",
+        "gatherrate": [
+          "wood",
+          "food",
+          "gold"
+        ],
+        "burstdelay": "5.0f",
+        "icon": "god power plenty icon",
+        "usedicon": "god power plenty icon done"
+      }
     },
     {
       "id": "prosperity",
       "source_xmb": "extraido/godpowers2/prosperity.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "fasteststriketime",
-        "sloweststriketime",
-        "soundset",
-        "largesfxprotoid",
-        "smallsfxprotoid",
-        "gatherrate",
-        "abstracttype",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "rate"
-      ],
-      "bytes_decompressed": 1336
+      "root_attrs": {
+        "name": "Prosperity",
+        "type": "Prosperity",
+        "techname": "Prosperity"
+      },
+      "fields": {
+        "activetime": "50.0",
+        "placement": "skip",
+        "fasteststriketime": "2.0",
+        "sloweststriketime": "4.0",
+        "soundset": [
+          "GodPowerStart",
+          "ProsperityBirth",
+          "GodPowerEnd"
+        ],
+        "largesfxprotoid": "Increase Prosperity Large",
+        "smallsfxprotoid": "Increase Prosperity Small",
+        "gatherrate": "gold",
+        "abstracttype": "GoldDropsite",
+        "icon": "god power prosperity icon",
+        "usedicon": "god power prosperity icon done"
+      }
     },
     {
       "id": "ragnorok",
       "source_xmb": "extraido/godpowers2/ragnorok.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "soundset",
-        "placement",
-        "powerplayerrelation",
-        "overallchance",
-        "global",
-        "abstracttype",
-        "swapdelay",
-        "sfx",
-        "swapselfonly",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "forceonmap",
-        "swapto"
-      ],
-      "bytes_decompressed": 1270
+      "root_attrs": {
+        "name": "Ragnorok",
+        "type": "swapunit",
+        "techname": "Ragnorok"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "radius": "20.0",
+        "soundset": [
+          "GodPowerStart",
+          "RagnarokBirth"
+        ],
+        "placement": "skip",
+        "powerplayerrelation": "player",
+        "overallchance": "1.0",
+        "abstracttype": "AbstractVillager",
+        "swapdelay": "0.5",
+        "sfx": "Ragnorok SFX",
+        "icon": "god power ragnarok icon",
+        "usedicon": "god power ragnarok icon done"
+      }
     },
     {
       "id": "rain",
       "source_xmb": "extraido/godpowers2/rain.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "powerblocker",
-        "minimapeventtime",
-        "fasteststriketime",
-        "sloweststriketime",
-        "placement",
-        "soundset",
-        "sfx",
-        "rainspotproto",
-        "smallsfx",
-        "smallrainspotproto",
-        "gatherrate",
-        "powerplayerrelation",
-        "bonusmodifierally",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "sendalertto",
-        "listenertype",
-        "rate"
-      ],
-      "bytes_decompressed": 1828
+      "root_attrs": {
+        "name": "Rain",
+        "type": "rain",
+        "techname": "Rain"
+      },
+      "fields": {
+        "activetime": "60.0",
+        "radius": "12.0",
+        "powerblocker": "-1",
+        "minimapeventtime": "0.0",
+        "fasteststriketime": "1.0",
+        "sloweststriketime": "2.0",
+        "placement": "skip",
+        "soundset": [
+          "GodPowerStart",
+          "LightThunder",
+          "GodPowerEnd"
+        ],
+        "sfx": "Rain",
+        "rainspotproto": "AbstractSettlement",
+        "smallsfx": "Rain Small",
+        "smallrainspotproto": [
+          "AbstractFarm",
+          "Fishing Ship Greek",
+          "Fishing Ship Norse",
+          "Fishing Ship Egyptian"
+        ],
+        "gatherrate": [
+          "farm",
+          "fish"
+        ],
+        "powerplayerrelation": "any",
+        "bonusmodifierally": "1.5f",
+        "icon": "god power rain icon",
+        "usedicon": "god power rain icon done"
+      }
     },
     {
       "id": "restoration",
       "source_xmb": "extraido/godpowers2/restoration.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "soundset",
-        "placement",
-        "healtype",
-        "healsfx",
-        "healspeed",
-        "areasfx",
-        "scaninterval",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 1494
+      "root_attrs": {
+        "name": "Restoration",
+        "type": "healing",
+        "techname": "Restoration"
+      },
+      "fields": {
+        "activetime": "8",
+        "radius": "50.0f",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "soundset": [
+          "GodPowerStart",
+          "RestorationBirth",
+          "GodPowerEnd"
+        ],
+        "placement": "free",
+        "healtype": "LogicalTypeAffectedByRestoration",
+        "healsfx": "Healing SFX",
+        "healspeed": "30.0",
+        "areasfx": "Healing Area SFX",
+        "scaninterval": "1.0",
+        "icon": "god power restoration icon",
+        "usedicon": "god power restoration icon done"
+      }
     },
     {
       "id": "reverse time",
       "source_xmb": "extraido/godpowers2/reverse time.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "soundset",
-        "cracksoundset",
-        "crackintervalmin",
-        "crackintervalmax",
-        "minimapeventtime",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "matchtype",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1252
+      "root_attrs": {
+        "name": "Deconstruction",
+        "type": "reversetime",
+        "techname": "reverse time"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "-1",
+        "soundset": [
+          "GodPowerStart",
+          "Deconstruction",
+          "GodPowerEnd"
+        ],
+        "cracksoundset": "DeconstructionDestruction",
+        "crackintervalmin": "2.0",
+        "crackintervalmax": "4.0",
+        "minimapeventtime": "10.0",
+        "recharges": "1",
+        "rechargetime": "240"
+      }
     },
     {
       "id": "reverse wonder",
       "source_xmb": "extraido/godpowers2/reverse wonder.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "soundset",
-        "cracksoundset",
-        "crackintervalmin",
-        "crackintervalmax",
-        "minimapeventtime",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "matchtype",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1264
+      "root_attrs": {
+        "name": "ReverseWonder",
+        "type": "reversetime",
+        "techname": "reverse wonder"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "0.20",
+        "soundset": [
+          "GodPowerStart",
+          "Deconstruction",
+          "GodPowerEnd"
+        ],
+        "cracksoundset": "DeconstructionDestruction",
+        "crackintervalmin": "2.0",
+        "crackintervalmax": "4.0",
+        "minimapeventtime": "10.0",
+        "recharges": "1",
+        "rechargetime": "0"
+      }
     },
     {
       "id": "sandstorm",
       "source_xmb": "extraido/godpowers2/sandstorm.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placementsearchradius",
-        "minimapeventtime",
-        "rangeindicatorprotoid",
-        "startsoundset",
-        "endsoundset",
-        "placement",
-        "dualpowermindistance",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "inportal",
-        "outportal",
-        "radius",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "sendalertto",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 2258
+      "root_attrs": {
+        "name": "ShiftingSands",
+        "type": "sandstorm",
+        "techname": "Sandstorm"
+      },
+      "fields": {
+        "activetime": "5",
+        "placementsearchradius": "5",
+        "minimapeventtime": "10.0",
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "startsoundset": "GodPowerStart",
+        "endsoundset": "GodPowerEnd",
+        "placement": "full",
+        "dualpowermindistance": "40.0",
+        "abstractattacktargettype": "LogicalTypeValidShiftingSandsTarget",
+        "inportal": "Shifting Sands In",
+        "outportal": "Shifting Sands Out",
+        "radius": "10.0",
+        "icon": "god power shifting sands icon",
+        "usedicon": "god power shifting sands icon done"
+      }
     },
     {
       "id": "seed of gaia",
       "source_xmb": "extraido/godpowers2/seed of gaia.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "placement",
-        "powerplayerrelation",
-        "minimapeventtime",
-        "soundset",
-        "overallchance",
-        "abstracttype",
-        "sfx",
-        "mutate",
-        "playbirthaftermutate",
-        "unittarget"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "ally",
-        "sendalertto",
-        "listenertype",
-        "swapto"
-      ],
-      "bytes_decompressed": 1156
+      "root_attrs": {
+        "name": "SeedofGaia",
+        "type": "swapunit",
+        "techname": "Seed of Gaia"
+      },
+      "fields": {
+        "activetime": "0.1",
+        "radius": "1.0",
+        "placement": "unit",
+        "powerplayerrelation": "player",
+        "minimapeventtime": "10.0",
+        "soundset": "GaiaForest",
+        "overallchance": "1.0",
+        "abstracttype": "Gaia Pool",
+        "sfx": "Osiris SFX"
+      }
     },
     {
       "id": "sentinel",
       "source_xmb": "extraido/godpowers2/sentinel.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "minimapeventtime",
-        "abstractplacementtargettype",
-        "attachproto",
-        "createunit",
-        "soundset",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "ally",
-        "allowgaia",
-        "usetargetunitpositionforplacement",
-        "sendalertto",
-        "quantity",
-        "minradius",
-        "maxradius",
-        "pattern",
-        "norotate",
-        "delay",
-        "listenertype"
-      ],
-      "bytes_decompressed": 1576
+      "root_attrs": {
+        "name": "Sentinel",
+        "type": "TempUnit",
+        "techname": "sentinel"
+      },
+      "fields": {
+        "activetime": "-1",
+        "placement": "unit",
+        "minimapeventtime": "10.0",
+        "abstractplacementtargettype": [
+          "Settlement Level 1",
+          "Citadel Center"
+        ],
+        "attachproto": "Sentinel Base",
+        "createunit": "Sentinel Main",
+        "soundset": [
+          "GodPowerStart",
+          "SentinelBirth"
+        ],
+        "icon": "god power sentinel icon",
+        "usedicon": "god power sentinel icon done"
+      }
     },
     {
       "id": "serpents",
       "source_xmb": "extraido/godpowers2/serpents.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "createunit",
-        "rangeindicatorprotoid",
-        "placement",
-        "icon",
-        "usedicon",
-        "soundset"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "quantity",
-        "radius",
-        "delay",
-        "waterprotoid",
-        "indicatorcount",
-        "speed",
-        "forceonmap",
-        "listenertype"
-      ],
-      "bytes_decompressed": 1860
+      "root_attrs": {
+        "name": "PlagueofSerpents",
+        "type": "TempUnit",
+        "techname": "serpents"
+      },
+      "fields": {
+        "activetime": "-1",
+        "createunit": [
+          "Serpent",
+          "Serpent",
+          "Serpent",
+          "Serpent",
+          "Serpent",
+          "Serpent",
+          "Serpent",
+          "Serpent",
+          "Serpent"
+        ],
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "placement": "full",
+        "icon": "god power snake plague icon",
+        "usedicon": "god power snake plague icon done",
+        "soundset": "GodPowerStart"
+      }
     },
     {
       "id": "skeleton power",
       "source_xmb": "extraido/godpowers2/skeleton power.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "soundset",
-        "rangeindicatorprotoid",
-        "createunit",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "listenertype",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "quantity",
-        "delay",
-        "waterprotoid"
-      ],
-      "bytes_decompressed": 2442
+      "root_attrs": {
+        "name": "Ancestors",
+        "type": "TempUnit",
+        "techname": "skeleton power"
+      },
+      "fields": {
+        "activetime": "60.0",
+        "placement": "all",
+        "soundset": [
+          "GodPowerStart",
+          "AncestorsBirth",
+          "GodPowerEnd"
+        ],
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "createunit": [
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion",
+          "minion"
+        ],
+        "icon": "god power ancestors icon",
+        "usedicon": "god power ancestors icon done"
+      }
     },
     {
       "id": "snow storm",
       "source_xmb": "extraido/godpowers2/snow storm.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "builduptime",
-        "powerblocker",
-        "shutdowntime",
-        "fasteststriketime",
-        "sloweststriketime",
-        "startsoundset",
-        "endsoundset",
-        "snowstormsound",
-        "placement",
-        "lightset",
-        "snowdrift",
-        "type",
-        "snow",
-        "wolfproto",
-        "wolfsfx",
-        "packsize",
-        "packradius",
-        "wolfsource",
-        "packwanderdistance",
-        "maxpackwanderdistance",
-        "minradius",
-        "maxradius",
-        "packrescan",
-        "leadersearchradius",
-        "wolftargettype",
-        "abstractattacktargettype",
-        "tcevalradius",
-        "maxaffectedtccount",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 3560
+      "root_attrs": {
+        "name": "Fimbulwinter",
+        "type": "SnowStorm",
+        "techname": "Snow Storm"
+      },
+      "fields": {
+        "activetime": "30.0",
+        "builduptime": "6.0",
+        "powerblocker": "-1",
+        "shutdowntime": "3.0",
+        "fasteststriketime": "5.0",
+        "sloweststriketime": "10.0",
+        "startsoundset": "GodPowerStart",
+        "endsoundset": "GodPowerEnd",
+        "snowstormsound": "Snowstorm",
+        "placement": "full",
+        "lightset": "Fimbulwinter",
+        "wolfproto": "Fimbulwinter Wolf",
+        "wolfsfx": "Fimbulwinter SFX",
+        "packsize": "9",
+        "packradius": "14",
+        "wolfsource": "AbstractSettlement",
+        "packwanderdistance": "25",
+        "maxpackwanderdistance": "35",
+        "minradius": "15",
+        "maxradius": "40",
+        "packrescan": "5.0",
+        "leadersearchradius": "12.0f",
+        "wolftargettype": "Unit",
+        "abstractattacktargettype": "LogicalTypeFimbulWinterTCEvalType",
+        "tcevalradius": "20.0",
+        "maxaffectedtccount": "4",
+        "icon": "god power fimbulwinter icon",
+        "usedicon": "god power fimbulwinter icon done"
+      }
     },
     {
       "id": "son of osiris",
       "source_xmb": "extraido/godpowers2/son of osiris.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "placement",
-        "powerplayerrelation",
-        "minimapeventtime",
-        "soundset",
-        "overallchance",
-        "abstracttype",
-        "sfx",
-        "mutate",
-        "unittarget",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "matchtype",
-        "ally",
-        "sendalertto",
-        "listenertype",
-        "swapto"
-      ],
-      "bytes_decompressed": 1430
+      "root_attrs": {
+        "name": "SonofOsiris",
+        "type": "swapunit",
+        "techname": "Son of Osiris"
+      },
+      "fields": {
+        "activetime": "0.1",
+        "radius": "1.0",
+        "placement": "unit",
+        "powerplayerrelation": "player",
+        "minimapeventtime": "10.0",
+        "soundset": [
+          "GodPowerStart",
+          "SOOPBirth"
+        ],
+        "overallchance": "1.0",
+        "abstracttype": "AbstractPharaoh",
+        "sfx": "Osiris SFX",
+        "icon": "god power son of osiris icon",
+        "usedicon": "god power son of osiris icon done"
+      }
     },
     {
       "id": "spclightning storm",
       "source_xmb": "extraido/godpowers2/spclightning storm.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "rangeindicatorprotoid",
-        "reveallos",
-        "unitaitype",
-        "radius",
-        "accuracy",
-        "strikesoundset",
-        "playsbattlemusic",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "strike",
-        "sparks",
-        "groundsparks",
-        "scorch",
-        "cloud",
-        "rain",
-        "fasteststriketime",
-        "sloweststriketime",
-        "strikeheight",
-        "strikeminoffset",
-        "strikemaxoffset",
-        "cloudbuildupendtime",
-        "cloudfadeoutstarttime",
-        "cloudfadeoutendtime",
-        "rainbuildupstarttime",
-        "rainbuildupendtime",
-        "rainfadeoutstarttime",
-        "rainfadeoutendtime",
-        "abstractattacktargettype",
-        "hideonactivegplist",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "soundset",
-        "radius",
-        "indicatorcount",
-        "speed"
-      ],
-      "bytes_decompressed": 3466
+      "root_attrs": {
+        "name": "SPCLightningStorm",
+        "type": "lightning",
+        "techname": "SPClightning storm"
+      },
+      "fields": {
+        "builduptime": "1.3",
+        "activetime": "15.0",
+        "rangeindicatorprotoid": "UI Range Indicator Greek SFX",
+        "reveallos": "Revealer To Player",
+        "unitaitype": "HandUnitsAttack",
+        "radius": "45.0",
+        "accuracy": "0.66",
+        "strikesoundset": "LightningStrike",
+        "strike": "lightning strike",
+        "sparks": "lightning sparks",
+        "groundsparks": "lightning sparks ground",
+        "scorch": "lightning scorch",
+        "cloud": "lightning cloud",
+        "rain": "lightning rain",
+        "fasteststriketime": "0.20",
+        "sloweststriketime": "0.30",
+        "strikeheight": "25.0",
+        "strikeminoffset": "2.0",
+        "strikemaxoffset": "5.0",
+        "cloudbuildupendtime": "1.0",
+        "cloudfadeoutstarttime": "40.0",
+        "cloudfadeoutendtime": "43.0",
+        "rainbuildupstarttime": "2.0",
+        "rainbuildupendtime": "7.0",
+        "rainfadeoutstarttime": "37.0",
+        "rainfadeoutendtime": "38.0",
+        "abstractattacktargettype": [
+          "unit",
+          "building"
+        ],
+        "messagealertplayerrelation": "player",
+        "icon": "god power lightning icon",
+        "usedicon": "god power lightning icon done"
+      }
     },
     {
       "id": "spcmeteor",
       "source_xmb": "extraido/godpowers2/spcmeteor.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "unitaitype",
-        "radius",
-        "placement",
-        "meteor",
-        "splashsfx",
-        "landsfx",
-        "firststrikesoundset",
-        "strikesoundset",
-        "firstapproachsound",
-        "approachsound",
-        "fasteststriketime",
-        "sloweststriketime",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "accuracy",
-        "unitthrowchance",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "camerashake",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "duration",
-        "strength"
-      ],
-      "bytes_decompressed": 3242
+      "root_attrs": {
+        "name": "SPCMeteor",
+        "type": "meteor",
+        "techname": "SPCMeteor"
+      },
+      "fields": {
+        "builduptime": "1.0",
+        "activetime": "5.0",
+        "unitaitype": "SPCmeteor",
+        "radius": "32.0",
+        "placement": "full",
+        "meteor": "SPCmeteor",
+        "splashsfx": "Meteor Impact Water",
+        "landsfx": "Meteor Impact Ground",
+        "firststrikesoundset": "MeteorBigHit",
+        "strikesoundset": "MeteorSmallHit",
+        "firstapproachsound": "MeteorApproach",
+        "approachsound": "MeteorWhoosh",
+        "fasteststriketime": "15.0",
+        "sloweststriketime": "15.0",
+        "abstractattacktargettype": "LogicalTypeValidMeteorTarget",
+        "accuracy": "1.00",
+        "unitthrowchance": "0.85",
+        "minthrowdistance": "6.0",
+        "maxthrowdistance": "10.0",
+        "minthrowheight": "1.0",
+        "maxthrowheight": "2.0",
+        "minthrowvelocity": "10.0",
+        "maxthrowvelocity": "20.0",
+        "camerashake": {
+          "duration": "0.50",
+          "strength": "0.25"
+        },
+        "icon": "god power meteor icon",
+        "usedicon": "god power meteor icon done"
+      }
     },
     {
       "id": "spiders",
       "source_xmb": "extraido/godpowers2/spiders.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "radius",
-        "rangeindicatorprotoid",
-        "numbertocreate",
-        "hatchtime",
-        "hatchintervalmin",
-        "hatchintervalmax",
-        "hatchprobability",
-        "spiderproto",
-        "spidereggproto",
-        "spiderdoorproto",
-        "spiderwarnproto",
-        "initialdelay",
-        "warntime",
-        "abstractattacktargettype",
-        "soundset",
-        "humandeathsoundset",
-        "minimapeventtime",
-        "messagealertplayerrelation",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 2162
+      "root_attrs": {
+        "name": "Spiders",
+        "type": "spiders",
+        "techname": "spiders"
+      },
+      "fields": {
+        "activetime": "-1",
+        "placement": "full",
+        "radius": "10.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "numbertocreate": "4",
+        "hatchtime": "10.0",
+        "hatchintervalmin": "0.2",
+        "hatchintervalmax": "0.7",
+        "hatchprobability": "0.001",
+        "spiderproto": "Spider",
+        "spidereggproto": "Spider Egg",
+        "spiderdoorproto": "Spider Door",
+        "spiderwarnproto": "Spider Warn",
+        "initialdelay": "0.5",
+        "warntime": "1.0",
+        "abstractattacktargettype": "LogicalTypeValidSpiderTarget",
+        "soundset": [
+          "GodPowerStart",
+          "Spiders",
+          "GodPowerEnd"
+        ],
+        "humandeathsoundset": "SpiderMaleDeath",
+        "minimapeventtime": "10.0",
+        "messagealertplayerrelation": "ally",
+        "recharges": "2",
+        "rechargetime": "300"
+      }
     },
     {
       "id": "spy",
       "source_xmb": "extraido/godpowers2/spy.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "spyproto",
-        "soundset",
-        "minimapeventtime",
-        "messagealertplayerrelation",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "matchtype",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1118
+      "root_attrs": {
+        "name": "Spy",
+        "type": "spy",
+        "techname": "spy"
+      },
+      "fields": {
+        "activetime": "-1",
+        "placement": "unit",
+        "spyproto": "spy eye",
+        "soundset": [
+          "GodPowerStart",
+          "SpyBirth",
+          "GodPowerEnd"
+        ],
+        "minimapeventtime": "10.0",
+        "messagealertplayerrelation": "ally",
+        "icon": "god power spy icon",
+        "usedicon": "god power spy icon done"
+      }
     },
     {
       "id": "tartarian gate",
       "source_xmb": "extraido/godpowers2/tartarian gate.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "sinkholetime",
-        "sinkholedepth",
-        "spawntimedelay",
-        "sinkholeshakestrength",
-        "camerashake",
-        "rumbleheight",
-        "rumblewidth",
-        "rumblespeed",
-        "rumbletime",
-        "rumblefadetime",
-        "attackproto",
-        "attackinterval",
-        "initialnumbadthingstospawn",
-        "spawnintervalmin",
-        "spawnintervalmax",
-        "maxnumbadthings",
-        "wanderradius",
-        "badthingproto",
-        "gatebirth",
-        "gateflame",
-        "creatureeffect",
-        "attacktreeaccuracy",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "dustsmallproto",
-        "dustmediumproto",
-        "dustlargeproto",
-        "soundset",
-        "placement",
-        "placementprotounitid",
-        "expandcheckplacementhull",
-        "reveallos",
-        "unitaitype"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "duration",
-        "strength",
-        "listenertype",
-        "forceonmap",
-        "overlaptype",
-        "losprotounit",
-        "radius"
-      ],
-      "bytes_decompressed": 4192
+      "root_attrs": {
+        "name": "TartarianGate",
+        "type": "TartarianGate",
+        "techname": "tartarian gate"
+      },
+      "fields": {
+        "activetime": "-1",
+        "radius": "4.0",
+        "sinkholetime": "4.0",
+        "sinkholedepth": "0.0",
+        "spawntimedelay": "1.0",
+        "sinkholeshakestrength": "0.08",
+        "camerashake": {
+          "duration": "1.0",
+          "strength": "0.20"
+        },
+        "rumbleheight": "0.03",
+        "rumblewidth": "1.0",
+        "rumblespeed": "25.0",
+        "rumbletime": "4.0",
+        "rumblefadetime": "0.5",
+        "attackproto": "Tartarian Gate",
+        "attackinterval": "0.15",
+        "initialnumbadthingstospawn": "0",
+        "spawnintervalmin": "1.0",
+        "spawnintervalmax": "3.0",
+        "maxnumbadthings": "6",
+        "wanderradius": "12.0",
+        "badthingproto": "Tartarian Gate spawn",
+        "gatebirth": "Tartarian Gate birth",
+        "gateflame": "Tartarian Gate flame",
+        "creatureeffect": "Tartarian Gate creature effect",
+        "attacktreeaccuracy": "0.25",
+        "abstractattacktargettype": "LogicalTypeVolcanoAttack",
+        "dustsmallproto": "Dust Small",
+        "dustmediumproto": "Dust Medium",
+        "dustlargeproto": "Dust Large",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "placement": "overlap",
+        "placementprotounitid": "Tartarian Gate placement",
+        "reveallos": "Revealer To Player",
+        "unitaitype": "Earthquake"
+      }
     },
     {
       "id": "titangate",
       "source_xmb": "extraido/godpowers2/titangate.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "createunit",
-        "placement",
-        "placementprotounitid",
-        "soundset",
-        "attachproto",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "quantity",
-        "radius",
-        "delay",
-        "norotate",
-        "forceonmap",
-        "losprotounit",
-        "listenertype"
-      ],
-      "bytes_decompressed": 1212
+      "root_attrs": {
+        "name": "TitanGate",
+        "type": "TitanGate",
+        "techname": "TitanGate"
+      },
+      "fields": {
+        "activetime": "-1",
+        "createunit": "Titan Gate",
+        "placement": "full",
+        "placementprotounitid": "Titan Gate",
+        "soundset": [
+          "GodPowerStart",
+          "PlentyBirth"
+        ],
+        "attachproto": "Plenty Flare",
+        "icon": "improvement secrets of the titans icons 64",
+        "usedicon": "improvement secrets of the titans icons 64"
+      }
     },
     {
       "id": "tornado xp05",
       "source_xmb": "extraido/godpowers2/tornado xp05.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "shutdowntime",
-        "minimapeventtime",
-        "rangeindicatorprotoid",
-        "soundset",
-        "playsbattlemusic",
-        "placement",
-        "radius",
-        "powerblocker",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "tornadosfx",
-        "debris",
-        "dirttexture",
-        "snowtexture",
-        "watertexture",
-        "damagetype",
-        "scantime",
-        "attackgaiaaccuracy",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "dontthrow",
-        "cantsuck",
-        "numberobjsperbuilding",
-        "xzvelocity",
-        "yvelocity",
-        "funnelradius",
-        "funnelheight",
-        "angularvelocity",
-        "funnelspeed",
-        "terrainlogic",
-        "terrainuiclass",
-        "texture",
-        "icon",
-        "usedicon",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "soundset",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 4512
+      "root_attrs": {
+        "name": "TornadoXP05",
+        "type": "tornado",
+        "techname": "Tornado XP05"
+      },
+      "fields": {
+        "builduptime": "0.1",
+        "activetime": "20.0",
+        "shutdowntime": "0.1",
+        "minimapeventtime": "60.0",
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "radius": "10.0",
+        "powerblocker": "20.0f",
+        "tornadosfx": "Tornado",
+        "debris": "Tornado Debris",
+        "dirttexture": "SFX A Tornado Dirt",
+        "snowtexture": "SFX A Tornado Snow",
+        "watertexture": "SFX A Tornado Water",
+        "damagetype": "LogicalTypeTornadoAttack",
+        "scantime": "0.5",
+        "attackgaiaaccuracy": "0.5",
+        "minthrowdistance": "9.0",
+        "maxthrowdistance": "15.0",
+        "minthrowheight": "14.0",
+        "maxthrowheight": "15.0",
+        "minthrowvelocity": "10.0",
+        "maxthrowvelocity": "20.0",
+        "dontthrow": [
+          "Building",
+          "Wood",
+          "Gold",
+          "Fish"
+        ],
+        "cantsuck": [
+          "AbstractSettlement",
+          "Farm",
+          "Building",
+          "Gold",
+          "Wave"
+        ],
+        "numberobjsperbuilding": "3",
+        "xzvelocity": "6.5",
+        "yvelocity": "3.0",
+        "funnelradius": "4.5",
+        "funnelheight": "16.0",
+        "angularvelocity": "3.14",
+        "funnelspeed": "3.5",
+        "icon": "god power tornado icon",
+        "usedicon": "god power tornado icon done",
+        "recharges": "2",
+        "rechargetime": "21"
+      }
     },
     {
       "id": "tornado",
       "source_xmb": "extraido/godpowers2/tornado.xmb",
-      "elements": [
-        "power",
-        "builduptime",
-        "activetime",
-        "shutdowntime",
-        "minimapeventtime",
-        "rangeindicatorprotoid",
-        "soundset",
-        "playsbattlemusic",
-        "placement",
-        "radius",
-        "powerblocker",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "tornadosfx",
-        "debris",
-        "dirttexture",
-        "snowtexture",
-        "watertexture",
-        "damagetype",
-        "scantime",
-        "attackgaiaaccuracy",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "dontthrow",
-        "cantsuck",
-        "numberobjsperbuilding",
-        "xzvelocity",
-        "yvelocity",
-        "funnelradius",
-        "funnelheight",
-        "angularvelocity",
-        "funnelspeed",
-        "terrainlogic",
-        "terrainuiclass",
-        "texture",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "soundset",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 4390
+      "root_attrs": {
+        "name": "Tornado",
+        "type": "tornado",
+        "techname": "Tornado"
+      },
+      "fields": {
+        "builduptime": "0.1",
+        "activetime": "20.0",
+        "shutdowntime": "0.1",
+        "minimapeventtime": "60.0",
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "radius": "10.0",
+        "powerblocker": "20.0f",
+        "tornadosfx": "Tornado",
+        "debris": "Tornado Debris",
+        "dirttexture": "SFX A Tornado Dirt",
+        "snowtexture": "SFX A Tornado Snow",
+        "watertexture": "SFX A Tornado Water",
+        "damagetype": "LogicalTypeTornadoAttack",
+        "scantime": "0.5",
+        "attackgaiaaccuracy": "0.5",
+        "minthrowdistance": "9.0",
+        "maxthrowdistance": "15.0",
+        "minthrowheight": "14.0",
+        "maxthrowheight": "15.0",
+        "minthrowvelocity": "10.0",
+        "maxthrowvelocity": "20.0",
+        "dontthrow": [
+          "Building",
+          "Wood",
+          "Gold",
+          "Fish"
+        ],
+        "cantsuck": [
+          "AbstractSettlement",
+          "Farm",
+          "Building",
+          "Gold",
+          "Wave"
+        ],
+        "numberobjsperbuilding": "3",
+        "xzvelocity": "6.5",
+        "yvelocity": "3.0",
+        "funnelradius": "4.5",
+        "funnelheight": "16.0",
+        "angularvelocity": "3.14",
+        "funnelspeed": "3.5",
+        "icon": "god power tornado icon",
+        "usedicon": "god power tornado icon done"
+      }
     },
     {
       "id": "traitors",
       "source_xmb": "extraido/godpowers2/traitors.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "damageonconvert",
-        "soundset",
-        "minimapeventtime",
-        "traitorseffect",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "matchtype",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 1036
+      "root_attrs": {
+        "name": "Traitors",
+        "type": "traitors",
+        "techname": "traitors"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "0.10",
+        "damageonconvert": "0.15",
+        "soundset": [
+          "Traitor",
+          "GodPowerStart"
+        ],
+        "minimapeventtime": "10.0",
+        "traitorseffect": "Traitors effect",
+        "recharges": "1",
+        "rechargetime": "180"
+      }
     },
     {
       "id": "traitorsspc",
       "source_xmb": "extraido/godpowers2/traitorsspc.xmb",
-      "elements": [
-        "power",
-        "placement",
-        "activetime",
-        "damageonconvert",
-        "soundset",
-        "minimapeventtime",
-        "traitorseffect"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "enemy",
-        "matchtype",
-        "listenertype",
-        "sendalertto"
-      ],
-      "bytes_decompressed": 974
+      "root_attrs": {
+        "name": "TraitorsSPC",
+        "type": "traitors",
+        "techname": "Traitors SPC"
+      },
+      "fields": {
+        "placement": "unit",
+        "activetime": "0.10",
+        "damageonconvert": "0.15",
+        "soundset": [
+          "LightningStrike",
+          "GodPowerStart"
+        ],
+        "minimapeventtime": "10.0",
+        "traitorseffect": "Traitors effect"
+      }
     },
     {
       "id": "tremor",
       "source_xmb": "extraido/godpowers2/tremor.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "stunlength",
-        "rumbleheight",
-        "rumblewidth",
-        "rumblespeed",
-        "rumblefadetime",
-        "minthrowdistance",
-        "maxthrowdistance",
-        "minthrowheight",
-        "maxthrowheight",
-        "minthrowvelocity",
-        "maxthrowvelocity",
-        "attackproto",
-        "attackinterval",
-        "attacktreeaccuracy",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "soundset",
-        "placement",
-        "camerashake",
-        "reveallos",
-        "unitaitype",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "duration",
-        "strength"
-      ],
-      "bytes_decompressed": 3252
+      "root_attrs": {
+        "name": "Tremor",
+        "type": "Tremor",
+        "techname": "Tremor"
+      },
+      "fields": {
+        "activetime": "-1",
+        "radius": "5.0",
+        "rangeindicatorprotoid": "UI Range Indicator Atlantean SFX",
+        "stunlength": "4.0",
+        "rumbleheight": "1.2",
+        "rumblewidth": "1.0",
+        "rumblespeed": "25.0",
+        "rumblefadetime": "0.2",
+        "minthrowdistance": "7",
+        "maxthrowdistance": "9",
+        "minthrowheight": "1",
+        "maxthrowheight": "2.0",
+        "minthrowvelocity": "12",
+        "maxthrowvelocity": "13",
+        "attackproto": "Tremor",
+        "attackinterval": "0.25",
+        "attacktreeaccuracy": "0.25",
+        "abstractattacktargettype": "LogicalTypeValidTremorAttack",
+        "soundset": [
+          "shockwave",
+          "GodPowerStart"
+        ],
+        "placement": "full",
+        "camerashake": {
+          "duration": "0.10",
+          "strength": "0.10"
+        },
+        "reveallos": "Revealer To Player",
+        "unitaitype": "Earthquake",
+        "recharges": "2",
+        "rechargetime": "260"
+      }
     },
     {
       "id": "undermine",
       "source_xmb": "extraido/godpowers2/undermine.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "rangeindicatorprotoid",
-        "attackintervaltime",
-        "soundset",
-        "playsbattlemusic",
-        "placement",
-        "accuracy",
-        "abstracttype",
-        "illegalprotounit",
-        "attackproto",
-        "fasteststriketime",
-        "camerashake",
-        "icon",
-        "usedicon",
-        "totaldamage",
-        "maxwallsegments",
-        "destructionpathwidth",
-        "destructionpathdepth"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "forceonmap",
-        "decal",
-        "sfx",
-        "instantkill",
-        "duration",
-        "strength"
-      ],
-      "bytes_decompressed": 3432
+      "root_attrs": {
+        "name": "Undermine",
+        "type": "Undermine",
+        "techname": "Undermine"
+      },
+      "fields": {
+        "activetime": "15.0",
+        "radius": "5.0",
+        "rangeindicatorprotoid": "UI Range Indicator Norse SFX",
+        "attackintervaltime": "0.25",
+        "soundset": [
+          "GodPowerStart",
+          "UndermineBirth",
+          "GodPowerEnd"
+        ],
+        "placement": "full",
+        "accuracy": "0.50",
+        "abstracttype": [
+          "Gate",
+          "Wall Long",
+          "Wall Medium",
+          "Wall Short",
+          "Wall Connector",
+          "Tower",
+          "AbstractSettlement",
+          "AbstractFortress"
+        ],
+        "illegalprotounit": "Settlement",
+        "attackproto": "Invisible Ram",
+        "fasteststriketime": "1.0",
+        "camerashake": {
+          "duration": "0.50",
+          "strength": "0.25"
+        },
+        "icon": "god power undermine icon",
+        "usedicon": "god power undermine icon done",
+        "totaldamage": "6000",
+        "maxwallsegments": "50",
+        "destructionpathwidth": "10.0f",
+        "destructionpathdepth": "30.0f"
+      }
     },
     {
       "id": "underworld passage",
       "source_xmb": "extraido/godpowers2/underworld passage.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "minimapeventtime",
-        "soundset",
-        "placement",
-        "dualpowermindistance",
-        "placementprotounitid",
-        "inportal",
-        "outportal",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "usesecondlocation",
-        "playdelay",
-        "positional",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 1722
+      "root_attrs": {
+        "name": "UnderworldPassage",
+        "type": "teleport",
+        "techname": "Underworld Passage"
+      },
+      "fields": {
+        "activetime": "-1",
+        "minimapeventtime": "10.0",
+        "soundset": [
+          "GodPowerStart",
+          "UnderworldPassageStart",
+          "UnderworldPassageStart",
+          "UnderworldPassageExist",
+          "UnderworldPassageExist"
+        ],
+        "placement": "full",
+        "dualpowermindistance": "30.0",
+        "placementprotounitid": "Tunnel",
+        "inportal": "Tunnel",
+        "outportal": "Tunnel",
+        "icon": "god power underworld passage icon",
+        "usedicon": "god power underworld passage icon done"
+      }
     },
     {
       "id": "vision",
       "source_xmb": "extraido/godpowers2/vision.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "placement",
-        "createunit",
-        "rangeindicatorprotoid",
-        "minimapeventtime",
-        "icon",
-        "usedicon",
-        "soundset"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "forceonmap",
-        "quantity",
-        "radius",
-        "delay",
-        "indicatorcount",
-        "speed",
-        "sendalertto",
-        "listenertype"
-      ],
-      "bytes_decompressed": 1292
+      "root_attrs": {
+        "name": "Vision",
+        "type": "TempUnit",
+        "techname": "vision"
+      },
+      "fields": {
+        "activetime": "20.0",
+        "placement": "skip",
+        "createunit": [
+          "vision revealer",
+          "vision SFX"
+        ],
+        "rangeindicatorprotoid": "UI Range Indicator Egypt SFX",
+        "minimapeventtime": "10.0",
+        "icon": "god power vision icon",
+        "usedicon": "god power vision icon done",
+        "soundset": [
+          "GodPowerStart",
+          "VisionSwoosh"
+        ]
+      }
     },
     {
       "id": "volcano",
       "source_xmb": "extraido/godpowers2/volcano.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "radius",
-        "initialbuckletime",
-        "numterrainbuckles",
-        "deathraintimedelay",
-        "deathchunkintervalmin",
-        "deathchunkintervalmax",
-        "deathchunkvelocity",
-        "numdeathchunks",
-        "deathchunkimpactlocationradiusmin",
-        "deathchunkimpactlocationradiusmax",
-        "initialbuckleshakestrength",
-        "camerashake",
-        "rumbleheight",
-        "rumblewidth",
-        "rumblespeed",
-        "rumbletime",
-        "rumblefadetime",
-        "attackproto",
-        "attackinterval",
-        "deathchunkattackproto",
-        "fireballlauncheffectproto",
-        "attackunitaccuracy",
-        "attackbuildingaccuracy",
-        "playsbattlemusic",
-        "attacktreeaccuracy",
-        "abstractattacktargettype",
-        "gpdamagemodel",
-        "playerrelation",
-        "basedamagepercentunit",
-        "basedamagepercentvillager",
-        "basedamagepercentbuilding",
-        "minhpdamageunit",
-        "minhpdamagevillager",
-        "minhpdamagebuilding",
-        "maxhpdamageunit",
-        "maxhpdamagevillager",
-        "maxhpdamagebuilding",
-        "dustsmallproto",
-        "dustmediumproto",
-        "dustlargeproto",
-        "powerblocker",
-        "soundset",
-        "fireballlaunchsoundset",
-        "fireballfallsoundset",
-        "placement",
-        "placementprotounitid",
-        "createunit",
-        "reveallos",
-        "unitaitype"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "duration",
-        "strength",
-        "listenertype",
-        "forceonmap",
-        "losprotounit",
-        "quantity",
-        "radius",
-        "delay"
-      ],
-      "bytes_decompressed": 4512
+      "root_attrs": {
+        "name": "Volcano",
+        "type": "Volcano",
+        "techname": "Volcano"
+      },
+      "fields": {
+        "activetime": "-1",
+        "radius": "15.0",
+        "initialbuckletime": "0.0",
+        "numterrainbuckles": "5",
+        "deathraintimedelay": "4.0",
+        "deathchunkintervalmin": "0.2",
+        "deathchunkintervalmax": "1.0",
+        "deathchunkvelocity": "15.0",
+        "numdeathchunks": "25",
+        "deathchunkimpactlocationradiusmin": "12.0",
+        "deathchunkimpactlocationradiusmax": "25.0",
+        "initialbuckleshakestrength": "0.10",
+        "camerashake": {
+          "duration": "1.0",
+          "strength": "0.50"
+        },
+        "rumbleheight": "0.25",
+        "rumblewidth": "2.0",
+        "rumblespeed": "15.0",
+        "rumbletime": "5.0",
+        "rumblefadetime": "2.0",
+        "attackproto": "Volcano",
+        "attackinterval": "0.25",
+        "deathchunkattackproto": "Meteorite",
+        "fireballlauncheffectproto": "Fireball Launch Damage Effect",
+        "attackunitaccuracy": "0.25",
+        "attackbuildingaccuracy": "0.75",
+        "attacktreeaccuracy": "0.25",
+        "abstractattacktargettype": "LogicalTypeVolcanoAttack",
+        "dustsmallproto": "Dust Small",
+        "dustmediumproto": "Dust Medium",
+        "dustlargeproto": "Dust Large",
+        "powerblocker": "30",
+        "soundset": [
+          "GodPowerStart",
+          "GodPowerEnd"
+        ],
+        "fireballlaunchsoundset": "VolcanoLaunch",
+        "fireballfallsoundset": "VolcanoFireFalls",
+        "placement": "skip",
+        "placementprotounitid": "Volcano",
+        "createunit": "Volcano",
+        "reveallos": "Revealer To Player",
+        "unitaitype": "Earthquake"
+      }
     },
     {
       "id": "vortex",
       "source_xmb": "extraido/godpowers2/vortex.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "initialdelay",
-        "uniteffecttime",
-        "dropintervalmin",
-        "dropintervalmax",
-        "ignoreradius",
-        "vortexstartproto",
-        "vortexfinishproto",
-        "vortexstartlinkedproto",
-        "vortexfinishlinkedproto",
-        "vortexlandingproto",
-        "soundset",
-        "liftsoundset",
-        "dropsoundset",
-        "landsoundset",
-        "placement",
-        "abstractattacktargettype",
-        "reveallos",
-        "unitaitype",
-        "recharges",
-        "rechargetime"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "listenertype",
-        "forceonmap",
-        "radius"
-      ],
-      "bytes_decompressed": 2044
+      "root_attrs": {
+        "name": "Vortex",
+        "type": "Vortex",
+        "techname": "vortex"
+      },
+      "fields": {
+        "activetime": "-1",
+        "initialdelay": "0.0",
+        "uniteffecttime": "1.0",
+        "dropintervalmin": "0.1",
+        "dropintervalmax": "0.5",
+        "ignoreradius": "20.0",
+        "vortexstartproto": "Vortex start",
+        "vortexfinishproto": "Vortex finish",
+        "vortexstartlinkedproto": "Vortex start linked",
+        "vortexfinishlinkedproto": "Vortex finish linked",
+        "vortexlandingproto": "Vortex landing",
+        "soundset": [
+          "GodPowerStart",
+          "VortexStart",
+          "GodPowerEnd"
+        ],
+        "liftsoundset": "VortexLift",
+        "dropsoundset": "VortexDrop",
+        "landsoundset": "VortexLand",
+        "placement": "full",
+        "abstractattacktargettype": "LogicalTypeAffectedByVortex",
+        "reveallos": "Revealer To Player",
+        "unitaitype": "Earthquake",
+        "recharges": "2",
+        "rechargetime": "60"
+      }
     },
     {
       "id": "walking berry bushes",
       "source_xmb": "extraido/godpowers2/walking berry bushes.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "rangeindicatorprotoid",
-        "radius",
-        "soundset",
-        "placement",
-        "powerplayerrelation",
-        "overallchance",
-        "abstracttype",
-        "swapdelay",
-        "convertunitstogodpowerplayer",
-        "convertusingminmax",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "positional",
-        "forceonmap",
-        "matchtype",
-        "swapto",
-        "minswapamount",
-        "maxswapamount"
-      ],
-      "bytes_decompressed": 1840
+      "root_attrs": {
+        "name": "WalkingBerryBushes",
+        "type": "swapunit",
+        "techname": "Walking Berry Bushes"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "rangeindicatorprotoid": "UI Range Indicator Norse SFX",
+        "radius": "3.0",
+        "soundset": [
+          "GodPowerStart",
+          "WalkingWoodsBirth",
+          "WalkingWoods"
+        ],
+        "placement": "full",
+        "powerplayerrelation": "all",
+        "overallchance": "0.9",
+        "abstracttype": "Berry Bush",
+        "swapdelay": "0.5",
+        "convertusingminmax": "Dummy",
+        "icon": "god power walking woods icon",
+        "usedicon": "god power walking woods icon done"
+      }
     },
     {
       "id": "walking woods",
       "source_xmb": "extraido/godpowers2/walking woods.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "rangeindicatorprotoid",
-        "radius",
-        "soundset",
-        "placement",
-        "powerplayerrelation",
-        "overallchance",
-        "abstracttype",
-        "swapdelay",
-        "convertunitstogodpowerplayer",
-        "convertusingminmax",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "radius",
-        "indicatorcount",
-        "speed",
-        "listenertype",
-        "positional",
-        "forceonmap",
-        "matchtype",
-        "swapto",
-        "minswapamount",
-        "maxswapamount"
-      ],
-      "bytes_decompressed": 2484
+      "root_attrs": {
+        "name": "WalkingWoods",
+        "type": "swapunit",
+        "techname": "Walking Woods"
+      },
+      "fields": {
+        "activetime": "0.6",
+        "rangeindicatorprotoid": "UI Range Indicator Norse SFX",
+        "radius": "6.0",
+        "soundset": [
+          "GodPowerStart",
+          "WalkingWoodsBirth",
+          "WalkingWoods"
+        ],
+        "placement": "full",
+        "powerplayerrelation": "all",
+        "overallchance": "0.75",
+        "abstracttype": [
+          "Pine",
+          "Palm",
+          "Oak Tree",
+          "Oak Autumn",
+          "Pine Snow",
+          "Pine Dead",
+          "Savannah Tree",
+          "Marsh Tree",
+          "Tundra Tree"
+        ],
+        "swapdelay": "0.5",
+        "convertusingminmax": "Dummy",
+        "icon": "god power walking woods icon",
+        "usedicon": "god power walking woods icon done"
+      }
     },
     {
       "id": "well of urd",
       "source_xmb": "extraido/godpowers2/well of urd.xmb",
-      "elements": [
-        "power",
-        "activetime",
-        "minimapeventtime",
-        "soundset",
-        "placement",
-        "dualpowermindistance",
-        "placementprotounitid",
-        "inportal",
-        "outportal",
-        "icon",
-        "usedicon"
-      ],
-      "attrs": [
-        "name",
-        "type",
-        "techname",
-        "sendalertto",
-        "listenertype",
-        "playdelay",
-        "positional",
-        "forceonmap"
-      ],
-      "bytes_decompressed": 1426
+      "root_attrs": {
+        "name": "WellOfUrd",
+        "type": "teleport",
+        "techname": "Well of Urd"
+      },
+      "fields": {
+        "activetime": "-1",
+        "minimapeventtime": "10.0",
+        "soundset": [
+          "GodPowerStart",
+          "UnderworldPassageStart",
+          "UnderworldPassageExist"
+        ],
+        "placement": "full",
+        "dualpowermindistance": "30.0",
+        "placementprotounitid": "Well of Urd",
+        "inportal": "Well of Urd",
+        "outportal": "Well of Urd",
+        "icon": "god power underworld passage icon",
+        "usedicon": "god power underworld passage icon done"
+      }
     }
   ]
 }
