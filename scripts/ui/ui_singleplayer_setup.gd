@@ -504,12 +504,28 @@ func _open_god_picker() -> void:
 			btn.text = gname
 			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			var empty_sb := StyleBoxEmpty.new()
+			btn.add_theme_stylebox_override("normal", empty_sb)
+			btn.add_theme_stylebox_override("hover", empty_sb)
+			btn.add_theme_stylebox_override("pressed", empty_sb)
+			btn.add_theme_stylebox_override("focus", empty_sb)
+			btn.add_theme_color_override("font_color", Color("#f3e5bd"))
 			var ipath: String = _god_icon_path(gname)
 			if not ipath.is_empty() and ResourceLoader.exists(ipath):
 				btn.icon = load(ipath) as Texture2D
 				btn.expand_icon = true
 				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 				btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var gring_path := "res://assets/textures/ui/aom_original/ui_map_boarder_template_128x128.png"
+			if ResourceLoader.exists(gring_path):
+				var gring := TextureRect.new()
+				gring.texture = load(gring_path) as Texture2D
+				gring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+				gring.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+				gring.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+				gring.offset_bottom = -20.0
+				gring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+				btn.add_child(gring)
 			btn.pressed.connect(func() -> void: update_info.call(gname))
 			hbox.add_child(btn)
 
