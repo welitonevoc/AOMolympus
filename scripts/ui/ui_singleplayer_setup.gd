@@ -69,19 +69,22 @@ func _montar() -> void:
 
 	# Centro direito: Mapa (351..607, 189..445)
 	botao("Select Map", r(368, 154, 592, 184), _open_map_picker)
-	var map_frame := PanelContainer.new()
-	map_frame.position = r(351, 189, 607, 445).position
-	map_frame.size = r(351, 189, 607, 445).size
-	var mf_style := StyleBoxFlat.new()
-	mf_style.bg_color = Color("0d2236")
-	mf_style.border_color = Color("b69a61")
-	mf_style.set_border_width_all(2)
-	map_frame.add_theme_stylebox_override("panel", mf_style)
-	canvas.add_child(map_frame)
 	_map_preview = TextureRect.new()
+	_map_preview.position = r(351, 189, 607, 445).position
+	_map_preview.size = r(351, 189, 607, 445).size
 	_map_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_map_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	map_frame.add_child(_map_preview)
+	canvas.add_child(_map_preview)
+	var main_ring_path := "res://assets/textures/ui/aom_original/ui_map_boarder_template_256x256.png"
+	if ResourceLoader.exists(main_ring_path):
+		var main_ring := TextureRect.new()
+		main_ring.texture = load(main_ring_path) as Texture2D
+		main_ring.position = r(351, 189, 607, 445).position
+		main_ring.size = r(351, 189, 607, 445).size
+		main_ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		main_ring.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		main_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(main_ring)
 	botao("▲", r(608, 267, 634, 315), func() -> void: _cycle_map(-1))
 	botao("▼", r(608, 316, 634, 364), func() -> void: _cycle_map(1))
 	_map_name_label = rotulo("", r(328, 450, 638, 482), 20, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
@@ -90,10 +93,38 @@ func _montar() -> void:
 	rotulo("Difficulty", r(52, 508, 289, 528), 18)
 	_diff_group = grupo_radio(DIFFS, Vector2(86, 534), 36.0, 1)
 
-	# Rodapé centro: World Size
+	# Rodapé centro: World Size (texturas originais isometricas)
 	rotulo("World Size", r(375, 508, 600, 528), 18)
-	botao("", r(379, 566, 471, 640), func() -> void: _large_map = false; _rollover_label.text = "Tamanho de mapa: Normal.")
-	botao("", r(487, 541, 612, 640), func() -> void: _large_map = true; _rollover_label.text = "Tamanho de mapa: Grande.")
+	var n_btn := TextureButton.new()
+	n_btn.position = r(379, 556, 471, 640).position
+	n_btn.size = r(379, 556, 471, 640).size
+	n_btn.ignore_texture_size = true
+	n_btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	var l_btn := TextureButton.new()
+	l_btn.position = r(487, 534, 612, 640).position
+	l_btn.size = r(487, 534, 612, 640).size
+	l_btn.ignore_texture_size = true
+	l_btn.stretch_mode = TextureButton.STRETCH_KEEP_ASPECT_CENTERED
+	var tex_n := load("res://assets/textures/ui/aom_original/ui_map_size_select_normal.png") as Texture2D
+	var tex_nc := load("res://assets/textures/ui/aom_original/ui_map_size_select_normal_clicked.png") as Texture2D
+	var tex_l := load("res://assets/textures/ui/aom_original/ui_map_size_select_large.png") as Texture2D
+	var tex_lc := load("res://assets/textures/ui/aom_original/ui_map_size_select_large_clicked.png") as Texture2D
+	n_btn.texture_normal = tex_nc
+	l_btn.texture_normal = tex_l
+	n_btn.pressed.connect(func() -> void:
+		_large_map = false
+		n_btn.texture_normal = tex_nc
+		l_btn.texture_normal = tex_l
+		_rollover_label.text = "Tamanho de mapa: Normal."
+	)
+	l_btn.pressed.connect(func() -> void:
+		_large_map = true
+		n_btn.texture_normal = tex_n
+		l_btn.texture_normal = tex_lc
+		_rollover_label.text = "Tamanho de mapa: Grande."
+	)
+	canvas.add_child(n_btn)
+	canvas.add_child(l_btn)
 	rotulo("Normal", r(375, 647, 476, 667), 14, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
 	rotulo("Large", r(499, 647, 600, 667), 14, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
 
