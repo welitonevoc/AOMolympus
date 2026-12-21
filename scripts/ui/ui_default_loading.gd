@@ -18,6 +18,16 @@ func _build_ui() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 
+	var artwork := TextureRect.new()
+	var art_path: String = "res://assets/images/loading_titans.png"
+	if ResourceLoader.exists(art_path):
+		artwork.texture = load(art_path) as Texture2D
+	artwork.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	artwork.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	artwork.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	artwork.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(artwork)
+
 	var center := CenterContainer.new()
 	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(center)
