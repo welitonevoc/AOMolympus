@@ -467,6 +467,10 @@ func _build_ui() -> void:
 	custom_rules_btn.text = "REGRAS CUSTOM"
 	custom_rules_btn.pressed.connect(_open_custom_rules_dialog)
 	s_vbox.add_child(custom_rules_btn)
+	var status_btn := Button.new()
+	status_btn.text = "STATUS DA SALA"
+	status_btn.pressed.connect(_open_player_status_dialog)
+	s_vbox.add_child(status_btn)
 	var handicap_label := Label.new()
 	handicap_label.text = "HANDICAP"
 	s_vbox.add_child(handicap_label)
@@ -1449,3 +1453,24 @@ func _open_custom_rules_dialog() -> void:
 	)
 	dlg.canceled.connect(center.queue_free)
 	add_child(center)
+
+func _open_player_status_dialog() -> void:
+	var script_res := load("res://scripts/ui/mp_player_status_dialog.gd") as Script
+	if script_res == null:
+		return
+	var dlg: PanelContainer = script_res.new()
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.add_child(dlg)
+	dlg.closed.connect(center.queue_free)
+	add_child(center)
+	var rows: Array = []
+	for pid: Variant in MultiplayerManager.players.keys():
+		var info: Dictionary = MultiplayerManager.players[pid]
+		rows.append({
+			"name": String(info.get("name", "Jogador")),
+			"team": int(info.get("team", 1)),
+			"ping_ms": 0,
+			"status": "PRONTO" if bool(info.get("ready", false)) else "AGUARDANDO"
+		})
+	dlg.set_players(rows)
