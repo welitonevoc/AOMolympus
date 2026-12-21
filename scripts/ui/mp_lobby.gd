@@ -459,6 +459,14 @@ func _build_ui() -> void:
 	other_settings_btn.text = "OUTRAS CONFIGURAÇÕES"
 	other_settings_btn.pressed.connect(_open_other_settings)
 	s_vbox.add_child(other_settings_btn)
+	var game_settings_btn := Button.new()
+	game_settings_btn.text = "REGRAS DA PARTIDA"
+	game_settings_btn.pressed.connect(_open_game_settings_dialog)
+	s_vbox.add_child(game_settings_btn)
+	var custom_rules_btn := Button.new()
+	custom_rules_btn.text = "REGRAS CUSTOM"
+	custom_rules_btn.pressed.connect(_open_custom_rules_dialog)
+	s_vbox.add_child(custom_rules_btn)
 	var handicap_label := Label.new()
 	handicap_label.text = "HANDICAP"
 	s_vbox.add_child(handicap_label)
@@ -1405,3 +1413,39 @@ func _open_map_picker() -> void:
 		var data: Dictionary = OlympusRandomMapPresets.get_preset(map_id)
 		entries.append({"label": String(data.get("name", map_id)), "texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % image_id})
 	_map_picker.open_picker("Escolha o mapa", entries, biome_opt.selected)
+
+func _open_game_settings_dialog() -> void:
+	var script_res := load("res://scripts/ui/mp_game_settings_dialog.gd") as Script
+	if script_res == null:
+		return
+	var dlg: PanelContainer = script_res.new()
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.add_child(dlg)
+	dlg.settings_applied.connect(func(cfg: Dictionary) -> void:
+		if is_host:
+			for k: Variant in cfg.keys():
+				MultiplayerManager.match_config[k] = cfg[k]
+			_broadcast_settings()
+		center.queue_free()
+	)
+	dlg.canceled.connect(center.queue_free)
+	add_child(center)
+
+func _open_custom_rules_dialog() -> void:
+	var script_res := load("res://scripts/ui/mp_custom_dialog.gd") as Script
+	if script_res == null:
+		return
+	var dlg: PanelContainer = script_res.new()
+	var center := CenterContainer.new()
+	center.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	center.add_child(dlg)
+	dlg.custom_applied.connect(func(rules: Dictionary) -> void:
+		if is_host:
+			for k: Variant in rules.keys():
+				MultiplayerManager.match_config[k] = rules[k]
+			_broadcast_settings()
+		center.queue_free()
+	)
+	dlg.canceled.connect(center.queue_free)
+	add_child(center)
