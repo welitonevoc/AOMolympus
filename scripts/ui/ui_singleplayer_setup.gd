@@ -121,6 +121,7 @@ func _load_official_maps() -> void:
 					_map_names.append(String(m.get("name", "")))
 
 func _open_map_picker() -> void:
+	const PER_PAGE: int = 28
 	var entries: Array[Dictionary] = []
 	for i: int in range(_map_ids.size()):
 		var mid: String = _map_ids[i].replace(" ", "_")
@@ -132,10 +133,115 @@ func _open_map_picker() -> void:
 			"label": _map_names[i],
 			"texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % mid,
 		})
-	_show_grid_picker("ESCOLHA O MAPA", entries, 5, func(idx: int) -> void:
-		_map_index = idx
-		_refresh_map()
+	var total_pages: int = maxi(1, int(ceil(float(entries.size()) / float(PER_PAGE))))
+	var page_state: Array[int] = [0, _map_index]
+
+	var backdrop := ColorRect.new()
+	backdrop.color = Color("#0b2620")
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 24)
+	margin.add_theme_constant_override("margin_right", 24)
+	margin.add_theme_constant_override("margin_top", 16)
+	margin.add_theme_constant_override("margin_bottom", 16)
+	backdrop.add_child(margin)
+
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 10)
+	margin.add_child(root)
+
+	var hdr := HBoxContainer.new()
+	root.add_child(hdr)
+	var title := Label.new()
+	title.text = "Seleção de mapa"
+	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_color_override("font_color", Color("#f3e5bd"))
+	hdr.add_child(title)
+	var prev_btn := Button.new()
+	prev_btn.text = "←"
+	prev_btn.custom_minimum_size = Vector2(44.0, 32.0)
+	hdr.add_child(prev_btn)
+	var page_lbl := Label.new()
+	page_lbl.custom_minimum_size.x = 84.0
+	page_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	page_lbl.add_theme_color_override("font_color", Color("#f3e5bd"))
+	hdr.add_child(page_lbl)
+	var next_btn := Button.new()
+	next_btn.text = "→"
+	next_btn.custom_minimum_size = Vector2(44.0, 32.0)
+	hdr.add_child(next_btn)
+	root.add_child(HSeparator.new())
+
+	var grid := GridContainer.new()
+	grid.columns = 7
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	root.add_child(grid)
+
+	var footer := HBoxContainer.new()
+	footer.add_theme_constant_override("separation", 12)
+	root.add_child(footer)
+	var desc_box := Label.new()
+	desc_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	desc_box.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	desc_box.add_theme_color_override("font_color", Color("#f3e5bd"))
+	desc_box.text = "Selecione um mapa e clique em Aceitar."
+	footer.add_child(desc_box)
+	var ok_btn := Button.new()
+	ok_btn.text = "Aceitar"
+	ok_btn.custom_minimum_size = Vector2(130.0, 38.0)
+	footer.add_child(ok_btn)
+	var cancel_btn := Button.new()
+	cancel_btn.text = "Cancelar"
+	cancel_btn.custom_minimum_size = Vector2(130.0, 38.0)
+	footer.add_child(cancel_btn)
+
+	var render_page := func() -> void:
+		for c: Node in grid.get_children():
+			c.queue_free()
+		page_lbl.text = "Página %d" % (page_state[0] + 1)
+		var start_i: int = page_state[0] * PER_PAGE
+		var end_i: int = mini(entries.size(), start_i + PER_PAGE)
+		for i: int in range(start_i, end_i):
+			var entry: Dictionary = entries[i]
+			var btn := Button.new()
+			btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			btn.size_flags_vertical = Control.SIZE_EXPAND_FILL
+			btn.text = String(entry.get("label", ""))
+			var tpath: String = String(entry.get("texture", ""))
+			if not tpath.is_empty() and ResourceLoader.exists(tpath):
+				btn.icon = load(tpath) as Texture2D
+				btn.expand_icon = true
+				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+				btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			var idx: int = i
+			btn.pressed.connect(func() -> void:
+				page_state[1] = idx
+				desc_box.text = "Mapa selecionado: %s" % String(entry.get("label", ""))
+			)
+			grid.add_child(btn)
+
+	prev_btn.pressed.connect(func() -> void:
+		page_state[0] = (page_state[0] - 1 + total_pages) % total_pages
+		render_page.call()
 	)
+	next_btn.pressed.connect(func() -> void:
+		page_state[0] = (page_state[0] + 1) % total_pages
+		render_page.call()
+	)
+	ok_btn.pressed.connect(func() -> void:
+		_map_index = page_state[1]
+		_refresh_map()
+		backdrop.queue_free()
+	)
+	cancel_btn.pressed.connect(backdrop.queue_free)
+	render_page.call()
 
 func _god_icon_path(god_name: String) -> String:
 	var key: String = god_name.to_lower()
