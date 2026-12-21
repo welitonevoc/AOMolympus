@@ -1,0 +1,738 @@
+{
+  "source": "extraido/ai2",
+  "count": 122,
+  "scripts": [
+    {
+      "id": "aomdefaultai",
+      "file": "extraido/ai2/aomdefaultai.xs",
+      "ext": "xs",
+      "size_bytes": 154357
+    },
+    {
+      "id": "aomdefaultaieconomy",
+      "file": "extraido/ai2/aomdefaultaieconomy.xs",
+      "ext": "xs",
+      "size_bytes": 43534
+    },
+    {
+      "id": "aomdefaultaigodpowers",
+      "file": "extraido/ai2/aomdefaultaigodpowers.xs",
+      "ext": "xs",
+      "size_bytes": 40249
+    },
+    {
+      "id": "aomdefaultaimilitary",
+      "file": "extraido/ai2/aomdefaultaimilitary.xs",
+      "ext": "xs",
+      "size_bytes": 11177
+    },
+    {
+      "id": "aomdefaultaiprogress",
+      "file": "extraido/ai2/aomdefaultaiprogress.xs",
+      "ext": "xs",
+      "size_bytes": 8724
+    },
+    {
+      "id": "aomx01p3",
+      "file": "extraido/ai2/aomx01p3.xs",
+      "ext": "xs",
+      "size_bytes": 8435
+    },
+    {
+      "id": "aomx01p6",
+      "file": "extraido/ai2/aomx01p6.xs",
+      "ext": "xs",
+      "size_bytes": 10133
+    },
+    {
+      "id": "aomx01p7",
+      "file": "extraido/ai2/aomx01p7.xs",
+      "ext": "xs",
+      "size_bytes": 9858
+    },
+    {
+      "id": "aomx02p2",
+      "file": "extraido/ai2/aomx02p2.xs",
+      "ext": "xs",
+      "size_bytes": 8095
+    },
+    {
+      "id": "aomx02p5",
+      "file": "extraido/ai2/aomx02p5.xs",
+      "ext": "xs",
+      "size_bytes": 9720
+    },
+    {
+      "id": "aomx02p8",
+      "file": "extraido/ai2/aomx02p8.xs",
+      "ext": "xs",
+      "size_bytes": 12608
+    },
+    {
+      "id": "aomx03p2",
+      "file": "extraido/ai2/aomx03p2.xs",
+      "ext": "xs",
+      "size_bytes": 8970
+    },
+    {
+      "id": "aomx03p6",
+      "file": "extraido/ai2/aomx03p6.xs",
+      "ext": "xs",
+      "size_bytes": 6636
+    },
+    {
+      "id": "aomx04p2",
+      "file": "extraido/ai2/aomx04p2.xs",
+      "ext": "xs",
+      "size_bytes": 4319
+    },
+    {
+      "id": "aomx04p3",
+      "file": "extraido/ai2/aomx04p3.xs",
+      "ext": "xs",
+      "size_bytes": 4187
+    },
+    {
+      "id": "aomx04p4",
+      "file": "extraido/ai2/aomx04p4.xs",
+      "ext": "xs",
+      "size_bytes": 4193
+    },
+    {
+      "id": "aomx05p2",
+      "file": "extraido/ai2/aomx05p2.xs",
+      "ext": "xs",
+      "size_bytes": 8448
+    },
+    {
+      "id": "aomx05p3",
+      "file": "extraido/ai2/aomx05p3.xs",
+      "ext": "xs",
+      "size_bytes": 15040
+    },
+    {
+      "id": "aomx05p4",
+      "file": "extraido/ai2/aomx05p4.xs",
+      "ext": "xs",
+      "size_bytes": 7754
+    },
+    {
+      "id": "aomx06p2",
+      "file": "extraido/ai2/aomx06p2.xs",
+      "ext": "xs",
+      "size_bytes": 9177
+    },
+    {
+      "id": "aomx06p4",
+      "file": "extraido/ai2/aomx06p4.xs",
+      "ext": "xs",
+      "size_bytes": 11496
+    },
+    {
+      "id": "aomx06p5",
+      "file": "extraido/ai2/aomx06p5.xs",
+      "ext": "xs",
+      "size_bytes": 11614
+    },
+    {
+      "id": "aomx07p2",
+      "file": "extraido/ai2/aomx07p2.xs",
+      "ext": "xs",
+      "size_bytes": 5509
+    },
+    {
+      "id": "aomx07p3",
+      "file": "extraido/ai2/aomx07p3.xs",
+      "ext": "xs",
+      "size_bytes": 3048
+    },
+    {
+      "id": "aomx07p4",
+      "file": "extraido/ai2/aomx07p4.xs",
+      "ext": "xs",
+      "size_bytes": 3401
+    },
+    {
+      "id": "aomx07p6",
+      "file": "extraido/ai2/aomx07p6.xs",
+      "ext": "xs",
+      "size_bytes": 4190
+    },
+    {
+      "id": "aomx08p2",
+      "file": "extraido/ai2/aomx08p2.xs",
+      "ext": "xs",
+      "size_bytes": 5700
+    },
+    {
+      "id": "aomx08p3",
+      "file": "extraido/ai2/aomx08p3.xs",
+      "ext": "xs",
+      "size_bytes": 8692
+    },
+    {
+      "id": "aomx08p4",
+      "file": "extraido/ai2/aomx08p4.xs",
+      "ext": "xs",
+      "size_bytes": 3056
+    },
+    {
+      "id": "aomx08p6",
+      "file": "extraido/ai2/aomx08p6.xs",
+      "ext": "xs",
+      "size_bytes": 6352
+    },
+    {
+      "id": "aomx09p2",
+      "file": "extraido/ai2/aomx09p2.xs",
+      "ext": "xs",
+      "size_bytes": 8567
+    },
+    {
+      "id": "aomx09p3",
+      "file": "extraido/ai2/aomx09p3.xs",
+      "ext": "xs",
+      "size_bytes": 582
+    },
+    {
+      "id": "aomx09p6",
+      "file": "extraido/ai2/aomx09p6.xs",
+      "ext": "xs",
+      "size_bytes": 6770
+    },
+    {
+      "id": "aomx10p2",
+      "file": "extraido/ai2/aomx10p2.xs",
+      "ext": "xs",
+      "size_bytes": 2880
+    },
+    {
+      "id": "aomx10p4",
+      "file": "extraido/ai2/aomx10p4.xs",
+      "ext": "xs",
+      "size_bytes": 10052
+    },
+    {
+      "id": "aomx11p10",
+      "file": "extraido/ai2/aomx11p10.xs",
+      "ext": "xs",
+      "size_bytes": 3016
+    },
+    {
+      "id": "aomx11p2",
+      "file": "extraido/ai2/aomx11p2.xs",
+      "ext": "xs",
+      "size_bytes": 8175
+    },
+    {
+      "id": "aomx11p3",
+      "file": "extraido/ai2/aomx11p3.xs",
+      "ext": "xs",
+      "size_bytes": 7357
+    },
+    {
+      "id": "aomx11p4",
+      "file": "extraido/ai2/aomx11p4.xs",
+      "ext": "xs",
+      "size_bytes": 7297
+    },
+    {
+      "id": "aomx11p6",
+      "file": "extraido/ai2/aomx11p6.xs",
+      "ext": "xs",
+      "size_bytes": 7022
+    },
+    {
+      "id": "aomx11p7",
+      "file": "extraido/ai2/aomx11p7.xs",
+      "ext": "xs",
+      "size_bytes": 5390
+    },
+    {
+      "id": "aomx11p8",
+      "file": "extraido/ai2/aomx11p8.xs",
+      "ext": "xs",
+      "size_bytes": 7312
+    },
+    {
+      "id": "aomx11p9",
+      "file": "extraido/ai2/aomx11p9.xs",
+      "ext": "xs",
+      "size_bytes": 3014
+    },
+    {
+      "id": "aomx12p2",
+      "file": "extraido/ai2/aomx12p2.xs",
+      "ext": "xs",
+      "size_bytes": 7254
+    },
+    {
+      "id": "aomx12p3",
+      "file": "extraido/ai2/aomx12p3.xs",
+      "ext": "xs",
+      "size_bytes": 4372
+    },
+    {
+      "id": "aomxai",
+      "file": "extraido/ai2/aomxai.xs",
+      "ext": "xs",
+      "size_bytes": 336305
+    },
+    {
+      "id": "aomxai010 standard",
+      "file": "extraido/ai2/aomxai010 standard.xml",
+      "ext": "xml",
+      "size_bytes": 2568
+    },
+    {
+      "id": "aomxai020 random",
+      "file": "extraido/ai2/aomxai020 random.xml",
+      "ext": "xml",
+      "size_bytes": 2560
+    },
+    {
+      "id": "aomxai030 aggressive",
+      "file": "extraido/ai2/aomxai030 aggressive.xml",
+      "ext": "xml",
+      "size_bytes": 2564
+    },
+    {
+      "id": "aomxai040 conqueror",
+      "file": "extraido/ai2/aomxai040 conqueror.xml",
+      "ext": "xml",
+      "size_bytes": 2567
+    },
+    {
+      "id": "aomxai050 builder",
+      "file": "extraido/ai2/aomxai050 builder.xml",
+      "ext": "xml",
+      "size_bytes": 2564
+    },
+    {
+      "id": "aomxai060 reclusive",
+      "file": "extraido/ai2/aomxai060 reclusive.xml",
+      "ext": "xml",
+      "size_bytes": 2567
+    },
+    {
+      "id": "aomxai070 defensive",
+      "file": "extraido/ai2/aomxai070 defensive.xml",
+      "ext": "xml",
+      "size_bytes": 2567
+    },
+    {
+      "id": "aomxaicv",
+      "file": "extraido/ai2/aomxaicv.xs",
+      "ext": "xs",
+      "size_bytes": 12173
+    },
+    {
+      "id": "aomxaicvfuncs",
+      "file": "extraido/ai2/aomxaicvfuncs.xs",
+      "ext": "xs",
+      "size_bytes": 13339
+    },
+    {
+      "id": "aomxaiecon",
+      "file": "extraido/ai2/aomxaiecon.xs",
+      "ext": "xs",
+      "size_bytes": 75312
+    },
+    {
+      "id": "aomxaigp",
+      "file": "extraido/ai2/aomxaigp.xs",
+      "ext": "xs",
+      "size_bytes": 58645
+    },
+    {
+      "id": "aomxailoader",
+      "file": "extraido/ai2/aomxailoader.xs",
+      "ext": "xs",
+      "size_bytes": 6995
+    },
+    {
+      "id": "aomxailoaderaggboom",
+      "file": "extraido/ai2/aomxailoaderaggboom.xs",
+      "ext": "xs",
+      "size_bytes": 2522
+    },
+    {
+      "id": "aomxailoaderbalanced",
+      "file": "extraido/ai2/aomxailoaderbalanced.xs",
+      "ext": "xs",
+      "size_bytes": 2734
+    },
+    {
+      "id": "aomxailoaderboom",
+      "file": "extraido/ai2/aomxailoaderboom.xs",
+      "ext": "xs",
+      "size_bytes": 2486
+    },
+    {
+      "id": "aomxailoaderdefboom",
+      "file": "extraido/ai2/aomxailoaderdefboom.xs",
+      "ext": "xs",
+      "size_bytes": 2522
+    },
+    {
+      "id": "aomxailoaderdefrush",
+      "file": "extraido/ai2/aomxailoaderdefrush.xs",
+      "ext": "xs",
+      "size_bytes": 2491
+    },
+    {
+      "id": "aomxailoaderecorush",
+      "file": "extraido/ai2/aomxailoaderecorush.xs",
+      "ext": "xs",
+      "size_bytes": 2494
+    },
+    {
+      "id": "aomxailoaderrush",
+      "file": "extraido/ai2/aomxailoaderrush.xs",
+      "ext": "xs",
+      "size_bytes": 2488
+    },
+    {
+      "id": "aomxaimil",
+      "file": "extraido/ai2/aomxaimil.xs",
+      "ext": "xs",
+      "size_bytes": 18077
+    },
+    {
+      "id": "aomxaimilitarymanager",
+      "file": "extraido/ai2/aomxaimilitarymanager.xs",
+      "ext": "xs",
+      "size_bytes": 18731
+    },
+    {
+      "id": "aomxaiprog",
+      "file": "extraido/ai2/aomxaiprog.xs",
+      "ext": "xs",
+      "size_bytes": 9736
+    },
+    {
+      "id": "aomxaiutil",
+      "file": "extraido/ai2/aomxaiutil.xs",
+      "ext": "xs",
+      "size_bytes": 16179
+    },
+    {
+      "id": "default",
+      "file": "extraido/ai2/default.xml",
+      "ext": "xml",
+      "size_bytes": 1037
+    },
+    {
+      "id": "defaultboom",
+      "file": "extraido/ai2/defaultboom.xml",
+      "ext": "xml",
+      "size_bytes": 1039
+    },
+    {
+      "id": "defaultrandom",
+      "file": "extraido/ai2/defaultrandom.xml",
+      "ext": "xml",
+      "size_bytes": 926
+    },
+    {
+      "id": "defaultrush",
+      "file": "extraido/ai2/defaultrush.xml",
+      "ext": "xml",
+      "size_bytes": 985
+    },
+    {
+      "id": "scn lib",
+      "file": "extraido/ai2/scn lib.xs",
+      "ext": "xs",
+      "size_bytes": 15154
+    },
+    {
+      "id": "scn04p2",
+      "file": "extraido/ai2/scn04p2.xs",
+      "ext": "xs",
+      "size_bytes": 15472
+    },
+    {
+      "id": "scn04p5",
+      "file": "extraido/ai2/scn04p5.xs",
+      "ext": "xs",
+      "size_bytes": 7163
+    },
+    {
+      "id": "scn05p2",
+      "file": "extraido/ai2/scn05p2.xs",
+      "ext": "xs",
+      "size_bytes": 34133
+    },
+    {
+      "id": "scn05p5",
+      "file": "extraido/ai2/scn05p5.xs",
+      "ext": "xs",
+      "size_bytes": 2752
+    },
+    {
+      "id": "scn06p2",
+      "file": "extraido/ai2/scn06p2.xs",
+      "ext": "xs",
+      "size_bytes": 34902
+    },
+    {
+      "id": "scn07p2",
+      "file": "extraido/ai2/scn07p2.xs",
+      "ext": "xs",
+      "size_bytes": 33762
+    },
+    {
+      "id": "scn07p7",
+      "file": "extraido/ai2/scn07p7.xs",
+      "ext": "xs",
+      "size_bytes": 22408
+    },
+    {
+      "id": "scn08p2",
+      "file": "extraido/ai2/scn08p2.xs",
+      "ext": "xs",
+      "size_bytes": 29426
+    },
+    {
+      "id": "scn09p2",
+      "file": "extraido/ai2/scn09p2.xs",
+      "ext": "xs",
+      "size_bytes": 19665
+    },
+    {
+      "id": "scn10p2",
+      "file": "extraido/ai2/scn10p2.xs",
+      "ext": "xs",
+      "size_bytes": 20111
+    },
+    {
+      "id": "scn11p2",
+      "file": "extraido/ai2/scn11p2.xs",
+      "ext": "xs",
+      "size_bytes": 33575
+    },
+    {
+      "id": "scn12p2",
+      "file": "extraido/ai2/scn12p2.xs",
+      "ext": "xs",
+      "size_bytes": 26480
+    },
+    {
+      "id": "scn14p2",
+      "file": "extraido/ai2/scn14p2.xs",
+      "ext": "xs",
+      "size_bytes": 9092
+    },
+    {
+      "id": "scn15p2",
+      "file": "extraido/ai2/scn15p2.xs",
+      "ext": "xs",
+      "size_bytes": 4325
+    },
+    {
+      "id": "scn15p3",
+      "file": "extraido/ai2/scn15p3.xs",
+      "ext": "xs",
+      "size_bytes": 22452
+    },
+    {
+      "id": "scn17altp2",
+      "file": "extraido/ai2/scn17altp2.xs",
+      "ext": "xs",
+      "size_bytes": 24896
+    },
+    {
+      "id": "scn17p2",
+      "file": "extraido/ai2/scn17p2.xs",
+      "ext": "xs",
+      "size_bytes": 29900
+    },
+    {
+      "id": "scn18p2",
+      "file": "extraido/ai2/scn18p2.xs",
+      "ext": "xs",
+      "size_bytes": 38782
+    },
+    {
+      "id": "scn18p3",
+      "file": "extraido/ai2/scn18p3.xs",
+      "ext": "xs",
+      "size_bytes": 26496
+    },
+    {
+      "id": "scn18p9",
+      "file": "extraido/ai2/scn18p9.xs",
+      "ext": "xs",
+      "size_bytes": 21344
+    },
+    {
+      "id": "scn19ap2",
+      "file": "extraido/ai2/scn19ap2.xs",
+      "ext": "xs",
+      "size_bytes": 19671
+    },
+    {
+      "id": "scn20p2",
+      "file": "extraido/ai2/scn20p2.xs",
+      "ext": "xs",
+      "size_bytes": 30991
+    },
+    {
+      "id": "scn21p2",
+      "file": "extraido/ai2/scn21p2.xs",
+      "ext": "xs",
+      "size_bytes": 48602
+    },
+    {
+      "id": "scn22p2",
+      "file": "extraido/ai2/scn22p2.xs",
+      "ext": "xs",
+      "size_bytes": 30597
+    },
+    {
+      "id": "scn22p4",
+      "file": "extraido/ai2/scn22p4.xs",
+      "ext": "xs",
+      "size_bytes": 21487
+    },
+    {
+      "id": "scn23p2",
+      "file": "extraido/ai2/scn23p2.xs",
+      "ext": "xs",
+      "size_bytes": 33187
+    },
+    {
+      "id": "scn24p3",
+      "file": "extraido/ai2/scn24p3.xs",
+      "ext": "xs",
+      "size_bytes": 24968
+    },
+    {
+      "id": "scn25p2",
+      "file": "extraido/ai2/scn25p2.xs",
+      "ext": "xs",
+      "size_bytes": 28203
+    },
+    {
+      "id": "scn25p3",
+      "file": "extraido/ai2/scn25p3.xs",
+      "ext": "xs",
+      "size_bytes": 9872
+    },
+    {
+      "id": "scn25p4",
+      "file": "extraido/ai2/scn25p4.xs",
+      "ext": "xs",
+      "size_bytes": 9391
+    },
+    {
+      "id": "scn26p2",
+      "file": "extraido/ai2/scn26p2.xs",
+      "ext": "xs",
+      "size_bytes": 32070
+    },
+    {
+      "id": "scn27p6",
+      "file": "extraido/ai2/scn27p6.xs",
+      "ext": "xs",
+      "size_bytes": 7641
+    },
+    {
+      "id": "scn28p234",
+      "file": "extraido/ai2/scn28p234.xs",
+      "ext": "xs",
+      "size_bytes": 13311
+    },
+    {
+      "id": "scn29p2",
+      "file": "extraido/ai2/scn29p2.xs",
+      "ext": "xs",
+      "size_bytes": 16068
+    },
+    {
+      "id": "scn29p7",
+      "file": "extraido/ai2/scn29p7.xs",
+      "ext": "xs",
+      "size_bytes": 12857
+    },
+    {
+      "id": "scn30p2",
+      "file": "extraido/ai2/scn30p2.xs",
+      "ext": "xs",
+      "size_bytes": 32535
+    },
+    {
+      "id": "scn31p2",
+      "file": "extraido/ai2/scn31p2.xs",
+      "ext": "xs",
+      "size_bytes": 11169
+    },
+    {
+      "id": "scn31p4",
+      "file": "extraido/ai2/scn31p4.xs",
+      "ext": "xs",
+      "size_bytes": 22335
+    },
+    {
+      "id": "scn33p2",
+      "file": "extraido/ai2/scn33p2.xs",
+      "ext": "xs",
+      "size_bytes": 24316
+    },
+    {
+      "id": "scn33p4",
+      "file": "extraido/ai2/scn33p4.xs",
+      "ext": "xs",
+      "size_bytes": 24172
+    },
+    {
+      "id": "scn33p6",
+      "file": "extraido/ai2/scn33p6.xs",
+      "ext": "xs",
+      "size_bytes": 20435
+    },
+    {
+      "id": "scn34p2",
+      "file": "extraido/ai2/scn34p2.xs",
+      "ext": "xs",
+      "size_bytes": 39439
+    },
+    {
+      "id": "scn35p2",
+      "file": "extraido/ai2/scn35p2.xs",
+      "ext": "xs",
+      "size_bytes": 31241
+    },
+    {
+      "id": "scn35p3",
+      "file": "extraido/ai2/scn35p3.xs",
+      "ext": "xs",
+      "size_bytes": 20234
+    },
+    {
+      "id": "scn35p4",
+      "file": "extraido/ai2/scn35p4.xs",
+      "ext": "xs",
+      "size_bytes": 19704
+    },
+    {
+      "id": "scn35p5",
+      "file": "extraido/ai2/scn35p5.xs",
+      "ext": "xs",
+      "size_bytes": 30969
+    },
+    {
+      "id": "scx02p2",
+      "file": "extraido/ai2/scx02p2.xs",
+      "ext": "xs",
+      "size_bytes": 5742
+    },
+    {
+      "id": "spcebp2",
+      "file": "extraido/ai2/spcebp2.xs",
+      "ext": "xs",
+      "size_bytes": 9962
+    }
+  ]
+}
