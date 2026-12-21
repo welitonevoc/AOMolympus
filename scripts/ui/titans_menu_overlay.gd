@@ -99,13 +99,13 @@ func _montar_canvas() -> void:
 		var logo_rect := TextureRect.new()
 		logo_rect.name = "OlympusTitleLogo"
 		logo_rect.texture = load(olympus_logo_path) as Texture2D
-		logo_rect.position = Vector2(24.0, 62.0)
-		logo_rect.size = Vector2(464.0, 108.0)
+		logo_rect.position = Vector2(16.0, 96.0)
 		logo_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		logo_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
 		logo_rect.z_index = 4
 		logo_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_canvas.add_child(logo_rect)
+		logo_rect.size = Vector2(480.0, 112.0)
 	else:
 		pecas_coluna.append({"name": "BordersLeftTopLogo", "arq": "ui_pregame_aom_titan_logo_left.png", "pos": Vector2(0.0, 0.0), "z": 4})
 		pecas_coluna.append({"name": "BordersRightTopLogo", "arq": "ui_pregame_aom_titan_logo_right.png", "pos": Vector2(256.0, 0.0), "z": 4})
