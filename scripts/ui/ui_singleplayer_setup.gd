@@ -191,10 +191,10 @@ func _open_map_picker() -> void:
 		{"f": "ui_border_top_right_corner.png", "al": 1.0, "at": 0.0, "ar": 1.0, "ab": 0.0, "ol": -32.0, "ot": 0.0, "or": 0.0, "ob": 32.0},
 		{"f": "ui_border_bottom_left_corner.png", "al": 0.0, "at": 1.0, "ar": 0.0, "ab": 1.0, "ol": 0.0, "ot": -32.0, "or": 32.0, "ob": 0.0},
 		{"f": "ui_border_bottom_right_corner.png", "al": 1.0, "at": 1.0, "ar": 1.0, "ab": 1.0, "ol": -32.0, "ot": -32.0, "or": 0.0, "ob": 0.0},
-		{"f": "ui_border_top_middle.png", "al": 0.0, "at": 0.0, "ar": 1.0, "ab": 0.0, "ol": 32.0, "ot": 0.0, "or": -32.0, "ob": 24.0},
-		{"f": "ui_border_bottom_middle.png", "al": 0.0, "at": 1.0, "ar": 1.0, "ab": 1.0, "ol": 32.0, "ot": -24.0, "or": -32.0, "ob": 0.0},
-		{"f": "ui_border_left_middle.png", "al": 0.0, "at": 0.0, "ar": 0.0, "ab": 1.0, "ol": 0.0, "ot": 32.0, "or": 28.0, "ob": -32.0},
-		{"f": "ui_border_right_middle.png", "al": 1.0, "at": 0.0, "ar": 1.0, "ab": 1.0, "ol": -28.0, "ot": 32.0, "or": 0.0, "ob": -32.0},
+		{"f": "ui_border_top_middle.png", "al": 0.0, "at": 0.0, "ar": 1.0, "ab": 0.0, "ol": 32.0, "ot": 0.0, "or": -32.0, "ob": 32.0},
+		{"f": "ui_border_bottom_middle.png", "al": 0.0, "at": 1.0, "ar": 1.0, "ab": 1.0, "ol": 32.0, "ot": -32.0, "or": -32.0, "ob": 0.0},
+		{"f": "ui_border_left_middle.png", "al": 0.0, "at": 0.0, "ar": 0.0, "ab": 1.0, "ol": 0.0, "ot": 32.0, "or": 32.0, "ob": -32.0},
+		{"f": "ui_border_right_middle.png", "al": 1.0, "at": 0.0, "ar": 1.0, "ab": 1.0, "ol": -32.0, "ot": 32.0, "or": 0.0, "ob": -32.0},
 	]
 	for bp: Dictionary in bpieces:
 		var bp_path: String = bbase + String(bp["f"])
@@ -294,12 +294,23 @@ func _open_map_picker() -> void:
 	var footer := HBoxContainer.new()
 	footer.add_theme_constant_override("separation", 12)
 	root.add_child(footer)
+	var desc_frame := PanelContainer.new()
+	desc_frame.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var df_style := StyleBoxFlat.new()
+	df_style.bg_color = Color(0.0, 0.0, 0.0, 0.18)
+	df_style.border_color = Color("b69a61")
+	df_style.set_border_width_all(1)
+	df_style.content_margin_left = 10.0
+	df_style.content_margin_right = 10.0
+	df_style.content_margin_top = 4.0
+	df_style.content_margin_bottom = 4.0
+	desc_frame.add_theme_stylebox_override("panel", df_style)
+	footer.add_child(desc_frame)
 	var desc_box := Label.new()
-	desc_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	desc_box.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	desc_box.add_theme_color_override("font_color", Color("#f3e5bd"))
 	desc_box.text = "Selecione um mapa e clique em Aceitar."
-	footer.add_child(desc_box)
+	desc_frame.add_child(desc_box)
 	var ok_btn := Button.new()
 	ok_btn.text = "Aceitar"
 	ok_btn.custom_minimum_size = Vector2(140.0, 38.0)
