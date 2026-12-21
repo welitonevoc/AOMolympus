@@ -21,6 +21,7 @@ CORS_ORIGIN = os.environ.get("OLYMPUS_PVP_CORS_ORIGIN", "")
 TRUST_PROXY = os.environ.get("OLYMPUS_PVP_TRUST_PROXY", "0") == "1"
 RATE_LIMIT_MAX = max(1, int(os.environ.get("OLYMPUS_PVP_AUTH_RATE_LIMIT", "20")))
 RATE_LIMIT_WINDOW = max(10, int(os.environ.get("OLYMPUS_PVP_AUTH_RATE_WINDOW", "60")))
+ADMIN_TOKEN = os.environ.get("OLYMPUS_PVP_ADMIN_TOKEN", "")
 
 _rate_lock = threading.Lock()
 _rate_buckets = collections.defaultdict(collections.deque)
@@ -86,6 +87,34 @@ class Handler(BaseHTTPRequestHandler):
         self.respond(204 if CORS_ORIGIN else 404, {})
 
     def do_POST(self):
+        if self.path in ("/admin/validators", "/admin/disputes/resolve"):
+            if not ADMIN_TOKEN:
+                return self.respond(403, {"error": "admin_disabled"})
+            auth = self.headers.get("Authorization", "")
+            provided = auth[7:] if auth.startswith("Bearer ") else ""
+            if not hmac.compare_digest(provided, ADMIN_TOKEN):
+                return self.respond(401, {"error": "unauthorized"})
+            try:
+                length = int(self.headers.get("Content-Length", "0"))
+                if not 0 < length <= 4096:
+                    raise ValueError()
+                data = json.loads(self.rfile.read(length))
+                if not isinstance(data, dict):
+                    raise ValueError()
+                with closing(connect()) as db, db:
+                    db.execute("BEGIN IMMEDIATE")
+                    if self.path == "/admin/validators":
+                        arena.register_validator(db, data.get("id"), data.get("pubkey"))
+                        return self.respond(200, {"ok": True, "id": data.get("id")})
+                    result = arena.resolve_dispute(
+                        db, data.get("match_id"), data.get("validator_id"),
+                        data.get("outcome"), data.get("signature"),
+                    )
+                    return self.respond(200, result)
+            except ValueError:
+                return self.respond(400, {"error": "invalid_request"})
+            except arena.Refused as error:
+                return self.respond(409, {"error": str(error)})
         if self.path == "/arena":
             try:
                 length = int(self.headers.get("Content-Length", "0"))
@@ -110,7 +139,7 @@ class Handler(BaseHTTPRequestHandler):
             auth = self.headers.get("Authorization", "")
             token = auth[7:] if auth.startswith("Bearer ") else ""
             now = int(time.time())
-            with connect() as db:
+            with closing(connect()) as db, db:
                 row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), now)).fetchone()
                 if row:
                     db.execute("INSERT INTO presence VALUES (?, ?) ON CONFLICT(name) DO UPDATE SET last_seen = excluded.last_seen", (row[0], now))
@@ -118,7 +147,7 @@ class Handler(BaseHTTPRequestHandler):
         if self.path == "/logout":
             auth = self.headers.get("Authorization", "")
             token = auth[7:] if auth.startswith("Bearer ") else ""
-            with connect() as db:
+            with closing(connect()) as db, db:
                 row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).fetchone()
                 deleted = db.execute("DELETE FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).rowcount
                 if row and not db.execute("SELECT 1 FROM sessions WHERE name = ? AND expires > ?", (row[0], int(time.time()))).fetchone():
@@ -171,7 +200,7 @@ class Handler(BaseHTTPRequestHandler):
             return self.respond(404, {"error": "not_found"})
         auth = self.headers.get("Authorization", "")
         token = auth[7:] if auth.startswith("Bearer ") else ""
-        with connect() as db:
+        with closing(connect()) as db, db:
             row = db.execute("SELECT name FROM sessions WHERE token_hash = ? AND expires > ?", (hashlib.sha256(token.encode()).digest(), int(time.time()))).fetchone()
             if row and self.path == "/ice-servers":
                 stun = [u.strip() for u in os.environ.get("OLYMPUS_STUN_URLS", "stun:stun.l.google.com:19302").split(",") if u.strip()]

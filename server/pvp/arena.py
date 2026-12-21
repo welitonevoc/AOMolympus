@@ -6,6 +6,36 @@ import time
 import ed25519
 
 GENESIS_HASH = "0" * 64
+ELO_K_FACTOR = 32
+ELO_TABLE = (
+    500, 529, 557, 585, 613, 640, 666, 691, 715, 738,
+    760, 780, 799, 817, 834, 849, 863, 876, 888, 899,
+    909, 918, 926, 934, 941, 947, 952, 957, 962, 966,
+    969, 973, 975, 978, 980, 983, 984, 986, 988, 989, 990,
+)
+
+
+def expected_high_milli(diff):
+    distance = abs(diff)
+    if distance >= 800:
+        return 990
+    idx = distance // 20
+    rem = distance % 20
+    return ELO_TABLE[idx] + ((ELO_TABLE[idx + 1] - ELO_TABLE[idx]) * rem + 10) // 20
+
+
+def calculate_elo_deltas(elo_host, elo_guest, outcome):
+    expected = expected_high_milli(elo_host - elo_guest) if elo_host >= elo_guest else 1000 - expected_high_milli(elo_host - elo_guest)
+    score = {"host": 1000, "draw": 500, "guest": 0}.get(outcome, -1)
+    if score < 0:
+        return 0
+    numerator = ELO_K_FACTOR * (score - expected)
+    delta = (numerator + 500) // 1000 if numerator >= 0 else -((-numerator + 500) // 1000)
+    if outcome == "host" and delta == 0:
+        delta = 1
+    elif outcome == "guest" and delta == 0:
+        delta = -1
+    return max(-elo_host, min(elo_guest, delta))
 
 
 def initialize(db):
@@ -70,11 +100,12 @@ def _ledger_hash(seq, prev_hash, event_type, payload):
     return hashlib.sha256(raw).hexdigest()
 
 
-def append_ledger(db, match_id, event_type, payload_dict, now):
+def append_ledger(db, match_id, event_type, payload, now):
     row = db.execute("SELECT seq, hash FROM ledger_events ORDER BY seq DESC LIMIT 1").fetchone()
     prev_hash = row[1] if row else GENESIS_HASH
     seq = (row[0] + 1) if row else 0
-    payload = json.dumps(payload_dict, sort_keys=True, separators=(",", ":"))
+    if not isinstance(payload, str):
+        payload = ";".join(str(p) for p in payload)
     entry_hash = _ledger_hash(seq, prev_hash, event_type, payload)
     db.execute(
         "INSERT INTO ledger_events(seq, match_id, event_type, payload, prev_hash, hash, created) VALUES(?,?,?,?,?,?,?)",
@@ -123,26 +154,17 @@ def finish(db, game, outcome, now):
     if outcome in ("host", "guest", "draw"):
         if game["mode"] == "ranked":
             ratings = dict(db.execute("SELECT name,rating FROM player_stats WHERE name IN (?,?)", (host, guest)))
-            gap = max(-4000, min(4000, ratings[guest] - ratings[host]))
-            expected = 1 / (1 + 10 ** (gap / 400))
-            delta = round(32 * ({"host": 1, "guest": 0, "draw": 0.5}[outcome] - expected))
-            delta = max(-ratings[host], min(ratings[guest], delta))
+            delta = calculate_elo_deltas(int(ratings[host]), int(ratings[guest]), outcome)
         for name, side, other, change in [(host, "host", "guest", delta), (guest, "guest", "host", -delta)]:
             db.execute("UPDATE player_stats SET rating=rating+?,wins=wins+?,losses=losses+? WHERE name=?",
                        (change, side == outcome, other == outcome, name))
-        append_ledger(db, game["id"], "MATCH_RESOLVED", {
-            "host": host, "guest": guest, "mode": game["mode"],
-            "outcome": outcome, "host_delta": delta, "guest_delta": -delta, "ended": now,
-        }, now)
+        winner = host if outcome == "host" else (guest if outcome == "guest" else "draw")
+        append_ledger(db, game["id"], "MATCH_RESOLVED", f"{game['id']};{winner};{delta};{-delta};server;100;{now}", now)
     elif outcome == "disputed":
         db.execute("INSERT OR REPLACE INTO disputes(match_id, status, opened_at) VALUES(?, 'open', ?)", (game["id"], now))
-        append_ledger(db, game["id"], "MATCH_DISPUTED", {
-            "host": host, "guest": guest, "mode": game["mode"], "ended": now,
-        }, now)
+        append_ledger(db, game["id"], "MATCH_DISPUTED", f"{game['id']};server;200;{now}", now)
     else:
-        append_ledger(db, game["id"], "MATCH_VOID", {
-            "host": host, "guest": guest, "mode": game["mode"], "reason": outcome, "ended": now,
-        }, now)
+        append_ledger(db, game["id"], "MATCH_VOID", f"{game['id']};{host};{guest};{outcome};server;{now}", now)
     db.execute("UPDATE games SET ended=?,outcome=?,delta=? WHERE id=?", (now, outcome, delta, game["id"]))
 
 
@@ -327,7 +349,7 @@ def listing(db, user, path):
         ).fetchall()
         events = [{
             "seq": r[0], "match_id": r[1], "type": r[2],
-            "payload": json.loads(r[3]), "prev_hash": r[4], "hash": r[5], "created": r[6],
+            "payload": r[3], "prev_hash": r[4], "hash": r[5], "created": r[6],
         } for r in rows]
         return {"integrity": check, "events": events}
     if path == "/friends":

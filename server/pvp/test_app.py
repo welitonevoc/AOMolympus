@@ -4,6 +4,7 @@ import os
 import tempfile
 import threading
 import unittest
+from contextlib import closing
 
 import app
 import arena
@@ -102,6 +103,30 @@ class AccountFlowTest(unittest.TestCase):
         self.assertGreaterEqual(ledger["integrity"]["entries_checked"], 4)
         self.check_ed25519_dispute_resolution()
         self.check_signaling_and_checkpoints(request, first)
+        self.check_admin_endpoints(request)
+
+    def check_admin_endpoints(self, request):
+        prev_token = app.ADMIN_TOKEN
+        try:
+            app.ADMIN_TOKEN = ""
+            self.assertEqual(request("POST", "/admin/validators", {"id": "val2", "pubkey": "aa" * 32})[0], 403)
+            app.ADMIN_TOKEN = "secret-admin-token"
+            self.assertEqual(request("POST", "/admin/validators", {"id": "val2", "pubkey": "aa" * 32}, token="wrong")[0], 401)
+            priv, pub = ed25519.generate_keypair()
+            st, body = request("POST", "/admin/validators", {"id": "val2", "pubkey": pub}, token=app.ADMIN_TOKEN)
+            self.assertEqual(st, 200, body)
+            with closing(app.connect()) as db:
+                row = db.execute("SELECT match_id FROM disputes WHERE status='open' LIMIT 1").fetchone()
+            self.assertIsNotNone(row)
+            mid = row[0]
+            sig = ed25519.sign(priv, f"{mid}|draw|val2")
+            st, body = request("POST", "/admin/disputes/resolve", {
+                "match_id": mid, "validator_id": "val2", "outcome": "draw", "signature": sig,
+            }, token=app.ADMIN_TOKEN)
+            self.assertEqual(st, 200, body)
+            self.assertEqual(body["outcome"], "draw")
+        finally:
+            app.ADMIN_TOKEN = prev_token
 
     def check_ed25519_dispute_resolution(self):
         priv, pub = ed25519.generate_keypair()
@@ -109,7 +134,7 @@ class AccountFlowTest(unittest.TestCase):
         sig = ed25519.sign(priv, msg)
         self.assertTrue(ed25519.verify(pub, msg, sig))
         self.assertFalse(ed25519.verify(pub, "match-x|guest|val1", sig))
-        with app.connect() as db:
+        with closing(app.connect()) as db, db:
             arena.register_validator(db, "val1", pub)
             row = db.execute("SELECT match_id FROM disputes WHERE status='open' LIMIT 1").fetchone()
             self.assertIsNotNone(row)
@@ -120,6 +145,9 @@ class AccountFlowTest(unittest.TestCase):
             res = arena.resolve_dispute(db, mid, "val1", "host", valid_sig)
             self.assertEqual(res["outcome"], "host")
             self.assertTrue(arena.verify_ledger(db)["ok"])
+            self.assertEqual(arena.calculate_elo_deltas(1000, 1000, "host"), 16)
+            self.assertEqual(arena.calculate_elo_deltas(1000, 1000, "guest"), -16)
+            self.assertEqual(arena.calculate_elo_deltas(1000, 1000, "draw"), 0)
 
     def check_signaling_and_checkpoints(self, request, first):
         second = request("POST", "/login", {"username": "Alpha", "password": "test-password"})[1]["token"]
@@ -145,7 +173,7 @@ class AccountFlowTest(unittest.TestCase):
         act(first, "start", id=mid)
         act(first, "checkpoint", id=mid, tick=60, state_hash="a" * 64)
         act(second, "checkpoint", id=mid, tick=60, state_hash="b" * 64)
-        with app.connect() as db:
+        with closing(app.connect()) as db:
             row = db.execute("SELECT outcome FROM games WHERE id=?", (mid,)).fetchone()
             self.assertEqual(row[0], "disputed")
 
