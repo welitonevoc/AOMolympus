@@ -187,9 +187,18 @@ func _open_map_picker() -> void:
 			b.add_theme_color_override("font_color", Color8(18, 44, 66))
 
 	var prev_btn := Button.new()
-	prev_btn.text = "←"
-	prev_btn.custom_minimum_size = Vector2(56.0, 32.0)
-	style_aom_btn.call(prev_btn)
+	prev_btn.custom_minimum_size = Vector2(64.0, 32.0)
+	var prev_tex := "res://assets/textures/ui/aom_original/ui_button_arrow_left_64x32.png"
+	if ResourceLoader.exists(prev_tex):
+		var ps := StyleBoxTexture.new()
+		ps.texture = load(prev_tex) as Texture2D
+		prev_btn.add_theme_stylebox_override("normal", ps)
+		prev_btn.add_theme_stylebox_override("hover", ps)
+		prev_btn.add_theme_stylebox_override("pressed", ps)
+		prev_btn.add_theme_stylebox_override("focus", ps)
+	else:
+		prev_btn.text = "←"
+		style_aom_btn.call(prev_btn)
 	hdr.add_child(prev_btn)
 	var page_lbl := Label.new()
 	page_lbl.custom_minimum_size.x = 84.0
@@ -197,9 +206,18 @@ func _open_map_picker() -> void:
 	page_lbl.add_theme_color_override("font_color", Color("#f3e5bd"))
 	hdr.add_child(page_lbl)
 	var next_btn := Button.new()
-	next_btn.text = "→"
-	next_btn.custom_minimum_size = Vector2(56.0, 32.0)
-	style_aom_btn.call(next_btn)
+	next_btn.custom_minimum_size = Vector2(64.0, 32.0)
+	var next_tex := "res://assets/textures/ui/aom_original/ui_button_arrow_right_64x32.png"
+	if ResourceLoader.exists(next_tex):
+		var ns := StyleBoxTexture.new()
+		ns.texture = load(next_tex) as Texture2D
+		next_btn.add_theme_stylebox_override("normal", ns)
+		next_btn.add_theme_stylebox_override("hover", ns)
+		next_btn.add_theme_stylebox_override("pressed", ns)
+		next_btn.add_theme_stylebox_override("focus", ns)
+	else:
+		next_btn.text = "→"
+		style_aom_btn.call(next_btn)
 	hdr.add_child(next_btn)
 	root.add_child(HSeparator.new())
 
@@ -249,7 +267,7 @@ func _open_map_picker() -> void:
 				btn.expand_icon = true
 				btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 				btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			var ring_path := "res://assets/textures/misc/minimap_border.png"
+			var ring_path := "res://assets/textures/ui/aom_original/ui_map_boarder_template_128x128.png"
 			if ResourceLoader.exists(ring_path):
 				var ring := TextureRect.new()
 				ring.texture = load(ring_path) as Texture2D
