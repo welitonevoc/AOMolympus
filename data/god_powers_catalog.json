@@ -1,0 +1,361 @@
+{
+  "source": "extraido/godpowers2",
+  "count": 71,
+  "powers": [
+    {
+      "id": "animal magnetism",
+      "source_xmb": "extraido/godpowers2/animal magnetism.xmb",
+      "size_bytes": 605
+    },
+    {
+      "id": "audrey",
+      "source_xmb": "extraido/godpowers2/audrey.xmb",
+      "size_bytes": 391
+    },
+    {
+      "id": "blessing of zeus",
+      "source_xmb": "extraido/godpowers2/blessing of zeus.xmb",
+      "size_bytes": 550
+    },
+    {
+      "id": "bolt",
+      "source_xmb": "extraido/godpowers2/bolt.xmb",
+      "size_bytes": 524
+    },
+    {
+      "id": "bronze xp05",
+      "source_xmb": "extraido/godpowers2/bronze xp05.xmb",
+      "size_bytes": 668
+    },
+    {
+      "id": "bronze",
+      "source_xmb": "extraido/godpowers2/bronze.xmb",
+      "size_bytes": 572
+    },
+    {
+      "id": "cease fire nomad",
+      "source_xmb": "extraido/godpowers2/cease fire nomad.xmb",
+      "size_bytes": 471
+    },
+    {
+      "id": "cease fire",
+      "source_xmb": "extraido/godpowers2/cease fire.xmb",
+      "size_bytes": 462
+    },
+    {
+      "id": "change caladrius",
+      "source_xmb": "extraido/godpowers2/change caladrius.xmb",
+      "size_bytes": 834
+    },
+    {
+      "id": "change chimera",
+      "source_xmb": "extraido/godpowers2/change chimera.xmb",
+      "size_bytes": 825
+    },
+    {
+      "id": "change cyclops",
+      "source_xmb": "extraido/godpowers2/change cyclops.xmb",
+      "size_bytes": 831
+    },
+    {
+      "id": "change hydra",
+      "source_xmb": "extraido/godpowers2/change hydra.xmb",
+      "size_bytes": 830
+    },
+    {
+      "id": "change manticore",
+      "source_xmb": "extraido/godpowers2/change manticore.xmb",
+      "size_bytes": 824
+    },
+    {
+      "id": "change nemean",
+      "source_xmb": "extraido/godpowers2/change nemean.xmb",
+      "size_bytes": 828
+    },
+    {
+      "id": "chaos",
+      "source_xmb": "extraido/godpowers2/chaos.xmb",
+      "size_bytes": 593
+    },
+    {
+      "id": "chicken storm",
+      "source_xmb": "extraido/godpowers2/chicken storm.xmb",
+      "size_bytes": 1101
+    },
+    {
+      "id": "citadel",
+      "source_xmb": "extraido/godpowers2/citadel.xmb",
+      "size_bytes": 547
+    },
+    {
+      "id": "create gold",
+      "source_xmb": "extraido/godpowers2/create gold.xmb",
+      "size_bytes": 579
+    },
+    {
+      "id": "curse",
+      "source_xmb": "extraido/godpowers2/curse.xmb",
+      "size_bytes": 778
+    },
+    {
+      "id": "dwarven tunnel",
+      "source_xmb": "extraido/godpowers2/dwarven tunnel.xmb",
+      "size_bytes": 243
+    },
+    {
+      "id": "earthquake",
+      "source_xmb": "extraido/godpowers2/earthquake.xmb",
+      "size_bytes": 1053
+    },
+    {
+      "id": "eclipse",
+      "source_xmb": "extraido/godpowers2/eclipse.xmb",
+      "size_bytes": 446
+    },
+    {
+      "id": "flaming weapons",
+      "source_xmb": "extraido/godpowers2/flaming weapons.xmb",
+      "size_bytes": 1073
+    },
+    {
+      "id": "forestfire",
+      "source_xmb": "extraido/godpowers2/forestfire.xmb",
+      "size_bytes": 1181
+    },
+    {
+      "id": "frost",
+      "source_xmb": "extraido/godpowers2/frost.xmb",
+      "size_bytes": 738
+    },
+    {
+      "id": "gaia forest spc",
+      "source_xmb": "extraido/godpowers2/gaia forest spc.xmb",
+      "size_bytes": 654
+    },
+    {
+      "id": "gaia forest",
+      "source_xmb": "extraido/godpowers2/gaia forest.xmb",
+      "size_bytes": 653
+    },
+    {
+      "id": "goatunheim",
+      "source_xmb": "extraido/godpowers2/goatunheim.xmb",
+      "size_bytes": 530
+    },
+    {
+      "id": "great hunt",
+      "source_xmb": "extraido/godpowers2/great hunt.xmb",
+      "size_bytes": 555
+    },
+    {
+      "id": "healing spring",
+      "source_xmb": "extraido/godpowers2/healing spring.xmb",
+      "size_bytes": 560
+    },
+    {
+      "id": "heroize",
+      "source_xmb": "extraido/godpowers2/heroize.xmb",
+      "size_bytes": 609
+    },
+    {
+      "id": "hesperides",
+      "source_xmb": "extraido/godpowers2/hesperides.xmb",
+      "size_bytes": 561
+    },
+    {
+      "id": "implode",
+      "source_xmb": "extraido/godpowers2/implode.xmb",
+      "size_bytes": 1685
+    },
+    {
+      "id": "lightning storm",
+      "source_xmb": "extraido/godpowers2/lightning storm.xmb",
+      "size_bytes": 1077
+    },
+    {
+      "id": "locust swarm",
+      "source_xmb": "extraido/godpowers2/locust swarm.xmb",
+      "size_bytes": 467
+    },
+    {
+      "id": "meteor",
+      "source_xmb": "extraido/godpowers2/meteor.xmb",
+      "size_bytes": 1089
+    },
+    {
+      "id": "nidhogg",
+      "source_xmb": "extraido/godpowers2/nidhogg.xmb",
+      "size_bytes": 380
+    },
+    {
+      "id": "pestilence",
+      "source_xmb": "extraido/godpowers2/pestilence.xmb",
+      "size_bytes": 803
+    },
+    {
+      "id": "plenty",
+      "source_xmb": "extraido/godpowers2/plenty.xmb",
+      "size_bytes": 516
+    },
+    {
+      "id": "prosperity",
+      "source_xmb": "extraido/godpowers2/prosperity.xmb",
+      "size_bytes": 480
+    },
+    {
+      "id": "ragnorok",
+      "source_xmb": "extraido/godpowers2/ragnorok.xmb",
+      "size_bytes": 515
+    },
+    {
+      "id": "rain",
+      "source_xmb": "extraido/godpowers2/rain.xmb",
+      "size_bytes": 661
+    },
+    {
+      "id": "restoration",
+      "source_xmb": "extraido/godpowers2/restoration.xmb",
+      "size_bytes": 574
+    },
+    {
+      "id": "reverse time",
+      "source_xmb": "extraido/godpowers2/reverse time.xmb",
+      "size_bytes": 465
+    },
+    {
+      "id": "reverse wonder",
+      "source_xmb": "extraido/godpowers2/reverse wonder.xmb",
+      "size_bytes": 486
+    },
+    {
+      "id": "sandstorm",
+      "source_xmb": "extraido/godpowers2/sandstorm.xmb",
+      "size_bytes": 750
+    },
+    {
+      "id": "seed of gaia",
+      "source_xmb": "extraido/godpowers2/seed of gaia.xmb",
+      "size_bytes": 487
+    },
+    {
+      "id": "sentinel",
+      "source_xmb": "extraido/godpowers2/sentinel.xmb",
+      "size_bytes": 615
+    },
+    {
+      "id": "serpents",
+      "source_xmb": "extraido/godpowers2/serpents.xmb",
+      "size_bytes": 520
+    },
+    {
+      "id": "skeleton power",
+      "source_xmb": "extraido/godpowers2/skeleton power.xmb",
+      "size_bytes": 614
+    },
+    {
+      "id": "snow storm",
+      "source_xmb": "extraido/godpowers2/snow storm.xmb",
+      "size_bytes": 1003
+    },
+    {
+      "id": "son of osiris",
+      "source_xmb": "extraido/godpowers2/son of osiris.xmb",
+      "size_bytes": 550
+    },
+    {
+      "id": "spclightning storm",
+      "source_xmb": "extraido/godpowers2/spclightning storm.xmb",
+      "size_bytes": 988
+    },
+    {
+      "id": "spcmeteor",
+      "source_xmb": "extraido/godpowers2/spcmeteor.xmb",
+      "size_bytes": 855
+    },
+    {
+      "id": "spiders",
+      "source_xmb": "extraido/godpowers2/spiders.xmb",
+      "size_bytes": 767
+    },
+    {
+      "id": "spy",
+      "source_xmb": "extraido/godpowers2/spy.xmb",
+      "size_bytes": 455
+    },
+    {
+      "id": "tartarian gate",
+      "source_xmb": "extraido/godpowers2/tartarian gate.xmb",
+      "size_bytes": 1171
+    },
+    {
+      "id": "titangate",
+      "source_xmb": "extraido/godpowers2/titangate.xmb",
+      "size_bytes": 445
+    },
+    {
+      "id": "tornado xp05",
+      "source_xmb": "extraido/godpowers2/tornado xp05.xmb",
+      "size_bytes": 1287
+    },
+    {
+      "id": "tornado",
+      "source_xmb": "extraido/godpowers2/tornado.xmb",
+      "size_bytes": 1237
+    },
+    {
+      "id": "traitors",
+      "source_xmb": "extraido/godpowers2/traitors.xmb",
+      "size_bytes": 426
+    },
+    {
+      "id": "traitorsspc",
+      "source_xmb": "extraido/godpowers2/traitorsspc.xmb",
+      "size_bytes": 430
+    },
+    {
+      "id": "tremor",
+      "source_xmb": "extraido/godpowers2/tremor.xmb",
+      "size_bytes": 988
+    },
+    {
+      "id": "undermine",
+      "source_xmb": "extraido/godpowers2/undermine.xmb",
+      "size_bytes": 942
+    },
+    {
+      "id": "underworld passage",
+      "source_xmb": "extraido/godpowers2/underworld passage.xmb",
+      "size_bytes": 528
+    },
+    {
+      "id": "vision",
+      "source_xmb": "extraido/godpowers2/vision.xmb",
+      "size_bytes": 520
+    },
+    {
+      "id": "volcano",
+      "source_xmb": "extraido/godpowers2/volcano.xmb",
+      "size_bytes": 1252
+    },
+    {
+      "id": "vortex",
+      "source_xmb": "extraido/godpowers2/vortex.xmb",
+      "size_bytes": 677
+    },
+    {
+      "id": "walking berry bushes",
+      "source_xmb": "extraido/godpowers2/walking berry bushes.xmb",
+      "size_bytes": 658
+    },
+    {
+      "id": "walking woods",
+      "source_xmb": "extraido/godpowers2/walking woods.xmb",
+      "size_bytes": 784
+    },
+    {
+      "id": "well of urd",
+      "source_xmb": "extraido/godpowers2/well of urd.xmb",
+      "size_bytes": 506
+    }
+  ]
+}
