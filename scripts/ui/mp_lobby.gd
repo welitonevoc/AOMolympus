@@ -523,6 +523,7 @@ func _build_ui() -> void:
 	ready_btn = Button.new()
 	ready_btn.text = "Pronto"
 	ready_btn.toggle_mode = true
+	ready_btn.focus_mode = Control.FOCUS_ALL
 	ready_btn.disabled = true
 	ready_btn.custom_minimum_size = Vector2(140, 42)
 	ready_btn.toggled.connect(_on_ready_toggled)
@@ -531,6 +532,7 @@ func _build_ui() -> void:
 
 	start_btn = Button.new()
 	start_btn.text = "Iniciar Partida"
+	start_btn.focus_mode = Control.FOCUS_ALL
 	start_btn.disabled = true
 	start_btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	start_btn.custom_minimum_size = Vector2(0, 42)

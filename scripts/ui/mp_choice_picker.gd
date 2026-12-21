@@ -46,13 +46,25 @@ func _ready() -> void:
 func open_picker(heading: String, entries: Array[Dictionary], selected: int) -> void:
 	title = heading
 	_entries = entries
+	if _entries.is_empty():
+		_selected = 0
+		_caption.text = "Nenhuma opção disponível."
+		get_ok_button().disabled = true
+		popup_centered_clamped(Vector2i(640, 560), 0.94)
+		return
 	_selected = clampi(selected, 0, entries.size() - 1)
+	get_ok_button().disabled = false
 	_page = floori(float(_selected) / PAGE_SIZE)
 	_grid.columns = 4 if get_viewport().get_visible_rect().size.x >= 640 else 2
 	_render()
 	popup_centered_clamped(Vector2i(640, 560), 0.94)
 
 func _render() -> void:
+	if _entries.is_empty():
+		_caption.text = "Nenhuma opção disponível."
+		_previous.disabled = true
+		_next.disabled = true
+		return
 	for card: Button in _cards:
 		_grid.remove_child(card)
 		card.queue_free()
@@ -72,6 +84,7 @@ func _render() -> void:
 		if ResourceLoader.exists(path):
 			card.icon = load(path) as Texture2D
 		card.pressed.connect(_select.bind(index))
+		card.focus_mode = Control.FOCUS_ALL
 		_grid.add_child(card)
 		_cards.append(card)
 	_caption.text = String(_entries[_selected].get("label", ""))

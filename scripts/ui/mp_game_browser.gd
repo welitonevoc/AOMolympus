@@ -131,6 +131,10 @@ func _build_ui() -> void:
 	_room_list.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_room_list.select_mode = ItemList.SELECT_SINGLE
 	_room_list.item_selected.connect(_on_room_selected)
+	_room_list.item_activated.connect(func(index: int) -> void:
+		_on_room_selected(index)
+		_join_selected_room()
+	)
 	list_panel.add_child(_room_list)
 
 	var details_panel := _make_panel("Detalhes da partida")
@@ -156,6 +160,8 @@ func _build_ui() -> void:
 	_direct_ip_input = LineEdit.new()
 	_direct_ip_input.placeholder_text = "IP direto"
 	_direct_ip_input.custom_minimum_size.x = 150.0
+	_direct_ip_input.focus_mode = Control.FOCUS_ALL
+	_direct_ip_input.text_submitted.connect(func(_text: String) -> void: _join_direct_ip())
 	footer.add_child(_direct_ip_input)
 	var direct_button := _make_button("Conectar IP")
 	direct_button.pressed.connect(_join_direct_ip)
@@ -216,7 +222,7 @@ func _make_button(label: String) -> Button:
 	button.text = label
 	button.custom_minimum_size = Vector2(0.0, 48.0)
 	button.add_theme_color_override("font_color", Color8(18, 44, 66))
-	button.focus_mode = Control.FOCUS_NONE
+	button.focus_mode = Control.FOCUS_ALL
 	var path: String = "res://assets/textures/ui/aom_original/ui_pregame_button.png"
 	if ResourceLoader.exists(path):
 		var texture := load(path) as Texture2D
