@@ -32,7 +32,7 @@ func _montar() -> void:
 	imagem("ui_line_yellow", r(34, 52, 990, 54), true)
 
 	# Topo: Players, Opponents, Game Type, Visibility
-	rotulo("Players:", r(32, 80, 160, 105), 18)
+	rotulo("Players:", r(52, 80, 165, 105), 18)
 	var player_counts: Array[String] = []
 	for n: int in range(2, 13):
 		player_counts.append(str(n))
@@ -69,29 +69,36 @@ func _montar() -> void:
 
 	# Centro direito: Mapa (351..607, 189..445)
 	botao("Select Map", r(368, 156, 592, 188), func() -> void: _cycle_map(1))
+	var map_frame := PanelContainer.new()
+	map_frame.position = r(351, 189, 607, 445).position
+	map_frame.size = r(351, 189, 607, 445).size
+	var mf_style := StyleBoxFlat.new()
+	mf_style.bg_color = Color("0d2236")
+	mf_style.border_color = Color("b69a61")
+	mf_style.set_border_width_all(2)
+	map_frame.add_theme_stylebox_override("panel", mf_style)
+	canvas.add_child(map_frame)
 	_map_preview = TextureRect.new()
-	_map_preview.position = r(351, 189, 607, 445).position
-	_map_preview.size = r(351, 189, 607, 445).size
 	_map_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_map_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	canvas.add_child(_map_preview)
+	map_frame.add_child(_map_preview)
 	botao("▲", r(608, 267, 634, 315), func() -> void: _cycle_map(-1))
 	botao("▼", r(608, 316, 634, 364), func() -> void: _cycle_map(1))
 	_map_name_label = rotulo("", r(328, 450, 638, 482), 20, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
 
 	# Rodapé esquerdo: Dificuldade
-	rotulo("Difficulty", r(25, 508, 289, 528), 18)
+	rotulo("Difficulty", r(52, 508, 289, 528), 18)
 	_diff_group = grupo_radio(DIFFS, Vector2(86, 534), 36.0, 1)
 
 	# Rodapé centro: World Size
 	rotulo("World Size", r(375, 508, 600, 528), 18)
-	botao("Normal", r(379, 566, 471, 640), func() -> void: _large_map = false; _rollover_label.text = "Tamanho de mapa: Normal.")
-	botao("Large", r(487, 541, 612, 640), func() -> void: _large_map = true; _rollover_label.text = "Tamanho de mapa: Grande.")
+	botao("", r(379, 566, 471, 640), func() -> void: _large_map = false; _rollover_label.text = "Tamanho de mapa: Normal.")
+	botao("", r(487, 541, 612, 640), func() -> void: _large_map = true; _rollover_label.text = "Tamanho de mapa: Grande.")
 	rotulo("Normal", r(375, 647, 476, 667), 14, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
 	rotulo("Large", r(499, 647, 600, 667), 14, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
 
 	# Rodapé direito: Rollover Section
-	_rollover_label = rotulo("Use as setas ▲/▼ para escolher o Deus Maior e o Mapa Aleatório.", r(668, 522, 976, 691), 15)
+	_rollover_label = rotulo("Use as setas ▲/▼ para escolher o Deus Maior e o Mapa Aleatório.", r(668, 522, 940, 691), 15)
 	_rollover_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 
 	# Botões inferiores: Start / Quit
