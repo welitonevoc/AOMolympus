@@ -55,7 +55,7 @@ func _montar() -> void:
 	gb_style.border_color = Color("b69a61")
 	gb_style.set_border_width_all(2)
 	god_box.add_theme_stylebox_override("panel", gb_style)
-	tela.add_child(god_box)
+	canvas.add_child(god_box)
 	var god_center := Label.new()
 	god_center.name = "GodCenterPreview"
 	god_center.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -74,7 +74,7 @@ func _montar() -> void:
 	_map_preview.size = r(351, 189, 607, 445).size
 	_map_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	_map_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
-	tela.add_child(_map_preview)
+	canvas.add_child(_map_preview)
 	botao("▲", r(608, 267, 634, 315), func() -> void: _cycle_map(-1))
 	botao("▼", r(608, 316, 634, 364), func() -> void: _cycle_map(1))
 	_map_name_label = rotulo("", r(328, 450, 638, 482), 20, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
