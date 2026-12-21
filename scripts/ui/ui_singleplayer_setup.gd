@@ -212,6 +212,7 @@ func _open_map_picker() -> void:
 		tr.offset_bottom = float(bp["ob"])
 		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.z_index = 5
 		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		backdrop.add_child(tr)
 
