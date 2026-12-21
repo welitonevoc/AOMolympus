@@ -137,10 +137,20 @@ func _open_map_picker() -> void:
 		_refresh_map()
 	)
 
+func _god_icon_path(god_name: String) -> String:
+	var key: String = god_name.to_lower()
+	if key == "hades":
+		return "res://assets/textures/misc/god major hades icon 128.png"
+	if key == "rá" or key == "ra":
+		return "res://assets/textures/misc/god major ra icon 128.png"
+	if key == "loki":
+		return "res://assets/textures/misc/god major loki icon 128.png"
+	return ""
+
 func _open_god_picker() -> void:
 	var entries: Array[Dictionary] = []
 	for g: String in GODS:
-		entries.append({"label": g, "texture": ""})
+		entries.append({"label": g, "texture": _god_icon_path(g)})
 	_show_grid_picker("ESCOLHA O DEUS MAIOR", entries, 4, func(idx: int) -> void:
 		_god_index = idx
 		_refresh_god()
@@ -205,13 +215,6 @@ func _show_grid_picker(title_text: String, entries: Array[Dictionary], columns: 
 			btn.expand_icon = true
 			btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
 			btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
-		var st := StyleBoxFlat.new()
-		st.bg_color = Color("0d2236")
-		st.border_color = Color("b69a61")
-		st.set_border_width_all(1)
-		st.set_corner_radius_all(4)
-		btn.add_theme_stylebox_override("normal", st)
-		btn.add_theme_color_override("font_color", Color("#f3e5bd"))
 		var idx: int = i
 		btn.pressed.connect(func() -> void:
 			on_pick.call(idx)
