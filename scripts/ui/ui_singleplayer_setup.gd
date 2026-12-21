@@ -147,11 +147,42 @@ func _open_map_picker() -> void:
 
 	var margin := MarginContainer.new()
 	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	margin.add_theme_constant_override("margin_left", 24)
-	margin.add_theme_constant_override("margin_right", 24)
-	margin.add_theme_constant_override("margin_top", 16)
-	margin.add_theme_constant_override("margin_bottom", 16)
+	margin.add_theme_constant_override("margin_left", 36)
+	margin.add_theme_constant_override("margin_right", 36)
+	margin.add_theme_constant_override("margin_top", 28)
+	margin.add_theme_constant_override("margin_bottom", 28)
 	backdrop.add_child(margin)
+
+	# Moldura original de pedra/tijolos (8 pecas de uimappicker.xmb)
+	var bbase := "res://assets/textures/ui/aom_original/"
+	var bpieces: Array[Dictionary] = [
+		{"f": "ui_border_top_left_corner.png", "al": 0.0, "at": 0.0, "ar": 0.0, "ab": 0.0, "ol": 0.0, "ot": 0.0, "or": 32.0, "ob": 32.0},
+		{"f": "ui_border_top_right_corner.png", "al": 1.0, "at": 0.0, "ar": 1.0, "ab": 0.0, "ol": -32.0, "ot": 0.0, "or": 0.0, "ob": 32.0},
+		{"f": "ui_border_bottom_left_corner.png", "al": 0.0, "at": 1.0, "ar": 0.0, "ab": 1.0, "ol": 0.0, "ot": -32.0, "or": 32.0, "ob": 0.0},
+		{"f": "ui_border_bottom_right_corner.png", "al": 1.0, "at": 1.0, "ar": 1.0, "ab": 1.0, "ol": -32.0, "ot": -32.0, "or": 0.0, "ob": 0.0},
+		{"f": "ui_border_top_middle.png", "al": 0.0, "at": 0.0, "ar": 1.0, "ab": 0.0, "ol": 32.0, "ot": 0.0, "or": -32.0, "ob": 24.0},
+		{"f": "ui_border_bottom_middle.png", "al": 0.0, "at": 1.0, "ar": 1.0, "ab": 1.0, "ol": 32.0, "ot": -24.0, "or": -32.0, "ob": 0.0},
+		{"f": "ui_border_left_middle.png", "al": 0.0, "at": 0.0, "ar": 0.0, "ab": 1.0, "ol": 0.0, "ot": 32.0, "or": 28.0, "ob": -32.0},
+		{"f": "ui_border_right_middle.png", "al": 1.0, "at": 0.0, "ar": 1.0, "ab": 1.0, "ol": -28.0, "ot": 32.0, "or": 0.0, "ob": -32.0},
+	]
+	for bp: Dictionary in bpieces:
+		var bp_path: String = bbase + String(bp["f"])
+		if not ResourceLoader.exists(bp_path):
+			continue
+		var tr := TextureRect.new()
+		tr.texture = load(bp_path) as Texture2D
+		tr.anchor_left = float(bp["al"])
+		tr.anchor_top = float(bp["at"])
+		tr.anchor_right = float(bp["ar"])
+		tr.anchor_bottom = float(bp["ab"])
+		tr.offset_left = float(bp["ol"])
+		tr.offset_top = float(bp["ot"])
+		tr.offset_right = float(bp["or"])
+		tr.offset_bottom = float(bp["ob"])
+		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tr.stretch_mode = TextureRect.STRETCH_SCALE
+		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		backdrop.add_child(tr)
 
 	var root := VBoxContainer.new()
 	root.add_theme_constant_override("separation", 10)
