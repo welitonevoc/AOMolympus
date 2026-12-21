@@ -17,6 +17,7 @@ var _visibility_opt: OptionButton
 var _god_index: int = 0
 var _map_index: int = 0
 var _god_name_label: Label
+var _god_preview: TextureRect
 var _map_name_label: Label
 var _map_preview: TextureRect
 var _map_ids: Array[String] = []
@@ -47,22 +48,22 @@ func _montar() -> void:
 
 	# Centro esquerdo: Civilização / Deus (49..305, 189..445)
 	botao("Select Civ", r(66, 154, 290, 184), _open_god_picker)
-	var god_box := PanelContainer.new()
-	god_box.position = r(49, 189, 305, 445).position
-	god_box.size = r(49, 189, 305, 445).size
-	var gb_style := StyleBoxFlat.new()
-	gb_style.bg_color = Color("0d2236")
-	gb_style.border_color = Color("b69a61")
-	gb_style.set_border_width_all(2)
-	god_box.add_theme_stylebox_override("panel", gb_style)
-	canvas.add_child(god_box)
-	var god_center := Label.new()
-	god_center.name = "GodCenterPreview"
-	god_center.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	god_center.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	god_center.add_theme_font_size_override("font_size", 28)
-	god_center.add_theme_color_override("font_color", Color("#f3e5bd"))
-	god_box.add_child(god_center)
+	_god_preview = TextureRect.new()
+	_god_preview.position = r(49, 189, 305, 445).position
+	_god_preview.size = r(49, 189, 305, 445).size
+	_god_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_god_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	canvas.add_child(_god_preview)
+	var god_ring_path := "res://assets/textures/ui/aom_original/ui_map_boarder_template_256x256.png"
+	if ResourceLoader.exists(god_ring_path):
+		var god_ring := TextureRect.new()
+		god_ring.texture = load(god_ring_path) as Texture2D
+		god_ring.position = r(49, 189, 305, 445).position
+		god_ring.size = r(49, 189, 305, 445).size
+		god_ring.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		god_ring.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		god_ring.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		canvas.add_child(god_ring)
 	botao("▲", r(306, 267, 332, 315), func() -> void: _cycle_god(-1))
 	botao("▼", r(306, 316, 332, 364), func() -> void: _cycle_god(1))
 	_god_name_label = rotulo("", r(37, 450, 317, 482), 20, COR_LABEL, HORIZONTAL_ALIGNMENT_CENTER)
@@ -732,9 +733,9 @@ func _cycle_god(delta: int) -> void:
 func _refresh_god() -> void:
 	var g: String = GODS[_god_index]
 	_god_name_label.text = g
-	var preview := find_child("GodCenterPreview", true, false) as Label
-	if preview != null:
-		preview.text = g.to_upper()
+	if _god_preview != null:
+		var ipath: String = _god_icon_path(g)
+		_god_preview.texture = load(ipath) as Texture2D if not ipath.is_empty() and ResourceLoader.exists(ipath) else null
 
 func _cycle_map(delta: int) -> void:
 	if _map_ids.is_empty():
