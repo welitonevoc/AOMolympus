@@ -186,7 +186,7 @@ func _montar_submenus() -> void:
 		{"rotulo": "CARREGAR JOGO", "sinal": um_jogador_solicitado},
 	])
 	_submenus["um_jogador"] = _criar_submenu("UM JOGADOR", [
-		{"rotulo": "MAPA ALEATÓRIO", "sinal": um_jogador_solicitado},
+		{"rotulo": "MAPA ALEATÓRIO", "sinal": um_jogador_solicitado, "submenu": "skirmish_setup"},
 		{"rotulo": "CAMPANHA AoM", "sinal": campanha_solicitada, "submenu": "campaign_select"},
 		{"rotulo": "CAMPANHA TITANS", "sinal": campanha_solicitada, "submenu": "campaign_select"},
 		{"rotulo": "CARREGAR CENÁRIO", "sinal": um_jogador_solicitado},
@@ -299,7 +299,7 @@ func _montar_submenus() -> void:
 	_submenus["mais"] = _criar_submenu("MAIS", [
 		{"rotulo": "JOGOS GRAVADOS", "sinal": tutorial_solicitado},
 		{"rotulo": "EDITOR", "sinal": tutorial_solicitado},
-		{"rotulo": "HISTÓRIA", "sinal": tutorial_solicitado},
+		{"rotulo": "HISTÓRIA", "sinal": mais_solicitado, "submenu": "history_screen"},
 		{"rotulo": "FILMES", "sinal": mais_solicitado, "submenu": "filmes"},
 		{"rotulo": "SOBRE O AoM", "sinal": tutorial_solicitado},
 		{"rotulo": "ATUALIZAR AoM", "sinal": tutorial_solicitado},
@@ -310,7 +310,24 @@ func _montar_submenus() -> void:
 		{"rotulo": "CRÉDITOS AoM", "sinal": tutorial_solicitado},
 		{"rotulo": "CRÉDITOS TITANS", "sinal": tutorial_solicitado},
 	])
+	var history_screen_script := preload("res://scripts/ui/history_screen.gd")
+	var history_ctrl: Control = history_screen_script.new()
+	history_ctrl.visible = false
+	history_ctrl.closed.connect(func() -> void: history_ctrl.visible = false; mostrar_submenu("mais"))
+	add_child(history_ctrl)
+	_submenus["history_screen"] = history_ctrl
+
+	var sp_setup_script := preload("res://scripts/ui/ui_singleplayer_setup.gd")
+	var sp_setup_ctrl: PanelContainer = sp_setup_script.new()
+	sp_setup_ctrl.visible = false
+	sp_setup_ctrl.canceled.connect(func() -> void: sp_setup_ctrl.visible = false; mostrar_submenu("um_jogador"))
+	sp_setup_ctrl.start_requested.connect(func(_cfg: Dictionary) -> void: sp_setup_ctrl.visible = false; um_jogador_solicitado.emit())
+	add_child(sp_setup_ctrl)
+	_submenus["skirmish_setup"] = sp_setup_ctrl
+
 	for chave in _submenus:
+		if chave in ["history_screen", "skirmish_setup"]:
+			continue
 		var sub: Control = _submenus[chave] as Control
 		_canvas.add_child(sub)
 		sub.visible = false
