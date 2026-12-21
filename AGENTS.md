@@ -1,6 +1,6 @@
 # Age of Mythology: Olympus — AGENTS.md
 
-> Versão 4.1. Princípio central: **regras protegem qualidade e segurança, não travam o trabalho**. Nenhuma burocracia opcional (AgEnFK, contagem rígida de arquivos ou falta de skill) deve impedir a conclusão da tarefa.
+> Versão 4.2. Princípio central: **fidelidade ao AoM original (port Windows → Android) sem inventar nada**, e **regras protegem qualidade e segurança, não travam o trabalho**. Nenhuma burocracia opcional (AgEnFK, contagem rígida de arquivos ou falta de skill) deve impedir a conclusão da tarefa.
 
 RTS mitológico 3D em Godot 4 para Android (celular e tablet). Godot 4.x Mobile Renderer, GDScript 2.0 tipado, APK/AAB.
 
@@ -42,14 +42,26 @@ RTS mitológico 3D em Godot 4 para Android (celular e tablet). Godot 4.x Mobile 
 
 ---
 
-## 3. Dados do AoM (referência)
+## 3. Port Fiel & Dados do AoM (Regra Central)
 
+Este projeto é um **port do Age of Mythology original (Windows) para Android (Godot 4)**. Tudo o que precisamos está no AoM original (`AoM/`). **É proibido inventar, imitar, simplificar arbitrariamente ou usar placeholders** para mecânicas, dados, fluxos, textos ou fórmulas que não venham do original.
+
+### Fluxo obrigatório de port (antes de criar ou alterar sistemas)
+1. **Analise `extraido/` primeiro:** procure se o dado, script, config, fórmula ou asset já está extraído em `extraido/` para reaproveitar o trabalho existente.
+2. **Extraia de `AoM/` se faltar:** se não estiver em `extraido/`, consulte/extraia de `AoM/` (incluindo análise de binários `.exe`/`.dll` quando necessário) e **salve tudo em `extraido/`**. Se algum dado for realmente inacessível, avise explicitamente — nunca preencha de memória.
+3. **Compare com o nosso código atual:** inspecione os arquivos do projeto (`scripts/`, `scenes/`, `data/`, `ui/`, etc.) para verificar se já existe um equivalente ao original, se está incompleto ou se diverge.
+4. **Avise e porte fielmente:** ao encontrar algo do original que ainda não existe (ou diverge) dentro do escopo da tarefa, **avise claramente o que falta/diverge** e já **implemente o port fiel em GDScript 2.0** (mesma lógica, dados, fórmulas, estados, nomes e fluxos do original).
+
+### Limite de adaptação para Android
+- Mantenha regras, dados, fluxos, textos e estrutura visual o mais fiel possível ao AoM original.
+- Adapte **somente o necessário** para rodar em Android/Godot 4: input touch, resolução/anchors, APIs do motor Godot 4 e otimizações para a meta de 30 FPS.
+
+### Pastas e segurança
 - **AoM original no projeto (`AoM/`):** os arquivos originais do Age of Mythology agora estão dentro da própria pasta do game em `AoM/` (e `/sdcard/aom/` como alternativa). Use `AoM/` **apenas para consulta e extração**, em modo **somente leitura**.
 - **Proibido enviar para o GitHub:** nunca adicione, commite ou faça push de `AoM/` (já ignorado no `.gitignore` como `AoM/` e `AOM/`).
 - **Destino obrigatório das extrações (`extraido/`):** **tudo** que for extraído do AoM original (dados, modelos, animações, texturas, `.bar`, configs, etc.) deve ser salvo dentro de `extraido/` (no Android case-insensitive é o mesmo diretório que `Extraido/`).
-- **Arquivos já extraídos no workspace:** `extraido/` existe no projeto e contém subpastas como `ai/`, `ai2/`, `anim/`, `anim2/`, `data/`, `data2/`, `gamesettings/`, `gamesettings2/`, `gfxconfig/`, `gfxconfig2/`, `godpowers/`, `godpowers2/`, `history/`, `history2/`, `json_convertido/`, `ppdata/`, `re_craft_anything/`, `rm/`, entre outras.
-- **Precedência:** o valor extraído dos arquivos originais prevalece sobre documentação/skills; pastas `*2` (The Titans) prevalecem sobre a base.
-- **Regra de fidelidade:** não invente dados do AoM de memória. Se um dado não estiver em `extraido/` nem em `AoM/`, avise. Consulte `.harness/skills/aom-especialista-completo/` como apoio (e corrija divergências em commit separado `docs(skill): ...`).
+- **Subpastas já existentes em `extraido/`:** `ai/`, `ai2/`, `anim/`, `anim2/`, `data/`, `data2/`, `gamesettings/`, `gamesettings2/`, `gfxconfig/`, `gfxconfig2/`, `godpowers/`, `godpowers2/`, `history/`, `history2/`, `json_convertido/`, `ppdata/`, `re_craft_anything/`, `rm/`, entre outras.
+- **Precedência:** o valor extraído dos arquivos originais prevalece sobre documentação/skills; pastas `*2` (The Titans) prevalecem sobre a base. Consulte `.harness/skills/aom-especialista-completo/` apenas como apoio (e corrija divergências em commit separado `docs(skill): ...`).
 
 ---
 
@@ -121,6 +133,7 @@ Card: nenhum (AgEnFK desativado)
 
 ## Changelog
 
+- **4.2:** adicionada a regra central de **port fiel (Windows → Android)** na seção 3: proibido inventar/imitar/usar placeholders; fluxo obrigatório `extraido/` → `AoM/` (incluindo análise de binários se preciso) → comparar com o código do projeto → avisar lacunas e portar fielmente em GDScript 2.0, adaptando apenas o necessário para Android/Godot 4.
 - **4.1:** documentado que o AoM original está agora em `AoM/` dentro do projeto (somente consulta/extração, proibido enviar ao GitHub, protegido no `.gitignore`) e que tudo o que for extraído deve ir para `extraido/`.
 - **4.0:** removido o limite rígido de 3 arquivos por tarefa (permite 12+ arquivos em mudanças integradas/refatorações); removida a trava de parar por falta de skill; carregamento de skills agnóstico de harness; corrigida documentação de `extraido/` (agora existente); adicionado alerta de segurança sobre `sync-to-device.sh` (`rsync --delete`); fluxo de validação/autonomia mais claro para qualquer IA.
 - **3.0:** doc enxuto; AgEnFK opcional e não bloqueante; caminho correto `/sdcard/aom`; verificador validado (0 erros); hook `Card:` explicado.
