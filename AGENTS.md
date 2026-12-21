@@ -1,66 +1,79 @@
 # Age of Mythology: Olympus — AGENTS.md
 
-> Versão 3.0. Regra de ouro: **AgEnFK não trava o trabalho**. Se ele falhar, siga sem card.
+> Versão 4.1. Princípio central: **regras protegem qualidade e segurança, não travam o trabalho**. Nenhuma burocracia opcional (AgEnFK, contagem rígida de arquivos ou falta de skill) deve impedir a conclusão da tarefa.
 
 RTS mitológico 3D em Godot 4 para Android (celular e tablet). Godot 4.x Mobile Renderer, GDScript 2.0 tipado, APK/AAB.
 
-Workspace: `/storage/emulated/0/Documents/age of mythology olympus`
-Código e identificadores em inglês; documentação, commits e respostas em português.
+- **Workspace:** `/storage/emulated/0/Documents/age of mythology olympus` (também acessível em `/sdcard/Documents/age of mythology olympus`).
+- **Idioma:** código e identificadores em inglês; documentação, commits e respostas em português.
 
 ---
 
-## 1. Fluxo
+## 1. Fluxo de trabalho
 
-1. **Entenda** o pedido: objetivo, arquivos e restrições. Pedido vago → uma pergunta objetiva e declare a suposição.
-2. **Skill**: para código ou dados, carregue a skill antes de planejar ou editar. Dúvida → `gamedev-router`. Se for código/dados e não houver skill, pare e avise.
-3. **Planeje**: passos numerados, arquivos exatos, como validar. Máximo 3 arquivos.
-4. **Edite** só esses arquivos.
-5. **Valide** (seção 4) e commite (seção 5).
-
----
-
-## 2. Regras
-
-- Só `develop`. Nunca commit, push ou merge em `main`.
-- Nunca `git add -A`, `--force` ou reescrever histórico enviado. Rollback = `git revert`.
-- Máximo 3 arquivos por tarefa. Arquivo fora do escopo: não edite, avise.
-- Nunca commite com `verify_olympus.py` falhando. Máximo 3 tentativas; na 4ª, pare.
-- Não invente dados do AoM (seção 3). `/sdcard/aom` é somente leitura.
-- Nunca dois agentes no mesmo arquivo ao mesmo tempo.
-- Nunca commit `.env`, chaves de API ou segredos.
-- O verificador é estático: para IA e combate, teste manual no aparelho ou use cena de teste.
-
-### Regras de Godot 4 (o verificador cobre)
-
-- `mesh.surface_get_material(i)` ou `get_surface_override_material(i)` — nunca `mesh.get_surface_material(i)`.
-- `class_name` diferente de todo Autoload do `project.godot`.
-- `x as MeuEnum` — nunca `MeuEnum(x)`.
-- `String(node.name)` antes de métodos de `String` em `StringName`.
-- Sempre tipar variáveis e retornos.
+1. **Entenda** o pedido: objetivo, arquivos envolvidos e restrições. Só pergunte se houver ambiguidade real que mude o resultado; em caso de detalhe menor, declare a suposição e avance.
+2. **Contexto e Skills** *(quando útil)*: leia os arquivos relevantes e, se houver uma skill em `.harness/skills/<nome>/SKILL.md` que ajude na tarefa, consulte-a antes de editar. Se não houver skill específica, siga normalmente as convenções do projeto e do Godot 4 — **não pare por falta de skill**.
+3. **Planeje** em passos curtos e diretos (arquivos que serão criados/alterados e como validar). **Não há limite fixo de arquivos por tarefa**: se a mudança exigir 1, 5, 12 ou mais arquivos (refatorações, UI multi-diálogo, sistemas integrados, etc.), execute todos os necessários dentro do escopo pedido. Para mudanças muito grandes, agrupe em etapas ou commits lógicos.
+4. **Edite** mantendo o foco no que foi pedido. Se encontrar um bug crítico ou dependência necessária em outro arquivo para a tarefa funcionar corretamente, inclua-o e mencione no resumo. Evite apenas alterações cosméticas ou não relacionadas.
+5. **Valide** (seção 4) e **commite** (seção 5) quando solicitado ou ao concluir a tarefa.
 
 ---
 
-## 3. Dados do AoM
+## 2. Regras essenciais
 
-- Modelos: `/sdcard/aom/` (somente leitura). Dados originais: `/sdcard/aom/data/*.bar`.
-- `/sdcard/age of mythology olympus/Extraido/` **não existe** hoje; não assuma que existe.
-- Comece por `aom-especialista-completo` (skill e `references/`). O valor extraído do original prevalece sobre a skill; pastas `*2` (The Titans) prevalecem sobre a base.
-- Caminho inexistente ou dado divergente: avise, não preencha de memória. Se a skill estiver errada, corrija em commit separado `docs(skill): ...`.
+### Segurança e Git
+- Trabalhe somente na branch `develop`. Nunca faça commit, push ou merge em `main`.
+- Nunca use `git add -A` (adicione arquivos explicitamente), `git push --force` ou reescrita de histórico já enviado. Rollback = `git revert`.
+- Nunca commite `.env`, chaves de API, segredos ou artefatos temporários de build/log.
+- `AoM/` (cópia local do AoM original na raiz do projeto) e `/sdcard/aom` são **somente leitura** e **NÃO devem ser enviados para o GitHub** (`AoM/` e `AOM/` já estão no `.gitignore`). Nunca modifique ou apague arquivos originais.
+- Em trabalho paralelo com múltiplos agentes, não edite o mesmo arquivo ao mesmo tempo.
+
+### Escopo e autonomia
+- **Sem limite artificial de arquivos:** tarefas podem tocar quantos arquivos forem necessários para entregar a solução completa e consistente.
+- **Verificador antes do commit:** não commite com `verify_olympus.py` falhando. Se após 3 tentativas de correção o erro persistir, pare, mostre o erro exato e peça orientação.
+- **Limitações de ambiente:** o verificador é estático. Se você não conseguir testar diretamente no aparelho/editor Godot, conclua o código, rode a validação estática e informe claramente o que ficou para teste manual no device.
+
+### Regras de Godot 4 (cobradas pelo verificador)
+- Use `mesh.surface_get_material(i)` ou `get_surface_override_material(i)` — nunca `mesh.get_surface_material(i)`.
+- `class_name` deve ser diferente de todo Autoload registrado em `project.godot`.
+- Use `x as MeuEnum` — nunca `MeuEnum(x)`.
+- Converta `String(node.name)` antes de chamar métodos de `String` em `StringName`.
+- Sempre tipar variáveis, parâmetros e retornos em GDScript 2.0.
+
+---
+
+## 3. Dados do AoM (referência)
+
+- **AoM original no projeto (`AoM/`):** os arquivos originais do Age of Mythology agora estão dentro da própria pasta do game em `AoM/` (e `/sdcard/aom/` como alternativa). Use `AoM/` **apenas para consulta e extração**, em modo **somente leitura**.
+- **Proibido enviar para o GitHub:** nunca adicione, commite ou faça push de `AoM/` (já ignorado no `.gitignore` como `AoM/` e `AOM/`).
+- **Destino obrigatório das extrações (`extraido/`):** **tudo** que for extraído do AoM original (dados, modelos, animações, texturas, `.bar`, configs, etc.) deve ser salvo dentro de `extraido/` (no Android case-insensitive é o mesmo diretório que `Extraido/`).
+- **Arquivos já extraídos no workspace:** `extraido/` existe no projeto e contém subpastas como `ai/`, `ai2/`, `anim/`, `anim2/`, `data/`, `data2/`, `gamesettings/`, `gamesettings2/`, `gfxconfig/`, `gfxconfig2/`, `godpowers/`, `godpowers2/`, `history/`, `history2/`, `json_convertido/`, `ppdata/`, `re_craft_anything/`, `rm/`, entre outras.
+- **Precedência:** o valor extraído dos arquivos originais prevalece sobre documentação/skills; pastas `*2` (The Titans) prevalecem sobre a base.
+- **Regra de fidelidade:** não invente dados do AoM de memória. Se um dado não estiver em `extraido/` nem em `AoM/`, avise. Consulte `.harness/skills/aom-especialista-completo/` como apoio (e corrija divergências em commit separado `docs(skill): ...`).
 
 ---
 
 ## 4. Validar
 
-1. `python3 scripts/pipeline/verify_olympus.py` → **0 erros**. Estado atual: 0 erros e 2 avisos conhecidos (texturas do avatar de Zeus).
-2. Se mexeu em `scripts/`, `scenes/` ou `models/civilizations/`: `bash sync-to-device.sh`.
-3. Teste o que foi pedido no aparelho (UI, jogo ou build).
-4. Performance (meta): 30 FPS estáveis em aparelho médio (25 mínimo), ≤ 300 draw calls, memória estável entre partidas. Degradação deve ser reportada no commit.
+1. **Verificação estática (obrigatória antes de commitar):**
+   ```bash
+   python3 scripts/pipeline/verify_olympus.py
+   ```
+   Meta: **0 erros** (avisos conhecidos de texturas do avatar de Zeus podem existir).
+2. **Sincronização (`sync-to-device.sh`):**
+   > **Cuidado:** `sync-to-device.sh` copia com `rsync --delete` de `/root/Documents/deepseek-harness/default-workspace/age of mythology olympus` para `/sdcard/Documents/age of mythology olympus`.
+   - Se você **já está editando direto** em `/storage/emulated/0/Documents/age of mythology olympus` (ou `/sdcard/Documents/...`), **NÃO rode** `sync-to-device.sh` (pode falhar ou sobrescrever trabalho).
+   - Rode apenas se estiver trabalhando no workspace espelhado de `deepseek-harness`.
+3. **Teste funcional:** valide no aparelho/Godot o que foi alterado (UI, combate, IA ou build), ou informe o roteiro manual caso não tenha acesso ao device.
+4. **Meta de performance (Android):** 30 FPS estáveis em aparelho médio (25 mínimo), ≤ 300 draw calls e memória estável entre partidas. Reporte qualquer degradação percebida no commit.
 
 ---
 
 ## 5. Commit e push
 
-`git add <arquivos>` explícito. Formato:
+Adicione arquivos explicitamente com `git add <arquivo1> <arquivo2> ...` (use `git branch --show-current` para confirmar `develop`).
+
+Formato exigido pelo hook `commit-msg`:
 
 ```
 feat(ui): ancorar botão construir em telas pequenas
@@ -71,47 +84,44 @@ feat(ui): ancorar botão construir em telas pequenas
 Card: nenhum (AgEnFK desativado)
 ```
 
-Tipos: `feat`, `fix`, `refactor`, `docs`, `chore`, `perf`; área em minúsculo.
-
-`git branch --show-current` deve mostrar `develop`, então `git push origin develop`.
-
-- Conflito: não force; resolva ou avise.
-- Commit ruim já enviado: `git revert <hash>`.
-- O hook `commit-msg` exige a linha `Card:` — mantenha a acima.
+- **Tipos permitidos:** `feat`, `fix`, `refactor`, `docs`, `chore`, `perf` (área em minúsculo: `[a-z0-9_-]+`).
+- **Linha `Card:`** é obrigatória pelo hook `commit-msg`. Use `Card: nenhum (AgEnFK desativado)` quando não houver card.
+- **Push:** `git push origin develop`. Em caso de conflito, não force — resolva ou avise. Para desfazer commit enviado: `git revert <hash>`.
 
 ---
 
-## 6. AgEnFK (opcional)
+## 6. AgEnFK (opcional e desativado por padrão)
 
-- O que: gestão de cards/tarefas. Wrapper `./agenfk` na raiz; build em `/data/user/0/com.androidharness.app/files/linux/agenfk-src`; dashboard `http://localhost:3000`.
-- Use **só** se o dono autorizar. Modo padrão: desativado, sem cards e sem gatekeeper.
-- **Nunca bloqueia trabalho**: se a CLI ou um hook falhar, continue sem card e mencione isso no commit ou na resposta. Não pare por causa dele.
-- Use apenas o CLI (`agenfk list`, `create`, `verify`). Não leia `.agenfk/db.sqlite` nem use `curl`.
-- Antes de desativar ou desinstalar: `cp -r .agenfk .agenfk.bak`. Para desligar, desligue no próprio AgEnFK — não apague a pasta.
-- Cards servem para trabalho grande ou multi-arquivo, e só se você pedir.
-
----
-
-## 7. Skills
-
-- `.harness/skills/<nome>/SKILL.md`, índice em `.harness/skills/README.md`.
-- Carregue com `skill_view(name=...)` antes de planejar ou editar código. Referências: `file_path="references/..."`.
-- Escolha pela intenção; a mais específica vence. Máximo 1 principal e 2 de apoio.
-- Comuns: `godot-gdscript`, `godot-nodes-scenes`, `godot-signals-groups`, `godot-ui-control`, `game-ui-ux`, `game-ai`, `game-feel`, `audio-design`, `aom-especialista-completo`, `balance-check`, `perf-profile`, `android-build`.
+- Ferramenta opcional de gestão de cards (`./agenfk` na raiz; dashboard `http://localhost:3000`).
+- **Modo padrão: desativado.** Só use se o usuário pedir explicitamente.
+- **Nunca bloqueia o trabalho:** se a CLI ou um hook do AgEnFK falhar, siga sem card e mencione no commit ou na resposta.
+- Quando ativo, use apenas o CLI (`agenfk list`, `create`, `verify`). Não leia `.agenfk/db.sqlite` diretamente nem use `curl`.
+- Antes de desativar/desinstalar: `cp -r .agenfk .agenfk.bak`. Não apague a pasta `.agenfk` manualmente.
 
 ---
 
-## 8. Hooks de git (já instalados)
+## 7. Skills (`.harness/skills/`)
 
-- `pre-commit`: bloqueia commit em `main`.
-- `commit-msg`: exige `tipo(área): resumo` + linha `Card:`.
-- `pre-push`: bloqueia `main` e push não fast-forward.
-- Reinstale com `bash scripts/hooks/install_hooks.sh`.
-- Se um hook do AgEnFK bloquear sem necessidade, desative esse hook — não mude o commit para passar por ele. A regra de não usar `--force` continua.
+- Índice: `.harness/skills/README.md`. Arquivos: `.harness/skills/<nome>/SKILL.md` (com referências em `references/`).
+- Como carregar: use a ferramenta nativa de leitura de skill do seu harness (ex.: `skill_view`) ou leia diretamente o arquivo `.harness/skills/<nome>/SKILL.md` com a ferramenta de leitura de arquivos.
+- **Sem limite rígido de skills:** escolha a mais específica e, se precisar, combine outras de apoio.
+- Principais: `godot-gdscript`, `godot-nodes-scenes`, `godot-signals-groups`, `godot-ui-control`, `game-ui-ux`, `game-ai`, `game-feel`, `audio-design`, `aom-especialista-completo`, `balance-check`, `perf-profile`, `android-build`.
+
+---
+
+## 8. Hooks de Git (`scripts/hooks/install_hooks.sh`)
+
+- `pre-commit`: bloqueia commit direto em `main`.
+- `commit-msg`: exige `tipo(área): resumo` + linha `Card: <valor>`.
+- `pre-push`: bloqueia push para `main` e push não fast-forward.
+- Reinstalação: `bash scripts/hooks/install_hooks.sh`.
+- Se algum hook opcional do AgEnFK travar um commit válido sem motivo, informe e desative apenas esse hook (mantendo as regras de `develop` e sem `--force`).
 
 ---
 
 ## Changelog
 
+- **4.1:** documentado que o AoM original está agora em `AoM/` dentro do projeto (somente consulta/extração, proibido enviar ao GitHub, protegido no `.gitignore`) e que tudo o que for extraído deve ir para `extraido/`.
+- **4.0:** removido o limite rígido de 3 arquivos por tarefa (permite 12+ arquivos em mudanças integradas/refatorações); removida a trava de parar por falta de skill; carregamento de skills agnóstico de harness; corrigida documentação de `extraido/` (agora existente); adicionado alerta de segurança sobre `sync-to-device.sh` (`rsync --delete`); fluxo de validação/autonomia mais claro para qualquer IA.
 - **3.0:** doc enxuto; AgEnFK opcional e não bloqueante; caminho correto `/sdcard/aom`; verificador validado (0 erros); hook `Card:` explicado.
 - **2.2:** modo AgEnFK `desativado`; separação entre regras de jogo e de gestão.
