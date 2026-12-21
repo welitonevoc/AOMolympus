@@ -57,6 +57,19 @@ func _ready() -> void:
 	mostrar_menu_principal()
 
 func _montar_canvas() -> void:
+	var epic_bg := TextureRect.new()
+	epic_bg.name = "OlympusEpicBackground"
+	var epic_bg_path := "res://assets/images/loading_titans.png"
+	if ResourceLoader.exists(epic_bg_path):
+		epic_bg.texture = load(epic_bg_path) as Texture2D
+	epic_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	epic_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	epic_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	epic_bg.modulate = Color(0.55, 0.58, 0.68, 1.0)
+	epic_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	epic_bg.z_index = -1
+	add_child(epic_bg)
+
 	_canvas = Control.new()
 	_canvas.name = "TitansMenuCanvas"
 	_canvas.anchor_left = 0.5
