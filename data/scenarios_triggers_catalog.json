@@ -1,0 +1,78 @@
+{
+  "scenarios_count": 10,
+  "triggers_count": 4,
+  "scenarios": [
+    {
+      "id": "~aom_pgs_atlantis",
+      "file": "extraido/scenarios2/~aom_pgs_atlantis.scx",
+      "size_bytes": 32898
+    },
+    {
+      "id": "~aom_pgs_atlantis2",
+      "file": "extraido/scenarios2/~aom_pgs_atlantis2.scx",
+      "size_bytes": 41313
+    },
+    {
+      "id": "~aom_pgs_egypt",
+      "file": "extraido/scenarios2/~aom_pgs_egypt.scx",
+      "size_bytes": 45658
+    },
+    {
+      "id": "~aom_pgs_greece",
+      "file": "extraido/scenarios2/~aom_pgs_greece.scx",
+      "size_bytes": 35412
+    },
+    {
+      "id": "~aom_pgs_midgard",
+      "file": "extraido/scenarios2/~aom_pgs_midgard.scx",
+      "size_bytes": 39207
+    },
+    {
+      "id": "~aom_pgs_olympus",
+      "file": "extraido/scenarios2/~aom_pgs_olympus.scx",
+      "size_bytes": 17802
+    },
+    {
+      "id": "~aom_pgs_swamp",
+      "file": "extraido/scenarios2/~aom_pgs_swamp.scx",
+      "size_bytes": 17793
+    },
+    {
+      "id": "~aom_pgs_tundra",
+      "file": "extraido/scenarios2/~aom_pgs_tundra.scx",
+      "size_bytes": 17798
+    },
+    {
+      "id": "~aom_pgs_underworld",
+      "file": "extraido/scenarios2/~aom_pgs_underworld.scx",
+      "size_bytes": 25051
+    },
+    {
+      "id": "~aom_pgs_water",
+      "file": "extraido/scenarios2/~aom_pgs_water.scx",
+      "size_bytes": 31811
+    }
+  ],
+  "triggers": [
+    {
+      "id": "basicvcnomain",
+      "file": "extraido/trigger2/basicvcnomain.xs",
+      "size_bytes": 3515
+    },
+    {
+      "id": "rmsuddendeathvc",
+      "file": "extraido/trigger2/rmsuddendeathvc.xs",
+      "size_bytes": 1117
+    },
+    {
+      "id": "typetest",
+      "file": "extraido/trigger2/typetest.XMB",
+      "size_bytes": 14277
+    },
+    {
+      "id": "typetest",
+      "file": "extraido/trigger2/typetest.xml",
+      "size_bytes": 65760
+    }
+  ]
+}
