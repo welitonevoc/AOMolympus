@@ -318,7 +318,7 @@ func _montar_submenus() -> void:
 	_submenus["history_screen"] = history_ctrl
 
 	var sp_setup_script := preload("res://scripts/ui/ui_singleplayer_setup.gd")
-	var sp_setup_ctrl: PanelContainer = sp_setup_script.new()
+	var sp_setup_ctrl: Control = sp_setup_script.new()
 	sp_setup_ctrl.visible = false
 	sp_setup_ctrl.canceled.connect(func() -> void: sp_setup_ctrl.visible = false; mostrar_submenu("um_jogador"))
 	sp_setup_ctrl.start_requested.connect(func(_cfg: Dictionary) -> void: sp_setup_ctrl.visible = false; um_jogador_solicitado.emit())
