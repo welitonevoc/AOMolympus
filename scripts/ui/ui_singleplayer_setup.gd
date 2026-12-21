@@ -165,9 +165,31 @@ func _open_map_picker() -> void:
 	title.add_theme_font_size_override("font_size", 20)
 	title.add_theme_color_override("font_color", Color("#f3e5bd"))
 	hdr.add_child(title)
+	var btn_tex_path := "res://assets/textures/ui/aom_original/ui_pregame_button.png"
+	var aom_btn_style: StyleBoxTexture = null
+	if ResourceLoader.exists(btn_tex_path):
+		var atlas := AtlasTexture.new()
+		var bt := load(btn_tex_path) as Texture2D
+		atlas.atlas = bt
+		atlas.region = Rect2(0.0, 0.0, bt.get_width() * 0.68, bt.get_height() * 0.5)
+		aom_btn_style = StyleBoxTexture.new()
+		aom_btn_style.texture = atlas
+		aom_btn_style.texture_margin_left = 10.0
+		aom_btn_style.texture_margin_right = 10.0
+		aom_btn_style.texture_margin_top = 4.0
+		aom_btn_style.texture_margin_bottom = 4.0
+	var style_aom_btn := func(b: Button) -> void:
+		if aom_btn_style != null:
+			b.add_theme_stylebox_override("normal", aom_btn_style)
+			b.add_theme_stylebox_override("hover", aom_btn_style)
+			b.add_theme_stylebox_override("pressed", aom_btn_style)
+			b.add_theme_stylebox_override("focus", aom_btn_style)
+			b.add_theme_color_override("font_color", Color8(18, 44, 66))
+
 	var prev_btn := Button.new()
 	prev_btn.text = "←"
-	prev_btn.custom_minimum_size = Vector2(44.0, 32.0)
+	prev_btn.custom_minimum_size = Vector2(56.0, 32.0)
+	style_aom_btn.call(prev_btn)
 	hdr.add_child(prev_btn)
 	var page_lbl := Label.new()
 	page_lbl.custom_minimum_size.x = 84.0
@@ -176,7 +198,8 @@ func _open_map_picker() -> void:
 	hdr.add_child(page_lbl)
 	var next_btn := Button.new()
 	next_btn.text = "→"
-	next_btn.custom_minimum_size = Vector2(44.0, 32.0)
+	next_btn.custom_minimum_size = Vector2(56.0, 32.0)
+	style_aom_btn.call(next_btn)
 	hdr.add_child(next_btn)
 	root.add_child(HSeparator.new())
 
@@ -199,11 +222,13 @@ func _open_map_picker() -> void:
 	footer.add_child(desc_box)
 	var ok_btn := Button.new()
 	ok_btn.text = "Aceitar"
-	ok_btn.custom_minimum_size = Vector2(130.0, 38.0)
+	ok_btn.custom_minimum_size = Vector2(140.0, 38.0)
+	style_aom_btn.call(ok_btn)
 	footer.add_child(ok_btn)
 	var cancel_btn := Button.new()
 	cancel_btn.text = "Cancelar"
-	cancel_btn.custom_minimum_size = Vector2(130.0, 38.0)
+	cancel_btn.custom_minimum_size = Vector2(140.0, 38.0)
+	style_aom_btn.call(cancel_btn)
 	footer.add_child(cancel_btn)
 
 	var render_page := func() -> void:
