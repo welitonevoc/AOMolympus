@@ -121,9 +121,6 @@ func _load_official_maps() -> void:
 					_map_names.append(String(m.get("name", "")))
 
 func _open_map_picker() -> void:
-	var picker_script := preload("res://scripts/ui/mp_choice_picker.gd")
-	var picker := picker_script.new()
-	add_child(picker)
 	var entries: Array[Dictionary] = []
 	for i: int in range(_map_ids.size()):
 		var mid: String = _map_ids[i].replace(" ", "_")
@@ -135,28 +132,92 @@ func _open_map_picker() -> void:
 			"label": _map_names[i],
 			"texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % mid,
 		})
-	picker.choice_confirmed.connect(func(idx: int) -> void:
+	_show_grid_picker("ESCOLHA O MAPA", entries, 5, func(idx: int) -> void:
 		_map_index = idx
 		_refresh_map()
-		picker.queue_free()
 	)
-	picker.canceled.connect(picker.queue_free)
-	picker.open_picker("Escolha o Mapa", entries, _map_index)
 
 func _open_god_picker() -> void:
-	var picker_script := preload("res://scripts/ui/mp_choice_picker.gd")
-	var picker := picker_script.new()
-	add_child(picker)
 	var entries: Array[Dictionary] = []
 	for g: String in GODS:
 		entries.append({"label": g, "texture": ""})
-	picker.choice_confirmed.connect(func(idx: int) -> void:
+	_show_grid_picker("ESCOLHA O DEUS MAIOR", entries, 4, func(idx: int) -> void:
 		_god_index = idx
 		_refresh_god()
-		picker.queue_free()
 	)
-	picker.canceled.connect(picker.queue_free)
-	picker.open_picker("Escolha o Deus Maior", entries, _god_index)
+
+func _show_grid_picker(title_text: String, entries: Array[Dictionary], columns: int, on_pick: Callable) -> void:
+	var backdrop := ColorRect.new()
+	backdrop.color = Color(0.02, 0.05, 0.07, 0.72)
+	backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(backdrop)
+
+	var margin := MarginContainer.new()
+	margin.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	margin.add_theme_constant_override("margin_left", 40)
+	margin.add_theme_constant_override("margin_right", 40)
+	margin.add_theme_constant_override("margin_top", 30)
+	margin.add_theme_constant_override("margin_bottom", 30)
+	backdrop.add_child(margin)
+
+	var panel := PanelContainer.new()
+	panel.add_theme_stylebox_override("panel", _panel_style())
+	margin.add_child(panel)
+
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 10)
+	panel.add_child(vbox)
+
+	var title := Label.new()
+	title.text = title_text
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 20)
+	title.add_theme_color_override("font_color", Color("#f3e5bd"))
+	vbox.add_child(title)
+
+	var scroll := ScrollContainer.new()
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	vbox.add_child(scroll)
+
+	var grid := GridContainer.new()
+	grid.columns = columns
+	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	grid.add_theme_constant_override("h_separation", 8)
+	grid.add_theme_constant_override("v_separation", 8)
+	scroll.add_child(grid)
+
+	for i: int in range(entries.size()):
+		var entry: Dictionary = entries[i]
+		var btn := Button.new()
+		btn.custom_minimum_size = Vector2(0.0, 96.0)
+		btn.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		btn.text = String(entry.get("label", ""))
+		var tex_path: String = String(entry.get("texture", ""))
+		if not tex_path.is_empty() and ResourceLoader.exists(tex_path):
+			btn.icon = load(tex_path) as Texture2D
+			btn.expand_icon = true
+			btn.vertical_icon_alignment = VERTICAL_ALIGNMENT_TOP
+			btn.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		var st := StyleBoxFlat.new()
+		st.bg_color = Color("0d2236")
+		st.border_color = Color("b69a61")
+		st.set_border_width_all(1)
+		st.set_corner_radius_all(4)
+		btn.add_theme_stylebox_override("normal", st)
+		btn.add_theme_color_override("font_color", Color("#f3e5bd"))
+		var idx: int = i
+		btn.pressed.connect(func() -> void:
+			on_pick.call(idx)
+			backdrop.queue_free()
+		)
+		grid.add_child(btn)
+
+	var cancel_btn := Button.new()
+	cancel_btn.text = "CANCELAR"
+	cancel_btn.custom_minimum_size.y = 40.0
+	cancel_btn.pressed.connect(backdrop.queue_free)
+	vbox.add_child(cancel_btn)
 
 func _cycle_god(delta: int) -> void:
 	_god_index = (_god_index + delta + GODS.size()) % GODS.size()
