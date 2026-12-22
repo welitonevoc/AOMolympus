@@ -246,10 +246,17 @@ static func _read_camera_cuts(data: PackedByteArray) -> Array:
 		if found < 0:
 			break
 		pos = found + needle.size()
-		# Lê trecho UTF-16LE suficiente para conter os 4 vetores de câmera
+		# Lê trecho UTF-16LE até o primeiro terminador NUL (0x0000) para evitar erro Unicode no Godot 4.8
 		var end: int = mini(data.size(), found + 512)
-		var chunk: PackedByteArray = data.slice(found, end)
-		var text: String = chunk.get_string_from_utf16()
+		var text: String = ""
+		var cursor: int = found
+		while cursor + 1 < end:
+			var code: int = data.decode_u16(cursor)
+			if code == 0:
+				break
+			if code >= 32 and code < 127:
+				text += char(code)
+			cursor += 2
 		var matches: Array[RegExMatch] = rx.search_all(text)
 		if matches.size() >= 4:
 			var cut: Array = []
