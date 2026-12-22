@@ -35,7 +35,7 @@ func _montar() -> void:
 	# Topo: Players, Opponents, Game Type, Visibility
 	rotulo("Players:", r(52, 78, 165, 102), 17)
 	var player_counts: Array[String] = []
-	for n: int in range(2, 13):
+	for n: int in range(2, 9):
 		player_counts.append(str(n))
 	_players_opt = lista_rolagem(player_counts, r(168, 74, 248, 106), 0, 15)
 	botao("Opponents", r(369, 76, 593, 106), func() -> void:
@@ -143,27 +143,22 @@ func _montar() -> void:
 func _load_official_maps() -> void:
 	_map_ids = ["random"]
 	_map_names = ["Random"]
-	var file := FileAccess.open("res://data/random_maps_catalog.json", FileAccess.READ)
-	if file != null:
-		var parsed: Variant = JSON.parse_string(file.get_as_text())
-		if parsed is Dictionary:
-			for m: Variant in parsed.get("maps", []):
-				if m is Dictionary:
-					_map_ids.append(String(m.get("id", "")))
-					_map_names.append(String(m.get("name", "")))
+	for mid: String in AomRandomMapCatalog.get_order():
+		var m: Dictionary = AomRandomMapCatalog.get_map(mid)
+		_map_ids.append(String(m.get("id", mid)))
+		_map_names.append(String(m.get("name", mid)))
 
 func _open_map_picker() -> void:
 	const PER_PAGE: int = 28
 	var entries: Array[Dictionary] = []
 	for i: int in range(_map_ids.size()):
-		var mid: String = _map_ids[i].replace(" ", "_")
-		if mid == "alfheim":
-			mid = "altheim"
-		elif mid == "megaopolis":
-			mid = "megalopolis"
+		var mid: String = _map_ids[i]
+		var tex_path: String = "res://assets/textures/ui/aom_original/ui_map_random_128x128.png"
+		if mid != "random":
+			tex_path = String(AomRandomMapCatalog.get_map(mid).get("icon_128", tex_path))
 		entries.append({
 			"label": _map_names[i],
-			"texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % mid,
+			"texture": tex_path,
 		})
 	var total_pages: int = maxi(1, int(ceil(float(entries.size()) / float(PER_PAGE))))
 	var page_state: Array[int] = [0, _map_index]

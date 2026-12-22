@@ -1913,8 +1913,8 @@ func _build_pantheon_start_overlay() -> void:
 	m_row.add_theme_constant_override("separation", 8)
 	m_scroll.add_child(m_row)
 
-	for mid in OlympusRandomMapPresets.PRESET_ORDER:
-		var m_spec: Dictionary = OlympusRandomMapPresets.get_preset(mid)
+	for mid: String in AomRandomMapCatalog.get_order():
+		var m_spec: Dictionary = AomRandomMapCatalog.get_map(mid)
 		var icon: String = String(m_spec.get("icon", "🗺️"))
 		var m_name: String = String(m_spec.get("name", mid))
 		var m_btn := _make_action_button("%s %s" % [icon, m_name], mid == _chosen_random_map_preset, 185.0, 42.0)
@@ -2319,7 +2319,7 @@ func _select_start_chapter(cid: String) -> void:
 func _select_start_random_map(mid: String) -> void:
 	_chosen_random_map_preset = mid
 	_highlight_choice_group(_random_map_buttons, mid)
-	var spec: Dictionary = OlympusRandomMapPresets.get_preset(mid)
+	var spec: Dictionary = AomRandomMapCatalog.get_map(mid)
 	if not spec.is_empty():
 		var default_biome: String = String(spec.get("default_biome", ""))
 		if not default_biome.is_empty():
@@ -2762,7 +2762,7 @@ func _rebuild_command_grid() -> void:
 							var angle: float = float(moved) * 0.9
 							var off := Vector3(cos(angle) * 4.5, 0.0, sin(angle) * 4.5)
 							ua.global_position = dest.global_position + off
-							ua.global_position.y = BiomeMapGenerator.get_height(ua.global_position.x, ua.global_position.z)
+							ua.global_position.y = AomTerrainRuntime.get_height(ua.global_position.x, ua.global_position.z)
 							moved += 1
 				if moved > 0:
 					AudioDirector.play_sfx_3d("god_power", dest.global_position, GameState.active_pantheon)

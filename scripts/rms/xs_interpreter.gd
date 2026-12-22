@@ -76,7 +76,7 @@ func _tokenize(src: String) -> Array[Token]:
 	var n := src.length()
 	var line := 1
 	while i < n:
-		var ch := src[i]
+		var ch: String = String(src[i])
 		if ch == "\n":
 			line += 1
 			i += 1

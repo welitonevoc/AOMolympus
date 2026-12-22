@@ -42,7 +42,7 @@ func _ready() -> void:
 		position.y = AomOfficialTables.get_active_sea_level()
 	else:
 		# Encaixa a base do recurso perfeitamente na superficie do relevo
-		position.y = BiomeMapGenerator.get_height(position.x, position.z)
+		position.y = AomTerrainRuntime.get_height(position.x, position.z)
 
 	# Camada 2: Recursos coletaveis (colide com CharacterBody3D das unidades e raios do mouse)
 	collision_layer = 2
@@ -198,7 +198,7 @@ func _process(delta: float) -> void:
 		var next_pos: Vector3 = global_position + dir * (3.4 * delta)
 		if not MapEcology.is_water(next_pos.x, next_pos.z):
 			global_position = next_pos
-			global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+			global_position.y = AomTerrainRuntime.get_height(global_position.x, global_position.z)
 		else:
 			_has_move_target = false
 		if _visual_root != null:
@@ -213,7 +213,7 @@ func _process(delta: float) -> void:
 		var next_pos := global_position + _flee_direction * (4.2 * delta)
 		if not MapEcology.is_water(next_pos.x, next_pos.z):
 			global_position = next_pos
-			global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+			global_position.y = AomTerrainRuntime.get_height(global_position.x, global_position.z)
 		else:
 			_flee_direction = -_flee_direction
 			if _visual_root != null and _flee_direction.length_squared() > 0.001:
@@ -240,7 +240,7 @@ func _process(delta: float) -> void:
 			var next_pos := global_position + _graze_direction * (0.85 * delta)
 			if not MapEcology.is_water(next_pos.x, next_pos.z):
 				global_position = next_pos
-				global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+				global_position.y = AomTerrainRuntime.get_height(global_position.x, global_position.z)
 			else:
 				_graze_direction = Vector3.ZERO
 			if _visual_root != null:

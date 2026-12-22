@@ -655,7 +655,7 @@ func start_multiplayer_match(biome_id: String, map_seed: int, map_preset: String
 	var msize: String = map_size if not map_size.is_empty() else GameState.active_map_size
 	var selected_biome: String = biome_id
 	if not preset.is_empty():
-		selected_biome = String(OlympusRandomMapPresets.get_preset(preset).get("default_biome", biome_id))
+		selected_biome = String(AomRandomMapCatalog.get_map(preset).get("default_biome", biome_id))
 	update_match_config(selected_biome, preset, msize, map_seed)
 	reset_net_ids()
 	rpc("rpc_start_match", match_config, connected_players)
@@ -697,7 +697,7 @@ func rpc_start_match(config: Dictionary, players_data: Dictionary) -> void:
 	var map_seed: int = int(config.get("map_seed", 1337))
 	var map_preset: String = String(config.get("map_preset", "acropolis"))
 	var map_size: String = String(config.get("map_size", "standard"))
-	var biome_id: String = String(OlympusRandomMapPresets.get_preset(map_preset).get("default_biome", config.get("biome_id", "mediterranean")))
+	var biome_id: String = String(AomRandomMapCatalog.get_map(map_preset).get("default_biome", config.get("biome_id", "mediterranean")))
 
 	GameState.active_biome = biome_id
 	GameState.active_random_map_preset = map_preset

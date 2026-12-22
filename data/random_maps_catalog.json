@@ -1,221 +1,522 @@
 {
-  "source": "extraido/rm2",
+  "source": "AoM/rm2/randommaps.set + AoM/rm2/fastrandom.set + AoM/rm2/*.xml + AoM/language*.dll",
   "unique_count": 27,
+  "random_set": {
+    "display_name_id": "22684",
+    "help_text_id": "18609",
+    "help_text": "Seleciona aleatoriamente dentre todos os mapas possíveis.",
+    "imagepath": "ui\\ui map random 256x256",
+    "icon_128": "res://assets/textures/ui/aom_original/ui_map_random_128x128.png",
+    "icon_256": "res://assets/textures/ui/aom_original/ui_map_random_256x256.png",
+    "maps": [
+      "acropolis",
+      "alfheim",
+      "anatolia",
+      "archipelago",
+      "erebus",
+      "ghost lake",
+      "highland",
+      "islands",
+      "jotunheim",
+      "king of the hill",
+      "land unknown",
+      "mediterranean",
+      "marsh",
+      "megaopolis",
+      "midgard",
+      "nomad",
+      "oasis",
+      "river nile",
+      "savannah",
+      "sea of worms",
+      "sudden death",
+      "team migration",
+      "tundra",
+      "valley of kings",
+      "vinlandsaga",
+      "watering hole",
+      "the unknown"
+    ]
+  },
+  "fast_random_set": {
+    "display_name_id": "20465",
+    "help_text_id": "18882",
+    "help_text": "Seleciona aleatoriamente dentre os mapas mais velozes e agressivos: Alfheim, Anatólia, Lago Fantasma, Montanhesco, Mediterrâneo, Midgard, Pântano, Oásis, Savana, Tundra e Poço D'água.",
+    "imagepath": "ui\\ui map random fast 256x256",
+    "icon_128": "res://assets/textures/ui/aom_original/ui_map_random_fast_128x128.png",
+    "icon_256": "res://assets/textures/ui/aom_original/ui_map_random_fast_256x256.png",
+    "maps": [
+      "alfheim",
+      "anatolia",
+      "ghost lake",
+      "highland",
+      "mediterranean",
+      "midgard",
+      "marsh",
+      "oasis",
+      "savannah",
+      "tundra",
+      "watering hole"
+    ]
+  },
   "maps": [
     {
       "id": "acropolis",
-      "name": "Acropolis",
+      "name": "Acrópole",
+      "details": "Acrópole: os jogadores iniciam a partida com recursos altos em planaltos com recursos nos vales e arredores.",
+      "display_name_id": "18910",
+      "details_id": "18719",
+      "imagepath": "ui\\ui map acropolis 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_acropolis_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_acropolis_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "acropolis.xs",
+      "xml_file": "acropolis.xml",
       "files": {
-        "xml": "extraido/rm2/acropolis.xml",
-        "xs": "extraido/rm2/acropolis.xs"
+        "xml": "data/rm/acropolis.xml",
+        "xs": "data/rm/acropolis.xs"
       }
     },
     {
       "id": "alfheim",
       "name": "Alfheim",
+      "details": "Alfheim: relíquias esquecidas e feras terríveis escondem-se entre as montanhas íngremes.",
+      "display_name_id": "18911",
+      "details_id": "18663",
+      "imagepath": "ui\\ui map alfheim 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_alfheim_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_alfheim_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "alfheim.xs",
+      "xml_file": "alfheim.xml",
       "files": {
-        "xml": "extraido/rm2/alfheim.xml",
-        "xs": "extraido/rm2/alfheim.xs"
+        "xml": "data/rm/alfheim.xml",
+        "xs": "data/rm/alfheim.xs"
       }
     },
     {
       "id": "anatolia",
-      "name": "Anatolia",
+      "name": "Anatólia",
+      "details": "Anatólia: o deserto frio além do Mediterrâneo é entalhado por penhascos e desfiladeiros que protegem minas de ouro.",
+      "display_name_id": "18912",
+      "details_id": "18786",
+      "imagepath": "ui\\ui map anatolia 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_anatolia_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_anatolia_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "anatolia.xs",
+      "xml_file": "anatolia.xml",
       "files": {
-        "xml": "extraido/rm2/anatolia.xml",
-        "xs": "extraido/rm2/anatolia.xs"
+        "xml": "data/rm/anatolia.xml",
+        "xs": "data/rm/anatolia.xs"
       }
     },
     {
       "id": "archipelago",
-      "name": "Archipelago",
+      "name": "Arquipélago",
+      "details": "Arquipélago: esta cadeia de ilhas assoladas pelo sol pode isolar jogadores ao acaso.",
+      "display_name_id": "18913",
+      "details_id": "18667",
+      "imagepath": "ui\\ui map archipelago 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_archipelago_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_archipelago_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "archipelago.xs",
+      "xml_file": "archipelago.xml",
       "files": {
-        "xml": "extraido/rm2/archipelago.xml",
-        "xs": "extraido/rm2/archipelago.xs"
+        "xml": "data/rm/archipelago.xml",
+        "xs": "data/rm/archipelago.xs"
       }
     },
     {
       "id": "erebus",
       "name": "Erebus",
+      "details": "Erebus: enfrenta sombras, serpentes e rios de terra derretida no reino do mundo inferior de Hades.",
+      "display_name_id": "18927",
+      "details_id": "18961",
+      "imagepath": "ui\\ui map erebus 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_erebus_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_erebus_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "erebus.xs",
+      "xml_file": "erebus.xml",
       "files": {
-        "xml": "extraido/rm2/erebus.xml",
-        "xs": "extraido/rm2/erebus.xs"
+        "xml": "data/rm/erebus.xml",
+        "xs": "data/rm/erebus.xs"
       }
     },
     {
       "id": "ghost lake",
-      "name": "Ghost Lake",
+      "name": "Lago fantasma",
+      "details": "Lago fantasma: o funesto lago congelado no centro deste mapa pode nunca descongelar, mas ainda assim não é possível construir sobre ele.",
+      "display_name_id": "18914",
+      "details_id": "18670",
+      "imagepath": "ui\\ui map ghost lake 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_ghost_lake_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_ghost_lake_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "ghost lake.xs",
+      "xml_file": "ghost lake.xml",
       "files": {
-        "xml": "extraido/rm2/ghost lake.xml",
-        "xs": "extraido/rm2/ghost lake.xs"
+        "xml": "data/rm/ghost lake.xml",
+        "xs": "data/rm/ghost lake.xs"
       }
     },
     {
       "id": "highland",
-      "name": "Highland",
+      "name": "Montanhesco",
+      "details": "Montanhesco: Colinas relvadas separadas por rios com travessias estreitas para defesa. ",
+      "display_name_id": "23729",
+      "details_id": "23730",
+      "imagepath": "ui\\ui map highland 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_highland_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_highland_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "highland.xs",
+      "xml_file": "highland.xml",
       "files": {
-        "xml": "extraido/rm2/highland.xml",
-        "xs": "extraido/rm2/highland.xs"
+        "xml": "data/rm/highland.xml",
+        "xs": "data/rm/highland.xs"
       }
     },
     {
       "id": "islands",
-      "name": "Islands",
+      "name": "Ilhas",
+      "details": "Ilhas: Cada jogador está em sua própria ilha e deve usar um transporte para alcançar os outros. Há também ilhas de bônus que contêm recursos e talvez até mais assentamentos que o normal.",
+      "display_name_id": "24020",
+      "details_id": "24019",
+      "imagepath": "ui\\ui map islands 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_islands_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_islands_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "islands.xs",
+      "xml_file": "islands.xml",
       "files": {
-        "xml": "extraido/rm2/islands.xml",
-        "xs": "extraido/rm2/islands.xs"
+        "xml": "data/rm/islands.xml",
+        "xs": "data/rm/islands.xs"
       }
     },
     {
       "id": "jotunheim",
       "name": "Jotunheim",
+      "details": "Jotunheim: desfiladeiros são as únicas ligações entre vales pertencentes a equipes diferentes.",
+      "display_name_id": "18916",
+      "details_id": "18666",
+      "imagepath": "ui\\ui map jotunheim 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_jotunheim_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_jotunheim_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "jotunheim.xs",
+      "xml_file": "jotunheim.xml",
       "files": {
-        "xml": "extraido/rm2/jotunheim.xml",
-        "xs": "extraido/rm2/jotunheim.xs"
+        "xml": "data/rm/jotunheim.xml",
+        "xs": "data/rm/jotunheim.xs"
       }
     },
     {
       "id": "king of the hill",
-      "name": "King Of The Hill",
+      "name": "Rei da montanha",
+      "details": "Rei da montanha: no centro, na água, no gelo ou nos penhascos, há um cofre da abundância. Quem controlar o cofre iniciará a contagem para a vitória.",
+      "display_name_id": "19235",
+      "details_id": "19407",
+      "imagepath": "ui\\ui map king of the hill 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_king_of_the_hill_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_king_of_the_hill_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "king of the hill.xs",
+      "xml_file": "king of the hill.xml",
       "files": {
-        "xml": "extraido/rm2/king of the hill.xml",
-        "xs": "extraido/rm2/king of the hill.xs"
+        "xml": "data/rm/king of the hill.xml",
+        "xs": "data/rm/king of the hill.xs"
       }
     },
     {
       "id": "land unknown",
-      "name": "Land Unknown",
+      "name": "Terra desconhecida",
+      "details": "Terra desconhecida: Os deuses decretaram que a água será escassa nestas terras, mas, se desejar saber mais que isso, você precisará ver com seus próprios olhos. ",
+      "display_name_id": "23735",
+      "details_id": "23736",
+      "imagepath": "ui\\ui map land unknown 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_land_unknown_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_land_unknown_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "land unknown.xs",
+      "xml_file": "land unknown.xml",
       "files": {
-        "xml": "extraido/rm2/land unknown.xml",
-        "xs": "extraido/rm2/land unknown.xs"
-      }
-    },
-    {
-      "id": "marsh",
-      "name": "Marsh",
-      "files": {
-        "xml": "extraido/rm2/marsh.xml",
-        "xs": "extraido/rm2/marsh.xs"
+        "xml": "data/rm/land unknown.xml",
+        "xs": "data/rm/land unknown.xs"
       }
     },
     {
       "id": "mediterranean",
-      "name": "Mediterranean",
+      "name": "Mediterrâneo",
+      "details": "Mediterrâneo: a parte campestre nas cercanias do mar médio aceita muitos animais em rebanho.",
+      "display_name_id": "18917",
+      "details_id": "18661",
+      "imagepath": "ui\\ui map mediterranean 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_mediterranean_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_mediterranean_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "mediterranean.xs",
+      "xml_file": "mediterranean.xml",
       "files": {
-        "xml": "extraido/rm2/mediterranean.xml",
-        "xs": "extraido/rm2/mediterranean.xs"
+        "xml": "data/rm/mediterranean.xml",
+        "xs": "data/rm/mediterranean.xs"
+      }
+    },
+    {
+      "id": "marsh",
+      "name": "Pântano",
+      "details": "Pântano: Um charco perigoso cercado por colinas relvadas. O centro está cheio de animais para caça e relíquias.",
+      "display_name_id": "23733",
+      "details_id": "23734",
+      "imagepath": "ui\\ui map marsh 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_marsh_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_marsh_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "marsh.xs",
+      "xml_file": "marsh.xml",
+      "files": {
+        "xml": "data/rm/marsh.xml",
+        "xs": "data/rm/marsh.xs"
       }
     },
     {
       "id": "megaopolis",
-      "name": "Megaopolis",
+      "name": "Megalópole",
+      "details": "Megalópole: Aliados começam muito próximos uns aos outros e compartilham uma posição de defesa ampla.",
+      "display_name_id": "23970",
+      "details_id": "23969",
+      "imagepath": "ui\\ui map megalopolis 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_megalopolis_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_megalopolis_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "megaopolis.xs",
+      "xml_file": "megaopolis.xml",
       "files": {
-        "xml": "extraido/rm2/megaopolis.xml",
-        "xs": "extraido/rm2/megaopolis.xs"
+        "xml": "data/rm/megaopolis.xml",
+        "xs": "data/rm/megaopolis.xs"
       }
     },
     {
       "id": "midgard",
       "name": "Midgard",
+      "details": "Midgard: esta terra gelada é desprovida de alimento, mas as águas que cercam o continente têm vida em abundância.",
+      "display_name_id": "18918",
+      "details_id": "18664",
+      "imagepath": "ui\\ui map midgard 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_midgard_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_midgard_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "midgard.xs",
+      "xml_file": "midgard.xml",
       "files": {
-        "xml": "extraido/rm2/midgard.xml",
-        "xs": "extraido/rm2/midgard.xs"
+        "xml": "data/rm/midgard.xml",
+        "xs": "data/rm/midgard.xs"
       }
     },
     {
       "id": "nomad",
-      "name": "Nomad",
+      "name": "Nômade",
+      "details": "Nômade: os seus aldeões começam espalhados, sem centro da cidade. Você precisará encontrar um assentamento para ocupar enquanto o combate estiver impedido.",
+      "display_name_id": "18919",
+      "details_id": "17152",
+      "imagepath": "ui\\ui map nomad 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_nomad_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_nomad_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "nomad.xs",
+      "xml_file": "nomad.xml",
       "files": {
-        "xml": "extraido/rm2/nomad.xml",
-        "xs": "extraido/rm2/nomad.xs"
+        "xml": "data/rm/nomad.xml",
+        "xs": "data/rm/nomad.xs"
       }
     },
     {
       "id": "oasis",
-      "name": "Oasis",
+      "name": "Oásis",
+      "details": "Oásis: grande parte da madeira encontra-se em 1 a 4 oásis no centro. Construa muralhas no centro para evitar invasões inimigas.",
+      "display_name_id": "18920",
+      "details_id": "18672",
+      "imagepath": "ui\\ui map oasis 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_oasis_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_oasis_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "oasis.xs",
+      "xml_file": "oasis.xml",
       "files": {
-        "xml": "extraido/rm2/oasis.xml",
-        "xs": "extraido/rm2/oasis.xs"
+        "xml": "data/rm/oasis.xml",
+        "xs": "data/rm/oasis.xs"
       }
     },
     {
       "id": "river nile",
-      "name": "River Nile",
+      "name": "Rio Nilo",
+      "details": "Rio Nilo: um rio extenso separa as terras desertas de equipes diferentes.",
+      "display_name_id": "18921",
+      "details_id": "18665",
+      "imagepath": "ui\\ui map river nile 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_river_nile_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_river_nile_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "river nile.xs",
+      "xml_file": "river nile.xml",
       "files": {
-        "xml": "extraido/rm2/river nile.xml",
-        "xs": "extraido/rm2/river nile.xs"
+        "xml": "data/rm/river nile.xml",
+        "xs": "data/rm/river nile.xs"
       }
     },
     {
       "id": "savannah",
-      "name": "Savannah",
+      "name": "Savana",
+      "details": "Savana: as pastagens da África fornecem grande quantidade de alimento para caça, mas pouca água.",
+      "display_name_id": "18922",
+      "details_id": "18662",
+      "imagepath": "ui\\ui map savannah 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_savannah_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_savannah_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "savannah.xs",
+      "xml_file": "savannah.xml",
       "files": {
-        "xml": "extraido/rm2/savannah.xml",
-        "xs": "extraido/rm2/savannah.xs"
+        "xml": "data/rm/savannah.xml",
+        "xs": "data/rm/savannah.xs"
       }
     },
     {
       "id": "sea of worms",
-      "name": "Sea Of Worms",
+      "name": "Mar de Vermes",
+      "details": "Mar de Vermes: um oceano misterioso cobre a metade do mapa e as fortalezas dos jogadores estão amontoadas em um lado.",
+      "display_name_id": "21135",
+      "details_id": "21134",
+      "imagepath": "ui\\ui map sea of worms 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_sea_of_worms_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_sea_of_worms_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "sea of worms.xs",
+      "xml_file": "sea of worms.xml",
       "files": {
-        "xml": "extraido/rm2/sea of worms.xml",
-        "xs": "extraido/rm2/sea of worms.xs"
+        "xml": "data/rm/sea of worms.xml",
+        "xs": "data/rm/sea of worms.xs"
       }
     },
     {
       "id": "sudden death",
-      "name": "Sudden Death",
+      "name": "Morte súbita",
+      "details": "Morte súbita: todos os jogadores começam com uma cidadela e não existem assentamentos livres. Caso perca sua cidadela, você perderá o jogo.",
+      "display_name_id": "19145",
+      "details_id": "19179",
+      "imagepath": "ui\\ui map sudden death 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_sudden_death_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_sudden_death_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "sudden death.xs",
+      "xml_file": "sudden death.xml",
       "files": {
-        "xml": "extraido/rm2/sudden death.xml",
-        "xs": "extraido/rm2/sudden death.xs"
+        "xml": "data/rm/sudden death.xml",
+        "xs": "data/rm/sudden death.xs"
       }
     },
     {
       "id": "team migration",
-      "name": "Team Migration",
+      "name": "Migração",
+      "details": "Migração: por quanto tempo você é capaz de ficar na ilha compartilhada por sua equipe antes de precisar mudar-se para a ilha central que protege recursos extras?",
+      "display_name_id": "18923",
+      "details_id": "18836",
+      "imagepath": "ui\\ui map Team Migration 256x256.tga",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_team_migration_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_team_migration_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "team migration.xs",
+      "xml_file": "team migration.xml",
       "files": {
-        "xml": "extraido/rm2/team migration.xml",
-        "xs": "extraido/rm2/team migration.xs"
-      }
-    },
-    {
-      "id": "the unknown",
-      "name": "The Unknown",
-      "files": {
-        "xml": "extraido/rm2/the unknown.xml",
-        "xs": "extraido/rm2/the unknown.xs"
+        "xml": "data/rm/team migration.xml",
+        "xs": "data/rm/team migration.xs"
       }
     },
     {
       "id": "tundra",
       "name": "Tundra",
+      "details": "Tundra: Uma terra fria, assolada pelos ventos, com madeira escassa e rebanhos de animais polares.",
+      "display_name_id": "23727",
+      "details_id": "23728",
+      "imagepath": "ui\\ui map tundra 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_tundra_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_tundra_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "tundra.xs",
+      "xml_file": "tundra.xml",
       "files": {
-        "xml": "extraido/rm2/tundra.xml",
-        "xs": "extraido/rm2/tundra.xs"
+        "xml": "data/rm/tundra.xml",
+        "xs": "data/rm/tundra.xs"
       }
     },
     {
       "id": "valley of kings",
-      "name": "Valley Of Kings",
+      "name": "Vale dos reis",
+      "details": "Vale dos reis: jogadores da mesma equipe compartilham uma cidade enquanto ladrões de Migdol protegem o ouro.",
+      "display_name_id": "18924",
+      "details_id": "18668",
+      "imagepath": "ui\\ui map valley of kings 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_valley_of_kings_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_valley_of_kings_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "valley of kings.xs",
+      "xml_file": "valley of kings.xml",
       "files": {
-        "xml": "extraido/rm2/valley of kings.xml",
-        "xs": "extraido/rm2/valley of kings.xs"
+        "xml": "data/rm/valley of kings.xml",
+        "xs": "data/rm/valley of kings.xs"
       }
     },
     {
       "id": "vinlandsaga",
       "name": "Vinlandsaga",
+      "details": "Vinlandsaga: quando os recursos em sua pequena ilha começarem a se esgotar, a única escolha será navegar para o Novo mundo. Mas cuidado com os skraelings.",
+      "display_name_id": "18926",
+      "details_id": "18669",
+      "imagepath": "ui\\ui map vinlandsaga 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_vinlandsaga_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_vinlandsaga_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "vinlandsaga.xs",
+      "xml_file": "vinlandsaga.xml",
       "files": {
-        "xml": "extraido/rm2/vinlandsaga.xml",
-        "xs": "extraido/rm2/vinlandsaga.xs"
+        "xml": "data/rm/vinlandsaga.xml",
+        "xs": "data/rm/vinlandsaga.xs"
       }
     },
     {
       "id": "watering hole",
-      "name": "Watering Hole",
+      "name": "Poço d'água",
+      "details": "Poço d'água: os rebanhos migratórios param nestes rios e pequenos lagos para beber, mas não há alimento disponível.",
+      "display_name_id": "18925",
+      "details_id": "18671",
+      "imagepath": "ui\\ui map watering hole 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_watering_hole_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_watering_hole_256x256.png",
+      "in_fast_random": true,
+      "xs_file": "watering hole.xs",
+      "xml_file": "watering hole.xml",
       "files": {
-        "xml": "extraido/rm2/watering hole.xml",
-        "xs": "extraido/rm2/watering hole.xs"
+        "xml": "data/rm/watering hole.xml",
+        "xs": "data/rm/watering hole.xs"
+      }
+    },
+    {
+      "id": "the unknown",
+      "name": "O Desconhecido",
+      "details": "O Desconhecido: apenas os deuses sabem como será este mapa imprevisível. Terra ou água? Gelo ou deserto? Explore-o para descobrir.",
+      "display_name_id": "18928",
+      "details_id": "19808",
+      "imagepath": "ui\\ui map the unknown 256x256",
+      "icon_128": "res://assets/textures/ui/aom_original/ui_map_the_unknown_128x128.png",
+      "icon_256": "res://assets/textures/ui/aom_original/ui_map_the_unknown_256x256.png",
+      "in_fast_random": false,
+      "xs_file": "the unknown.xs",
+      "xml_file": "the unknown.xml",
+      "files": {
+        "xml": "data/rm/the unknown.xml",
+        "xs": "data/rm/the unknown.xs"
       }
     }
   ]

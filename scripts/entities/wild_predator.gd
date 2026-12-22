@@ -101,7 +101,7 @@ func _physics_process(delta: float) -> void:
 		if _attack_cd <= 0.0:
 			_attack_cd = 1.2
 			_target.take_damage(float(_stats["dmg"]), "wild")
-		global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+		global_position.y = AomTerrainRuntime.get_height(global_position.x, global_position.z)
 		return
 	if dist > 0.6:
 		var step: Vector3 = to.normalized() * move_speed * delta
@@ -111,7 +111,7 @@ func _physics_process(delta: float) -> void:
 		_play_anim("walk")
 	else:
 		_play_anim("idle")
-	global_position.y = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+	global_position.y = AomTerrainRuntime.get_height(global_position.x, global_position.z)
 
 
 func _find_target() -> Node3D:

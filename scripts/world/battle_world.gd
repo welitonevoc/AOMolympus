@@ -1,7 +1,7 @@
 class_name BattleWorld
 extends Node3D
 ## Arena 3D principal do Age of Mythology: Olympus no Godot 4 (Fase 3).
-## Integra BiomeMapGenerator (4 biomas procedurais), FogOfWarSystem, EnemyAIController,
+## Integra RmsBridge (.xs oficiais do AoM), FogOfWarSystem, EnemyAIController,
 ## base do jogador + cidadela inimiga evolutiva, projeteis 3D e deteccao de Vitoria/Derrota.
 
 const ARENA_SIZE: float = 220.0
@@ -470,48 +470,31 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	player_base_pos = Vector3(-arena_size * ratio, 0.0, arena_size * (ratio * 0.90))
 	enemy_base_pos = Vector3(arena_size * ratio, 0.0, -arena_size * (ratio * 0.90))
 
-	# 2. Gera o mapa via Motor Nativo AoM (se suportado), senão via RMS (.xs) ou BiomeMapGenerator
-	var gen_result: Dictionary = preload("res://scripts/world/native_aom_map_generator.gd").build_map(
-		GameState.active_random_map_preset,
-		_terrain_holder,
-		GameState.active_biome,
-		arena_size,
-		GameState.map_seed
-	)
+	# 2. Gera o mapa fielmente via RMS (.xs original do AoM)
+	var gen_result: Dictionary = {}
 	var generated_from_xs: bool = false
-	if not gen_result.is_empty():
-		arena_size = float(gen_result.get("arena_size", arena_size))
-		player_base_pos = gen_result.get("player_base", player_base_pos)
-		enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
-		_setup_navigation_mesh()
-	else:
-		var xs_path: String = _resolve_xs_map_path(GameState.active_random_map_preset)
-		if not xs_path.is_empty():
-			gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
-				xs_path,
-				_terrain_holder,
-				GameState.active_biome,
-				GameState.active_map_size,
-				GameState.map_seed,
-				2,
-				pantheon_id,
-				enemy_pantheon_id
-			)
-			if not gen_result.is_empty():
-				generated_from_xs = true
-				arena_size = float(gen_result.get("arena_size", arena_size))
-				player_base_pos = gen_result.get("player_base", player_base_pos)
-				enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
-				_setup_navigation_mesh()
-	if gen_result.is_empty():
-		gen_result = BiomeMapGenerator.build_biome_environment(
+	var xs_path: String = _resolve_xs_map_path(GameState.active_random_map_preset)
+	if xs_path.is_empty():
+		xs_path = _resolve_xs_map_path(AomRandomMapCatalog.get_default_preset_id())
+	if not xs_path.is_empty():
+		gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
+			xs_path,
 			_terrain_holder,
 			GameState.active_biome,
-			arena_size,
-			player_base_pos,
-			enemy_base_pos,
-			GameState.map_seed
+			GameState.active_map_size,
+			GameState.map_seed,
+			GameState.active_player_count,
+			pantheon_id,
+			enemy_pantheon_id
 		)
+		if not gen_result.is_empty():
+			generated_from_xs = true
+			arena_size = float(gen_result.get("arena_size", arena_size))
+			player_base_pos = gen_result.get("player_base", player_base_pos)
+			enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
+			_setup_navigation_mesh()
+	else:
+		push_error("BattleWorld: nenhum script .xs oficial encontrado para '%s'." % GameState.active_random_map_preset)
 	_active_map_rules = gen_result.get("map_rules", {})
 	if is_instance_valid(_rms_environment_triggers):
 		_rms_environment_triggers.queue_free()
@@ -709,26 +692,41 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	if not is_nomad:
 		for tw_info in gen_result.get("starting_towers", []):
 			var tw_owner: int = int(tw_info.get("owner", 0))
-			var tw_fac: String = "player" if tw_owner == 1 else ("enemy" if tw_owner == 2 else "")
+			var tw_fac: String = "player" if tw_owner == 1 else ("enemy" if tw_owner >= 2 and tw_owner <= GameState.active_player_count else "")
 			if tw_fac != "":
 				var tw_pan: String = pantheon_id if tw_fac == "player" else enemy_pantheon_id
-				spawn_building("tower", tw_info["pos"], true, tw_fac, tw_pan, 1)
+				spawn_building("tower", tw_info["pos"], true, tw_fac, tw_pan, 1, tw_owner, _rms_owner_team(gen_result, tw_owner))
 		for sb_info in gen_result.get("starting_buildings", []):
 			var sb_owner: int = int(sb_info.get("owner", 0))
-			var sb_fac: String = "player" if sb_owner == 1 else ("enemy" if sb_owner == 2 else "")
+			var sb_fac: String = "player" if sb_owner == 1 else ("enemy" if sb_owner >= 2 and sb_owner <= GameState.active_player_count else "")
 			if sb_fac != "":
 				var sb_pan: String = pantheon_id if sb_fac == "player" else enemy_pantheon_id
-				spawn_building(String(sb_info.get("kind", "fortress")), sb_info["pos"], true, sb_fac, sb_pan, 1)
+				spawn_building(String(sb_info.get("kind", "fortress")), sb_info["pos"], true, sb_fac, sb_pan, 1, sb_owner, _rms_owner_team(gen_result, sb_owner))
+		if generated_from_xs and GameState.active_player_count > 2:
+			var player_bases: Array = gen_result.get("player_bases", [])
+			var player_teams: Array = gen_result.get("player_teams", [])
+			for slot_id: int in range(3, mini(GameState.active_player_count, player_bases.size()) + 1):
+				var slot_pos: Vector3 = player_bases[slot_id - 1] as Vector3
+				var slot_pantheon: String = enemy_pantheon_id
+				var team_id: int = int(player_teams[slot_id - 1]) if player_teams.size() >= slot_id else slot_id
+				spawn_building("town_center", slot_pos, true, "enemy", slot_pantheon, 1, slot_id, team_id)
+				var slot_roster: Array = AomOfficialTables.get_starting_units(slot_pantheon)
+				for unit_index: int in range(slot_roster.size()):
+					var unit_angle: float = -0.9 + float(unit_index) / maxf(1.0, float(slot_roster.size() - 1)) * 1.8
+					var unit_offset: Vector3 = Vector3(sin(unit_angle) * 8.0, 0.0, cos(unit_angle) * 8.0)
+					spawn_unit(String(slot_roster[unit_index]), slot_pos + unit_offset, "enemy", slot_pantheon, slot_id, team_id)
 
 	# 3.25 Navios de Transporte iniciais definidos no `.xs` (ex.: Vinlandsaga)
 	if not is_nomad:
 		for u_info in gen_result.get("xs_starting_units", []):
 			if String(u_info.get("type", "")) == "transport_ship":
 				var ts_owner: int = int(u_info.get("owner", 0))
-				var ts_fac: String = "player" if ts_owner == 1 else ("enemy" if ts_owner == 2 else "")
+				var ts_fac: String = "player" if ts_owner == 1 else ("enemy" if ts_owner >= 2 and ts_owner <= GameState.active_player_count else "")
 				if ts_fac != "":
 					var ts_pan: String = pantheon_id if ts_fac == "player" else enemy_pantheon_id
-					spawn_unit("transport_ship", u_info["pos"], ts_fac, ts_pan)
+					var transport: UnitActor = spawn_unit("transport_ship", u_info["pos"], ts_fac, ts_pan, ts_owner, _rms_owner_team(gen_result, ts_owner))
+					if transport != null:
+						transport.set_meta("slot_id", ts_owner)
 
 	# 4. === BASE DO JOGADOR (Nomad = sem TC + aldeões espalhados; padrão = TC + Roster oficial `techtree101x`) ===
 	var tc: BuildingActor = null
@@ -740,7 +738,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		for u_info in xs_u:
 			if int(u_info.get("owner", 0)) == 1:
 				var uk: String = _map_xs_unit_kind(String(u_info.get("type", "")))
-				var ua: UnitActor = spawn_unit(uk, u_info["pos"], "player", pantheon_id)
+				var ua: UnitActor = spawn_unit(uk, u_info["pos"], "player", pantheon_id, 1, _rms_owner_team(gen_result, 1))
 				if ua != null and uk == "villager":
 					starting_villagers.append(ua)
 		if starting_villagers.is_empty():
@@ -749,7 +747,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 				if u_fb != null:
 					starting_villagers.append(u_fb)
 	else:
-		tc = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1)
+			tc = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1, 1, _rms_owner_team(gen_result, 1))
 		if is_sudden_death and tc != null:
 			GameState.notify("Morte Súbita: sem assentamentos, você terá 2min30s para recuperar um.", true)
 		var player_roster: Array = AomOfficialTables.get_starting_units(pantheon_id, GameState.active_major_god)
@@ -757,7 +755,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			var u_kind: String = String(player_roster[i])
 			var angle: float = -0.9 + (float(i) / maxf(1.0, float(player_roster.size() - 1))) * 1.8
 			var offset := Vector3(sin(angle) * 8.0, 0.0, cos(angle) * 8.0)
-			var u_actor: UnitActor = spawn_unit(u_kind, player_base_pos + offset, "player", pantheon_id)
+			var u_actor: UnitActor = spawn_unit(u_kind, player_base_pos + offset, "player", pantheon_id, 1, _rms_owner_team(gen_result, 1))
 			if u_actor != null:
 				if u_kind == "villager":
 					starting_villagers.append(u_actor)
@@ -774,19 +772,19 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		var enemy_spawned: int = 0
 		for u_info in gen_result.get("xs_starting_units", []):
 			if int(u_info.get("owner", 0)) == 2:
-				spawn_unit(_map_xs_unit_kind(String(u_info.get("type", ""))), u_info["pos"], "enemy", enemy_pantheon_id)
+				spawn_unit(_map_xs_unit_kind(String(u_info.get("type", ""))), u_info["pos"], "enemy", enemy_pantheon_id, 2, _rms_owner_team(gen_result, 2))
 				enemy_spawned += 1
 		if enemy_spawned == 0:
 			for i in range(3):
 				spawn_unit("villager", enemy_base_pos + Vector3(float(i - 1) * 8.0, 0.0, -6.0), "enemy", enemy_pantheon_id)
 	else:
-		spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1)
+			spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1, 2, _rms_owner_team(gen_result, 2))
 		var enemy_roster: Array = AomOfficialTables.get_starting_units(enemy_pantheon_id)
 		for i in range(enemy_roster.size()):
 			var e_kind: String = String(enemy_roster[i])
 			var e_angle: float = -0.9 + (float(i) / maxf(1.0, float(enemy_roster.size() - 1))) * 1.8
 			var e_offset := Vector3(sin(e_angle) * 8.0, 0.0, -cos(e_angle) * 8.0)
-			spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id)
+			spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id, 2, _rms_owner_team(gen_result, 2))
 	_spawn_additional_multiplayer_slots()
 
 	# 6. Sincroniza Fog of War e limites da câmera com o tamanho da arena
@@ -804,6 +802,29 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			_camera_rig.focus_on(target_pos, true)
 	if is_instance_valid(tc):
 		GameState.set_selection([tc])
+	_configure_skirmish_ai_slots(gen_result, generated_from_xs)
+
+
+func _configure_skirmish_ai_slots(gen_result: Dictionary, generated_from_xs: bool) -> void:
+	if not GameState.active_campaign_id.is_empty() or GameState.active_player_count < 2 or (MultiplayerManager != null and MultiplayerManager.is_multiplayer_active):
+		return
+	var teams: Array = gen_result.get("player_teams", [])
+	var second_team: int = int(teams[1]) if teams.size() > 1 else 2
+	if _ai_controller != null and _ai_controller.has_method("configure_slot"):
+		_ai_controller.call("configure_slot", 2, second_team, GameState.enemy_pantheon)
+		_ai_controller.call("_on_match_started", GameState.active_pantheon, GameState.enemy_pantheon)
+	if not generated_from_xs:
+		return
+	for slot_id: int in range(3, GameState.active_player_count + 1):
+		var team_id: int = int(teams[slot_id - 1]) if teams.size() >= slot_id else slot_id
+		var controller: EnemyAIController = get_node_or_null("EnemyAIControllerSlot%d" % slot_id) as EnemyAIController
+		if controller == null:
+			controller = EnemyAIController.new()
+			controller.name = "EnemyAIControllerSlot%d" % slot_id
+			controller.bind(self, _power_system)
+			add_child(controller)
+		controller.configure_slot(slot_id, team_id, GameState.enemy_pantheon)
+		controller.call("_on_match_started", GameState.active_pantheon, GameState.enemy_pantheon)
 
 
 func _spawn_additional_multiplayer_slots() -> void:
@@ -842,6 +863,34 @@ func _spawn_additional_multiplayer_slots() -> void:
 				spawned.set_meta("slot_id", slot_id)
 				spawned.set_meta("team_id", int(info.get("team_id", 2)))
 		extra_index += 1
+
+
+func _spawn_extra_local_players(raw_bases: Variant, pantheon_id: String) -> void:
+	var bases: Array = raw_bases if raw_bases is Array else []
+	var count: int = mini(GameState.active_player_count, 8)
+	for slot_id: int in range(3, count + 1):
+		var pos: Vector3
+		if bases.size() >= slot_id:
+			pos = bases[slot_id - 1] as Vector3
+		else:
+			var angle: float = -PI * 0.75 + TAU * float(slot_id - 1) / float(count)
+			var radius: float = arena_size * 0.36
+			var x: float = cos(angle) * radius
+			var z: float = sin(angle) * radius
+			pos = Vector3(x, AomTerrainRuntime.get_height(x, z), z)
+		var slot_pantheon: String = GameState.enemy_pantheon
+		var town_center: BuildingActor = spawn_building("town_center", pos, true, "enemy", slot_pantheon, 1)
+		if town_center != null:
+			town_center.set_meta("slot_id", slot_id)
+			town_center.set_meta("team_id", slot_id)
+		var roster: Array = AomOfficialTables.get_starting_units(slot_pantheon)
+		for unit_index: int in range(roster.size()):
+			var offset_angle: float = -0.9 + float(unit_index) / maxf(1.0, float(roster.size() - 1)) * 1.8
+			var offset: Vector3 = Vector3(sin(offset_angle) * 8.0, 0.0, cos(offset_angle) * 8.0)
+			var unit: UnitActor = spawn_unit(String(roster[unit_index]), pos + offset, "enemy", slot_pantheon)
+			if unit != null:
+				unit.set_meta("slot_id", slot_id)
+				unit.set_meta("team_id", slot_id)
 
 
 ## ============================================================================
@@ -886,7 +935,9 @@ func spawn_building(
 	starts_complete: bool = false,
 	p_faction: String = "player",
 	p_pantheon: String = "",
-	p_age: int = -1
+	p_age: int = -1,
+	p_slot_id: int = -1,
+	p_team_id: int = -1
 ) -> BuildingActor:
 	if GameState.is_nomad_attack_building_blocked(kind):
 		return null
@@ -896,8 +947,8 @@ func spawn_building(
 	if MultiplayerManager != null:
 		b.net_id = MultiplayerManager.allocate_net_id()
 	b.setup(pid, kind, age, starts_complete, p_faction)
-	var building_team: int = GameState.local_team_id if p_faction == "player" else 2
-	var owner_slot: int = 1 if p_faction == "player" else 2
+	var building_team: int = p_team_id if p_team_id > 0 else (GameState.local_team_id if p_faction == "player" else 2)
+	var owner_slot: int = p_slot_id if p_slot_id > 0 else (1 if p_faction == "player" else 2)
 	if MultiplayerManager != null and MultiplayerManager.has_method("get_match_roster"):
 		var roster: Array[Dictionary] = MultiplayerManager.get_match_roster()
 		for slot_info in roster:
@@ -940,7 +991,7 @@ func spawn_building(
 		if w_dir.length_squared() > 0.25:
 			b.rotation.y = atan2(w_dir.x, w_dir.z)
 	else:
-		b.position = Vector3(world_pos.x, BiomeMapGenerator.get_height(world_pos.x, world_pos.z), world_pos.z)
+		b.position = Vector3(world_pos.x, AomTerrainRuntime.get_height(world_pos.x, world_pos.z), world_pos.z)
 	b.training_completed.connect(_on_building_training_completed)
 	b.projectile_requested.connect(_on_projectile_requested)
 	b.building_destroyed.connect(_on_building_destroyed)
@@ -965,15 +1016,17 @@ func spawn_unit(
 	unit_kind: String,
 	world_pos: Vector3,
 	p_faction: String = "player",
-	p_pantheon: String = ""
+	p_pantheon: String = "",
+	p_slot_id: int = -1,
+	p_team_id: int = -1
 ) -> UnitActor:
 	var pid: String = GameState.active_pantheon if p_pantheon.is_empty() else p_pantheon
 	var u := UnitActor.new()
 	if MultiplayerManager != null:
 		u.net_id = MultiplayerManager.allocate_net_id()
 	u.setup(pid, unit_kind, p_faction)
-	var unit_team: int = GameState.local_team_id if p_faction == "player" else 2
-	var owner_slot: int = 1 if p_faction == "player" else 2
+	var unit_team: int = p_team_id if p_team_id > 0 else (GameState.local_team_id if p_faction == "player" else 2)
+	var owner_slot: int = p_slot_id if p_slot_id > 0 else (1 if p_faction == "player" else 2)
 	if MultiplayerManager != null and MultiplayerManager.has_method("get_match_roster"):
 		var roster: Array[Dictionary] = MultiplayerManager.get_match_roster()
 		for slot_info in roster:
@@ -984,7 +1037,7 @@ func spawn_unit(
 	u.set_meta("team_id", unit_team)
 	u.set_meta("slot_id", owner_slot)
 	_apply_slot_color(u, owner_slot)
-	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else BiomeMapGenerator.get_height(world_pos.x, world_pos.z)
+	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else AomTerrainRuntime.get_height(world_pos.x, world_pos.z)
 	u.position = Vector3(world_pos.x, spawn_y, world_pos.z)
 	u.projectile_requested.connect(_on_projectile_requested)
 	_entities_root.add_child(u)
@@ -995,6 +1048,13 @@ func spawn_unit(
 		"position": [u.global_position.x, u.global_position.y, u.global_position.z],
 	})
 	return u
+
+
+func _rms_owner_team(gen_result: Dictionary, owner_slot: int) -> int:
+	var teams: Array = gen_result.get("player_teams", [])
+	if owner_slot >= 1 and teams.size() >= owner_slot:
+		return int(teams[owner_slot - 1])
+	return owner_slot
 
 
 func _apply_slot_color(entity: Node, slot_id: int) -> void:
@@ -1186,7 +1246,7 @@ func _on_building_training_completed(building: BuildingActor, unit_kind: String,
 	var final_pos: Vector3 = spawn_pos
 	if unit_kind in ["fishing_ship", "transport_ship", "trireme"]:
 		final_pos = _find_water_spawn_near(building.global_position, spawn_pos)
-	var u: UnitActor = spawn_unit(unit_kind, final_pos, building.faction, building.pantheon_id)
+	var u: UnitActor = spawn_unit(unit_kind, final_pos, building.faction, building.pantheon_id, building.slot_id, building.team_id)
 	if u != null:
 		var inherited_slot: int = int(building.get_meta("slot_id", 1 if building.faction == "player" else 2))
 		var inherited_team: int = int(building.get_meta("team_id", GameState.local_team_id if building.faction == "player" else 2))
@@ -1343,40 +1403,20 @@ func spawn_resource_node(kind: String, pos: Vector3, amount: float) -> ResourceN
 func _spawn_predator(species: String, pos: Vector3) -> void:
 	var pr: Node3D = preload("res://scripts/entities/wild_predator.gd").new()
 	pr.setup(species)
-	pr.position = Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	pr.position = Vector3(pos.x, AomTerrainRuntime.get_height(pos.x, pos.z), pos.z)
 	_entities_root.add_child(pr)
 
 
 func _spawn_resource(kind: String, pos: Vector3, amount: float, variant: String = "") -> ResourceNode:
 	var res := ResourceNode.new()
 	res.setup(kind, amount, variant)
-	res.position = Vector3(pos.x, AomOfficialTables.get_active_sea_level() if variant in ["fish", "whale"] else BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	res.position = Vector3(pos.x, AomOfficialTables.get_active_sea_level() if variant in ["fish", "whale"] else AomTerrainRuntime.get_height(pos.x, pos.z), pos.z)
 	_entities_root.add_child(res)
 	return res
 
 
 func _resolve_xs_map_path(preset_id: String) -> String:
-	var pid: String = preset_id.strip_edges()
-	var preset: Dictionary = OlympusRandomMapPresets.PRESETS.get(pid, {})
-	if preset.is_empty():
-		var spaced: String = pid.replace("_", " ")
-		if spaced == "megalopolis":
-			spaced = "megaopolis"
-		preset = OlympusRandomMapPresets.PRESETS.get(spaced, {})
-	if not preset.is_empty():
-		var p_file: String = "res://data/rm/%s" % String(preset.get("xs_file", ""))
-		if FileAccess.file_exists(p_file):
-			return p_file
-	var candidates: Array[String] = [
-		"res://data/rm/%s.xs" % pid,
-		"res://data/rm/%s.xs" % pid.replace("_", " "),
-	]
-	if pid == "megalopolis":
-		candidates.append("res://data/rm/megaopolis.xs")
-	for c in candidates:
-		if FileAccess.file_exists(c):
-			return c
-	return ""
+	return AomRandomMapCatalog.get_xs_path(preset_id)
 
 
 func _map_xs_unit_kind(xs_type: String) -> String:
@@ -1390,7 +1430,7 @@ func _map_xs_unit_kind(xs_type: String) -> String:
 
 
 func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
-	var spos := Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	var spos := Vector3(pos.x, AomTerrainRuntime.get_height(pos.x, pos.z), pos.z)
 	var holder := Node3D.new()
 	holder.name = "NeutralSettlement_%d" % idx
 	holder.position = spos
@@ -1414,7 +1454,7 @@ func _spawn_neutral_settlement_foundation(pos: Vector3, idx: int) -> void:
 
 
 func _spawn_plenty_vault(pos: Vector3) -> void:
-	var v_pos := Vector3(pos.x, BiomeMapGenerator.get_height(pos.x, pos.z), pos.z)
+	var v_pos := Vector3(pos.x, AomTerrainRuntime.get_height(pos.x, pos.z), pos.z)
 	var root := Node3D.new()
 	root.name = "PlentyVaultKOTH"
 	root.position = v_pos
@@ -1713,14 +1753,25 @@ func restore_entities(data: Dictionary) -> void:
 	enemy_base_pos = Vector3(arena_size * base_ratio, 0.0, -arena_size * (base_ratio * 0.90))
 	_setup_navigation_mesh()
 
-	BiomeMapGenerator.build_biome_environment(
-		_terrain_holder,
-		GameState.active_biome,
-		arena_size,
-		player_base_pos,
-		enemy_base_pos,
-		GameState.map_seed
-	)
+	var restore_xs_path: String = _resolve_xs_map_path(GameState.active_random_map_preset)
+	if restore_xs_path.is_empty():
+		restore_xs_path = _resolve_xs_map_path(AomRandomMapCatalog.get_default_preset_id())
+	if not restore_xs_path.is_empty():
+		var restored_map: Dictionary = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
+			restore_xs_path,
+			_terrain_holder,
+			GameState.active_biome,
+			GameState.active_map_size,
+			GameState.map_seed,
+			GameState.active_player_count,
+			GameState.active_pantheon,
+			GameState.enemy_pantheon
+		)
+		if not restored_map.is_empty():
+			arena_size = float(restored_map.get("arena_size", arena_size))
+			player_base_pos = restored_map.get("player_base", player_base_pos)
+			enemy_base_pos = restored_map.get("enemy_base", enemy_base_pos)
+			_setup_navigation_mesh()
 	_apply_day_night_lighting(GameState.is_night)
 
 	# 2. Restaura Recursos
@@ -1728,7 +1779,7 @@ func restore_entities(data: Dictionary) -> void:
 	for r_item in res_arr:
 		if not (r_item is Dictionary):
 			continue
-		var res_pos := _parse_pos_safe(r_item.get("pos"))
+		var res_pos: Vector3 = _parse_pos_safe(r_item.get("pos"))
 		var r_node: ResourceNode = _spawn_resource(String(r_item.get("kind", "wood")), res_pos, float(r_item.get("max_amount", 450.0)))
 		r_node.remaining = float(r_item.get("remaining", 450.0))
 		var res_ratio: float = clampf(r_node.remaining / maxf(1.0, r_node.max_amount), 0.35, 1.0)
@@ -1741,7 +1792,7 @@ func restore_entities(data: Dictionary) -> void:
 	for b_item in b_arr:
 		if not (b_item is Dictionary):
 			continue
-		var b_pos := _parse_pos_safe(b_item.get("pos"))
+		var b_pos: Vector3 = _parse_pos_safe(b_item.get("pos"))
 		var is_const: bool = bool(b_item.get("is_constructed", true))
 		var b_actor: BuildingActor = spawn_building(
 			String(b_item.get("kind", "town_center")),
@@ -1770,7 +1821,7 @@ func restore_entities(data: Dictionary) -> void:
 	for u_item in u_arr:
 		if not (u_item is Dictionary):
 			continue
-		var u_pos := _parse_pos_safe(u_item.get("pos"))
+		var u_pos: Vector3 = _parse_pos_safe(u_item.get("pos"))
 		var u_actor: UnitActor = spawn_unit(
 			String(u_item.get("kind", "villager")),
 			u_pos,
@@ -1875,7 +1926,7 @@ func _on_mp_state_snapshot_received(snapshot: Dictionary) -> void:
 			if u != null:
 				var target_x: float = float(item[1])
 				var target_z: float = float(item[2])
-				var target_pos := Vector3(target_x, BiomeMapGenerator.get_height(target_x, target_z), target_z)
+				var target_pos := Vector3(target_x, AomTerrainRuntime.get_height(target_x, target_z), target_z)
 				if u.global_position.distance_to(target_pos) > 0.35:
 					u.global_position = u.global_position.lerp(target_pos, 0.45)
 				u.current_hp = int(item[3])

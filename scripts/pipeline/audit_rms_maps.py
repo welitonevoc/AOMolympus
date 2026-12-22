@@ -153,7 +153,6 @@ def audit_27_maps() -> int:
         "scripts/rms/xs_interpreter.gd",
         "scripts/rms/rms_runtime.gd",
         "scripts/rms/rms_bridge.gd",
-        "scripts/world/native_aom_map_generator.gd",
         "scripts/world/aom_terrain_library.gd",
         "scripts/world/olympus_atmosphere_director.gd",
         "scripts/world/olympus_map_ecology.gd",

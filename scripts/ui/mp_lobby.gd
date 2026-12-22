@@ -395,7 +395,7 @@ func _build_ui() -> void:
 	s_vbox.add_child(b_lbl)
 	biome_opt = OptionButton.new()
 	for map_id in MAP_PRESET_IDS:
-		var map_data: Dictionary = OlympusRandomMapPresets.get_preset(map_id)
+		var map_data: Dictionary = AomRandomMapCatalog.get_map(map_id)
 		biome_opt.add_item(String(map_data.get("name", map_id.capitalize())))
 	biome_opt.item_selected.connect(_on_biome_selected)
 	biome_opt.hide()
@@ -804,7 +804,7 @@ func _on_manager_room_settings_changed(config: Dictionary) -> void:
 	size_opt.select(clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1))
 	_refresh_players_ui()
 	if not is_host:
-		var map_name: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("name", _selected_map_id))
+		var map_name: String = String(AomRandomMapCatalog.get_map(_selected_map_id).get("name", _selected_map_id))
 		status_label.text = "Configuração da sala: %s · %s · %s" % [map_name, MODE_LABELS[selected_mode_idx], MAP_SIZE_LABELS[selected_size_idx]]
 
 func _on_god_selected(idx: int) -> void:
@@ -869,7 +869,7 @@ func _on_biome_selected(idx: int) -> void:
 	if not is_host:
 		return
 	_selected_map_id = MAP_PRESET_IDS[idx]
-	var selected_map: Dictionary = OlympusRandomMapPresets.get_preset(_selected_map_id)
+	var selected_map: Dictionary = AomRandomMapCatalog.get_map(_selected_map_id)
 	var selected_map_name: String = String(selected_map.get("name", _selected_map_id))
 	var selected_map_detail: String = String(selected_map.get("tagline", ""))
 	status_label.text = "%s — %s" % [selected_map_name, selected_map_detail]
@@ -879,7 +879,7 @@ func _on_biome_selected(idx: int) -> void:
 func _update_map_preview() -> void:
 	if _map_preview == null or _map_description == null:
 		return
-	var map_data: Dictionary = OlympusRandomMapPresets.get_preset(_selected_map_id)
+	var map_data: Dictionary = AomRandomMapCatalog.get_map(_selected_map_id)
 	var image_id: String = _selected_map_id.replace(" ", "_")
 	if _selected_map_id == "alfheim":
 		image_id = "altheim"
@@ -932,7 +932,7 @@ func _broadcast_settings() -> void:
 				if players.has(int(peer_id)):
 					players[int(peer_id)]["ready"] = false
 		var map_size: String = MAP_SIZE_IDS[clampi(selected_size_idx, 0, MAP_SIZE_IDS.size() - 1)]
-		var biome_id: String = String(OlympusRandomMapPresets.get_preset(_selected_map_id).get("default_biome", "mediterranean"))
+		var biome_id: String = String(AomRandomMapCatalog.get_map(_selected_map_id).get("default_biome", "mediterranean"))
 		MultiplayerManager.match_config["game_mode"] = MODE_IDS[selected_mode_idx]
 		MultiplayerManager.update_match_config(biome_id, _selected_map_id, map_size, GameState.map_seed)
 		MultiplayerManager.rpc("rpc_sync_lobby", MultiplayerManager.connected_players, MultiplayerManager.match_config)
@@ -1273,7 +1273,7 @@ func _on_start_pressed() -> void:
 	if not MAP_PRESET_IDS.has(_selected_map_id):
 		_show_room_error("O mapa selecionado não é válido.")
 		return
-	var selected_preset: Dictionary = OlympusRandomMapPresets.get_preset(_selected_map_id)
+	var selected_preset: Dictionary = AomRandomMapCatalog.get_map(_selected_map_id)
 	if selected_preset.is_empty() or String(selected_preset.get("default_biome", "")).is_empty():
 		_show_room_error("Os dados do mapa selecionado não estão disponíveis.")
 		return
@@ -1416,7 +1416,7 @@ func _open_map_picker() -> void:
 			image_id = "altheim"
 		elif map_id == "megaopolis":
 			image_id = "megalopolis"
-		var data: Dictionary = OlympusRandomMapPresets.get_preset(map_id)
+		var data: Dictionary = AomRandomMapCatalog.get_map(map_id)
 		entries.append({"label": String(data.get("name", map_id)), "texture": "res://assets/textures/ui/aom_original/ui_map_%s_128x128.png" % image_id})
 	_map_picker.open_picker("Escolha o mapa", entries, biome_opt.selected)
 

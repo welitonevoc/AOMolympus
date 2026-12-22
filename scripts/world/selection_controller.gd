@@ -787,7 +787,7 @@ func _update_wall_preview(end_pos: Vector3) -> void:
 		return
 	for s_i in range(seg_count):
 		var seg_pos: Vector3 = _wall_drag_start + line_dir * (float(s_i) * seg_step)
-		seg_pos.y = BiomeMapGenerator.get_height(seg_pos.x, seg_pos.z)
+		seg_pos.y = AomTerrainRuntime.get_height(seg_pos.x, seg_pos.z)
 		var mi := MeshInstance3D.new()
 		mi.mesh = _build_ghost.mesh
 		mi.position = seg_pos
@@ -842,7 +842,7 @@ func _confirm_build_placement(screen_pos: Vector2) -> void:
 		var placed_any: bool = false
 		for s_i in range(seg_count):
 			var seg_pos: Vector3 = _wall_drag_start + line_dir * (float(s_i) * seg_step)
-			seg_pos.y = BiomeMapGenerator.get_height(seg_pos.x, seg_pos.z)
+			seg_pos.y = AomTerrainRuntime.get_height(seg_pos.x, seg_pos.z)
 			if not _can_place_at(seg_pos, "wall"):
 				continue
 			if not GameState.spend_resources(cost_dict):
@@ -959,12 +959,6 @@ func _can_place_at(pos: Vector3, kind: String) -> bool:
 	if GameState.is_nomad_attack_building_blocked(kind):
 		return false
 	var fp_new: float = float(spec.get("footprint", 2.2))
-	var preset: Dictionary = OlympusRandomMapPresets.get_preset(GameState.active_random_map_preset)
-	var no_build_ratio: float = float(preset.get("no_build_center_ratio", 0.0))
-	if no_build_ratio > 0.0:
-		var no_build_r: float = GameState.get_active_arena_size() * no_build_ratio + fp_new
-		if Vector2(pos.x, pos.z).length() < no_build_r:
-			return false
 	for b in get_tree().get_nodes_in_group("buildings"):
 		if b is BuildingActor:
 			var fp_other: float = float(PantheonCatalog.get_building_spec(b.building_kind).get("footprint", 2.2))
@@ -1002,7 +996,7 @@ func _project_to_ground(screen_pos: Vector2) -> Variant:
 	var p: Vector3 = hit
 	var sea_lvl: float = AomOfficialTables.get_active_sea_level()
 	for _i in range(4):
-		var h: float = BiomeMapGenerator.get_height(p.x, p.z)
+		var h: float = AomTerrainRuntime.get_height(p.x, p.z)
 		if RmsBridge._pass_grid_w > 0 and RmsBridge.is_water_at(p.x, p.z):
 			h = maxf(h, sea_lvl)
 		var refined: Variant = Plane(Vector3.UP, h).intersects_ray(origin, dir)
@@ -1528,7 +1522,7 @@ func _update_drag_command_preview(screen_pos: Vector2) -> void:
 	# Anel magnético pulsante no alvo
 	if _drag_target_ring != null:
 		var pulse: float = 1.0 + 0.12 * sin(_drag_trail_time * 8.0)
-		var ring_y: float = AomOfficialTables.get_active_sea_level() + 0.16 if (String(_drag_cmd_intent["action"]) == "fish" or (valid_units[0] as UnitActor).is_naval_unit()) else BiomeMapGenerator.get_height(target_pos.x, target_pos.z) + 0.18
+		var ring_y: float = AomOfficialTables.get_active_sea_level() + 0.16 if (String(_drag_cmd_intent["action"]) == "fish" or (valid_units[0] as UnitActor).is_naval_unit()) else AomTerrainRuntime.get_height(target_pos.x, target_pos.z) + 0.18
 		_drag_target_ring.global_position = Vector3(target_pos.x, ring_y, target_pos.z)
 		_drag_target_ring.scale = Vector3(pulse, 1.0, pulse)
 		_drag_ring_mat.albedo_color = Color(col.r, col.g, col.b, 0.92)
@@ -1780,8 +1774,8 @@ func _append_3d_ribbon(
 		var dash_alpha: float = alpha_base * (0.25 + 0.75 * smoothstep(0.0, 0.35, phase) * (1.0 - smoothstep(0.65, 1.0, phase)))
 		var p0 := Vector3(lerpf(from_pos.x, to_pos.x, t0), 0.0, lerpf(from_pos.z, to_pos.z, t0))
 		var p1 := Vector3(lerpf(from_pos.x, to_pos.x, t1), 0.0, lerpf(from_pos.z, to_pos.z, t1))
-		p0.y = (sea_lvl + 0.24) if is_naval else (maxf(BiomeMapGenerator.get_height(p0.x, p0.z), sea_lvl) + 0.22)
-		p1.y = (sea_lvl + 0.24) if is_naval else (maxf(BiomeMapGenerator.get_height(p1.x, p1.z), sea_lvl) + 0.22)
+		p0.y = (sea_lvl + 0.24) if is_naval else (maxf(AomTerrainRuntime.get_height(p0.x, p0.z), sea_lvl) + 0.22)
+		p1.y = (sea_lvl + 0.24) if is_naval else (maxf(AomTerrainRuntime.get_height(p1.x, p1.z), sea_lvl) + 0.22)
 		var c := Color(col.r, col.g, col.b, dash_alpha)
 		var a: Vector3 = p0 - perp * half_w
 		var b: Vector3 = p0 + perp * half_w
@@ -1795,7 +1789,7 @@ func _append_3d_ribbon(
 		im.surface_set_color(c); im.surface_add_vertex(d)
 
 	if draw_arrow:
-		var tip := Vector3(to_pos.x, (sea_lvl + 0.26) if is_naval else (maxf(BiomeMapGenerator.get_height(to_pos.x, to_pos.z), sea_lvl) + 0.26), to_pos.z)
+		var tip := Vector3(to_pos.x, (sea_lvl + 0.26) if is_naval else (maxf(AomTerrainRuntime.get_height(to_pos.x, to_pos.z), sea_lvl) + 0.26), to_pos.z)
 		var back := tip - Vector3(dir_xz.x, 0.0, dir_xz.y) * 1.45
 		back.y = tip.y
 		var ac := Color(col.r, col.g, col.b, minf(1.0, alpha_base + 0.1))

@@ -41,6 +41,7 @@ var starting_resources_mode: String = "standard"
 var active_biome: String = "mediterranean"
 var active_map_size: String = "standard"
 var active_random_map_preset: String = "mediterranean"
+var active_player_count: int = 2
 var ai_difficulty: String = "normal"
 var active_campaign_id: String = ""
 var map_seed: int = 104729
@@ -180,7 +181,8 @@ func start_new_match(
 	start_res_mode: String = "standard",
 	start_age: int = 1,
 	p_map_size: String = "standard",
-	p_random_map_preset: String = ""
+	p_random_map_preset: String = "",
+	p_player_count: int = 2
 ) -> void:
 	active_pantheon = pantheon_id if PantheonCatalog.PANTHEONS.has(pantheon_id) else "greek"
 	if chosen_enemy_pantheon != "" and PantheonCatalog.PANTHEONS.has(chosen_enemy_pantheon):
@@ -190,10 +192,11 @@ func start_new_match(
 
 	active_biome = biome_id if PantheonCatalog.BIOMES.has(biome_id) else "mediterranean"
 	active_map_size = p_map_size if PantheonCatalog.MAP_SIZES.has(p_map_size) else "standard"
-	if p_random_map_preset != "" and OlympusRandomMapPresets.PRESETS.has(p_random_map_preset):
-		active_random_map_preset = p_random_map_preset
+	active_player_count = clampi(p_player_count, 2, 8)
+	if p_random_map_preset != "" and AomRandomMapCatalog.has_map(p_random_map_preset):
+		active_random_map_preset = AomRandomMapCatalog.resolve_map_id(p_random_map_preset)
 	else:
-		active_random_map_preset = OlympusRandomMapPresets.get_default_preset_id()
+		active_random_map_preset = AomRandomMapCatalog.get_default_preset_id()
 
 	ai_difficulty = difficulty_id if PantheonCatalog.AI_DIFFICULTIES.has(difficulty_id) else "normal"
 	active_campaign_id = campaign_id

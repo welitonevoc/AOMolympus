@@ -155,6 +155,7 @@ func _ready() -> void:
 		_titans_menu_overlay.tutorial_solicitado.connect(_open_original_learn_menu)
 		_titans_menu_overlay.campanha_solicitada.connect(_open_original_campaign_menu)
 		_titans_menu_overlay.um_jogador_solicitado.connect(_open_original_single_player_menu)
+		_titans_menu_overlay.start_requested.connect(_launch_original_random_map)
 		_titans_menu_overlay.multiplayer_solicitado.connect(_open_original_multiplayer_menu)
 		_titans_menu_overlay.opcoes_solicitada.connect(_open_settings_modal)
 		_titans_menu_overlay.mais_solicitado.connect(_open_original_more_menu)
@@ -300,7 +301,7 @@ func _build_background_backdrop() -> void:
 		return
 	# Usa o fundo do menu de The Titans: o original é composto por blocos
 	# 1024x768 descritos em uipregame.xmb.
-	var classic_bg_path: String = "res://extraido/textures/png/ui_generic_pregame_background.png"
+	var classic_bg_path: String = "res://assets/textures/ui/aom_original/ui_generic_pregame_background.png"
 	if ResourceLoader.exists(classic_bg_path):
 		var classic_bg := TextureRect.new()
 		classic_bg.name = "OriginalAoMPreGameBackground"
@@ -858,7 +859,7 @@ func _build_original_submenus() -> void:
 	], "_open_original_main_menu")
 
 	_original_submenus["single_player"] = _make_original_submenu("UM JOGADOR", [
-		["MAPA ALEATÓRIO", Callable(self, "_open_skirmish_modal")],
+		["MAPA ALEATÓRIO", Callable(self, "_open_original_random_map_setup")],
 		["CAMPANHA", Callable(self, "_open_original_campaign_menu")],
 		["CARREGAR CENÁRIO", Callable(self, "_show_original_notice").bind("Carregar cenário", "O navegador de cenários será conectado aos arquivos .scn/.scx do AoM." )],
 		["JOGOS GRAVADOS", Callable(self, "_show_original_notice").bind("Jogos gravados", "O navegador de jogos gravados será conectado aos arquivos de replay do AoM." )]
@@ -938,6 +939,46 @@ func _open_original_campaign_menu() -> void:
 
 func _open_original_single_player_menu() -> void:
 	_open_original_submenu("single_player")
+
+
+func _open_original_random_map_setup() -> void:
+	_hide_original_submenus()
+	if _titans_menu_overlay != null:
+		_titans_menu_overlay.mostrar_submenu("skirmish_setup")
+
+
+func _launch_original_random_map(config: Dictionary) -> void:
+	var map_id: String = String(config.get("map", "mediterranean")).to_lower()
+	if map_id == "random":
+		var map_ids: Array[String] = AomRandomMapCatalog.get_order()
+		map_id = String(map_ids[randi_range(0, map_ids.size() - 1)])
+	var pantheon: String = _selected_pantheon
+	var god_name: String = String(config.get("god", "Zeus")).to_lower()
+	var god_to_pantheon: Dictionary = {"zeus":"greek", "poseidon":"greek", "hades":"greek", "rá":"egyptian", "ra":"egyptian", "ísis":"egyptian", "isis":"egyptian", "set":"egyptian", "odin":"norse", "thor":"norse", "loki":"norse", "oranos":"atlantean", "cronos":"atlantean", "gaia":"atlantean"}
+	pantheon = String(god_to_pantheon.get(god_name, pantheon))
+	var god_ids: Dictionary = {"zeus":"zeus_major", "poseidon":"poseidon_major", "hades":"hades_major", "rá":"ra_major", "ra":"ra_major", "ísis":"isis_major", "isis":"isis_major", "set":"set_major", "odin":"odin_major", "thor":"thor_major", "loki":"loki_major", "oranos":"oranos_major", "cronos":"kronos_major", "gaia":"gaia_major"}
+	var major_god: String = String(god_ids.get(god_name, "%s_major" % pantheon))
+	var map_spec: Dictionary = AomRandomMapCatalog.get_map(map_id)
+	var difficulty: String = "moderate"
+	match int(config.get("difficulty", 1)):
+		0: difficulty = "easy"
+		2: difficulty = "hard"
+		3: difficulty = "titan"
+	var game_type: String = "conquest"
+	match String(config.get("game_type", "Supremacy")):
+		"Supremacy": game_type = "supremacy"
+		"Deathmatch": game_type = "deathmatch"
+		"Conquest": game_type = "conquest"
+		"Lightning": game_type = "lightning"
+	var starting_resources: String = "deathmatch" if game_type in ["deathmatch", "lightning"] else "standard"
+	GameState.start_new_match(pantheon, String(map_spec.get("default_biome", "mediterranean")), difficulty, -1, "", "", major_god, game_type, starting_resources, 1, "epic" if bool(config.get("large_map", false)) else "standard", map_id, int(config.get("players_count", 2)))
+	GameState.fog_enabled = String(config.get("visibility", "Normal")) != "Revealed"
+	GameState.match_settings["revealed_map"] = not GameState.fog_enabled
+	_hide_original_submenus()
+	_set_main_menu_visible(false)
+	var err: Error = get_tree().change_scene_to_file(MAIN_SCENE_PATH)
+	if err != OK:
+		push_error("Falha ao iniciar mapa aleatório %s: %d" % [map_id, err])
 
 
 func _open_original_multiplayer_menu() -> void:
@@ -1160,9 +1201,9 @@ func _build_skirmish_modal() -> void:
 	var map_opt := OptionButton.new()
 	map_opt.custom_minimum_size = Vector2(250, 40)
 	var map_ids: Array[String] = []
-	for mid in OlympusRandomMapPresets.PRESET_ORDER:
+	for mid: String in AomRandomMapCatalog.get_order():
 		map_ids.append(mid)
-		var m_data: Dictionary = OlympusRandomMapPresets.get_preset(mid)
+		var m_data: Dictionary = AomRandomMapCatalog.get_map(mid)
 		map_opt.add_item("%s %s" % [m_data.get("icon", ""), m_data.get("name", mid)])
 	map_opt.item_selected.connect(func(idx: int) -> void: _select_random_map(map_ids[idx]))
 	map_box.add_child(map_opt)
@@ -1373,7 +1414,7 @@ func _select_biome(bid: String) -> void:
 
 func _select_random_map(mid: String) -> void:
 	_selected_random_map = mid
-	var spec: Dictionary = OlympusRandomMapPresets.get_preset(mid)
+	var spec: Dictionary = AomRandomMapCatalog.get_map(mid)
 	if not spec.is_empty():
 		_selected_biome = String(spec.get("default_biome", "mediterranean"))
 		if _preview_biome_desc_lbl != null:
@@ -1508,7 +1549,7 @@ func _refresh_skirmish_highlights() -> void:
 			p_tween.tween_property(_preview_god_portrait_rect, "scale", Vector2.ONE, 0.35).set_trans(Tween.TRANS_SPRING).set_ease(Tween.EASE_OUT)
 
 	# Atualiza o preview do mapa autoral selecionado
-	var m_spec: Dictionary = OlympusRandomMapPresets.get_preset(_selected_random_map)
+	var m_spec: Dictionary = AomRandomMapCatalog.get_map(_selected_random_map)
 	if not m_spec.is_empty():
 		_preview_biome_desc_lbl.text = "%s %s [%s] — %s\n%s" % [
 			m_spec.get("icon", ""),

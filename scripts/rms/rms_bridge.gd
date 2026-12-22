@@ -88,8 +88,12 @@ static func build_from_xs(
 	enemy_pantheon: String = "norse"
 ) -> Dictionary:
 	var rt := RmsRuntime.new()
-	var cultures: Array[int] = [0, _pantheon_to_culture(player_pantheon), _pantheon_to_culture(enemy_pantheon)]
-	var civs: Array[int] = [0, cultures[1], cultures[2]]
+	var cultures: Array[int] = [0]
+	var civs: Array[int] = [0]
+	for player_id: int in range(1, num_players + 1):
+		var selected_culture: int = _pantheon_to_culture(player_pantheon if player_id == 1 else enemy_pantheon)
+		cultures.append(selected_culture)
+		civs.append(selected_culture)
 	rt.setup(map_seed, num_players, cultures, civs)
 
 	var c_map_size: int = 1 if map_size_mode == "large" else 0
@@ -125,10 +129,7 @@ static func build_from_xs(
 	var step: float = arena_size / float(rt.grid_w)
 
 	# Sincroniza heightmap global e grade de passabilidade
-	BiomeMapGenerator._height_grid = rt.grid_w
-	BiomeMapGenerator._height_half = half
-	BiomeMapGenerator._height_step = step
-	BiomeMapGenerator._height_data = rt.heights
+	AomTerrainRuntime.set_heightmap(rt.grid_w, half, step, rt.heights)
 	AomOfficialTables.set_active_sea_level(rt.sea_level)
 
 	_pass_grid_w = rt.grid_w
@@ -201,7 +202,7 @@ static func build_from_xs(
 	if use_aom_tex:
 		ground_inst.material_override = AomTerrain.make_splat_material(eff_biome, map_seed, 6.0, cliff_stem)
 	else:
-		var ground_mat: StandardMaterial3D = BiomeMapGenerator._make_terrain_material(biome, eff_biome, map_seed)
+		var ground_mat: StandardMaterial3D = AomTerrainRuntime.make_terrain_material(biome, eff_biome, map_seed)
 		ground_mat.vertex_color_use_as_albedo = true
 		ground_mat.albedo_color = Color.WHITE
 		ground_inst.material_override = ground_mat
@@ -257,7 +258,7 @@ static func build_from_xs(
 		var otype: String = String(obj["type"]).to_lower().strip_edges()
 		var owner: int = int(obj.get("owner", 0))
 		var raw_pos: Vector3 = obj["pos"]
-		var ground_y: float = BiomeMapGenerator.get_height(raw_pos.x, raw_pos.z)
+		var ground_y: float = AomTerrainRuntime.get_height(raw_pos.x, raw_pos.z)
 		var is_in_water: bool = is_water_at(raw_pos.x, raw_pos.z) or (ground_y < rt.sea_level + 0.08 and bool(rt.map_rules.get("has_water", false)))
 
 		# 1. Objetos aquáticos (Navios de Transporte iniciais ex. Vinlandsaga, Peixes, Baleias, Decoração Aquática)
@@ -384,18 +385,18 @@ static func build_from_xs(
 		p1_pos = starting_tcs[1]
 	else:
 		var p1_w: Vector2 = rt._frac_to_world(rt.rmPlayerLocXFraction(1), rt.rmPlayerLocZFraction(1))
-		p1_pos = Vector3(p1_w.x, maxf(rt.sea_level + 0.2, BiomeMapGenerator.get_height(p1_w.x, p1_w.y)), p1_w.y)
+		p1_pos = Vector3(p1_w.x, maxf(rt.sea_level + 0.2, AomTerrainRuntime.get_height(p1_w.x, p1_w.y)), p1_w.y)
 	if starting_tcs.has(2):
 		p2_pos = starting_tcs[2]
 	else:
 		var p2_w: Vector2 = rt._frac_to_world(rt.rmPlayerLocXFraction(2), rt.rmPlayerLocZFraction(2))
-		p2_pos = Vector3(p2_w.x, maxf(rt.sea_level + 0.2, BiomeMapGenerator.get_height(p2_w.x, p2_w.y)), p2_w.y)
+		p2_pos = Vector3(p2_w.x, maxf(rt.sea_level + 0.2, AomTerrainRuntime.get_height(p2_w.x, p2_w.y)), p2_w.y)
 
 	if p1_pos.distance_to(p2_pos) < 16.0:
 		var fb1 := Vector2(-arena_size * 0.28, arena_size * 0.26)
 		var fb2 := Vector2(arena_size * 0.28, -arena_size * 0.26)
-		p1_pos = Vector3(fb1.x, maxf(rt.sea_level + 0.2, BiomeMapGenerator.get_height(fb1.x, fb1.y)), fb1.y)
-		p2_pos = Vector3(fb2.x, maxf(rt.sea_level + 0.2, BiomeMapGenerator.get_height(fb2.x, fb2.y)), fb2.y)
+		p1_pos = Vector3(fb1.x, maxf(rt.sea_level + 0.2, AomTerrainRuntime.get_height(fb1.x, fb1.y)), fb1.y)
+		p2_pos = Vector3(fb2.x, maxf(rt.sea_level + 0.2, AomTerrainRuntime.get_height(fb2.x, fb2.y)), fb2.y)
 
 	if has_plenty_vault:
 		rt.map_rules["plenty_vault_pos"] = plenty_vault_pos
@@ -406,6 +407,8 @@ static func build_from_xs(
 		"biome_id": eff_biome,
 		"player_base": p1_pos,
 		"enemy_base": p2_pos,
+		"player_bases": _collect_player_bases(rt, starting_tcs),
+		"player_teams": _collect_player_teams(rt),
 		"resources": resources,
 		"settlements": settlements,
 		"relics": relics,
@@ -419,6 +422,25 @@ static func build_from_xs(
 		"plenty_vault_pos": plenty_vault_pos if has_plenty_vault else Vector3.ZERO,
 		"preset": {"relic_count": maxi(2, relics.size())},
 	}
+
+
+static func _collect_player_bases(rt: RmsRuntime, starting_tcs: Dictionary) -> Array[Vector3]:
+	var bases: Array[Vector3] = []
+	for owner: int in range(1, rt.num_players + 1):
+		if starting_tcs.has(owner):
+			bases.append(starting_tcs[owner])
+			continue
+		var pos: Vector2 = rt._frac_to_world(rt.rmPlayerLocXFraction(owner), rt.rmPlayerLocZFraction(owner))
+		var y: float = maxf(rt.sea_level + 0.2, AomTerrainRuntime.get_height(pos.x, pos.y))
+		bases.append(Vector3(pos.x, y, pos.y))
+	return bases
+
+
+static func _collect_player_teams(rt: RmsRuntime) -> Array[int]:
+	var teams: Array[int] = []
+	for player_id: int in range(1, rt.num_players + 1):
+		teams.append(rt.rmGetPlayerTeam(player_id) + 1)
+	return teams
 
 
 static func _build_localized_water_mesh(rt: RmsRuntime, half: float, step: float, biome: Dictionary, map_seed: int) -> MeshInstance3D:
@@ -468,7 +490,7 @@ static func _build_localized_water_mesh(rt: RmsRuntime, half: float, step: float
 	var water_mesh := MeshInstance3D.new()
 	water_mesh.name = "RmsWater"
 	water_mesh.mesh = st.commit()
-	water_mesh.material_override = BiomeMapGenerator._make_water_material(biome, map_seed, rt.sea_type)
+	water_mesh.material_override = AomTerrainRuntime.make_water_material(biome, map_seed, rt.sea_type)
 	return water_mesh
 
 

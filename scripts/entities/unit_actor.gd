@@ -12,6 +12,8 @@ signal projectile_requested(start_pos: Vector3, target: Node3D, damage: float, f
 var _sel_circle_tex: Texture2D = load("res://assets/textures/misc/shadow select circle 128x128.png")
 
 var faction: String = "player"
+var slot_id: int = 1
+var team_id: int = 1
 var pantheon_id: String = "greek"
 var unit_kind: String = "villager"
 var major_god: String = ""
@@ -219,6 +221,9 @@ func setup(p_pantheon: String, p_kind: String = "villager", p_faction: String = 
 func _ready() -> void:
 	add_to_group("units")
 	add_to_group("faction_%s" % faction)
+	slot_id = int(get_meta("slot_id", slot_id))
+	team_id = int(get_meta("team_id", team_id))
+	add_to_group("slot_%d" % slot_id)
 	if unit_kind == "villager":
 		add_to_group("villagers")
 	else:
@@ -499,6 +504,8 @@ func command_attack(target: Node3D) -> void:
 		return
 	if not is_instance_valid(target):
 		return
+	if int(target.get_meta("team_id", -1)) == team_id:
+		return
 	target_resource = null
 	target_building = null
 	_release_farm()
@@ -645,7 +652,7 @@ func unload_all(shore_pos: Vector3) -> int:
 			continue
 		var ang: float = float(i) * (TAU / maxf(1.0, float(garrisoned_units.size())))
 		var drop := shore_pos + Vector3(cos(ang) * 2.2, 0.0, sin(ang) * 2.2)
-		drop.y = BiomeMapGenerator.get_height(drop.x, drop.z)
+		drop.y = AomTerrainRuntime.get_height(drop.x, drop.z)
 		u.global_position = drop
 		u.visible = true
 		u.set_physics_process(true)
@@ -933,6 +940,8 @@ func _find_nearest_enemy(radius: float) -> Node3D:
 	var best_d2: float = radius * radius
 	var d2: float = 0.0
 	for node in get_tree().get_nodes_in_group(enemy_group):
+		if int(node.get_meta("team_id", -1)) == team_id:
+			continue
 		if node is UnitActor and not node.is_dead():
 			d2 = global_position.distance_squared_to(node.global_position)
 			if d2 < best_d2:
@@ -1177,12 +1186,12 @@ func _process_praying(delta: float) -> void:
 		GameState.add_resource("favor", 0.35 * delta)
 
 
-## Mantem a unidade sobre o relevo: usa raycast fisico no terreno (camada 1) com fallback para BiomeMapGenerator.
+## Mantem a unidade sobre o relevo: usa raycast fisico no terreno (camada 1) com fallback para AomTerrainRuntime.
 func _snap_to_terrain(delta: float) -> void:
 	if is_naval_unit():
 		global_position.y = AomOfficialTables.get_active_sea_level()
 		return
-	var ground_y: float = BiomeMapGenerator.get_height(global_position.x, global_position.z)
+	var ground_y: float = AomTerrainRuntime.get_height(global_position.x, global_position.z)
 	var space_state := get_world_3d().direct_space_state
 	if space_state != null:
 		var ray_from := Vector3(global_position.x, global_position.y + 40.0, global_position.z)
@@ -1227,7 +1236,7 @@ func _step_navigation(delta: float) -> void:
 		return
 	dir = dir.normalized()
 	var speed_mult: float = float(PantheonCatalog.get_formation(formation_id).get("speed_mult", 1.0))
-	speed_mult *= BiomeMapGenerator.get_terrain_speed_modifier(global_position.x, global_position.z)
+	speed_mult *= AomTerrainRuntime.get_terrain_speed_modifier(global_position.x, global_position.z)
 
 	var avoid_steer: Vector3 = _compute_obstacle_avoidance(dir, next_point)
 	var sep: Vector3 = _compute_unit_separation()

@@ -214,7 +214,7 @@ static func get_profile(topography: String) -> Dictionary:
 
 
 static func is_water(x: float, z: float) -> bool:
-	return BiomeMapGenerator.get_height(x, z) < AomOfficialTables.get_active_sea_level()
+	return AomTerrainRuntime.get_height(x, z) < AomOfficialTables.get_active_sea_level()
 
 
 ## Gera entradas {kind, variant, pos, amount} de fauna, rebanhos e peixes.
