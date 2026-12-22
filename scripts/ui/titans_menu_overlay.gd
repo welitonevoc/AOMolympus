@@ -165,6 +165,7 @@ func _montar_botoes_principais() -> void:
 
 func _montar_submenus() -> void:
 	_submenus["aprender"] = _criar_submenu("APRENDER A JOGAR", [
+		{"rotulo": "AGE OF MYTHOLOGY (INTRO)", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_cineintr"},
 		{"rotulo": "1. HUNT FOR A KILLER", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_aomsp01"},
 		{"rotulo": "2. PLEASING THE GODS", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_aomsp02"},
 		{"rotulo": "3. UNINVITED GUESTS", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_aomsp03"},
@@ -730,6 +731,8 @@ func _play_video_step(video_path: String) -> void:
 func _start_tutorial(tutorial_id: String) -> void:
 	var scenario_file: String = ""
 	match tutorial_id:
+		"tutorial_cineintr":
+			scenario_file = "res://assets/scenarios/spc/cinematics/cineintr.aomscn"
 		"tutorial_aomsp01":
 			scenario_file = "res://assets/scenarios/spc/aomsp01.aomscn"
 		"tutorial_aomsp02":

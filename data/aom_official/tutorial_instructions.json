@@ -85,5 +85,14 @@
       "building g templeage1 shadow!",
       "tFailed to create log manager object"
     ]
+  },
+  "tutorial_cineintr": {
+    "source": "assets/scenarios/spc/cinematics/cineintr.aomscn",
+    "count": 3,
+    "instructions": [
+      "to mighty citadels protected by the power of the gods.",
+      "battle giants in the frozen wastes near Midgard...",
+      "The gods, as a token of appreciation, may someday reward you with great, earth-changing powers in Age of Mythology."
+    ]
   }
 }
