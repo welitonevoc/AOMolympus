@@ -101,7 +101,8 @@ func _build_ui() -> void:
 		mb.text = m_name
 		mb.flat = true
 		mb.add_theme_font_size_override("font_size", 12)
-		mb.pressed.connect(func() -> void: _set_status("Menu: %s (em breve)" % m_name))
+		var captured: String = m_name
+		mb.pressed.connect(func() -> void: _on_editor_menu_clicked(captured))
 		menu_hbox.add_child(mb)
 
 	var spacer := Control.new()
@@ -338,6 +339,55 @@ func _sculpt_elevation(world_pos: Vector3, direction: float) -> void:
 func _set_status(msg: String) -> void:
 	if _status_lbl != null:
 		_status_lbl.text = msg
+
+
+func _on_editor_menu_clicked(menu_name: String) -> void:
+	match menu_name:
+		"Cenário":
+			_show_scenario_summary_dialog()
+		"Objetos":
+			_show_player_data_dialog()
+		"Triggers":
+			_show_diplomacy_dialog()
+		_:
+			_set_status("Menu: %s" % menu_name)
+
+
+func _show_scenario_summary_dialog() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "Resumo do Cenário (ScenarioSummaryDialog)"
+	var obj_count: int = int(_scenario_data.get("object_count", 0))
+	var custom_count: int = _objects_root.get_child_count() if _objects_root != null else 0
+	dlg.dialog_text = "Dimensão: %dx%d (célula %.1f)\nObjetos originais: %d\nObjetos adicionados: %d\nFerramenta ativa: %s" % [
+		_map_width, _map_height, _cell_size, obj_count, custom_count, _active_tool
+	]
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
+
+
+func _show_player_data_dialog() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "Dados dos Jogadores (PlayerDataDialog)"
+	var lines: PackedStringArray = PackedStringArray()
+	for i: int in range(1, 13):
+		lines.append("Jogador %d — Civilização: Padrão | Time: %d" % [i, 1 if i <= 6 else 2])
+	dlg.dialog_text = "\n".join(lines)
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
+
+
+func _show_diplomacy_dialog() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "Diplomacia (PlayerDiplomacyDialog)"
+	dlg.dialog_text = "Time 1 (Jogadores 1–6): Aliados\nTime 2 (Jogadores 7–12): Aliados\nTime 1 vs Time 2: Inimigos"
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
 
 
 func _load_scenario(scx_path: String) -> void:
