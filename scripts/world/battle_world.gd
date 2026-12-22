@@ -534,6 +534,10 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	# 3. Instancia recursos, fauna, peixes e predadores do `.xs`
 	_load_official_tutorial_data()
 	_spawn_official_tutorial_objects()
+	if not GameState.active_campaign_id.is_empty():
+		var scn_setup: Dictionary = OlympusScenarioCatalog.get_scenario(GameState.active_campaign_id)
+		if not scn_setup.is_empty():
+			OlympusScenarioSpawner.setup_scenario_in_world(self, scn_setup)
 	var res_plan: Array = gen_result.get("resources", [])
 	for item in res_plan:
 		var r_pos: Vector3 = item["pos"]
@@ -1456,8 +1460,20 @@ func _load_official_tutorial_data() -> void:
 	if not raw is Dictionary or (raw as Dictionary).is_empty():
 		return
 	var data: Dictionary = raw as Dictionary
+	var terrain: Dictionary = data.get("terrain", {})
 	Engine.set_meta("aom_tutorial_object_count", int(data.get("object_count", 0)))
-	Engine.set_meta("aom_tutorial_terrain", data.get("terrain", {}))
+	Engine.set_meta("aom_tutorial_terrain", terrain)
+	Engine.set_meta("aom_tutorial_camera_cuts", data.get("camera_cuts", []))
+	var elevations: Array = terrain.get("elevations", [])
+	var width: int = int(terrain.get("width", 0))
+	var height: int = int(terrain.get("height", 0))
+	if width > 0 and height > 0 and elevations.size() == (width + 1) * (height + 1):
+		var heights := PackedFloat32Array()
+		heights.resize(elevations.size())
+		for i: int in range(elevations.size()):
+			heights[i] = float(elevations[i]) * float(terrain.get("height_scale", 1.0))
+		var step: float = float(terrain.get("cell_size", 2.0))
+		AomTerrainRuntime.set_heightmap(width, float(width) * step * 0.5, step, heights)
 	# O mapa oficial permanece a fonte de verdade; a camada de jogo usa os dados
 	# decodificados para objetivos e futuras entidades sem tentar importar o .scn como recurso Godot.
 	print("[AoM Tutorial] Cenário oficial decodificado: %s (%d objetos)" % [String(data.get("source", "")), int(data.get("object_count", 0))])
