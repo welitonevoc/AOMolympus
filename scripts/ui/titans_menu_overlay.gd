@@ -321,6 +321,7 @@ func _montar_submenus() -> void:
 	var history_screen_script := preload("res://scripts/ui/history_screen.gd")
 	var history_ctrl: Control = history_screen_script.new()
 	history_ctrl.visible = false
+	history_ctrl.z_index = 40
 	history_ctrl.closed.connect(func() -> void: history_ctrl.visible = false; mostrar_submenu("mais"))
 	add_child(history_ctrl)
 	_submenus["history_screen"] = history_ctrl
@@ -328,6 +329,7 @@ func _montar_submenus() -> void:
 	var sp_setup_script := preload("res://scripts/ui/ui_singleplayer_setup.gd")
 	var sp_setup_ctrl: Control = sp_setup_script.new()
 	sp_setup_ctrl.visible = false
+	sp_setup_ctrl.z_index = 40
 	sp_setup_ctrl.canceled.connect(func() -> void: sp_setup_ctrl.visible = false; mostrar_submenu("um_jogador"))
 	sp_setup_ctrl.start_requested.connect(func(cfg: Dictionary) -> void: sp_setup_ctrl.visible = false; start_requested.emit(cfg))
 	add_child(sp_setup_ctrl)
@@ -345,6 +347,8 @@ func _montar_submenus() -> void:
 			if fb.visible:
 				fb.open_mode(fb_mode)
 		)
+		fb.visible = false
+		fb.z_index = 40
 		add_child(fb)
 		_submenus[fb_key] = fb
 
