@@ -11,6 +11,7 @@ extends Control
 
 const MAIN_SCENE_PATH: String = "res://scenes/main.tscn"
 const AomScxLoader = preload("res://scripts/world/aom_scx_loader.gd")
+const AomCpnLoader = preload("res://scripts/campaign/aom_cpn_loader.gd")
 const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 const OlympusCinematicPlayer = preload("res://scripts/ui/olympus_cinematic_player.gd")
 const OlympusLocalizationManager = preload("res://scripts/core/olympus_localization_manager.gd")
@@ -913,7 +914,7 @@ const MAJOR_GOD_PROFILES: Dictionary = {
 ## no menu principal. Os modais de jogo existentes continuam sendo destinos finais.
 func _build_original_submenus() -> void:
 	_original_submenus["learn"] = _make_original_submenu("APRENDER A JOGAR", [
-		["TUTORIAL", Callable(self, "_show_original_notice").bind("Tutorial", "O tutorial original será carregado quando os cenários de tutorial estiverem disponíveis." )],
+		["TUTORIAL", Callable(self, "_open_learn_to_play_lessons")],
 		["CINEMÁTICA NÓRDICA", Callable(self, "_show_original_notice").bind("Cinemática nórdica", "aomspno.scn" )],
 		["CINEMÁTICA EGÍPCIA", Callable(self, "_show_original_notice").bind("Cinemática egípcia", "aomspeg.scn" )],
 		["CINEMÁTICA ATLANTE", Callable(self, "_show_original_notice").bind("Cinemática atlante", "aomxtutorial.scx" )]
@@ -998,6 +999,83 @@ func _open_original_learn_menu() -> void:
 	help_dialog.confirmed.connect(help_dialog.queue_free)
 	help_dialog.canceled.connect(help_dialog.queue_free)
 	help_dialog.popup_centered()
+
+
+func _open_learn_to_play_lessons() -> void:
+	var dialog := AcceptDialog.new()
+	dialog.title = "TUTORIAL — LEARN TO PLAY"
+	dialog.ok_button_text = "Fechar"
+	dialog.min_size = Vector2i(680, 480)
+	var root := VBoxContainer.new()
+	root.add_theme_constant_override("separation", 12)
+	dialog.add_child(root)
+	var map_preview := TextureRect.new()
+	map_preview.name = "TutorialCampaignMap"
+	map_preview.custom_minimum_size = Vector2(620.0, 300.0)
+	map_preview.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	map_preview.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	map_preview.texture = load("res://assets/textures/ui/aom_original/campmap_atlantis1.png") as Texture2D
+	root.add_child(map_preview)
+	var campaign: Dictionary = AomCpnLoader.load_campaign("res://data/aom_official/learn_to_play.cpn")
+	var first_lessons: Array = campaign.get("scenarios", [])
+	for scenario: Dictionary in first_lessons:
+		if not String(scenario.get("filename", "")).to_lower().contains("aomsp"):
+			continue
+		for marker: Dictionary in scenario.get("overlays", []):
+			var texture_name: String = String(marker.get("texture", "")).replace("ui\\", "") + ".png"
+			var offset_parts: PackedStringArray = String(marker.get("offset", "0 0")).split(" ")
+			var marker_position := Vector2(float(offset_parts[0]), float(offset_parts[1])) if offset_parts.size() >= 2 else Vector2.ZERO
+			var marker_rect := TextureRect.new()
+			marker_rect.texture = load("res://assets/textures/ui/aom_original/" + texture_name) as Texture2D
+			marker_rect.position = marker_position * 0.42
+			marker_rect.custom_minimum_size = Vector2(14.0, 14.0)
+			marker_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			marker_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			map_preview.add_child(marker_rect)
+	var intro := Label.new()
+	var lesson_count: int = 0
+	for campaign_scenario: Dictionary in campaign.get("scenarios", []):
+		if String(campaign_scenario.get("filename", "")).to_lower().contains("aomsp"):
+			lesson_count += 1
+	intro.text = "LEARN TO PLAY — mapa de campanha original (%d lições). Selecione um ponto para iniciar o cenário oficial." % lesson_count
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	root.add_child(intro)
+	var lessons: Array[Dictionary] = []
+	for scenario: Dictionary in campaign.get("scenarios", []):
+		var filename: String = String(scenario.get("filename", ""))
+		if not filename.to_lower().contains("aomsp"):
+			continue
+		lessons.append({"title": String(scenario.get("display_name", "Lição")), "description": String(scenario.get("description", "")), "scenario": filename})
+	if lessons.is_empty():
+		lessons = [{"title": "Learn To Play", "description": "Manifesto .cpn não encontrado no pacote.", "scenario": ""}]
+	for lesson: Dictionary in lessons:
+		var row := HBoxContainer.new()
+		row.add_theme_constant_override("separation", 10)
+		var text := Label.new()
+		text.text = "%s\\n%s" % [lesson["title"], lesson["description"]]
+		text.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		text.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		row.add_child(text)
+		var button := Button.new()
+		button.text = "Abrir"
+		button.pressed.connect(func() -> void:
+			var scenario_path: String = "res://assets/scenarios/" + String(lesson["scenario"]).replace("\\", "/") + ".aomscn"
+			var available: bool = AomCpnLoader.scenario_source_exists("res://assets/scenarios", String(lesson["scenario"]))
+			if available:
+				var loaded: Dictionary = AomScxLoader.load_scenario(scenario_path)
+				if loaded.is_empty():
+					_show_original_notice(String(lesson["title"]), "O arquivo oficial foi encontrado, mas não pôde ser decodificado pelo leitor AoM.")
+					return
+				Engine.set_meta("aom_tutorial_scenario", loaded)
+				Engine.set_meta("aom_tutorial_scenario_path", scenario_path)
+				GameState.start_campaign_chapter("tutorial_%s" % String(lesson["scenario"]).get_file().get_basename(), "normal")
+				get_tree().change_scene_to_file(MAIN_SCENE_PATH)
+			else:
+				_show_original_notice(String(lesson["title"]), "Fonte oficial ausente no pacote Godot: %s" % scenario_path))
+		row.add_child(button)
+		root.add_child(row)
+	add_child(dialog)
+	dialog.popup_centered()
 
 
 func _open_original_campaign_menu() -> void:
