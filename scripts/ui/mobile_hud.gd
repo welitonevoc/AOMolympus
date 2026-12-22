@@ -1804,7 +1804,7 @@ func _build_pantheon_start_overlay() -> void:
 	_start_overlay = ColorRect.new()
 	_start_overlay.set_anchors_preset(Control.PRESET_FULL_RECT)
 	_start_overlay.color = Color(0.04, 0.06, 0.1, 0.9)
-	if GameState.match_started:
+	if GameState.match_started or GameState.active_campaign_id.begins_with("tutorial_"):
 		_start_overlay.visible = false
 	add_child(_start_overlay)
 
