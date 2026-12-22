@@ -4214,15 +4214,20 @@ func _build_tutorial_panel() -> void:
 
 	_tutorial_panel = PanelContainer.new()
 	_tutorial_panel.name = "TutorialInstructionPanel"
-	_tutorial_panel.anchor_left = 0.5
-	_tutorial_panel.anchor_right = 0.5
+	_tutorial_panel.anchor_left = 0.0
+	_tutorial_panel.anchor_right = 0.0
 	_tutorial_panel.anchor_top = 0.0
 	_tutorial_panel.anchor_bottom = 0.0
-	_tutorial_panel.offset_left = -280.0
-	_tutorial_panel.offset_right = 280.0
-	_tutorial_panel.offset_top = 66.0
-	_tutorial_panel.offset_bottom = 186.0
-	_tutorial_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.05, 0.08, 0.12, 0.95), 10, Color(0.86, 0.72, 0.28, 0.9), true))
+	_tutorial_panel.offset_left = 14.0
+	_tutorial_panel.offset_right = 340.0
+	_tutorial_panel.offset_top = 82.0
+	_tutorial_panel.offset_bottom = 206.0
+	var sb := StyleBoxFlat.new()
+	sb.bg_color = Color(0.05, 0.06, 0.08, 0.88)
+	sb.border_color = Color(0.72, 0.60, 0.32, 0.90)
+	sb.set_border_width_all(2)
+	sb.set_corner_radius_all(4)
+	_tutorial_panel.add_theme_stylebox_override("panel", sb)
 	add_child(_tutorial_panel)
 
 	var m := MarginContainer.new()
