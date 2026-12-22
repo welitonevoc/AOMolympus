@@ -29,7 +29,7 @@ from pygltflib import (
 # CONFIG
 # ============================================================
 
-RECIPE_PATH = Path("recipes/zeus_avatar.recipe.json")
+RECIPE_PATH = Path("data/recipes/zeus_avatar.recipe.json")
 OUTPUT_PATH = Path("models/civilizations/greek/avatar_zeus/avatar_zeus_base.glb")
 WORK_DIR = Path("work/avatars/zeus_avatar")
 

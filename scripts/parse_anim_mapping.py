@@ -72,11 +72,11 @@ for folder, version in [(anim_dir, 'EE'), (anim2_dir, 'Titans')]:
             print(f'Erro em {file}: {e}')
 
 # Salvar JSON
-with open('anim_unit_mapping.json', 'w', encoding='utf-8') as f:
+with open('data/pipeline/anim_unit_mapping.json', 'w', encoding='utf-8') as f:
     json.dump(mapping, f, indent=2, ensure_ascii=False)
 
 print(f'Total unidades mapeadas: {len(mapping)}')
-print('Salvo em anim_unit_mapping.json')
+print('Salvo em data/pipeline/anim_unit_mapping.json')
 
 # Mostrar alguns exemplos detalhados
 for i, (unit, data) in enumerate(list(mapping.items())[:10]):

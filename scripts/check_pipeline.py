@@ -1,6 +1,6 @@
 import json
 
-with open('unit_pipeline_lookup.json', 'r', encoding='utf-8') as f:
+with open('data/pipeline/unit_pipeline_lookup.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
 
 for key in ['cyclops', 'titan', 'automaton', 'arkantos_god', 'villager_atlantean', 'promethean', 'ajax', 'amanra']:

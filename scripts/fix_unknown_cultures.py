@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 from collections import Counter
 
-pipeline_path = Path('unit_pipeline_lookup.json')
+pipeline_path = Path('data/pipeline/unit_pipeline_lookup.json')
 
 with open(pipeline_path, 'r', encoding='utf-8') as f:
     pipeline = json.load(f)

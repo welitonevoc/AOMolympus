@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Validação do pipeline de animações:
-- Unidades no unit_pipeline_lookup.json sem pasta em models/civilizations/
+- Unidades no data/pipeline/unit_pipeline_lookup.json sem pasta em models/civilizations/
 - Pastas em models/civilizations/ sem entrada no JSON
 - Verifica manifest.json se existe
 """
@@ -10,7 +10,7 @@ import os
 from pathlib import Path
 
 # Carregar pipeline lookup
-with open('unit_pipeline_lookup.json', 'r', encoding='utf-8') as f:
+with open('data/pipeline/unit_pipeline_lookup.json', 'r', encoding='utf-8') as f:
     pipeline = json.load(f)
 
 # Mapear pantheon do JSON -> pasta real

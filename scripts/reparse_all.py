@@ -64,6 +64,6 @@ for folder, version in [(anim_dir, 'EE'), (anim2_dir, 'Titans')]:
             mapping[unit_name]['source_file'] = str(file)
         except Exception as e: print(f'Erro {file}: {e}')
 
-with open('anim_unit_mapping.json', 'w', encoding='utf-8') as f:
+with open('data/pipeline/anim_unit_mapping.json', 'w', encoding='utf-8') as f:
     json.dump(mapping, f, indent=2, ensure_ascii=False)
 print(f'Mapping: {len(mapping)} unidades')

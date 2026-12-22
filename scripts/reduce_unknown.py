@@ -1,7 +1,7 @@
 import json
 from collections import Counter
 
-with open('unit_pipeline_lookup.json','r',encoding='utf-8') as f:
+with open('data/pipeline/unit_pipeline_lookup.json','r',encoding='utf-8') as f:
     p = json.load(f)
 
 EXTRA = {
@@ -36,7 +36,7 @@ for uid,d in p.items():
     for k,c in KEY.items():
         if k in nl: d['culture']=c; d['pantheon']=c.lower(); fixed+=1; m=True; break
 
-with open('unit_pipeline_lookup.json','w',encoding='utf-8') as f:
+with open('data/pipeline/unit_pipeline_lookup.json','w',encoding='utf-8') as f:
     json.dump(p,f,indent=2,ensure_ascii=False)
 
 print(f'Fixed: {fixed}')

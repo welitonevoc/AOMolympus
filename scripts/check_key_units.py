@@ -1,6 +1,6 @@
 import json
 
-with open('anim_unit_mapping.json', 'r', encoding='utf-8') as f:
+with open('data/pipeline/anim_unit_mapping.json', 'r', encoding='utf-8') as f:
     data = json.load(f)
 
 # Ver cyclops

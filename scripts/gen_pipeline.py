@@ -2,7 +2,7 @@
 import json
 from pathlib import Path
 
-with open('anim_unit_mapping.json', 'r', encoding='utf-8') as f:
+with open('data/pipeline/anim_unit_mapping.json', 'r', encoding='utf-8') as f:
     mapping = json.load(f)
 
 CULTURE_MAP = {'egyptian': 'Egyptian', 'egypt': 'Egyptian', 'greek': 'Greek', 'grecian': 'Greek', 'norse': 'Norse', 'nordic': 'Norse', 'atlantean': 'Atlantean', 'atlant': 'Atlantean'}
@@ -117,7 +117,7 @@ for unit_key, unit_data in mapping.items():
     try: pipeline_lookup[unit_key] = process_unit(unit_key, unit_data)
     except Exception as e: print(f'Erro {unit_key}: {e}')
 
-with open('unit_pipeline_lookup.json', 'w', encoding='utf-8') as f:
+with open('data/pipeline/unit_pipeline_lookup.json', 'w', encoding='utf-8') as f:
     json.dump(pipeline_lookup, f, indent=2, ensure_ascii=False)
 
 print(f'Pipeline: {len(pipeline_lookup)} unidades')

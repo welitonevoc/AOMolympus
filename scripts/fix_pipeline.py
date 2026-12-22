@@ -1,6 +1,6 @@
 import json
 
-f = open('anim_unit_mapping.json', 'r', encoding='utf-8')
+f = open('data/pipeline/anim_unit_mapping.json', 'r', encoding='utf-8')
 raw = json.load(f)
 f.close()
 

@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 """
 Gera manifest.json para pastas em models/civilizations/ que não têm entrada
-no unit_pipeline_lookup.json. Usa dados do pipeline lookup quando disponível.
+no data/pipeline/unit_pipeline_lookup.json. Usa dados do pipeline lookup quando disponível.
 """
 import json
 from pathlib import Path
 
 models_root = Path('models/civilizations')
-pipeline_path = Path('unit_pipeline_lookup.json')
+pipeline_path = Path('data/pipeline/unit_pipeline_lookup.json')
 
 with open(pipeline_path, 'r', encoding='utf-8') as f:
     pipeline = json.load(f)
