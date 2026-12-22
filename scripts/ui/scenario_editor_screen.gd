@@ -211,24 +211,27 @@ func _select_tool(tool_name: String) -> void:
 func _on_viewport_gui_input(event: InputEvent) -> void:
 	if _camera == null:
 		return
-	var clicked: bool = false
-	var pos2d := Vector2.ZERO
-	var secondary: bool = false
+	# Controles de câmera: scroll = zoom, arraste com botão do meio/direito = pan
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
+			_camera.position += -_camera.global_transform.basis.z * 4.0
+			return
+		if mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_DOWN:
+			_camera.position += _camera.global_transform.basis.z * 4.0
+			return
 		if mb.pressed and (mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT):
-			clicked = true
-			pos2d = mb.position
-			secondary = (mb.button_index == MOUSE_BUTTON_RIGHT)
-	if not clicked:
-		return
-	var ray_orig: Vector3 = _camera.project_ray_origin(pos2d)
-	var ray_dir: Vector3 = _camera.project_ray_normal(pos2d)
-	var hit_var: Variant = Plane(Vector3.UP, 0.0).intersects_ray(ray_orig, ray_dir)
-	if hit_var == null:
-		return
-	var hit: Vector3 = hit_var as Vector3
-	_apply_brush_at(hit, secondary)
+			var ray_orig: Vector3 = _camera.project_ray_origin(mb.position)
+			var ray_dir: Vector3 = _camera.project_ray_normal(mb.position)
+			var hit_var: Variant = Plane(Vector3.UP, 0.0).intersects_ray(ray_orig, ray_dir)
+			if hit_var != null:
+				_apply_brush_at(hit_var as Vector3, mb.button_index == MOUSE_BUTTON_RIGHT)
+	elif event is InputEventMouseMotion:
+		var mm: InputEventMouseMotion = event as InputEventMouseMotion
+		if mm.button_mask & MOUSE_BUTTON_MASK_MIDDLE:
+			var right: Vector3 = _camera.global_transform.basis.x
+			var fwd: Vector3 = Vector3(_camera.global_transform.basis.z.x, 0.0, _camera.global_transform.basis.z.z).normalized()
+			_camera.position += (-right * mm.relative.x + fwd * mm.relative.y) * 0.12
 
 
 func _apply_brush_at(world_pos: Vector3, secondary: bool) -> void:
@@ -451,6 +454,7 @@ func _load_scenario(scx_path: String) -> void:
 
 	if _map_width > 0 and _map_height > 0 and _elevations.size() == (_map_width + 1) * (_map_height + 1):
 		_rebuild_terrain_mesh()
+	_spawn_scenario_objects()
 
 	_camera = Camera3D.new()
 	var cuts: Array = _scenario_data.get("camera_cuts", [])
@@ -469,6 +473,54 @@ func _load_scenario(scx_path: String) -> void:
 	_viewport_world.add_child(_camera)
 
 	_set_status("Carregado: %s (%dx%d, %d objetos)" % [scx_path.get_file(), _map_width, _map_height, obj_count])
+
+
+func _spawn_scenario_objects() -> void:
+	var objects: Array = _scenario_data.get("objects", [])
+	if objects.is_empty() or _objects_root == null:
+		return
+	var paths: Dictionary = {
+		"Swordsman": "res://models/civilizations/atlantean/swordsman/swordsman_base.glb",
+		"Archer Atlantean": "res://models/civilizations/atlantean/archer_atlantean/archer_atlantean_base.glb",
+		"Flying Medic": "res://models/civilizations/atlantean/flying_medic/flying_medic_base.glb",
+		"Guild": "res://models/civilizations/atlantean/cidade/guild/guild_base.glb",
+		"Settlement Level 1": "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb",
+		"Rock Granite Big": "res://models/civilizations/norse/rock_snow/rock_snow_base.glb",
+		"Rock Granite Sprite": "res://models/civilizations/norse/rock_snow/rock_snow_base.glb",
+		"Iceberg": "res://models/civilizations/norse/ice_block/ice_block_base.glb",
+	}
+	var cache: Dictionary = {}
+	for entry: Variant in objects:
+		if not (entry is Dictionary):
+			continue
+		var d: Dictionary = entry as Dictionary
+		var kind: String = String(d.get("type", ""))
+		var model: Node3D
+		if kind == "Tundra Tree":
+			model = ModelLibrary.get_nature_flora_mesh("tree", "nordic_tundra")
+		elif paths.has(kind):
+			var p: String = String(paths[kind])
+			if not cache.has(p):
+				cache[p] = load(p) if ResourceLoader.exists(p) else null
+			var sc: PackedScene = cache[p] as PackedScene
+			if sc != null:
+				model = sc.instantiate() as Node3D
+		if model == null:
+			continue
+		var pos: Array = d.get("position", [])
+		if pos.size() < 3:
+			model.queue_free()
+			continue
+		model.position = Vector3(float(pos[0]), float(pos[1]), float(pos[2]))
+		var rot: Array = d.get("rotation", [])
+		var scl: Array = d.get("scale", [])
+		if rot.size() == 9 and scl.size() == 3:
+			model.basis = Basis(
+				Vector3(float(rot[0]), float(rot[1]), float(rot[2])),
+				Vector3(float(rot[3]), float(rot[4]), float(rot[5])),
+				Vector3(float(rot[6]), float(rot[7]), float(rot[8]))
+			).scaled(Vector3(float(scl[0]), float(scl[1]), float(scl[2])))
+		_objects_root.add_child(model)
 
 
 func _rebuild_terrain_mesh() -> void:
