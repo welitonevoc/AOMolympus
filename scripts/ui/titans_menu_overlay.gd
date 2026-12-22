@@ -171,7 +171,7 @@ func _montar_submenus() -> void:
 	_submenus["campanha"] = _criar_submenu("CAMPANHA", [
 		{"rotulo": "CAMPANHA AoM", "sinal": campanha_solicitada, "submenu": "campaign_select"},
 		{"rotulo": "CAMPANHA TITANS", "sinal": campanha_solicitada, "submenu": "campaign_select"},
-		{"rotulo": "CARREGAR JOGO", "sinal": um_jogador_solicitado},
+		{"rotulo": "CARREGAR JOGO", "sinal": um_jogador_solicitado, "submenu": "load_save"},
 	])
 	_submenus["um_jogador"] = _criar_submenu("UM JOGADOR", [
 		{"rotulo": "MAPA ALEATÓRIO", "sinal": um_jogador_solicitado, "submenu": "skirmish_setup"},
@@ -297,19 +297,20 @@ func _montar_submenus() -> void:
 	_eso_screen.voltar_solicitado.connect(func() -> void: _eso_screen.visible = false; mostrar_submenu("multiplayer"))
 	add_child(_eso_screen)
 	_submenus["mais"] = _criar_submenu("MAIS", [
-		{"rotulo": "JOGOS GRAVADOS", "sinal": tutorial_solicitado},
-		{"rotulo": "EDITOR", "sinal": tutorial_solicitado},
+		{"rotulo": "JOGOS GRAVADOS", "sinal": um_jogador_solicitado, "submenu": "load_replay"},
+		{"rotulo": "EDITOR", "sinal": mais_solicitado},
 		{"rotulo": "HISTÓRIA", "sinal": mais_solicitado, "submenu": "history_screen"},
 		{"rotulo": "FILMES", "sinal": mais_solicitado, "submenu": "filmes"},
-		{"rotulo": "SOBRE O AoM", "sinal": tutorial_solicitado},
-		{"rotulo": "ATUALIZAR AoM", "sinal": tutorial_solicitado},
+		{"rotulo": "SOBRE O AoM", "sinal": mais_solicitado, "submenu": "about_box"},
+		{"rotulo": "ATUALIZAR AoM", "sinal": mais_solicitado},
 	])
 	_submenus["filmes"] = _criar_submenu("FILMES", [
-		{"rotulo": "CINEMÁTICA AoM", "sinal": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA TITANS", "sinal": tutorial_solicitado},
-		{"rotulo": "CRÉDITOS AoM", "sinal": tutorial_solicitado},
-		{"rotulo": "CRÉDITOS TITANS", "sinal": tutorial_solicitado},
+		{"rotulo": "CINEMÁTICA AoM", "sinal": mais_solicitado},
+		{"rotulo": "CINEMÁTICA TITANS", "sinal": mais_solicitado},
+		{"rotulo": "CRÉDITOS AoM", "sinal": mais_solicitado},
+		{"rotulo": "CRÉDITOS TITANS", "sinal": mais_solicitado},
 	])
+	_submenus["about_box"] = _criar_about_box()
 	var history_screen_script := preload("res://scripts/ui/history_screen.gd")
 	var history_ctrl: Control = history_screen_script.new()
 	history_ctrl.visible = false
@@ -509,6 +510,48 @@ func _parse_network_endpoint(address: String) -> Array:
 func _on_eso_login_requested(username: String) -> void:
 	if username == "admin":
 		_login_screen.show_status("Sessão local iniciada.")
+
+
+func _criar_about_box() -> Control:
+	var panel := PanelContainer.new()
+	panel.name = "AboutBox"
+	panel.visible = false
+	panel.z_index = 40
+	panel.position = Vector2(154.0, 56.0)
+	panel.size = Vector2(717.0, 653.0)
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color(0.08, 0.09, 0.14, 0.94)
+	style.border_color = Color(0.82, 0.68, 0.36, 0.95)
+	style.set_border_width_all(2)
+	style.set_corner_radius_all(8)
+	style.content_margin_left = 24.0
+	style.content_margin_right = 24.0
+	style.content_margin_top = 20.0
+	style.content_margin_bottom = 20.0
+	panel.add_theme_stylebox_override("panel", style)
+	var vbox := VBoxContainer.new()
+	vbox.add_theme_constant_override("separation", 12)
+	panel.add_child(vbox)
+	var title := Label.new()
+	title.text = "Age of Mythology: The Titans — Olympus"
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	title.add_theme_font_size_override("font_size", 22)
+	title.add_theme_color_override("font_color", Color(0.96, 0.86, 0.56, 1.0))
+	vbox.add_child(title)
+	var info := Label.new()
+	info.text = "Versão: AoM: The Titans 1.03 (Port Android / Godot 4)\n\nBaseado nos arquivos originais de Age of Mythology: The Titans\n(uipregamenew.xmb, randommaps.set, fastrandom.set, *.xs)."
+	info.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	info.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	info.add_theme_font_size_override("font_size", 15)
+	info.add_theme_color_override("font_color", Color(0.90, 0.88, 0.82, 0.95))
+	vbox.add_child(info)
+	var close_btn := Button.new()
+	close_btn.text = "FECHAR"
+	close_btn.custom_minimum_size = Vector2(160.0, 48.0)
+	close_btn.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	close_btn.pressed.connect(func() -> void: panel.visible = false; mostrar_submenu("mais"))
+	vbox.add_child(close_btn)
+	return panel
 
 
 func abrir_opcoes_oficiais() -> bool:
