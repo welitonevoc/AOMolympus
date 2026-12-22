@@ -446,18 +446,42 @@ func _on_editor_menu_clicked(menu_name: String) -> void:
 			_save_editor_scenario()
 		"Editar":
 			_show_forbidden_proto_dialog()
+		"Terreno":
+			_select_tool("Terreno")
 		"Cenário":
 			_show_scenario_summary_dialog()
 		"Objetos":
 			_show_player_data_dialog()
 		"Triggers":
 			_show_diplomacy_dialog()
+		"Cinemática":
+			_load_editor_autosave()
 		"Câmera":
 			_show_screenshot_dialog()
 		"Ajuda":
 			_show_object_info_dialog()
 		_:
 			_set_status("Menu: %s" % menu_name)
+
+
+func _load_editor_autosave() -> void:
+	var save_path: String = "user://editor_autosave.json"
+	if not FileAccess.file_exists(save_path):
+		_set_status("Nenhum salvamento encontrado em %s" % save_path)
+		return
+	var f := FileAccess.open(save_path, FileAccess.READ)
+	if f == null:
+		return
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if not (parsed is Dictionary):
+		return
+	var d: Dictionary = parsed as Dictionary
+	var raw_elev: Variant = d.get("elevations", [])
+	if raw_elev is Array and (raw_elev as Array).size() == _elevations.size():
+		for i: int in range(_elevations.size()):
+			_elevations[i] = float((raw_elev as Array)[i])
+		_rebuild_terrain_mesh()
+		_set_status("Autosave carregado de %s" % save_path)
 
 
 func _show_forbidden_proto_dialog() -> void:
