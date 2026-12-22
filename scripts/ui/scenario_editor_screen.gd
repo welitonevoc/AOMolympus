@@ -31,6 +31,8 @@ var _map_height: int = 0
 var _cell_size: float = 2.0
 var _elevations: PackedFloat32Array = PackedFloat32Array()
 var _vertex_colors: PackedColorArray = PackedColorArray()
+var _touch_points: Dictionary = {}
+var _last_pinch_dist: float = 0.0
 
 
 func _ready() -> void:
@@ -252,7 +254,34 @@ func _select_tool(tool_name: String) -> void:
 func _on_viewport_gui_input(event: InputEvent) -> void:
 	if _camera == null:
 		return
-	# Controles de câmera: scroll = zoom, arraste com botão do meio/direito = pan
+	# Controles touch (Android): 2 dedos = pinch zoom + pan
+	if event is InputEventScreenTouch:
+		var st_ev: InputEventScreenTouch = event as InputEventScreenTouch
+		if st_ev.pressed:
+			_touch_points[st_ev.index] = st_ev.position
+			if _touch_points.size() == 2:
+				var pts: Array = _touch_points.values()
+				_last_pinch_dist = (pts[0] as Vector2).distance_to(pts[1] as Vector2)
+		else:
+			_touch_points.erase(st_ev.index)
+			if _touch_points.size() < 2:
+				_last_pinch_dist = 0.0
+		return
+	if event is InputEventScreenDrag:
+		var sd: InputEventScreenDrag = event as InputEventScreenDrag
+		_touch_points[sd.index] = sd.position
+		if _touch_points.size() >= 2:
+			var pts: Array = _touch_points.values()
+			var dist: float = (pts[0] as Vector2).distance_to(pts[1] as Vector2)
+			if _last_pinch_dist > 0.0:
+				var delta_d: float = dist - _last_pinch_dist
+				_camera.position += -_camera.global_transform.basis.z * (delta_d * 0.12)
+			_last_pinch_dist = dist
+			var right: Vector3 = _camera.global_transform.basis.x
+			var fwd: Vector3 = Vector3(_camera.global_transform.basis.z.x, 0.0, _camera.global_transform.basis.z.z).normalized()
+			_camera.position += (-right * sd.relative.x + fwd * sd.relative.y) * 0.08
+		return
+	# Controles de câmera: scroll = zoom, arraste com botão do meio = pan
 	if event is InputEventMouseButton:
 		var mb: InputEventMouseButton = event as InputEventMouseButton
 		if mb.pressed and mb.button_index == MOUSE_BUTTON_WHEEL_UP:
