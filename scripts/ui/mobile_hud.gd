@@ -1114,7 +1114,7 @@ func _refresh_power_buttons_state() -> void:
 			continue
 		var req_age: int = int(spec.get("min_age", 1))
 		var cd: float = _power_system.get_cooldown_remaining(pid) if _power_system != null else 0.0
-		var casts: int = _power_system.get_cast_count(pid) if (_power_system != null and _power_system.has_method("get_cast_count")) else 0
+		var _casts: int = _power_system.get_cast_count(pid) if (_power_system != null and _power_system.has_method("get_cast_count")) else 0
 		var cost: int = int(_power_system.get_effective_favor_cost(pid)) if (_power_system != null and _power_system.has_method("get_effective_favor_cost")) else int(spec.get("favor_cost", 0))
 		var is_targeted: bool = GameState.pending_power_id == pid
 		var can_afford: bool = GameState.can_afford({"favor": float(cost)})
@@ -2251,7 +2251,7 @@ func _on_attempt_summon(god_kind: String) -> void:
 		_rebuild_command_grid()
 
 
-func _on_divine_summoned(god_kind: String, tier: String) -> void:
+func _on_divine_summoned(god_kind: String, _tier: String) -> void:
 	GameState.notify("Deus %s invocado com sucesso!" % god_kind, false)
 	_rebuild_divine_panel()
 	_rebuild_command_grid()
@@ -4150,20 +4150,20 @@ func _build_under_attack_vignette() -> void:
 		gtex.fill_to = sp[1]
 		gtex.width = 64
 		gtex.height = 64
-		var tr := TextureRect.new()
-		tr.texture = gtex
-		tr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-		tr.stretch_mode = TextureRect.STRETCH_SCALE
-		tr.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		tr.anchor_left = sp[2]
-		tr.anchor_top = sp[3]
-		tr.anchor_right = sp[4]
-		tr.anchor_bottom = sp[5]
-		tr.offset_left = sp[6]
-		tr.offset_top = sp[7]
-		tr.offset_right = sp[8]
-		tr.offset_bottom = sp[9]
-		root.add_child(tr)
+		var tex_rect := TextureRect.new()
+		tex_rect.texture = gtex
+		tex_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex_rect.stretch_mode = TextureRect.STRETCH_SCALE
+		tex_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		tex_rect.anchor_left = sp[2]
+		tex_rect.anchor_top = sp[3]
+		tex_rect.anchor_right = sp[4]
+		tex_rect.anchor_bottom = sp[5]
+		tex_rect.offset_left = sp[6]
+		tex_rect.offset_top = sp[7]
+		tex_rect.offset_right = sp[8]
+		tex_rect.offset_bottom = sp[9]
+		root.add_child(tex_rect)
 
 
 func _on_player_under_attack(_world_pos: Vector3, _victim_name: String) -> void:
