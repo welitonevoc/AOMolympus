@@ -11,6 +11,7 @@ extends Control
 
 const MAIN_SCENE_PATH: String = "res://scenes/main.tscn"
 const AomScxLoader = preload("res://scripts/world/aom_scx_loader.gd")
+const AomTerrain = preload("res://scripts/world/aom_terrain_library.gd")
 const OlympusCinematicPlayer = preload("res://scripts/ui/olympus_cinematic_player.gd")
 const OlympusLocalizationManager = preload("res://scripts/core/olympus_localization_manager.gd")
 const OlympusTypography = preload("res://scripts/ui/olympus_typography.gd")
@@ -322,11 +323,16 @@ func _build_titans_terrain(world: Node3D) -> void:
 				st.add_vertex(p)
 	st.generate_normals()
 	var mesh: ArrayMesh = st.commit()
-	var material := StandardMaterial3D.new()
-	material.vertex_color_use_as_albedo = true
-	material.roughness = 0.92
-	material.metallic = 0.0
-	material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var material: Material
+	if AomTerrain.has_biome_textures("nordic_tundra"):
+		material = AomTerrain.make_splat_material("nordic_tundra", 1337)
+	else:
+		var std_mat := StandardMaterial3D.new()
+		std_mat.vertex_color_use_as_albedo = true
+		std_mat.roughness = 0.92
+		std_mat.metallic = 0.0
+		std_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+		material = std_mat
 	mesh.surface_set_material(0, material)
 	var terrain_instance := MeshInstance3D.new()
 	terrain_instance.name = "TitansTerrain"
