@@ -305,7 +305,7 @@ func _montar_submenus() -> void:
 	add_child(_eso_screen)
 	_submenus["mais"] = _criar_submenu("MAIS", [
 		{"rotulo": "JOGOS GRAVADOS", "sinal": um_jogador_solicitado, "submenu": "load_replay"},
-		{"rotulo": "EDITOR", "sinal": mais_solicitado, "notice": "O Editor de Cenários ainda não está disponível na versão Android."},
+		{"rotulo": "EDITOR", "sinal": mais_solicitado, "submenu": "editor_screen"},
 		{"rotulo": "HISTÓRIA", "sinal": mais_solicitado, "submenu": "history_screen"},
 		{"rotulo": "FILMES", "sinal": mais_solicitado, "submenu": "filmes"},
 		{"rotulo": "SOBRE O AoM", "sinal": mais_solicitado, "submenu": "about_box"},
@@ -325,6 +325,14 @@ func _montar_submenus() -> void:
 	history_ctrl.closed.connect(func() -> void: history_ctrl.visible = false; mostrar_submenu("mais"))
 	add_child(history_ctrl)
 	_submenus["history_screen"] = history_ctrl
+
+	var editor_script := preload("res://scripts/ui/scenario_editor_screen.gd")
+	var editor_ctrl: Control = editor_script.new()
+	editor_ctrl.visible = false
+	editor_ctrl.z_index = 40
+	editor_ctrl.closed.connect(func() -> void: editor_ctrl.visible = false; mostrar_submenu("mais"))
+	add_child(editor_ctrl)
+	_submenus["editor_screen"] = editor_ctrl
 
 	var sp_setup_script := preload("res://scripts/ui/ui_singleplayer_setup.gd")
 	var sp_setup_ctrl: Control = sp_setup_script.new()
@@ -353,7 +361,7 @@ func _montar_submenus() -> void:
 		_submenus[fb_key] = fb
 
 	for chave in _submenus:
-		if chave in ["history_screen", "skirmish_setup", "load_scenario", "load_save", "load_replay"]:
+		if chave in ["history_screen", "editor_screen", "skirmish_setup", "load_scenario", "load_save", "load_replay"]:
 			continue
 		var sub: Control = _submenus[chave] as Control
 		_canvas.add_child(sub)
