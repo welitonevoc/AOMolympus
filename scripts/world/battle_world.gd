@@ -485,7 +485,8 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			GameState.map_seed,
 			GameState.active_player_count,
 			pantheon_id,
-			enemy_pantheon_id
+			enemy_pantheon_id,
+			GameState.skirmish_player_configs
 		)
 		if not gen_result.is_empty():
 			generated_from_xs = true
@@ -531,6 +532,8 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		_apply_day_night_lighting(GameState.is_night)
 
 	# 3. Instancia recursos, fauna, peixes e predadores do `.xs`
+	_load_official_tutorial_data()
+	_spawn_official_tutorial_objects()
 	var res_plan: Array = gen_result.get("resources", [])
 	for item in res_plan:
 		var r_pos: Vector3 = item["pos"]
@@ -694,23 +697,24 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 			var tw_owner: int = int(tw_info.get("owner", 0))
 			var tw_fac: String = "player" if tw_owner == 1 else ("enemy" if tw_owner >= 2 and tw_owner <= GameState.active_player_count else "")
 			if tw_fac != "":
-				var tw_pan: String = pantheon_id if tw_fac == "player" else enemy_pantheon_id
+				var tw_pan: String = _skirmish_pantheon_for_slot(tw_owner, pantheon_id if tw_fac == "player" else enemy_pantheon_id)
 				spawn_building("tower", tw_info["pos"], true, tw_fac, tw_pan, 1, tw_owner, _rms_owner_team(gen_result, tw_owner))
 		for sb_info in gen_result.get("starting_buildings", []):
 			var sb_owner: int = int(sb_info.get("owner", 0))
 			var sb_fac: String = "player" if sb_owner == 1 else ("enemy" if sb_owner >= 2 and sb_owner <= GameState.active_player_count else "")
 			if sb_fac != "":
-				var sb_pan: String = pantheon_id if sb_fac == "player" else enemy_pantheon_id
+				var sb_pan: String = _skirmish_pantheon_for_slot(sb_owner, pantheon_id if sb_fac == "player" else enemy_pantheon_id)
 				spawn_building(String(sb_info.get("kind", "fortress")), sb_info["pos"], true, sb_fac, sb_pan, 1, sb_owner, _rms_owner_team(gen_result, sb_owner))
-		if generated_from_xs and GameState.active_player_count > 2:
+		if generated_from_xs and not is_nomad and GameState.active_player_count > 2:
 			var player_bases: Array = gen_result.get("player_bases", [])
 			var player_teams: Array = gen_result.get("player_teams", [])
 			for slot_id: int in range(3, mini(GameState.active_player_count, player_bases.size()) + 1):
 				var slot_pos: Vector3 = player_bases[slot_id - 1] as Vector3
-				var slot_pantheon: String = enemy_pantheon_id
+				var slot_pantheon: String = _skirmish_pantheon_for_slot(slot_id, enemy_pantheon_id)
 				var team_id: int = int(player_teams[slot_id - 1]) if player_teams.size() >= slot_id else slot_id
 				spawn_building("town_center", slot_pos, true, "enemy", slot_pantheon, 1, slot_id, team_id)
-				var slot_roster: Array = AomOfficialTables.get_starting_units(slot_pantheon)
+				var slot_major_god: String = _skirmish_major_god_for_slot(slot_id)
+				var slot_roster: Array = AomOfficialTables.get_starting_units(slot_pantheon, slot_major_god)
 				for unit_index: int in range(slot_roster.size()):
 					var unit_angle: float = -0.9 + float(unit_index) / maxf(1.0, float(slot_roster.size() - 1)) * 1.8
 					var unit_offset: Vector3 = Vector3(sin(unit_angle) * 8.0, 0.0, cos(unit_angle) * 8.0)
@@ -723,7 +727,7 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 				var ts_owner: int = int(u_info.get("owner", 0))
 				var ts_fac: String = "player" if ts_owner == 1 else ("enemy" if ts_owner >= 2 and ts_owner <= GameState.active_player_count else "")
 				if ts_fac != "":
-					var ts_pan: String = pantheon_id if ts_fac == "player" else enemy_pantheon_id
+					var ts_pan: String = _skirmish_pantheon_for_slot(ts_owner, pantheon_id if ts_fac == "player" else enemy_pantheon_id)
 					var transport: UnitActor = spawn_unit("transport_ship", u_info["pos"], ts_fac, ts_pan, ts_owner, _rms_owner_team(gen_result, ts_owner))
 					if transport != null:
 						transport.set_meta("slot_id", ts_owner)
@@ -736,10 +740,14 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 		GameState.notify("Modo Nômade: encontre um Assentamento Neutro e construa seu primeiro Centro da Cidade!", true)
 		var xs_u: Array = gen_result.get("xs_starting_units", [])
 		for u_info in xs_u:
-			if int(u_info.get("owner", 0)) == 1:
+			var nomad_owner: int = int(u_info.get("owner", 0))
+			if nomad_owner == 1:
 				var uk: String = _map_xs_unit_kind(String(u_info.get("type", "")))
-				var ua: UnitActor = spawn_unit(uk, u_info["pos"], "player", pantheon_id, 1, _rms_owner_team(gen_result, 1))
-				if ua != null and uk == "villager":
+				var nomad_is_user: bool = nomad_owner == 1
+				var owner_pantheon: String = _skirmish_pantheon_for_slot(nomad_owner, pantheon_id if nomad_is_user else enemy_pantheon_id)
+				var owner_faction: String = "player" if nomad_is_user else "enemy"
+				var ua: UnitActor = spawn_unit(uk, u_info["pos"], owner_faction, owner_pantheon, nomad_owner, _rms_owner_team(gen_result, nomad_owner))
+				if nomad_is_user and ua != null and uk == "villager":
 					starting_villagers.append(ua)
 		if starting_villagers.is_empty():
 			for i in range(3):
@@ -747,9 +755,9 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 				if u_fb != null:
 					starting_villagers.append(u_fb)
 	else:
-			tc = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1, 1, _rms_owner_team(gen_result, 1))
+		tc = spawn_building("town_center", player_base_pos, true, "player", pantheon_id, 1, 1, _rms_owner_team(gen_result, 1))
 		if is_sudden_death and tc != null:
-			GameState.notify("Morte Súbita: sem assentamentos, você terá 2min30s para recuperar um.", true)
+			GameState.notify("Morte Súbita: sem assentamentos, você terá 2 minutos para recuperar um.", true)
 		var player_roster: Array = AomOfficialTables.get_starting_units(pantheon_id, GameState.active_major_god)
 		for i in range(player_roster.size()):
 			var u_kind: String = String(player_roster[i])
@@ -771,20 +779,24 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	if is_nomad:
 		var enemy_spawned: int = 0
 		for u_info in gen_result.get("xs_starting_units", []):
-			if int(u_info.get("owner", 0)) == 2:
-				spawn_unit(_map_xs_unit_kind(String(u_info.get("type", ""))), u_info["pos"], "enemy", enemy_pantheon_id, 2, _rms_owner_team(gen_result, 2))
-				enemy_spawned += 1
+			if int(u_info.get("owner", 0)) >= 2 and int(u_info.get("owner", 0)) <= GameState.active_player_count:
+				var nomad_owner: int = int(u_info.get("owner", 0))
+				var nomad_pantheon: String = _skirmish_pantheon_for_slot(nomad_owner, enemy_pantheon_id)
+				spawn_unit(_map_xs_unit_kind(String(u_info.get("type", ""))), u_info["pos"], "enemy", nomad_pantheon, nomad_owner, _rms_owner_team(gen_result, nomad_owner))
+				if nomad_owner == 2:
+					enemy_spawned += 1
 		if enemy_spawned == 0:
 			for i in range(3):
-				spawn_unit("villager", enemy_base_pos + Vector3(float(i - 1) * 8.0, 0.0, -6.0), "enemy", enemy_pantheon_id)
+				spawn_unit("villager", enemy_base_pos + Vector3(float(i - 1) * 8.0, 0.0, -6.0), "enemy", enemy_pantheon_id, 2, _rms_owner_team(gen_result, 2))
 	else:
-			spawn_building("town_center", enemy_base_pos, true, "enemy", enemy_pantheon_id, 1, 2, _rms_owner_team(gen_result, 2))
-		var enemy_roster: Array = AomOfficialTables.get_starting_units(enemy_pantheon_id)
+		var second_pantheon: String = _skirmish_pantheon_for_slot(2, enemy_pantheon_id)
+		spawn_building("town_center", enemy_base_pos, true, "enemy", second_pantheon, 1, 2, _rms_owner_team(gen_result, 2))
+		var enemy_roster: Array = AomOfficialTables.get_starting_units(second_pantheon)
 		for i in range(enemy_roster.size()):
 			var e_kind: String = String(enemy_roster[i])
 			var e_angle: float = -0.9 + (float(i) / maxf(1.0, float(enemy_roster.size() - 1))) * 1.8
 			var e_offset := Vector3(sin(e_angle) * 8.0, 0.0, -cos(e_angle) * 8.0)
-			spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", enemy_pantheon_id, 2, _rms_owner_team(gen_result, 2))
+			spawn_unit(e_kind, enemy_base_pos + e_offset, "enemy", second_pantheon, 2, _rms_owner_team(gen_result, 2))
 	_spawn_additional_multiplayer_slots()
 
 	# 6. Sincroniza Fog of War e limites da câmera com o tamanho da arena
@@ -810,9 +822,10 @@ func _configure_skirmish_ai_slots(gen_result: Dictionary, generated_from_xs: boo
 		return
 	var teams: Array = gen_result.get("player_teams", [])
 	var second_team: int = int(teams[1]) if teams.size() > 1 else 2
+	var second_pantheon: String = _skirmish_pantheon_for_slot(2, GameState.enemy_pantheon)
 	if _ai_controller != null and _ai_controller.has_method("configure_slot"):
-		_ai_controller.call("configure_slot", 2, second_team, GameState.enemy_pantheon)
-		_ai_controller.call("_on_match_started", GameState.active_pantheon, GameState.enemy_pantheon)
+		_ai_controller.call("configure_slot", 2, second_team, second_pantheon)
+		_ai_controller.call("_on_match_started", GameState.active_pantheon, second_pantheon)
 	if not generated_from_xs:
 		return
 	for slot_id: int in range(3, GameState.active_player_count + 1):
@@ -823,8 +836,23 @@ func _configure_skirmish_ai_slots(gen_result: Dictionary, generated_from_xs: boo
 			controller.name = "EnemyAIControllerSlot%d" % slot_id
 			controller.bind(self, _power_system)
 			add_child(controller)
-		controller.configure_slot(slot_id, team_id, GameState.enemy_pantheon)
-		controller.call("_on_match_started", GameState.active_pantheon, GameState.enemy_pantheon)
+		var slot_pantheon: String = _skirmish_pantheon_for_slot(slot_id, GameState.enemy_pantheon)
+		controller.configure_slot(slot_id, team_id, slot_pantheon)
+		controller.call("_on_match_started", GameState.active_pantheon, slot_pantheon)
+
+
+func _skirmish_pantheon_for_slot(slot_id: int, fallback_pantheon: String) -> String:
+	if slot_id > 0 and slot_id <= GameState.skirmish_player_configs.size():
+		return String(GameState.skirmish_player_configs[slot_id - 1].get("pantheon", fallback_pantheon))
+	return fallback_pantheon
+
+
+func _skirmish_major_god_for_slot(slot_id: int) -> String:
+	if slot_id > 0 and slot_id <= GameState.skirmish_player_configs.size():
+		var configured: String = String(GameState.skirmish_player_configs[slot_id - 1].get("major_god", ""))
+		if not configured.is_empty():
+			return configured
+	return "%s_major" % _skirmish_pantheon_for_slot(slot_id, GameState.enemy_pantheon)
 
 
 func _spawn_additional_multiplayer_slots() -> void:
@@ -867,7 +895,7 @@ func _spawn_additional_multiplayer_slots() -> void:
 
 func _spawn_extra_local_players(raw_bases: Variant, pantheon_id: String) -> void:
 	var bases: Array = raw_bases if raw_bases is Array else []
-	var count: int = mini(GameState.active_player_count, 8)
+	var count: int = mini(GameState.active_player_count, 12)
 	for slot_id: int in range(3, count + 1):
 		var pos: Vector3
 		if bases.size() >= slot_id:
@@ -878,7 +906,7 @@ func _spawn_extra_local_players(raw_bases: Variant, pantheon_id: String) -> void
 			var x: float = cos(angle) * radius
 			var z: float = sin(angle) * radius
 			pos = Vector3(x, AomTerrainRuntime.get_height(x, z), z)
-		var slot_pantheon: String = GameState.enemy_pantheon
+		var slot_pantheon: String = _skirmish_pantheon_for_slot(slot_id, GameState.enemy_pantheon)
 		var town_center: BuildingActor = spawn_building("town_center", pos, true, "enemy", slot_pantheon, 1)
 		if town_center != null:
 			town_center.set_meta("slot_id", slot_id)
@@ -993,7 +1021,7 @@ func spawn_building(
 	else:
 		b.position = Vector3(world_pos.x, AomTerrainRuntime.get_height(world_pos.x, world_pos.z), world_pos.z)
 	b.training_completed.connect(_on_building_training_completed)
-	b.projectile_requested.connect(_on_projectile_requested)
+	b.projectile_requested.connect(_on_projectile_requested.bind(b))
 	b.building_destroyed.connect(_on_building_destroyed)
 	if kind == "divine_altar":
 		b.construction_finished.connect(_on_divine_altar_finished)
@@ -1039,7 +1067,7 @@ func spawn_unit(
 	_apply_slot_color(u, owner_slot)
 	var spawn_y: float = AomOfficialTables.get_active_sea_level() if u.is_naval_unit() else AomTerrainRuntime.get_height(world_pos.x, world_pos.z)
 	u.position = Vector3(world_pos.x, spawn_y, world_pos.z)
-	u.projectile_requested.connect(_on_projectile_requested)
+	u.projectile_requested.connect(_on_projectile_requested.bind(u))
 	_entities_root.add_child(u)
 	GameState.record_game_event("unit_spawned", {
 		"kind": unit_kind,
@@ -1058,12 +1086,19 @@ func _rms_owner_team(gen_result: Dictionary, owner_slot: int) -> int:
 
 
 func _apply_slot_color(entity: Node, slot_id: int) -> void:
-	if MultiplayerManager == null or not MultiplayerManager.is_multiplayer_active:
+	var colors: Array[Color] = [Color("#3b82f6"), Color("#ef4444"), Color("#22c55e"), Color("#eab308"), Color("#a855f7"), Color("#f97316"), Color("#06b6d4"), Color("#ec4899"), Color("#84cc16"), Color("#14b8a6"), Color("#f43f5e"), Color("#8b5cf6")]
+	if slot_id < 1 or slot_id > colors.size():
 		return
-	if slot_id < 1 or slot_id > MultiplayerManager.PLAYER_COLORS.size():
+	if GameState.skirmish_player_configs.size() >= slot_id:
+		var configured_color: int = clampi(int(GameState.skirmish_player_configs[slot_id - 1].get("color_id", slot_id - 1)), 0, colors.size() - 1)
+		if entity.has_method("set_slot_color"):
+			entity.set_slot_color(colors[configured_color])
+		entity.set_meta("color_id", configured_color)
 		return
 	if entity.has_method("set_slot_color"):
-		entity.set_slot_color(MultiplayerManager.PLAYER_COLORS[slot_id - 1])
+		entity.set_slot_color(colors[slot_id - 1])
+	if GameState.skirmish_player_configs.size() >= slot_id:
+		entity.set_meta("player_name", String(GameState.skirmish_player_configs[slot_id - 1].get("name", "Player %d" % slot_id)))
 
 
 func spawn_villager(world_pos: Vector3) -> UnitActor:
@@ -1297,7 +1332,7 @@ func _on_wonder_finished(building: BuildingActor) -> void:
 		return
 	GameState.activate_wonder_age(building.faction)
 	if is_instance_valid(_victory_rules):
-		_victory_rules.register_wonder_built(building.faction)
+		_victory_rules.register_wonder_built(building.faction, building.team_id)
 
 
 func _on_titan_gate_finished(building: BuildingActor) -> void:
@@ -1339,10 +1374,11 @@ func _on_projectile_requested(
 	damage: float,
 	p_faction: String,
 	p_pantheon: String,
-	kind: String
+	kind: String,
+	source: Node3D
 ) -> void:
 	var proj := ProjectileActor.new()
-	var attacker_team_id: int = GameState.local_team_id if p_faction == "player" else 2
+	var attacker_team_id: int = int(source.get_meta("team_id", -1))
 	proj.launch(start_pos, target, damage, p_faction, p_pantheon, kind, attacker_team_id)
 	_projectiles_root.add_child(proj)
 
@@ -1413,6 +1449,56 @@ func _spawn_resource(kind: String, pos: Vector3, amount: float, variant: String 
 	res.position = Vector3(pos.x, AomOfficialTables.get_active_sea_level() if variant in ["fish", "whale"] else AomTerrainRuntime.get_height(pos.x, pos.z), pos.z)
 	_entities_root.add_child(res)
 	return res
+
+
+func _load_official_tutorial_data() -> void:
+	var raw: Variant = Engine.get_meta("aom_tutorial_scenario", {})
+	if not raw is Dictionary or (raw as Dictionary).is_empty():
+		return
+	var data: Dictionary = raw as Dictionary
+	Engine.set_meta("aom_tutorial_object_count", int(data.get("object_count", 0)))
+	Engine.set_meta("aom_tutorial_terrain", data.get("terrain", {}))
+	# O mapa oficial permanece a fonte de verdade; a camada de jogo usa os dados
+	# decodificados para objetivos e futuras entidades sem tentar importar o .scn como recurso Godot.
+	print("[AoM Tutorial] Cenário oficial decodificado: %s (%d objetos)" % [String(data.get("source", "")), int(data.get("object_count", 0))])
+
+
+func _spawn_official_tutorial_objects() -> void:
+	var raw: Variant = Engine.get_meta("aom_tutorial_scenario", {})
+	if not raw is Dictionary:
+		return
+	var objects: Array = (raw as Dictionary).get("objects", [])
+	for item: Variant in objects:
+		if not item is Dictionary:
+			continue
+		var obj: Dictionary = item
+		var kind: String = _tutorial_object_kind(String(obj.get("type", "")))
+		if kind.is_empty():
+			continue
+		var p: Array = obj.get("position", [])
+		if p.size() < 3:
+			continue
+		var pos := Vector3(float(p[0]), float(p[1]), float(p[2]))
+		var owner: int = int(obj.get("player", 0))
+		var faction: String = "player" if owner <= 1 else "enemy"
+		var pantheon: String = GameState.active_pantheon if owner <= 1 else GameState.enemy_pantheon
+		if kind == "building":
+			spawn_building("town_center" if owner <= 1 else "house", pos, true, faction, pantheon, 1)
+		else:
+			spawn_unit(kind, pos, faction, pantheon, owner, 1)
+
+
+func _tutorial_object_kind(raw_type: String) -> String:
+	var value: String = raw_type.to_lower()
+	if value.contains("villager") or value.contains("citizen"):
+		return "villager"
+	if value.contains("hoplite") or value.contains("infantry"):
+		return "hoplite"
+	if value.contains("archer"):
+		return "archer"
+	if value.contains("house") or value.contains("towncenter") or value.contains("temple") or value.contains("barracks"):
+		return "building"
+	return ""
 
 
 func _resolve_xs_map_path(preset_id: String) -> String:
