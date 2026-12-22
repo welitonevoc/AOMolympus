@@ -82,6 +82,7 @@ static func setup_scenario_in_world(world: Node, scenario_data: Dictionary) -> v
 							[{"type": "show_dialogue", "speaker": "Tutorial AoM", "title": tut_title, "text": tut_lines[idx], "duration": 7.0}]
 						)
 						step_time += 8.0
+					print("[AoM Tutorial] %d instrucoes registradas no TriggerEngine (%s)" % [tut_lines.size(), scn_id])
 				else:
 					var tutorial_text: String = String(scenario_data.get("briefing", ""))
 					if not tutorial_text.is_empty():

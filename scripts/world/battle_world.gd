@@ -537,8 +537,8 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	if not GameState.active_campaign_id.is_empty():
 		var scn_setup: Dictionary = OlympusScenarioCatalog.get_scenario(GameState.active_campaign_id)
 		if not scn_setup.is_empty():
-			# Registra deferred para rodar apos OlympusTriggerEngine._on_match_started() chamar reset_engine()
-			OlympusScenarioSpawner.setup_scenario_in_world.call_deferred(self, scn_setup)
+			# Registra deferred via metodo de instancia para rodar apos OlympusTriggerEngine.reset_engine()
+			call_deferred("_deferred_setup_scenario", scn_setup)
 	var res_plan: Array = gen_result.get("resources", [])
 	for item in res_plan:
 		var r_pos: Vector3 = item["pos"]
@@ -1427,6 +1427,10 @@ func get_victory_rules() -> OlympusVictoryRules:
 
 func get_trigger_engine() -> OlympusTriggerEngine:
 	return _trigger_engine
+
+
+func _deferred_setup_scenario(scenario_data: Dictionary) -> void:
+	OlympusScenarioSpawner.setup_scenario_in_world(self, scenario_data)
 
 
 func get_startup_config() -> OlympusStartupConfig:
