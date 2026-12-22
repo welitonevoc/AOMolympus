@@ -412,14 +412,59 @@ func _on_editor_menu_clicked(menu_name: String) -> void:
 	match menu_name:
 		"Arquivo":
 			_save_editor_scenario()
+		"Editar":
+			_show_forbidden_proto_dialog()
 		"Cenário":
 			_show_scenario_summary_dialog()
 		"Objetos":
 			_show_player_data_dialog()
 		"Triggers":
 			_show_diplomacy_dialog()
+		"Câmera":
+			_show_screenshot_dialog()
+		"Ajuda":
+			_show_object_info_dialog()
 		_:
 			_set_status("Menu: %s" % menu_name)
+
+
+func _show_forbidden_proto_dialog() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "Protounidades Proibidas (ForbiddenProtoDlg)"
+	dlg.dialog_text = "Jogador 1–12: nenhuma protounidade bloqueada.\nSelecione e marque unidades no cenário para proibir."
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
+
+
+func _show_object_info_dialog() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "Info do Objeto (ObjectInfoDlg)"
+	var total_objs: int = _objects_root.get_child_count() if _objects_root != null else 0
+	dlg.dialog_text = "Tipo selecionado: %s\nObjetos ativos na cena: %d\nFerramenta: %s (raio %.0f)" % [
+		_selected_object_type, total_objs, _active_tool, _brush_size
+	]
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
+
+
+func _show_screenshot_dialog() -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = "Captura de Tela (ScreenshotDialog)"
+	var img: Image = get_viewport().get_texture().get_image()
+	var out_path: String = "user://editor_screenshot.png"
+	if img != null:
+		img.save_png(out_path)
+		dlg.dialog_text = "Captura salva em: %s" % out_path
+	else:
+		dlg.dialog_text = "Não foi possível capturar o viewport atual."
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
 
 
 func _save_editor_scenario() -> String:
