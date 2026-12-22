@@ -56,7 +56,7 @@ func _ready() -> void:
 	_aplicar_area_segura()
 	esconder_submenus()
 	mostrar_menu_principal()
-	call_deferred("_play_intro_cinematic")
+	call_deferred("_run_original_boot_sequence")
 
 func _montar_canvas() -> void:
 	_canvas = Control.new()
@@ -519,11 +519,60 @@ func _on_eso_login_requested(username: String) -> void:
 		_login_screen.show_status("Sessão local iniciada.")
 
 
-func _play_intro_cinematic() -> void:
-	const INTRO_PATH: String = "res://assets/videos/aomx_cinematic.ogv"
-	if not ResourceLoader.exists(INTRO_PATH):
+func _run_original_boot_sequence() -> void:
+	# Sequência original AoM: The Titans:
+	# 1. splashx.bmp (splash_titans.png)
+	# 2. xplaylist.aom (AOM LOGO.bik -> xintrocg.bik)
+	# 3. loading800.bmp (loading_titans.png)
+	# 4. Menu principal (uipregamenew.xmb)
+	await _show_timed_image_overlay("res://assets/images/splash_titans.png", 1.5, false)
+	await _play_video_step("res://assets/videos/aom_logo.ogv")
+	await _play_video_step("res://assets/videos/aomx_cinematic.ogv")
+	await _show_timed_image_overlay("res://assets/images/loading_titans.png", 1.2, true)
+
+
+func _show_timed_image_overlay(img_path: String, duration: float, cover: bool) -> void:
+	if not ResourceLoader.exists(img_path):
 		return
-	var stream: VideoStream = load(INTRO_PATH) as VideoStream
+	var tex: Texture2D = load(img_path) as Texture2D
+	if tex == null:
+		return
+	var layer := Control.new()
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.z_index = 100
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(bg)
+	var rect := TextureRect.new()
+	rect.texture = tex
+	rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+	rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED if cover else TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(rect)
+	var skipped: Array[bool] = [false]
+	var skip_btn := Button.new()
+	skip_btn.set_anchors_preset(Control.PRESET_FULL_RECT)
+	skip_btn.flat = true
+	skip_btn.focus_mode = Control.FOCUS_NONE
+	skip_btn.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	skip_btn.pressed.connect(func() -> void: skipped[0] = true)
+	layer.add_child(skip_btn)
+	add_child(layer)
+	var elapsed: float = 0.0
+	while elapsed < duration and not skipped[0] and is_inside_tree():
+		await get_tree().process_frame
+		elapsed += get_process_delta_time()
+	if is_instance_valid(layer):
+		layer.queue_free()
+
+
+func _play_video_step(video_path: String) -> void:
+	if not ResourceLoader.exists(video_path):
+		return
+	var stream: VideoStream = load(video_path) as VideoStream
 	if stream == null:
 		return
 	var layer := Control.new()
@@ -541,22 +590,24 @@ func _play_intro_cinematic() -> void:
 	player.set_anchors_preset(Control.PRESET_FULL_RECT)
 	player.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	layer.add_child(player)
+	var done: Array[bool] = [false]
 	var skip_btn := Button.new()
 	skip_btn.name = "SkipIntroTapArea"
 	skip_btn.set_anchors_preset(Control.PRESET_FULL_RECT)
 	skip_btn.flat = true
 	skip_btn.focus_mode = Control.FOCUS_NONE
 	skip_btn.modulate = Color(1.0, 1.0, 1.0, 0.0)
-	var cleanup := func() -> void:
-		if is_instance_valid(player):
-			player.stop()
-		if is_instance_valid(layer):
-			layer.queue_free()
-	skip_btn.pressed.connect(cleanup)
-	player.finished.connect(cleanup)
+	skip_btn.pressed.connect(func() -> void: done[0] = true)
+	player.finished.connect(func() -> void: done[0] = true)
 	layer.add_child(skip_btn)
 	add_child(layer)
 	player.play()
+	while not done[0] and is_inside_tree():
+		await get_tree().process_frame
+	if is_instance_valid(player):
+		player.stop()
+	if is_instance_valid(layer):
+		layer.queue_free()
 
 
 func _show_info_notice(titulo: String, mensagem: String) -> void:
