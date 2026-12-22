@@ -120,27 +120,35 @@ static func _read_objects(data: PackedByteArray, names: Array[String]) -> Array[
 	var count: int = data.decode_u32(pos)
 	if count < 0 or count > 50000:
 		return out
-	var enp_marker := PackedByteArray([0x45, 0x4E, 0x50]) # "ENP"
+	var enp_marker := PackedByteArray([0x45, 0x4E, 0x50]) # "ENP" (The Titans .scx)
+	var enh_marker := PackedByteArray([0x45, 0x4E, 0x48]) # "ENH" (AoM base .scn / .aomscn)
+	var marker: PackedByteArray = enp_marker
+	var shift: int = 0
+	if _find_bytes(data, enp_marker, pos) < 0 and _find_bytes(data, enh_marker, pos) >= 0:
+		marker = enh_marker
+		shift = -8
 	for _i: int in range(count):
-		var found: int = _find_bytes(data, enp_marker, pos)
-		if found < 0 or found + 3 + 93 > data.size():
+		var found: int = _find_bytes(data, marker, pos)
+		if found < 0 or found + 3 + 93 + shift > data.size():
 			break
 		pos = found + 3
-		var name_len: int = data.decode_u32(pos + 89)
-		if name_len <= 0 or name_len >= 1024 or pos + 93 + name_len + 16 > data.size():
+		var name_len_off: int = 89 + shift
+		var name_start_off: int = 93 + shift
+		var name_len: int = data.decode_u32(pos + name_len_off)
+		if name_len <= 0 or name_len >= 1024 or pos + name_start_off + name_len + 16 > data.size():
 			continue
-		var tail: int = pos + 93 + name_len
+		var tail: int = pos + name_start_off + name_len
 		var type_id: int = data.decode_u32(tail)
-		var px: float = data.decode_float(pos + 35)
-		var py: float = data.decode_float(pos + 39)
-		var pz: float = data.decode_float(pos + 43)
+		var px: float = data.decode_float(pos + 35 + shift)
+		var py: float = data.decode_float(pos + 39 + shift)
+		var pz: float = data.decode_float(pos + 43 + shift)
 		var rot: Array[float] = []
 		for r: int in range(9):
-			rot.append(data.decode_float(pos + 47 + r * 4))
+			rot.append(data.decode_float(pos + 47 + shift + r * 4))
 		var sx: float = data.decode_float(tail + 4)
 		var sy: float = data.decode_float(tail + 8)
 		var sz: float = data.decode_float(tail + 12)
-		var raw_name: PackedByteArray = data.slice(pos + 93, tail)
+		var raw_name: PackedByteArray = data.slice(pos + name_start_off, tail)
 		while not raw_name.is_empty() and raw_name[raw_name.size() - 1] == 0:
 			raw_name.resize(raw_name.size() - 1)
 		var obj_type: String = names[type_id] if (type_id >= 0 and type_id < names.size()) else ""
