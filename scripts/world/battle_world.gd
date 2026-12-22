@@ -1512,21 +1512,23 @@ func _build_official_tutorial_terrain_mesh(_terrain: Dictionary, heights: Packed
 			var p10 := Vector3(float(x + 1) * step - half_x, heights[i10], float(z) * step - half_z)
 			var p01 := Vector3(float(x) * step - half_x, heights[i01], float(z + 1) * step - half_z)
 			var p11 := Vector3(float(x + 1) * step - half_x, heights[i11], float(z + 1) * step - half_z)
-			var c00 := Color(0.28, 0.44, 0.22) if p00.y >= 0.0 else Color(0.45, 0.40, 0.28)
-			var c10 := Color(0.28, 0.44, 0.22) if p10.y >= 0.0 else Color(0.45, 0.40, 0.28)
-			var c01 := Color(0.28, 0.44, 0.22) if p01.y >= 0.0 else Color(0.45, 0.40, 0.28)
-			var c11 := Color(0.28, 0.44, 0.22) if p11.y >= 0.0 else Color(0.45, 0.40, 0.28)
-			st.set_color(c00); st.add_vertex(p00)
-			st.set_color(c10); st.add_vertex(p10)
-			st.set_color(c11); st.add_vertex(p11)
-			st.set_color(c00); st.add_vertex(p00)
-			st.set_color(c11); st.add_vertex(p11)
-			st.set_color(c01); st.add_vertex(p01)
+			var uv00 := Vector2(float(x) * step * 0.125, float(z) * step * 0.125)
+			var uv10 := Vector2(float(x + 1) * step * 0.125, float(z) * step * 0.125)
+			var uv01 := Vector2(float(x) * step * 0.125, float(z + 1) * step * 0.125)
+			var uv11 := Vector2(float(x + 1) * step * 0.125, float(z + 1) * step * 0.125)
+			st.set_uv(uv00); st.add_vertex(p00)
+			st.set_uv(uv10); st.add_vertex(p10)
+			st.set_uv(uv11); st.add_vertex(p11)
+			st.set_uv(uv00); st.add_vertex(p00)
+			st.set_uv(uv11); st.add_vertex(p11)
+			st.set_uv(uv01); st.add_vertex(p01)
 	st.generate_normals()
-	var mat := StandardMaterial3D.new()
-	mat.vertex_color_use_as_albedo = true
-	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
-	mat.roughness = 0.92
+	var mat: Material = AomTerrainLibrary.make_splat_material(GameState.active_biome, GameState.map_seed)
+	if mat == null:
+		var fallback := StandardMaterial3D.new()
+		fallback.cull_mode = BaseMaterial3D.CULL_DISABLED
+		fallback.roughness = 0.92
+		mat = fallback
 	var mi := MeshInstance3D.new()
 	mi.name = "OfficialTutorialTerrain"
 	mi.mesh = st.commit()
