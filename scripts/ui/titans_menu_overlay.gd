@@ -2,6 +2,7 @@ class_name TitansMenuOverlay
 extends Control
 
 const MPGameBrowserScript = preload("res://scripts/ui/mp_game_browser.gd")
+const AomScxLoader = preload("res://scripts/world/aom_scx_loader.gd")
 
 ## Overlay do menu original de Age of Mythology: The Titans.
 ##
@@ -727,6 +728,22 @@ func _play_video_step(video_path: String) -> void:
 
 
 func _start_tutorial(tutorial_id: String) -> void:
+	var scenario_file: String = ""
+	match tutorial_id:
+		"tutorial_aomsp01":
+			scenario_file = "res://assets/scenarios/spc/aomsp01.aomscn"
+		"tutorial_aomsp02":
+			scenario_file = "res://assets/scenarios/spc/aomsp02.aomscn"
+		"tutorial_aomsp03":
+			scenario_file = "res://assets/scenarios/spc/aomsp03.aomscn"
+	if not scenario_file.is_empty():
+		var loaded: Dictionary = AomScxLoader.load_scenario(scenario_file)
+		if not loaded.is_empty():
+			Engine.set_meta("aom_tutorial_scenario", loaded)
+			print("[AoM Tutorial] Carregado via AomScxLoader: %s (%d objetos)" % [scenario_file, int(loaded.get("object_count", 0))])
+		else:
+			push_warning("[AoM Tutorial] Falha ao carregar cenário oficial: %s" % scenario_file)
+			Engine.set_meta("aom_tutorial_scenario", {})
 	if GameState != null:
 		GameState.active_campaign_id = tutorial_id
 		GameState.active_pantheon = "atlantean"
