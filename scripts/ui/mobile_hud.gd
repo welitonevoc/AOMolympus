@@ -2385,9 +2385,9 @@ func _rebuild_command_grid() -> void:
 		_command_grid.add_child(army_btn)
 		return
 
-	var first: Node = sel[0]
-	if not is_instance_valid(first):
+	if not is_instance_valid(sel[0]):
 		return
+	var first: Node = sel[0]
 
 	if ("faction" in first) and first.faction == "enemy":
 		_command_grid.columns = 3
