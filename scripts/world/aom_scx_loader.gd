@@ -247,34 +247,50 @@ static func _read_terrain(data: PackedByteArray) -> Dictionary:
 
 static func _read_camera_cuts(data: PackedByteArray) -> Array:
 	var cameras: Array = []
-	var needle := "vector(".to_utf16_buffer()
+	var needle := PackedByteArray([0x76, 0x00, 0x65, 0x00, 0x63, 0x00, 0x74, 0x00, 0x6F, 0x00, 0x72, 0x00, 0x28, 0x00]) # "vector(" UTF-16LE
 	var pos: int = 0
-	var rx := RegEx.new()
-	rx.compile("vector\\(([^)]+)\\)")
+	var data_size: int = data.size()
 	while true:
 		var found: int = _find_bytes(data, needle, pos)
 		if found < 0:
 			break
 		pos = found + needle.size()
-		# Lê trecho UTF-16LE até o primeiro terminador NUL (0x0000) para evitar erro Unicode no Godot 4.8
-		var end: int = mini(data.size(), found + 512)
-		var text: String = ""
+		# Le apenas pares UTF-16LE ASCII imprimiveis (32..126) ate terminador NUL (0x0000) ou byte nao-ASCII
+		var end: int = mini(data_size, found + 512)
 		var cursor: int = found
-		while cursor + 1 < end:
-			var code: int = data.decode_u16(cursor)
-			if code == 0:
+		var cut: Array = []
+		while cursor + needle.size() <= end and cut.size() < 4:
+			var v_start: int = _find_bytes(data, needle, cursor)
+			if v_start < 0 or v_start >= end:
 				break
-			if code >= 32 and code < 127:
-				text += char(code)
-			cursor += 2
-		var matches: Array[RegExMatch] = rx.search_all(text)
-		if matches.size() >= 4:
-			var cut: Array = []
-			for m_idx: int in range(4):
-				var parts: PackedStringArray = matches[m_idx].get_string(1).split(",")
-				if parts.size() >= 3:
-					cut.append([parts[0].strip_edges().to_float(), parts[1].strip_edges().to_float(), parts[2].strip_edges().to_float()])
-			if cut.size() == 4:
-				cameras.append(cut)
-				pos = found + matches[3].get_end() * 2
+			var c: int = v_start + needle.size()
+			var inner: String = ""
+			var closed: bool = false
+			while c + 1 < end:
+				var lo: int = data[c]
+				var hi: int = data[c + 1]
+				c += 2
+				if hi != 0 or lo == 0:
+					break
+				if lo == 0x29: # ")"
+					closed = true
+					break
+				if lo >= 32 and lo < 127:
+					inner += char(lo)
+				else:
+					break
+			if not closed:
+				cursor = c
+				continue
+			var parts: PackedStringArray = inner.split(",")
+			if parts.size() >= 3:
+				cut.append([
+					parts[0].strip_edges().to_float(),
+					parts[1].strip_edges().to_float(),
+					parts[2].strip_edges().to_float(),
+				])
+			cursor = c
+		if cut.size() == 4:
+			cameras.append(cut)
+			pos = cursor
 	return cameras
