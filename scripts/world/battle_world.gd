@@ -1538,7 +1538,14 @@ func _spawn_official_tutorial_objects() -> void:
 	var raw: Variant = Engine.get_meta("aom_tutorial_scenario", {})
 	if not raw is Dictionary:
 		return
-	var objects: Array = (raw as Dictionary).get("objects", [])
+	var data: Dictionary = raw as Dictionary
+	var terrain: Dictionary = data.get("terrain", {})
+	var width: int = int(terrain.get("width", 0))
+	var height: int = int(terrain.get("height", 0))
+	var step: float = float(terrain.get("cell_size", 2.0))
+	var half_x: float = float(width) * step * 0.5
+	var half_z: float = float(height) * step * 0.5
+	var objects: Array = data.get("objects", [])
 	var spawned_count: int = 0
 	for item: Variant in objects:
 		if not item is Dictionary:
@@ -1550,7 +1557,10 @@ func _spawn_official_tutorial_objects() -> void:
 		var p: Array = obj.get("position", [])
 		if p.size() < 3:
 			continue
-		var pos := Vector3(float(p[0]), float(p[1]), float(p[2]))
+		var wx: float = float(p[0]) - half_x
+		var wz: float = float(p[2]) - half_z
+		var wy: float = AomTerrainRuntime.get_height(wx, wz)
+		var pos := Vector3(wx, wy, wz)
 		var owner: int = int(obj.get("player", 0))
 		var faction: String = "player" if owner <= 1 else "enemy"
 		var pantheon: String = GameState.active_pantheon if owner <= 1 else GameState.enemy_pantheon
