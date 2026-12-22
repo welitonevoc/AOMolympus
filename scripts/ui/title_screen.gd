@@ -10,6 +10,7 @@ extends Control
 ## - Dialogo de Confirmacao de Saida
 
 const MAIN_SCENE_PATH: String = "res://scenes/main.tscn"
+const AomScxLoader = preload("res://scripts/world/aom_scx_loader.gd")
 const OlympusCinematicPlayer = preload("res://scripts/ui/olympus_cinematic_player.gd")
 const OlympusLocalizationManager = preload("res://scripts/core/olympus_localization_manager.gd")
 const OlympusTypography = preload("res://scripts/ui/olympus_typography.gd")
