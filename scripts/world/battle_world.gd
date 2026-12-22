@@ -459,9 +459,12 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	if MultiplayerManager != null:
 		MultiplayerManager.reset_net_ids()
 		if _ai_controller != null:
-			var ai_enabled: bool = not MultiplayerManager.is_multiplayer_active or MultiplayerManager.has_ai_slots()
+			var is_tutorial: bool = GameState.active_campaign_id.begins_with("tutorial_")
+			var ai_enabled: bool = (not is_tutorial) and (not MultiplayerManager.is_multiplayer_active or MultiplayerManager.has_ai_slots())
 			_ai_controller.set_process(ai_enabled)
 			_ai_controller.set_physics_process(ai_enabled)
+			if is_tutorial:
+				print("[AoM Tutorial] Modo cenario ativo (IA skirmish desativada).")
 
 	# 1. Obtem tamanho dinamico da arena conforme o tamanho do mapa configurado
 	arena_size = GameState.get_active_arena_size()
@@ -1489,6 +1492,7 @@ func _spawn_official_tutorial_objects() -> void:
 	if not raw is Dictionary:
 		return
 	var objects: Array = (raw as Dictionary).get("objects", [])
+	var spawned_count: int = 0
 	for item: Variant in objects:
 		if not item is Dictionary:
 			continue
@@ -1505,20 +1509,33 @@ func _spawn_official_tutorial_objects() -> void:
 		var pantheon: String = GameState.active_pantheon if owner <= 1 else GameState.enemy_pantheon
 		if kind == "building":
 			spawn_building("town_center" if owner <= 1 else "house", pos, true, faction, pantheon, 1)
+			spawned_count += 1
+		elif kind == "resource_wood" or kind == "resource_food" or kind == "resource_gold":
+			var rk: String = kind.replace("resource_", "")
+			_spawn_resource(rk, pos, 300.0, "")
+			spawned_count += 1
 		else:
 			spawn_unit(kind, pos, faction, pantheon, owner, 1)
+			spawned_count += 1
+	print("[AoM Tutorial] %d/%d objetos instanciados do cenario oficial." % [spawned_count, objects.size()])
 
 
 func _tutorial_object_kind(raw_type: String) -> String:
 	var value: String = raw_type.to_lower()
 	if value.contains("villager") or value.contains("citizen"):
 		return "villager"
-	if value.contains("hoplite") or value.contains("infantry"):
+	if value.contains("arkantos") or value.contains("hoplite") or value.contains("infantry") or value.contains("cyclops") or value.contains("pirate") or value.contains("hero"):
 		return "hoplite"
-	if value.contains("archer"):
+	if value.contains("archer") or value.contains("toxotes"):
 		return "archer"
-	if value.contains("house") or value.contains("towncenter") or value.contains("temple") or value.contains("barracks"):
+	if value.contains("house") or value.contains("towncenter") or value.contains("town center") or value.contains("temple") or value.contains("barracks") or value.contains("settlement") or value.contains("dock") or value.contains("tower"):
 		return "building"
+	if value.contains("pine") or value.contains("tree") or value.contains("oak") or value.contains("palm") or value.contains("cypress"):
+		return "resource_wood"
+	if value.contains("berry") or value.contains("bush") or value.contains("boar") or value.contains("deer") or value.contains("goat"):
+		return "resource_food"
+	if value.contains("gold") or value.contains("mine"):
+		return "resource_gold"
 	return ""
 
 

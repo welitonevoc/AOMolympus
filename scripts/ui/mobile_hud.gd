@@ -93,6 +93,11 @@ var _wonder_progress_bar: ProgressBar
 var _active_wonder_times: Dictionary = {"player": -1.0, "enemy": -1.0}
 
 var _dialogue_panel: PanelContainer
+var _tutorial_panel: PanelContainer
+var _tutorial_step_lbl: Label
+var _tutorial_text_lbl: Label
+var _tutorial_steps: Array[String] = []
+var _tutorial_step_idx: int = 0
 var _dialogue_speaker_lbl: Label
 var _dialogue_text_lbl: Label
 var _dialogue_tween: Tween
@@ -145,6 +150,7 @@ func _ready() -> void:
 	_build_toast_banner()
 	_build_wonder_countdown_panel()
 	_build_narrative_dialogue_panel()
+	_build_tutorial_panel()
 	_build_pantheon_start_overlay()
 	_build_end_match_overlay()
 	_build_divine_invocation_ui()
@@ -4181,3 +4187,106 @@ func _on_player_under_attack(_world_pos: Vector3, _victim_name: String) -> void:
 		_under_attack_tween.tween_property(_under_attack_vignette, "modulate:a", 1.0, 0.35).set_trans(Tween.TRANS_SINE)
 		_under_attack_tween.tween_property(_under_attack_vignette, "modulate:a", 0.28, 0.45).set_trans(Tween.TRANS_SINE)
 	_under_attack_tween.tween_property(_under_attack_vignette, "modulate:a", 0.0, 0.80).set_trans(Tween.TRANS_SINE)
+
+
+func _build_tutorial_panel() -> void:
+	if GameState == null or not GameState.active_campaign_id.begins_with("tutorial_"):
+		return
+	var steps: Array[String] = []
+	const TUT_PATH: String = "res://data/aom_official/tutorial_instructions.json"
+	if FileAccess.file_exists(TUT_PATH):
+		var f := FileAccess.open(TUT_PATH, FileAccess.READ)
+		if f != null:
+			var parsed: Variant = JSON.parse_string(f.get_as_text())
+			if parsed is Dictionary:
+				var entry: Variant = (parsed as Dictionary).get(GameState.active_campaign_id, {})
+				if entry is Dictionary:
+					var arr: Variant = (entry as Dictionary).get("instructions", [])
+					if arr is Array:
+						for it: Variant in (arr as Array):
+							var s: String = String(it).strip_edges()
+							if not s.is_empty():
+								steps.append(s)
+	if steps.is_empty():
+		return
+	_tutorial_steps = steps
+	_tutorial_step_idx = 0
+
+	_tutorial_panel = PanelContainer.new()
+	_tutorial_panel.name = "TutorialInstructionPanel"
+	_tutorial_panel.anchor_left = 0.5
+	_tutorial_panel.anchor_right = 0.5
+	_tutorial_panel.anchor_top = 0.0
+	_tutorial_panel.anchor_bottom = 0.0
+	_tutorial_panel.offset_left = -280.0
+	_tutorial_panel.offset_right = 280.0
+	_tutorial_panel.offset_top = 66.0
+	_tutorial_panel.offset_bottom = 186.0
+	_tutorial_panel.add_theme_stylebox_override("panel", _make_panel_style(Color(0.05, 0.08, 0.12, 0.95), 10, Color(0.86, 0.72, 0.28, 0.9), true))
+	add_child(_tutorial_panel)
+
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_left", 14)
+	m.add_theme_constant_override("margin_right", 14)
+	m.add_theme_constant_override("margin_top", 10)
+	m.add_theme_constant_override("margin_bottom", 10)
+	_tutorial_panel.add_child(m)
+
+	var vb := VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	m.add_child(vb)
+
+	_tutorial_step_lbl = Label.new()
+	_tutorial_step_lbl.add_theme_font_size_override("font_size", 14)
+	_tutorial_step_lbl.add_theme_color_override("font_color", Color(0.95, 0.82, 0.42))
+	vb.add_child(_tutorial_step_lbl)
+
+	_tutorial_text_lbl = Label.new()
+	_tutorial_text_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_tutorial_text_lbl.add_theme_font_size_override("font_size", 13)
+	_tutorial_text_lbl.add_theme_color_override("font_color", Color(0.96, 0.96, 0.94))
+	_tutorial_text_lbl.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	vb.add_child(_tutorial_text_lbl)
+
+	var hb := HBoxContainer.new()
+	hb.alignment = BoxContainer.ALIGNMENT_END
+	hb.add_theme_constant_override("separation", 8)
+	vb.add_child(hb)
+
+	var prev_btn := Button.new()
+	prev_btn.text = "< Anterior"
+	prev_btn.custom_minimum_size = Vector2(96.0, 34.0)
+	prev_btn.pressed.connect(func() -> void:
+		if _tutorial_step_idx > 0:
+			_tutorial_step_idx -= 1
+			_refresh_tutorial_panel()
+	)
+	hb.add_child(prev_btn)
+
+	var next_btn := Button.new()
+	next_btn.text = "Proximo >"
+	next_btn.custom_minimum_size = Vector2(96.0, 34.0)
+	next_btn.pressed.connect(func() -> void:
+		if _tutorial_step_idx + 1 < _tutorial_steps.size():
+			_tutorial_step_idx += 1
+			_refresh_tutorial_panel()
+	)
+	hb.add_child(next_btn)
+
+	var close_btn := Button.new()
+	close_btn.text = "Fechar"
+	close_btn.custom_minimum_size = Vector2(76.0, 34.0)
+	close_btn.pressed.connect(func() -> void:
+		if is_instance_valid(_tutorial_panel):
+			_tutorial_panel.visible = false
+	)
+	hb.add_child(close_btn)
+
+	_refresh_tutorial_panel()
+
+
+func _refresh_tutorial_panel() -> void:
+	if _tutorial_step_lbl == null or _tutorial_text_lbl == null or _tutorial_steps.is_empty():
+		return
+	_tutorial_step_lbl.text = "Tutorial AoM — %d / %d" % [_tutorial_step_idx + 1, _tutorial_steps.size()]
+	_tutorial_text_lbl.text = _tutorial_steps[_tutorial_step_idx]
