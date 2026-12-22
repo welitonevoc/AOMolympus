@@ -1535,6 +1535,21 @@ func _build_official_tutorial_terrain_mesh(_terrain: Dictionary, heights: Packed
 	mi.material_override = mat
 	_terrain_holder.add_child(mi)
 
+	# Plano de agua/borda para evitar o vazio branco alem da malha oficial do .aomscn
+	var water_mesh := PlaneMesh.new()
+	water_mesh.size = Vector2(float(width) * step * 2.4, float(height) * step * 2.4)
+	var water_mat := StandardMaterial3D.new()
+	water_mat.albedo_color = Color(0.14, 0.28, 0.40, 0.92)
+	water_mat.roughness = 0.22
+	water_mat.metallic = 0.08
+	water_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	var water_mi := MeshInstance3D.new()
+	water_mi.name = "OfficialTutorialWater"
+	water_mi.mesh = water_mesh
+	water_mi.material_override = water_mat
+	water_mi.position = Vector3(0.0, -0.35, 0.0)
+	_terrain_holder.add_child(water_mi)
+
 
 func _spawn_official_tutorial_objects() -> void:
 	var raw: Variant = Engine.get_meta("aom_tutorial_scenario", {})
