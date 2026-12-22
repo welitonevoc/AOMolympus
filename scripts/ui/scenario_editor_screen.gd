@@ -23,6 +23,7 @@ var _active_tool: String = "Terreno"
 var _brush_size: float = 4.0
 var _paint_color: Color = Color(0.32, 0.50, 0.24)
 var _paint_label: String = "Grama"
+var _selected_object_type: String = "Rock Granite Big"
 var _scenario_data: Dictionary = {}
 var _map_width: int = 0
 var _map_height: int = 0
@@ -210,6 +211,17 @@ func _build_ui() -> void:
 			_set_status("Pincel de terreno: %s" % sn)
 		)
 		swatch_hbox.add_child(sb)
+	var obj_opt := OptionButton.new()
+	obj_opt.name = "ObjectSelector"
+	var obj_types: Array[String] = ["Rock Granite Big", "Iceberg", "Tundra Tree", "Swordsman", "Archer Atlantean", "Flying Medic", "Guild", "Settlement Level 1"]
+	for ot: String in obj_types:
+		obj_opt.add_item(ot)
+	obj_opt.item_selected.connect(func(idx: int) -> void:
+		_selected_object_type = obj_types[idx]
+		_select_tool("Objeto")
+		_set_status("Objeto selecionado: %s" % _selected_object_type)
+	)
+	swatch_hbox.add_child(obj_opt)
 	_status_lbl = Label.new()
 	_status_lbl.text = "Editor pronto (Fase 1)."
 	_status_lbl.add_theme_font_size_override("font_size", 12)
@@ -268,13 +280,11 @@ func _apply_brush_at(world_pos: Vector3, secondary: bool) -> void:
 			_sculpt_elevation(world_pos, -1.0 if secondary else 1.0)
 			_set_status("Elevação aplicada em (%d, %d) raio %.0f" % [gx, gz, _brush_size])
 		"Objeto":
-			var marker := MeshInstance3D.new()
-			var box := BoxMesh.new()
-			box.size = Vector3(1.4, 2.2, 1.4)
-			marker.mesh = box
-			marker.position = Vector3(world_pos.x, world_pos.y + 1.1, world_pos.z)
-			_objects_root.add_child(marker)
-			_set_status("Objeto adicionado em (%.1f, %.1f)" % [world_pos.x, world_pos.z])
+			var model: Node3D = _instantiate_editor_object(_selected_object_type)
+			if model != null:
+				model.position = world_pos
+				_objects_root.add_child(model)
+				_set_status("Objeto '%s' adicionado em (%.1f, %.1f)" % [_selected_object_type, world_pos.x, world_pos.z])
 		"Deletar":
 			var removed: int = 0
 			for child: Node in _objects_root.get_children():
@@ -523,6 +533,28 @@ func _load_scenario(scx_path: String) -> void:
 	_viewport_world.add_child(_camera)
 
 	_set_status("Carregado: %s (%dx%d, %d objetos)" % [scx_path.get_file(), _map_width, _map_height, obj_count])
+
+
+func _instantiate_editor_object(kind: String) -> Node3D:
+	if kind == "Tundra Tree":
+		return ModelLibrary.get_nature_flora_mesh("tree", "nordic_tundra")
+	var paths: Dictionary = {
+		"Swordsman": "res://models/civilizations/atlantean/swordsman/swordsman_base.glb",
+		"Archer Atlantean": "res://models/civilizations/atlantean/archer_atlantean/archer_atlantean_base.glb",
+		"Flying Medic": "res://models/civilizations/atlantean/flying_medic/flying_medic_base.glb",
+		"Guild": "res://models/civilizations/atlantean/cidade/guild/guild_base.glb",
+		"Settlement Level 1": "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb",
+		"Rock Granite Big": "res://models/civilizations/norse/rock_snow/rock_snow_base.glb",
+		"Rock Granite Sprite": "res://models/civilizations/norse/rock_snow/rock_snow_base.glb",
+		"Iceberg": "res://models/civilizations/norse/ice_block/ice_block_base.glb",
+	}
+	if not paths.has(kind):
+		return null
+	var p: String = String(paths[kind])
+	if not ResourceLoader.exists(p):
+		return null
+	var sc: PackedScene = load(p) as PackedScene
+	return sc.instantiate() as Node3D if sc != null else null
 
 
 func _spawn_scenario_objects() -> void:
