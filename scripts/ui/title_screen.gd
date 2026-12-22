@@ -289,32 +289,73 @@ func _build_titans_terrain(world: Node3D) -> void:
 	if width <= 0 or height <= 0 or elevations.size() != (width + 1) * (height + 1):
 		push_warning("Titans: dados de terreno ausentes ou incompletos")
 		return
-	var vertices := PackedVector3Array()
-	var indices := PackedInt32Array()
-	for row in range(height + 1):
-		for col in range(width + 1):
-			vertices.append(Vector3(float(col) * cell_size, float(elevations[row * (width + 1) + col]), float(row) * cell_size))
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var min_elev: float = 0.0
+	var max_elev: float = 1.0
+	for e: Variant in elevations:
+		var fv: float = float(e)
+		if fv < min_elev:
+			min_elev = fv
+		if fv > max_elev:
+			max_elev = fv
+	var elev_span: float = maxf(0.1, max_elev - min_elev)
 	for row in range(height):
 		for col in range(width):
-			var a: int = row * (width + 1) + col
-			var b: int = a + 1
-			var c: int = a + width + 1
-			var d: int = c + 1
-			indices.append_array(PackedInt32Array([a, c, b, b, c, d]))
-	var arrays: Array = []
-	arrays.resize(Mesh.ARRAY_MAX)
-	arrays[Mesh.ARRAY_VERTEX] = vertices
-	arrays[Mesh.ARRAY_INDEX] = indices
-	var mesh := ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+			var i_a: int = row * (width + 1) + col
+			var i_b: int = i_a + 1
+			var i_c: int = i_a + width + 1
+			var i_d: int = i_c + 1
+			var pts: Array[Vector3] = [
+				Vector3(float(col) * cell_size, float(elevations[i_a]), float(row) * cell_size),
+				Vector3(float(col) * cell_size, float(elevations[i_c]), float(row + 1) * cell_size),
+				Vector3(float(col + 1) * cell_size, float(elevations[i_b]), float(row) * cell_size),
+				Vector3(float(col + 1) * cell_size, float(elevations[i_b]), float(row) * cell_size),
+				Vector3(float(col) * cell_size, float(elevations[i_c]), float(row + 1) * cell_size),
+				Vector3(float(col + 1) * cell_size, float(elevations[i_d]), float(row + 1) * cell_size),
+			]
+			for p: Vector3 in pts:
+				var t: float = clampf((p.y - min_elev) / elev_span, 0.0, 1.0)
+				var vcol := Color(0.24, 0.36, 0.22).lerp(Color(0.58, 0.62, 0.56), t)
+				if t > 0.72:
+					vcol = vcol.lerp(Color(0.86, 0.90, 0.94), (t - 0.72) / 0.28)
+				st.set_color(vcol)
+				st.set_uv(Vector2(p.x * 0.05, p.z * 0.05))
+				st.add_vertex(p)
+	st.generate_normals()
+	var mesh: ArrayMesh = st.commit()
 	var material := StandardMaterial3D.new()
-	material.albedo_color = Color(0.62, 0.67, 0.68)
-	material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	material.vertex_color_use_as_albedo = true
+	material.roughness = 0.92
+	material.metallic = 0.0
+	material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	mesh.surface_set_material(0, material)
 	var terrain_instance := MeshInstance3D.new()
 	terrain_instance.name = "TitansTerrain"
 	terrain_instance.mesh = mesh
 	world.add_child(terrain_instance)
+
+	# Plano de água do cenário original
+	var water_heights: Array = terrain.get("water_heights", [])
+	var sea_y: float = 0.0
+	for wh: Variant in water_heights:
+		var wf: float = float(wh)
+		if wf > sea_y:
+			sea_y = wf
+	var water_mesh := PlaneMesh.new()
+	water_mesh.size = Vector2(float(width) * cell_size * 2.5, float(height) * cell_size * 2.5)
+	var water_mat := StandardMaterial3D.new()
+	water_mat.albedo_color = Color(0.08, 0.28, 0.48, 0.86)
+	water_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	water_mat.roughness = 0.22
+	water_mat.metallic = 0.05
+	water_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var water_inst := MeshInstance3D.new()
+	water_inst.name = "TitansWater"
+	water_inst.mesh = water_mesh
+	water_inst.material_override = water_mat
+	water_inst.position = Vector3(float(width) * cell_size * 0.5, sea_y, float(height) * cell_size * 0.5)
+	world.add_child(water_inst)
 
 
 # ── Fundo Visual Mitológico Dinâmico ──────────────────────────────────────────
