@@ -182,6 +182,17 @@ func _set_main_menu_visible(visivel: bool) -> void:
 
 
 func _load_titans_menu_scenario() -> void:
+	var scx_candidates: Array[String] = [
+		"res://data/menu/~aom_pgs_atlantis.scx",
+		"res://data/scenarios/~aom_pgs_atlantis.scx",
+	]
+	for scx_path: String in scx_candidates:
+		if FileAccess.file_exists(scx_path):
+			var loaded: Dictionary = AomScxLoader.load_scenario(scx_path)
+			if not loaded.is_empty():
+				_titans_menu_scenario = loaded
+				set_meta("titans_menu_scenario", _titans_menu_scenario)
+				return
 	var scenario_path := "res://data/menu/titans_atlantis.json"
 	if not FileAccess.file_exists(scenario_path):
 		return
