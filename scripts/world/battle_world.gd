@@ -473,32 +473,36 @@ func _on_match_started(pantheon_id: String, enemy_pantheon_id: String) -> void:
 	player_base_pos = Vector3(-arena_size * ratio, 0.0, arena_size * (ratio * 0.90))
 	enemy_base_pos = Vector3(arena_size * ratio, 0.0, -arena_size * (ratio * 0.90))
 
-	# 2. Gera o mapa fielmente via RMS (.xs original do AoM)
+	# 2. Gera o mapa fielmente via RMS (.xs original do AoM) — exceto em tutoriais oficiais (.aomscn)
+	var is_tutorial_scenario: bool = GameState.active_campaign_id.begins_with("tutorial_")
 	var gen_result: Dictionary = {}
 	var generated_from_xs: bool = false
-	var xs_path: String = _resolve_xs_map_path(GameState.active_random_map_preset)
-	if xs_path.is_empty():
-		xs_path = _resolve_xs_map_path(AomRandomMapCatalog.get_default_preset_id())
-	if not xs_path.is_empty():
-		gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
-			xs_path,
-			_terrain_holder,
-			GameState.active_biome,
-			GameState.active_map_size,
-			GameState.map_seed,
-			GameState.active_player_count,
-			pantheon_id,
-			enemy_pantheon_id,
-			GameState.skirmish_player_configs
-		)
-		if not gen_result.is_empty():
-			generated_from_xs = true
-			arena_size = float(gen_result.get("arena_size", arena_size))
-			player_base_pos = gen_result.get("player_base", player_base_pos)
-			enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
-			_setup_navigation_mesh()
+	if not is_tutorial_scenario:
+		var xs_path: String = _resolve_xs_map_path(GameState.active_random_map_preset)
+		if xs_path.is_empty():
+			xs_path = _resolve_xs_map_path(AomRandomMapCatalog.get_default_preset_id())
+		if not xs_path.is_empty():
+			gen_result = preload("res://scripts/rms/rms_bridge.gd").build_from_xs(
+				xs_path,
+				_terrain_holder,
+				GameState.active_biome,
+				GameState.active_map_size,
+				GameState.map_seed,
+				GameState.active_player_count,
+				pantheon_id,
+				enemy_pantheon_id,
+				GameState.skirmish_player_configs
+			)
+			if not gen_result.is_empty():
+				generated_from_xs = true
+				arena_size = float(gen_result.get("arena_size", arena_size))
+				player_base_pos = gen_result.get("player_base", player_base_pos)
+				enemy_base_pos = gen_result.get("enemy_base", enemy_base_pos)
+				_setup_navigation_mesh()
+		else:
+			push_error("BattleWorld: nenhum script .xs oficial encontrado para '%s'." % GameState.active_random_map_preset)
 	else:
-		push_error("BattleWorld: nenhum script .xs oficial encontrado para '%s'." % GameState.active_random_map_preset)
+		print("[AoM Tutorial] Geracao RMS pulada — usando terreno e objetos do .aomscn oficial.")
 	_active_map_rules = gen_result.get("map_rules", {})
 	if is_instance_valid(_rms_environment_triggers):
 		_rms_environment_triggers.queue_free()
@@ -1482,9 +1486,52 @@ func _load_official_tutorial_data() -> void:
 			heights[i] = float(elevations[i]) * float(terrain.get("height_scale", 1.0))
 		var step: float = float(terrain.get("cell_size", 2.0))
 		AomTerrainRuntime.set_heightmap(width, float(width) * step * 0.5, step, heights)
+		_build_official_tutorial_terrain_mesh(terrain, heights, width, height, step)
 	# O mapa oficial permanece a fonte de verdade; a camada de jogo usa os dados
 	# decodificados para objetivos e futuras entidades sem tentar importar o .scn como recurso Godot.
 	print("[AoM Tutorial] Cenário oficial decodificado: %s (%d objetos)" % [String(data.get("source", "")), int(data.get("object_count", 0))])
+
+
+func _build_official_tutorial_terrain_mesh(_terrain: Dictionary, heights: PackedFloat32Array, width: int, height: int, step: float) -> void:
+	if _terrain_holder == null or width <= 0 or height <= 0:
+		return
+	for ch in _terrain_holder.get_children():
+		ch.queue_free()
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var stride: int = width + 1
+	var half_x: float = float(width) * step * 0.5
+	var half_z: float = float(height) * step * 0.5
+	for z: int in range(height):
+		for x: int in range(width):
+			var i00: int = z * stride + x
+			var i10: int = i00 + 1
+			var i01: int = i00 + stride
+			var i11: int = i01 + 1
+			var p00 := Vector3(float(x) * step - half_x, heights[i00], float(z) * step - half_z)
+			var p10 := Vector3(float(x + 1) * step - half_x, heights[i10], float(z) * step - half_z)
+			var p01 := Vector3(float(x) * step - half_x, heights[i01], float(z + 1) * step - half_z)
+			var p11 := Vector3(float(x + 1) * step - half_x, heights[i11], float(z + 1) * step - half_z)
+			var c00 := Color(0.28, 0.44, 0.22) if p00.y >= 0.0 else Color(0.45, 0.40, 0.28)
+			var c10 := Color(0.28, 0.44, 0.22) if p10.y >= 0.0 else Color(0.45, 0.40, 0.28)
+			var c01 := Color(0.28, 0.44, 0.22) if p01.y >= 0.0 else Color(0.45, 0.40, 0.28)
+			var c11 := Color(0.28, 0.44, 0.22) if p11.y >= 0.0 else Color(0.45, 0.40, 0.28)
+			st.set_color(c00); st.add_vertex(p00)
+			st.set_color(c10); st.add_vertex(p10)
+			st.set_color(c11); st.add_vertex(p11)
+			st.set_color(c00); st.add_vertex(p00)
+			st.set_color(c11); st.add_vertex(p11)
+			st.set_color(c01); st.add_vertex(p01)
+	st.generate_normals()
+	var mat := StandardMaterial3D.new()
+	mat.vertex_color_use_as_albedo = true
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 0.92
+	var mi := MeshInstance3D.new()
+	mi.name = "OfficialTutorialTerrain"
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	_terrain_holder.add_child(mi)
 
 
 func _spawn_official_tutorial_objects() -> void:
