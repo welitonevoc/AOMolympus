@@ -56,6 +56,7 @@ func _ready() -> void:
 	_aplicar_area_segura()
 	esconder_submenus()
 	mostrar_menu_principal()
+	call_deferred("_play_intro_cinematic")
 
 func _montar_canvas() -> void:
 	_canvas = Control.new()
@@ -217,17 +218,23 @@ func _montar_submenus() -> void:
 	_options_screen.cancelado.connect(func() -> void: _options_screen.visible = false; mostrar_menu_principal())
 	add_child(_options_screen)
 
-	# VersionString oficial de uipregamenew.xmb (size1024="0 700 200 740")
+	# VersionString oficial de uipregamenew.xmb (canto inferior esquerdo da tela)
 	var version_lbl := Label.new()
 	version_lbl.name = "VersionString"
 	version_lbl.text = "AoM: The Titans 1.03"
-	version_lbl.position = Vector2(12.0, 700.0)
-	version_lbl.size = Vector2(200.0, 40.0)
+	version_lbl.anchor_left = 0.0
+	version_lbl.anchor_top = 1.0
+	version_lbl.anchor_right = 0.0
+	version_lbl.anchor_bottom = 1.0
+	version_lbl.offset_left = 18.0
+	version_lbl.offset_top = -38.0
+	version_lbl.offset_right = 240.0
+	version_lbl.offset_bottom = -10.0
 	version_lbl.add_theme_font_size_override("font_size", 14)
-	version_lbl.add_theme_color_override("font_color", Color(0.95, 0.90, 0.72, 0.85))
+	version_lbl.add_theme_color_override("font_color", Color(0.95, 0.90, 0.72, 0.88))
 	version_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	version_lbl.z_index = 15
-	_canvas.add_child(version_lbl)
+	version_lbl.z_index = 30
+	add_child(version_lbl)
 
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
 		{"rotulo": "PVP / PARTIDAS RANQUEADAS", "sinal": multiplayer_solicitado, "submenu": "online_login"},
@@ -510,6 +517,46 @@ func _parse_network_endpoint(address: String) -> Array:
 func _on_eso_login_requested(username: String) -> void:
 	if username == "admin":
 		_login_screen.show_status("Sessão local iniciada.")
+
+
+func _play_intro_cinematic() -> void:
+	const INTRO_PATH: String = "res://assets/videos/aomx_cinematic.ogv"
+	if not ResourceLoader.exists(INTRO_PATH):
+		return
+	var stream: VideoStream = load(INTRO_PATH) as VideoStream
+	if stream == null:
+		return
+	var layer := Control.new()
+	layer.name = "IntroCinematicOverlay"
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.z_index = 100
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(bg)
+	var player := VideoStreamPlayer.new()
+	player.stream = stream
+	player.expand = true
+	player.set_anchors_preset(Control.PRESET_FULL_RECT)
+	player.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(player)
+	var skip_btn := Button.new()
+	skip_btn.name = "SkipIntroTapArea"
+	skip_btn.set_anchors_preset(Control.PRESET_FULL_RECT)
+	skip_btn.flat = true
+	skip_btn.focus_mode = Control.FOCUS_NONE
+	skip_btn.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	var cleanup := func() -> void:
+		if is_instance_valid(player):
+			player.stop()
+		if is_instance_valid(layer):
+			layer.queue_free()
+	skip_btn.pressed.connect(cleanup)
+	player.finished.connect(cleanup)
+	layer.add_child(skip_btn)
+	add_child(layer)
+	player.play()
 
 
 func _show_info_notice(titulo: String, mensagem: String) -> void:

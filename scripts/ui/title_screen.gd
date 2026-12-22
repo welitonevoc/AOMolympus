@@ -211,6 +211,21 @@ func _build_titans_scenario_view() -> bool:
 	container.add_child(viewport)
 	var world := Node3D.new()
 	viewport.add_child(world)
+	var env := Environment.new()
+	env.background_mode = Environment.BG_SKY
+	var sky := Sky.new()
+	var sky_mat := ProceduralSkyMaterial.new()
+	sky_mat.sky_top_color = Color(0.18, 0.34, 0.58)
+	sky_mat.sky_horizon_color = Color(0.58, 0.72, 0.86)
+	sky_mat.ground_bottom_color = Color(0.12, 0.22, 0.32)
+	sky_mat.ground_horizon_color = Color(0.45, 0.56, 0.68)
+	sky.sky_material = sky_mat
+	env.sky = sky
+	env.ambient_light_source = Environment.AMBIENT_SOURCE_SKY
+	env.ambient_light_energy = 0.75
+	var world_env := WorldEnvironment.new()
+	world_env.environment = env
+	world.add_child(world_env)
 	var camera := Camera3D.new()
 	world.add_child(camera)
 	var cut: Array = cuts[0]
@@ -305,7 +320,6 @@ func _build_titans_terrain(world: Node3D) -> void:
 # ── Fundo Visual Mitológico Dinâmico ──────────────────────────────────────────
 func _build_background_backdrop() -> void:
 	if _build_titans_scenario_view():
-		_build_original_aom_frame()
 		return
 	# Usa o fundo do menu de The Titans: o original é composto por blocos
 	# 1024x768 descritos em uipregame.xmb.
