@@ -74,6 +74,16 @@ static func _find_bytes(haystack: PackedByteArray, needle: PackedByteArray, star
 	return -1
 
 
+static func _ascii_clean(bytes: PackedByteArray) -> String:
+	var s: String = ""
+	for b: int in bytes:
+		if b == 0:
+			break
+		if b >= 32 and b < 127:
+			s += char(b)
+	return s
+
+
 static func _read_proto_table(data: PackedByteArray) -> Array[String]:
 	var names: Array[String] = []
 	var hawk: PackedByteArray = "Hawk".to_ascii_buffer()
@@ -95,7 +105,7 @@ static func _read_proto_table(data: PackedByteArray) -> Array[String]:
 		var raw_str: PackedByteArray = data.slice(pos, pos + ln)
 		while not raw_str.is_empty() and raw_str[raw_str.size() - 1] == 0:
 			raw_str.resize(raw_str.size() - 1)
-		names.append(raw_str.get_string_from_ascii())
+		names.append(_ascii_clean(raw_str))
 		pos += ln
 	return names
 
@@ -137,7 +147,7 @@ static func _read_objects(data: PackedByteArray, names: Array[String]) -> Array[
 		out.append({
 			"id": data.decode_s32(pos - 13) if pos >= 13 else 0,
 			"player": data.decode_s32(pos + 11),
-			"name": raw_name.get_string_from_ascii(),
+			"name": _ascii_clean(raw_name),
 			"type_id": type_id,
 			"type": obj_type,
 			"position": [px, py, pz],
