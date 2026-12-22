@@ -68,6 +68,36 @@ static func setup_scenario_in_world(world: Node, scenario_data: Dictionary) -> v
 					act_diag
 				)
 
+			# As três lições oficiais carregam as instruções originais extraídas de
+			# aomsp01/02/03.aomscn (data/aom_official/tutorial_instructions.json).
+			if scn_id.begins_with("tutorial_") and dialogues.is_empty():
+				var tut_lines: Array[String] = _load_tutorial_instructions(scn_id)
+				if not tut_lines.is_empty():
+					var step_time: float = 2.0
+					var tut_title: String = String(scenario_data.get("title", "Tutorial"))
+					for idx: int in range(tut_lines.size()):
+						te.register_trigger(
+							"tutorial_step_%s_%d" % [scn_id, idx],
+							[{"type": "timer_elapsed", "seconds": step_time}],
+							[{"type": "show_dialogue", "speaker": "Tutorial AoM", "title": tut_title, "text": tut_lines[idx], "duration": 7.0}]
+						)
+						step_time += 8.0
+				else:
+					var tutorial_text: String = String(scenario_data.get("briefing", ""))
+					if not tutorial_text.is_empty():
+						te.register_trigger(
+							"tutorial_intro_" + scn_id,
+							[{"type": "timer_elapsed", "seconds": 2.0}],
+							[{"type": "show_dialogue", "speaker": "Narrador", "title": String(scenario_data.get("title", "Tutorial")), "text": tutorial_text, "duration": 7.0}]
+						)
+				var official_cuts: Variant = Engine.get_meta("aom_tutorial_camera_cuts", [])
+				if official_cuts is Array and not (official_cuts as Array).is_empty():
+					var first_cut: Variant = (official_cuts as Array)[0]
+					if first_cut is Array and (first_cut as Array).size() >= 2:
+						var target: Array = (first_cut as Array)[0]
+						if target.size() >= 3:
+							te.register_trigger("tutorial_camera_" + scn_id, [{"type": "timer_elapsed", "seconds": 0.5}], [{"type": "camera_pan", "target_position": Vector3(float(target[0]), float(target[1]), float(target[2])), "duration": 2.0}])
+
 			# Registra reforcos
 			var reinforcements: Array = scenario_data.get("reinforcements", [])
 			for j in range(reinforcements.size()):
@@ -111,3 +141,27 @@ static func setup_scenario_in_world(world: Node, scenario_data: Dictionary) -> v
 						"position": spawn_pos
 					})
 				te.register_trigger("reinforce_%s_%d" % [scn_id, j], conditions, actions)
+
+
+static func _load_tutorial_instructions(tutorial_id: String) -> Array[String]:
+	var out: Array[String] = []
+	const PATH: String = "res://data/aom_official/tutorial_instructions.json"
+	if not FileAccess.file_exists(PATH):
+		return out
+	var f := FileAccess.open(PATH, FileAccess.READ)
+	if f == null:
+		return out
+	var parsed: Variant = JSON.parse_string(f.get_as_text())
+	if not (parsed is Dictionary):
+		return out
+	var entry: Variant = (parsed as Dictionary).get(tutorial_id, {})
+	if not (entry is Dictionary):
+		return out
+	var arr: Variant = (entry as Dictionary).get("instructions", [])
+	if not (arr is Array):
+		return out
+	for item: Variant in (arr as Array):
+		var s: String = String(item).strip_edges()
+		if not s.is_empty():
+			out.append(s)
+	return out
