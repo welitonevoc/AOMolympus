@@ -19,6 +19,7 @@ var _vp_container: SubViewportContainer
 var _camera: Camera3D
 var _terrain_mesh_inst: MeshInstance3D
 var _objects_root: Node3D
+var _minimap_rect: TextureRect
 var _active_tool: String = "Terreno"
 var _brush_size: float = 4.0
 var _paint_color: Color = Color(0.32, 0.50, 0.24)
@@ -230,13 +231,15 @@ func _build_ui() -> void:
 
 	# Direita: AGameMinimap (equivalente a 813..1003)
 	var minimap_box := PanelContainer.new()
-	minimap_box.custom_minimum_size = Vector2(180.0, 0.0)
+	minimap_box.custom_minimum_size = Vector2(168.0, 0.0)
 	bottom_hbox.add_child(minimap_box)
-	var mm_lbl := Label.new()
-	mm_lbl.text = "Minimapa\n(AGameMinimap)"
-	mm_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	mm_lbl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	minimap_box.add_child(mm_lbl)
+	_minimap_rect = TextureRect.new()
+	_minimap_rect.name = "AGameMinimapTexture"
+	_minimap_rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	_minimap_rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	_minimap_rect.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_minimap_rect.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	minimap_box.add_child(_minimap_rect)
 
 
 func _select_tool(tool_name: String) -> void:
@@ -688,3 +691,28 @@ func _rebuild_terrain_mesh() -> void:
 		_terrain_mesh_inst.name = "EditorTerrain"
 		_viewport_world.add_child(_terrain_mesh_inst)
 	_terrain_mesh_inst.mesh = mesh
+	_refresh_minimap()
+
+
+func _refresh_minimap() -> void:
+	if _minimap_rect == null or _map_width <= 0 or _map_height <= 0 or _elevations.is_empty():
+		return
+	var img := Image.create(_map_width + 1, _map_height + 1, false, Image.FORMAT_RGBA8)
+	for row: int in range(_map_height + 1):
+		for col: int in range(_map_width + 1):
+			var idx: int = row * (_map_width + 1) + col
+			var h: float = _elevations[idx]
+			var base: Color = _vertex_colors[idx] if idx < _vertex_colors.size() else Color(0.45, 0.55, 0.42)
+			var shade: float = clampf(0.55 + h * 0.04, 0.25, 1.15)
+			var c := Color(base.r * shade, base.g * shade, base.b * shade, 1.0)
+			if h < -0.2:
+				c = Color(0.08, 0.30, 0.56, 1.0)
+			img.set_pixel(col, row, c)
+	if _objects_root != null:
+		for child: Node in _objects_root.get_children():
+			if child is Node3D:
+				var n3: Node3D = child as Node3D
+				var mx: int = clampi(int(round(n3.position.x / maxf(0.1, _cell_size))), 0, _map_width)
+				var mz: int = clampi(int(round(n3.position.z / maxf(0.1, _cell_size))), 0, _map_height)
+				img.set_pixel(mx, mz, Color(0.95, 0.85, 0.25, 1.0))
+	_minimap_rect.texture = ImageTexture.create_from_image(img)
