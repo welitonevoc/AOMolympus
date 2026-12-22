@@ -21,11 +21,14 @@ var _terrain_mesh_inst: MeshInstance3D
 var _objects_root: Node3D
 var _active_tool: String = "Terreno"
 var _brush_size: float = 4.0
+var _paint_color: Color = Color(0.32, 0.50, 0.24)
+var _paint_label: String = "Grama"
 var _scenario_data: Dictionary = {}
 var _map_width: int = 0
 var _map_height: int = 0
 var _cell_size: float = 2.0
 var _elevations: PackedFloat32Array = PackedFloat32Array()
+var _vertex_colors: PackedColorArray = PackedColorArray()
 
 
 func _ready() -> void:
@@ -184,6 +187,29 @@ func _build_ui() -> void:
 	_palette_info_lbl.text = "Paleta: selecione uma ferramenta na barra superior."
 	_palette_info_lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	palette_box.add_child(_palette_info_lbl)
+	var swatch_hbox := HBoxContainer.new()
+	swatch_hbox.add_theme_constant_override("separation", 6)
+	palette_box.add_child(swatch_hbox)
+	var swatches: Array[Dictionary] = [
+		{"nome": "Grama", "cor": Color(0.32, 0.50, 0.24)},
+		{"nome": "Terra", "cor": Color(0.48, 0.36, 0.24)},
+		{"nome": "Areia", "cor": Color(0.76, 0.66, 0.42)},
+		{"nome": "Neve", "cor": Color(0.86, 0.90, 0.94)},
+		{"nome": "Pedra", "cor": Color(0.48, 0.50, 0.52)},
+	]
+	for sw: Dictionary in swatches:
+		var sb := Button.new()
+		sb.text = String(sw["nome"])
+		sb.add_theme_font_size_override("font_size", 11)
+		var sn: String = String(sw["nome"])
+		var sc: Color = sw["cor"] as Color
+		sb.pressed.connect(func() -> void:
+			_paint_label = sn
+			_paint_color = sc
+			_select_tool("Terreno")
+			_set_status("Pincel de terreno: %s" % sn)
+		)
+		swatch_hbox.add_child(sb)
 	_status_lbl = Label.new()
 	_status_lbl.text = "Editor pronto (Fase 1)."
 	_status_lbl.add_theme_font_size_override("font_size", 12)
@@ -271,6 +297,9 @@ func _apply_brush_at(world_pos: Vector3, secondary: bool) -> void:
 			_sculpt_elevation(world_pos, -2.5)
 			_ensure_editor_water()
 			_set_status("Água escavada em (%d, %d)" % [gx, gz])
+		"Terreno":
+			_paint_terrain(world_pos, _paint_color)
+			_set_status("Pintado '%s' em (%d, %d) raio %.0f" % [_paint_label, gx, gz, _brush_size])
 		"Floresta":
 			_place_forest_cluster(world_pos)
 			_set_status("Floresta adicionada em (%d, %d) raio %.0f" % [gx, gz, _brush_size])
@@ -324,6 +353,25 @@ func _place_forest_cluster(world_pos: Vector3) -> void:
 		if tree != null:
 			tree.position = Vector3(px, world_pos.y, pz)
 			_objects_root.add_child(tree)
+
+
+func _paint_terrain(world_pos: Vector3, col: Color) -> void:
+	if _map_width <= 0 or _map_height <= 0 or _vertex_colors.is_empty():
+		return
+	var r_world: float = _brush_size * _cell_size
+	var changed: bool = false
+	for row: int in range(_map_height + 1):
+		for col_i: int in range(_map_width + 1):
+			var vx: float = float(col_i) * _cell_size
+			var vz: float = float(row) * _cell_size
+			var d: float = Vector2(vx - world_pos.x, vz - world_pos.z).length()
+			if d <= r_world:
+				var falloff: float = clampf(1.0 - (d / maxf(0.1, r_world)), 0.0, 1.0)
+				var idx: int = row * (_map_width + 1) + col_i
+				_vertex_colors[idx] = _vertex_colors[idx].lerp(col, falloff)
+				changed = true
+	if changed:
+		_rebuild_terrain_mesh()
 
 
 func _sculpt_elevation(world_pos: Vector3, direction: float) -> void:
@@ -448,8 +496,10 @@ func _load_scenario(scx_path: String) -> void:
 	_cell_size = float(terrain.get("cell_size", 2.0))
 	var raw_elev: Array = terrain.get("elevations", [])
 	_elevations = PackedFloat32Array()
+	_vertex_colors = PackedColorArray()
 	for e: Variant in raw_elev:
 		_elevations.append(float(e))
+		_vertex_colors.append(Color(1.0, 1.0, 1.0))
 	var obj_count: int = int(_scenario_data.get("object_count", 0))
 
 	if _map_width > 0 and _map_height > 0 and _elevations.size() == (_map_width + 1) * (_map_height + 1):
@@ -532,6 +582,7 @@ func _rebuild_terrain_mesh() -> void:
 			var i_b: int = i_a + 1
 			var i_c: int = i_a + _map_width + 1
 			var i_d: int = i_c + 1
+			var i_list: Array[int] = [i_a, i_c, i_b, i_b, i_c, i_d]
 			var pts: Array[Vector3] = [
 				Vector3(float(col) * _cell_size, _elevations[i_a], float(row) * _cell_size),
 				Vector3(float(col) * _cell_size, _elevations[i_c], float(row + 1) * _cell_size),
@@ -540,20 +591,21 @@ func _rebuild_terrain_mesh() -> void:
 				Vector3(float(col) * _cell_size, _elevations[i_c], float(row + 1) * _cell_size),
 				Vector3(float(col + 1) * _cell_size, _elevations[i_d], float(row + 1) * _cell_size),
 			]
-			for p: Vector3 in pts:
+			for pi: int in range(pts.size()):
+				var p: Vector3 = pts[pi]
+				var vi: int = i_list[pi]
+				if vi >= 0 and vi < _vertex_colors.size():
+					st.set_color(_vertex_colors[vi])
 				st.set_uv(Vector2(p.x * 0.05, p.z * 0.05))
 				st.add_vertex(p)
 	st.generate_normals()
 	var mesh: ArrayMesh = st.commit()
-	var mat: Material
-	if AomTerrain.has_biome_textures("nordic_tundra"):
-		mat = AomTerrain.make_splat_material("nordic_tundra", 1337)
-	else:
-		var std := StandardMaterial3D.new()
-		std.albedo_color = Color(0.35, 0.48, 0.32)
-		std.cull_mode = BaseMaterial3D.CULL_DISABLED
-		mat = std
-	mesh.surface_set_material(0, mat)
+	var std := StandardMaterial3D.new()
+	std.vertex_color_use_as_albedo = true
+	std.roughness = 0.92
+	std.metallic = 0.0
+	std.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mesh.surface_set_material(0, std)
 	if _terrain_mesh_inst == null:
 		_terrain_mesh_inst = MeshInstance3D.new()
 		_terrain_mesh_inst.name = "EditorTerrain"
