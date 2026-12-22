@@ -163,10 +163,10 @@ func _montar_botoes_principais() -> void:
 
 func _montar_submenus() -> void:
 	_submenus["aprender"] = _criar_submenu("APRENDER A JOGAR", [
-		{"rotulo": "TUTORIAL", "sinal": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA", "sinal": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA EGÍPCIA", "sinal": tutorial_solicitado},
-		{"rotulo": "CINEMÁTICA ATLANTE", "sinal": tutorial_solicitado},
+		{"rotulo": "TUTORIAL", "sinal": tutorial_solicitado, "notice": "Tutorial oficial (Learn To Play.cpn) ainda não possui carregador .cpn em runtime."},
+		{"rotulo": "CINEMÁTICA", "sinal": tutorial_solicitado, "notice": "Cenário oficial (spc\\cinematics\\aomspno.scn) ainda não possui carregador .scn em runtime."},
+		{"rotulo": "CINEMÁTICA EGÍPCIA", "sinal": tutorial_solicitado, "notice": "Cenário oficial (spc\\cinematics\\aomspeg.scn) ainda não possui carregador .scn em runtime."},
+		{"rotulo": "CINEMÁTICA ATLANTE", "sinal": tutorial_solicitado, "notice": "Cenário oficial (xspc\\aomxtutorial.scx) ainda não possui carregador .scx em runtime."},
 	])
 	_submenus["campanha"] = _criar_submenu("CAMPANHA", [
 		{"rotulo": "CAMPANHA AoM", "sinal": campanha_solicitada, "submenu": "campaign_select"},
@@ -298,11 +298,11 @@ func _montar_submenus() -> void:
 	add_child(_eso_screen)
 	_submenus["mais"] = _criar_submenu("MAIS", [
 		{"rotulo": "JOGOS GRAVADOS", "sinal": um_jogador_solicitado, "submenu": "load_replay"},
-		{"rotulo": "EDITOR", "sinal": mais_solicitado},
+		{"rotulo": "EDITOR", "sinal": mais_solicitado, "notice": "O Editor de Cenários ainda não está disponível na versão Android."},
 		{"rotulo": "HISTÓRIA", "sinal": mais_solicitado, "submenu": "history_screen"},
 		{"rotulo": "FILMES", "sinal": mais_solicitado, "submenu": "filmes"},
 		{"rotulo": "SOBRE O AoM", "sinal": mais_solicitado, "submenu": "about_box"},
-		{"rotulo": "ATUALIZAR AoM", "sinal": mais_solicitado},
+		{"rotulo": "ATUALIZAR AoM", "sinal": mais_solicitado, "notice": "O AutoPatcher é exclusivo do Windows; no Android as atualizações são feitas via APK."},
 	])
 	_submenus["filmes"] = _criar_submenu("FILMES", [
 		{"rotulo": "CINEMÁTICA AoM", "sinal": mais_solicitado, "video": "res://assets/videos/aom_cinematic.ogv"},
@@ -512,6 +512,16 @@ func _on_eso_login_requested(username: String) -> void:
 		_login_screen.show_status("Sessão local iniciada.")
 
 
+func _show_info_notice(titulo: String, mensagem: String) -> void:
+	var dlg := AcceptDialog.new()
+	dlg.title = titulo
+	dlg.dialog_text = mensagem
+	dlg.confirmed.connect(func() -> void: dlg.queue_free())
+	dlg.close_requested.connect(func() -> void: dlg.queue_free())
+	add_child(dlg)
+	dlg.popup_centered()
+
+
 func _play_movie_overlay(video_path: String) -> void:
 	if not ResourceLoader.exists(video_path):
 		return
@@ -613,11 +623,15 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> Control
 		_aplicar_estilo_botao_original(btn)
 		var sub_key: String = String(e.get("submenu", ""))
 		var video_path: String = String(e.get("video", ""))
+		var notice_msg: String = String(e.get("notice", ""))
 		var sinal: Signal = e["sinal"] as Signal
 		var rotulo: String = String(e["rotulo"])
 		if not video_path.is_empty():
 			var cb_vid := func() -> void: _play_movie_overlay(video_path)
 			btn.pressed.connect(cb_vid)
+		elif not notice_msg.is_empty():
+			var cb_notice := func() -> void: _show_info_notice(rotulo, notice_msg)
+			btn.pressed.connect(cb_notice)
 		elif not sub_key.is_empty():
 			var cb_sub := func() -> void: mostrar_submenu(sub_key)
 			btn.pressed.connect(cb_sub)
