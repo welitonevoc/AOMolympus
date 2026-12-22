@@ -513,7 +513,6 @@ func _build_ui() -> void:
 			_broadcast_settings()
 	)
 	s_vbox.add_child(starting_resources_opt)
-	s_vbox.add_child(res_lbl)
 
 	# Footer
 	var footer := HBoxContainer.new()
