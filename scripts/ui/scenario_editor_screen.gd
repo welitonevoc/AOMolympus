@@ -137,6 +137,12 @@ func _build_ui() -> void:
 		tb.pressed.connect(func() -> void: _select_tool(t_name))
 		tool_hbox.add_child(tb)
 
+	var playtest_btn := Button.new()
+	playtest_btn.text = "PLAYTEST"
+	playtest_btn.add_theme_font_size_override("font_size", 11)
+	playtest_btn.pressed.connect(_on_playtest_pressed)
+	tool_hbox.add_child(playtest_btn)
+
 	# Faixa inferior (Painel de pincel + Paleta + AGameMinimap)
 	var bottom_panel := PanelContainer.new()
 	bottom_panel.anchor_left = 0.0
@@ -343,6 +349,8 @@ func _set_status(msg: String) -> void:
 
 func _on_editor_menu_clicked(menu_name: String) -> void:
 	match menu_name:
+		"Arquivo":
+			_save_editor_scenario()
 		"Cenário":
 			_show_scenario_summary_dialog()
 		"Objetos":
@@ -351,6 +359,39 @@ func _on_editor_menu_clicked(menu_name: String) -> void:
 			_show_diplomacy_dialog()
 		_:
 			_set_status("Menu: %s" % menu_name)
+
+
+func _save_editor_scenario() -> String:
+	var save_path: String = "user://editor_autosave.json"
+	var elev_arr: Array[float] = []
+	for e: float in _elevations:
+		elev_arr.append(e)
+	var placed: Array[Dictionary] = []
+	if _objects_root != null:
+		for child: Node in _objects_root.get_children():
+			if child is Node3D:
+				var n3: Node3D = child as Node3D
+				placed.append({"pos": [n3.position.x, n3.position.y, n3.position.z], "name": n3.name})
+	var payload: Dictionary = {
+		"source": String(_scenario_data.get("source", DEFAULT_SCX)),
+		"width": _map_width,
+		"height": _map_height,
+		"cell_size": _cell_size,
+		"elevations": elev_arr,
+		"placed_objects": placed,
+	}
+	var f := FileAccess.open(save_path, FileAccess.WRITE)
+	if f == null:
+		_set_status("Erro ao salvar em %s" % save_path)
+		return ""
+	f.store_string(JSON.stringify(payload))
+	_set_status("Salvo: %s (%d vértices, %d objetos)" % [save_path, elev_arr.size(), placed.size()])
+	return save_path
+
+
+func _on_playtest_pressed() -> void:
+	_save_editor_scenario()
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
 
 
 func _show_scenario_summary_dialog() -> void:
