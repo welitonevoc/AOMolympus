@@ -157,9 +157,14 @@ func _ready() -> void:
 		_titans_menu_overlay.um_jogador_solicitado.connect(_open_original_single_player_menu)
 		_titans_menu_overlay.start_requested.connect(_launch_original_random_map)
 		_titans_menu_overlay.multiplayer_solicitado.connect(_open_original_multiplayer_menu)
-		_titans_menu_overlay.opcoes_solicitada.connect(_open_settings_modal)
+		_titans_menu_overlay.opcoes_solicitada.connect(func() -> void:
+			if _titans_menu_overlay != null and _titans_menu_overlay.abrir_opcoes_oficiais():
+				return
+			_open_settings_modal()
+		)
 		_titans_menu_overlay.mais_solicitado.connect(_open_original_more_menu)
 		_titans_menu_overlay.sair_solicitado.connect(_open_quit_dialog)
+		_titans_menu_overlay.menu_opcao_selecionada.connect(func(_opcao: String) -> void: pass)
 		_set_main_menu_visible(true)
 
 
@@ -226,6 +231,9 @@ func _build_titans_scenario_view() -> bool:
 		"Flying Medic": "res://models/civilizations/atlantean/flying_medic/flying_medic_base.glb",
 		"Guild": "res://models/civilizations/atlantean/cidade/guild/guild_base.glb",
 		"Settlement Level 1": "res://models/civilizations/egyptian/cidade/settlement_level_1/settlement_level_1_base.glb",
+		"Rock Granite Big": "res://models/civilizations/norse/rock_snow/rock_snow_base.glb",
+		"Rock Granite Sprite": "res://models/civilizations/norse/rock_snow/rock_snow_base.glb",
+		"Iceberg": "res://models/civilizations/norse/ice_block/ice_block_base.glb",
 	}
 	var cache: Dictionary = {}
 	for entry: Variant in objects:
@@ -971,7 +979,8 @@ func _launch_original_random_map(config: Dictionary) -> void:
 		"Conquest": game_type = "conquest"
 		"Lightning": game_type = "lightning"
 	var starting_resources: String = "deathmatch" if game_type in ["deathmatch", "lightning"] else "standard"
-	GameState.start_new_match(pantheon, String(map_spec.get("default_biome", "mediterranean")), difficulty, -1, "", "", major_god, game_type, starting_resources, 1, "epic" if bool(config.get("large_map", false)) else "standard", map_id, int(config.get("players_count", 2)))
+	var player_configs: Array[Dictionary] = config.get("player_configs", [])
+	GameState.start_new_match(pantheon, String(map_spec.get("default_biome", "mediterranean")), difficulty, -1, "", "", major_god, game_type, starting_resources, 1, "epic" if bool(config.get("large_map", false)) else "standard", map_id, int(config.get("players_count", 2)), player_configs)
 	GameState.fog_enabled = String(config.get("visibility", "Normal")) != "Revealed"
 	GameState.match_settings["revealed_map"] = not GameState.fog_enabled
 	_hide_original_submenus()

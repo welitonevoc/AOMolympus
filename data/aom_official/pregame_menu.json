@@ -1,0 +1,3710 @@
+{
+  "uipregamenew.xmb": {
+    "tag": "layout",
+    "children": [
+      {
+        "tag": "gadget",
+        "attrs": {
+          "name": "MainMenu",
+          "type": "gadget",
+          "size1024": "0 0 1024 768",
+          "background": ""
+        },
+        "children": [
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersRightTop",
+              "type": "gadget",
+              "background": "ui\\ui pregame right top",
+              "size1024": "512 0 768 256",
+              "z": "3",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersLeftTop",
+              "type": "gadget",
+              "background": "ui\\ui pregame left top",
+              "size1024": "256 0 512 256",
+              "z": "3",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersRightTopLogo",
+              "type": "gadget",
+              "background": "ui\\ui pregame AOM Titan Logo Right",
+              "size1024": "512 0 768 256",
+              "z": "4",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersLeftTopLogo",
+              "type": "gadget",
+              "background": "ui\\ui pregame AOM Titan Logo Left",
+              "size1024": "256 0 512 256",
+              "z": "4",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersRight",
+              "type": "gadget",
+              "background": "ui\\ui pregame right middle",
+              "size1024": "512 256 768 512",
+              "z": "3",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersLeft",
+              "type": "gadget",
+              "background": "ui\\ui pregame left middle",
+              "size1024": "256 256 512 512",
+              "z": "3",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersRightBottom",
+              "type": "gadget",
+              "background": "ui\\ui pregame right bottom",
+              "size1024": "512 512 768 768",
+              "z": "3",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersLeftBottom",
+              "type": "gadget",
+              "background": "ui\\ui pregame left bottom",
+              "size1024": "256 512 512 768",
+              "z": "3",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "BordersBackground",
+              "type": "gadget",
+              "size1024": "395 300 620 680",
+              "background": "ui\\ui pregame transparency background",
+              "z": "1",
+              "tilebackground": "",
+              "transparent": "",
+              "clampbackground": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "MainMenuOptions",
+              "type": "gadget",
+              "size1024": "400 310 620 620"
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$19825$$$$19825$$Learn To Play        ",
+                "attrs": {
+                  "name": "LearnToPlayButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"LearnSubMenu\") gadgetUnReal(\"MainMenuOptions\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19826$$Campaign        ",
+                "attrs": {
+                  "name": "CampaignButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"CampaignSubMenu\") gadgetUnReal(\"MainMenuOptions\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19827$$Single Player          ",
+                "attrs": {
+                  "name": "SinglePlayerButton",
+                  "type": "stateButton",
+                  "size1024": "417 405 591 437",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"SinglePlayerSubMenu\") gadgetUnReal(\"MainMenuOptions\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19828$$Multiplayer          ",
+                "attrs": {
+                  "name": "MultiplayerButton",
+                  "type": "stateButton",
+                  "size1024": "417 445 591 477",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MultiPlayerSubMenu\") gadgetUnReal(\"MainMenuOptions\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19829$$Options          ",
+                "attrs": {
+                  "name": "OptionsButton",
+                  "type": "stateButton",
+                  "size1024": "417 485 591 517",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "subModeEnter(\"PreGame\",\"Options\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19830$$More          ",
+                "attrs": {
+                  "name": "MoreButton",
+                  "type": "stateButton",
+                  "size1024": "417 525 591 557",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MoreSubMenu\") gadgetUnReal(\"MainMenuOptions\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19831$$Exit          ",
+                "attrs": {
+                  "name": "ExitButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "exit(false)"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "LearnSubMenu",
+              "type": "gadget",
+              "size1024": "400 280 591 505",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$19876$$Tutorial",
+                "attrs": {
+                  "name": "LearnToPlaySubButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"MainMenu\") campaignStart(\"Learn To Play.cpn\") campaignResetCurScenario() campaignPlayCurrent()"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19832$$Cinematic",
+                "attrs": {
+                  "name": "NorseIGCButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"MainMenu\") LoadScenario(\"spc\\cinematics\\aomspno.scn\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19833$$Egyptian Cinematic",
+                "attrs": {
+                  "name": "EgyptianIGCButton",
+                  "type": "stateButton",
+                  "size1024": "417 405 591 437",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"MainMenu\") LoadScenario(\"spc\\cinematics\\aomspeg.scn\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23979$$Atlantean Cinematic",
+                "attrs": {
+                  "name": "AtlanteanIGCButton",
+                  "type": "stateButton",
+                  "size1024": "417 445 591 477",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"MainMenu\") LoadScenario(\"xspc\\aomxtutorial.scx\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18582$$Main Menu        ",
+                "attrs": {
+                  "name": "LearnMainMenuButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MainMenuOptions\") gadgetUnReal(\"LearnSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button glow"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "CampaignSubMenu",
+              "type": "gadget",
+              "size1024": "400 280 591 505",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$23593$$AOM Campaign        ",
+                "attrs": {
+                  "name": "CampaignButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Campaign\") campaignSetHackyLoadScenarioMode(0) campaignStart(\"main campaign.cpn\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23594$$Titans Campaign",
+                "attrs": {
+                  "name": "TitansCampaignButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Campaign\") campaignSetHackyLoadScenarioMode(0) campaignStart(\"xpack campaign.cpx\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19837$$Load Saved Game",
+                "attrs": {
+                  "name": "LoadSaveGameButton",
+                  "type": "stateButton",
+                  "size1024": "417 405 591 437",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiOpenSavedGameBrowser"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18582$$Main Menu        ",
+                "attrs": {
+                  "name": "CampaignMainMenuButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MainMenuOptions\") gadgetUnReal(\"CampaignSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "SinglePlayerSubMenu",
+              "type": "gadget",
+              "size1024": "400 280 591 505",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$19836$$Random Map",
+                "attrs": {
+                  "name": "RandomMapButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"SinglePlayerSetup\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23593$$AOM Campaign        ",
+                "attrs": {
+                  "name": "SinglePlayer-CampaignButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Campaign\") campaignSetHackyLoadScenarioMode(0) campaignStart(\"main campaign.cpn\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23594$$Titans Campaign",
+                "attrs": {
+                  "name": "SinglePlayer-TitansCampaignButton",
+                  "type": "stateButton",
+                  "size1024": "417 405 591 437",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Campaign\") campaignSetHackyLoadScenarioMode(0) campaignStart(\"xpack campaign.cpx\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18441$$Load Scenario",
+                "attrs": {
+                  "name": "LoadScenarioButton",
+                  "type": "stateButton",
+                  "size1024": "417 445 591 477",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Campaign\") campaignSetHackyLoadScenarioMode(1)"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19837$$Load Saved Game",
+                "attrs": {
+                  "name": "LoadSaveGameButton",
+                  "type": "stateButton",
+                  "size1024": "417 485 591 517",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiOpenSavedGameBrowser"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19838$$Recorded Games        ",
+                "attrs": {
+                  "name": "SinglePlayer-RecordButton",
+                  "type": "stateButton",
+                  "size1024": "417 525 591 557",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiOpenRecordGameBrowser()"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18582$$Main Menu",
+                "attrs": {
+                  "name": "SinglePlayerMainMenuButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MainMenuOptions\") gadgetUnReal(\"SinglePlayerSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "MultiPlayerSubMenu",
+              "type": "gadget",
+              "size1024": "400 280 591 505",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$22073$$Online",
+                "attrs": {
+                  "name": "OnlineButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "doMPSetup(true)"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$22074$$LAN/Direct IP",
+                "attrs": {
+                  "name": "LANButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "doMPSetup(false)"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18582$$Main Menu",
+                "attrs": {
+                  "name": "MultiPlayerMainMenuButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MainMenuOptions\") gadgetUnReal(\"MultiPlayerSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "MoreSubMenu",
+              "type": "gadget",
+              "size1024": "400 280 591 505",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$19838$$Recorded Games        ",
+                "attrs": {
+                  "name": "RecordButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiOpenRecordGameBrowser()"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19839$$Editor        ",
+                "attrs": {
+                  "name": "EditorButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "startRandomGame() subModeClear(\"Simulation\") subModeEnter(\"Simulation\", \"Editor\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$19789$$History        ",
+                "attrs": {
+                  "name": "HistoryButton",
+                  "type": "stateButton",
+                  "size1024": "417 405 591 437",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiTopicDetailHelp(\"history\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23595$$Movies",
+                "attrs": {
+                  "name": "MoviesButton",
+                  "type": "stateButton",
+                  "size1024": "417 445 591 477",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MoviesSubMenu\") gadgetUnReal(\"MoreSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18447$$About AOM        ",
+                "attrs": {
+                  "name": "AboutButton",
+                  "type": "stateButton",
+                  "size1024": "417 485 591 517",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"AboutBox\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$20111$$Update AoM",
+                "attrs": {
+                  "name": "DownloadUpdatesButton",
+                  "type": "stateButton",
+                  "size1024": "417 525 591 557",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "startAutoPatcher"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18582$$Main Menu        ",
+                "attrs": {
+                  "name": "MoreMainMenuButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MainMenuOptions\") gadgetUnReal(\"MoreSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "MoviesSubMenu",
+              "type": "gadget",
+              "size1024": "400 280 591 505",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "$$23600$$AOM Cinematic",
+                "attrs": {
+                  "name": "MoviesAOMCinematicButton",
+                  "type": "stateButton",
+                  "size1024": "417 325 591 357",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "playMovie(\"AOMCinematic.aom\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23601$$Titans Cinematic",
+                "attrs": {
+                  "name": "MoviesTitansCinematicButton",
+                  "type": "stateButton",
+                  "size1024": "417 365 591 397",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "playMovie(\"AOMXCinematic.aom\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23602$$AOM Credits",
+                "attrs": {
+                  "name": "MoviesAOMCreditsButton",
+                  "type": "stateButton",
+                  "size1024": "417 405 591 437",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "playMovie(\"credits.aom\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$23603$$Titans Credits",
+                "attrs": {
+                  "name": "MoviesTitansCreditsButton",
+                  "type": "stateButton",
+                  "size1024": "417 445 591 477",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "playMovie(\"XCredits.aom\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "text": "$$18458$$Back",
+                "attrs": {
+                  "name": "MoviesBackButton",
+                  "type": "stateButton",
+                  "size1024": "417 573 591 605",
+                  "bevelbutton": "",
+                  "z": "10",
+                  "statebuttonuseinternalstates": "",
+                  "textfont": "MainMenuButtons",
+                  "textfontsize": "18",
+                  "textcolor": "18 44 66",
+                  "texturecoords": "0 0.5 0.68 1"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetReal(\"MoreSubMenu\") gadgetUnReal(\"MoviesSubMenu\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button clicked"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "ui\\ui pregame button rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "Login",
+              "type": "dialog",
+              "size1024": "350 275 673 450",
+              "background": "Egypt God Background",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "User Name:",
+                "attrs": {
+                  "name": "UserName",
+                  "type": "textField",
+                  "textfont": "Arial nobold nodrop",
+                  "textfontsize": "12",
+                  "textcolor": "256 256 256",
+                  "textcenterhoriz": "",
+                  "textcentervert": "",
+                  "size1024": "370 305 653 325"
+                }
+              },
+              {
+                "tag": "gadget",
+                "text": "Password:",
+                "attrs": {
+                  "name": "Password",
+                  "type": "textField",
+                  "textfont": "Arial nobold nodrop",
+                  "textfontsize": "12",
+                  "textcolor": "256 256 256",
+                  "textcenterhoriz": "",
+                  "textcentervert": "",
+                  "size1024": "370 335 653 355"
+                }
+              },
+              {
+                "tag": "gadget",
+                "text": "Log In",
+                "attrs": {
+                  "name": "LoginButton",
+                  "type": "button",
+                  "foreground": "Egypt Button Background",
+                  "textfont": "Arial nobold nodrop",
+                  "textfontsize": "12",
+                  "textcolor": "256 256 256",
+                  "textcenterhoriz": "",
+                  "textcentervert": "",
+                  "bevelbutton": "",
+                  "size1024": "461 425 561 445"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"Login\")"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "gadget",
+        "attrs": {
+          "name": "VersionString",
+          "type": "textBox",
+          "size1024": "0 700 200 740",
+          "background": "",
+          "transparent": "",
+          "textcolor": "255 255 255",
+          "hidden": ""
+        }
+      },
+      {
+        "tag": "gadget",
+        "attrs": {
+          "name": "AboutBox",
+          "type": "gadget",
+          "windowzstyle": "",
+          "size1024": "154 56 871 709",
+          "hidden": "",
+          "closeonesc": ""
+        },
+        "children": [
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "AboutBox-Background",
+              "type": "gadget",
+              "size1024": "162 23 863 744",
+              "background": "ui\\ui background opaque 1",
+              "tilebackground": "",
+              "z": "1"
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "tilebackgroundhoriz": "",
+                  "name": "objectivesdialog-BordersTop",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek top middle",
+                  "size1024": "185 8 840 24"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "tilebackgroundhoriz": "",
+                  "name": "objectivesdialog-BordersBottom",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek bottom middle",
+                  "size1024": "186 732 841 748"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "tilebackgroundvert": "",
+                  "name": "objectivesdialog-BordersLeft",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek left middle",
+                  "size1024": "154 41 162 715"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "tilebackgroundvert": "",
+                  "name": "objectivesdialog-BordersRight",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek right middle",
+                  "size1024": "864 40 872 715"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "objectivesdialog-BordersLeftTop",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek top left corner",
+                  "size1024": "154 8 186 40",
+                  "z": "11"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "objectivesdialog-BordersLeftBottom",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek bottom left corner",
+                  "size1024": "154 716 186 748",
+                  "z": "12"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "objectivesdialog-BordersRightBottom",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek bottom right corner",
+                  "size1024": "840 716 872 748",
+                  "z": "12"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "objectivesdialog-BordersRightTop",
+                  "type": "gadget",
+                  "background": "ui\\ui border greek top right corner",
+                  "size1024": "840 8 872 40",
+                  "z": "12"
+                }
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "text": "$$18458$$Back",
+            "attrs": {
+              "name": "AboutBox-Close",
+              "type": "stateButton",
+              "size1024": "441 694 601 726",
+              "bevelbutton": "",
+              "z": "101",
+              "statebuttonuseinternalstates": "",
+              "textfont": "PregameButtons",
+              "textfontsize": "18",
+              "textcolor": "18 44 66",
+              "textcenterhoriz": "",
+              "textcentervert": "",
+              "texturecoords": "0 0 .625 1"
+            },
+            "children": [
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "ui\\ui button long 160x32"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "ui\\ui button long 160X32 clicked"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "ui\\ui button long 160X32 rollover"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "command",
+                "text": "gadgetReal(\"MoreSubMenu\") gadgetUnReal(\"AboutBox\")"
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "text": "$$18459$$Age of Mythology, version {gameVersion}",
+            "attrs": {
+              "name": "AboutBox-versiontext",
+              "type": "formatText",
+              "textfont": "AboutBoxVersion",
+              "textfontsize": "18",
+              "textcolor": "255 208 0",
+              "size1024": "181 45 834 73",
+              "textwrapon": "",
+              "formattextusedatareplace": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$18460$$",
+            "attrs": {
+              "name": "AboutBox-copyrighttext",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxCopyright",
+              "textfontsize": "18",
+              "textcolor": "255 208 0",
+              "size1024": "181 79 834 106"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$19290$$Warning:  This computer program is protected by copyright law and international treaties. Unauthorized reproduction or distribution of this program, or any portion of it, may result in severe civil and criminal penalties, and will be prosecuted to the maximum extent possible under the law.",
+            "attrs": {
+              "name": "AboutBox-warningtext",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxWarning",
+              "textfontsize": "16",
+              "textcolor": "255 208 0",
+              "size1024": "182 216 836 306"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$22724$$ Microsoft, Age of Mythology, Ensemble, the Microsoft Games Studio logo, the .Net logo, Windows, and Windows NT are either registered trademarks or trademarks of Microsoft Corporation in the United States and/or other countries.",
+            "attrs": {
+              "name": "AboutBox-longlegaltext",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxWarning",
+              "textfontsize": "16",
+              "textcolor": "255 208 0",
+              "size1024": "181 111 837 201"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$18463$$",
+            "attrs": {
+              "name": "AboutBox-Grannytext",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxEntry",
+              "textfontsize": "14",
+              "textcolor": "255 208 0",
+              "size1024": "183 340 836 392"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$18462$$Uses Bink Video. Copyright (C) 1997-2002 by RAD Game Tools, Inc.",
+            "attrs": {
+              "name": "AboutBox-Divxtext",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxEntry",
+              "textfontsize": "14",
+              "textcolor": "255 208 0",
+              "size1024": "183 393 836 445"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$20113$$This software is based in part on the work of the Independent JPEG Group.",
+            "attrs": {
+              "name": "AboutBox-libjpegtext",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxEntry",
+              "textfontsize": "14",
+              "textcolor": "255 208 0",
+              "size1024": "183 499 836 551"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$20114$$Uses Miles Sound System. Copyright © 1991-2002 by RAD Game Tools, Inc",
+            "attrs": {
+              "name": "AboutBox-Miles1",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxEntry",
+              "textfontsize": "14",
+              "textcolor": "255 208 0",
+              "size1024": "183 446 836 498"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$20115$$MPEG Layer-3 playback supplied with the Miles Sound System from RAD Game Tools, Inc.  MPEG Layer-3 audio compression technology licensed by Fraunhofer IIS and THOMSON multimedia",
+            "attrs": {
+              "name": "AboutBox-Miles2",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxEntry",
+              "textfontsize": "14",
+              "textcolor": "255 208 0",
+              "size1024": "183 552 836 624"
+            }
+          },
+          {
+            "tag": "gadget",
+            "text": "$$20116$$Product ID {ProductID}",
+            "attrs": {
+              "name": "AboutBox-PID",
+              "textwrapon": "",
+              "type": "formatText",
+              "textfont": "AboutBoxPID",
+              "textfontsize": "14",
+              "textcolor": "255 208 0",
+              "size1024": "182 629 835 681",
+              "formattextusedatareplace": ""
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "AboutBox-ScreenSeparator",
+              "type": "gadget",
+              "size1024": "178 627 846 628",
+              "background": "ui\\ui line yellow",
+              "z": "11"
+            }
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "AboutBox-ScreenSeparator2",
+              "type": "gadget",
+              "size1024": "181 320 849 321",
+              "background": "ui\\ui line yellow",
+              "z": "11"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "uipregame.xmb": {
+    "tag": "layout",
+    "children": [
+      {
+        "tag": "gadget",
+        "attrs": {
+          "name": "MainMenu",
+          "type": "gadget",
+          "size1024": "0 0 1024 768",
+          "a-dtype": "textFontSize number Z number",
+          "background": ""
+        },
+        "children": [
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "PregameBackground",
+              "type": "gadget",
+              "size1024": "0 0 1024 768",
+              "background": "",
+              "a-dtype": "textFontSize number Z number",
+              "z": "4"
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_A",
+                  "type": "gadget",
+                  "sizerel1024": "0 0 128 256",
+                  "background": "UI\\mainmenu_a"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_B",
+                  "type": "gadget",
+                  "sizerel1024": "128 0 384 64",
+                  "background": "UI\\mainmenu_b",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_C",
+                  "type": "gadget",
+                  "sizerel1024": "384 0 640 128",
+                  "background": "UI\\mainmenu_c",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_D",
+                  "type": "gadget",
+                  "sizerel1024": "640 0 896 128",
+                  "background": "UI\\mainmenu_d",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_E",
+                  "type": "gadget",
+                  "sizerel1024": "896 0 1024 64",
+                  "background": "UI\\mainmenu_e",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_F",
+                  "type": "gadget",
+                  "sizerel1024": "0 256 128 512",
+                  "background": "UI\\mainmenu_f",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_g",
+                  "type": "gadget",
+                  "sizerel1024": "896 256 1024 512",
+                  "background": "UI\\mainmenu_g",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_h",
+                  "type": "gadget",
+                  "sizerel1024": "0 512 128 768",
+                  "background": "UI\\mainmenu_h",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_i",
+                  "type": "gadget",
+                  "sizerel1024": "128 640 384 768",
+                  "background": "UI\\mainmenu_i",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_J",
+                  "type": "gadget",
+                  "sizerel1024": "384 640 640 704",
+                  "background": "UI\\mainmenu_J",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_k",
+                  "type": "gadget",
+                  "sizerel1024": "640 640 896 768",
+                  "background": "UI\\mainmenu_k",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_l",
+                  "type": "gadget",
+                  "sizerel1024": "896 512 1024 768",
+                  "background": "UI\\mainmenu_l",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_EE",
+                  "type": "gadget",
+                  "sizerel1024": "896 64 1024 128",
+                  "background": "UI\\mainmenu_ee",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_EEE",
+                  "type": "gadget",
+                  "sizerel1024": "896 128 1024 256",
+                  "background": "UI\\mainmenu_eee",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_jj",
+                  "type": "gadget",
+                  "sizerel1024": "384 704 512 768",
+                  "background": "UI\\mainmenu_jj",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_jjj",
+                  "type": "gadget",
+                  "sizerel1024": "512 704 640 768",
+                  "background": "UI\\mainmenu_jjj",
+                  "a-dtype": "textFontSize number Z number"
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_edge1",
+                  "type": "gadget",
+                  "sizerel1024": "-2 -2 1024 0",
+                  "background": "UI\\black2x2",
+                  "a-dtype": "textFontSize number Z number",
+                  "tilebackground": ""
+                }
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "clampbackground": "",
+                  "name": "PregameBackground_edge2",
+                  "type": "gadget",
+                  "sizerel1024": "-2 -2 0 768",
+                  "background": "UI\\black2x2",
+                  "a-dtype": "textFontSize number Z number",
+                  "tilebackground": ""
+                }
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "PlayButton",
+              "type": "stateButton",
+              "size1024": "384 640 640 704",
+              "bevelbutton": "",
+              "z": "10",
+              "statebuttonuseinternalstates": ""
+            },
+            "children": [
+              {
+                "tag": "command",
+                "text": "gadgetReal(\"PlayBanner\") gadgetUnReal(\"MoreBanner\")"
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "UI\\mainmenu_J rollover"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "PlayBanner",
+              "type": "gadget",
+              "size1024": "302 100 942 484",
+              "hidden": "",
+              "z": "12"
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "PlayBannerBackground",
+                  "type": "gadget",
+                  "a-dtype": "textFontSize number Z number"
+                },
+                "children": [
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_A",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_a",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "128 640 384 704"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 640 640 672",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_B",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_b",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "640 640 896 704",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_c",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_c",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 672 640 704",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_d",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_d",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_e",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_e",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "128 704 384 736"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 704 640 736",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_f",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_f",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "640 704 896 736",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_g",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_g",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "128 736 384 768",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_h",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_h",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 736 640 768",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_i",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_i",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "640 736 896 768",
+                      "clampbackground": "",
+                      "name": "PlayBannerBackground_j",
+                      "type": "gadget",
+                      "background": "UI\\playmenu_j",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "SinglePlayerButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "128 704 384 736"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"SinglePlayerSetup\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\playmenu_e rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "MultiplayerButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "384 704 640 736"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "doMPSetup()"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\playmenu_f rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "CampaignButton",
+                  "type": "stateButton",
+                  "a-dtype": "textFontSize number Z number",
+                  "statebuttonuseinternalstates": "",
+                  "background": "",
+                  "size1024": "384 736 640 768"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Campaign\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\playmenu_i rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "statebuttonuseinternalstates": "",
+                  "size1024": "128 736 384 768",
+                  "name": "ArenaButton",
+                  "type": "stateButton",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": ""
+                },
+                "children": [
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Arena\")"
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "background": "",
+                  "statebuttonuseinternalstates": "",
+                  "name": "LoadSavedGameButton",
+                  "type": "stateButton",
+                  "a-dtype": "textFontSize number Z number",
+                  "size1024": "640 704 896 736"
+                },
+                "children": [
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "command",
+                    "text": "uiOpenSavedGameBrowser"
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "LoadScenarioButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "background": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "size1024": "640 736 896 768"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiOpenScenarioBrowser"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\playmenu_J rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "PlayBackButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "background": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "size1024": "384 672 640 704"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"PlayBanner\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\playmenu_D rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "ExitButton",
+              "type": "stateButton",
+              "size1024": "896 0 1024 64",
+              "statebuttonuseinternalstates": "",
+              "clampbackground": "",
+              "background": "",
+              "bevelbutton": ""
+            },
+            "children": [
+              {
+                "tag": "command",
+                "text": "exit(false)"
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "UI\\mainmenu_e rollover"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "LearnButton",
+              "type": "stateButton",
+              "size1024": "384 704 512 768",
+              "statebuttonuseinternalstates": "",
+              "clampbackground": "",
+              "bevelbutton": "",
+              "background": ""
+            },
+            "children": [
+              {
+                "tag": "command",
+                "text": "campaignStart(\"Learn To Play\") campaignResetCurScenario() campaignPlayCurrent()"
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "UI\\mainmenu_JJ rollover"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "LearnBanner",
+              "type": "gadget",
+              "size1024": "302 100 942 484",
+              "hidden": "",
+              "z": "12",
+              "a-dtype": "textFontSize number Z number"
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "LearnBannerBackground",
+                  "type": "gadget",
+                  "a-dtype": "textFontSize number Z number"
+                },
+                "children": [
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "LearnBannerBackground_A",
+                      "type": "gadget",
+                      "background": "UI\\learnmenu_a",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "128 640 384 768"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 640 640 672",
+                      "clampbackground": "",
+                      "name": "LearnBannerBackground_B",
+                      "type": "gadget",
+                      "background": "UI\\learnmenu_b",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "640 640 896 768",
+                      "clampbackground": "",
+                      "name": "LearnBannerBackground_c",
+                      "type": "gadget",
+                      "background": "UI\\learnmenu_c",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 672 640 704",
+                      "clampbackground": "",
+                      "name": "LearnBannerBackground_d",
+                      "type": "gadget",
+                      "background": "UI\\learnmenu_d",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "LearnBannerBackground_e",
+                      "type": "gadget",
+                      "background": "UI\\learnmenu_e",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "384 704 640 736"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 736 640 768",
+                      "clampbackground": "",
+                      "name": "LearnBannerBackground_f",
+                      "type": "gadget",
+                      "background": "UI\\learnmenu_f",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "LearntoPlayButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "384 704 640 736"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "campaignStart(\"Learn To Play\") campaignResetCurScenario() campaignPlayCurrent()"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\learnmenu_e rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "HistoryButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "384 736 640 768"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"LearnBanner\") uiTopicDetailHelp(\"history\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\learnmenu_f rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "LearnBackButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "background": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "size1024": "384 672 640 704"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"LearnBanner\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\learnmenu_D rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "MoreButton",
+              "type": "stateButton",
+              "size1024": "512 704 640 768",
+              "statebuttonuseinternalstates": "",
+              "clampbackground": "",
+              "bevelbutton": ""
+            },
+            "children": [
+              {
+                "tag": "command",
+                "text": "gadgetReal(\"MoreBanner\") gadgetUnReal(\"PlayBanner\") "
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": "UI\\mainmenu_JJJ rollover"
+                }
+              },
+              {
+                "tag": "stateentry",
+                "attrs": {
+                  "background": ""
+                }
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "MoreBanner",
+              "type": "gadget",
+              "size1024": "302 100 942 484",
+              "hidden": "",
+              "z": "12",
+              "a-dtype": "textFontSize number Z number"
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "MoreBannerBackground",
+                  "type": "gadget",
+                  "a-dtype": "textFontSize number Z number"
+                },
+                "children": [
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_A",
+                      "type": "gadget",
+                      "background": "UI\\Moremenu_a",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "128 640 384 704"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 640 640 672",
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_B",
+                      "type": "gadget",
+                      "background": "UI\\moremenu_b",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "640 640 896 768",
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_c",
+                      "type": "gadget",
+                      "background": "UI\\moremenu_c",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 672 640 704",
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_d",
+                      "type": "gadget",
+                      "background": "UI\\moremenu_d",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_e",
+                      "type": "gadget",
+                      "background": "UI\\moremenu_e",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "384 704 640 736"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "size1024": "384 736 640 768",
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_f",
+                      "type": "gadget",
+                      "background": "UI\\moremenu_f",
+                      "a-dtype": "textFontSize number Z number"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_cd",
+                      "type": "gadget",
+                      "background": "UI\\Moremenu_cd",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "128 704 384 736"
+                    }
+                  },
+                  {
+                    "tag": "gadget",
+                    "attrs": {
+                      "clampbackground": "",
+                      "name": "MoreBannerBackground_ef",
+                      "type": "gadget",
+                      "background": "UI\\Moremenu_ef",
+                      "a-dtype": "textFontSize number Z number",
+                      "size1024": "128 736 384 768"
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "OptionsButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "384 704 640 736"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "modeEnter(\"Options\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\moremenu_e rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "ScenarioEditorButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "384 736 640 768"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "startRandomGame() subModeClear(\"Simulation\") subModeEnter(\"Simulation\", \"Editor\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\moremenu_f rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "MoreBackButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "background": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "size1024": "384 672 640 704"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"MoreBanner\")"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\moremenu_D rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              },
+              {
+                "tag": "gadget",
+                "attrs": {
+                  "name": "WatchRecordedButton",
+                  "type": "stateButton",
+                  "statebuttonuseinternalstates": "",
+                  "a-dtype": "textFontSize number Z number",
+                  "background": "",
+                  "size1024": "128 704 384 736"
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "uiOpenRecordGameBrowser()"
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": "UI\\moremenu_cd rollover"
+                    }
+                  },
+                  {
+                    "tag": "stateentry",
+                    "attrs": {
+                      "background": ""
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "tag": "gadget",
+            "attrs": {
+              "name": "Login",
+              "type": "dialog",
+              "size1024": "350 275 673 450",
+              "background": "Egypt God Background",
+              "a-dtype": "textFontSize number Z number",
+              "hidden": ""
+            },
+            "children": [
+              {
+                "tag": "gadget",
+                "text": "User Name:",
+                "attrs": {
+                  "name": "UserName",
+                  "type": "textField",
+                  "textfont": "Arial nobold nodrop",
+                  "textfontsize": "12",
+                  "a-dtype": "textFontSize number Z number",
+                  "textcolor": "256 256 256",
+                  "textcenterhoriz": "",
+                  "textcentervert": "",
+                  "sizerel1024": "20 30 303 50"
+                }
+              },
+              {
+                "tag": "gadget",
+                "text": "Password:",
+                "attrs": {
+                  "name": "Password",
+                  "type": "textField",
+                  "textfont": "Arial nobold nodrop",
+                  "textfontsize": "12",
+                  "a-dtype": "textFontSize number Z number",
+                  "textcolor": "256 256 256",
+                  "textcenterhoriz": "",
+                  "textcentervert": "",
+                  "sizerel1024": "20 60 303 80"
+                }
+              },
+              {
+                "tag": "gadget",
+                "text": "Log In",
+                "attrs": {
+                  "name": "LoginButton",
+                  "type": "button",
+                  "foreground": "Egypt Button Background",
+                  "textfont": "Arial nobold nodrop",
+                  "textfontsize": "12",
+                  "a-dtype": "textFontSize number Z number",
+                  "textcolor": "256 256 256",
+                  "textcenterhoriz": "",
+                  "textcentervert": "",
+                  "sizerel1024": "111 150 211 170",
+                  "bevelbutton": ""
+                },
+                "children": [
+                  {
+                    "tag": "command",
+                    "text": "gadgetUnReal(\"Login\")"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "tag": "gadget",
+        "attrs": {
+          "name": "VersionString",
+          "type": "textBox",
+          "size1024": "0 700 200 740",
+          "background": "",
+          "transparent": "",
+          "textcolor": "255 255 255",
+          "a-dtype": "textFontSize number Z number"
+        }
+      }
+    ]
+  }
+}

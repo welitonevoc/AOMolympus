@@ -16,6 +16,7 @@ signal menu_opcao_selecionada(opcao: String)
 signal tutorial_solicitado()
 signal campanha_solicitada()
 signal um_jogador_solicitado()
+signal start_requested(config: Dictionary)
 signal multiplayer_solicitado()
 signal opcoes_solicitada()
 signal mais_solicitado()
@@ -57,19 +58,6 @@ func _ready() -> void:
 	mostrar_menu_principal()
 
 func _montar_canvas() -> void:
-	var epic_bg := TextureRect.new()
-	epic_bg.name = "OlympusEpicBackground"
-	var epic_bg_path := "res://assets/images/loading_titans.png"
-	if ResourceLoader.exists(epic_bg_path):
-		epic_bg.texture = load(epic_bg_path) as Texture2D
-	epic_bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	epic_bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	epic_bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	epic_bg.modulate = Color(0.55, 0.58, 0.68, 1.0)
-	epic_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	epic_bg.z_index = -1
-	add_child(epic_bg)
-
 	_canvas = Control.new()
 	_canvas.name = "TitansMenuCanvas"
 	_canvas.anchor_left = 0.5
@@ -229,6 +217,18 @@ func _montar_submenus() -> void:
 	_options_screen.cancelado.connect(func() -> void: _options_screen.visible = false; mostrar_menu_principal())
 	add_child(_options_screen)
 
+	# VersionString oficial de uipregamenew.xmb (size1024="0 700 200 740")
+	var version_lbl := Label.new()
+	version_lbl.name = "VersionString"
+	version_lbl.text = "AoM: The Titans 1.03"
+	version_lbl.position = Vector2(12.0, 700.0)
+	version_lbl.size = Vector2(200.0, 40.0)
+	version_lbl.add_theme_font_size_override("font_size", 14)
+	version_lbl.add_theme_color_override("font_color", Color(0.95, 0.90, 0.72, 0.85))
+	version_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	version_lbl.z_index = 15
+	_canvas.add_child(version_lbl)
+
 	_submenus["multiplayer"] = _criar_submenu("MULTIJOGADOR", [
 		{"rotulo": "PVP / PARTIDAS RANQUEADAS", "sinal": multiplayer_solicitado, "submenu": "online_login"},
 		{"rotulo": "LAN / DIRECT IP", "sinal": multiplayer_solicitado, "submenu": "lan_ip"},
@@ -321,7 +321,7 @@ func _montar_submenus() -> void:
 	var sp_setup_ctrl: Control = sp_setup_script.new()
 	sp_setup_ctrl.visible = false
 	sp_setup_ctrl.canceled.connect(func() -> void: sp_setup_ctrl.visible = false; mostrar_submenu("um_jogador"))
-	sp_setup_ctrl.start_requested.connect(func(_cfg: Dictionary) -> void: sp_setup_ctrl.visible = false; um_jogador_solicitado.emit())
+	sp_setup_ctrl.start_requested.connect(func(cfg: Dictionary) -> void: sp_setup_ctrl.visible = false; start_requested.emit(cfg))
 	add_child(sp_setup_ctrl)
 	_submenus["skirmish_setup"] = sp_setup_ctrl
 
@@ -511,6 +511,16 @@ func _on_eso_login_requested(username: String) -> void:
 		_login_screen.show_status("Sessão local iniciada.")
 
 
+func abrir_opcoes_oficiais() -> bool:
+	if _options_screen == null:
+		return false
+	esconder_submenus()
+	if _painel_botoes != null:
+		_painel_botoes.visible = false
+	_options_screen.visible = true
+	return true
+
+
 func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> Control:
 	var modal := _criar_modal_base(titulo_texto, 172.0, 290.0)
 	var content := modal.find_child("Content", true, false) as VBoxContainer
@@ -676,6 +686,12 @@ func mostrar_submenu(chave: String) -> void:
 	visible = true
 	_canvas.visible = true
 	esconder_submenus()
+	if chave == "skirmish_setup":
+		_painel_botoes.visible = false
+		var setup: Control = _submenus[chave] as Control
+		setup.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		setup.visible = true
+		return
 	if _lan_screen != null:
 		_lan_screen.visible = false
 	if _webrtc_screen != null:
