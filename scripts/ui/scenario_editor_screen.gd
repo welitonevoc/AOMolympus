@@ -15,8 +15,17 @@ var _status_lbl: Label
 var _brush_title_lbl: Label
 var _palette_info_lbl: Label
 var _viewport_world: Node3D
+var _vp_container: SubViewportContainer
+var _camera: Camera3D
+var _terrain_mesh_inst: MeshInstance3D
+var _objects_root: Node3D
 var _active_tool: String = "Terreno"
+var _brush_size: float = 4.0
 var _scenario_data: Dictionary = {}
+var _map_width: int = 0
+var _map_height: int = 0
+var _cell_size: float = 2.0
+var _elevations: PackedFloat32Array = PackedFloat32Array()
 
 
 func _ready() -> void:
@@ -33,24 +42,28 @@ func _build_ui() -> void:
 	add_child(bg)
 
 	# Viewport 3D central
-	var vp_container := SubViewportContainer.new()
-	vp_container.name = "EditorViewportContainer"
-	vp_container.anchor_left = 0.0
-	vp_container.anchor_top = 0.0
-	vp_container.anchor_right = 1.0
-	vp_container.anchor_bottom = 1.0
-	vp_container.offset_top = 64.0
-	vp_container.offset_bottom = -168.0
-	vp_container.stretch = true
-	add_child(vp_container)
+	_vp_container = SubViewportContainer.new()
+	_vp_container.name = "EditorViewportContainer"
+	_vp_container.anchor_left = 0.0
+	_vp_container.anchor_top = 0.0
+	_vp_container.anchor_right = 1.0
+	_vp_container.anchor_bottom = 1.0
+	_vp_container.offset_top = 64.0
+	_vp_container.offset_bottom = -168.0
+	_vp_container.stretch = true
+	_vp_container.gui_input.connect(_on_viewport_gui_input)
+	add_child(_vp_container)
 
 	var vp := SubViewport.new()
 	vp.own_world_3d = true
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
-	vp_container.add_child(vp)
+	_vp_container.add_child(vp)
 
 	_viewport_world = Node3D.new()
 	vp.add_child(_viewport_world)
+	_objects_root = Node3D.new()
+	_objects_root.name = "EditorObjects"
+	_viewport_world.add_child(_objects_root)
 
 	var env := Environment.new()
 	env.background_mode = Environment.BG_SKY
@@ -152,7 +165,8 @@ func _build_ui() -> void:
 	var size_slider := HSlider.new()
 	size_slider.min_value = 1.0
 	size_slider.max_value = 20.0
-	size_slider.value = 4.0
+	size_slider.value = _brush_size
+	size_slider.value_changed.connect(func(v: float) -> void: _brush_size = v)
 	brush_box.add_child(size_slider)
 
 	# Centro: ToolPalette (equivalente a 256..800)
@@ -183,8 +197,78 @@ func _build_ui() -> void:
 func _select_tool(tool_name: String) -> void:
 	_active_tool = tool_name
 	_brush_title_lbl.text = "Pincel: %s" % tool_name
-	_palette_info_lbl.text = "Ferramenta ativa: %s (edição interativa na Fase 2/3)." % tool_name
+	_palette_info_lbl.text = "Ferramenta ativa: %s | Toque/clique no terreno para aplicar." % tool_name
 	_set_status("Ferramenta selecionada: %s" % tool_name)
+
+
+func _on_viewport_gui_input(event: InputEvent) -> void:
+	if _camera == null:
+		return
+	var clicked: bool = false
+	var pos2d := Vector2.ZERO
+	var secondary: bool = false
+	if event is InputEventMouseButton:
+		var mb: InputEventMouseButton = event as InputEventMouseButton
+		if mb.pressed and (mb.button_index == MOUSE_BUTTON_LEFT or mb.button_index == MOUSE_BUTTON_RIGHT):
+			clicked = true
+			pos2d = mb.position
+			secondary = (mb.button_index == MOUSE_BUTTON_RIGHT)
+	if not clicked:
+		return
+	var ray_orig: Vector3 = _camera.project_ray_origin(pos2d)
+	var ray_dir: Vector3 = _camera.project_ray_normal(pos2d)
+	var hit_var: Variant = Plane(Vector3.UP, 0.0).intersects_ray(ray_orig, ray_dir)
+	if hit_var == null:
+		return
+	var hit: Vector3 = hit_var as Vector3
+	_apply_brush_at(hit, secondary)
+
+
+func _apply_brush_at(world_pos: Vector3, secondary: bool) -> void:
+	var gx: int = int(round(world_pos.x / maxf(0.1, _cell_size)))
+	var gz: int = int(round(world_pos.z / maxf(0.1, _cell_size)))
+	match _active_tool:
+		"Elevação":
+			_sculpt_elevation(world_pos, -1.0 if secondary else 1.0)
+			_set_status("Elevação aplicada em (%d, %d) raio %.0f" % [gx, gz, _brush_size])
+		"Objeto":
+			var marker := MeshInstance3D.new()
+			var box := BoxMesh.new()
+			box.size = Vector3(1.4, 2.2, 1.4)
+			marker.mesh = box
+			marker.position = Vector3(world_pos.x, world_pos.y + 1.1, world_pos.z)
+			_objects_root.add_child(marker)
+			_set_status("Objeto adicionado em (%.1f, %.1f)" % [world_pos.x, world_pos.z])
+		"Deletar":
+			var removed: int = 0
+			for child: Node in _objects_root.get_children():
+				if child is Node3D:
+					var n3: Node3D = child as Node3D
+					if n3.position.distance_to(world_pos) <= maxf(2.0, _brush_size * _cell_size):
+						n3.queue_free()
+						removed += 1
+			_set_status("Removidos %d objeto(s) perto de (%d, %d)" % [removed, gx, gz])
+		_:
+			_set_status("%s em célula (%d, %d) raio %.0f" % [_active_tool, gx, gz, _brush_size])
+
+
+func _sculpt_elevation(world_pos: Vector3, direction: float) -> void:
+	if _map_width <= 0 or _map_height <= 0 or _elevations.is_empty():
+		return
+	var r_world: float = _brush_size * _cell_size
+	var changed: bool = false
+	for row: int in range(_map_height + 1):
+		for col: int in range(_map_width + 1):
+			var vx: float = float(col) * _cell_size
+			var vz: float = float(row) * _cell_size
+			var d: float = Vector2(vx - world_pos.x, vz - world_pos.z).length()
+			if d <= r_world:
+				var falloff: float = 1.0 - (d / maxf(0.1, r_world))
+				var idx: int = row * (_map_width + 1) + col
+				_elevations[idx] += direction * falloff * 0.85
+				changed = true
+	if changed:
+		_rebuild_terrain_mesh()
 
 
 func _set_status(msg: String) -> void:
@@ -201,49 +285,19 @@ func _load_scenario(scx_path: String) -> void:
 		_set_status("Falha ao ler cenário: %s" % scx_path)
 		return
 	var terrain: Dictionary = _scenario_data.get("terrain", {})
-	var width: int = int(terrain.get("width", 0))
-	var height: int = int(terrain.get("height", 0))
-	var cell_size: float = float(terrain.get("cell_size", 2.0))
-	var elevations: Array = terrain.get("elevations", [])
+	_map_width = int(terrain.get("width", 0))
+	_map_height = int(terrain.get("height", 0))
+	_cell_size = float(terrain.get("cell_size", 2.0))
+	var raw_elev: Array = terrain.get("elevations", [])
+	_elevations = PackedFloat32Array()
+	for e: Variant in raw_elev:
+		_elevations.append(float(e))
 	var obj_count: int = int(_scenario_data.get("object_count", 0))
 
-	if width > 0 and height > 0 and elevations.size() == (width + 1) * (height + 1):
-		var st := SurfaceTool.new()
-		st.begin(Mesh.PRIMITIVE_TRIANGLES)
-		for row: int in range(height):
-			for col: int in range(width):
-				var i_a: int = row * (width + 1) + col
-				var i_b: int = i_a + 1
-				var i_c: int = i_a + width + 1
-				var i_d: int = i_c + 1
-				var pts: Array[Vector3] = [
-					Vector3(float(col) * cell_size, float(elevations[i_a]), float(row) * cell_size),
-					Vector3(float(col) * cell_size, float(elevations[i_c]), float(row + 1) * cell_size),
-					Vector3(float(col + 1) * cell_size, float(elevations[i_b]), float(row) * cell_size),
-					Vector3(float(col + 1) * cell_size, float(elevations[i_b]), float(row) * cell_size),
-					Vector3(float(col) * cell_size, float(elevations[i_c]), float(row + 1) * cell_size),
-					Vector3(float(col + 1) * cell_size, float(elevations[i_d]), float(row + 1) * cell_size),
-				]
-				for p: Vector3 in pts:
-					st.set_uv(Vector2(p.x * 0.05, p.z * 0.05))
-					st.add_vertex(p)
-		st.generate_normals()
-		var mesh: ArrayMesh = st.commit()
-		var mat: Material
-		if AomTerrain.has_biome_textures("nordic_tundra"):
-			mat = AomTerrain.make_splat_material("nordic_tundra", 1337)
-		else:
-			var std := StandardMaterial3D.new()
-			std.albedo_color = Color(0.35, 0.48, 0.32)
-			std.cull_mode = BaseMaterial3D.CULL_DISABLED
-			mat = std
-		mesh.surface_set_material(0, mat)
-		var mi := MeshInstance3D.new()
-		mi.name = "EditorTerrain"
-		mi.mesh = mesh
-		_viewport_world.add_child(mi)
+	if _map_width > 0 and _map_height > 0 and _elevations.size() == (_map_width + 1) * (_map_height + 1):
+		_rebuild_terrain_mesh()
 
-	var cam := Camera3D.new()
+	_camera = Camera3D.new()
 	var cuts: Array = _scenario_data.get("camera_cuts", [])
 	if not cuts.is_empty():
 		var cut: Array = cuts[0]
@@ -252,11 +306,49 @@ func _load_scenario(scx_path: String) -> void:
 			var x: Array = cut[3]
 			var y: Array = cut[2]
 			var z: Array = cut[1]
-			cam.transform = Transform3D(Basis(-Vector3(x[0], x[1], x[2]), Vector3(y[0], y[1], y[2]), -Vector3(z[0], z[1], z[2])), Vector3(p[0], p[1], p[2]))
+			_camera.transform = Transform3D(Basis(-Vector3(x[0], x[1], x[2]), Vector3(y[0], y[1], y[2]), -Vector3(z[0], z[1], z[2])), Vector3(p[0], p[1], p[2]))
 	else:
-		cam.position = Vector3(float(width) * cell_size * 0.5, 45.0, float(height) * cell_size * 1.1)
-		cam.look_at(Vector3(float(width) * cell_size * 0.5, 0.0, float(height) * cell_size * 0.5))
-	cam.current = true
-	_viewport_world.add_child(cam)
+		_camera.position = Vector3(float(_map_width) * _cell_size * 0.5, 45.0, float(_map_height) * _cell_size * 1.1)
+		_camera.look_at(Vector3(float(_map_width) * _cell_size * 0.5, 0.0, float(_map_height) * _cell_size * 0.5))
+	_camera.current = true
+	_viewport_world.add_child(_camera)
 
-	_set_status("Carregado: %s (%dx%d, %d objetos)" % [scx_path.get_file(), width, height, obj_count])
+	_set_status("Carregado: %s (%dx%d, %d objetos)" % [scx_path.get_file(), _map_width, _map_height, obj_count])
+
+
+func _rebuild_terrain_mesh() -> void:
+	var st := SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	for row: int in range(_map_height):
+		for col: int in range(_map_width):
+			var i_a: int = row * (_map_width + 1) + col
+			var i_b: int = i_a + 1
+			var i_c: int = i_a + _map_width + 1
+			var i_d: int = i_c + 1
+			var pts: Array[Vector3] = [
+				Vector3(float(col) * _cell_size, _elevations[i_a], float(row) * _cell_size),
+				Vector3(float(col) * _cell_size, _elevations[i_c], float(row + 1) * _cell_size),
+				Vector3(float(col + 1) * _cell_size, _elevations[i_b], float(row) * _cell_size),
+				Vector3(float(col + 1) * _cell_size, _elevations[i_b], float(row) * _cell_size),
+				Vector3(float(col) * _cell_size, _elevations[i_c], float(row + 1) * _cell_size),
+				Vector3(float(col + 1) * _cell_size, _elevations[i_d], float(row + 1) * _cell_size),
+			]
+			for p: Vector3 in pts:
+				st.set_uv(Vector2(p.x * 0.05, p.z * 0.05))
+				st.add_vertex(p)
+	st.generate_normals()
+	var mesh: ArrayMesh = st.commit()
+	var mat: Material
+	if AomTerrain.has_biome_textures("nordic_tundra"):
+		mat = AomTerrain.make_splat_material("nordic_tundra", 1337)
+	else:
+		var std := StandardMaterial3D.new()
+		std.albedo_color = Color(0.35, 0.48, 0.32)
+		std.cull_mode = BaseMaterial3D.CULL_DISABLED
+		mat = std
+	mesh.surface_set_material(0, mat)
+	if _terrain_mesh_inst == null:
+		_terrain_mesh_inst = MeshInstance3D.new()
+		_terrain_mesh_inst.name = "EditorTerrain"
+		_viewport_world.add_child(_terrain_mesh_inst)
+	_terrain_mesh_inst.mesh = mesh
