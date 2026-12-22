@@ -248,8 +248,72 @@ func _apply_brush_at(world_pos: Vector3, secondary: bool) -> void:
 						n3.queue_free()
 						removed += 1
 			_set_status("Removidos %d objeto(s) perto de (%d, %d)" % [removed, gx, gz])
+		"Montanha":
+			_sculpt_elevation(world_pos, 3.0)
+			_set_status("Montanha criada em (%d, %d) raio %.0f" % [gx, gz, _brush_size])
+		"Cânion":
+			_sculpt_elevation(world_pos, -3.0)
+			_set_status("Cânion escavado em (%d, %d) raio %.0f" % [gx, gz, _brush_size])
+		"Penhasco":
+			_flatten_plateau(world_pos, 4.5)
+			_set_status("Penhasco/platô nivelado em (%d, %d)" % [gx, gz])
+		"Água":
+			_sculpt_elevation(world_pos, -2.5)
+			_ensure_editor_water()
+			_set_status("Água escavada em (%d, %d)" % [gx, gz])
+		"Floresta":
+			_place_forest_cluster(world_pos)
+			_set_status("Floresta adicionada em (%d, %d) raio %.0f" % [gx, gz, _brush_size])
 		_:
 			_set_status("%s em célula (%d, %d) raio %.0f" % [_active_tool, gx, gz, _brush_size])
+
+
+func _flatten_plateau(world_pos: Vector3, target_h: float) -> void:
+	if _map_width <= 0 or _map_height <= 0 or _elevations.is_empty():
+		return
+	var r_world: float = _brush_size * _cell_size
+	var changed: bool = false
+	for row: int in range(_map_height + 1):
+		for col: int in range(_map_width + 1):
+			var vx: float = float(col) * _cell_size
+			var vz: float = float(row) * _cell_size
+			if Vector2(vx - world_pos.x, vz - world_pos.z).length() <= r_world:
+				_elevations[row * (_map_width + 1) + col] = target_h
+				changed = true
+	if changed:
+		_rebuild_terrain_mesh()
+
+
+func _ensure_editor_water() -> void:
+	if _viewport_world.get_node_or_null("EditorWater") != null:
+		return
+	var wm := PlaneMesh.new()
+	wm.size = Vector2(float(_map_width) * _cell_size * 2.0, float(_map_height) * _cell_size * 2.0)
+	var wmat := StandardMaterial3D.new()
+	wmat.albedo_color = Color(0.06, 0.30, 0.56, 0.85)
+	wmat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	wmat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	var wi := MeshInstance3D.new()
+	wi.name = "EditorWater"
+	wi.mesh = wm
+	wi.material_override = wmat
+	wi.position = Vector3(float(_map_width) * _cell_size * 0.5, -0.4, float(_map_height) * _cell_size * 0.5)
+	_viewport_world.add_child(wi)
+
+
+func _place_forest_cluster(world_pos: Vector3) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.randomize()
+	var count: int = clampi(int(_brush_size), 2, 10)
+	for _i: int in range(count):
+		var angle: float = rng.randf_range(0.0, TAU)
+		var dist: float = rng.randf_range(0.5, _brush_size * _cell_size * 0.8)
+		var px: float = world_pos.x + cos(angle) * dist
+		var pz: float = world_pos.z + sin(angle) * dist
+		var tree: Node3D = ModelLibrary.get_nature_flora_mesh("tree", "nordic_tundra")
+		if tree != null:
+			tree.position = Vector3(px, world_pos.y, pz)
+			_objects_root.add_child(tree)
 
 
 func _sculpt_elevation(world_pos: Vector3, direction: float) -> void:
