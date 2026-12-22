@@ -164,10 +164,10 @@ func _montar_botoes_principais() -> void:
 
 func _montar_submenus() -> void:
 	_submenus["aprender"] = _criar_submenu("APRENDER A JOGAR", [
-		{"rotulo": "TUTORIAL", "sinal": tutorial_solicitado, "notice": "Tutorial oficial (Learn To Play.cpn) ainda não possui carregador .cpn em runtime."},
-		{"rotulo": "CINEMÁTICA", "sinal": tutorial_solicitado, "notice": "Cenário oficial (spc\\cinematics\\aomspno.scn) ainda não possui carregador .scn em runtime."},
-		{"rotulo": "CINEMÁTICA EGÍPCIA", "sinal": tutorial_solicitado, "notice": "Cenário oficial (spc\\cinematics\\aomspeg.scn) ainda não possui carregador .scn em runtime."},
-		{"rotulo": "CINEMÁTICA ATLANTE", "sinal": tutorial_solicitado, "notice": "Cenário oficial (xspc\\aomxtutorial.scx) ainda não possui carregador .scx em runtime."},
+		{"rotulo": "1. HUNT FOR A KILLER", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_aomsp01"},
+		{"rotulo": "2. PLEASING THE GODS", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_aomsp02"},
+		{"rotulo": "3. UNINVITED GUESTS", "sinal": tutorial_solicitado, "tutorial_id": "tutorial_aomsp03"},
+		{"rotulo": "TUTORIAL ATLANTE", "sinal": tutorial_solicitado, "notice": "Cenário oficial (xspc\\aomxtutorial.scx) ainda não possui carregador em runtime."},
 	])
 	_submenus["campanha"] = _criar_submenu("CAMPANHA", [
 		{"rotulo": "CAMPANHA AoM", "sinal": campanha_solicitada, "submenu": "campaign_select"},
@@ -726,6 +726,15 @@ func _play_video_step(video_path: String) -> void:
 		layer.queue_free()
 
 
+func _start_tutorial(tutorial_id: String) -> void:
+	if GameState != null:
+		GameState.active_campaign_id = tutorial_id
+		GameState.active_pantheon = "atlantean"
+		GameState.enemy_pantheon = "atlantean"
+		GameState.active_biome = "mediterranean"
+	get_tree().change_scene_to_file("res://scenes/main.tscn")
+
+
 func _show_info_notice(titulo: String, mensagem: String) -> void:
 	var dlg := AcceptDialog.new()
 	dlg.title = titulo
@@ -837,10 +846,14 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> Control
 		_aplicar_estilo_botao_original(btn)
 		var sub_key: String = String(e.get("submenu", ""))
 		var video_path: String = String(e.get("video", ""))
+		var tutorial_id: String = String(e.get("tutorial_id", ""))
 		var notice_msg: String = String(e.get("notice", ""))
 		var sinal: Signal = e["sinal"] as Signal
 		var rotulo: String = String(e["rotulo"])
-		if not video_path.is_empty():
+		if not tutorial_id.is_empty():
+			var cb_tut := func() -> void: _start_tutorial(tutorial_id)
+			btn.pressed.connect(cb_tut)
+		elif not video_path.is_empty():
 			var cb_vid := func() -> void: _play_movie_overlay(video_path)
 			btn.pressed.connect(cb_vid)
 		elif not notice_msg.is_empty():
