@@ -528,7 +528,111 @@ func _run_original_boot_sequence() -> void:
 	await _show_timed_image_overlay("res://assets/images/splash_titans.png", 1.5, false)
 	await _play_video_step("res://assets/videos/aom_logo.ogv")
 	await _play_video_step("res://assets/videos/aomx_cinematic.ogv")
-	await _show_timed_image_overlay("res://assets/images/loading_titans.png", 1.2, true)
+	await _show_real_loading_overlay("res://assets/images/loading_titans.png")
+
+
+func _show_real_loading_overlay(img_path: String) -> void:
+	var layer := Control.new()
+	layer.name = "OriginalLoadingOverlay"
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.z_index = 100
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(bg)
+	if ResourceLoader.exists(img_path):
+		var tex: Texture2D = load(img_path) as Texture2D
+		if tex != null:
+			var rect := TextureRect.new()
+			rect.texture = tex
+			rect.set_anchors_preset(Control.PRESET_FULL_RECT)
+			rect.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			rect.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+			rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			layer.add_child(rect)
+
+	var bar_bg := ColorRect.new()
+	bar_bg.color = Color(0.0, 0.0, 0.0, 0.65)
+	bar_bg.anchor_left = 0.0
+	bar_bg.anchor_top = 1.0
+	bar_bg.anchor_right = 1.0
+	bar_bg.anchor_bottom = 1.0
+	bar_bg.offset_top = -56.0
+	bar_bg.offset_bottom = 0.0
+	bar_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(bar_bg)
+
+	var status_lbl := Label.new()
+	status_lbl.text = "Carregando..."
+	status_lbl.anchor_left = 0.0
+	status_lbl.anchor_top = 1.0
+	status_lbl.anchor_right = 1.0
+	status_lbl.anchor_bottom = 1.0
+	status_lbl.offset_left = 24.0
+	status_lbl.offset_right = -24.0
+	status_lbl.offset_top = -46.0
+	status_lbl.offset_bottom = -22.0
+	status_lbl.add_theme_font_size_override("font_size", 14)
+	status_lbl.add_theme_color_override("font_color", Color(0.96, 0.92, 0.78, 0.95))
+	status_lbl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(status_lbl)
+
+	var prog := ProgressBar.new()
+	prog.min_value = 0.0
+	prog.max_value = 100.0
+	prog.value = 0.0
+	prog.show_percentage = false
+	prog.anchor_left = 0.0
+	prog.anchor_top = 1.0
+	prog.anchor_right = 1.0
+	prog.anchor_bottom = 1.0
+	prog.offset_left = 24.0
+	prog.offset_right = -24.0
+	prog.offset_top = -18.0
+	prog.offset_bottom = -8.0
+	prog.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(prog)
+
+	add_child(layer)
+
+	var checklist: Array[String] = [
+		"res://data/aom_official/pregame_menu.json",
+		"res://data/aom_official/majorgods.json",
+		"res://data/aom_official/minorgods.json",
+		"res://data/aom_official/forest.json",
+		"res://data/aom_official/clifftypes.json",
+		"res://data/aom_official/waterbodies.json",
+		"res://data/aom_official/lighting_sets.json",
+		"res://data/aom_official/playercolors.json",
+		"res://data/aom_official/relics.json",
+		"res://data/aom_official/resources.json",
+		"res://data/aom_official/anim_states.json",
+		"res://data/aom_official/random_map_strings.json",
+		"res://data/random_maps_catalog.json",
+		"res://data/menu/titans_atlantis.json",
+		"res://data/rm/randommaps.set",
+		"res://data/rm/fastrandom.set",
+	]
+	for mid: String in AomRandomMapCatalog.get_order():
+		var xs_path: String = AomRandomMapCatalog.get_xs_path(mid)
+		if not xs_path.is_empty():
+			checklist.append(xs_path)
+
+	var total: int = maxi(1, checklist.size())
+	var idx: int = 0
+	for path: String in checklist:
+		if not is_inside_tree():
+			break
+		idx += 1
+		var ok: bool = FileAccess.file_exists(path)
+		var tag: String = "OK" if ok else "AUSENTE"
+		status_lbl.text = "Carregando [%s]: %s" % [tag, path.trim_prefix("res://")]
+		prog.value = (float(idx) / float(total)) * 100.0
+		await get_tree().process_frame
+
+	if is_instance_valid(layer):
+		layer.queue_free()
 
 
 func _show_timed_image_overlay(img_path: String, duration: float, cover: bool) -> void:
