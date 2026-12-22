@@ -305,10 +305,10 @@ func _montar_submenus() -> void:
 		{"rotulo": "ATUALIZAR AoM", "sinal": mais_solicitado},
 	])
 	_submenus["filmes"] = _criar_submenu("FILMES", [
-		{"rotulo": "CINEMÁTICA AoM", "sinal": mais_solicitado},
-		{"rotulo": "CINEMÁTICA TITANS", "sinal": mais_solicitado},
-		{"rotulo": "CRÉDITOS AoM", "sinal": mais_solicitado},
-		{"rotulo": "CRÉDITOS TITANS", "sinal": mais_solicitado},
+		{"rotulo": "CINEMÁTICA AoM", "sinal": mais_solicitado, "video": "res://assets/videos/aom_cinematic.ogv"},
+		{"rotulo": "CINEMÁTICA TITANS", "sinal": mais_solicitado, "video": "res://assets/videos/aomx_cinematic.ogv"},
+		{"rotulo": "CRÉDITOS AoM", "sinal": mais_solicitado, "video": "res://assets/videos/credits.ogv"},
+		{"rotulo": "CRÉDITOS TITANS", "sinal": mais_solicitado, "video": "res://assets/videos/xcredits.ogv"},
 	])
 	_submenus["about_box"] = _criar_about_box()
 	var history_screen_script := preload("res://scripts/ui/history_screen.gd")
@@ -512,6 +512,45 @@ func _on_eso_login_requested(username: String) -> void:
 		_login_screen.show_status("Sessão local iniciada.")
 
 
+func _play_movie_overlay(video_path: String) -> void:
+	if not ResourceLoader.exists(video_path):
+		return
+	var stream: VideoStream = load(video_path) as VideoStream
+	if stream == null:
+		return
+	var layer := Control.new()
+	layer.name = "MoviePlayerOverlay"
+	layer.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.z_index = 90
+	var bg := ColorRect.new()
+	bg.color = Color.BLACK
+	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(bg)
+	var player := VideoStreamPlayer.new()
+	player.stream = stream
+	player.expand = true
+	player.set_anchors_preset(Control.PRESET_FULL_RECT)
+	layer.add_child(player)
+	var close_btn := Button.new()
+	close_btn.text = "FECHAR"
+	close_btn.custom_minimum_size = Vector2(120.0, 48.0)
+	close_btn.anchor_left = 1.0
+	close_btn.anchor_right = 1.0
+	close_btn.offset_left = -140.0
+	close_btn.offset_right = -20.0
+	close_btn.offset_top = 20.0
+	close_btn.offset_bottom = 68.0
+	var cleanup := func() -> void:
+		player.stop()
+		layer.queue_free()
+		mostrar_submenu("filmes")
+	close_btn.pressed.connect(cleanup)
+	player.finished.connect(cleanup)
+	layer.add_child(close_btn)
+	add_child(layer)
+	player.play()
+
+
 func _criar_about_box() -> Control:
 	var panel := PanelContainer.new()
 	panel.name = "AboutBox"
@@ -573,9 +612,13 @@ func _criar_submenu(titulo_texto: String, entries: Array[Dictionary]) -> Control
 		btn.custom_minimum_size = Vector2(172.0, 34.0)
 		_aplicar_estilo_botao_original(btn)
 		var sub_key: String = String(e.get("submenu", ""))
+		var video_path: String = String(e.get("video", ""))
 		var sinal: Signal = e["sinal"] as Signal
 		var rotulo: String = String(e["rotulo"])
-		if not sub_key.is_empty():
+		if not video_path.is_empty():
+			var cb_vid := func() -> void: _play_movie_overlay(video_path)
+			btn.pressed.connect(cb_vid)
+		elif not sub_key.is_empty():
 			var cb_sub := func() -> void: mostrar_submenu(sub_key)
 			btn.pressed.connect(cb_sub)
 		else:
